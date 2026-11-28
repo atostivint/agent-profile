@@ -68,9 +68,40 @@
     --quote:#f5f6f7; --code:#e4e8ee; --shadow:0 8px 24px rgba(10,36,106,.12);
     --rule-dot:#c9d1db; --tint:rgba(10,36,106,.07);
   }
-  html[data-theme="xp"] .bar { background: linear-gradient(90deg, #0058e6, #3a8cf7); }
+  html[data-theme="xp"] body { font-family: Tahoma, Verdana, sans-serif; font-size: 12px; padding-bottom: 36px; }
+  html[data-theme="xp"] .win { border: 2px solid #245edb; border-radius: 12px; box-shadow: 0 8px 24px rgba(10,36,106,.18); }
+  html[data-theme="xp"] .bar { background: linear-gradient(90deg, #0058e6, #3a8cf7); border-bottom: 1px solid #0a246a; }
   html[data-theme="xp"] .bar .title { color: #ffffff; }
-  html[data-theme="xp"] .win { border-radius: 14px; }
+  html[data-theme="xp"] .lang-switch button,
+  html[data-theme="xp"] .quicklinks a,
+  html[data-theme="xp"] .projects-details summary {
+    background: linear-gradient(#ffffff, #ece9d8); border: 1px solid #245edb;
+    border-radius: 3px; color: #0a246a; box-shadow: inset 0 1px #ffffff;
+  }
+  html[data-theme="xp"] .rail { background: #ece9d8; border-right: 1px solid #b7c0cd; }
+  html[data-theme="xp"] .rail nav a { color: #0a246a; }
+  html[data-theme="xp"] .rail nav a.active { background: #316ac5; color: #ffffff; }
+  html[data-theme="xp"] .projects li > a { background: #f8f7f2; border: 1px solid #b7c0cd; border-radius: 6px; }
+  .xp-taskbar { display: none; }
+  html[data-theme="xp"] .xp-taskbar {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+    height: 36px; align-items: center; gap: 10px; padding: 0 8px;
+    background: linear-gradient(90deg, #245edb, #3a8cf7);
+    border-top: 1px solid #0a246a; color: #ffffff;
+    font: 12px Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .xp-start {
+    display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+    border: 1px solid #1e6b2f; border-radius: 4px 12px 12px 4px;
+    background: linear-gradient(#5ac45a, #2e9b2e); color: #ffffff;
+    font: 700 12px Tahoma, Verdana, sans-serif; cursor: pointer;
+  }
+  html[data-theme="xp"] .xp-flag {
+    width: 12px; height: 10px; background: #ff3b30; border: 1px solid #ffffff;
+    transform: skewY(-8deg); box-shadow: 3px 0 0 #ffff5a;
+  }
+  html[data-theme="xp"] .xp-taskbar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html[data-theme="xp"] .xp-clock { margin-left: auto; padding: 2px 8px; background: #0a246a; border-radius: 3px; }
 
   * { box-sizing: border-box; }
   body {
@@ -297,19 +328,29 @@
   .lang-switch button[aria-pressed="true"] { color: var(--head); border-color: var(--prompt); }
   .rail .id { margin-bottom: 8px; }
   @media (max-width: 900px) { .lang-switch { margin: 0; } }
-  .theme-menu {
-    position: fixed; z-index: 200; min-width: 12rem; padding: 6px;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
-    box-shadow: var(--shadow);
+  .xp-menu {
+    position: fixed; z-index: 300; min-width: 11rem; padding: 3px;
+    background: #ffffff; border: 1px solid #24428c;
+    box-shadow: 2px 2px 8px rgba(0,0,0,.35);
+    color: #1b1b1b; font: 12px Tahoma, Verdana, sans-serif;
   }
-  .theme-menu[hidden] { display: none; }
-  .theme-menu button {
-    display: block; width: 100%; min-height: 44px; padding: 8px 12px;
-    border: 0; border-radius: 6px; background: transparent; color: var(--ink);
-    font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+  .xp-menu[hidden] { display: none; }
+  .xp-item {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px;
+    padding: 6px 10px; border: 0; background: transparent; color: inherit;
+    font: inherit; text-align: left; cursor: pointer;
   }
-  .theme-menu button:hover { background: var(--tint); }
-  .theme-menu button[aria-checked="true"] { color: var(--accent); font-weight: 600; }
+  .xp-item:hover, .xp-item:focus { background: #316ac5; color: #ffffff; }
+  .xp-item[aria-checked="true"] { font-weight: 600; }
+  .xp-sep { height: 1px; margin: 3px 6px; background: #ffffff; border-top: 1px solid #c9d1db; }
+  .xp-ico { width: 12px; height: 12px; flex: 0 0 auto; border: 1px solid #24428c; border-radius: 2px; background: #dce6f7; }
+  .xp-ico-open { background: #f9d776; }
+  .xp-ico-with { background: #b9d6f2; }
+  .xp-ico-copy { background: #dedede; }
+  .xp-ico-refresh { background: #c8e6c9; }
+  .xp-ico-theme { background: #d5c7ef; }
+  .xp-ico-props { background: #e6e6e6; }
+  .xp-arrow { margin-left: auto; font-size: 10px; }
 </style>
 </head>
 <body>
@@ -833,11 +874,27 @@ handshake_agent=machine-signal
     </div>
   </main>
 </div>
-<div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" data-en="Theme" data-fr="Thème" aria-hidden="true" hidden>
-  <button type="button" role="menuitemradio" aria-checked="true" data-theme-value="default" data-en="Default" data-fr="Par défaut">Default</button>
-  <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="xp" data-en="XP Luna" data-fr="XP Luna">XP Luna</button>
-  <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="dark" data-en="Dark" data-fr="Sombre">Dark</button>
-  <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="light" data-en="Light" data-fr="Clair">Light</button>
+<div class="xp-menu" id="xp-menu" role="menu" aria-label="Context menu" data-en="Context menu" data-fr="Menu contextuel" aria-hidden="true" hidden>
+  <button type="button" role="menuitem" class="xp-item" data-action="open"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Open" data-fr="Ouvrir">Open</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-action="open-with"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span data-en="Open with" data-fr="Ouvrir avec">Open with</span></button>
+  <div class="xp-sep" role="separator"></div>
+  <button type="button" role="menuitem" class="xp-item" data-action="copy"><span class="xp-ico xp-ico-copy" aria-hidden="true"></span><span data-en="Copy" data-fr="Copier">Copy</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-action="refresh"><span class="xp-ico xp-ico-refresh" aria-hidden="true"></span><span data-en="Refresh" data-fr="Actualiser">Refresh</span></button>
+  <div class="xp-sep" role="separator"></div>
+  <button type="button" role="menuitem" class="xp-item" id="xp-theme-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Theme" data-fr="Thème">Theme</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
+  <div class="xp-sep" role="separator"></div>
+  <button type="button" role="menuitem" class="xp-item" data-action="properties"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
+</div>
+<div class="xp-menu" id="xp-submenu" role="menu" aria-label="Theme" data-en="Theme" data-fr="Thème" aria-hidden="true" hidden>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="true" data-theme-value="default"><span class="xp-ico" aria-hidden="true"></span><span data-en="Default" data-fr="Par défaut">Default</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="xp"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="XP Luna" data-fr="XP Luna">XP Luna</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="dark"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Dark" data-fr="Sombre">Dark</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="light"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Light" data-fr="Clair">Light</span></button>
+</div>
+<div class="xp-taskbar">
+  <button type="button" class="xp-start" id="xp-start" aria-label="start"><span class="xp-flag" aria-hidden="true"></span><span data-en="start" data-fr="démarrer">démarrer</span></button>
+  <span class="xp-taskbar-name">Alexandre Tostivint</span>
+  <time class="xp-clock" id="xp-clock"></time>
 </div>
 <script>
 (() => {
@@ -930,46 +987,106 @@ handshake_agent=machine-signal
 </script>
 <script>
 (() => {
-  const menu = document.getElementById('theme-menu');
-  const items = [...menu.querySelectorAll('[data-theme-value]')];
+  const menu = document.getElementById('xp-menu');
+  const submenu = document.getElementById('xp-submenu');
+  const themeParent = document.getElementById('xp-theme-parent');
+  const items = [...menu.querySelectorAll('.xp-item')];
+  const options = [...submenu.querySelectorAll('[data-theme-value]')];
   const meta = document.querySelector('meta[name="color-scheme"]');
   const valid = ['default', 'xp', 'dark', 'light'];
-  const close = () => { menu.hidden = true; menu.setAttribute('aria-hidden', 'true'); };
+  const place = (el, x, y) => {
+    el.hidden = false;
+    el.setAttribute('aria-hidden', 'false');
+    const w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px';
+    el.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
+  };
+  const closeSubmenu = () => {
+    submenu.hidden = true;
+    submenu.setAttribute('aria-hidden', 'true');
+    themeParent.setAttribute('aria-expanded', 'false');
+  };
+  const closeAll = () => {
+    menu.hidden = true;
+    menu.setAttribute('aria-hidden', 'true');
+    closeSubmenu();
+  };
+  const openSubmenu = () => {
+    const r = themeParent.getBoundingClientRect();
+    place(submenu, r.right + 2, r.top);
+    themeParent.setAttribute('aria-expanded', 'true');
+    options[0].focus();
+  };
   const applyTheme = (theme, persist) => {
     const next = valid.indexOf(theme) >= 0 ? theme : 'default';
     if (next === 'default') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', next);
     meta.setAttribute('content', next === 'dark' ? 'dark' : next === 'default' ? 'dark light' : 'light');
-    items.forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeValue === next)));
+    options.forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeValue === next)));
     if (persist) { try { localStorage.setItem('profile-theme', next); } catch (e) {} }
-    close();
-  };
-  const open = (x, y) => {
-    menu.hidden = false;
-    menu.setAttribute('aria-hidden', 'false');
-    const w = menu.offsetWidth, h = menu.offsetHeight;
-    menu.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px';
-    menu.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
-    items[0].focus();
+    closeAll();
   };
   document.addEventListener('contextmenu', e => {
     e.preventDefault();
-    if (menu.contains(e.target)) return;
-    open(e.clientX, e.clientY);
+    if (menu.contains(e.target) || submenu.contains(e.target)) return;
+    closeAll();
+    place(menu, e.clientX, e.clientY);
+    items[0].focus();
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
-  window.addEventListener('blur', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target) && !submenu.contains(e.target)) closeAll();
+  });
+  window.addEventListener('blur', closeAll);
+  const cycle = (list, e) => {
+    if (['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].indexOf(e.key) < 0) return;
+    e.preventDefault();
+    const i = list.indexOf(document.activeElement);
+    const step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
+    list[(i + step + list.length) % list.length].focus();
+  };
   menu.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (e.key === 'ArrowRight' && document.activeElement === themeParent) {
       e.preventDefault();
-      const i = items.indexOf(document.activeElement);
-      const step = e.key === 'ArrowDown' ? 1 : -1;
-      items[(i + step + items.length) % items.length].focus();
+      openSubmenu();
+      return;
     }
+    cycle(items, e);
   });
-  items.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeValue, true)));
-  document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', close));
+  submenu.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      closeSubmenu();
+      themeParent.focus();
+      return;
+    }
+    cycle(options, e);
+  });
+  themeParent.addEventListener('mouseenter', openSubmenu);
+  themeParent.addEventListener('focus', openSubmenu);
+  themeParent.addEventListener('click', openSubmenu);
+  menu.addEventListener('focusin', e => { if (e.target === themeParent) openSubmenu(); });
+  options.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeValue, true)));
+  const actions = {
+    open: () => { location.href = '/index.md'; },
+    'open-with': () => { location.href = 'https://github.com/atostivint/agent-profile'; },
+    copy: () => { try { navigator.clipboard.writeText(location.href).catch(() => {}); } catch (e) {} },
+    refresh: () => { location.reload(); },
+    properties: () => { location.hash = document.documentElement.lang === 'fr' ? '#about-me-fr' : '#about-me'; }
+  };
+  menu.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
+    closeAll();
+    actions[b.dataset.action]();
+  }));
+  document.getElementById('xp-start').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', closeAll));
+  const clock = document.getElementById('xp-clock');
+  const tick = () => {
+    const now = new Date();
+    clock.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  };
+  tick();
+  setInterval(tick, 30000);
   let stored = 'default';
   try { stored = localStorage.getItem('profile-theme') || 'default'; } catch (e) {}
   applyTheme(stored, false);

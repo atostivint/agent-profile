@@ -37,5 +37,6 @@
 | WRAP-1 | mesure de lecture 80 caractères, fenêtre 52 rem centrée | content | done | `e7da458` ; blanc intérieur 119 px à 1370 px au lieu de 440, marges 98/98, `overflow-wrap: anywhere` corrige les URL à 360 px ; Pages `46151622487` vert, live vérifié | |
 | FIX-2 | bugs remontés par 3 audits + lisibilité : rail FR, `?lang=`, fragment, skip link, 9 projets, estampille, typographie 65ch/gauche, rail étroite fixe | content | done | `13b478e` ; preuve complète (5 largeurs, scénarios FR/EN, diff), Pages en cours de vérification | |
 | THEME-1 | menu contextuel de thèmes au clic droit | content | done | `5d8b011` ; défaut / XP Luna / sombre / clair, persistance localStorage, clamp + Échap + flèches, libellés FR/EN ; Pages `46156588515` vert, live vérifié | |
+| THEME-2 | vrai menu XP à sous-menu Thème + habillage XP complet | content | done | `9cb1926` ; menu 6 items + sous-menu 4 options, Tahoma, bordure bleue, barre des tâches démarrer/horloge, persistance ; Pages `46157823597` vert, live vérifié | |
 
 Statuts : `ready`, `blocked`, `in_progress`, `done`, `cancelled`. Les arbitrages sont dans `decisions.md`.

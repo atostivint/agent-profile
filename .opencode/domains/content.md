@@ -32,6 +32,8 @@ git status --porcelain
 git diff --exit-code -- index.md AGENTS.md README.md index.html .nojekyll
 ```
 
+Suite de tests navigateur : `tests.html`, page autonome qui charge `index.html` dans une iframe et exécute dix assertions (chrome XP, menus, contrôles de fenêtre, historique interne, cartes, langue, ponctuation, débordement, console). La lancer avec `python -m http.server 8765` puis ouvrir `http://localhost:8765/tests.html` dans `browse`. Résultat attendu : `document.title = "10 passed, 0 failed"`. Ajouter une assertion à chaque correction d'interface.
+
 La dernière commande se lance **après commit**, sur arbre propre. Relire ensuite les faits dans `../curriculum-vitae` et ouvrir les liens à la main : il n'existe plus de porte automatique.
 
 ## Pièges connus

@@ -30,7 +30,7 @@ Un rapport sans diff ni commande est renvoyé une fois, puis clos en échec. Apr
 
 ## Revue indépendante obligatoire
 
-Après **chaque** worker, avant acceptation et avant commit, lancer un `reviewer` indépendant en lecture seule sur le diff exact du SCOPE. Pour un changement visuel, utiliser un modèle pro explicitement et exiger une capture ou une mesure de rendu via `browse`. Le reviewer rend : constats classés bloquant / non bloquant avec fichier:ligne, preuve observée, correctif précis, puis `verdict: accept | fix`. Ses constats bloquants sont renvoyés au worker ; le cycle continue jusqu'à `verdict: accept`. Le reviewer ne modifie aucun fichier et ne commite pas. Toute modification d'interface doit rejouer `tests.html` et rendre `10 passed, 0 failed` avant publication.
+Après **chaque** worker, avant acceptation et avant commit, lancer un `reviewer` indépendant en lecture seule sur le diff exact du SCOPE. Le modèle du reviewer pro est **`opencode-go/glm-5.3`** (GLM-5.3), fixé par l'utilisateur ; ne pas le remplacer sans demande explicite. Pour un changement visuel, exiger une capture ou une mesure de rendu via `browse`. Le reviewer rend : constats classés bloquant / non bloquant avec fichier:ligne, preuve observée, correctif précis, puis `verdict: accept | fix`. Ses constats bloquants sont renvoyés au worker ; le cycle continue jusqu'à `verdict: accept`. Le reviewer ne modifie aucun fichier et ne commite pas. Toute modification d'interface doit rejouer `tests.html` et rendre `10 passed, 0 failed` avant publication.
 
 ## Routage
 

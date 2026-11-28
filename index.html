@@ -69,9 +69,17 @@
     --rule-dot:#c9d1db; --tint:rgba(10,36,106,.07);
   }
   html[data-theme="xp"] body { font-family: Tahoma, Verdana, sans-serif; font-size: 12px; padding-bottom: 36px; }
-  html[data-theme="xp"] .win { border: 2px solid #245edb; border-radius: 12px; box-shadow: 0 8px 24px rgba(10,36,106,.18); }
-  html[data-theme="xp"] .bar { background: linear-gradient(90deg, #0058e6, #3a8cf7); border-bottom: 1px solid #0a246a; }
-  html[data-theme="xp"] .bar .title { color: #ffffff; }
+  html[data-theme="xp"] .win { border: 3px solid #0054e3; border-radius: 8px 8px 0 0; box-shadow: 0 10px 28px rgba(10,36,106,.26); }
+  html[data-theme="xp"] .bar {
+    background: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #06f 88%, #003dd9 100%);
+    border-bottom: 1px solid #0a246a; border-radius: 5px 5px 0 0; padding: 3px 6px; gap: 6px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  html[data-theme="xp"] .bar .dot, html[data-theme="xp"] .bar .title-default { display: none; }
+  .bar .title-xp { display: none; }
+  html[data-theme="xp"] .bar .title-xp { display: inline; }
+  html[data-theme="xp"] .bar .title { margin-left: 2px; color: #ffffff; font: 700 12px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a; }
+  html[data-theme="xp"] h1::before, html[data-theme="xp"] h2::before { content: none; }
   html[data-theme="xp"] .lang-switch button,
   html[data-theme="xp"] .quicklinks a,
   html[data-theme="xp"] .projects-details summary {
@@ -82,92 +90,428 @@
   html[data-theme="xp"] .rail nav a { color: #0a246a; }
   html[data-theme="xp"] .rail nav a.active { background: #316ac5; color: #ffffff; }
   html[data-theme="xp"] .projects li > a { background: #f8f7f2; border: 1px solid #b7c0cd; border-radius: 6px; }
-  .xp-taskbar { display: none; }
-  html[data-theme="xp"] .xp-taskbar {
-    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
-    height: 36px; align-items: center; gap: 10px; padding: 0 8px;
-    background: linear-gradient(90deg, #245edb, #3a8cf7);
-    border-top: 1px solid #0a246a; color: #ffffff;
-    font: 12px Tahoma, Verdana, sans-serif;
+  @media (max-width: 600px) {
+    html[data-theme="xp"] .bar { display: flex; }
+    html[data-theme="xp"] .xp-start-menu:not([hidden]) {
+      grid-template-columns: 22px 1fr 1fr; width: calc(100vw - 8px); font-size: 11px;
+    }
+    html[data-theme="xp"] .xp-start-col-left button,
+    html[data-theme="xp"] .xp-start-col-right button {
+      padding: 4px 5px; gap: 5px; font-size: 11px;
+    }
+    html[data-theme="xp"] .xp-start-col-left button small { display: none; }
+    html[data-theme="xp"] .xp-dropdown:not([hidden]) { min-width: 152px; }
   }
-  html[data-theme="xp"] .xp-start {
-    display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
-    border: 1px solid #1e6b2f; border-radius: 4px 12px 12px 4px;
-    background: linear-gradient(#5ac45a, #2e9b2e); color: #ffffff;
-    font: 700 12px Tahoma, Verdana, sans-serif; cursor: pointer;
+  .xp-taskbar, .xp-menubar, .xp-toolbar, .xp-address, .xp-start-menu, .xp-window-icon, .xp-controls, .xp-taskbtn { display: none; }
+  /* CSS IE 'e' icon */
+  .xp-ie-icon {
+    display: inline-flex; align-items: center; justify-content: center; position: relative;
+    width: 16px; height: 16px; flex: 0 0 16px; border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #8be2ff 0%, #1e78e8 58%, #0a3a9c 100%);
+    border: 1px solid #08296e; box-shadow: inset 0 1px 1px rgba(255,255,255,.7);
+    color: #ffffff; font: 900 12px/1 Georgia, "Times New Roman", serif; text-shadow: 0 1px 1px #06225c;
   }
-  html[data-theme="xp"] .xp-flag {
-    width: 12px; height: 10px; background: #ff3b30; border: 1px solid #ffffff;
-    transform: skewY(-8deg); box-shadow: 3px 0 0 #ffff5a;
+  .xp-ie-icon::before { content: "e"; transform: translateY(-0.5px); }
+  .xp-ie-icon::after {
+    content: ""; position: absolute; inset: 1px -1px 1px -1px;
+    border-top: 2px solid #ffd447; border-bottom: 1.5px solid #ffd447;
+    border-radius: 50%; transform: rotate(-24deg); pointer-events: none;
   }
-  html[data-theme="xp"] .xp-taskbar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  html[data-theme="xp"] .xp-clock { margin-left: auto; padding: 2px 8px; background: #0a246a; border-radius: 3px; }
-  .xp-menubar, .xp-toolbar, .xp-address, .xp-start-menu, .xp-window-icon, .xp-controls, .xp-taskbtn { display: none; }
-  html[data-theme="xp"] .bar { border-radius: 10px 10px 0 0; padding: 4px 6px; gap: 6px; }
-  html[data-theme="xp"] .bar .dot { display: none; }
-  html[data-theme="xp"] .bar .title { margin-left: 6px; font: 700 12px Tahoma, Verdana, sans-serif; }
-  html[data-theme="xp"] .xp-window-icon { display: block; width: 16px; height: 16px; border: 1px solid #0a246a; border-radius: 3px; background: linear-gradient(#ffffff, #b9d6f2); }
-  html[data-theme="xp"] .xp-controls { display: flex; gap: 2px; margin-left: auto; }
+  html[data-theme="xp"] .xp-window-icon { display: inline-flex; }
+  html[data-theme="xp"] .xp-controls { display: flex; gap: 3px; margin-left: auto; }
   html[data-theme="xp"] .xp-controls button {
     display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
-    border: 1px solid #0a246a; border-radius: 3px; background: linear-gradient(#3a8cf7, #0058e6);
-    color: #ffffff; font: 12px Tahoma, sans-serif; cursor: pointer;
+    border: 0; background: transparent; cursor: pointer; position: relative;
   }
-  html[data-theme="xp"] .xp-controls .xp-min::after { content: ""; width: 12px; height: 2px; background: #ffffff; }
-  html[data-theme="xp"] .xp-controls .xp-max::after { content: ""; width: 11px; height: 11px; border: 2px solid #ffffff; }
-  html[data-theme="xp"] .xp-controls .xp-max[aria-pressed="true"]::after { width: 13px; height: 11px; box-shadow: 3px -3px 0 -1px #ffffff; }
-  html[data-theme="xp"] .xp-controls .xp-close::after { content: "\00D7"; color: #ffffff; font: 700 16px Tahoma, sans-serif; }
+  html[data-theme="xp"] .xp-controls button::before {
+    content: ""; width: 22px; height: 22px; border-radius: 4px;
+    border: 1px solid #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 1px rgba(0,0,0,.35);
+    background: radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
+  }
+  html[data-theme="xp"] .xp-controls button.xp-close::before {
+    background: radial-gradient(circle at 30% 25%, #ff9a85 0%, #e44424 58%, #a61c04 100%);
+  }
+  html[data-theme="xp"] .xp-controls button:hover::before { filter: brightness(1.12); }
+  html[data-theme="xp"] .xp-controls .xp-min::after {
+    content: ""; position: absolute; width: 9px; height: 3px; background: #ffffff;
+    transform: translateY(4px); box-shadow: 0 1px 0 #0a246a;
+  }
+  html[data-theme="xp"] .xp-controls .xp-max::after {
+    content: ""; position: absolute; width: 10px; height: 9px;
+    border: 1.5px solid #ffffff; border-top-width: 3px; box-sizing: border-box;
+  }
+  html[data-theme="xp"] .xp-controls .xp-max[aria-pressed="true"]::after {
+    width: 8px; height: 8px; transform: translate(-1px, 1px);
+    box-shadow: 3px -3px 0 -1px #ffffff, 3px -3px 0 0 #0a246a;
+  }
+  html[data-theme="xp"] .xp-controls .xp-close::after {
+    content: ""; position: absolute; width: 11px; height: 11px;
+    background:
+      linear-gradient(45deg, transparent 42%, #ffffff 42%, #ffffff 58%, transparent 58%),
+      linear-gradient(-45deg, transparent 42%, #ffffff 42%, #ffffff 58%, transparent 58%);
+  }
   html[data-theme="xp"] .win.is-minimized > :not(.bar) { display: none; }
   html[data-theme="xp"] .win.is-minimized { margin-bottom: 0; }
   html[data-theme="xp"] .win.is-maximized { max-width: none; margin: 10px 8px; }
   html[data-theme="xp"] .win.is-closed { display: none; }
-  html[data-theme="xp"] .xp-taskbtn:not([hidden]) {
-    display: flex; align-items: center; gap: 6px; max-width: 180px; min-height: 28px; padding: 2px 8px;
-    border: 1px solid #1e5bb5; border-radius: 3px; background: #dce6f7;
-    color: #0a246a; font: 12px Tahoma, sans-serif; cursor: pointer;
-  }
-  html[data-theme="xp"] .xp-taskbtn-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  html[data-theme="xp"] .xp-toolbar button[aria-disabled="true"] { opacity: .45; cursor: default; }
+  /* IE6 Menubar + dropdowns */
   html[data-theme="xp"] .xp-menubar {
-    display: flex; flex-wrap: wrap; gap: 2px; padding: 3px 6px;
-    background: #ffffff; border-bottom: 1px solid #b7c0cd; font: 12px Tahoma, Verdana, sans-serif;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 2px 6px; position: relative;
+    background: #ece9d8; border-bottom: 1px solid #d4d0c8; font: 12px Tahoma, Verdana, sans-serif;
   }
-  html[data-theme="xp"] .xp-menubar button { border: 0; background: transparent; padding: 6px 8px; min-height: 32px; font: inherit; color: #1b1b1b; cursor: pointer; }
-  html[data-theme="xp"] .xp-menubar button:hover { background: #316ac5; color: #ffffff; }
+  html[data-theme="xp"] .xp-mbar-item { position: relative; }
+  html[data-theme="xp"] .xp-mbar-btn {
+    border: 1px solid transparent; background: transparent; padding: 0 10px; min-height: 44px; min-width: 44px;
+    font: inherit; color: #1b1b1b; cursor: pointer; border-radius: 2px;
+  }
+  html[data-theme="xp"] .xp-mbar-btn:hover,
+  html[data-theme="xp"] .xp-mbar-btn[aria-expanded="true"] {
+    background: #316ac5; color: #ffffff; border-color: #0a246a;
+  }
+  html[data-theme="xp"] .xp-mbar-logo {
+    margin-left: auto; width: 26px; height: 26px; border: 1px inset #d4d0c8; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center; background: #0a246a;
+  }
+  html[data-theme="xp"] .xp-dropdown:not([hidden]) {
+    display: flex; flex-direction: column; position: absolute; left: 0; top: 100%; z-index: 220;
+    min-width: 184px; padding: 2px; background: #ffffff;
+    border: 1px solid #7f9db9; box-shadow: 2px 2px 5px rgba(0,0,0,.28);
+  }
+  html[data-theme="xp"] .xp-mbar-item:nth-last-child(-n+3) .xp-dropdown {
+    left: auto; right: 0;
+  }
+  html[data-theme="xp"] .xp-dropdown button {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 4px 10px;
+    border: 0; background: transparent; color: #1b1b1b; font: 12px Tahoma, Verdana, sans-serif;
+    text-align: left; cursor: pointer;
+  }
+  html[data-theme="xp"] .xp-dropdown button:hover,
+  html[data-theme="xp"] .xp-dropdown button:focus {
+    background: #316ac5; color: #ffffff; outline: none;
+  }
+  html[data-theme="xp"] .xp-dropdown .xp-dd-sep {
+    height: 1px; margin: 2px 4px; background: #d4d0c8;
+  }
+  html[data-theme="xp"] .xp-dd-bullet {
+    width: 12px; height: 12px; flex: 0 0 12px; border: 1px solid #0a246a; border-radius: 2px;
+    background: linear-gradient(135deg, #ffffff, #9ec5f8);
+  }
+  /* IE6 Toolbar with CSS-drawn icons */
   html[data-theme="xp"] .xp-toolbar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 6px;
-    background: linear-gradient(#ffffff, #ece9d8); border-bottom: 1px solid #b7c0cd;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 3px; padding: 3px 6px;
+    background: linear-gradient(180deg, #f7f6f0, #ece9d8); border-bottom: 1px solid #d4d0c8;
   }
   html[data-theme="xp"] .xp-toolbar button {
-    display: flex; align-items: center; gap: 5px; min-height: 34px; padding: 4px 8px;
-    border: 1px solid #b7c0cd; border-radius: 3px; background: linear-gradient(#ffffff, #ece9d8);
-    font: 12px Tahoma, Verdana, sans-serif; color: #0a246a; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; min-height: 44px; min-width: 44px; padding: 4px 7px;
+    border: 1px solid transparent; border-radius: 3px; background: transparent;
+    font: 12px Tahoma, Verdana, sans-serif; color: #1b1b1b; cursor: pointer;
   }
-  html[data-theme="xp"] .xp-toolbar button:hover { border-color: #245edb; }
-  html[data-theme="xp"] .xp-glyph { width: 12px; height: 12px; border: 1px solid #0a246a; background: #dce6f7; border-radius: 2px; }
-  html[data-theme="xp"] .xp-search { min-height: 30px; width: 100px; border: 1px solid #7f9db9; font: 12px Tahoma, sans-serif; padding: 2px 6px; }
-  html[data-theme="xp"] .xp-address { display: flex; align-items: center; gap: 5px; padding: 5px 6px; background: #ece9d8; border-bottom: 1px solid #b7c0cd; }
-  html[data-theme="xp"] .xp-address input { flex: 1; min-width: 0; min-height: 30px; background: #ffffff; border: 1px solid #7f9db9; font: 12px Tahoma, sans-serif; padding: 2px 8px; }
-  html[data-theme="xp"] .xp-go { min-height: 30px; padding: 2px 10px; border: 1px solid #245edb; border-radius: 3px; background: linear-gradient(#ffffff, #ece9d8); font: 12px Tahoma, sans-serif; color: #0a246a; cursor: pointer; }
-  html[data-theme="xp"] .xp-go::before { content: "\25B6"; color: #1e6b2f; margin-right: 5px; }
-  html[data-theme="xp"] .xp-quick { display: flex; gap: 4px; }
-  html[data-theme="xp"] .xp-quick button { width: 28px; height: 28px; border: 1px solid #1e5bb5; background: #dce6f7; border-radius: 3px; cursor: pointer; color: #0a246a; font: 700 12px Tahoma, sans-serif; }
-  html[data-theme="xp"] .xp-q-folder { display: block; width: 14px; height: 10px; margin: 0 auto; background: #f9d776; border: 1px solid #0a246a; border-radius: 2px; box-shadow: 0 -3px 0 -1px #f9d776; }
-  html[data-theme="xp"] .xp-q-mail { display: block; width: 14px; height: 10px; margin: 0 auto; background: #ffffff; border: 1px solid #0a246a; border-radius: 2px; position: relative; }
-  html[data-theme="xp"] .xp-q-mail::after { content: ""; position: absolute; left: 1px; top: 1px; width: 10px; height: 6px; border-top: 1px solid #0a246a; transform: rotate(-28deg); }
-  html[data-theme="xp"] .xp-tray { margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 2px 8px; border-left: 1px solid #1e5bb5; }
-  html[data-theme="xp"] .xp-clock { margin-left: 0; }
-  html[data-theme="xp"] .xp-shield { width: 12px; height: 12px; border-radius: 50%; background: #f5c542; border: 1px solid #ffffff; }
+  html[data-theme="xp"] .xp-toolbar button:hover:not([aria-disabled="true"]) {
+    border-color: #7f9db9; background: linear-gradient(180deg, #ffffff, #e3dfd1);
+    box-shadow: inset 0 1px 0 #ffffff;
+  }
+  html[data-theme="xp"] .xp-toolbar button[aria-disabled="true"] {
+    opacity: .42; filter: grayscale(1); cursor: default;
+  }
+  html[data-theme="xp"] .xp-tb-sep {
+    width: 1px; height: 26px; background: #b7c0cd; box-shadow: 1px 0 0 #ffffff; margin: 0 2px;
+  }
+  .xp-ic {
+    display: inline-block; position: relative; width: 22px; height: 22px; flex: 0 0 22px;
+  }
+  /* Back & Forward: green XP circle with white arrow */
+  .xp-ic-back, .xp-ic-fwd {
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #86e676 0%, #37a62c 60%, #1c6b16 100%);
+    border: 1px solid #175412; box-shadow: inset 0 1px 1px rgba(255,255,255,.7);
+  }
+  .xp-ic-back::before {
+    content: ""; position: absolute; left: 4px; top: 5px;
+    border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-right: 6px solid #ffffff;
+  }
+  .xp-ic-back::after {
+    content: ""; position: absolute; left: 10px; top: 8px; width: 6px; height: 4px; background: #ffffff;
+  }
+  .xp-ic-fwd::before {
+    content: ""; position: absolute; right: 4px; top: 5px;
+    border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 6px solid #ffffff;
+  }
+  .xp-ic-fwd::after {
+    content: ""; position: absolute; right: 10px; top: 8px; width: 6px; height: 4px; background: #ffffff;
+  }
+  /* Refresh: green sheet + two circular arrows */
+  .xp-ic-refresh {
+    border-radius: 3px; background: linear-gradient(180deg, #ffffff, #d9ecdf); border: 1px solid #2e7d32;
+  }
+  .xp-ic-refresh::before {
+    content: ""; position: absolute; inset: 3px; border: 2px solid #2e8b3c;
+    border-left-color: transparent; border-right-color: transparent; border-radius: 50%;
+    transform: rotate(25deg);
+  }
+  .xp-ic-refresh::after {
+    content: ""; position: absolute; right: 3px; top: 3px;
+    border-left: 4px solid #2e8b3c; border-top: 3px solid transparent; border-bottom: 3px solid transparent;
+  }
+  /* Home: house with red roof and walls */
+  .xp-ic-home::before {
+    content: ""; position: absolute; left: 2px; top: 2px;
+    border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 8px solid #c93b2b;
+  }
+  .xp-ic-home::after {
+    content: ""; position: absolute; left: 5px; top: 10px; width: 12px; height: 10px;
+    background: linear-gradient(90deg, #f6e7c1 0 38%, #3b5998 38% 62%, #f6e7c1 62% 100%);
+    border: 1px solid #5c4b37; box-sizing: border-box;
+  }
+  /* Search: magnifying glass */
+  .xp-ic-search::before {
+    content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px;
+    border: 2.5px solid #1e5bb5; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffffff, #a7d8ff);
+    box-sizing: border-box;
+  }
+  .xp-ic-search::after {
+    content: ""; position: absolute; left: 13px; top: 13px; width: 7px; height: 3px;
+    background: #8a5a18; transform: rotate(45deg); transform-origin: left center; border-radius: 1px;
+  }
+  /* Folders: yellow folder with tab */
+  .xp-ic-folder::before {
+    content: ""; position: absolute; left: 2px; top: 4px; width: 8px; height: 4px;
+    background: #f3c44c; border: 1px solid #9c6e12; border-bottom: 0; border-radius: 2px 2px 0 0;
+  }
+  .xp-ic-folder::after {
+    content: ""; position: absolute; left: 2px; top: 7px; width: 18px; height: 12px;
+    background: linear-gradient(180deg, #ffe98a, #f0b932); border: 1px solid #9c6e12; border-radius: 0 2px 2px 2px;
+    box-sizing: border-box;
+  }
+  /* Favorites: golden 5-point star via clip-path */
+  .xp-ic-star::before {
+    content: ""; position: absolute; inset: 1px;
+    background: linear-gradient(180deg, #fff176, #f59e0b);
+    clip-path: polygon(50% 4%, 63% 36%, 98% 38%, 70% 59%, 80% 94%, 50% 74%, 20% 94%, 30% 59%, 2% 38%, 37% 36%);
+  }
+  /* Run / Command box icon */
+  .xp-ic-run {
+    border-radius: 2px; background: #ece9d8; border: 1px solid #0a246a;
+    box-shadow: inset 0 4px 0 #245edb;
+  }
+  .xp-ic-run::after {
+    content: ""; position: absolute; left: 4px; top: 9px; width: 8px; height: 6px;
+    border-left: 2px solid #0a246a; border-bottom: 2px solid #0a246a;
+  }
+  /* Mail envelope icon */
+  .xp-ic-mail::before {
+    content: ""; position: absolute; left: 2px; top: 5px; width: 18px; height: 13px;
+    background: linear-gradient(180deg, #ffffff, #dfe8f6); border: 1px solid #2b4c7e; border-radius: 1px;
+    box-sizing: border-box;
+  }
+  .xp-ic-mail::after {
+    content: ""; position: absolute; left: 5px; top: 4px; width: 10px; height: 10px;
+    border-right: 1.5px solid #2b4c7e; border-bottom: 1.5px solid #2b4c7e; transform: rotate(45deg);
+  }
+  /* Document / CV icon */
+  .xp-ic-doc::before {
+    content: ""; position: absolute; left: 4px; top: 2px; width: 14px; height: 18px;
+    background: linear-gradient(180deg, #ffffff, #e6eef8); border: 1px solid #2b4c7e;
+    box-sizing: border-box;
+  }
+  .xp-ic-doc::after {
+    content: ""; position: absolute; left: 7px; top: 7px; width: 8px; height: 2px;
+    background: #245edb; box-shadow: 0 4px 0 #245edb, 0 8px 0 #245edb;
+  }
+  /* Power / Turn Off red button */
+  .xp-ic-power {
+    border-radius: 3px; background: radial-gradient(circle at 30% 25%, #ff8f73, #d93616 65%, #8f1b04);
+    border: 1px solid #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,.35);
+  }
+  .xp-ic-power::before {
+    content: ""; position: absolute; inset: 5px; border: 2px solid #ffffff; border-radius: 50%;
+  }
+  .xp-ic-power::after {
+    content: ""; position: absolute; left: 9px; top: 3px; width: 2px; height: 7px; background: #ffffff;
+  }
+  /* Log Off yellow key button */
+  .xp-ic-logoff {
+    border-radius: 3px; background: radial-gradient(circle at 30% 25%, #ffe680, #e69d12 65%, #9c6304);
+    border: 1px solid #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,.35);
+  }
+  .xp-ic-logoff::before {
+    content: ""; position: absolute; left: 5px; top: 6px; width: 7px; height: 7px;
+    border: 2px solid #ffffff; border-radius: 50%; box-sizing: border-box;
+  }
+  .xp-ic-logoff::after {
+    content: ""; position: absolute; left: 11px; top: 9px; width: 6px; height: 2px;
+    background: #ffffff; box-shadow: 2px 2px 0 #ffffff;
+  }
+  html[data-theme="xp"] .xp-search {
+    min-height: 32px; width: 146px; border: 1px solid #7f9db9; font: 11.5px Tahoma, sans-serif; padding: 4px 6px;
+    background: #ffffff; color: #1b1b1b;
+  }
+  /* IE6 Address bar */
+  html[data-theme="xp"] .xp-address {
+    display: flex; align-items: center; gap: 6px; padding: 3px 6px; position: relative;
+    background: #ece9d8; border-bottom: 1px solid #b7c0cd; font: 12px Tahoma, sans-serif;
+  }
+  html[data-theme="xp"] .xp-addr-label { color: #465770; font-size: 11px; }
+  html[data-theme="xp"] .xp-addr-box {
+    display: flex; align-items: center; flex: 1; min-width: 0; min-height: 30px;
+    background: #ffffff; border: 1px solid #7f9db9; padding: 0 0 0 6px; position: relative;
+  }
+  html[data-theme="xp"] .xp-addr-box input {
+    flex: 1; min-width: 0; min-height: 28px; border: 0; background: transparent;
+    font: 12px Tahoma, sans-serif; color: #1b1b1b; padding: 2px 6px; outline: none;
+  }
+  html[data-theme="xp"] .xp-addr-drop {
+    width: 24px; min-height: 28px; border: 0; border-left: 1px solid #b7c0cd;
+    background: linear-gradient(180deg, #f3f6fb, #cbd9f0); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  html[data-theme="xp"] .xp-addr-drop::after {
+    content: ""; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #0a246a;
+  }
+  html[data-theme="xp"] .xp-addr-hist:not([hidden]) {
+    display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%; z-index: 210;
+    background: #ffffff; border: 1px solid #7f9db9; box-shadow: 2px 2px 5px rgba(0,0,0,.25);
+  }
+  html[data-theme="xp"] .xp-addr-hist button {
+    display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 4px 8px;
+    border: 0; background: transparent; font: 12px Tahoma, sans-serif; color: #1b1b1b; text-align: left; cursor: pointer;
+  }
+  html[data-theme="xp"] .xp-addr-hist button:hover { background: #316ac5; color: #ffffff; }
+  html[data-theme="xp"] .xp-go {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 4px 10px;
+    border: 1px solid #7f9db9; border-radius: 3px; background: linear-gradient(180deg, #ffffff, #ece9d8);
+    font: 12px Tahoma, sans-serif; color: #1b1b1b; cursor: pointer;
+  }
+  html[data-theme="xp"] .xp-go:hover { border-color: #245edb; }
+  html[data-theme="xp"] .xp-go-ico {
+    display: inline-block; width: 16px; height: 16px; border-radius: 3px; position: relative;
+    background: radial-gradient(circle at 30% 30%, #7be36e, #248f1e); border: 1px solid #165e12;
+  }
+  html[data-theme="xp"] .xp-go-ico::after {
+    content: ""; position: absolute; left: 5px; top: 3px;
+    border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid #ffffff;
+  }
+  /* XP Taskbar */
+  html[data-theme="xp"] .xp-taskbar {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+    height: 36px; align-items: center; gap: 8px; padding: 0 6px 0 0;
+    background: linear-gradient(180deg, #3168d5 0%, #4993e6 8%, #245edb 18%, #2258d1 88%, #1941a5 100%);
+    border-top: 1px solid #0a246a; color: #ffffff;
+    font: 12px Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .xp-start {
+    display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 10px;
+    border: 1px solid #175412; border-radius: 0 12px 12px 0;
+    background: linear-gradient(180deg, #7be36e 0%, #3ca933 15%, #2e9326 85%, #1d6917 100%);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.65), 1px 0 3px rgba(0,0,0,.35);
+    color: #ffffff; font: italic 700 13px Tahoma, Verdana, sans-serif;
+    text-shadow: 1px 1px 1px #144910; cursor: pointer;
+  }
+  html[data-theme="xp"] .xp-start:hover { filter: brightness(1.06); }
+  html[data-theme="xp"] .xp-flag {
+    display: inline-block; width: 14px; height: 14px; position: relative;
+    background:
+      linear-gradient(90deg, #f25022 0 46%, transparent 46% 54%, #7fba00 54% 100%) 0 0 / 100% 46% no-repeat,
+      linear-gradient(90deg, #00a4ef 0 46%, transparent 46% 54%, #ffb900 54% 100%) 0 100% / 100% 46% no-repeat;
+    transform: skewX(-8deg); filter: drop-shadow(0 1px 1px rgba(0,0,0,.4));
+  }
+  html[data-theme="xp"] .xp-quick { display: flex; align-items: center; gap: 3px; padding: 0 4px; border-right: 1px solid #18439c; }
+  html[data-theme="xp"] .xp-quick button {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border: 1px solid transparent; background: transparent;
+    border-radius: 3px; cursor: pointer; padding: 0;
+  }
+  html[data-theme="xp"] .xp-quick button:hover {
+    border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.15);
+  }
+  html[data-theme="xp"] .xp-taskbtn:not([hidden]) {
+    display: flex; align-items: center; gap: 6px; max-width: 220px; min-height: 28px; padding: 2px 10px;
+    border: 1px solid #133c94; border-radius: 3px;
+    background: linear-gradient(180deg, #3c7ff2, #1e57c8);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+    color: #ffffff; font: 12px Tahoma, sans-serif; cursor: pointer;
+  }
+  html[data-theme="xp"] .xp-taskbtn-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html[data-theme="xp"] .xp-taskbar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; opacity: .92; }
+  html[data-theme="xp"] .xp-tray {
+    margin-left: auto; display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 10px;
+    background: linear-gradient(180deg, #1690e8 0%, #0f7cd4 15%, #1168bd 85%, #0b4f99 100%);
+    border-left: 1px solid #0a2e6e; box-shadow: inset 1px 1px 0 rgba(255,255,255,.35);
+  }
+  html[data-theme="xp"] .xp-clock { padding: 0; background: transparent; font-size: 11.5px; }
+  html[data-theme="xp"] .xp-shield {
+    width: 14px; height: 16px; position: relative;
+    background: linear-gradient(90deg, #e53935 0 50%, #fdd835 50% 100%);
+    border: 1px solid #ffffff; border-radius: 2px 2px 7px 7px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.35);
+  }
+  /* Two-column Windows XP Start Menu */
   html[data-theme="xp"] .xp-start-menu:not([hidden]) {
-    display: grid; grid-template-columns: 110px 1fr; gap: 0;
-    position: fixed; left: 8px; bottom: 40px; z-index: 180; width: 320px; min-height: 180px;
+    display: grid; grid-template-columns: 28px 1fr 1fr; grid-template-rows: auto 1fr auto;
+    position: fixed; left: 4px; bottom: 36px; z-index: 250; width: 392px; max-width: calc(100vw - 8px);
     background: #ffffff; border: 2px solid #245edb; border-radius: 8px 8px 0 0;
-    box-shadow: 2px 2px 10px rgba(10,36,106,.35); font: 12px Tahoma, Verdana, sans-serif;
+    box-shadow: 3px 3px 14px rgba(10,36,106,.45); font: 12px Tahoma, Verdana, sans-serif; overflow: hidden;
   }
-  html[data-theme="xp"] .xp-start-side { background: linear-gradient(#0058e6, #3a8cf7); color: #ffffff; padding: 12px 8px; font-weight: 700; border-radius: 6px 0 0 0; }
-  html[data-theme="xp"] .xp-start-links { display: flex; flex-direction: column; padding: 6px; }
-  html[data-theme="xp"] .xp-start-links button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 8px; border: 0; background: transparent; font: inherit; color: #1b1b1b; text-align: left; cursor: pointer; }
-  html[data-theme="xp"] .xp-start-links button:hover { background: #316ac5; color: #ffffff; }
+  html[data-theme="xp"] .xp-start-header {
+    grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+    background: linear-gradient(180deg, #1b65de 0%, #245edb 50%, #1546b3 100%);
+    color: #ffffff; font: 700 14px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a;
+    border-bottom: 2px solid #f28c28; box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  html[data-theme="xp"] .xp-start-avatar {
+    width: 36px; height: 36px; border-radius: 4px; border: 2px solid #ffffff;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0 22%, transparent 23%),
+                radial-gradient(circle at 50% 95%, #ffffff 0 38%, transparent 39%),
+                linear-gradient(135deg, #56a3ff, #1248ad);
+    box-shadow: 0 1px 3px rgba(0,0,0,.35); flex: 0 0 36px;
+  }
+  html[data-theme="xp"] .xp-start-side {
+    background: linear-gradient(180deg, #1649b5 0%, #245edb 50%, #3a8cf7 100%);
+    color: #ffffff; display: flex; align-items: flex-end; justify-content: center; padding: 10px 2px;
+    font: 700 13px Tahoma, Verdana, sans-serif; letter-spacing: .04em;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+  }
+  html[data-theme="xp"] .xp-start-side span { font-weight: 400; opacity: .9; margin-top: 4px; }
+  html[data-theme="xp"] .xp-start-col-left {
+    display: flex; flex-direction: column; padding: 6px 4px; background: #ffffff;
+    border-right: 1px solid #95bdee;
+  }
+  html[data-theme="xp"] .xp-start-col-right {
+    display: flex; flex-direction: column; padding: 6px 4px; background: #d3e5fa;
+  }
+  html[data-theme="xp"] .xp-start-col-left button,
+  html[data-theme="xp"] .xp-start-col-right button {
+    display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px;
+    border: 0; border-radius: 3px; background: transparent; font: 12px Tahoma, Verdana, sans-serif;
+    color: #1b1b1b; text-align: left; cursor: pointer;
+  }
+  html[data-theme="xp"] .xp-start-col-right button { color: #0a246a; font-weight: 600; }
+  html[data-theme="xp"] .xp-start-col-left button strong { display: block; font-weight: 700; color: inherit; }
+  html[data-theme="xp"] .xp-start-col-left button small { display: block; font-size: 10.5px; color: #5b6470; }
+  html[data-theme="xp"] .xp-start-col-left button:hover small { color: #dce6f7; }
+  html[data-theme="xp"] .xp-start-col-left button:hover,
+  html[data-theme="xp"] .xp-start-col-right button:hover {
+    background: #316ac5; color: #ffffff;
+  }
+  html[data-theme="xp"] .xp-start-sep {
+    height: 1px; margin: 4px 8px; background: linear-gradient(90deg, transparent, #b7c0cd, transparent);
+  }
+  html[data-theme="xp"] .xp-start-footer {
+    grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 5px 10px;
+    background: linear-gradient(180deg, #3b7ae4 0%, #245edb 50%, #1744a8 100%);
+    border-top: 1px solid #0a246a; color: #ffffff;
+  }
+  html[data-theme="xp"] .xp-start-note { font-size: 10.5px; opacity: .88; }
+  html[data-theme="xp"] .xp-start-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  html[data-theme="xp"] .xp-start-actions button {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 8px;
+    border: 1px solid transparent; border-radius: 3px; background: transparent;
+    color: #ffffff; font: 11.5px Tahoma, Verdana, sans-serif; cursor: pointer;
+  }
+  html[data-theme="xp"] .xp-start-actions button:hover {
+    background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.4);
+  }
 
   * { box-sizing: border-box; }
   body {
@@ -491,34 +835,98 @@
   <main id="main-content" tabindex="-1">
     <div class="win">
       <div class="bar">
-        <span class="xp-window-icon" aria-hidden="true"></span>
+        <span class="xp-window-icon xp-ie-icon" aria-hidden="true"></span>
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-        <span class="title">alexandre@tostivint:~ % curl alexandre.tostivint.bzh</span>
+        <span class="title"><span class="title-default">alexandre@tostivint:~ % curl alexandre.tostivint.bzh</span><span class="title-xp">alexandre.tostivint.bzh - Microsoft Internet Explorer</span></span>
         <span class="xp-controls" role="group" aria-label="Window controls" data-en="Window controls" data-fr="Contrôles de la fenêtre">
           <button type="button" class="xp-min" data-window="min" aria-label="Minimize" title="Minimize" data-en="Minimize" data-fr="Réduire"></button>
           <button type="button" class="xp-max" data-window="max" aria-label="Maximize" aria-pressed="false" title="Maximize" data-en="Maximize" data-fr="Agrandir"></button>
           <button type="button" class="xp-close" data-window="close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"></button>
         </span>
       </div>
-      <div class="xp-menubar" role="group" aria-label="Menu bar" data-en="Menu bar" data-fr="Barre de menus">
-        <button type="button" data-action="file" data-en="File" data-fr="Fichier">File</button>
-        <button type="button" data-action="edit" data-en="Edit" data-fr="Édition">Edit</button>
-        <button type="button" data-action="view" data-en="View" data-fr="Affichage">View</button>
-        <button type="button" data-action="favorites" data-en="Favorites" data-fr="Favoris">Favorites</button>
-        <button type="button" data-action="tools" data-en="Tools" data-fr="Outils">Tools</button>
-        <button type="button" data-action="help" data-en="Help" data-fr="Aide">Help</button>
+      <div class="xp-menubar" role="menubar" aria-label="Menu bar" data-en="Menu bar" data-fr="Barre de menus">
+        <div class="xp-mbar-item">
+          <button type="button" class="xp-mbar-btn" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="file" data-en="File" data-fr="Fichier">File</button>
+          <div class="xp-dropdown" role="menu" data-dropdown="file" hidden>
+            <button type="button" role="menuitem" data-maction="open-md"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Open /index.md" data-fr="Ouvrir /index.md">Open /index.md</span></button>
+            <button type="button" role="menuitem" data-maction="copy-url"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Copy URL" data-fr="Copier l'URL">Copy URL</span></button>
+            <div class="xp-dd-sep" role="separator"></div>
+            <button type="button" role="menuitem" data-maction="close-win"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Close window" data-fr="Fermer la fenêtre">Close window</span></button>
+          </div>
+        </div>
+        <div class="xp-mbar-item">
+          <button type="button" class="xp-mbar-btn" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="edit" data-en="Edit" data-fr="Édition">Edit</button>
+          <div class="xp-dropdown" role="menu" data-dropdown="edit" hidden>
+            <button type="button" role="menuitem" data-maction="copy-sel"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Copy" data-fr="Copier">Copy</span></button>
+            <button type="button" role="menuitem" data-maction="select-all"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Select All" data-fr="Tout sélectionner">Select All</span></button>
+            <div class="xp-dd-sep" role="separator"></div>
+            <button type="button" role="menuitem" data-maction="find-page"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Find on this page" data-fr="Rechercher dans la page">Find on this page</span></button>
+          </div>
+        </div>
+        <div class="xp-mbar-item">
+          <button type="button" class="xp-mbar-btn" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="view" data-en="View" data-fr="Affichage">View</button>
+          <div class="xp-dropdown" role="menu" data-dropdown="view" hidden>
+            <button type="button" role="menuitem" data-maction="toggle-projects"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Show / hide Projects" data-fr="Afficher / masquer Projets">Show / hide Projects</span></button>
+            <button type="button" role="menuitem" data-maction="refresh-page"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Refresh" data-fr="Actualiser">Refresh</span></button>
+            <button type="button" role="menuitem" data-maction="maximize-win"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Maximize window" data-fr="Agrandir">Maximize window</span></button>
+          </div>
+        </div>
+        <div class="xp-mbar-item">
+          <button type="button" class="xp-mbar-btn" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="favorites" data-en="Favorites" data-fr="Favoris">Favorites</button>
+          <div class="xp-dropdown" role="menu" data-dropdown="favorites" hidden>
+            <button type="button" role="menuitem" data-nav="about"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="About me" data-fr="À propos">About me</span></button>
+            <button type="button" role="menuitem" data-nav="missions"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Missions" data-fr="Missions">Missions</span></button>
+            <button type="button" role="menuitem" data-nav="work"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Selected work" data-fr="Projets sélectionnés">Selected work</span></button>
+            <button type="button" role="menuitem" data-nav="projects"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Open source" data-fr="Open source">Open source</span></button>
+            <button type="button" role="menuitem" data-nav="skills"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Skills" data-fr="Compétences">Skills</span></button>
+          </div>
+        </div>
+        <div class="xp-mbar-item">
+          <button type="button" class="xp-mbar-btn" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="tools" data-en="Tools" data-fr="Outils">Tools</button>
+          <div class="xp-dropdown" role="menu" data-dropdown="tools" hidden>
+            <button type="button" role="menuitem" data-maction="theme-default"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Theme: Default" data-fr="Thème : Par défaut">Theme: Default</span></button>
+            <button type="button" role="menuitem" data-maction="theme-dark"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Theme: Dark" data-fr="Thème : Sombre">Theme: Dark</span></button>
+            <button type="button" role="menuitem" data-maction="theme-light"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Theme: Light" data-fr="Thème : Clair">Theme: Light</span></button>
+            <div class="xp-dd-sep" role="separator"></div>
+            <button type="button" role="menuitem" data-maction="toggle-lang"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Switch language (FR / EN)" data-fr="Changer de langue (FR / EN)">Switch language (FR / EN)</span></button>
+          </div>
+        </div>
+        <div class="xp-mbar-item">
+          <button type="button" class="xp-mbar-btn" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="help" data-en="Help" data-fr="Aide">Help</button>
+          <div class="xp-dropdown" role="menu" data-dropdown="help" hidden>
+            <button type="button" role="menuitem" data-nav="about"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="About Alexandre Tostivint" data-fr="À propos d'Alexandre Tostivint">About Alexandre Tostivint</span></button>
+            <button type="button" role="menuitem" data-nav="contact"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Contact" data-fr="Contact">Contact</span></button>
+            <button type="button" role="menuitem" data-nav="agents"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Agent rules" data-fr="Règles pour agents">Agent rules</span></button>
+          </div>
+        </div>
+        <span class="xp-mbar-logo" aria-hidden="true"><span class="xp-flag"></span></span>
       </div>
       <div class="xp-toolbar" role="group" aria-label="Toolbar" data-en="Toolbar" data-fr="Barre d'outils">
-        <button type="button" data-tool="back"><span class="xp-glyph" aria-hidden="true"></span><span data-en="Back" data-fr="Retour">Back</span></button>
-        <button type="button" data-tool="forward"><span class="xp-glyph" aria-hidden="true"></span><span data-en="Forward" data-fr="Avant">Forward</span></button>
-        <button type="button" data-tool="search"><span class="xp-glyph" aria-hidden="true"></span><span data-en="Search" data-fr="Rechercher">Search</span></button>
-        <button type="button" data-tool="folders"><span class="xp-glyph" aria-hidden="true"></span><span data-en="Folders" data-fr="Dossiers">Folders</span></button>
+        <button type="button" data-tool="back" aria-disabled="true"><span class="xp-ic xp-ic-back" aria-hidden="true"></span><span data-en="Back" data-fr="Retour">Back</span></button>
+        <button type="button" data-tool="forward" aria-disabled="true"><span class="xp-ic xp-ic-fwd" aria-hidden="true"></span><span data-en="Forward" data-fr="Avant">Forward</span></button>
+        <button type="button" data-tool="refresh"><span class="xp-ic xp-ic-refresh" aria-hidden="true"></span><span data-en="Refresh" data-fr="Actualiser">Refresh</span></button>
+        <button type="button" data-tool="home"><span class="xp-ic xp-ic-home" aria-hidden="true"></span><span data-en="Home" data-fr="Accueil">Home</span></button>
+        <span class="xp-tb-sep" aria-hidden="true"></span>
+        <button type="button" data-tool="search"><span class="xp-ic xp-ic-search" aria-hidden="true"></span><span data-en="Search" data-fr="Rechercher">Search</span></button>
+        <button type="button" data-tool="favorites"><span class="xp-ic xp-ic-star" aria-hidden="true"></span><span data-en="Favorites" data-fr="Favoris">Favorites</span></button>
+        <button type="button" data-tool="folders"><span class="xp-ic xp-ic-folder" aria-hidden="true"></span><span data-en="Folders" data-fr="Dossiers">Folders</span></button>
         <input class="xp-search" id="xp-search" type="search" placeholder="Find in page" aria-label="Find in page" data-en="Find in page" data-fr="Rechercher dans la page" />
       </div>
       <div class="xp-address">
-        <span class="xp-glyph" aria-hidden="true"></span>
-        <input type="text" value="Alexandre Tostivint" readonly aria-label="Address" />
-        <button type="button" class="xp-go" data-en="Go" data-fr="Go">Go</button>
+        <span class="xp-addr-label" data-en="Address" data-fr="Adresse">Address</span>
+        <div class="xp-addr-box">
+          <span class="xp-ie-icon" aria-hidden="true"></span>
+          <input type="text" id="xp-address-input" value="https://alexandre.tostivint.bzh/" readonly aria-label="Address" />
+          <button type="button" class="xp-addr-drop" id="xp-addr-drop" aria-haspopup="menu" aria-expanded="false" aria-label="Address history" data-en="Address history" data-fr="Historique d'adresses"></button>
+          <div class="xp-addr-hist" id="xp-addr-hist" role="menu" hidden>
+            <button type="button" role="menuitem" data-nav="top"><span class="xp-ie-icon" aria-hidden="true"></span><span>https://alexandre.tostivint.bzh/</span></button>
+            <button type="button" role="menuitem" data-nav="about"><span class="xp-ie-icon" aria-hidden="true"></span><span>https://alexandre.tostivint.bzh/#about-me</span></button>
+            <button type="button" role="menuitem" data-nav="projects"><span class="xp-ie-icon" aria-hidden="true"></span><span>https://alexandre.tostivint.bzh/#open-source-projects</span></button>
+            <button type="button" role="menuitem" data-nav="skills"><span class="xp-ie-icon" aria-hidden="true"></span><span>https://alexandre.tostivint.bzh/#skills</span></button>
+            <button type="button" role="menuitem" data-nav="contact"><span class="xp-ie-icon" aria-hidden="true"></span><span>https://alexandre.tostivint.bzh/#contact</span></button>
+          </div>
+        </div>
+        <button type="button" class="xp-go"><span class="xp-go-ico" aria-hidden="true"></span><span data-en="Go" data-fr="Go">Go</span></button>
       </div>
       <div class="lang" lang="en" id="lang-en">
        <div class="body">
@@ -1020,26 +1428,84 @@ handshake_agent=machine-signal
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="light"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Light" data-fr="Clair">Light</span></button>
 </div>
 <div class="xp-taskbar">
-  <button type="button" class="xp-start" id="xp-start" aria-label="start"><span class="xp-flag" aria-hidden="true"></span><span data-en="start" data-fr="démarrer">démarrer</span></button>
-  <button type="button" class="xp-taskbtn" id="xp-task-min" hidden aria-label="Restore window" data-en="Restore window" data-fr="Restaurer la fenêtre"><span class="xp-glyph" aria-hidden="true"></span><span class="xp-taskbtn-label"></span></button>
-  <button type="button" class="xp-taskbtn" id="xp-task-close" hidden aria-label="Restore window" data-en="Restore window" data-fr="Restaurer la fenêtre"><span class="xp-glyph" aria-hidden="true"></span><span class="xp-taskbtn-label"></span></button>
+  <button type="button" class="xp-start" id="xp-start" aria-haspopup="menu" aria-expanded="false" aria-label="start"><span class="xp-flag" aria-hidden="true"></span><span data-en="start" data-fr="démarrer">démarrer</span></button>
   <span class="xp-quick" role="group" aria-label="Quick launch" data-en="Quick launch" data-fr="Lancement rapide">
-    <button type="button" data-nav="projects" aria-label="Projects" data-en="Projects" data-fr="Projets"><span class="xp-q-folder" aria-hidden="true"></span></button>
-    <button type="button" data-nav="contact" aria-label="Contact" data-en="Contact" data-fr="Contact"><span class="xp-q-mail" aria-hidden="true"></span></button>
+    <button type="button" data-nav="top" aria-label="Internet Explorer" title="Internet Explorer"><span class="xp-ie-icon" aria-hidden="true"></span></button>
+    <button type="button" data-nav="projects" aria-label="Projects" title="Projects" data-en="Projects" data-fr="Projets"><span class="xp-ic xp-ic-folder" aria-hidden="true"></span></button>
+    <button type="button" data-nav="contact" aria-label="Contact" title="Contact" data-en="Contact" data-fr="Contact"><span class="xp-ic xp-ic-mail" aria-hidden="true"></span></button>
   </span>
-  <span class="xp-taskbar-name">Alexandre Tostivint</span>
+  <button type="button" class="xp-taskbtn" id="xp-task-min" hidden aria-label="Restore window" data-en="Restore window" data-fr="Restaurer la fenêtre"><span class="xp-ie-icon" aria-hidden="true"></span><span class="xp-taskbtn-label"></span></button>
+  <button type="button" class="xp-taskbtn" id="xp-task-close" hidden aria-label="Restore window" data-en="Restore window" data-fr="Restaurer la fenêtre"><span class="xp-ie-icon" aria-hidden="true"></span><span class="xp-taskbtn-label"></span></button>
+  <span class="xp-taskbar-name">alexandre.tostivint.bzh - Microsoft Internet Explorer</span>
   <span class="xp-tray" role="group" aria-label="System tray" data-en="System tray" data-fr="Plateau système">
     <span class="xp-shield" aria-hidden="true"></span>
     <time class="xp-clock" id="xp-clock"></time>
   </span>
 </div>
 <div class="xp-start-menu" id="xp-start-menu" role="menu" aria-label="Start menu" data-en="Start menu" data-fr="Menu Démarrer" hidden>
-  <div class="xp-start-side">Windows XP</div>
-  <div class="xp-start-links">
-    <button type="button" role="menuitem" data-nav="about" data-en="About" data-fr="À propos">About</button>
-    <button type="button" role="menuitem" data-nav="projects" data-en="Projects" data-fr="Projets">Projects</button>
-    <button type="button" role="menuitem" data-nav="skills" data-en="Skills" data-fr="Compétences">Skills</button>
-    <button type="button" role="menuitem" data-nav="contact" data-en="Contact" data-fr="Contact">Contact</button>
+  <div class="xp-start-header">
+    <span class="xp-start-avatar" aria-hidden="true"></span>
+    <span>Alexandre Tostivint</span>
+  </div>
+  <div class="xp-start-side">Windows<span>XP</span></div>
+  <div class="xp-start-col-left">
+    <button type="button" role="menuitem" data-nav="about">
+      <span class="xp-ie-icon" aria-hidden="true"></span>
+      <span><strong data-en="Internet" data-fr="Internet">Internet</strong><small>Internet Explorer</small></span>
+    </button>
+    <button type="button" role="menuitem" data-nav="contact">
+      <span class="xp-ic xp-ic-mail" aria-hidden="true"></span>
+      <span><strong data-en="E-mail" data-fr="Courrier électronique">E-mail</strong><small>alexandre@tostivint.bzh</small></span>
+    </button>
+    <div class="xp-start-sep" role="separator"></div>
+    <button type="button" role="menuitem" data-nav="work">
+      <span class="xp-ic xp-ic-folder" aria-hidden="true"></span>
+      <span data-en="Selected work" data-fr="Projets sélectionnés">Selected work</span>
+    </button>
+    <button type="button" role="menuitem" data-nav="projects">
+      <span class="xp-ic xp-ic-star" aria-hidden="true"></span>
+      <span data-en="Open-source projects" data-fr="Projets open source">Open-source projects</span>
+    </button>
+    <button type="button" role="menuitem" data-nav="skills">
+      <span class="xp-ic xp-ic-doc" aria-hidden="true"></span>
+      <span data-en="Skills &amp; cloud" data-fr="Compétences &amp; cloud">Skills &amp; cloud</span>
+    </button>
+  </div>
+  <div class="xp-start-col-right">
+    <button type="button" role="menuitem" data-nav="missions">
+      <span class="xp-ic xp-ic-folder" aria-hidden="true"></span>
+      <span data-en="My Missions" data-fr="Mes missions">My Missions</span>
+    </button>
+    <button type="button" role="menuitem" data-nav="certifications">
+      <span class="xp-ic xp-ic-doc" aria-hidden="true"></span>
+      <span data-en="Certifications" data-fr="Certifications">Certifications</span>
+    </button>
+    <button type="button" role="menuitem" data-nav="career">
+      <span class="xp-ic xp-ic-folder" aria-hidden="true"></span>
+      <span data-en="Career &amp; Fit" data-fr="Carrière &amp; adéquation">Career &amp; Fit</span>
+    </button>
+    <div class="xp-start-sep" role="separator"></div>
+    <button type="button" role="menuitem" data-start-action="search">
+      <span class="xp-ic xp-ic-search" aria-hidden="true"></span>
+      <span data-en="Search" data-fr="Rechercher">Search</span>
+    </button>
+    <button type="button" role="menuitem" data-start-action="run">
+      <span class="xp-ic xp-ic-run" aria-hidden="true"></span>
+      <span data-en="Run /index.md" data-fr="Exécuter /index.md">Run /index.md</span>
+    </button>
+  </div>
+  <div class="xp-start-footer">
+    <span class="xp-start-note">alexandre.tostivint.bzh</span>
+    <div class="xp-start-actions">
+      <button type="button" role="menuitem" data-start-action="logoff">
+        <span class="xp-ic xp-ic-logoff" aria-hidden="true"></span>
+        <span data-en="Exit XP" data-fr="Quitter XP">Exit XP</span>
+      </button>
+      <button type="button" role="menuitem" data-start-action="shutdown">
+        <span class="xp-ic xp-ic-power" aria-hidden="true"></span>
+        <span data-en="Turn Off" data-fr="Arrêter">Turn Off</span>
+      </button>
+    </div>
   </div>
 </div>
 <script>
@@ -1056,8 +1522,17 @@ handshake_agent=machine-signal
   const setLabels = lang => labelled.forEach(el => {
     const value = el.dataset[lang];
     if (value === undefined) return;
-    if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', value);
-    else el.textContent = value;
+    if (el.tagName === 'INPUT') {
+      el.setAttribute('placeholder', value);
+      if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', value);
+    } else if (el.hasAttribute('aria-label') && (!el.children.length || el.textContent.trim() === '')) {
+      el.setAttribute('aria-label', value);
+      if (!el.children.length && el.textContent.trim() !== '') el.textContent = value;
+    } else if (el.hasAttribute('aria-label')) {
+      el.setAttribute('aria-label', value);
+    } else {
+      el.textContent = value;
+    }
   });
   const syncUrl = lang => {
     const u = new URL(location.href);
@@ -1176,14 +1651,12 @@ handshake_agent=machine-signal
     e.preventDefault();
     if (menu.contains(e.target) || submenu.contains(e.target)) return;
     closeAll();
+    closeMenuBar();
+    closeStart();
+    closeAddrHist();
     place(menu, e.clientX, e.clientY);
     items[0].focus();
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
-  document.addEventListener('click', e => {
-    if (!menu.contains(e.target) && !submenu.contains(e.target)) closeAll();
-  });
-  window.addEventListener('blur', closeAll);
   const cycle = (list, e) => {
     if (['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].indexOf(e.key) < 0) return;
     e.preventDefault();
@@ -1213,91 +1686,375 @@ handshake_agent=machine-signal
   themeParent.addEventListener('click', openSubmenu);
   menu.addEventListener('focusin', e => { if (e.target === themeParent) openSubmenu(); });
   options.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeValue, true)));
+
+  const win = document.querySelector('.win');
+  const winTitle = 'alexandre.tostivint.bzh - Microsoft Internet Explorer';
+  const taskMin = document.getElementById('xp-task-min');
+  const taskClose = document.getElementById('xp-task-close');
+  [taskMin, taskClose].forEach(b => { b.querySelector('.xp-taskbtn-label').textContent = winTitle; });
+
+  const restoreWin = () => {
+    win.classList.remove('is-minimized', 'is-closed');
+    taskMin.hidden = true;
+    taskClose.hidden = true;
+  };
+
+  /* Internal section history stack for IE6 Back/Forward + Address bar */
+  const backBtn = document.querySelector('[data-tool="back"]');
+  const fwdBtn = document.querySelector('[data-tool="forward"]');
+  const addrInput = document.getElementById('xp-address-input');
+  const histStack = [location.hash || '#alexandre-tostivint'];
+  let histIdx = 0;
+  let internalNav = false;
+
+  const updateAddrAndButtons = hash => {
+    const clean = (!hash || hash === '#alexandre-tostivint' || hash === '#alexandre-tostivint-fr') ? '' : hash;
+    if (addrInput) addrInput.value = 'https://alexandre.tostivint.bzh/' + clean;
+    if (backBtn) {
+      if (histIdx > 0) backBtn.removeAttribute('aria-disabled');
+      else backBtn.setAttribute('aria-disabled', 'true');
+    }
+    if (fwdBtn) {
+      if (histIdx < histStack.length - 1) fwdBtn.removeAttribute('aria-disabled');
+      else fwdBtn.setAttribute('aria-disabled', 'true');
+    }
+  };
+  updateAddrAndButtons(histStack[0]);
+
+  const navigateToHash = (hash, push = true) => {
+    if (!hash) return;
+    restoreWin();
+    if (hash.startsWith('#appendix-rules-for-agents')) {
+      const box = document.getElementById(hash.slice(1));
+      if (box) box.open = true;
+    }
+    if (push && histStack[histIdx] !== hash) {
+      histStack.splice(histIdx + 1);
+      histStack.push(hash);
+      histIdx = histStack.length - 1;
+    }
+    internalNav = true;
+    location.hash = hash;
+    const target = document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView({ block: 'start' });
+    updateAddrAndButtons(hash);
+    setTimeout(() => { internalNav = false; }, 40);
+  };
+
+  window.addEventListener('hashchange', () => {
+    if (internalNav) return;
+    const h = location.hash || '#alexandre-tostivint';
+    if (histStack[histIdx] !== h) {
+      histStack.splice(histIdx + 1);
+      histStack.push(h);
+      histIdx = histStack.length - 1;
+    }
+    updateAddrAndButtons(h);
+  });
+
+  document.querySelectorAll('.rail nav a').forEach(a => a.addEventListener('click', e => {
+    const h = a.getAttribute('href');
+    if (h && h.startsWith('#')) {
+      e.preventDefault();
+      navigateToHash(h, true);
+    }
+  }));
+
+  if (backBtn) backBtn.addEventListener('click', () => {
+    if (histIdx <= 0) return;
+    histIdx -= 1;
+    navigateToHash(histStack[histIdx], false);
+  });
+  if (fwdBtn) fwdBtn.addEventListener('click', () => {
+    if (histIdx >= histStack.length - 1) return;
+    histIdx += 1;
+    navigateToHash(histStack[histIdx], false);
+  });
+
+  const navTargets = () => {
+    const fr = document.documentElement.lang === 'fr';
+    return {
+      top: fr ? '#alexandre-tostivint-fr' : '#alexandre-tostivint',
+      about: fr ? '#about-me-fr' : '#about-me',
+      missions: fr ? '#missions-fr' : '#missions',
+      work: fr ? '#selected-work-fr' : '#selected-work',
+      projects: fr ? '#open-source-projects-fr' : '#open-source-projects',
+      skills: fr ? '#skills-fr' : '#skills',
+      certifications: fr ? '#certifications-fr' : '#certifications',
+      career: fr ? '#career-fr' : '#career',
+      contact: fr ? '#contact-fr' : '#contact',
+      agents: fr ? '#appendix-rules-for-agents-fr' : '#appendix-rules-for-agents'
+    };
+  };
+
+  /* IE6 Menu Bar dropdowns (File, Edit, View, Favorites, Tools, Help) */
+  const mbarBtns = [...document.querySelectorAll('.xp-mbar-btn')];
+  const dropdowns = [...document.querySelectorAll('.xp-dropdown')];
+  let openMenuName = null;
+
+  const closeMenuBar = () => {
+    openMenuName = null;
+    mbarBtns.forEach(b => b.setAttribute('aria-expanded', 'false'));
+    dropdowns.forEach(d => { d.hidden = true; });
+  };
+
+  const openMenuDropdown = (name, focusFirst = false) => {
+    openMenuName = name;
+    mbarBtns.forEach(b => b.setAttribute('aria-expanded', String(b.dataset.menu === name)));
+    dropdowns.forEach(d => {
+      const match = d.dataset.dropdown === name;
+      d.hidden = !match;
+      if (match && focusFirst) {
+        const first = d.querySelector('button');
+        if (first) first.focus();
+      }
+    });
+  };
+
+  mbarBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      closeAll();
+      closeStart();
+      closeAddrHist();
+      const name = btn.dataset.menu;
+      if (openMenuName === name) closeMenuBar();
+      else openMenuDropdown(name, false);
+    });
+    btn.addEventListener('mouseenter', () => {
+      if (openMenuName && openMenuName !== btn.dataset.menu) {
+        openMenuDropdown(btn.dataset.menu, false);
+      }
+    });
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openMenuDropdown(btn.dataset.menu, true);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = mbarBtns[(idx + 1) % mbarBtns.length];
+        next.focus();
+        if (openMenuName) openMenuDropdown(next.dataset.menu, false);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = mbarBtns[(idx - 1 + mbarBtns.length) % mbarBtns.length];
+        prev.focus();
+        if (openMenuName) openMenuDropdown(prev.dataset.menu, false);
+      }
+    });
+  });
+
+  dropdowns.forEach(dd => {
+    dd.addEventListener('keydown', e => {
+      const dbtns = [...dd.querySelectorAll('button')];
+      const cur = dbtns.indexOf(document.activeElement);
+      const mIdx = mbarBtns.findIndex(b => b.dataset.menu === dd.dataset.dropdown);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        dbtns[(cur + 1) % dbtns.length].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        dbtns[(cur - 1 + dbtns.length) % dbtns.length].focus();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = mbarBtns[(mIdx + 1) % mbarBtns.length];
+        openMenuDropdown(next.dataset.menu, true);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = mbarBtns[(mIdx - 1 + mbarBtns.length) % mbarBtns.length];
+        openMenuDropdown(prev.dataset.menu, true);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        const parentBtn = mbarBtns[mIdx];
+        closeMenuBar();
+        if (parentBtn) parentBtn.focus();
+      }
+    });
+  });
+
+  const copyUrl = () => { try { navigator.clipboard.writeText(location.href).catch(() => {}); } catch (e) {} };
+  const toggleProjects = () => {
+    const box = document.querySelector('#lang-' + (document.documentElement.lang === 'fr' ? 'fr' : 'en') + ' details.projects-details');
+    if (box) {
+      box.open = !box.open;
+      if (box.open) box.scrollIntoView({ block: 'nearest' });
+    }
+  };
+  const find = document.getElementById('xp-search');
+
+  const menuActions = {
+    'open-md': () => { location.href = '/index.md'; },
+    'copy-url': () => copyUrl(),
+    'close-win': () => {
+      win.classList.add('is-closed');
+      taskClose.hidden = false;
+      taskClose.focus();
+    },
+    'copy-sel': () => {
+      const sel = window.getSelection ? String(window.getSelection()) : '';
+      try { navigator.clipboard.writeText(sel || location.href).catch(() => {}); } catch (e) {}
+    },
+    'select-all': () => {
+      const body = document.querySelector('#lang-' + (document.documentElement.lang === 'fr' ? 'fr' : 'en') + ' .body');
+      if (body && window.getSelection) {
+        const range = document.createRange();
+        range.selectNodeContents(body);
+        const s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(range);
+      }
+    },
+    'find-page': () => { if (find) { find.focus(); find.select(); } },
+    'toggle-projects': () => toggleProjects(),
+    'refresh-page': () => navigateToHash(histStack[histIdx] || navTargets().top, false),
+    'maximize-win': () => {
+      const maxBtn = document.querySelector('[data-window="max"]');
+      const on = win.classList.toggle('is-maximized');
+      if (maxBtn) maxBtn.setAttribute('aria-pressed', String(on));
+    },
+    'theme-default': () => applyTheme('default', true),
+    'theme-dark': () => applyTheme('dark', true),
+    'theme-light': () => applyTheme('light', true),
+    'toggle-lang': () => {
+      const next = document.documentElement.lang === 'fr' ? 'en' : 'fr';
+      const btn = document.querySelector('.lang-switch button[data-lang="' + next + '"]');
+      if (btn) btn.click();
+    }
+  };
+
+  document.querySelectorAll('[data-maction]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    closeMenuBar();
+    const fn = menuActions[b.dataset.maction];
+    if (fn) fn();
+  }));
+
   const actions = {
     open: () => { location.href = '/index.md'; },
     'open-with': () => { location.href = 'https://github.com/atostivint/agent-profile'; },
-    copy: () => { try { navigator.clipboard.writeText(location.href).catch(() => {}); } catch (e) {} },
+    copy: () => copyUrl(),
     quick: () => {
       const box = document.querySelector('#lang-' + (document.documentElement.lang === 'fr' ? 'fr' : 'en') + ' details.projects-details');
       if (box) { box.open = true; box.scrollIntoView({ block: 'center' }); }
     },
-    refresh: () => { location.reload(); },
-    properties: () => { location.hash = document.documentElement.lang === 'fr' ? '#about-me-fr' : '#about-me'; }
+    refresh: () => navigateToHash(histStack[histIdx] || navTargets().top, false),
+    properties: () => navigateToHash(navTargets().about, true)
   };
   menu.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
     closeAll();
     actions[b.dataset.action]();
   }));
+
+  /* Start menu & Address history */
   const startMenu = document.getElementById('xp-start-menu');
-  const closeStart = () => { startMenu.hidden = true; };
-  document.getElementById('xp-start').addEventListener('click', e => {
+  const startBtn = document.getElementById('xp-start');
+  const closeStart = () => {
+    startMenu.hidden = true;
+    startBtn.setAttribute('aria-expanded', 'false');
+  };
+  startBtn.addEventListener('click', e => {
     e.stopPropagation();
-    startMenu.hidden = !startMenu.hidden;
+    closeAll();
+    closeMenuBar();
+    closeAddrHist();
+    const open = startMenu.hidden;
+    startMenu.hidden = !open;
+    startBtn.setAttribute('aria-expanded', String(open));
   });
-  document.addEventListener('click', e => {
-    if (!startMenu.contains(e.target) && e.target.id !== 'xp-start') closeStart();
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStart(); });
-  const navTargets = () => {
-    const fr = document.documentElement.lang === 'fr';
-    return { about: fr ? '#about-me-fr' : '#about-me',
-             projects: fr ? '#open-source-projects-fr' : '#open-source-projects',
-             skills: fr ? '#skills-fr' : '#skills',
-             contact: fr ? '#contact-fr' : '#contact' };
+
+  const addrDrop = document.getElementById('xp-addr-drop');
+  const addrHist = document.getElementById('xp-addr-hist');
+  const closeAddrHist = () => {
+    if (!addrHist) return;
+    addrHist.hidden = true;
+    if (addrDrop) addrDrop.setAttribute('aria-expanded', 'false');
   };
-  document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => {
-    closeStart();
-    location.hash = navTargets()[b.dataset.nav];
-  }));
-  const copyUrl = () => { try { navigator.clipboard.writeText(location.href).catch(() => {}); } catch (e) {} };
-  document.querySelectorAll('.xp-menubar button[data-action]').forEach(b => b.addEventListener('click', e => {
-    const a = b.dataset.action;
-    if (a === 'file') location.href = '/index.md';
-    else if (a === 'edit') copyUrl();
-    else if (a === 'view') {
-      const box = document.querySelector('#lang-' + (document.documentElement.lang === 'fr' ? 'fr' : 'en') + ' details.projects-details');
-      if (box) box.open = !box.open;
-    } else if (a === 'favorites') location.hash = navTargets().projects;
-    else if (a === 'tools') {
+  if (addrDrop && addrHist) {
+    addrDrop.addEventListener('click', e => {
       e.stopPropagation();
-      document.dispatchEvent(new MouseEvent('contextmenu', { clientX: Math.round(innerWidth / 2), clientY: 140, bubbles: true, cancelable: true }));
-    }
-    else if (a === 'help') location.hash = navTargets().contact;
-  }));
-  const back = document.querySelector('[data-tool=back]');
-  const forward = document.querySelector('[data-tool=forward]');
-  const updateHistoryButtons = () => {
-    const none = history.length <= 1;
-    [back, forward].forEach(b => {
-      if (!b) return;
-      if (none) { b.setAttribute('aria-disabled', 'true'); b.title = 'Unavailable'; }
-      else { b.removeAttribute('aria-disabled'); b.removeAttribute('title'); }
+      closeAll();
+      closeMenuBar();
+      closeStart();
+      const open = addrHist.hidden;
+      addrHist.hidden = !open;
+      addrDrop.setAttribute('aria-expanded', String(open));
     });
-  };
-  updateHistoryButtons();
-  if (back) back.addEventListener('click', () => {
-    if (back.getAttribute('aria-disabled') === 'true') return;
-    history.back();
+  }
+
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target) && !submenu.contains(e.target)) closeAll();
+    if (!startMenu.contains(e.target) && !startBtn.contains(e.target)) closeStart();
+    if (!e.target.closest('.xp-mbar-item')) closeMenuBar();
+    if (!e.target.closest('.xp-addr-box')) closeAddrHist();
   });
-  if (forward) forward.addEventListener('click', () => {
-    if (forward.getAttribute('aria-disabled') === 'true') return;
-    history.forward();
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeAll();
+      closeStart();
+      closeMenuBar();
+      closeAddrHist();
+    }
   });
-  const search = document.querySelector('[data-tool=search]');
-  const find = document.getElementById('xp-search');
-  if (search) search.addEventListener('click', () => find.focus());
+  window.addEventListener('blur', () => {
+    closeAll();
+    closeMenuBar();
+    closeAddrHist();
+  });
+
+  document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    closeStart();
+    closeMenuBar();
+    closeAddrHist();
+    const target = navTargets()[b.dataset.nav];
+    if (target) navigateToHash(target, true);
+  }));
+
+  document.querySelectorAll('[data-start-action]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    closeStart();
+    const act = b.dataset.startAction;
+    if (act === 'search') {
+      restoreWin();
+      if (find) { find.focus(); find.select(); }
+    } else if (act === 'run') {
+      location.href = '/index.md';
+    } else if (act === 'logoff') {
+      applyTheme('default', true);
+    } else if (act === 'shutdown') {
+      win.classList.add('is-closed');
+      taskClose.hidden = false;
+      taskClose.focus();
+    }
+  }));
+
+  /* Toolbar buttons */
+  const refreshBtn = document.querySelector('[data-tool="refresh"]');
+  if (refreshBtn) refreshBtn.addEventListener('click', () => navigateToHash(histStack[histIdx] || navTargets().top, false));
+  const homeBtn = document.querySelector('[data-tool="home"]');
+  if (homeBtn) homeBtn.addEventListener('click', () => navigateToHash(navTargets().top, true));
+  const searchBtn = document.querySelector('[data-tool="search"]');
+  if (searchBtn) searchBtn.addEventListener('click', () => { if (find) { find.focus(); find.select(); } });
   if (find) find.addEventListener('keydown', e => {
-    if (e.key === 'Enter') { e.preventDefault(); window.find(find.value); }
+    if (e.key === 'Enter') { e.preventDefault(); if (window.find) window.find(find.value); }
   });
-  const folders = document.querySelector('[data-tool=folders]');
-  if (folders) folders.addEventListener('click', () => { location.hash = navTargets().projects; });
-  const go = document.querySelector('.xp-go');
-  if (go) go.addEventListener('click', () => location.reload());
-  const win = document.querySelector('.win');
-  const winTitle = document.querySelector('.bar .title').textContent.trim();
-  const taskMin = document.getElementById('xp-task-min');
-  const taskClose = document.getElementById('xp-task-close');
-  [taskMin, taskClose].forEach(b => { b.querySelector('.xp-taskbtn-label').textContent = winTitle; });
+  const favBtn = document.querySelector('[data-tool="favorites"]');
+  if (favBtn) favBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    closeAll();
+    closeStart();
+    closeAddrHist();
+    if (openMenuName === 'favorites') closeMenuBar();
+    else openMenuDropdown('favorites', true);
+  });
+  const foldersBtn = document.querySelector('[data-tool="folders"]');
+  if (foldersBtn) foldersBtn.addEventListener('click', () => {
+    toggleProjects();
+    navigateToHash(navTargets().projects, true);
+  });
+  const goBtn = document.querySelector('.xp-go');
+  if (goBtn) goBtn.addEventListener('click', () => navigateToHash(histStack[histIdx] || navTargets().top, false));
+
   document.querySelectorAll('[data-window]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.window === 'min') {
       win.classList.add('is-minimized');
@@ -1322,7 +2079,13 @@ handshake_agent=machine-signal
     taskClose.hidden = true;
     document.querySelector('[data-window=close]').focus();
   });
-  document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', closeAll));
+  document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => {
+    closeAll();
+    closeMenuBar();
+    closeStart();
+    closeAddrHist();
+    updateAddrAndButtons(location.hash);
+  }));
   const clock = document.getElementById('xp-clock');
   const tick = () => {
     const now = new Date();

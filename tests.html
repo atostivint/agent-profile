@@ -135,7 +135,10 @@
     ['window_controls', async () => {
       await setTheme('xp');
       const win = q('.win');
-      const details = [];
+      const sizes = qa('.xp-controls button').map(x => Math.round(x.getBoundingClientRect().width) + 'x' + Math.round(x.getBoundingClientRect().height));
+      const gap = w().getComputedStyle(q('.xp-controls')).gap;
+      const geometry = sizes.length === 3 && sizes.every(s => s === '32x32') && gap === '2px';
+      const details = ['geometry=' + geometry];
       click('[data-window="min"]'); await sleep(50);
       details.push('min=' + win.classList.contains('is-minimized') + '/' + visible(q('#xp-task-min')));
       click('#xp-task-min'); await sleep(50);

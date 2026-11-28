@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Running tests</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f7f8fa; color: #1d1d1f; }
+  h1 { font-size: 18px; }
+  #summary { font-weight: 700; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { text-align: left; padding: 8px 10px; border: 1px solid #d6d6d6; vertical-align: top; }
+  th { background: #ece9d8; }
+  .pass { color: #0f7b3f; font-weight: 700; }
+  .fail { color: #b00020; font-weight: 700; }
+  #frame-wrap { margin-top: 18px; }
+  iframe { width: 1000px; height: 700px; border: 1px solid #b7c0cd; background: #fff; }
+</style>
+</head>
+<body>
+<h1>Homepage test harness</h1>
+<div id="summary">Running</div>
+<table>
+  <thead><tr><th>Test</th><th>Result</th><th>Detail</th></tr></thead>
+  <tbody id="results"></tbody>
+</table>
+<div id="frame-wrap"><iframe id="app" title="Profile under test"></iframe></div>
+<script>
+(() => {
+  const frame = document.getElementById('app');
+  const tbody = document.getElementById('results');
+  const summary = document.getElementById('summary');
+  const errors = [];
+  let passed = 0;
+  let failed = 0;
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const w = () => frame.contentWindow;
+  const d = () => frame.contentWindow.document;
+  const q = sel => d().querySelector(sel);
+  const qa = sel => [...d().querySelectorAll(sel)];
+  const visible = el => {
+    if (!el) return false;
+    const cs = w().getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && el.getClientRects().length > 0;
+  };
+  const hidden = el => !visible(el);
+  const cssPseudo = (sel, pseudo, prop) => {
+    const el = q(sel);
+    return el ? w().getComputedStyle(el, pseudo).getPropertyValue(prop) : '';
+  };
+  const click = sel => { const el = q(sel); if (!el) throw new Error('missing ' + sel); el.click(); };
+
+  function watch(win) {
+    win.onerror = (msg) => errors.push(String(msg));
+    if (win.console) win.console.error = (...args) => errors.push(args.map(String).join(' '));
+  }
+
+  function load(src) {
+    return new Promise(resolve => {
+      frame.onload = () => { watch(w()); setTimeout(resolve, 160); };
+      frame.src = src || 'index.html';
+    });
+  }
+
+  async function setTheme(theme) {
+    await new Promise(resolve => {
+      frame.onload = () => { watch(w()); setTimeout(resolve, 160); };
+      w().localStorage.setItem('profile-theme', theme);
+      w().location.reload();
+    });
+  }
+
+  async function waitImages(lang) {
+    const all = [...d().querySelectorAll('#lang-' + lang + ' ul.projects img')];
+    all.forEach(x => { x.loading = 'eager'; x.src = x.src; });
+    for (let i = 0; i < 20; i++) {
+      const n = [...d().querySelectorAll('#lang-' + lang + ' ul.projects img')].filter(x => x.naturalWidth > 0).length;
+      if (n === 9) return n;
+      await sleep(150);
+    }
+    return [...d().querySelectorAll('#lang-' + lang + ' ul.projects img')].filter(x => x.naturalWidth > 0).length;
+  }
+
+  async function openFavorites(target) {
+    click('[data-menu="favorites"]');
+    await sleep(60);
+    click('[data-dropdown="favorites"] [data-nav="' + target + '"]');
+    await sleep(80);
+  }
+
+  const tests = [
+    ['default_chrome_hidden', async () => {
+      await setTheme('default');
+      const selectors = ['.xp-menubar', '.xp-toolbar', '.xp-address', '.xp-taskbar', '.xp-controls', '.bar .xp-ie-icon'];
+      const shown = selectors.filter(s => visible(q(s)));
+      if (shown.length) return { ok: false, detail: 'visible: ' + shown.join(', ') };
+      const dots = qa('.bar .dot').filter(visible);
+      const before = cssPseudo('h1', '::before', 'content');
+      const ok = dots.length === 3 && before && before !== 'none';
+      return { ok, detail: 'dots=' + dots.length + ', h1::before=' + before };
+    }],
+
+    ['xp_chrome_visible', async () => {
+      await setTheme('xp');
+      const selectors = ['.xp-menubar', '.xp-toolbar', '.xp-address', '.xp-taskbar', '.xp-controls', '.bar .xp-ie-icon'];
+      const missing = selectors.filter(s => hidden(q(s)));
+      if (missing.length) return { ok: false, detail: 'hidden: ' + missing.join(', ') };
+      const dots = qa('.bar .dot').filter(visible).length;
+      const title = (q('.title-xp') || {}).textContent || '';
+      const controls = qa('.xp-controls button').length;
+      const h1 = cssPseudo('h1', '::before', 'content');
+      const h2 = cssPseudo('h2', '::before', 'content');
+      const ok = dots === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
+                 controls === 3 && (!h1 || h1 === 'none') && (!h2 || h2 === 'none');
+      return { ok, detail: 'dots=' + dots + ', controls=' + controls + ', title=' + title + ', h1=' + h1 + ', h2=' + h2 };
+    }],
+
+    ['xp_menus_real', async () => {
+      await setTheme('xp');
+      const buttons = qa('.xp-mbar-btn').length;
+      click('[data-menu="file"]');
+      await sleep(60);
+      const menu = q('[data-dropdown="file"]');
+      const items = menu && visible(menu) ? menu.querySelectorAll('[role="menuitem"]').length : 0;
+      click('body');
+      w().dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+      await sleep(60);
+      const closed = hidden(menu);
+      return { ok: buttons === 6 && items === 3 && closed,
+               detail: 'buttons=' + buttons + ', file items=' + items + ', closed=' + closed };
+    }],
+
+    ['window_controls', async () => {
+      await setTheme('xp');
+      const win = q('.win');
+      const details = [];
+      click('[data-window="min"]'); await sleep(50);
+      details.push('min=' + win.classList.contains('is-minimized') + '/' + visible(q('#xp-task-min')));
+      click('#xp-task-min'); await sleep(50);
+      details.push('restoreMin=' + !win.classList.contains('is-minimized'));
+      click('[data-window="max"]'); await sleep(50);
+      details.push('max=' + win.classList.contains('is-maximized') + '/' + q('[data-window="max"]').getAttribute('aria-pressed'));
+      click('[data-window="max"]'); await sleep(50);
+      details.push('unmax=' + !win.classList.contains('is-maximized'));
+      click('[data-window="close"]'); await sleep(50);
+      details.push('close=' + win.classList.contains('is-closed') + '/' + visible(q('#xp-task-close')));
+      click('#xp-task-close'); await sleep(50);
+      details.push('restoreClose=' + !win.classList.contains('is-closed'));
+      const ok = details.every(x => x.indexOf('false') < 0 && x.indexOf('null') < 0);
+      return { ok, detail: details.join(', ') };
+    }],
+
+    ['internal_history', async () => {
+      await setTheme('xp');
+      const startBack = q('[data-tool="back"]').getAttribute('aria-disabled');
+      await openFavorites('missions');
+      const atMissions = w().location.hash;
+      await openFavorites('skills');
+      const atSkills = w().location.hash;
+      click('[data-tool="back"]'); await sleep(80);
+      const backHash = w().location.hash;
+      click('[data-tool="forward"]'); await sleep(80);
+      const fwdHash = w().location.hash;
+      const endForward = q('[data-tool="forward"]').getAttribute('aria-disabled');
+      const ok = startBack === 'true' && atMissions.indexOf('missions') >= 0 &&
+                 atSkills.indexOf('skills') >= 0 && backHash.indexOf('missions') >= 0 &&
+                 fwdHash.indexOf('skills') >= 0 && endForward === 'true';
+      return { ok, detail: 'startBack=' + startBack + ', missions=' + atMissions + ', skills=' + atSkills +
+                           ', back=' + backHash + ', forward=' + fwdHash + ', endForward=' + endForward };
+    }],
+
+    ['projects_cards', async () => {
+      await setTheme('xp');
+      const en = q('#lang-en'), fr = q('#lang-fr');
+      const closedInitially = !q('#lang-en details.projects-details').open;
+      click('#lang-en details.projects-details summary');
+      await sleep(120);
+      const enCards = en.querySelectorAll('ul.projects li > a').length;
+      const enImgs = await waitImages('en');
+      click('.lang-switch button[data-lang="fr"]');
+      await sleep(120);
+      click('#lang-fr details.projects-details summary');
+      await sleep(120);
+      const frCards = fr.querySelectorAll('ul.projects li > a').length;
+      const frImgs = await waitImages('fr');
+      const opened = q('#lang-fr details.projects-details').open;
+      return { ok: closedInitially && opened && enCards === 9 && frCards === 9 && enImgs === 9 && frImgs === 9,
+               detail: 'closedInitially=' + closedInitially + ', cards=' + enCards + '/' + frCards +
+                       ', images=' + enImgs + '/' + frImgs + ', opened=' + opened };
+    }],
+
+    ['language_switch', async () => {
+      await load('index.html?lang=fr');
+      const railFr = q('.rail nav a').textContent.trim();
+      click('.lang-switch button[data-lang="en"]');
+      await sleep(120);
+      const railEn = q('.rail nav a').textContent.trim();
+      const lang = new URL(w().location.href).searchParams.get('lang');
+      return { ok: railFr === 'À propos' && railEn === 'About me' && lang === 'en',
+               detail: 'fr=' + railFr + ', en=' + railEn + ', lang=' + lang };
+    }],
+
+    ['punctuation', async () => {
+      await setTheme('xp');
+      const bad = /[\u2013\u2014\u2026\u2018\u2019\u201C\u201D\u00AB\u00BB]/;
+      const text = d().body.innerText;
+      const match = text.match(bad);
+      return { ok: !match, detail: match ? 'found U+' + match[0].charCodeAt(0).toString(16) : 'none' };
+    }],
+
+    ['no_horizontal_overflow', async () => {
+      await setTheme('xp');
+      const results = [];
+      for (const width of [390, 1000]) {
+        frame.style.width = width + 'px';
+        await sleep(180);
+        const root = d().documentElement;
+        results.push(width + ':' + (root.scrollWidth === root.clientWidth));
+      }
+      frame.style.width = '';
+      return { ok: results.every(x => x.endsWith('true')), detail: results.join(', ') };
+    }],
+
+    ['console_clean', async () => {
+      await sleep(50);
+      return { ok: errors.length === 0, detail: errors.length ? errors.slice(0, 3).join(' | ') : 'none' };
+    }]
+  ];
+
+  function row(name, result) {
+    const tr = document.createElement('tr');
+    const tdName = document.createElement('td');
+    const tdResult = document.createElement('td');
+    const tdDetail = document.createElement('td');
+    tdName.textContent = name;
+    tdResult.textContent = result.ok ? 'PASS' : 'FAIL';
+    tdResult.className = result.ok ? 'pass' : 'fail';
+    tdDetail.textContent = result.detail;
+    tr.append(tdName, tdResult, tdDetail);
+    tbody.appendChild(tr);
+  }
+
+  async function run() {
+    await load('index.html');
+    for (const [name, fn] of tests) {
+      let result;
+      try { result = await fn(); }
+      catch (e) { result = { ok: false, detail: String(e && e.message || e) }; }
+      if (result.ok) passed += 1; else failed += 1;
+      row(name, result);
+      summary.textContent = passed + ' passed, ' + failed + ' failed';
+      document.title = passed + ' passed, ' + failed + ' failed';
+    }
+  }
+
+  run();
+})();
+</script>
+</body>
+</html>

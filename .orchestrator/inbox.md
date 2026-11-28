@@ -42,5 +42,6 @@
 | MENU-1 | menu contextuel macOS par défaut, XP sous Windows | content | done | `812d452` ; macOS Finder translucide 13 items + 7 pastilles, XP argenté 6 items, sous-menu Thème conservé ; Pages `46158975563` vert, live vérifié | |
 | MENU-2 | raccourcir le menu macOS à 6 items fidèles | content | done | `e1add3d` ; menu raccourci à 5 commandes actives + 2 séparateurs + 7 pastilles, style macOS inchangé | |
 | MENU-3 | rendre les contrôles XP réels, sans éléments qui mènent à rien | content | done | `a83f753` ; réduire/agrandir/fermer fonctionnels avec restauration depuis la tâche, Back/Forward grisés sans historique ; Pages `46160446798` vert, live vérifié | |
+| XP-IE | refondre le thème XP en fenêtre Internet Explorer crédible | content | done | `4892cb7` (Gemini 4 Argon) ; titre IE, 6 menus déroulants, 7 icônes CSS, historique interne, adresse URL, Démarrer XP deux colonnes, `curl` et `##` masqués ; rail conservée dehors sur demande ; capture browse montrée avant commit ; Pages `46164299048` vert | |
 
 Statuts : `ready`, `blocked`, `in_progress`, `done`, `cancelled`. Les arbitrages sont dans `decisions.md`.

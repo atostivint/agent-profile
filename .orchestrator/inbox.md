@@ -40,5 +40,7 @@
 | THEME-2 | vrai menu XP à sous-menu Thème + habillage XP complet | content | done | `9cb1926` ; menu 6 items + sous-menu 4 options, Tahoma, bordure bleue, barre des tâches démarrer/horloge, persistance ; Pages `46157823597` vert, live vérifié | |
 | THEME-3 | réplique XP plus fidèle : titre, menus, outils, adresse, tâches | content | done | `d3e9a13` ; barre de titre à 3 boutons, menus/outils/adresse, Démarrer à deux colonnes, lancement rapide et plateau ; vérifié CDP | |
 | MENU-1 | menu contextuel macOS par défaut, XP sous Windows | content | done | `812d452` ; macOS Finder translucide 13 items + 7 pastilles, XP argenté 6 items, sous-menu Thème conservé ; Pages `46158975563` vert, live vérifié | |
+| MENU-2 | raccourcir le menu macOS à 6 items fidèles | content | done | `e1add3d` ; menu raccourci à 5 commandes actives + 2 séparateurs + 7 pastilles, style macOS inchangé | |
+| MENU-3 | rendre les contrôles XP réels, sans éléments qui mènent à rien | content | done | `a83f753` ; réduire/agrandir/fermer fonctionnels avec restauration depuis la tâche, Back/Forward grisés sans historique ; Pages `46160446798` vert, live vérifié | |
 
 Statuts : `ready`, `blocked`, `in_progress`, `done`, `cancelled`. Les arbitrages sont dans `decisions.md`.

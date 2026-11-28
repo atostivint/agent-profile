@@ -124,12 +124,25 @@
       await sleep(60);
       const menu = q('[data-dropdown="file"]');
       const items = menu && visible(menu) ? menu.querySelectorAll('[role="menuitem"]').length : 0;
+      click('[data-menu="edit"]');
+      await sleep(60);
+      const switched = visible(q('[data-dropdown="edit"]')) && hidden(menu);
       click('body');
       w().dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
       await sleep(60);
-      const closed = hidden(menu);
-      return { ok: buttons === 6 && items === 3 && closed,
-               detail: 'buttons=' + buttons + ', file items=' + items + ', closed=' + closed };
+      const closed = hidden(menu) && hidden(q('[data-dropdown="edit"]'));
+      w().dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 150, clientY: 150, bubbles: true, cancelable: true }));
+      await sleep(60);
+      click('#xp-theme-parent');
+      await sleep(60);
+      const subOpened = !q('#xp-submenu').hidden;
+      q('#xp-submenu').dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowLeft', bubbles: true }));
+      await sleep(60);
+      const subClosed = q('#xp-submenu').hidden;
+      w().dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+      return { ok: buttons === 6 && items === 3 && switched && closed && subOpened && subClosed,
+               detail: 'buttons=' + buttons + ', file items=' + items + ', switched=' + switched +
+                       ', closed=' + closed + ', submenu=' + subOpened + '/' + subClosed };
     }],
 
     ['window_controls', async () => {

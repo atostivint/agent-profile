@@ -28,6 +28,10 @@ Il n'y a plus de build ni de CI ici : ne pas inventer de commande de vérificati
 
 Un rapport sans diff ni commande est renvoyé une fois, puis clos en échec. Après chaque worker, l'orchestrateur relit `git status` et `git diff --stat` avant de croire le rapport.
 
+## Revue indépendante obligatoire
+
+Après **chaque** worker, avant acceptation et avant commit, lancer un `reviewer` indépendant en lecture seule sur le diff exact du SCOPE. Pour un changement visuel, utiliser un modèle pro explicitement et exiger une capture ou une mesure de rendu via `browse`. Le reviewer rend : constats classés bloquant / non bloquant avec fichier:ligne, preuve observée, correctif précis, puis `verdict: accept | fix`. Ses constats bloquants sont renvoyés au worker ; le cycle continue jusqu'à `verdict: accept`. Le reviewer ne modifie aucun fichier et ne commite pas. Toute modification d'interface doit rejouer `tests.html` et rendre `10 passed, 0 failed` avant publication.
+
 ## Routage
 
 | Sujet | Domaine |

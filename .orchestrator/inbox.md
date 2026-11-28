@@ -45,5 +45,6 @@
 | XP-IE | refondre le thème XP en fenêtre Internet Explorer crédible | content | done | `4892cb7` (Gemini 4 Argon) ; titre IE, 6 menus déroulants, 7 icônes CSS, historique interne, adresse URL, Démarrer XP deux colonnes, `curl` et `##` masqués ; rail conservée dehors sur demande ; capture browse montrée avant commit ; Pages `46164299048` vert | |
 | BUG-TEST-1 | icône IE visible par défaut + suite de tests | content | done | `5b90964` ; `.xp-ie-icon` masqué hors XP, `tests.html` (10 assertions) publié et vert `10 passed, 0 failed`, Pages `46165231758` | |
 | ASSETS-1 | vrais logos locaux, espacement boutons XP, typographie menu macOS | content | done | `48993d3` ; 3 SVG Wikimedia dans `img/xp/` (IE, XP, dossier), boutons 32 px gap 2 px collés à droite, menu macOS 12 px/18 rem ; harnais `10 passed, 0 failed`, Pages `46167680336` vert ; capture browse montrée | |
+| REVIEW-1 | revue indépendante post-worker (procédure permanente) | agent-docs | done | règle ajoutée à `POLICY.md` ; premier reviewer pro (GPT-6 Luna) sur `0835d89..48993d3` : verdict `accept`, aucun bloquant, `10 passed, 0 failed` | |
 
 Statuts : `ready`, `blocked`, `in_progress`, `done`, `cancelled`. Les arbitrages sont dans `decisions.md`.

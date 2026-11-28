@@ -15,7 +15,10 @@ Deux domaines. `session` est le `sessionID` rendu par l'outil subagent : le repa
 - `ses_e196c61d3ffe2fLevsmIcMwHzp` — CI-1, workflow supprimé depuis. Morte.
 - `ses_e1966539affeAMf700bj0rCssA` — SIMP-1, retrait de la mécanique.
 - `ses_de2746c98ffex4N4QclVVTm7UB` — HOME-1, accueil pleine largeur, pastilles, handshake. Réutilisable pour `content`.
-- `ses_de26f9f1fffeJ7zTgEDuH8DiQm` — reviewer, lecture seule, réutilisable.
+- `ses_de26f9f1fffeJ7zTgEDuH8DiQm` — reviewer historique, lecture seule.
+- `ses_ddce728dfffe7WEMbN6qIUhEVa` — reviewer indépendant post-worker (modèle pro), lecture seule.
+
+Règle ajoutée : un reviewer indépendant passe après **chaque** worker avant acceptation/commit (voir `POLICY.md`). Le modèle configuré ici est gratuit, donc pas de réutilisation de session pour économiser un cache : ouvrir un reviewer neuf à chaque item.
 
 ## Règles
 

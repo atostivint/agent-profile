@@ -102,19 +102,32 @@
   }
   html[data-theme="xp"] .xp-taskbar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   html[data-theme="xp"] .xp-clock { margin-left: auto; padding: 2px 8px; background: #0a246a; border-radius: 3px; }
-  .xp-menubar, .xp-toolbar, .xp-address, .xp-start-menu, .xp-window-icon, .xp-controls { display: none; }
+  .xp-menubar, .xp-toolbar, .xp-address, .xp-start-menu, .xp-window-icon, .xp-controls, .xp-taskbtn { display: none; }
   html[data-theme="xp"] .bar { border-radius: 10px 10px 0 0; padding: 4px 6px; gap: 6px; }
   html[data-theme="xp"] .bar .dot { display: none; }
   html[data-theme="xp"] .bar .title { margin-left: 6px; font: 700 12px Tahoma, Verdana, sans-serif; }
   html[data-theme="xp"] .xp-window-icon { display: block; width: 16px; height: 16px; border: 1px solid #0a246a; border-radius: 3px; background: linear-gradient(#ffffff, #b9d6f2); }
   html[data-theme="xp"] .xp-controls { display: flex; gap: 2px; margin-left: auto; }
-  html[data-theme="xp"] .xp-controls span {
-    display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  html[data-theme="xp"] .xp-controls button {
+    display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
     border: 1px solid #0a246a; border-radius: 3px; background: linear-gradient(#3a8cf7, #0058e6);
+    color: #ffffff; font: 12px Tahoma, sans-serif; cursor: pointer;
   }
   html[data-theme="xp"] .xp-controls .xp-min::after { content: ""; width: 12px; height: 2px; background: #ffffff; }
   html[data-theme="xp"] .xp-controls .xp-max::after { content: ""; width: 11px; height: 11px; border: 2px solid #ffffff; }
+  html[data-theme="xp"] .xp-controls .xp-max[aria-pressed="true"]::after { width: 13px; height: 11px; box-shadow: 3px -3px 0 -1px #ffffff; }
   html[data-theme="xp"] .xp-controls .xp-close::after { content: "\00D7"; color: #ffffff; font: 700 16px Tahoma, sans-serif; }
+  html[data-theme="xp"] .win.is-minimized > :not(.bar) { display: none; }
+  html[data-theme="xp"] .win.is-minimized { margin-bottom: 0; }
+  html[data-theme="xp"] .win.is-maximized { max-width: none; margin: 10px 8px; }
+  html[data-theme="xp"] .win.is-closed { display: none; }
+  html[data-theme="xp"] .xp-taskbtn:not([hidden]) {
+    display: flex; align-items: center; gap: 6px; max-width: 180px; min-height: 28px; padding: 2px 8px;
+    border: 1px solid #1e5bb5; border-radius: 3px; background: #dce6f7;
+    color: #0a246a; font: 12px Tahoma, sans-serif; cursor: pointer;
+  }
+  html[data-theme="xp"] .xp-taskbtn-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html[data-theme="xp"] .xp-toolbar button[aria-disabled="true"] { opacity: .45; cursor: default; }
   html[data-theme="xp"] .xp-menubar {
     display: flex; flex-wrap: wrap; gap: 2px; padding: 3px 6px;
     background: #ffffff; border-bottom: 1px solid #b7c0cd; font: 12px Tahoma, Verdana, sans-serif;
@@ -481,7 +494,11 @@
         <span class="xp-window-icon" aria-hidden="true"></span>
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
         <span class="title">alexandre@tostivint:~ % curl alexandre.tostivint.bzh</span>
-        <span class="xp-controls" aria-hidden="true"><span class="xp-min"></span><span class="xp-max"></span><span class="xp-close"></span></span>
+        <span class="xp-controls" role="group" aria-label="Window controls" data-en="Window controls" data-fr="Contrôles de la fenêtre">
+          <button type="button" class="xp-min" data-window="min" aria-label="Minimize" title="Minimize" data-en="Minimize" data-fr="Réduire"></button>
+          <button type="button" class="xp-max" data-window="max" aria-label="Maximize" aria-pressed="false" title="Maximize" data-en="Maximize" data-fr="Agrandir"></button>
+          <button type="button" class="xp-close" data-window="close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"></button>
+        </span>
       </div>
       <div class="xp-menubar" role="group" aria-label="Menu bar" data-en="Menu bar" data-fr="Barre de menus">
         <button type="button" data-action="file" data-en="File" data-fr="Fichier">File</button>
@@ -1004,6 +1021,8 @@ handshake_agent=machine-signal
 </div>
 <div class="xp-taskbar">
   <button type="button" class="xp-start" id="xp-start" aria-label="start"><span class="xp-flag" aria-hidden="true"></span><span data-en="start" data-fr="démarrer">démarrer</span></button>
+  <button type="button" class="xp-taskbtn" id="xp-task-min" hidden aria-label="Restore window" data-en="Restore window" data-fr="Restaurer la fenêtre"><span class="xp-glyph" aria-hidden="true"></span><span class="xp-taskbtn-label"></span></button>
+  <button type="button" class="xp-taskbtn" id="xp-task-close" hidden aria-label="Restore window" data-en="Restore window" data-fr="Restaurer la fenêtre"><span class="xp-glyph" aria-hidden="true"></span><span class="xp-taskbtn-label"></span></button>
   <span class="xp-quick" role="group" aria-label="Quick launch" data-en="Quick launch" data-fr="Lancement rapide">
     <button type="button" data-nav="projects" aria-label="Projects" data-en="Projects" data-fr="Projets"><span class="xp-q-folder" aria-hidden="true"></span></button>
     <button type="button" data-nav="contact" aria-label="Contact" data-en="Contact" data-fr="Contact"><span class="xp-q-mail" aria-hidden="true"></span></button>
@@ -1247,8 +1266,23 @@ handshake_agent=machine-signal
   }));
   const back = document.querySelector('[data-tool=back]');
   const forward = document.querySelector('[data-tool=forward]');
-  if (back) back.addEventListener('click', () => history.back());
-  if (forward) forward.addEventListener('click', () => history.forward());
+  const updateHistoryButtons = () => {
+    const none = history.length <= 1;
+    [back, forward].forEach(b => {
+      if (!b) return;
+      if (none) { b.setAttribute('aria-disabled', 'true'); b.title = 'Unavailable'; }
+      else { b.removeAttribute('aria-disabled'); b.removeAttribute('title'); }
+    });
+  };
+  updateHistoryButtons();
+  if (back) back.addEventListener('click', () => {
+    if (back.getAttribute('aria-disabled') === 'true') return;
+    history.back();
+  });
+  if (forward) forward.addEventListener('click', () => {
+    if (forward.getAttribute('aria-disabled') === 'true') return;
+    history.forward();
+  });
   const search = document.querySelector('[data-tool=search]');
   const find = document.getElementById('xp-search');
   if (search) search.addEventListener('click', () => find.focus());
@@ -1259,6 +1293,35 @@ handshake_agent=machine-signal
   if (folders) folders.addEventListener('click', () => { location.hash = navTargets().projects; });
   const go = document.querySelector('.xp-go');
   if (go) go.addEventListener('click', () => location.reload());
+  const win = document.querySelector('.win');
+  const winTitle = document.querySelector('.bar .title').textContent.trim();
+  const taskMin = document.getElementById('xp-task-min');
+  const taskClose = document.getElementById('xp-task-close');
+  [taskMin, taskClose].forEach(b => { b.querySelector('.xp-taskbtn-label').textContent = winTitle; });
+  document.querySelectorAll('[data-window]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.window === 'min') {
+      win.classList.add('is-minimized');
+      taskMin.hidden = false;
+      taskMin.focus();
+    } else if (b.dataset.window === 'max') {
+      const on = win.classList.toggle('is-maximized');
+      b.setAttribute('aria-pressed', String(on));
+    } else if (b.dataset.window === 'close') {
+      win.classList.add('is-closed');
+      taskClose.hidden = false;
+      taskClose.focus();
+    }
+  }));
+  taskMin.addEventListener('click', () => {
+    win.classList.remove('is-minimized');
+    taskMin.hidden = true;
+    document.querySelector('[data-window=min]').focus();
+  });
+  taskClose.addEventListener('click', () => {
+    win.classList.remove('is-closed');
+    taskClose.hidden = true;
+    document.querySelector('[data-window=close]').focus();
+  });
   document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', closeAll));
   const clock = document.getElementById('xp-clock');
   const tick = () => {

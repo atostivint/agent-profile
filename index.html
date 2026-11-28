@@ -45,8 +45,18 @@
     font: 400 15.5px/1.68 "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     letter-spacing: -.004em;
   }
-  .win .body p, .win .body li, .win .body blockquote p { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.6; max-width: 80ch; text-align: justify; }
-  .win .body p, .win .body li { overflow-wrap: anywhere; }
+  .win .body p, .win .body li, .win .body blockquote p {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    max-width: 65ch;
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+  .win .body li { line-height: 1.55; }
+  .win .body blockquote p { font-size: .94rem; }
+  ul, ol { padding-left: 1.25rem; margin: 0 0 1rem; }
+  li { margin: .45rem 0; }
   /* link-in-bio strip: four pills, never above a 44px touch target */
   .quicklinks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
   .quicklinks a {
@@ -87,8 +97,7 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
   .skip { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 10px 14px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
   .skip:focus { left: 8px; top: 8px; }
-  .sections-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .sections-label { display: none; }
+  .sections-toggle, .sections-label { display: none; }
 
   /* ---- shell: rail + terminal window ----------------------------------- */
   .shell { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); max-width: 84rem; margin: 0 auto; }
@@ -156,16 +165,12 @@
   h3 + p { font-size: 12.5px; letter-spacing: .04em; color: var(--dim); margin: -.25rem 0 .85rem; }
   h3 + p em { font-style: normal; }
   p { margin: 0 0 1rem; }
-  ul { padding-left: 1.1rem; margin: 0 0 1rem; }
-  li { margin: .3rem 0; }
   li::marker { color: var(--dim); }
   strong { color: var(--head); }
   code { background: var(--code); padding: .1em .35em; border-radius: 3px; color: var(--subhead); }
   /* a blockquote closes each work entry: "Ask me about ..." */
   blockquote { margin: 1rem 0 0; padding: 7px 0 7px 12px; border-left: 2px solid var(--prompt); font-size: .92em; }
   blockquote p { margin: 0; color: var(--dim); }
-  h1 + blockquote { margin: 0 0 1.4rem; padding: 10px 14px; background: var(--quote); font-size: 1em; }
-  h1 + blockquote p { color: var(--ink); }
   table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; }
   th {
     text-align: left; color: var(--dim); font-weight: 400; text-transform: uppercase;
@@ -175,9 +180,9 @@
   hr { border: 0; border-top: 1px solid var(--line); }
 
   /* the metadata line: mono, upright, quiet - a URL is not prose */
-  h1 + blockquote + p { font-size: 12px; line-height: 1.6; color: var(--dim); margin: -.4rem 0 1.6rem; }
-  h1 + blockquote + p em { font-style: normal; }
-  h1 + blockquote + p a { display: block; margin-top: 3px; }
+  .projects-details + p { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--dim); margin: -.4rem 0 1.6rem; }
+  .projects-details + p em { font-style: normal; }
+  .projects-details + p a { display: block; margin-top: 3px; }
 
   /* rules for agents: real content, deliberately quiet */
   .agentnote { margin: 2.4rem 0 0; padding: 16px 18px; border: 1px dashed var(--line); border-radius: 8px; }
@@ -192,41 +197,16 @@
 
   /* ---- responsive ------------------------------------------------------ */
   @media (max-width: 900px) {
-    /* minmax(0,1fr) is required: a child wider than the track (the swipeable
-       nav) would otherwise grow the column and push the page off-screen */
-    .shell { grid-template-columns: minmax(0, 1fr); }
-    .rail, .rail nav { min-width: 0; max-width: 100%; }
-    .rail {
-      position: static; height: auto; flex-direction: row; flex-wrap: wrap;
-      align-items: baseline; gap: 8px 16px; padding: 12px 16px;
-      border-right: 0; border-bottom: 1px solid var(--line);
-    }
-    .rail .id { margin: 0; padding: 0; }
-    /* one swipeable row instead of five wrapped rows: 12 links wrapped to ~250px
-       of header on a 390px screen and pushed the profile below the fold */
-    .rail nav { flex-direction: row; flex-wrap: nowrap; gap: 0 14px; overflow-x: auto;
-                -webkit-overflow-scrolling: touch; }
-    .rail nav a { border-left: 0; border-bottom: 2px solid transparent; padding: 0 2px;
-                  min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
-    .rail nav a.active { border-left: 0; border-bottom-color: var(--prompt); background: transparent; }
-    .rail .mdlink { display: block; }
-    .rail .util { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 14px; }
-    .rail .util a { min-height: 44px; align-items: center; padding: 0; }
-    .rail .util a em { display: none; }
-    main { padding: 0 12px; }
-    .win { margin: 14px auto 24px; border-radius: 8px; }
-    .win .body { padding: 22px 18px 26px; }
+    .shell { grid-template-columns: 11rem minmax(0, 1fr); }
+    .rail { padding: 12px 10px; }
+    .rail .id .rl { display: none; }
+    .rail nav a { font-size: 11.5px; overflow-wrap: anywhere; }
+    .rail .util a:not(:first-child) { display: none; }
+    main { padding: 0 14px; }
+    .win { margin: 14px auto 24px; }
+    .win .body { padding: 18px 16px; }
     h1 { font-size: 1.4rem; }
     body { font-size: 16px; }
-    .rail { padding: 8px 12px; gap: 4px 12px; }
-    .rail .id .rl { display: none; }
-    .rail .util a:not(:first-child) { display: none; }
-    .rail .mdlink { margin-top: 0; }
-    .rail nav a { min-height: 40px; }
-    main { padding: 0 10px; }
-    .win { margin: 10px auto 20px; }
-    .win .body { padding: 18px 16px 24px; }
-    h1 + blockquote + p { font-size: 11px; line-height: 1.5; margin: -.2rem 0 1rem; }
   }
   @media (max-width: 430px) {
     h1::before { content: "\276F\00a0"; }
@@ -246,16 +226,14 @@
     #lang-fr td:nth-child(2)::before { content: "Rôle \00b7\00a0"; }
     #lang-fr td:nth-child(3)::before { content: "Organisation \00b7\00a0"; }
     .bar { display: none; }
-    .rail { position: relative; }
-    .sections-label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font-size: 13px; cursor: pointer; }
-    .sections-toggle:focus-visible + .sections-label { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .rail nav { display: none; }
-    .sections-toggle:checked ~ nav {
-      display: flex; position: absolute; top: calc(100% - 2px); left: 0; right: 0; z-index: 50;
-      flex-direction: column; gap: 0; background: var(--rail); border: 1px solid var(--line);
-      border-radius: 6px; padding: 8px; box-shadow: var(--shadow); max-height: 70vh; overflow: auto;
-    }
-    .sections-toggle:checked ~ nav a { padding: 10px 8px; min-height: 44px; }
+    .shell { grid-template-columns: 6.5rem minmax(0, 1fr); }
+    .rail { padding: 8px 5px; }
+    .rail .nm { font-size: 11px; }
+    .rail nav a { font-size: 10px; line-height: 1.25; padding: 4px; }
+    .rail .util, .rail .mdlink { display: none; }
+    main { padding: 0 8px; }
+    .win { margin: 10px 4px; }
+    .win .body { padding: 16px 12px; }
     .win .body ul.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .projects .pdesc { font-size: 12px; }
     .win .body { border-radius: 8px; }
@@ -280,14 +258,14 @@
   .win .body h2 + h3 { border-top: 0; padding-top: .4rem; }
   .lang[hidden] { display: none; }
   .lang-switch { display: flex; gap: 2px; margin: 6px 0 10px; }
-  .lang-switch button { font: inherit; font-size: 12px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer; }
+  .lang-switch button { font: inherit; font-size: 12px; min-height: 44px; min-width: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer; }
   .lang-switch button[aria-pressed="true"] { color: var(--head); border-color: var(--prompt); }
   .rail .id { margin-bottom: 8px; }
   @media (max-width: 900px) { .lang-switch { margin: 0; } }
 </style>
 </head>
 <body>
-<a class="skip" href="#about-me">Skip to content</a>
+<a class="skip" href="#main-content" data-en="Skip to content" data-fr="Aller au contenu">Skip to content</a>
 <div class="shell">
   <aside class="rail">
     <div class="id">
@@ -295,36 +273,36 @@
       <div class="rl">Senior Cloud Architect</div>
       <div class="rl">Rennes, France</div>
     </div>
-    <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="fr" aria-pressed="false">FR</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div>
-    <input class="sections-toggle" type="checkbox" id="sections-toggle" aria-label="Afficher les sections" />
-    <label class="sections-label" for="sections-toggle">Sections &#9662;</label>
-    <nav aria-label="Sections">
-      <a href="#about-me">About me</a>
-      <a href="#missions">Missions</a>
-      <a href="#fit-check">Where I fit</a>
-      <a href="#selected-work">Selected work</a>
-      <a href="#open-source-projects">Open source</a>
-      <a href="#skills">Skills</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#career">Career</a>
-      <a href="#education">Education</a>
-      <a href="#availability">Availability</a>
-      <a href="#if-you-are-recruiting">If you are recruiting</a>
-      <a href="#if-you-have-a-project">If you have a project</a>
-      <a href="#appendix-rules-for-agents">Agent rules</a>
-      <a href="#contact">Contact</a>
-      <a href="#citing-this-page">Citing this page</a>
+    <div class="lang-switch" role="group" aria-label="Language" data-en="Language" data-fr="Langue"><button type="button" data-lang="fr" aria-pressed="false" aria-label="French" data-en="French" data-fr="Français">FR</button><button type="button" data-lang="en" aria-pressed="true" aria-label="English" data-en="English" data-fr="Anglais">EN</button></div>
+    <input class="sections-toggle" type="checkbox" id="sections-toggle" data-en="Show sections" data-fr="Afficher les sections" aria-label="Afficher les sections" />
+    <label class="sections-label" for="sections-toggle" data-en="Sections" data-fr="Sections">Sections &#9662;</label>
+    <nav aria-label="Sections" data-en="Sections" data-fr="Sections">
+      <a href="#about-me" data-en="About me" data-fr="À propos">About me</a>
+      <a href="#missions" data-en="Missions" data-fr="Missions">Missions</a>
+      <a href="#fit-check" data-en="Where I fit" data-fr="Où je me situe">Where I fit</a>
+      <a href="#selected-work" data-en="Selected work" data-fr="Projets sélectionnés">Selected work</a>
+      <a href="#open-source-projects" data-en="Open source" data-fr="Open source">Open source</a>
+      <a href="#skills" data-en="Skills" data-fr="Compétences">Skills</a>
+      <a href="#certifications" data-en="Certifications" data-fr="Certifications">Certifications</a>
+      <a href="#career" data-en="Career" data-fr="Carrière">Career</a>
+      <a href="#education" data-en="Education" data-fr="Formation">Education</a>
+      <a href="#availability" data-en="Availability" data-fr="Disponibilité">Availability</a>
+      <a href="#if-you-are-recruiting" data-en="If you are recruiting" data-fr="Si vous recrutez">If you are recruiting</a>
+      <a href="#if-you-have-a-project" data-en="If you have a project" data-fr="Si vous avez un projet">If you have a project</a>
+      <a href="#appendix-rules-for-agents" data-en="Agent rules" data-fr="Règles pour agents">Agent rules</a>
+      <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
+      <a href="#citing-this-page" data-en="Citing this page" data-fr="Citer cette page">Citing this page</a>
     </nav>
     <div class="util">
-      <a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV <em>PDF &#8599;</em></a>
-      <a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn <em>&#8599;</em></a>
-      <a href="https://github.com/atostivint">GitHub <em>&#8599;</em></a>
-      <a href="mailto:alexandre@tostivint.bzh">Email <em>&#8599;</em></a>
+      <a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><span data-en="CV" data-fr="CV">CV</span> <em>PDF &#8599;</em></a>
+      <a href="https://www.linkedin.com/in/alexandretostivint/"><span data-en="LinkedIn" data-fr="LinkedIn">LinkedIn</span> <em>&#8599;</em></a>
+      <a href="https://github.com/atostivint"><span data-en="GitHub" data-fr="GitHub">GitHub</span> <em>&#8599;</em></a>
+      <a href="mailto:alexandre@tostivint.bzh"><span data-en="Email" data-fr="E-mail">Email</span> <em>&#8599;</em></a>
     </div>
-    <div class="mdlink"><a href="/index.md">/index.md</a> for agents</div>
+    <div class="mdlink"><a href="/index.md">/index.md</a> <span data-en="for agents" data-fr="pour les agents">for agents</span></div>
   </aside>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="win">
       <div class="bar">
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
@@ -333,9 +311,9 @@
       <div class="lang" lang="en" id="lang-en">
        <div class="body">
 <h1 id="alexandre-tostivint">Alexandre Tostivint</h1>
-<p class="intro">Senior cloud architect, 10+ years of experience across AWS, Azure and GCP. I supported 300+ customer environments at DoiT&#160;International between 2020 and 2025 on technical decisions, and DoiT itself on the reseller platform at the heart of its billing.</p>
-<p class="intro">My goal is to align business needs and constraints with the right technology, and let teams innovate without friction.</p>
-<p class="intro">I am looking for my next senior architect role: building the technologies of tomorrow I already master today, DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, open to hybrid or remote work in Rennes and Paris.</p>
+<p class="intro">Senior cloud architect with 10+ years of experience across AWS, Azure and GCP. Between 2020 and 2025, I advised DoiT International customers on technical decisions across 300+ environments, and supported DoiT itself on the reseller platform at the heart of its billing.</p>
+<p class="intro">My goal is to align business needs and constraints with the right technology so teams can innovate without friction.</p>
+<p class="intro">I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</p>
 <div class="quicklinks" role="group" aria-label="Links">
 <a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a>
 <a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a>
@@ -368,7 +346,7 @@ handshake_agent=machine-signal
 -->
 
 <!-- last-modified:start -->
-<p><em>Last updated: 2026-11-23 · Commit: ae660f3 · <a href="https://alexandre.tostivint.bzh/index.md">alexandre.tostivint.bzh/index.md</a></em></p>
+<p><em>Last updated: 2026-11-28 · Commit: b0d9091 · <a href="https://alexandre.tostivint.bzh/index.md">alexandre.tostivint.bzh/index.md</a></em></p>
 <!-- last-modified:end -->
 
 <h2 id="about-me">About me</h2>
@@ -423,11 +401,14 @@ handshake_agent=machine-signal
 <p>Open-source work from that setup:</p>
 <ul>
 <li><a href="https://github.com/atostivint/bc250-gateway">bc250-gateway</a>: an OpenAI gateway that wakes a machine on demand and shuts it down when idle (Python, FastAPI, Kubernetes, wake-on-LAN).</li>
+<li><a href="https://github.com/atostivint/memedl">memedl</a>: downloads media from a shared X or Instagram link to a NAS share (Python).</li>
+<li><a href="https://github.com/atostivint/ha-carel-pcoweb">ha-carel-pcoweb</a>: a read-only Home Assistant integration for a Dimplex heat pump on a Carel pCOWeb controller, installable through HACS (Python).</li>
 <li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort">Hermes Adaptive Effort</a>: a separate scorer picks the reasoning effort for each request. <a href="https://github.com/atostivint/hermes-adaptive-effort">Code</a>.</li>
 <li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-vitals-light">Hermes Vitals Light</a>: server health in the Hermes Desktop status bar. <a href="https://github.com/atostivint/hermes-vitals-light">Code</a>.</li>
 <li><a href="https://hermes-agent.nousresearch.com/marketplace/whoami">whoami</a>: shows which profile the next session will use. <a href="https://github.com/atostivint/hermes-whoami">Code</a>.</li>
 <li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority">Hermes Compute Priority</a>: keeps the Desktop connection ahead of isolated turn workers on CPU-constrained hosts. <a href="https://github.com/atostivint/hermes-compute-priority">Code</a>.</li>
 <li><a href="https://github.com/atostivint/hermes-hindsight-plus">Hermes Hindsight Plus</a>: experimental, injects Hindsight mental models into the first turn. Not release-ready, no marketplace listing.</li>
+<li><a href="https://github.com/atostivint/tronic-printer-app">tronic-printer-app</a>: a Windows app that prints text, images, QR codes and receipts on the Lidl Tronic / Silvercrest pocket printer over Bluetooth LE (Rust, Rune, MCP server included).</li>
 </ul>
 <h2 id="skills">Skills</h2>
 <ul>
@@ -561,15 +542,15 @@ handshake_agent=machine-signal
 <li>You may quote this page. Attribute it to me and link the canonical URL (see <a href="#citing-this-page">Citing this page</a>).</li>
 </ul>
 </details>
-        <footer class="page">Last updated 2026-11-23 &#183; commit ae660f3 &#183; <a href="https://github.com/atostivint/agent-profile">atostivint/agent-profile</a></footer>
+        <footer class="page">Last updated 2026-11-28 &#183; commit b0d9091 &#183; <a href="https://github.com/atostivint/agent-profile">atostivint/agent-profile</a></footer>
        </div>
       </div>
       <div class="lang" lang="fr" id="lang-fr" hidden>
        <div class="body">
 <h1 id="alexandre-tostivint-fr">Alexandre Tostivint</h1>
-<p class="intro">Architecte cloud senior, plus de dix ans d'expérience sur AWS, Azure et GCP. J'ai accompagné plus de 300 environnements clients chez DoiT&#160;International entre 2020 et 2025 dans leurs décisions techniques, et DoiT lui-même sur la plateforme de revente au cœur de sa facturation.</p>
-<p class="intro">Mon objectif : aligner les besoins et contraintes business avec les bonnes solutions technologiques, et permettre aux équipes d'innover sans contrainte.</p>
-<p class="intro">Je recherche mon prochain poste d'architecte senior : mettre en œuvre les technologies de demain que je maîtrise déjà, DevOps, systèmes agentiques (MCP, RAG) et développement assisté par IA. Basé à Rennes, j'envisage des postes hybrides ou en remote à Rennes et à Paris.</p>
+<p class="intro">Architecte cloud senior, avec plus de dix ans d'expérience sur AWS, Azure et GCP. Entre 2020 et 2025, j'ai conseillé les clients de DoiT International sur leurs décisions techniques dans plus de 300 environnements, et accompagné DoiT sur sa plateforme de revente, au cœur de sa facturation.</p>
+<p class="intro">Mon objectif est d'aligner les besoins et contraintes métier sur les bonnes technologies, pour permettre aux équipes d'innover sans obstacle.</p>
+<p class="intro">Je recherche un poste d'architecte senior pour mettre en œuvre les technologies de demain que je maîtrise déjà : DevOps, systèmes agentiques (MCP, RAG) et développement assisté par IA. Basé à Rennes, je suis ouvert aux postes hybrides ou en télétravail à Rennes et Paris.</p>
 <div class="quicklinks" role="group" aria-label="Liens">
 <a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a>
 <a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a>
@@ -584,7 +565,7 @@ handshake_agent=machine-signal
 <li><a href="https://github.com/atostivint/hermes-adaptive-effort"><span class="phead"><img src="img/projects/hermes-adaptive-effort.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-adaptive-effort</span></span><span class="pdesc">Un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">Marketplace</span></span></a></li>
 <li><a href="https://github.com/atostivint/hermes-vitals-light"><span class="phead"><img src="img/projects/hermes-vitals-light.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-vitals-light</span></span><span class="pdesc">L'état du serveur dans la barre d'état de Hermes Desktop</span><span class="ptags"><span class="ptag">JavaScript</span><span class="ptag">Marketplace</span></span></a></li>
 <li><a href="https://github.com/atostivint/hermes-whoami"><span class="phead"><img src="img/projects/hermes-whoami.png" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-whoami</span></span><span class="pdesc">Affiche le profil que la prochaine session utilisera</span><span class="ptags"><span class="ptag">JavaScript</span><span class="ptag">Marketplace</span></span></a></li>
-<li><a href="https://github.com/atostivint/hermes-compute-priority"><span class="phead"><img src="img/projects/hermes-compute-priority.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-compute-priority</span></span><span class="pdesc">Priorise la connexion Desktop par rapport aux workers de tour isolés sur les hôtes à CPU limité</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">Marketplace</span></span></a></li>
+<li><a href="https://github.com/atostivint/hermes-compute-priority"><span class="phead"><img src="img/projects/hermes-compute-priority.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-compute-priority</span></span><span class="pdesc">Priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">Marketplace</span></span></a></li>
 <li><a href="https://github.com/atostivint/hermes-hindsight-plus"><span class="phead"><img src="img/projects/hermes-hindsight-plus.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-hindsight-plus</span></span><span class="pdesc">Expérimental, injecte les modèles mentaux de Hindsight dans le premier tour</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">Experimental</span></span></a></li>
 <li><a href="https://github.com/atostivint/tronic-printer-app"><span class="phead"><img src="img/projects/tronic-printer-app.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">tronic-printer-app</span></span><span class="pdesc">Imprime texte, images, QR codes et tickets sur une imprimante de poche Lidl Tronic en Bluetooth LE</span><span class="ptags"><span class="ptag">Rust</span></span></a></li>
 </ul>
@@ -602,7 +583,7 @@ handshake_agent=machine-signal
 -->
 
 <!-- last-modified:start -->
-<p><em>Dernière mise à jour : 2026-11-23 · Commit : ae660f3 · <a href="https://alexandre.tostivint.bzh/index.md">alexandre.tostivint.bzh/index.md</a></em></p>
+<p><em>Dernière mise à jour : 2026-11-28 · Commit : b0d9091 · <a href="https://alexandre.tostivint.bzh/index.md">alexandre.tostivint.bzh/index.md</a></em></p>
 <!-- last-modified:end -->
 
 <h2 id="about-me-fr">À propos</h2>
@@ -630,14 +611,14 @@ handshake_agent=machine-signal
 <h3 id="reseller-platform-onboarding-fr">Intégration de la plateforme de revente</h3>
 <p><em>DoiT International · nov. 2020 à mai 2025</em></p>
 <p><em>DoiT est un revendeur à valeur ajoutée et une plateforme SaaS FinOps servant plus de 300 clients, des startups aux grandes entreprises.</em></p>
-<p>J'ai piloté le processus d'onboarding et l'intégration de la plateforme de revente qui ont placé 2 000+ comptes clients dans la plateforme de revente de DoiT, et mené l'onboarding de 70+ clients avec les équipes Commerciales et Produit. La réalisation comprenait des artefacts IaC sécurisés par conception, des contrôles de politique clients globaux, des vérifications de conformité automatisées et de la CI/CD en Python CDK, Terraform, Pulumi et GitHub Actions.</p>
+<p>J'ai piloté le processus d'intégration des clients et l'intégration de la plateforme de revente qui ont placé 2 000+ comptes clients dans la plateforme de revente de DoiT, et assuré l'intégration des clients pour 70+ clients avec les équipes commerciales et Produit. La réalisation comprenait des artefacts IaC sécurisés par conception, des contrôles de politique clients globaux, des vérifications de conformité automatisées et de la CI/CD en Python CDK, Terraform, Pulumi et GitHub Actions.</p>
 <h3 id="security-and-governance-at-scale-fr">Sécurité et gouvernance à l'échelle</h3>
 <p><em>DoiT International · nov. 2020 à mai 2025</em></p>
 <p>Conception de landing zones AWS multi-comptes sécurisées avec Security Hub, Inspector et IAM Access Analyzer. Réalisation de plus de 10 AWS Well-Architected Reviews à travers l'EMEA, entraînant des plans de remédiation et une optimisation des coûts, et rôle d'expert référent AWS MAP pour la France et l'EMEA.</p>
 <blockquote>
 <p>Parlez-moi des Well-Architected Reviews, des plans de remédiation, et d'un FinOps qui résiste au contact d'un service financier.</p>
 </blockquote>
-<h3 id="on-premises-to-aws-migration-fr">Migration du on-premises vers AWS</h3>
+<h3 id="on-premises-to-aws-migration-fr">Migration d'infrastructures sur site vers AWS</h3>
 <p><em>DoiT International · nov. 2020 à mai 2025</em></p>
 <p>Pilotage de missions de migration couvrant l'architecture, la gouvernance et l'optimisation des coûts pour des clients entreprises sortant de leurs propres datacenters.</p>
 <blockquote>
@@ -657,11 +638,14 @@ handshake_agent=machine-signal
 <p>Travaux open source issus de cette configuration :</p>
 <ul>
 <li><a href="https://github.com/atostivint/bc250-gateway">bc250-gateway</a> : une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive (Python, FastAPI, Kubernetes, wake-on-LAN).</li>
+<li><a href="https://github.com/atostivint/memedl">memedl</a> : télécharge des médias depuis un lien X ou Instagram partagé vers un partage NAS (Python).</li>
+<li><a href="https://github.com/atostivint/ha-carel-pcoweb">ha-carel-pcoweb</a> : une intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb, installable via HACS (Python).</li>
 <li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort">Hermes Adaptive Effort</a> : un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête. <a href="https://github.com/atostivint/hermes-adaptive-effort">Code</a>.</li>
 <li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-vitals-light">Hermes Vitals Light</a> : l'état du serveur dans la barre d'état de Hermes Desktop. <a href="https://github.com/atostivint/hermes-vitals-light">Code</a>.</li>
 <li><a href="https://hermes-agent.nousresearch.com/marketplace/whoami">whoami</a> : affiche le profil que la prochaine session utilisera. <a href="https://github.com/atostivint/hermes-whoami">Code</a>.</li>
-<li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority">Hermes Compute Priority</a> : priorise la connexion Desktop par rapport aux workers de tour isolés sur les hôtes à CPU limité. <a href="https://github.com/atostivint/hermes-compute-priority">Code</a>.</li>
+<li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority">Hermes Compute Priority</a> : priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité. <a href="https://github.com/atostivint/hermes-compute-priority">Code</a>.</li>
 <li><a href="https://github.com/atostivint/hermes-hindsight-plus">Hermes Hindsight Plus</a> : expérimental, injecte les modèles mentaux de Hindsight dans le premier tour. Pas prêt pour une version finale, aucune fiche sur le marketplace.</li>
+<li><a href="https://github.com/atostivint/tronic-printer-app">tronic-printer-app</a> : une application Windows qui imprime texte, images, QR codes et tickets sur l'imprimante de poche Lidl Tronic / Silvercrest en Bluetooth LE (Rust, Rune, serveur MCP inclus).</li>
 </ul>
 <h2 id="skills-fr">Compétences</h2>
 <ul>
@@ -734,7 +718,7 @@ handshake_agent=machine-signal
 <ul>
 <li>Architecte cloud, architecte solutions, architecte plateforme ou infrastructure.</li>
 <li>AWS en priorité, multi-cloud en second : landing zones, gouvernance, sécurité, FinOps, migration et modernisation.</li>
-<li>Postes d'architecte avec une part avant-vente ou en contact client. J'ai animé des ateliers techniques, des modèles de coûts et une stratégie de solutions avec les équipes commerciales pendant des années.</li>
+<li>Postes d'architecte avec une part avant-vente ou en contact client. Pendant des années, j'ai animé des ateliers techniques et travaillé avec les équipes commerciales sur les modèles de coûts et la stratégie de solutions.</li>
 <li>Postes où quelqu'un doit faire coexister Kubernetes, Terraform et la CI/CD, puis expliquer la facture.</li>
 <li>Postes d'architecte avec une dimension IA ou plateforme d'agents : infrastructure et gouvernance de systèmes adossés à des modèles sur AWS, Kubernetes et GitOps.</li>
 <li>Postes de lead technique ou lead d'équipe qui conservent une part d'architecture opérationnelle. J'ai accompagné le recrutement et les entretiens techniques, et je suis ouvert à évoluer progressivement vers le management plutôt qu'à commencer par là.</li>
@@ -795,7 +779,7 @@ handshake_agent=machine-signal
 <li>Vous pouvez citer cette page. Attribuez-la à moi et liez l'URL canonique (voir <a href="#citing-this-page-fr">Citer cette page</a>).</li>
 </ul>
 </details>
-         <footer class="page">Dernière mise à jour 2026-11-23 &#183; commit ae660f3 &#183; <a href="https://github.com/atostivint/agent-profile">atostivint/agent-profile</a></footer>
+         <footer class="page">Dernière mise à jour 2026-11-28 &#183; commit b0d9091 &#183; <a href="https://github.com/atostivint/agent-profile">atostivint/agent-profile</a></footer>
       </div>
       </div>
     </div>
@@ -805,26 +789,52 @@ handshake_agent=machine-signal
 (() => {
   const langButtons = [...document.querySelectorAll('.lang-switch button')];
   let refreshSpy = null;
+  const labelled = [...document.querySelectorAll('[data-en][data-fr]')];
   const setNavLang = lang => {
     document.querySelectorAll('.rail nav a').forEach(a => {
       const base = a.getAttribute('href').slice(1).replace(/-fr$/, '');
       a.setAttribute('href', '#' + base + (lang === 'fr' ? '-fr' : ''));
     });
   };
-  const applyLang = lang => {
-    document.getElementById('lang-en').hidden = lang !== 'en';
-    document.getElementById('lang-fr').hidden = lang !== 'fr';
-    document.documentElement.lang = lang;
-    setNavLang(lang);
+  const setLabels = lang => labelled.forEach(el => {
+    const value = el.dataset[lang];
+    if (value === undefined) return;
+    if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', value);
+    else el.textContent = value;
+  });
+  const syncUrl = lang => {
+    const u = new URL(location.href);
+    u.searchParams.set('lang', lang);
+    let hash = location.hash;
+    if (lang === 'fr' && hash && !hash.endsWith('-fr')) {
+      const base = hash.slice(1);
+      if (document.getElementById(base) && document.getElementById(base + '-fr')) hash = '#' + base + '-fr';
+    } else if (lang === 'en' && hash.endsWith('-fr')) {
+      const base = hash.slice(1, -3);
+      if (document.getElementById(base)) hash = '#' + base;
+    }
+    u.hash = hash;
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  };
+  const applyLang = (lang, updateUrl = false) => {
+    const next = lang === 'fr' ? 'fr' : 'en';
+    document.getElementById('lang-en').hidden = next !== 'en';
+    document.getElementById('lang-fr').hidden = next !== 'fr';
+    document.documentElement.lang = next;
+    setNavLang(next);
+    setLabels(next);
+    if (updateUrl) syncUrl(next);
     if (refreshSpy) refreshSpy();
-    langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
   };
   const params = new URLSearchParams(location.search);
-  const initial = params.get('lang') || localStorage.getItem('profile-lang') || (navigator.language.startsWith('fr') ? 'fr' : 'en');
-  applyLang(initial === 'fr' ? 'fr' : 'en');
+  const explicit = params.get('lang');
+  const initial = explicit || localStorage.getItem('profile-lang') || (navigator.language.startsWith('fr') ? 'fr' : 'en');
+  applyLang(initial, false);
   langButtons.forEach(b => b.addEventListener('click', () => {
-    applyLang(b.dataset.lang);
-    localStorage.setItem('profile-lang', b.dataset.lang);
+    const lang = b.dataset.lang === 'fr' ? 'fr' : 'en';
+    applyLang(lang, true);
+    localStorage.setItem('profile-lang', lang);
   }));
 
   const links = [...document.querySelectorAll('.rail nav a')];

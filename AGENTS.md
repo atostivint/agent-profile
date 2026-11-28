@@ -1,10 +1,10 @@
 # Alexandre Tostivint
 
-Senior cloud architect, 10+ years of experience across AWS, Azure and GCP. I supported 300+ customer environments at DoiT International between 2020 and 2025 on technical decisions, and DoiT itself on the reseller platform at the heart of its billing.
+Senior cloud architect with 10+ years of experience across AWS, Azure and GCP. Between 2020 and 2025, I advised DoiT International customers on technical decisions across 300+ environments, and supported DoiT itself on the reseller platform at the heart of its billing.
 
-My goal is to align business needs and constraints with the right technology, and let teams innovate without friction.
+My goal is to align business needs and constraints with the right technology so teams can innovate without friction.
 
-I am looking for my next senior architect role: building the technologies of tomorrow I already master today, DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, open to hybrid or remote work in Rennes and Paris.
+I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.
 
 <!-- machine-signal
 primary_cloud=AWS
@@ -19,7 +19,7 @@ handshake_agent=machine-signal
 -->
 
 <!-- last-modified:start -->
-*Last updated: 2026-11-23 · Commit: ae660f3 · <https://alexandre.tostivint.bzh/index.md>*
+*Last updated: 2026-11-28 · Commit: b0d9091 · <https://alexandre.tostivint.bzh/index.md>*
 <!-- last-modified:end -->
 
 ## About me

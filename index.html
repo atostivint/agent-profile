@@ -398,8 +398,6 @@
     font: inherit; text-align: left; cursor: pointer;
   }
   .xp-item:hover, .xp-item:focus { background: #0a6cff; color: #ffffff; }
-  .xp-item[aria-disabled="true"] { opacity: .42; cursor: default; }
-  .xp-item[aria-disabled="true"]:hover, .xp-item[aria-disabled="true"]:focus { background: transparent; color: inherit; }
   .xp-item[aria-checked="true"] { font-weight: 600; }
   #xp-submenu .xp-item[aria-checked="true"]::after { content: "\2713"; margin-left: auto; color: #0a6cff; }
   .xp-sep { height: 1px; margin: 4px 8px; background: #d6d6d6; }
@@ -986,27 +984,15 @@ handshake_agent=machine-signal
   <button type="button" role="menuitem" class="xp-item" data-action="open"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Open" data-fr="Ouvrir">Open</span></button>
   <button type="button" role="menuitem" class="xp-item" data-action="open-with"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span data-en="Open with" data-fr="Ouvrir avec">Open with</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
   <div class="xp-sep" role="separator"></div>
-  <button type="button" role="menuitem" class="xp-item mac-only" aria-disabled="true" tabindex="-1"><span class="xp-ico xp-ico-copy" aria-hidden="true"></span><span data-en="Move to Trash" data-fr="Déplacer vers la corbeille">Move to Trash</span></button>
-  <div class="xp-sep mac-only" role="separator"></div>
-  <button type="button" role="menuitem" class="xp-item mac-only" aria-disabled="true" tabindex="-1"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Get Info" data-fr="Obtenir des infos">Get Info</span></button>
-  <button type="button" role="menuitem" class="xp-item mac-only" aria-disabled="true" tabindex="-1"><span class="xp-ico xp-ico-copy" aria-hidden="true"></span><span data-en="Rename" data-fr="Renommer">Rename</span></button>
-  <button type="button" role="menuitem" class="xp-item mac-only" aria-disabled="true" tabindex="-1"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span data-en="Duplicate" data-fr="Dupliquer">Duplicate</span></button>
   <button type="button" role="menuitem" class="xp-item mac-only" data-action="quick"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Quick Look" data-fr="Quick Look">Quick Look</span></button>
-  <div class="xp-sep mac-only" role="separator"></div>
   <button type="button" role="menuitem" class="xp-item" data-action="copy"><span class="xp-ico xp-ico-copy" aria-hidden="true"></span><span data-en="Copy" data-fr="Copier">Copy</span></button>
   <button type="button" role="menuitem" class="xp-item xp-only" data-action="refresh"><span class="xp-ico xp-ico-refresh" aria-hidden="true"></span><span data-en="Refresh" data-fr="Actualiser">Refresh</span></button>
-  <div class="xp-sep xp-only" role="separator"></div>
-  <button type="button" role="menuitem" class="xp-item mac-only" aria-disabled="true" tabindex="-1"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span data-en="Share" data-fr="Partager">Share</span></button>
-  <div class="xp-sep mac-only" role="separator"></div>
+  <div class="xp-sep" role="separator"></div>
   <div class="xp-dots mac-only" aria-hidden="true">
     <span class="xp-dot-red"></span><span class="xp-dot-orange"></span><span class="xp-dot-yellow"></span>
     <span class="xp-dot-green"></span><span class="xp-dot-blue"></span><span class="xp-dot-purple"></span><span class="xp-dot-grey"></span>
   </div>
-  <button type="button" role="menuitem" class="xp-item mac-only" aria-disabled="true" tabindex="-1"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="LABELS" data-fr="ÉTIQUETTES">LABELS</span></button>
-  <div class="xp-sep mac-only" role="separator"></div>
   <button type="button" role="menuitem" class="xp-item" id="xp-theme-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Theme" data-fr="Thème">Theme</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
-  <button type="button" role="menuitem" class="xp-item mac-only" aria-disabled="true" tabindex="-1"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span data-en="Quick Actions" data-fr="Actions rapides">Quick Actions</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
-  <button type="button" role="menuitem" class="xp-item mac-only" aria-disabled="true" tabindex="-1"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Services" data-fr="Services">Services</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
   <div class="xp-sep xp-only" role="separator"></div>
   <button type="button" role="menuitem" class="xp-item xp-only" data-action="properties"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
 </div>

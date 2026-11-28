@@ -38,5 +38,7 @@
 | FIX-2 | bugs remontés par 3 audits + lisibilité : rail FR, `?lang=`, fragment, skip link, 9 projets, estampille, typographie 65ch/gauche, rail étroite fixe | content | done | `13b478e` ; preuve complète (5 largeurs, scénarios FR/EN, diff), Pages en cours de vérification | |
 | THEME-1 | menu contextuel de thèmes au clic droit | content | done | `5d8b011` ; défaut / XP Luna / sombre / clair, persistance localStorage, clamp + Échap + flèches, libellés FR/EN ; Pages `46156588515` vert, live vérifié | |
 | THEME-2 | vrai menu XP à sous-menu Thème + habillage XP complet | content | done | `9cb1926` ; menu 6 items + sous-menu 4 options, Tahoma, bordure bleue, barre des tâches démarrer/horloge, persistance ; Pages `46157823597` vert, live vérifié | |
+| THEME-3 | réplique XP plus fidèle : titre, menus, outils, adresse, tâches | content | done | `d3e9a13` ; barre de titre à 3 boutons, menus/outils/adresse, Démarrer à deux colonnes, lancement rapide et plateau ; vérifié CDP | |
+| MENU-1 | menu contextuel macOS par défaut, XP sous Windows | content | done | `812d452` ; macOS Finder translucide 13 items + 7 pastilles, XP argenté 6 items, sous-menu Thème conservé ; Pages `46158975563` vert, live vérifié | |
 
 Statuts : `ready`, `blocked`, `in_progress`, `done`, `cancelled`. Les arbitrages sont dans `decisions.md`.

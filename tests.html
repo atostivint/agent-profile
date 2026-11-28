@@ -83,108 +83,129 @@
     return [...d().querySelectorAll('#lang-' + lang + ' ul.projects img')].filter(x => x.naturalWidth > 0).length;
   }
 
-  async function openFavorites(target) {
-    click('[data-menu="favorites"]');
-    await sleep(60);
-    click('[data-dropdown="favorites"] [data-nav="' + target + '"]');
-    await sleep(80);
-  }
-
   const tests = [
-    ['default_chrome_hidden', async () => {
+    ['chrome_and_removals', async () => {
       await setTheme('default');
-      const selectors = ['.xp-menubar', '.xp-toolbar', '.xp-address', '.xp-taskbar', '.xp-controls', '.bar .xp-ie-icon'];
-      const shown = selectors.filter(s => visible(q(s)));
-      if (shown.length) return { ok: false, detail: 'visible: ' + shown.join(', ') };
-      const dots = qa('.bar .dot').filter(visible);
+      const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="min"]', '[data-window="close"]'];
+      const remaining = removed.filter(s => q(s));
+      if (remaining.length) return { ok: false, detail: 'still present: ' + remaining.join(', ') };
+      const xpBits = ['.xp-toolbar', '.xp-address', '.xp-controls', '.bar .xp-ie-icon'];
+      const shownDefault = xpBits.filter(s => visible(q(s)));
+      const dotsDefault = qa('.bar .dot').filter(visible).length;
       const before = cssPseudo('h1', '::before', 'content');
-      const ok = dots.length === 3 && before && before !== 'none';
-      return { ok, detail: 'dots=' + dots.length + ', h1::before=' + before };
-    }],
-
-    ['xp_chrome_visible', async () => {
       await setTheme('xp');
-      const selectors = ['.xp-menubar', '.xp-toolbar', '.xp-address', '.xp-taskbar', '.xp-controls', '.bar .xp-ie-icon'];
-      const missing = selectors.filter(s => hidden(q(s)));
-      if (missing.length) return { ok: false, detail: 'hidden: ' + missing.join(', ') };
-      const dots = qa('.bar .dot').filter(visible).length;
+      const missingXp = xpBits.filter(s => hidden(q(s)));
+      const dotsXp = qa('.bar .dot').filter(visible).length;
       const title = (q('.title-xp') || {}).textContent || '';
       const controls = qa('.xp-controls button').length;
-      const h1 = cssPseudo('h1', '::before', 'content');
-      const h2 = cssPseudo('h2', '::before', 'content');
-      const ok = dots === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
-                 controls === 3 && (!h1 || h1 === 'none') && (!h2 || h2 === 'none');
-      return { ok, detail: 'dots=' + dots + ', controls=' + controls + ', title=' + title + ', h1=' + h1 + ', h2=' + h2 };
+      const ok = !shownDefault.length && dotsDefault === 3 && before && before !== 'none' &&
+                 !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
+                 controls === 1;
+      return { ok, detail: 'defaultShown=' + shownDefault.join(',') + ', dots=' + dotsDefault + '/' + dotsXp +
+                          ', xpMissing=' + missingXp.join(',') + ', controls=' + controls };
     }],
 
-    ['xp_menus_real', async () => {
+    ['toolbar_navigation', async () => {
       await setTheme('xp');
-      const buttons = qa('.xp-mbar-btn').length;
-      click('[data-menu="file"]');
+      const order = qa('.xp-toolbar button').map(b => b.getAttribute('data-tool'));
+      const expected = ['home', 'missions', 'projects', 'skills', 'contact', 'search'];
+      const ordered = order.join(',') === expected.join(',');
+      const hasField = !!q('#xp-search');
+      const navs = { home: 'alexandre-tostivint', missions: 'missions', projects: 'open-source-projects', skills: 'skills', contact: 'contact' };
+      const details = [];
+      let navOk = true;
+      for (const key of Object.keys(navs)) {
+        click('.xp-toolbar button[data-tool="' + key + '"]');
+        await sleep(70);
+        const h = w().location.hash;
+        const good = h.indexOf(navs[key]) >= 0;
+        navOk = navOk && good;
+        details.push(key + '=' + h);
+      }
+      click('.lang-switch button[data-lang="fr"]');
+      await sleep(90);
+      click('.xp-toolbar button[data-tool="skills"]');
+      await sleep(70);
+      const frHash = w().location.hash;
+      click('.lang-switch button[data-lang="en"]');
+      await sleep(90);
+      const frOk = frHash.indexOf('skills-fr') >= 0;
+      const ok = ordered && hasField && navOk && frOk;
+      return { ok, detail: 'order=' + order.join(',') + ', field=' + hasField + ', nav=' + navOk +
+                          ', fr=' + frHash + '/' + frOk + ' | ' + details.join(' ') };
+    }],
+
+    ['functional_search', async () => {
+      await setTheme('xp');
+      const input = q('#xp-search');
+      const status = q('#xp-search-status');
+      if (!input || !status) return { ok: false, detail: 'missing search control' };
+      const lang = w().document.documentElement.lang;
+      const query = lang === 'fr' ? 'Kubernetes' : 'Kubernetes';
+      input.value = query;
+      input.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      await sleep(90);
+      const marks = qa('mark[data-search-hit]').length;
+      const statusText = status.textContent;
+      const statusShown = visible(status);
+      input.value = '';
+      input.dispatchEvent(new (w().Event)('input', { bubbles: true }));
       await sleep(60);
-      const menu = q('[data-dropdown="file"]');
-      const items = menu && visible(menu) ? menu.querySelectorAll('[role="menuitem"]').length : 0;
-      click('[data-menu="edit"]');
-      await sleep(60);
-      const switched = visible(q('[data-dropdown="edit"]')) && hidden(menu);
-      click('body');
-      w().dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
-      await sleep(60);
-      const closed = hidden(menu) && hidden(q('[data-dropdown="edit"]'));
-      w().dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 150, clientY: 150, bubbles: true, cancelable: true }));
-      await sleep(60);
+      const cleared = qa('mark[data-search-hit]').length === 0 && hidden(status);
+      const ok = marks > 0 && statusShown && /[0-9]/.test(statusText) && cleared;
+      return { ok, detail: 'lang=' + lang + ', query=' + query + ', marks=' + marks + ', status=' +
+                          statusText + ', shown=' + statusShown + ', cleared=' + cleared };
+    }],
+
+    ['xp_context_menu', async () => {
+      await setTheme('xp');
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 150, clientY: 150, bubbles: true, cancelable: true }));
+      await sleep(70);
+      const menuOpen = visible(q('#xp-menu'));
       click('#xp-theme-parent');
-      await sleep(60);
-      const subOpened = !q('#xp-submenu').hidden;
+      await sleep(70);
+      const subOpen = visible(q('#xp-submenu'));
+      const options = qa('#xp-submenu [data-theme-value]').map(b => b.getAttribute('data-theme-value'));
       q('#xp-submenu').dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowLeft', bubbles: true }));
-      await sleep(60);
-      const subClosed = q('#xp-submenu').hidden;
-      w().dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
-      return { ok: buttons === 6 && items === 3 && switched && closed && subOpened && subClosed,
-               detail: 'buttons=' + buttons + ', file items=' + items + ', switched=' + switched +
-                       ', closed=' + closed + ', submenu=' + subOpened + '/' + subClosed };
+      await sleep(70);
+      const subClosed = hidden(q('#xp-submenu'));
+      d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+      await sleep(70);
+      const menuClosed = hidden(q('#xp-menu'));
+      const ok = menuOpen && subOpen && subClosed && menuClosed &&
+                 options.length === 4 && options.indexOf('xp') >= 0;
+      return { ok, detail: 'open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
+                          menuClosed + ', options=' + options.join(',') };
     }],
 
-    ['window_controls', async () => {
+    ['layout_and_window', async () => {
       await setTheme('xp');
+      const rail = [], center = [];
+      for (const width of [1000, 1370]) {
+        frame.style.width = width + 'px';
+        await sleep(200);
+        const railLeft = Math.round(q('.rail').getBoundingClientRect().left);
+        const mainRect = q('main').getBoundingClientRect();
+        const mcs = w().getComputedStyle(q('main'));
+        const left = mainRect.left + parseFloat(mcs.paddingLeft);
+        const right = mainRect.right - parseFloat(mcs.paddingRight);
+        const winRect = q('.win').getBoundingClientRect();
+        rail.push(width + ':' + railLeft);
+        center.push(width + ':' + Math.abs(Math.round(winRect.left - left) - Math.round(right - winRect.right)));
+      }
+      frame.style.width = '';
       const win = q('.win');
-      const sizes = qa('.xp-controls button').map(x => Math.round(x.getBoundingClientRect().width) + 'x' + Math.round(x.getBoundingClientRect().height));
-      const gap = w().getComputedStyle(q('.xp-controls')).gap;
-      const geometry = sizes.length === 3 && sizes.every(s => s === '32x32') && gap === '2px';
-      const details = ['geometry=' + geometry];
-      click('[data-window="min"]'); await sleep(50);
-      details.push('min=' + win.classList.contains('is-minimized') + '/' + visible(q('#xp-task-min')));
-      click('#xp-task-min'); await sleep(50);
-      details.push('restoreMin=' + !win.classList.contains('is-minimized'));
-      click('[data-window="max"]'); await sleep(50);
-      details.push('max=' + win.classList.contains('is-maximized') + '/' + q('[data-window="max"]').getAttribute('aria-pressed'));
-      click('[data-window="max"]'); await sleep(50);
-      details.push('unmax=' + !win.classList.contains('is-maximized'));
-      click('[data-window="close"]'); await sleep(50);
-      details.push('close=' + win.classList.contains('is-closed') + '/' + visible(q('#xp-task-close')));
-      click('#xp-task-close'); await sleep(50);
-      details.push('restoreClose=' + !win.classList.contains('is-closed'));
-      const ok = details.every(x => x.indexOf('false') < 0 && x.indexOf('null') < 0);
-      return { ok, detail: details.join(', ') };
-    }],
-
-    ['internal_history', async () => {
-      await setTheme('xp');
-      const startBack = q('[data-tool="back"]').getAttribute('aria-disabled');
-      await openFavorites('missions');
-      const atMissions = w().location.hash;
-      await openFavorites('skills');
-      const atSkills = w().location.hash;
-      click('[data-tool="back"]'); await sleep(80);
-      const backHash = w().location.hash;
-      click('[data-tool="forward"]'); await sleep(80);
-      const fwdHash = w().location.hash;
-      const endForward = q('[data-tool="forward"]').getAttribute('aria-disabled');
-      const ok = startBack === 'true' && atMissions.indexOf('missions') >= 0 &&
-                 atSkills.indexOf('skills') >= 0 && backHash.indexOf('missions') >= 0 &&
-                 fwdHash.indexOf('skills') >= 0 && endForward === 'true';
-      return { ok, detail: 'startBack=' + startBack + ', missions=' + atMissions + ', skills=' + atSkills +
-                           ', back=' + backHash + ', forward=' + fwdHash + ', endForward=' + endForward };
+      click('[data-window="max"]');
+      await sleep(70);
+      const maxed = win.classList.contains('is-maximized') &&
+                    q('[data-window="max"]').getAttribute('aria-pressed') === 'true';
+      click('[data-window="max"]');
+      await sleep(70);
+      const restored = !win.classList.contains('is-maximized') &&
+                       q('[data-window="max"]').getAttribute('aria-pressed') === 'false';
+      const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) && maxed && restored;
+      return { ok, detail: 'rail=' + rail.join(',') + ', centerDelta=' + center.join(',') +
+                          ', max=' + maxed + ', restore=' + restored };
     }],
 
     ['projects_cards', async () => {
@@ -229,7 +250,7 @@
     ['no_horizontal_overflow', async () => {
       await setTheme('xp');
       const results = [];
-      for (const width of [390, 1000]) {
+      for (const width of [390, 756, 1370]) {
         frame.style.width = width + 'px';
         await sleep(180);
         const root = d().documentElement;

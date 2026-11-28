@@ -11,6 +11,17 @@
 <link rel="alternate" hreflang="fr" href="https://alexandre.tostivint.bzh/?lang=fr" />
 <link rel="alternate" type="text/markdown" href="/index.md" title="Agent-readable profile" />
 <link rel="alternate" type="application/pdf" href="https://cv.alexandre.tostivint.bzh/resume.pdf" title="CV" />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('profile-theme');
+    if (t === 'xp' || t === 'dark' || t === 'light') {
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelector('meta[name="color-scheme"]').setAttribute('content', t === 'dark' ? 'dark' : 'light');
+    }
+  } catch (e) {}
+})();
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Alexandre Tostivint","jobTitle":"Senior Cloud Architect","url":"https://alexandre.tostivint.bzh/","address":{"@type":"PostalAddress","addressLocality":"Rennes","addressCountry":"FR"},"knowsAbout":["AWS","Azure","GCP","Kubernetes","Terraform","FinOps","Well-Architected","MCP","RAG"],"sameAs":["https://www.linkedin.com/in/alexandretostivint/","https://github.com/atostivint","https://cv.alexandre.tostivint.bzh/resume.pdf"]}
 </script>
@@ -36,6 +47,30 @@
       --rule-dot:#e6e8eb; --tint:rgba(20,24,29,.07);
     }
   }
+  html[data-theme="dark"] {
+    --bg:#0a0c0f; --rail:#0d1117; --panel:#11151a; --chrome:#0e1216;
+    --line:#232a33; --ink:#d6dee7; --head:#ffffff; --dim:#8f98a4;
+    --accent:#79c0ff; --prompt:#7ee787; --subhead:#f0b429; --mark:#7d8794;
+    --quote:#0d1216; --code:#161c22; --shadow:0 24px 60px rgba(0,0,0,.45);
+    --rule-dot:#1c232b; --tint:rgba(214,222,231,.07);
+  }
+  html[data-theme="light"] {
+    --bg:#ffffff; --rail:#f7f8fa; --panel:#ffffff; --chrome:#f3f5f8;
+    --line:#e6e8eb; --ink:#333a43; --head:#14181d; --dim:#5b6470;
+    --accent:#1f4fd8; --prompt:#0f7b3f; --subhead:#334155; --mark:#5b6470;
+    --quote:#f8f9fb; --code:#f3f5f8; --shadow:0 18px 44px rgba(15,23,42,.08);
+    --rule-dot:#e6e8eb; --tint:rgba(20,24,29,.07);
+  }
+  html[data-theme="xp"] {
+    --bg:#f4f3ee; --rail:#ece9d8; --panel:#ffffff; --chrome:#ece9d8;
+    --line:#b7c0cd; --ink:#1b1b1b; --head:#0a246a; --dim:#465770;
+    --accent:#0a246a; --prompt:#1e6b2f; --subhead:#0a246a; --mark:#6b7280;
+    --quote:#f5f6f7; --code:#e4e8ee; --shadow:0 8px 24px rgba(10,36,106,.12);
+    --rule-dot:#c9d1db; --tint:rgba(10,36,106,.07);
+  }
+  html[data-theme="xp"] .bar { background: linear-gradient(90deg, #0058e6, #3a8cf7); }
+  html[data-theme="xp"] .bar .title { color: #ffffff; }
+  html[data-theme="xp"] .win { border-radius: 14px; }
 
   * { box-sizing: border-box; }
   body {
@@ -262,6 +297,19 @@
   .lang-switch button[aria-pressed="true"] { color: var(--head); border-color: var(--prompt); }
   .rail .id { margin-bottom: 8px; }
   @media (max-width: 900px) { .lang-switch { margin: 0; } }
+  .theme-menu {
+    position: fixed; z-index: 200; min-width: 12rem; padding: 6px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+  .theme-menu[hidden] { display: none; }
+  .theme-menu button {
+    display: block; width: 100%; min-height: 44px; padding: 8px 12px;
+    border: 0; border-radius: 6px; background: transparent; color: var(--ink);
+    font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+  }
+  .theme-menu button:hover { background: var(--tint); }
+  .theme-menu button[aria-checked="true"] { color: var(--accent); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -785,6 +833,12 @@ handshake_agent=machine-signal
     </div>
   </main>
 </div>
+<div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" data-en="Theme" data-fr="Thème" aria-hidden="true" hidden>
+  <button type="button" role="menuitemradio" aria-checked="true" data-theme-value="default" data-en="Default" data-fr="Par défaut">Default</button>
+  <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="xp" data-en="XP Luna" data-fr="XP Luna">XP Luna</button>
+  <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="dark" data-en="Dark" data-fr="Sombre">Dark</button>
+  <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="light" data-en="Light" data-fr="Clair">Light</button>
+</div>
 <script>
 (() => {
   const langButtons = [...document.querySelectorAll('.lang-switch button')];
@@ -872,6 +926,53 @@ handshake_agent=machine-signal
       if (box) box.open = true;
     }
   }));
+})();
+</script>
+<script>
+(() => {
+  const menu = document.getElementById('theme-menu');
+  const items = [...menu.querySelectorAll('[data-theme-value]')];
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const valid = ['default', 'xp', 'dark', 'light'];
+  const close = () => { menu.hidden = true; menu.setAttribute('aria-hidden', 'true'); };
+  const applyTheme = (theme, persist) => {
+    const next = valid.indexOf(theme) >= 0 ? theme : 'default';
+    if (next === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', next);
+    meta.setAttribute('content', next === 'dark' ? 'dark' : next === 'default' ? 'dark light' : 'light');
+    items.forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeValue === next)));
+    if (persist) { try { localStorage.setItem('profile-theme', next); } catch (e) {} }
+    close();
+  };
+  const open = (x, y) => {
+    menu.hidden = false;
+    menu.setAttribute('aria-hidden', 'false');
+    const w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px';
+    menu.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
+    items[0].focus();
+  };
+  document.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    if (menu.contains(e.target)) return;
+    open(e.clientX, e.clientY);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
+  window.addEventListener('blur', close);
+  menu.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const i = items.indexOf(document.activeElement);
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      items[(i + step + items.length) % items.length].focus();
+    }
+  });
+  items.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeValue, true)));
+  document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', close));
+  let stored = 'default';
+  try { stored = localStorage.getItem('profile-theme') || 'default'; } catch (e) {}
+  applyTheme(stored, false);
 })();
 </script>
 </body>

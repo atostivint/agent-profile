@@ -102,6 +102,59 @@
   }
   html[data-theme="xp"] .xp-taskbar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   html[data-theme="xp"] .xp-clock { margin-left: auto; padding: 2px 8px; background: #0a246a; border-radius: 3px; }
+  .xp-menubar, .xp-toolbar, .xp-address, .xp-start-menu, .xp-window-icon, .xp-controls { display: none; }
+  html[data-theme="xp"] .bar { border-radius: 10px 10px 0 0; padding: 4px 6px; gap: 6px; }
+  html[data-theme="xp"] .bar .dot { display: none; }
+  html[data-theme="xp"] .bar .title { margin-left: 6px; font: 700 12px Tahoma, Verdana, sans-serif; }
+  html[data-theme="xp"] .xp-window-icon { display: block; width: 16px; height: 16px; border: 1px solid #0a246a; border-radius: 3px; background: linear-gradient(#ffffff, #b9d6f2); }
+  html[data-theme="xp"] .xp-controls { display: flex; gap: 2px; margin-left: auto; }
+  html[data-theme="xp"] .xp-controls span {
+    display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border: 1px solid #0a246a; border-radius: 3px; background: linear-gradient(#3a8cf7, #0058e6);
+  }
+  html[data-theme="xp"] .xp-controls .xp-min::after { content: ""; width: 12px; height: 2px; background: #ffffff; }
+  html[data-theme="xp"] .xp-controls .xp-max::after { content: ""; width: 11px; height: 11px; border: 2px solid #ffffff; }
+  html[data-theme="xp"] .xp-controls .xp-close::after { content: "\00D7"; color: #ffffff; font: 700 16px Tahoma, sans-serif; }
+  html[data-theme="xp"] .xp-menubar {
+    display: flex; flex-wrap: wrap; gap: 2px; padding: 3px 6px;
+    background: #ffffff; border-bottom: 1px solid #b7c0cd; font: 12px Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .xp-menubar button { border: 0; background: transparent; padding: 6px 8px; min-height: 32px; font: inherit; color: #1b1b1b; cursor: pointer; }
+  html[data-theme="xp"] .xp-menubar button:hover { background: #316ac5; color: #ffffff; }
+  html[data-theme="xp"] .xp-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 6px;
+    background: linear-gradient(#ffffff, #ece9d8); border-bottom: 1px solid #b7c0cd;
+  }
+  html[data-theme="xp"] .xp-toolbar button {
+    display: flex; align-items: center; gap: 5px; min-height: 34px; padding: 4px 8px;
+    border: 1px solid #b7c0cd; border-radius: 3px; background: linear-gradient(#ffffff, #ece9d8);
+    font: 12px Tahoma, Verdana, sans-serif; color: #0a246a; cursor: pointer;
+  }
+  html[data-theme="xp"] .xp-toolbar button:hover { border-color: #245edb; }
+  html[data-theme="xp"] .xp-glyph { width: 12px; height: 12px; border: 1px solid #0a246a; background: #dce6f7; border-radius: 2px; }
+  html[data-theme="xp"] .xp-search { min-height: 30px; width: 100px; border: 1px solid #7f9db9; font: 12px Tahoma, sans-serif; padding: 2px 6px; }
+  html[data-theme="xp"] .xp-address { display: flex; align-items: center; gap: 5px; padding: 5px 6px; background: #ece9d8; border-bottom: 1px solid #b7c0cd; }
+  html[data-theme="xp"] .xp-address input { flex: 1; min-width: 0; min-height: 30px; background: #ffffff; border: 1px solid #7f9db9; font: 12px Tahoma, sans-serif; padding: 2px 8px; }
+  html[data-theme="xp"] .xp-go { min-height: 30px; padding: 2px 10px; border: 1px solid #245edb; border-radius: 3px; background: linear-gradient(#ffffff, #ece9d8); font: 12px Tahoma, sans-serif; color: #0a246a; cursor: pointer; }
+  html[data-theme="xp"] .xp-go::before { content: "\25B6"; color: #1e6b2f; margin-right: 5px; }
+  html[data-theme="xp"] .xp-quick { display: flex; gap: 4px; }
+  html[data-theme="xp"] .xp-quick button { width: 28px; height: 28px; border: 1px solid #1e5bb5; background: #dce6f7; border-radius: 3px; cursor: pointer; color: #0a246a; font: 700 12px Tahoma, sans-serif; }
+  html[data-theme="xp"] .xp-q-folder { display: block; width: 14px; height: 10px; margin: 0 auto; background: #f9d776; border: 1px solid #0a246a; border-radius: 2px; box-shadow: 0 -3px 0 -1px #f9d776; }
+  html[data-theme="xp"] .xp-q-mail { display: block; width: 14px; height: 10px; margin: 0 auto; background: #ffffff; border: 1px solid #0a246a; border-radius: 2px; position: relative; }
+  html[data-theme="xp"] .xp-q-mail::after { content: ""; position: absolute; left: 1px; top: 1px; width: 10px; height: 6px; border-top: 1px solid #0a246a; transform: rotate(-28deg); }
+  html[data-theme="xp"] .xp-tray { margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 2px 8px; border-left: 1px solid #1e5bb5; }
+  html[data-theme="xp"] .xp-clock { margin-left: 0; }
+  html[data-theme="xp"] .xp-shield { width: 12px; height: 12px; border-radius: 50%; background: #f5c542; border: 1px solid #ffffff; }
+  html[data-theme="xp"] .xp-start-menu:not([hidden]) {
+    display: grid; grid-template-columns: 110px 1fr; gap: 0;
+    position: fixed; left: 8px; bottom: 40px; z-index: 180; width: 320px; min-height: 180px;
+    background: #ffffff; border: 2px solid #245edb; border-radius: 8px 8px 0 0;
+    box-shadow: 2px 2px 10px rgba(10,36,106,.35); font: 12px Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .xp-start-side { background: linear-gradient(#0058e6, #3a8cf7); color: #ffffff; padding: 12px 8px; font-weight: 700; border-radius: 6px 0 0 0; }
+  html[data-theme="xp"] .xp-start-links { display: flex; flex-direction: column; padding: 6px; }
+  html[data-theme="xp"] .xp-start-links button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 8px; border: 0; background: transparent; font: inherit; color: #1b1b1b; text-align: left; cursor: pointer; }
+  html[data-theme="xp"] .xp-start-links button:hover { background: #316ac5; color: #ffffff; }
 
   * { box-sizing: border-box; }
   body {
@@ -394,8 +447,30 @@
   <main id="main-content" tabindex="-1">
     <div class="win">
       <div class="bar">
+        <span class="xp-window-icon" aria-hidden="true"></span>
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
         <span class="title">alexandre@tostivint:~ % curl alexandre.tostivint.bzh</span>
+        <span class="xp-controls" aria-hidden="true"><span class="xp-min"></span><span class="xp-max"></span><span class="xp-close"></span></span>
+      </div>
+      <div class="xp-menubar" role="group" aria-label="Menu bar" data-en="Menu bar" data-fr="Barre de menus">
+        <button type="button" data-action="file" data-en="File" data-fr="Fichier">File</button>
+        <button type="button" data-action="edit" data-en="Edit" data-fr="Édition">Edit</button>
+        <button type="button" data-action="view" data-en="View" data-fr="Affichage">View</button>
+        <button type="button" data-action="favorites" data-en="Favorites" data-fr="Favoris">Favorites</button>
+        <button type="button" data-action="tools" data-en="Tools" data-fr="Outils">Tools</button>
+        <button type="button" data-action="help" data-en="Help" data-fr="Aide">Help</button>
+      </div>
+      <div class="xp-toolbar" role="group" aria-label="Toolbar" data-en="Toolbar" data-fr="Barre d'outils">
+        <button type="button" data-tool="back"><span class="xp-glyph" aria-hidden="true"></span><span data-en="Back" data-fr="Retour">Back</span></button>
+        <button type="button" data-tool="forward"><span class="xp-glyph" aria-hidden="true"></span><span data-en="Forward" data-fr="Avant">Forward</span></button>
+        <button type="button" data-tool="search"><span class="xp-glyph" aria-hidden="true"></span><span data-en="Search" data-fr="Rechercher">Search</span></button>
+        <button type="button" data-tool="folders"><span class="xp-glyph" aria-hidden="true"></span><span data-en="Folders" data-fr="Dossiers">Folders</span></button>
+        <input class="xp-search" id="xp-search" type="search" placeholder="Find in page" aria-label="Find in page" data-en="Find in page" data-fr="Rechercher dans la page" />
+      </div>
+      <div class="xp-address">
+        <span class="xp-glyph" aria-hidden="true"></span>
+        <input type="text" value="Alexandre Tostivint" readonly aria-label="Address" />
+        <button type="button" class="xp-go" data-en="Go" data-fr="Go">Go</button>
       </div>
       <div class="lang" lang="en" id="lang-en">
        <div class="body">
@@ -893,8 +968,24 @@ handshake_agent=machine-signal
 </div>
 <div class="xp-taskbar">
   <button type="button" class="xp-start" id="xp-start" aria-label="start"><span class="xp-flag" aria-hidden="true"></span><span data-en="start" data-fr="démarrer">démarrer</span></button>
+  <span class="xp-quick" role="group" aria-label="Quick launch" data-en="Quick launch" data-fr="Lancement rapide">
+    <button type="button" data-nav="projects" aria-label="Projects" data-en="Projects" data-fr="Projets"><span class="xp-q-folder" aria-hidden="true"></span></button>
+    <button type="button" data-nav="contact" aria-label="Contact" data-en="Contact" data-fr="Contact"><span class="xp-q-mail" aria-hidden="true"></span></button>
+  </span>
   <span class="xp-taskbar-name">Alexandre Tostivint</span>
-  <time class="xp-clock" id="xp-clock"></time>
+  <span class="xp-tray" role="group" aria-label="System tray" data-en="System tray" data-fr="Plateau système">
+    <span class="xp-shield" aria-hidden="true"></span>
+    <time class="xp-clock" id="xp-clock"></time>
+  </span>
+</div>
+<div class="xp-start-menu" id="xp-start-menu" role="menu" aria-label="Start menu" data-en="Start menu" data-fr="Menu Démarrer" hidden>
+  <div class="xp-start-side">Windows XP</div>
+  <div class="xp-start-links">
+    <button type="button" role="menuitem" data-nav="about" data-en="About" data-fr="À propos">About</button>
+    <button type="button" role="menuitem" data-nav="projects" data-en="Projects" data-fr="Projets">Projects</button>
+    <button type="button" role="menuitem" data-nav="skills" data-en="Skills" data-fr="Compétences">Skills</button>
+    <button type="button" role="menuitem" data-nav="contact" data-en="Contact" data-fr="Contact">Contact</button>
+  </div>
 </div>
 <script>
 (() => {
@@ -1078,7 +1169,56 @@ handshake_agent=machine-signal
     closeAll();
     actions[b.dataset.action]();
   }));
-  document.getElementById('xp-start').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  const startMenu = document.getElementById('xp-start-menu');
+  const closeStart = () => { startMenu.hidden = true; };
+  document.getElementById('xp-start').addEventListener('click', e => {
+    e.stopPropagation();
+    startMenu.hidden = !startMenu.hidden;
+  });
+  document.addEventListener('click', e => {
+    if (!startMenu.contains(e.target) && e.target.id !== 'xp-start') closeStart();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStart(); });
+  const navTargets = () => {
+    const fr = document.documentElement.lang === 'fr';
+    return { about: fr ? '#about-me-fr' : '#about-me',
+             projects: fr ? '#open-source-projects-fr' : '#open-source-projects',
+             skills: fr ? '#skills-fr' : '#skills',
+             contact: fr ? '#contact-fr' : '#contact' };
+  };
+  document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => {
+    closeStart();
+    location.hash = navTargets()[b.dataset.nav];
+  }));
+  const copyUrl = () => { try { navigator.clipboard.writeText(location.href).catch(() => {}); } catch (e) {} };
+  document.querySelectorAll('.xp-menubar button[data-action]').forEach(b => b.addEventListener('click', e => {
+    const a = b.dataset.action;
+    if (a === 'file') location.href = '/index.md';
+    else if (a === 'edit') copyUrl();
+    else if (a === 'view') {
+      const box = document.querySelector('#lang-' + (document.documentElement.lang === 'fr' ? 'fr' : 'en') + ' details.projects-details');
+      if (box) box.open = !box.open;
+    } else if (a === 'favorites') location.hash = navTargets().projects;
+    else if (a === 'tools') {
+      e.stopPropagation();
+      document.dispatchEvent(new MouseEvent('contextmenu', { clientX: Math.round(innerWidth / 2), clientY: 140, bubbles: true, cancelable: true }));
+    }
+    else if (a === 'help') location.hash = navTargets().contact;
+  }));
+  const back = document.querySelector('[data-tool=back]');
+  const forward = document.querySelector('[data-tool=forward]');
+  if (back) back.addEventListener('click', () => history.back());
+  if (forward) forward.addEventListener('click', () => history.forward());
+  const search = document.querySelector('[data-tool=search]');
+  const find = document.getElementById('xp-search');
+  if (search) search.addEventListener('click', () => find.focus());
+  if (find) find.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); window.find(find.value); }
+  });
+  const folders = document.querySelector('[data-tool=folders]');
+  if (folders) folders.addEventListener('click', () => { location.hash = navTargets().projects; });
+  const go = document.querySelector('.xp-go');
+  if (go) go.addEventListener('click', () => location.reload());
   document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', closeAll));
   const clock = document.getElementById('xp-clock');
   const tick = () => {

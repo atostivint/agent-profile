@@ -103,29 +103,19 @@
     html[data-theme="xp"] .xp-dropdown:not([hidden]) { min-width: 152px; }
   }
   .xp-taskbar, .xp-menubar, .xp-toolbar, .xp-address, .xp-start-menu, .xp-window-icon, .xp-controls, .xp-taskbtn { display: none; }
-  /* CSS IE 'e' icon */
-  .xp-ie-icon {
-    display: none; align-items: center; justify-content: center; position: relative;
-    width: 16px; height: 16px; flex: 0 0 16px; border-radius: 50%;
-    background: radial-gradient(circle at 32% 30%, #8be2ff 0%, #1e78e8 58%, #0a3a9c 100%);
-    border: 1px solid #08296e; box-shadow: inset 0 1px 1px rgba(255,255,255,.7);
-    color: #ffffff; font: 900 12px/1 Georgia, "Times New Roman", serif; text-shadow: 0 1px 1px #06225c;
-  }
-  .xp-ie-icon::before { content: "e"; transform: translateY(-0.5px); }
-  .xp-ie-icon::after {
-    content: ""; position: absolute; inset: 1px -1px 1px -1px;
-    border-top: 2px solid #ffd447; border-bottom: 1.5px solid #ffd447;
-    border-radius: 50%; transform: rotate(-24deg); pointer-events: none;
-  }
+  /* Local IE artwork, only in the XP theme */
+  .xp-ie-icon { display: none; width: 16px; height: 16px; flex: 0 0 16px; object-fit: contain; }
+  html:not([data-theme="xp"]) .xp-ie-icon { display: none; }
   html[data-theme="xp"] .xp-window-icon { display: inline-flex; }
-  html[data-theme="xp"] .xp-ie-icon { display: inline-flex; }
-  html[data-theme="xp"] .xp-controls { display: flex; gap: 3px; margin-left: auto; }
+  html[data-theme="xp"] .xp-ie-icon { display: inline-block; }
+  html[data-theme="xp"] .bar { padding-right: 0; }
+  html[data-theme="xp"] .xp-controls { display: flex; gap: 2px; margin-left: auto; margin-right: 0; }
   html[data-theme="xp"] .xp-controls button {
-    display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+    display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0;
     border: 0; background: transparent; cursor: pointer; position: relative;
   }
   html[data-theme="xp"] .xp-controls button::before {
-    content: ""; width: 22px; height: 22px; border-radius: 4px;
+    content: ""; width: 18px; height: 18px; border-radius: 3px;
     border: 1px solid #ffffff;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 1px rgba(0,0,0,.35);
     background: radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
@@ -274,16 +264,8 @@
     content: ""; position: absolute; left: 13px; top: 13px; width: 7px; height: 3px;
     background: #8a5a18; transform: rotate(45deg); transform-origin: left center; border-radius: 1px;
   }
-  /* Folders: yellow folder with tab */
-  .xp-ic-folder::before {
-    content: ""; position: absolute; left: 2px; top: 4px; width: 8px; height: 4px;
-    background: #f3c44c; border: 1px solid #9c6e12; border-bottom: 0; border-radius: 2px 2px 0 0;
-  }
-  .xp-ic-folder::after {
-    content: ""; position: absolute; left: 2px; top: 7px; width: 18px; height: 12px;
-    background: linear-gradient(180deg, #ffe98a, #f0b932); border: 1px solid #9c6e12; border-radius: 0 2px 2px 2px;
-    box-sizing: border-box;
-  }
+  /* Folders: local Wikimedia artwork */
+  .xp-ic-folder { display: block; width: 20px; height: 20px; object-fit: contain; }
   /* Favorites: golden 5-point star via clip-path */
   .xp-ic-star::before {
     content: ""; position: absolute; inset: 1px;
@@ -410,11 +392,8 @@
   }
   html[data-theme="xp"] .xp-start:hover { filter: brightness(1.06); }
   html[data-theme="xp"] .xp-flag {
-    display: inline-block; width: 14px; height: 14px; position: relative;
-    background:
-      linear-gradient(90deg, #f25022 0 46%, transparent 46% 54%, #7fba00 54% 100%) 0 0 / 100% 46% no-repeat,
-      linear-gradient(90deg, #00a4ef 0 46%, transparent 46% 54%, #ffb900 54% 100%) 0 100% / 100% 46% no-repeat;
-    transform: skewX(-8deg); filter: drop-shadow(0 1px 1px rgba(0,0,0,.4));
+    display: inline-block; width: 16px; height: 10px; object-fit: contain;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.4));
   }
   html[data-theme="xp"] .xp-quick { display: flex; align-items: center; gap: 3px; padding: 0 4px; border-right: 1px solid #18439c; }
   html[data-theme="xp"] .xp-quick button {
@@ -740,19 +719,19 @@
   .rail .id { margin-bottom: 8px; }
   @media (max-width: 900px) { .lang-switch { margin: 0; } }
   .xp-menu {
-    position: fixed; z-index: 300; min-width: 12rem; max-height: calc(100vh - 16px); overflow-y: auto; padding: 5px;
+    position: fixed; z-index: 300; min-width: 18rem; max-height: calc(100vh - 16px); overflow-y: auto; padding: 5px;
     background: rgba(246,246,246,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border: 1px solid rgba(0,0,0,.12); border-radius: 8px;
     box-shadow: 0 10px 30px rgba(0,0,0,.18);
-    color: #1d1d1f; font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #1d1d1f; font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   @supports not ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
     .xp-menu { background: #f6f6f6; }
   }
   .xp-menu[hidden] { display: none; }
   .xp-item {
-    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px;
-    padding: 4px 9px; border: 0; border-radius: 4px; background: transparent; color: inherit;
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 28px;
+    padding: 3px 9px; border: 0; border-radius: 4px; background: transparent; color: inherit;
     font: inherit; text-align: left; cursor: pointer;
   }
   .xp-item:hover, .xp-item:focus { background: #0a6cff; color: #ffffff; }
@@ -836,7 +815,7 @@
   <main id="main-content" tabindex="-1">
     <div class="win">
       <div class="bar">
-        <span class="xp-window-icon xp-ie-icon" aria-hidden="true"></span>
+        <span class="xp-window-icon"><img class="xp-ie-icon" src="img/xp/ie-logo.svg" alt="" width="16" height="16" /></span>
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
         <span class="title"><span class="title-default">alexandre@tostivint:~ % curl alexandre.tostivint.bzh</span><span class="title-xp">alexandre.tostivint.bzh - Microsoft Internet Explorer</span></span>
         <span class="xp-controls" role="group" aria-label="Window controls" data-en="Window controls" data-fr="Contrôles de la fenêtre">
@@ -900,7 +879,7 @@
             <button type="button" role="menuitem" data-nav="agents"><span class="xp-dd-bullet" aria-hidden="true"></span><span data-en="Agent rules" data-fr="Règles pour agents">Agent rules</span></button>
           </div>
         </div>
-        <span class="xp-mbar-logo" aria-hidden="true"><span class="xp-flag"></span></span>
+        <span class="xp-mbar-logo" aria-hidden="true"><img class="xp-flag" src="img/xp/windows-xp-logo.svg" alt="" width="16" height="10" /></span>
       </div>
       <div class="xp-toolbar" role="group" aria-label="Toolbar" data-en="Toolbar" data-fr="Barre d'outils">
         <button type="button" data-tool="back" aria-disabled="true"><span class="xp-ic xp-ic-back" aria-hidden="true"></span><span data-en="Back" data-fr="Retour">Back</span></button>
@@ -910,21 +889,21 @@
         <span class="xp-tb-sep" aria-hidden="true"></span>
         <button type="button" data-tool="search"><span class="xp-ic xp-ic-search" aria-hidden="true"></span><span data-en="Search" data-fr="Rechercher">Search</span></button>
         <button type="button" data-tool="favorites"><span class="xp-ic xp-ic-star" aria-hidden="true"></span><span data-en="Favorites" data-fr="Favoris">Favorites</span></button>
-        <button type="button" data-tool="folders"><span class="xp-ic xp-ic-folder" aria-hidden="true"></span><span data-en="Folders" data-fr="Dossiers">Folders</span></button>
+        <button type="button" data-tool="folders"><span class="xp-ic"><img class="xp-ic-folder" src="img/xp/folder.svg" alt="" width="20" height="20" /></span><span data-en="Folders" data-fr="Dossiers">Folders</span></button>
         <input class="xp-search" id="xp-search" type="search" placeholder="Find in page" aria-label="Find in page" data-en="Find in page" data-fr="Rechercher dans la page" />
       </div>
       <div class="xp-address">
         <span class="xp-addr-label" data-en="Address" data-fr="Adresse">Address</span>
         <div class="xp-addr-box">
-          <span class="xp-ie-icon" aria-hidden="true"></span>
+          <img class="xp-ie-icon" src="img/xp/ie-logo.svg" alt="" width="16" height="16" />
           <input type="text" id="xp-address-input" value="https://alexandre.tostivint.bzh/" readonly aria-label="Address" />
           <button type="button" class="xp-addr-drop" id="xp-addr-drop" aria-haspopup="menu" aria-expanded="false" aria-label="Address history" data-en="Address history" data-fr="Historique d'adresses"></button>
           <div class="xp-addr-hist" id="xp-addr-hist" role="menu" hidden>
-            <button type="button" role="menuitem" data-nav="top"><span class="xp-ie-icon" aria-hidden="true"></span><span>https://alexandre.tostivint.bzh/</span></button>
-            <button type="button" role="menuitem" data-nav="about"><span class="xp-ie-icon" aria-hidden="true"></span><span>https://alexandre.tostivint.bzh/#about-me</span></button>
-            <button type="button" role="menuitem" data-nav="projects"><span class="xp-ie-icon" aria-hidden="true"></span><span>https://alexandre.tostivint.bzh/#open-source-projects</span></button>
-            <button type="button" role="menuitem" data-nav="skills"><span class="xp-ie-icon" aria-hidden="true"></span><span>https://alexandre.tostivint.bzh/#skills</span></button>
-            <button type="button" role="menuitem" data-nav="contact"><span class="xp-ie-icon" aria-hidden="true"></span><span>https://alexandre.tostivint.bzh/#contact</span></button>
+            <button type="button" role="menuitem" data-nav="top"><img class="xp-ie-icon" src="img/xp/ie-logo.svg" alt="" width="16" height="16" /><span>https://alexandre.tostivint.bzh/</span></button>
+            <button type="button" role="menuitem" data-nav="about"><img class="xp-ie-icon" src="img/xp/ie-logo.svg" alt="" width="16" height="16" /><span>https://alexandre.tostivint.bzh/#about-me</span></button>
+            <button type="button" role="menuitem" data-nav="projects"><img class="xp-ie-icon" src="img/xp/ie-logo.svg" alt="" width="16" height="16" /><span>https://alexandre.tostivint.bzh/#open-source-projects</span></button>
+            <button type="button" role="menuitem" data-nav="skills"><img class="xp-ie-icon" src="img/xp/ie-logo.svg" alt="" width="16" height="16" /><span>https://alexandre.tostivint.bzh/#skills</span></button>
+            <button type="button" role="menuitem" data-nav="contact"><img class="xp-ie-icon" src="img/xp/ie-logo.svg" alt="" width="16" height="16" /><span>https://alexandre.tostivint.bzh/#contact</span></button>
           </div>
         </div>
         <button type="button" class="xp-go"><span class="xp-go-ico" aria-hidden="true"></span><span data-en="Go" data-fr="Go">Go</span></button>
@@ -1429,14 +1408,14 @@ handshake_agent=machine-signal
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="light"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Light" data-fr="Clair">Light</span></button>
 </div>
 <div class="xp-taskbar">
-  <button type="button" class="xp-start" id="xp-start" aria-haspopup="menu" aria-expanded="false" aria-label="start"><span class="xp-flag" aria-hidden="true"></span><span data-en="start" data-fr="démarrer">démarrer</span></button>
+  <button type="button" class="xp-start" id="xp-start" aria-haspopup="menu" aria-expanded="false" aria-label="start"><img class="xp-flag" src="img/xp/windows-xp-logo.svg" alt="" width="16" height="10" /><span data-en="start" data-fr="démarrer">démarrer</span></button>
   <span class="xp-quick" role="group" aria-label="Quick launch" data-en="Quick launch" data-fr="Lancement rapide">
-    <button type="button" data-nav="top" aria-label="Internet Explorer" title="Internet Explorer"><span class="xp-ie-icon" aria-hidden="true"></span></button>
-    <button type="button" data-nav="projects" aria-label="Projects" title="Projects" data-en="Projects" data-fr="Projets"><span class="xp-ic xp-ic-folder" aria-hidden="true"></span></button>
+    <button type="button" data-nav="top" aria-label="Internet Explorer" title="Internet Explorer"><img class="xp-ie-icon" src="img/xp/ie-logo.svg" alt="" width="16" height="16" /></button>
+    <button type="button" data-nav="projects" aria-label="Projects" title="Projects" data-en="Projects" data-fr="Projets"><span class="xp-ic"><img class="xp-ic-folder" src="img/xp/folder.svg" alt="" width="20" height="20" /></span></button>
     <button type="button" data-nav="contact" aria-label="Contact" title="Contact" data-en="Contact" data-fr="Contact"><span class="xp-ic xp-ic-mail" aria-hidden="true"></span></button>
   </span>
-  <button type="button" class="xp-taskbtn" id="xp-task-min" hidden aria-label="Restore window" data-en="Restore window" data-fr="Restaurer la fenêtre"><span class="xp-ie-icon" aria-hidden="true"></span><span class="xp-taskbtn-label"></span></button>
-  <button type="button" class="xp-taskbtn" id="xp-task-close" hidden aria-label="Restore window" data-en="Restore window" data-fr="Restaurer la fenêtre"><span class="xp-ie-icon" aria-hidden="true"></span><span class="xp-taskbtn-label"></span></button>
+  <button type="button" class="xp-taskbtn" id="xp-task-min" hidden aria-label="Restore window" data-en="Restore window" data-fr="Restaurer la fenêtre"><img class="xp-ie-icon" src="img/xp/ie-logo.svg" alt="" width="16" height="16" /><span class="xp-taskbtn-label"></span></button>
+  <button type="button" class="xp-taskbtn" id="xp-task-close" hidden aria-label="Restore window" data-en="Restore window" data-fr="Restaurer la fenêtre"><img class="xp-ie-icon" src="img/xp/ie-logo.svg" alt="" width="16" height="16" /><span class="xp-taskbtn-label"></span></button>
   <span class="xp-taskbar-name">alexandre.tostivint.bzh - Microsoft Internet Explorer</span>
   <span class="xp-tray" role="group" aria-label="System tray" data-en="System tray" data-fr="Plateau système">
     <span class="xp-shield" aria-hidden="true"></span>
@@ -1451,7 +1430,7 @@ handshake_agent=machine-signal
   <div class="xp-start-side">Windows<span>XP</span></div>
   <div class="xp-start-col-left">
     <button type="button" role="menuitem" data-nav="about">
-      <span class="xp-ie-icon" aria-hidden="true"></span>
+      <img class="xp-ie-icon" src="img/xp/ie-logo.svg" alt="" width="16" height="16" />
       <span><strong data-en="Internet" data-fr="Internet">Internet</strong><small>Internet Explorer</small></span>
     </button>
     <button type="button" role="menuitem" data-nav="contact">
@@ -1460,7 +1439,7 @@ handshake_agent=machine-signal
     </button>
     <div class="xp-start-sep" role="separator"></div>
     <button type="button" role="menuitem" data-nav="work">
-      <span class="xp-ic xp-ic-folder" aria-hidden="true"></span>
+      <span class="xp-ic"><img class="xp-ic-folder" src="img/xp/folder.svg" alt="" width="20" height="20" /></span>
       <span data-en="Selected work" data-fr="Projets sélectionnés">Selected work</span>
     </button>
     <button type="button" role="menuitem" data-nav="projects">
@@ -1474,7 +1453,7 @@ handshake_agent=machine-signal
   </div>
   <div class="xp-start-col-right">
     <button type="button" role="menuitem" data-nav="missions">
-      <span class="xp-ic xp-ic-folder" aria-hidden="true"></span>
+      <span class="xp-ic"><img class="xp-ic-folder" src="img/xp/folder.svg" alt="" width="20" height="20" /></span>
       <span data-en="My Missions" data-fr="Mes missions">My Missions</span>
     </button>
     <button type="button" role="menuitem" data-nav="certifications">
@@ -1482,7 +1461,7 @@ handshake_agent=machine-signal
       <span data-en="Certifications" data-fr="Certifications">Certifications</span>
     </button>
     <button type="button" role="menuitem" data-nav="career">
-      <span class="xp-ic xp-ic-folder" aria-hidden="true"></span>
+      <span class="xp-ic"><img class="xp-ic-folder" src="img/xp/folder.svg" alt="" width="20" height="20" /></span>
       <span data-en="Career &amp; Fit" data-fr="Carrière &amp; adéquation">Career &amp; Fit</span>
     </button>
     <div class="xp-start-sep" role="separator"></div>

@@ -36,6 +36,14 @@
   let failed = 0;
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const waitFor = async (predicate, timeout = 1000) => {
+    const start = Date.now();
+    while (Date.now() - start < timeout) {
+      try { if (predicate()) return true; } catch (e) {}
+      await sleep(40);
+    }
+    return false;
+  };
   const w = () => frame.contentWindow;
   const d = () => frame.contentWindow.document;
   const q = sel => d().querySelector(sel);
@@ -160,18 +168,15 @@
     ['xp_context_menu', async () => {
       await setTheme('xp');
       d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 150, clientY: 150, bubbles: true, cancelable: true }));
-      await sleep(70);
-      const menuOpen = visible(q('#xp-menu'));
+      const menuOpen = await waitFor(() => visible(q('#xp-menu')));
       click('#xp-theme-parent');
-      await sleep(70);
-      const subOpen = visible(q('#xp-submenu'));
+      const subOpen = await waitFor(() => visible(q('#xp-submenu')));
       const options = qa('#xp-submenu [data-theme-value]').map(b => b.getAttribute('data-theme-value'));
+      q('#xp-theme-parent').dispatchEvent(new (w().MouseEvent)('mouseleave', { bubbles: false }));
       q('#xp-submenu').dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowLeft', bubbles: true }));
-      await sleep(70);
-      const subClosed = hidden(q('#xp-submenu'));
+      const subClosed = await waitFor(() => hidden(q('#xp-submenu')));
       d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
-      await sleep(70);
-      const menuClosed = hidden(q('#xp-menu'));
+      const menuClosed = await waitFor(() => hidden(q('#xp-menu')));
       const ok = menuOpen && subOpen && subClosed && menuClosed &&
                  options.length === 4 && options.indexOf('xp') >= 0;
       return { ok, detail: 'open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
@@ -231,12 +236,31 @@
     ['language_switch', async () => {
       await load('index.html?lang=fr');
       const railFr = q('.rail nav a').textContent.trim();
+      const frBtn = q('.lang-switch button[data-lang="fr"]');
+      const enBtn = q('.lang-switch button[data-lang="en"]');
+      const frImg = frBtn && frBtn.querySelector('img');
+      const enImg = enBtn && enBtn.querySelector('img');
+      for (let i = 0; i < 10 && (!frImg || !enImg || !frImg.naturalWidth || !enImg.naturalWidth); i++) await sleep(80);
+      const srcOk = !!frImg && !!enImg &&
+                    new URL(frImg.src).pathname.endsWith('/img/flags/fr.svg') &&
+                    new URL(enImg.src).pathname.endsWith('/img/flags/us.svg');
+      const imagesLoaded = !!frImg && !!enImg && frImg.naturalWidth > 0 && enImg.naturalWidth > 0;
+      const frLabels = [frBtn.getAttribute('aria-label'), enBtn.getAttribute('aria-label')];
+      const frPressed = [frBtn.getAttribute('aria-pressed'), enBtn.getAttribute('aria-pressed')];
       click('.lang-switch button[data-lang="en"]');
       await sleep(120);
       const railEn = q('.rail nav a').textContent.trim();
+      const enLabels = [frBtn.getAttribute('aria-label'), enBtn.getAttribute('aria-label')];
+      const enPressed = [frBtn.getAttribute('aria-pressed'), enBtn.getAttribute('aria-pressed')];
       const lang = new URL(w().location.href).searchParams.get('lang');
-      return { ok: railFr === 'À propos' && railEn === 'About me' && lang === 'en',
-               detail: 'fr=' + railFr + ', en=' + railEn + ', lang=' + lang };
+      const ok = railFr === 'À propos' && railEn === 'About me' && lang === 'en' &&
+                 srcOk && imagesLoaded &&
+                 frLabels.join(',') === 'Français,Anglais' && frPressed.join(',') === 'true,false' &&
+                 enLabels.join(',') === 'French,English' && enPressed.join(',') === 'false,true';
+      return { ok, detail: 'fr=' + railFr + ', en=' + railEn + ', lang=' + lang +
+                          ', src=' + srcOk + ', loaded=' + imagesLoaded +
+                          ', labels=' + frLabels.join('/') + '->' + enLabels.join('/') +
+                          ', pressed=' + frPressed.join('/') + '->' + enPressed.join('/') };
     }],
 
     ['punctuation', async () => {

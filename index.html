@@ -462,8 +462,12 @@
   .win .body h2 + h3 { border-top: 0; padding-top: .4rem; }
   .lang[hidden] { display: none; }
   .lang-switch { display: flex; gap: 2px; margin: 6px 0 10px; }
-  .lang-switch button { font: inherit; font-size: 12px; min-height: 44px; min-width: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer; }
+  .lang-switch button { font: inherit; font-size: 12px; min-height: 44px; min-width: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
   .lang-switch button[aria-pressed="true"] { color: var(--head); border-color: var(--prompt); }
+  .lang-switch button:focus-visible { outline: 2px solid var(--prompt); outline-offset: 2px; }
+  .lang-switch button img { display: block; width: 24px; height: 16px; object-fit: contain; background: #ffffff; border: 1px solid rgba(127,127,127,.55); border-radius: 2px; }
+  .lang-switch button[aria-pressed="false"] img { opacity: .55; }
+  html[data-theme="xp"] .lang-switch button[aria-pressed="true"] { border-color: var(--prompt); box-shadow: 0 0 0 1px var(--prompt); }
   .rail .id { margin-bottom: 8px; }
   @media (max-width: 900px) { .lang-switch { margin: 0; } }
   .xp-menu {
@@ -531,7 +535,7 @@
       <div class="rl">Senior Cloud Architect</div>
       <div class="rl">Rennes, France</div>
     </div>
-    <div class="lang-switch" role="group" aria-label="Language" data-en="Language" data-fr="Langue"><button type="button" data-lang="fr" aria-pressed="false" aria-label="French" data-en="French" data-fr="Français">FR</button><button type="button" data-lang="en" aria-pressed="true" aria-label="English" data-en="English" data-fr="Anglais">EN</button></div>
+    <div class="lang-switch" role="group" aria-label="Language" data-en="Language" data-fr="Langue"><button type="button" data-lang="fr" aria-pressed="false" aria-label="French" title="French" data-en="French" data-fr="Français"><img src="img/flags/fr.svg" alt="" width="24" height="16" /></button><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English" data-en="English" data-fr="Anglais"><img src="img/flags/us.svg" alt="" width="24" height="16" /></button></div>
     <input class="sections-toggle" type="checkbox" id="sections-toggle" data-en="Show sections" data-fr="Afficher les sections" aria-label="Afficher les sections" />
     <label class="sections-label" for="sections-toggle" data-en="Sections" data-fr="Sections">Sections &#9662;</label>
     <nav aria-label="Sections" data-en="Sections" data-fr="Sections">
@@ -1112,12 +1116,16 @@ handshake_agent=machine-signal
     if (el.tagName === 'INPUT') {
       el.setAttribute('placeholder', value);
       if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', value);
+      if (el.hasAttribute('title')) el.setAttribute('title', value);
     } else if (el.hasAttribute('aria-label') && (!el.children.length || el.textContent.trim() === '')) {
       el.setAttribute('aria-label', value);
       if (!el.children.length && el.textContent.trim() !== '') el.textContent = value;
+      if (el.hasAttribute('title')) el.setAttribute('title', value);
     } else if (el.hasAttribute('aria-label')) {
       el.setAttribute('aria-label', value);
-    } else {
+      if (el.hasAttribute('title')) el.setAttribute('title', value);
+    } else if (el.hasAttribute('title')) el.setAttribute('title', value);
+    else {
       el.textContent = value;
     }
   });

@@ -671,68 +671,66 @@
     background: linear-gradient(#7cbcff, #2a6fe8 55%, #1550cf);
   }
   html[data-theme="xp"] #props-frame { background: #ffffff; }
-  /* Minos assistant: an XP-only prompt bubble that sits above the pet. */
+  /* Minos assistant: an XP-only Clippy-style speech bubble above the pet.
+     Office 97 palette: pale yellow fill, one black hairline, square corners,
+     Tahoma at 11px, grey bevelled buttons, and a two-triangle tail. */
   .minos-assistant[hidden] { display: none; }
   .minos-assistant {
     display: none;
-    position: fixed; left: 8px; bottom: calc(var(--minos-w) * 208 / 192 + 14px);
-    z-index: 145; width: min(300px, calc(100vw - 24px));
-    max-height: calc(100vh - 40px); overflow-y: auto;
-    background: #ece9d8; color: #1b1b1b;
-    border: 1px solid #245edb; border-radius: 3px;
-    box-shadow: 2px 2px 7px rgba(10,36,106,.38);
-    font: 12px/1.45 Tahoma, Verdana, sans-serif;
+    position: fixed; left: 8px; bottom: calc(var(--minos-w) * 208 / 192 + 20px);
+    z-index: 145; width: min(320px, calc(100vw - 24px));
+    box-sizing: border-box;
+    background: #FFFFE1; color: #000000;
+    border: 1px solid #000000; border-radius: 0;
+    box-shadow: none;
+    padding: 6px 8px 7px;
+    font: 11px/1.45 Tahoma, "MS Sans Serif", Verdana, sans-serif;
   }
-  .minos-assistant .ma-head {
-    display: flex; align-items: center; gap: 6px; padding: 3px 3px 3px 8px;
-    background: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #06f 88%, #003dd9 100%);
-    border-bottom: 1px solid #0a246a;
-    color: #ffffff; font: 700 12px Tahoma, Verdana, sans-serif;
-    text-shadow: 1px 1px 1px #0a246a;
+  /* The 44x44 close target sits in the top-right corner of the bubble, so the
+     text keeps clear of its full width: clicking the end of a line must never
+     read as clicking the button. */
+  .minos-assistant .ma-text { margin: 0 44px 8px 0; }
+  .minos-assistant .ma-suggest { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+  .minos-assistant .ma-chip {
+    min-height: 22px; padding: 2px 9px 3px; margin: 0;
+    background: #d4d0c8; color: #000000;
+    border: 1px solid; border-color: #ffffff #808080 #808080 #ffffff;
+    border-radius: 0; box-shadow: none;
+    font: 11px/1.3 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    cursor: pointer;
   }
-  .minos-assistant .ma-avatar {
-    flex: 0 0 auto; width: 18px; height: 18px; border: 1px solid #0a246a; border-radius: 2px;
-    background: linear-gradient(#fdf3c9 0%, #f0d676 45%, #d7ae3c 100%);
-    box-shadow: inset 0 1px 0 #ffffff;
-  }
-  .minos-assistant .ma-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .minos-assistant .ma-chip:hover { background: #e4e0d8; }
+  .minos-assistant .ma-chip:active { border-color: #808080 #ffffff #ffffff #808080; }
   .minos-assistant .ma-close {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 44px; min-height: 44px; padding: 0; margin: -2px -2px -2px 0;
-    border: 1px solid #7f9db9; border-radius: 3px; cursor: pointer;
-    background: linear-gradient(#ffffff 0%, #f4f3ec 45%, #e2e1d7 55%, #d4d3c7 100%);
-    color: #0a246a; font: 700 15px/1 Tahoma, Verdana, sans-serif;
-    box-shadow: inset 0 1px 0 #ffffff;
+    position: absolute; top: 0; right: 0;
+    display: flex; align-items: flex-start; justify-content: flex-end;
+    width: 44px; height: 44px; padding: 2px; margin: 0;
+    background: none; border: 0; border-radius: 0; box-shadow: none; cursor: pointer;
   }
-  .minos-assistant .ma-body { padding: 8px 10px 10px; }
-  .minos-assistant .ma-text { margin: 0 0 8px; }
-  .minos-assistant .ma-suggest { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-  .minos-assistant .ma-chip,
-  .minos-assistant .ma-send {
-    min-height: 28px; padding: 3px 10px; border: 1px solid #7f9db9; border-radius: 3px;
-    background: linear-gradient(#ffffff 0%, #f4f3ec 45%, #e2e1d7 55%, #d4d3c7 100%);
-    color: #0a246a; font: 12px Tahoma, Verdana, sans-serif; cursor: pointer;
-    box-shadow: inset 0 1px 0 #ffffff;
+  .minos-assistant .ma-x {
+    display: flex; align-items: center; justify-content: center;
+    width: 15px; height: 15px;
+    background: #d4d0c8; color: #000000;
+    border: 1px solid; border-color: #ffffff #808080 #808080 #ffffff;
+    font: 700 10px/1 Tahoma, "MS Sans Serif", Verdana, sans-serif;
   }
-  .minos-assistant .ma-chip:hover,
-  .minos-assistant .ma-send:hover,
-  .minos-assistant .ma-close:hover {
-    background: linear-gradient(#ffffff 0%, #eef4fd 45%, #dbe7f8 55%, #c4d6ef 100%);
-    border-color: #245edb;
-  }
+  .minos-assistant .ma-close:hover .ma-x { background: #e4e0d8; }
+  .minos-assistant .ma-close:active .ma-x { border-color: #808080 #ffffff #ffffff #808080; }
   .minos-assistant .ma-chip:focus-visible,
-  .minos-assistant .ma-send:focus-visible,
-  .minos-assistant .ma-close:focus-visible,
-  .minos-assistant .ma-input:focus-visible {
-    outline: 2px solid #245edb; outline-offset: 1px;
+  .minos-assistant .ma-close:focus-visible { outline: 1px dotted #000000; outline-offset: 1px; }
+  /* Two stacked triangles: the black one draws the outline, the yellow one
+     fills it, so the tail reads as part of the bubble. */
+  .minos-assistant .ma-tail {
+    position: absolute; left: 18px; bottom: -9px;
+    width: 16px; height: 9px; pointer-events: none;
   }
-  .minos-assistant .ma-form { display: flex; gap: 6px; }
-  .minos-assistant .ma-input {
-    flex: 1 1 auto; min-width: 0; min-height: 28px; padding: 3px 6px;
-    border: 1px solid #7f9db9; border-radius: 2px; background: #ffffff; color: #1b1b1b;
-    font: 12px Tahoma, Verdana, sans-serif;
+  .minos-assistant .ma-tail::before,
+  .minos-assistant .ma-tail::after {
+    content: ""; position: absolute; top: 0; left: 0;
+    width: 0; height: 0; border-style: solid; border-color: transparent;
   }
-  .minos-assistant .ma-status { margin: 7px 0 0; color: #465770; font-size: 11px; }
+  .minos-assistant .ma-tail::before { border-width: 9px 8px 0 8px; border-top-color: #000000; }
+  .minos-assistant .ma-tail::after { left: 1px; border-width: 8px 7px 0 7px; border-top-color: #FFFFE1; }
   html[data-theme="xp"] .minos-assistant:not([hidden]) { display: block; }
 </style>
 </head>
@@ -1314,24 +1312,14 @@ handshake_agent=machine-signal
 </div>
 <div class="minos" id="minos" role="button" tabindex="0" aria-label="Pet Minos" data-en="Pet Minos" data-fr="Caresser Minos" hidden></div>
 <div class="minos-assistant" id="minos-assistant" role="dialog" aria-label="Minos assistant" data-en="Minos assistant" data-fr="Assistant Minos" hidden>
-  <div class="ma-head">
-    <span class="ma-avatar" aria-hidden="true"></span>
-    <span class="ma-title">Minos</span>
-    <button type="button" class="ma-close" id="minos-assistant-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  <button type="button" class="ma-close" id="minos-assistant-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span class="ma-x" aria-hidden="true">&#215;</span></button>
+  <p class="ma-text" data-en="It looks like you're reading a cloud architect profile. Need help?" data-fr="On dirait que vous lisez le profil d'un architecte cloud. Besoin d'aide ?">It looks like you're reading a cloud architect profile. Need help?</p>
+  <div class="ma-suggest" role="group" aria-label="Suggestions" data-en="Suggestions" data-fr="Suggestions">
+    <button type="button" class="ma-chip" data-ma-nav="missions" data-en="Missions" data-fr="Missions">Missions</button>
+    <button type="button" class="ma-chip" data-ma-nav="projects" data-en="Projects" data-fr="Projets">Projects</button>
+    <button type="button" class="ma-chip" data-ma-nav="contact" data-en="Contact" data-fr="Contact">Contact</button>
   </div>
-  <div class="ma-body">
-    <p class="ma-text" data-en="You're looking at a cloud architect profile. What would you like to see?" data-fr="Vous explorez un profil d'architecte cloud. Que voulez-vous voir ?">You're looking at a cloud architect profile. What would you like to see?</p>
-    <div class="ma-suggest" role="group" aria-label="Suggestions" data-en="Suggestions" data-fr="Suggestions">
-      <button type="button" class="ma-chip" data-ma-nav="missions" data-en="Missions" data-fr="Missions">Missions</button>
-      <button type="button" class="ma-chip" data-ma-nav="projects" data-en="Projects" data-fr="Projets">Projects</button>
-      <button type="button" class="ma-chip" data-ma-nav="contact" data-en="Contact" data-fr="Contact">Contact</button>
-    </div>
-    <form class="ma-form" id="minos-assistant-form">
-      <input type="search" class="ma-input" id="minos-assistant-input" aria-label="Section or keyword" data-en="Section or keyword" data-fr="Section ou mot-clé" placeholder="Section or keyword" autocomplete="off" />
-      <button type="submit" class="ma-send" data-en="Send" data-fr="Envoyer">Send</button>
-    </form>
-    <p class="ma-status" id="minos-assistant-status" role="status" aria-live="polite" hidden></p>
-  </div>
+  <span class="ma-tail" aria-hidden="true"></span>
 </div>
 <div class="props-panel" id="props-panel" role="dialog" aria-label="System Properties" data-en="System Properties" data-fr="Propriétés du système" hidden>
   <div class="props-bar" id="props-drag">
@@ -1556,16 +1544,11 @@ handshake_agent=machine-signal
     setBaguette(baguette.getAttribute('aria-checked') !== 'true');
     closeAll();
   });
-  /* Minos assistant: XP-only prompt bubble, once per session. */
+  /* Minos assistant: an XP-only Clippy-style bubble, once per session. */
   const assistant = document.getElementById('minos-assistant');
   const assistantClose = document.getElementById('minos-assistant-close');
-  const assistantForm = document.getElementById('minos-assistant-form');
-  const assistantInput = document.getElementById('minos-assistant-input');
-  const assistantStatus = document.getElementById('minos-assistant-status');
+  const assistantTail = assistant ? assistant.querySelector('.ma-tail') : null;
   const assistantSeenKey = 'profile-minos-assistant';
-  const assistantLabels = { missions: { en: 'Missions', fr: 'Missions' },
-                            projects: { en: 'Projects', fr: 'Projets' },
-                            contact: { en: 'Contact', fr: 'Contact' } };
   let assistantTimer = null;
   let assistantSeen = false;
   try { assistantSeen = sessionStorage.getItem(assistantSeenKey) === 'seen'; } catch (e) {}
@@ -1615,9 +1598,17 @@ handshake_agent=machine-signal
     const m = minos.getBoundingClientRect();
     const w = assistant.offsetWidth;
     const h = assistant.offsetHeight;
-    assistant.style.left = Math.max(8, Math.min(m.left, window.innerWidth - w - 8)) + 'px';
-    assistant.style.top = Math.max(8, Math.min(m.top - h - 10, window.innerHeight - h - 8)) + 'px';
+    const left = Math.max(8, Math.min(m.left, window.innerWidth - w - 8));
+    const top = Math.max(8, Math.min(m.top - h - 12, window.innerHeight - h - 8));
+    assistant.style.left = left + 'px';
+    assistant.style.top = top + 'px';
     assistant.style.bottom = 'auto';
+    /* The tail keeps pointing at the pet even when the bubble is clamped to a
+       screen edge, so it never runs off the side of the bubble. */
+    if (assistantTail) {
+      const centre = m.left + m.width / 2 - left;
+      assistantTail.style.left = Math.max(8, Math.min(centre - 8, w - 24)) + 'px';
+    }
   };
   const openAssistant = () => {
     assistantTimer = null;
@@ -1625,18 +1616,17 @@ handshake_agent=machine-signal
     if (!assistantIsXp() || !minos || minos.hidden) return;
     rememberAssistant();
     assistant.hidden = false;
-    if (assistantStatus) { assistantStatus.hidden = true; assistantStatus.textContent = ''; }
     /* Minos stops to speak, and the bubble is placed just above it. */
     minos.classList.add('is-paused');
     placeAssistant();
-    /* Non-modal dialog: move focus into it so a screen reader announces it,
-       unless the visitor is already typing in a field of their own. */
-    if (assistantInput) {
-      const active = document.activeElement;
-      const editing = !!active && (active.isContentEditable ||
-        /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName));
-      if (!active || active === document.body || !editing) assistantInput.focus({ preventScroll: true });
-    }
+    /* Non-modal bubble: never take focus from a visitor who is already typing
+       in a field of their own. When nothing meaningful holds focus, the close
+       control takes it so a screen reader announces the bubble. */
+    const active = document.activeElement;
+    const editing = !!active && (active.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName));
+    const idle = !active || active === document.body || active === document.documentElement;
+    if (assistantClose && idle && !editing) assistantClose.focus({ preventScroll: true });
   };
   function scheduleAssistant() {
     clearTimeout(assistantTimer);
@@ -1651,43 +1641,12 @@ handshake_agent=machine-signal
     if (minos && !minos.hidden) minos.classList.remove('is-paused');
     rememberAssistant();
   };
-  const assistantGo = (key, label) => {
-    const target = navTargets()[key];
-    if (!target) return;
-    navigateToHash(target);
-    if (assistantStatus) {
-      const fr = document.documentElement.lang === 'fr';
-      assistantStatus.hidden = false;
-      assistantStatus.textContent = (fr ? 'Section ouverte : ' : 'Section opened: ') + label;
-    }
-  };
   if (assistant) {
     assistant.querySelectorAll('[data-ma-nav]').forEach(b => b.addEventListener('click', () => {
-      const key = b.dataset.maNav;
-      const label = assistantLabels[key] ? assistantLabels[key][document.documentElement.lang === 'fr' ? 'fr' : 'en'] : key;
-      assistantGo(key, label);
+      const target = navTargets()[b.dataset.maNav];
+      if (target) navigateToHash(target);
     }));
   }
-  if (assistantForm) assistantForm.addEventListener('submit', e => {
-    e.preventDefault();
-    const term = (assistantInput ? assistantInput.value : '').trim().toLowerCase();
-    const fr = document.documentElement.lang === 'fr';
-    let key = '';
-    if (/mission/.test(term)) key = 'missions';
-    else if (/projet|project/.test(term)) key = 'projects';
-    else if (/tarif|prix|\brate\b|price|contact|recrut|hire/.test(term)) key = 'contact';
-    if (!key) {
-      /* Unknown keyword: say so in place instead of navigating anywhere. */
-      if (assistantStatus) {
-        assistantStatus.hidden = false;
-        assistantStatus.textContent = fr
-          ? 'Aucun résultat, essayez Missions / Projets / Contact'
-          : 'Nothing found, try Missions / Projects / Contact';
-      }
-      return;
-    }
-    assistantGo(key, assistantLabels[key][fr ? 'fr' : 'en']);
-  });
   if (assistantClose) assistantClose.addEventListener('click', closeAssistant);
   document.addEventListener('contextmenu', e => {
     e.preventDefault();

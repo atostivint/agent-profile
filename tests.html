@@ -76,6 +76,14 @@
     return el ? w().getComputedStyle(el, pseudo).getPropertyValue(prop) : '';
   };
   const click = sel => { const el = q(sel); if (!el) throw new Error('missing ' + sel); el.click(); };
+  /* The chosen language is persisted in localStorage, so a test that starts
+     after a failure in a French block would inherit it. Each test that asserts
+     English ids asks for English explicitly instead of assuming it. */
+  const ensureEnglish = async () => {
+    if (w().document.documentElement.lang === 'en') return true;
+    click('.lang-switch button[data-lang="en"]');
+    return waitFor(() => w().document.documentElement.lang === 'en', 800);
+  };
 
   const quicklinkIcons = theme => {
     const names = ['pdf', 'linkedin', 'mail', 'blog'];
@@ -170,6 +178,7 @@
 
     ['toolbar_navigation', async () => {
       await setTheme('xp');
+      const langReset = await ensureEnglish();
       const order = qa('.xp-toolbar button').map(b => b.getAttribute('data-tool'));
       const expected = ['home', 'missions', 'projects', 'skills', 'contact', 'search'];
       const ordered = order.join(',') === expected.join(',');
@@ -193,9 +202,9 @@
       click('.lang-switch button[data-lang="en"]');
       await sleep(90);
       const frOk = frHash.indexOf('skills-fr') >= 0;
-      const ok = ordered && hasField && navOk && frOk;
-      return { ok, detail: 'order=' + order.join(',') + ', field=' + hasField + ', nav=' + navOk +
-                          ', fr=' + frHash + '/' + frOk + ' | ' + details.join(' ') };
+      const ok = langReset && ordered && hasField && navOk && frOk;
+      return { ok, detail: 'langReset=' + langReset + ', order=' + order.join(',') + ', field=' + hasField +
+                          ', nav=' + navOk + ', fr=' + frHash + '/' + frOk + ' | ' + details.join(' ') };
     }],
 
     ['functional_search', async () => {
@@ -225,6 +234,7 @@
          then reload so a second consecutive pass in the same tab still sees it. */
       try { sessionStorage.removeItem('profile-minos-assistant'); } catch (e) {}
       await setTheme('xp');
+      const langReset = await ensureEnglish();
       const assistantStartsHidden = !!q('#minos-assistant') && hidden(q('#minos-assistant'));
       /* The prompt never appears outside the XP theme, even with mode baguette on. */
       await setTheme('default');
@@ -258,54 +268,63 @@
         keyboardReached = d().activeElement.id === 'xp-baguette';
       }
       click('#xp-baguette');
+      /* The visitor is typing in the toolbar field when the bubble appears:
+         it has to speak without taking that focus away. */
+      q('#xp-search').focus();
       const shown = await waitFor(() => baguette.getAttribute('aria-checked') === 'true' && visible(minos));
       const clickable = shown && w().getComputedStyle(minos).pointerEvents !== 'none' &&
                         minos.getAttribute('role') === 'button' && minos.getAttribute('tabindex') === '0' &&
                         !minos.hasAttribute('aria-hidden') && !!minos.getAttribute('aria-label');
-      /* Minos assistant: automatic, XP-only, suitable, and answerable. */
+      /* Minos assistant: a Clippy-style speech bubble, automatic, XP-only and
+         shown once per session. */
       const assistantEl = q('#minos-assistant');
       const assistantShown = await waitFor(() => visible(assistantEl), 1200);
-      const assistantInput = q('#minos-assistant-input');
-      const assistantStatus = q('#minos-assistant-status');
-      /* Nothing editable held focus when it opened, so focus lands in the field. */
-      const focusOnOpen = !!(assistantInput && d().activeElement === assistantInput);
-      const assistantCloseBtn = q('#minos-assistant-close');
-      const closeRect = assistantCloseBtn.getBoundingClientRect();
-      const assistantAcs = w().getComputedStyle(assistantEl);
+      const acs = w().getComputedStyle(assistantEl);
+      const closeBtn = q('#minos-assistant-close');
+      const closeRect = closeBtn.getBoundingClientRect();
+      const tail = assistantEl.querySelector('.ma-tail');
+      const tailBlack = tail ? w().getComputedStyle(tail, '::before').borderTopColor : '';
+      const tailFill = tail ? w().getComputedStyle(tail, '::after').borderTopColor : '';
+      const chips = qa('#minos-assistant [data-ma-nav]');
+      const chipCs = chips.length ? w().getComputedStyle(chips[0]) : null;
       const assistantLook = assistantShown &&
                             assistantEl.getAttribute('role') === 'dialog' &&
                             ['Minos assistant', 'Assistant Minos'].indexOf(assistantEl.getAttribute('aria-label')) >= 0 &&
-                            assistantAcs.backgroundColor === 'rgb(236, 233, 216)' &&
-                            /Tahoma/.test(assistantAcs.fontFamily) &&
+                            acs.backgroundColor === 'rgb(255, 255, 225)' &&
+                            acs.borderTopWidth === '1px' && acs.borderTopColor === 'rgb(0, 0, 0)' &&
+                            acs.borderTopLeftRadius === '0px' && acs.borderBottomRightRadius === '0px' &&
+                            acs.boxShadow === 'none' && /Tahoma/.test(acs.fontFamily) &&
+                            !!tail && tailBlack === 'rgb(0, 0, 0)' && tailFill === 'rgb(255, 255, 225)' &&
+                            chips.length === 3 &&
+                            !!chipCs && chipCs.backgroundColor === 'rgb(212, 208, 200)' &&
+                            chipCs.borderTopColor === 'rgb(255, 255, 255)' &&
+                            chipCs.borderBottomColor === 'rgb(128, 128, 128)' &&
+                            chipCs.borderTopLeftRadius === '0px' &&
                             closeRect.width >= 44 && closeRect.height >= 44 &&
-                            qa('#minos-assistant [data-ma-nav]').length === 3;
+                            !!closeBtn.getAttribute('aria-label') &&
+                            !q('#minos-assistant input, #minos-assistant form, #minos-assistant textarea');
+      /* Focus stayed in the field the visitor was typing in: no theft. */
+      const focusKept = d().activeElement === q('#xp-search');
       click('#minos-assistant [data-ma-nav="missions"]');
       const suggestMissions = await waitFor(() => w().location.hash.indexOf('missions') >= 0, 800);
+      click('#minos-assistant [data-ma-nav="projects"]');
+      const suggestProjects = await waitFor(() => w().location.hash.indexOf('open-source-projects') >= 0, 800);
       click('#minos-assistant [data-ma-nav="contact"]');
       const suggestContact = await waitFor(() => w().location.hash.indexOf('contact') >= 0, 800);
-      /* An unknown keyword stays put: no navigation, and the bubble says so. */
-      const hashBeforeUnknown = w().location.hash;
-      assistantInput.value = 'zzz-unknown';
-      q('#minos-assistant-form').dispatchEvent(new (w().Event)('submit', { bubbles: true, cancelable: true }));
-      const unknownSaid = await waitFor(() => !assistantStatus.hidden &&
-        /Nothing found|Aucun résultat/.test(assistantStatus.textContent), 800);
-      const unknownText = assistantStatus.textContent;
-      const unknownKeptHash = w().location.hash === hashBeforeUnknown;
-      assistantInput.value = w().document.documentElement.lang === 'fr' ? 'projet' : 'project';
-      q('#minos-assistant-form').dispatchEvent(new (w().Event)('submit', { bubbles: true, cancelable: true }));
-      const keywordNav = await waitFor(() => w().location.hash.indexOf('open-source-projects') >= 0 &&
-                                               !assistantStatus.hidden && assistantStatus.textContent.trim().length > 3, 900);
-      const assistantFeedback = assistantStatus.textContent;
+      /* Closing from inside the bubble hands focus back to the visible pet. */
+      closeBtn.focus();
       click('#minos-assistant-close');
       const assistantClosed = await waitFor(() => hidden(q('#minos-assistant')), 600);
-      /* Closing hands focus back to the visible pet, not to a hidden node. */
       const returnedTo = d().activeElement;
       const focusReturned = !!returnedTo && returnedTo === q('#minos') && visible(returnedTo);
       click('#minos');
       const petted = await waitFor(() => minos.classList.contains('is-petted') &&
                      cssPseudo('#minos', '::after', 'content').indexOf('\u2665') >= 0 &&
                      w().getComputedStyle(minos).animationPlayState.indexOf('paused') === 0);
-      const unpetted = await waitFor(() => !minos.classList.contains('is-petted'), 2500);
+      /* The pet stays petted for 2000 ms; a tab in the background throttles
+         timers past 2500 ms, so the wait gets the same 4000 ms headroom as the
+         other recovery budgets. */
+      const unpetted = await waitFor(() => !minos.classList.contains('is-petted'), 4000);
       minos.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
       const keyPetted = await waitFor(() => minos.classList.contains('is-petted') &&
                         cssPseudo('#minos', '::after', 'content').indexOf('\u2665') >= 0);
@@ -525,7 +544,7 @@
       await sleep(400);
       const assistantOnce = hidden(q('#minos-assistant')) &&
                             q('#xp-baguette').getAttribute('aria-checked') === 'true';
-      const ok = menuOpen && inMenu && shown && hiddenAgain && subOpen && subClosed && menuClosed &&
+      const ok = langReset && menuOpen && inMenu && shown && hiddenAgain && subOpen && subClosed && menuClosed &&
                  sameLabel && startsHidden && sprite && framesExact && keyboardReached &&
                  clickable && petted && unpetted && keyPetted &&
                  openwithOpen && openwithClosed &&
@@ -540,9 +559,9 @@
                  propsReopened && openOnSystem && propsClosedAgain &&
                  themeFollows && themeHidMinos &&
                  assistantStartsHidden && assistantInDefault && assistantShown && assistantLook &&
-                 suggestMissions && suggestContact && keywordNav && assistantClosed && assistantOnce &&
-                 focusOnOpen && focusReturned && unknownSaid && unknownKeptHash;
-      return { ok, detail: 'open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
+                 suggestMissions && suggestProjects && suggestContact && assistantClosed && assistantOnce &&
+                 focusKept && focusReturned;
+      return { ok, detail: 'langReset=' + langReset + ', open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
                           menuClosed + ', baguette=' + inMenu + '/' + shown + '/' + hiddenAgain +
                           ', pet=' + clickable + '/' + petted + '/' + unpetted + '/' + keyPetted +
                           ', sprite=' + sprite + ', frames=' + framesExact + ' (' + Math.round(mw) + 'px)' +
@@ -558,11 +577,10 @@
                           ', theme=' + themeFollows + ' [' + xpLook.theme + '/' + defLook.theme + ' ' + styleDiffers + ']' +
                           ', themeReset=' + themeHidMinos +
                           ', assistant=' + assistantStartsHidden + '/' + assistantInDefault + '/' + assistantShown +
-                          '/' + assistantLook + '/' + suggestMissions + '/' + suggestContact + '/' + keywordNav +
-                          '/' + assistantClosed + '/' + assistantOnce + ' [' + assistantFeedback + ']' +
-                          ', focus=' + focusOnOpen + '/' + focusReturned +
+                          '/' + assistantLook + '/' + suggestMissions + '/' + suggestProjects + '/' + suggestContact +
+                          '/' + assistantClosed + '/' + assistantOnce +
+                          ', focus=' + focusKept + '/' + focusReturned +
                           '(' + (returnedTo && (returnedTo.id || returnedTo.tagName)) + ')' +
-                          ', unknown=' + unknownSaid + '/' + unknownKeptHash + ' [' + unknownText + ']' +
                           ', options=' + options.join(',') };
     }],
 
@@ -698,17 +716,29 @@
     }],
 
     ['no_horizontal_overflow', async () => {
-      /* Fresh prompt flag, then open mode baguette so the assistant bubble is on
-         screen while the width is squeezed. */
+      /* Independent of the order: forget the once-per-session prompt flag, then
+         reload so the page reads it as unseen, and put mode baguette back to
+         off. xp_context_menu leaves it on, and clicking it while it is already
+         on would turn the pet off instead of opening the assistant. */
       try { sessionStorage.removeItem('profile-minos-assistant'); } catch (e) {}
       await setTheme('xp');
+      const baguetteOff = await (async () => {
+        const b = q('#xp-baguette');
+        if (b && b.getAttribute('aria-checked') === 'true') {
+          click('#xp-baguette');
+          await waitFor(() => b.getAttribute('aria-checked') === 'false' && hidden(q('#minos')), 800);
+        }
+        return !!b && b.getAttribute('aria-checked') === 'false' && hidden(q('#minos')) &&
+               hidden(q('#minos-assistant'));
+      })();
       q('#minos-assistant').dataset.delay = '60';
       d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 150, clientY: 150, bubbles: true, cancelable: true }));
       await waitFor(() => visible(q('#xp-menu')));
       click('#xp-baguette');
-      const assistantOpen = await waitFor(() => visible(q('#minos-assistant')), 1200);
+      const assistantOpen = baguetteOff && await waitFor(() => visible(q('#minos-assistant')), 1200);
       const results = [];
       const bubbles = [];
+      const opens = [];
       for (const width of [390, 756, 1370]) {
         frame.style.width = width + 'px';
         await sleep(180);
@@ -717,12 +747,20 @@
         const bubbleInside = rect.left >= -1 && rect.right <= root.clientWidth + 1;
         results.push(width + ':' + (root.scrollWidth === root.clientWidth));
         bubbles.push(width + ':' + bubbleInside);
+        opens.push(width + ':' + visible(q('#minos-assistant')));
       }
       frame.style.width = '';
-      return { ok: assistantOpen && results.every(x => x.endsWith('true')) &&
-                   bubbles.every(x => x.endsWith('true')),
-               detail: 'assistantOpen=' + assistantOpen + ', noOverflow=' + results.join(', ') +
-                       ', bubble=' + bubbles.join(', ') };
+      /* Escape closes the bubble and hands focus back to the pet. */
+      q('#minos-assistant-close').focus();
+      d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+      const escapeClosed = await waitFor(() => hidden(q('#minos-assistant')), 600);
+      const escapeFocus = d().activeElement === q('#minos');
+      return { ok: baguetteOff && assistantOpen && opens.every(x => x.endsWith(':true')) &&
+                   results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&
+                   escapeClosed && escapeFocus,
+               detail: 'baguetteOff=' + baguetteOff + ', assistantOpen=' + assistantOpen +
+                       ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +
+                       ', bubble=' + bubbles.join(', ') + ', escape=' + escapeClosed + '/' + escapeFocus };
     }],
 
     ['console_clean', async () => {

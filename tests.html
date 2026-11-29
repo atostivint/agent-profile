@@ -221,7 +221,20 @@
     }],
 
     ['xp_context_menu', async () => {
+      /* Replayable: forget the once-per-session prompt flag shared with the iframe,
+         then reload so a second consecutive pass in the same tab still sees it. */
+      try { sessionStorage.removeItem('profile-minos-assistant'); } catch (e) {}
       await setTheme('xp');
+      const assistantStartsHidden = !!q('#minos-assistant') && hidden(q('#minos-assistant'));
+      /* The prompt never appears outside the XP theme, even with mode baguette on. */
+      await setTheme('default');
+      q('#minos-assistant').dataset.delay = '60';
+      click('#xp-baguette');
+      await sleep(350);
+      const assistantInDefault = hidden(q('#minos-assistant'));
+      click('#xp-baguette');
+      await setTheme('xp');
+      q('#minos-assistant').dataset.delay = '60';
       const sprite = await spriteLoaded();
       const m = q('#minos');
       const mcs = w().getComputedStyle(m);
@@ -249,6 +262,45 @@
       const clickable = shown && w().getComputedStyle(minos).pointerEvents !== 'none' &&
                         minos.getAttribute('role') === 'button' && minos.getAttribute('tabindex') === '0' &&
                         !minos.hasAttribute('aria-hidden') && !!minos.getAttribute('aria-label');
+      /* Minos assistant: automatic, XP-only, suitable, and answerable. */
+      const assistantEl = q('#minos-assistant');
+      const assistantShown = await waitFor(() => visible(assistantEl), 1200);
+      const assistantInput = q('#minos-assistant-input');
+      const assistantStatus = q('#minos-assistant-status');
+      /* Nothing editable held focus when it opened, so focus lands in the field. */
+      const focusOnOpen = !!(assistantInput && d().activeElement === assistantInput);
+      const assistantCloseBtn = q('#minos-assistant-close');
+      const closeRect = assistantCloseBtn.getBoundingClientRect();
+      const assistantAcs = w().getComputedStyle(assistantEl);
+      const assistantLook = assistantShown &&
+                            assistantEl.getAttribute('role') === 'dialog' &&
+                            ['Minos assistant', 'Assistant Minos'].indexOf(assistantEl.getAttribute('aria-label')) >= 0 &&
+                            assistantAcs.backgroundColor === 'rgb(236, 233, 216)' &&
+                            /Tahoma/.test(assistantAcs.fontFamily) &&
+                            closeRect.width >= 44 && closeRect.height >= 44 &&
+                            qa('#minos-assistant [data-ma-nav]').length === 3;
+      click('#minos-assistant [data-ma-nav="missions"]');
+      const suggestMissions = await waitFor(() => w().location.hash.indexOf('missions') >= 0, 800);
+      click('#minos-assistant [data-ma-nav="contact"]');
+      const suggestContact = await waitFor(() => w().location.hash.indexOf('contact') >= 0, 800);
+      /* An unknown keyword stays put: no navigation, and the bubble says so. */
+      const hashBeforeUnknown = w().location.hash;
+      assistantInput.value = 'zzz-unknown';
+      q('#minos-assistant-form').dispatchEvent(new (w().Event)('submit', { bubbles: true, cancelable: true }));
+      const unknownSaid = await waitFor(() => !assistantStatus.hidden &&
+        /Nothing found|Aucun résultat/.test(assistantStatus.textContent), 800);
+      const unknownText = assistantStatus.textContent;
+      const unknownKeptHash = w().location.hash === hashBeforeUnknown;
+      assistantInput.value = w().document.documentElement.lang === 'fr' ? 'projet' : 'project';
+      q('#minos-assistant-form').dispatchEvent(new (w().Event)('submit', { bubbles: true, cancelable: true }));
+      const keywordNav = await waitFor(() => w().location.hash.indexOf('open-source-projects') >= 0 &&
+                                               !assistantStatus.hidden && assistantStatus.textContent.trim().length > 3, 900);
+      const assistantFeedback = assistantStatus.textContent;
+      click('#minos-assistant-close');
+      const assistantClosed = await waitFor(() => hidden(q('#minos-assistant')), 600);
+      /* Closing hands focus back to the visible pet, not to a hidden node. */
+      const returnedTo = d().activeElement;
+      const focusReturned = !!returnedTo && returnedTo === q('#minos') && visible(returnedTo);
       click('#minos');
       const petted = await waitFor(() => minos.classList.contains('is-petted') &&
                      cssPseudo('#minos', '::after', 'content').indexOf('\u2665') >= 0 &&
@@ -468,6 +520,11 @@
       click('#xp-theme-parent');
       await waitFor(() => visible(q('#xp-submenu')));
       click('#xp-submenu [data-theme-value="xp"]');
+      /* Once per session: reopening mode baguette does not bring the prompt back. */
+      click('#xp-baguette');
+      await sleep(400);
+      const assistantOnce = hidden(q('#minos-assistant')) &&
+                            q('#xp-baguette').getAttribute('aria-checked') === 'true';
       const ok = menuOpen && inMenu && shown && hiddenAgain && subOpen && subClosed && menuClosed &&
                  sameLabel && startsHidden && sprite && framesExact && keyboardReached &&
                  clickable && petted && unpetted && keyPetted &&
@@ -481,7 +538,10 @@
                  aboutAfterLangFr && aboutAfterLangEn &&
                  aboutAfterThemeDefault && aboutAfterThemeXp &&
                  propsReopened && openOnSystem && propsClosedAgain &&
-                 themeFollows && themeHidMinos;
+                 themeFollows && themeHidMinos &&
+                 assistantStartsHidden && assistantInDefault && assistantShown && assistantLook &&
+                 suggestMissions && suggestContact && keywordNav && assistantClosed && assistantOnce &&
+                 focusOnOpen && focusReturned && unknownSaid && unknownKeptHash;
       return { ok, detail: 'open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
                           menuClosed + ', baguette=' + inMenu + '/' + shown + '/' + hiddenAgain +
                           ', pet=' + clickable + '/' + petted + '/' + unpetted + '/' + keyPetted +
@@ -496,7 +556,14 @@
                           ', reopen=' + propsReopened + '/' + openOnSystem + '/' + propsClosedAgain +
                           ', noTab=' + retransmitNoTab + ', innerLang=' + noInnerLang +
                           ', theme=' + themeFollows + ' [' + xpLook.theme + '/' + defLook.theme + ' ' + styleDiffers + ']' +
-                          ', themeReset=' + themeHidMinos + ', options=' + options.join(',') };
+                          ', themeReset=' + themeHidMinos +
+                          ', assistant=' + assistantStartsHidden + '/' + assistantInDefault + '/' + assistantShown +
+                          '/' + assistantLook + '/' + suggestMissions + '/' + suggestContact + '/' + keywordNav +
+                          '/' + assistantClosed + '/' + assistantOnce + ' [' + assistantFeedback + ']' +
+                          ', focus=' + focusOnOpen + '/' + focusReturned +
+                          '(' + (returnedTo && (returnedTo.id || returnedTo.tagName)) + ')' +
+                          ', unknown=' + unknownSaid + '/' + unknownKeptHash + ' [' + unknownText + ']' +
+                          ', options=' + options.join(',') };
     }],
 
     ['layout_and_window', async () => {
@@ -566,6 +633,32 @@
                     new URL(frImg.src).pathname.endsWith('/img/flags/fr.svg') &&
                     new URL(enImg.src).pathname.endsWith('/img/flags/us.svg');
       const imagesLoaded = !!frImg && !!enImg && frImg.naturalWidth > 0 && enImg.naturalWidth > 0;
+      const flagLook = [frBtn, enBtn].map(btn => {
+        const img = btn.querySelector('img');
+        const br = btn.getBoundingClientRect();
+        const ir = img.getBoundingClientRect();
+        const ics = w().getComputedStyle(img);
+        const bcs = w().getComputedStyle(btn);
+        return {
+          opacity: ics.opacity, fit: ics.objectFit,
+          w: Math.round(ir.width), h: Math.round(ir.height),
+          top: Math.round(ir.top - br.top), left: Math.round(ir.left - br.left),
+          bw: Math.round(br.width), bh: Math.round(br.height),
+          border: parseFloat(bcs.borderTopWidth), radius: bcs.borderTopLeftRadius
+        };
+      });
+      /* Both flags share one look: no dimming, same box, same centring. */
+      const flagsMatched = flagLook.length === 2 &&
+                           flagLook[0].opacity === flagLook[1].opacity &&
+                           flagLook[0].w === flagLook[1].w && flagLook[0].h === flagLook[1].h &&
+                           flagLook[0].top === flagLook[1].top && flagLook[0].left === flagLook[1].left &&
+                           flagLook[0].bw === flagLook[1].bw && flagLook[0].bh === flagLook[1].bh &&
+                           flagLook[0].border === flagLook[1].border && flagLook[0].radius === flagLook[1].radius;
+      const flagsSized = flagLook.every(f => f.opacity === '1' && f.w === 30 && f.h === 20 &&
+                                            f.fit === 'contain' && f.bw >= 44 && f.bh >= 44 &&
+                                            f.border === 1);
+      const pressedLegible = frBtn.getAttribute('aria-pressed') === 'true' &&
+                             enBtn.getAttribute('aria-pressed') === 'false';
       const frLabels = [frBtn.getAttribute('aria-label'), enBtn.getAttribute('aria-label')];
       const frPressed = [frBtn.getAttribute('aria-pressed'), enBtn.getAttribute('aria-pressed')];
       click('.lang-switch button[data-lang="en"]');
@@ -577,11 +670,15 @@
       const ok = railFr === 'À propos' && railEn === 'About me' && lang === 'en' &&
                  srcOk && imagesLoaded &&
                  frLabels.join(',') === 'Français,Anglais' && frPressed.join(',') === 'true,false' &&
-                 enLabels.join(',') === 'French,English' && enPressed.join(',') === 'false,true';
+                 enLabels.join(',') === 'French,English' && enPressed.join(',') === 'false,true' &&
+                 flagsMatched && flagsSized && pressedLegible;
       return { ok, detail: 'fr=' + railFr + ', en=' + railEn + ', lang=' + lang +
                           ', src=' + srcOk + ', loaded=' + imagesLoaded +
                           ', labels=' + frLabels.join('/') + '->' + enLabels.join('/') +
-                          ', pressed=' + frPressed.join('/') + '->' + enPressed.join('/') };
+                          ', pressed=' + frPressed.join('/') + '->' + enPressed.join('/') +
+                          ', flags=' + flagsMatched + '/' + flagsSized + '/' + pressedLegible +
+                          ' [' + flagLook.map(f => f.opacity + ' ' + f.w + 'x' + f.h + ' top' + f.top +
+                                                   ' ' + f.bw + 'x' + f.bh).join(' | ') + ']' };
     }],
 
     ['punctuation', async () => {
@@ -590,24 +687,42 @@
       if (w().document.documentElement.lang !== 'fr') click('.lang-switch button[data-lang="fr"]');
       await sleep(80);
       const matchFr = d().body.innerText.match(bad);
+      const assistantFr = q('#minos-assistant').textContent.match(bad);
       click('.lang-switch button[data-lang="en"]');
       await sleep(80);
       const matchEn = d().body.innerText.match(bad);
-      const found = matchFr || matchEn;
-      return { ok: !found, detail: found ? 'found U+' + found[0].charCodeAt(0).toString(16) : 'fr=none, en=none' };
+      const assistantEn = q('#minos-assistant').textContent.match(bad);
+      const found = matchFr || matchEn || assistantFr || assistantEn;
+      return { ok: !found, detail: found ? 'found U+' + found[0].charCodeAt(0).toString(16) :
+               'fr=none, en=none, assistant=none (textContent)' };
     }],
 
     ['no_horizontal_overflow', async () => {
+      /* Fresh prompt flag, then open mode baguette so the assistant bubble is on
+         screen while the width is squeezed. */
+      try { sessionStorage.removeItem('profile-minos-assistant'); } catch (e) {}
       await setTheme('xp');
+      q('#minos-assistant').dataset.delay = '60';
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 150, clientY: 150, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-baguette');
+      const assistantOpen = await waitFor(() => visible(q('#minos-assistant')), 1200);
       const results = [];
+      const bubbles = [];
       for (const width of [390, 756, 1370]) {
         frame.style.width = width + 'px';
         await sleep(180);
         const root = d().documentElement;
+        const rect = q('#minos-assistant').getBoundingClientRect();
+        const bubbleInside = rect.left >= -1 && rect.right <= root.clientWidth + 1;
         results.push(width + ':' + (root.scrollWidth === root.clientWidth));
+        bubbles.push(width + ':' + bubbleInside);
       }
       frame.style.width = '';
-      return { ok: results.every(x => x.endsWith('true')), detail: results.join(', ') };
+      return { ok: assistantOpen && results.every(x => x.endsWith('true')) &&
+                   bubbles.every(x => x.endsWith('true')),
+               detail: 'assistantOpen=' + assistantOpen + ', noOverflow=' + results.join(', ') +
+                       ', bubble=' + bubbles.join(', ') };
     }],
 
     ['console_clean', async () => {

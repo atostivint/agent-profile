@@ -351,6 +351,36 @@
       await waitFor(() => visible(q('#xp-menu')));
       click('#xp-menu [data-action="properties"]');
       await waitFor(() => visible(propsPanel));
+      /* Properties window and content follow the theme */
+      const panelLook = () => {
+        const bar = q('.props-bar');
+        const cs = w().getComputedStyle(bar);
+        const fdoc = propsFrame && propsFrame.contentDocument;
+        return {
+          bg: cs.backgroundColor,
+          font: cs.fontFamily,
+          theme: fdoc && fdoc.documentElement ? fdoc.documentElement.getAttribute('data-theme') : null
+        };
+      };
+      const pickTheme = async value => {
+        d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 170, clientY: 170, bubbles: true, cancelable: true }));
+        await waitFor(() => visible(q('#xp-menu')));
+        click('#xp-theme-parent');
+        await waitFor(() => visible(q('#xp-submenu')));
+        click('#xp-submenu [data-theme-value="' + value + '"]');
+        const attr = value === 'default' ? null : value;
+        await waitFor(() => w().document.documentElement.getAttribute('data-theme') === attr);
+        await waitFor(() => {
+          const fdoc = propsFrame && propsFrame.contentDocument;
+          return !!fdoc && fdoc.documentElement.getAttribute('data-theme') === value;
+        }, 1500);
+        return panelLook();
+      };
+      const xpLook = panelLook();
+      const defLook = await pickTheme('default');
+      await pickTheme('xp');
+      const styleDiffers = xpLook.bg !== defLook.bg && xpLook.font !== defLook.font;
+      const themeFollows = xpLook.theme === 'xp' && defLook.theme === 'default' && styleDiffers;
       click('#props-close');
       const propsClosed = await waitFor(() => hidden(propsPanel));
       /* Theme change resets Minos / mode baguette */
@@ -378,7 +408,7 @@
                  options.length === 4 && options.indexOf('xp') >= 0 &&
                  propsOpen && frameLoaded && glyphOk && lockedDefault && lockedStayed && unlocked &&
                  dragged && clamped && relocked && escapeClosed && focusRestored && propsClosed &&
-                 themeHidMinos;
+                 themeFollows && themeHidMinos;
       return { ok, detail: 'open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
                           menuClosed + ', baguette=' + inMenu + '/' + shown + '/' + hiddenAgain +
                           ', pet=' + clickable + '/' + petted + '/' + unpetted + '/' + keyPetted +
@@ -386,6 +416,7 @@
                           ', keyboard=' + keyboardReached + ', openwith=' + openwithOpen + '/' + openwithClosed +
                           ', props=' + propsOpen + '/' + frameLoaded + '/' + glyphOk + '/' + lockedDefault + '/' + lockedStayed + '/' + unlocked + '/' + dragged +
                           '/' + clamped + '/' + relocked + '/' + escapeClosed + '/' + focusRestored + '/' + propsClosed +
+                          ', theme=' + themeFollows + ' [' + xpLook.theme + '/' + defLook.theme + ' ' + styleDiffers + ']' +
                           ', themeReset=' + themeHidMinos + ', options=' + options.join(',') };
     }],
 

@@ -448,6 +448,35 @@
     .win .body { border-radius: 8px; }
   }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+  /* Minos: local spritesheet, 6 frames per row, 6 columns x 9 rows */
+  .minos[hidden] { display: none; }
+  .minos {
+    position: fixed; bottom: 6px; left: 0; z-index: 140; pointer-events: none;
+    width: 48px; height: 52px;
+    background: url('img/minos/spritesheet.png') 0 0 / 288px 468px no-repeat;
+    animation: minos-walk 36s linear infinite, minos-frames .6s steps(6) infinite;
+    will-change: transform, background-position;
+  }
+  @keyframes minos-walk {
+    0% { transform: translateX(-60px) scaleX(1); }
+    4% { transform: translateX(8px) scaleX(1); }
+    44% { transform: translateX(calc(50vw - 24px)) scaleX(1); }
+    46.99% { transform: translateX(calc(50vw - 24px)) scaleX(1); }
+    47% { transform: translateX(calc(50vw - 24px)) scaleX(-1); }
+    87.99% { transform: translateX(8px) scaleX(-1); }
+    88% { transform: translateX(8px) scaleX(1); }
+    96%, 100% { transform: translateX(-60px) scaleX(1); }
+  }
+  @keyframes minos-frames { from { background-position: 0 -52px; } to { background-position: -288px -52px; } }
+  @keyframes minos-frames-sit { from { background-position: 0 0; } to { background-position: -288px 0; } }
+  .minos.is-sitting {
+    animation-name: minos-walk, minos-frames-sit;
+    animation-play-state: paused, running;
+  }
+  .minos.is-paused { animation-play-state: paused, paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .minos { animation: none; transform: translateX(12px); background-position-y: 0; }
+  }
   @media print {
     .rail, .bar { display: none; }
     .win { border: 0; box-shadow: none; margin: 0; max-width: none; }
@@ -503,6 +532,8 @@
   .xp-ico-theme { background: #d5c7ef; }
   .xp-ico-props { background: #e6e6e6; }
   .xp-arrow { margin-left: auto; font-size: 11px; }
+  #xp-baguette[aria-checked="true"]::after { content: "\2713"; margin-left: auto; color: #0a4fc4; }
+  html[data-theme="xp"] #xp-baguette[aria-checked="true"]::after { color: #1e6b2f; }
   .xp-dots { display: flex; gap: 5px; padding: 5px 9px; }
   .xp-dots span { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
   .xp-dot-red { background: #ff3b30; }
@@ -1094,6 +1125,7 @@ handshake_agent=machine-signal
     <span class="xp-dot-red"></span><span class="xp-dot-orange"></span><span class="xp-dot-yellow"></span>
     <span class="xp-dot-green"></span><span class="xp-dot-blue"></span><span class="xp-dot-purple"></span><span class="xp-dot-grey"></span>
   </div>
+  <button type="button" role="menuitemradio" class="xp-item" id="xp-baguette" aria-checked="false"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span>mode baguette</span></button>
   <button type="button" role="menuitem" class="xp-item" id="xp-theme-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Theme" data-fr="Thème">Theme</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
   <div class="xp-sep xp-only" role="separator"></div>
   <button type="button" role="menuitem" class="xp-item xp-only" data-action="properties"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
@@ -1104,6 +1136,7 @@ handshake_agent=machine-signal
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="dark"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Dark" data-fr="Sombre">Dark</span></button>
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="light"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Light" data-fr="Clair">Light</span></button>
 </div>
+<div class="minos" id="minos" aria-hidden="true" hidden></div>
 <script>
 (() => {
   const langButtons = [...document.querySelectorAll('.lang-switch button')];
@@ -1211,6 +1244,8 @@ handshake_agent=machine-signal
   const menu = document.getElementById('xp-menu');
   const submenu = document.getElementById('xp-submenu');
   const themeParent = document.getElementById('xp-theme-parent');
+  const baguette = document.getElementById('xp-baguette');
+  const minos = document.getElementById('minos');
   const items = [...menu.querySelectorAll('.xp-item')];
   const options = [...submenu.querySelectorAll('[data-theme-value]')];
   const meta = document.querySelector('meta[name="color-scheme"]');
@@ -1250,6 +1285,28 @@ handshake_agent=machine-signal
     if (persist) { try { localStorage.setItem('profile-theme', next); } catch (e) {} }
     closeAll();
   };
+  let sitTimer = null;
+  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const setBaguette = on => {
+    if (baguette) baguette.setAttribute('aria-checked', String(on));
+    if (!minos) return;
+    minos.hidden = !on;
+    clearTimeout(sitTimer);
+    if (!on) {
+      minos.classList.add('is-paused');
+      return;
+    }
+    minos.classList.remove('is-paused', 'is-sitting');
+    if (reduced()) { minos.classList.add('is-sitting'); return; }
+    const sit = () => { minos.classList.add('is-sitting'); sitTimer = setTimeout(stand, 2600); };
+    const stand = () => { minos.classList.remove('is-sitting'); sitTimer = setTimeout(sit, 6000); };
+    sitTimer = setTimeout(sit, 6000);
+  };
+  if (baguette) baguette.addEventListener('click', e => {
+    e.stopPropagation();
+    setBaguette(baguette.getAttribute('aria-checked') !== 'true');
+    closeAll();
+  });
   document.addEventListener('contextmenu', e => {
     e.preventDefault();
     if (menu.contains(e.target) || submenu.contains(e.target)) return;

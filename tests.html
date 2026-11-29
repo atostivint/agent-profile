@@ -48,6 +48,16 @@
   const d = () => frame.contentWindow.document;
   const q = sel => d().querySelector(sel);
   const qa = sel => [...d().querySelectorAll(sel)];
+  const spriteLoaded = async () => {
+    const el = q('#minos');
+    if (!el) return false;
+    const url = w().getComputedStyle(el).backgroundImage.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+    if (!url || new URL(url).origin !== w().location.origin) return false;
+    const img = new (w().Image)();
+    img.src = url;
+    for (let i = 0; i < 20 && !img.naturalWidth; i++) await sleep(80);
+    return img.naturalWidth === 1152 && img.naturalHeight === 1872;
+  };
   const visible = el => {
     if (!el) return false;
     const cs = w().getComputedStyle(el);
@@ -188,8 +198,20 @@
 
     ['xp_context_menu', async () => {
       await setTheme('xp');
+      const sprite = await spriteLoaded();
+      const baguette = q('#xp-baguette');
+      const minos = q('#minos');
+      const sameLabel = baguette && baguette.textContent.trim() === 'mode baguette';
+      const startsHidden = !baguette || baguette.getAttribute('aria-checked') === 'false' && hidden(minos);
       d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 150, clientY: 150, bubbles: true, cancelable: true }));
       const menuOpen = await waitFor(() => visible(q('#xp-menu')));
+      const inMenu = menuOpen && visible(baguette);
+      click('#xp-baguette');
+      const shown = await waitFor(() => baguette.getAttribute('aria-checked') === 'true' && visible(minos));
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-baguette');
+      const hiddenAgain = await waitFor(() => baguette.getAttribute('aria-checked') === 'false' && hidden(minos));
       click('#xp-theme-parent');
       const subOpen = await waitFor(() => visible(q('#xp-submenu')));
       const options = qa('#xp-submenu [data-theme-value]').map(b => b.getAttribute('data-theme-value'));
@@ -198,10 +220,12 @@
       const subClosed = await waitFor(() => hidden(q('#xp-submenu')));
       d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
       const menuClosed = await waitFor(() => hidden(q('#xp-menu')));
-      const ok = menuOpen && subOpen && subClosed && menuClosed &&
+      const ok = menuOpen && inMenu && shown && hiddenAgain && subOpen && subClosed && menuClosed &&
+                 sameLabel && startsHidden && sprite &&
                  options.length === 4 && options.indexOf('xp') >= 0;
       return { ok, detail: 'open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
-                          menuClosed + ', options=' + options.join(',') };
+                          menuClosed + ', baguette=' + inMenu + '/' + shown + '/' + hiddenAgain +
+                          ', sprite=' + sprite + ', options=' + options.join(',') };
     }],
 
     ['layout_and_window', async () => {

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>Proprietes / About this session</title>
+<meta name="description" content="Instantane date au 2026-11-29 sur la facon dont Alexandre travaille avec l'IA." />
+<style>
+  :root {
+    --bg:#f7f8fa; --panel:#ffffff; --ink:#1d2430; --dim:#5b6573;
+    --line:#d9dee5; --accent:#1f4fd8; --code:#eef1f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0d1117; --panel:#151b23; --ink:#e2e8f0; --dim:#9aa6b6;
+      --line:#2b3542; --accent:#79c0ff; --code:#1d2631;
+    }
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html, body { height:100%; }
+  body {
+    margin:0; padding:32px 20px 56px; background:var(--bg); color:var(--ink);
+    font:400 15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    max-height:100vh; overflow-y:auto;
+  }
+  .winbar { display:flex; justify-content:flex-end; gap:8px; max-width:62rem; margin:0 auto 8px; }
+  .winbar button, .winbar a {
+    display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px;
+    padding:0 12px; border:1px solid var(--line); border-radius:6px;
+    background:var(--panel); color:var(--ink); font:inherit; font-size:13px;
+    text-decoration:none; cursor:pointer;
+  }
+  .winbar button { font-size:20px; line-height:1; }
+  main { max-width:62rem; margin:0 auto; }
+  h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; }
+  .intro { color:var(--dim); margin:0 0 1rem; }
+  .meta { font-size:13px; color:var(--dim); margin:0 0 1.2rem; }
+  .lang { display:flex; gap:6px; margin:0 0 24px; }
+  .lang a {
+    display:inline-flex; align-items:center; min-height:44px; padding:6px 14px;
+    border:1px solid var(--line); border-radius:6px; color:var(--ink);
+    text-decoration:none; font-size:13px;
+  }
+  .lang a[aria-current="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(18rem,1fr)); }
+  section {
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px;
+  }
+  h2 { font-size:1.05rem; margin:0 0 .8rem; }
+  p { margin:0 0 .8rem; }
+  dl { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 14px; margin:.4rem 0 1rem; }
+  dt { color:var(--dim); }
+  dd { margin:0; font-variant-numeric:tabular-nums; text-align:right; }
+  .big { font-size:1.4rem; font-weight:700; color:var(--accent); }
+  .note { font-size:12.5px; color:var(--dim); }
+  code { background:var(--code); padding:.1em .35em; border-radius:3px; font-size:.92em; }
+  footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--line); font-size:12.5px; color:var(--dim); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  @media (max-width:600px) {
+    body { padding:20px 14px 40px; }
+    section { padding:16px; }
+  }
+</style>
+</head>
+<body>
+<div class="winbar">
+  <a href="index.html" id="stats-back" hidden>Retour au profil / Back to profile</a>
+  <button type="button" id="stats-close" aria-label="Close" title="Close">&#215;</button>
+</div>
+<main>
+  <h1>Proprietes / About this session</h1>
+
+  <div data-lang-layer="fr">
+    <p class="intro">Cette page montre comment Alexandre travaille avec l'IA: quels prompts, quels modeles, quels outils et quelle memoire de projet. Elle decrit une periode passe et precise, pas un etat en direct.</p>
+    <p class="meta">Donnees arretees au 2026-11-29. Periode couverte: du 2026-11-16 au 2026-11-29.</p>
+    <nav class="lang" aria-label="Langue"><a href="stats.html?lang=fr" data-lang-link="fr">Francais</a><a href="stats.html?lang=en" data-lang-link="en">English</a></nav>
+  </div>
+  <div data-lang-layer="en">
+    <p class="intro">This page shows how Alexandre works with AI: prompts, models, tools and project memory. It describes a fixed past period, not a live state.</p>
+    <p class="meta">Data cut off: 2026-11-29. Period covered: 2026-11-16 to 2026-11-29.</p>
+    <nav class="lang" aria-label="Language"><a href="stats.html?lang=fr" data-lang-link="fr">Francais</a><a href="stats.html?lang=en" data-lang-link="en">English</a></nav>
+  </div>
+
+  <div class="grid">
+    <div data-lang-layer="fr">
+      <section>
+        <h2>Prompts et tokens</h2>
+        <dl>
+          <dt>Sessions</dt><dd class="big">62</dd>
+          <dt>Messages utilisateur (prompts)</dt><dd class="big">227</dd>
+          <dt>Tokens en entree</dt><dd>29 405 019</dd>
+          <dt>Tokens en sortie</dt><dd>1 063 699</dd>
+          <dt>Tokens de raisonnement</dt><dd>863 755</dd>
+          <dt>Cache, lecture</dt><dd>740 870 338</dd>
+          <dt>Cache, ecriture</dt><dd>261 029</dd>
+          <dt>Cout cumule</dt><dd>0,48</dd>
+        </dl>
+        <p class="note">Cout interne, pas un tarif. Valeur brute: 0,48191368. La lecture du cache domine largement le volume de tokens.</p>
+      </section>
+    </div>
+    <div data-lang-layer="en">
+      <section>
+        <h2>Prompts and tokens</h2>
+        <dl>
+          <dt>Sessions</dt><dd class="big">62</dd>
+          <dt>User messages (prompts)</dt><dd class="big">227</dd>
+          <dt>Input tokens</dt><dd>29 405 019</dd>
+          <dt>Output tokens</dt><dd>1 063 699</dd>
+          <dt>Reasoning tokens</dt><dd>863 755</dd>
+          <dt>Cache, read</dt><dd>740 870 338</dd>
+          <dt>Cache, write</dt><dd>261 029</dd>
+          <dt>Cumulative cost</dt><dd>0,48</dd>
+        </dl>
+        <p class="note">Internal cost, not a price. Raw value: 0,48191368. Cache read dominates the token volume.</p>
+      </section>
+    </div>
+
+    <div data-lang-layer="fr">
+      <section>
+        <h2>Modeles et agents</h2>
+        <p class="note">Nombre de sessions par modele.</p>
+        <dl>
+          <dt>hy4-flash-free</dt><dd>35</dd>
+          <dt>glm-5.3</dt><dd>9</dd>
+          <dt>gemini-4-argon</dt><dd>5</dd>
+          <dt>mistral-large-4</dt><dd>4</dd>
+          <dt>gpt-6-luna</dt><dd>3</dd>
+          <dt>deepseek-v4-pro</dt><dd>3</dd>
+          <dt>zai-glm-5-3</dt><dd>2</dd>
+          <dt>kimi-k3.1-pro</dt><dd>1</dd>
+        </dl>
+        <p class="note">Nombre de sessions par agent.</p>
+        <dl>
+          <dt>worker</dt><dd>31</dd>
+          <dt>reviewer</dt><dd>16</dd>
+          <dt>explore</dt><dd>12</dd>
+          <dt>orchestrator</dt><dd>2</dd>
+          <dt>build</dt><dd>1</dd>
+        </dl>
+      </section>
+    </div>
+    <div data-lang-layer="en">
+      <section>
+        <h2>Models and agents</h2>
+        <p class="note">Sessions per model.</p>
+        <dl>
+          <dt>hy4-flash-free</dt><dd>35</dd>
+          <dt>glm-5.3</dt><dd>9</dd>
+          <dt>gemini-4-argon</dt><dd>5</dd>
+          <dt>mistral-large-4</dt><dd>4</dd>
+          <dt>gpt-6-luna</dt><dd>3</dd>
+          <dt>deepseek-v4-pro</dt><dd>3</dd>
+          <dt>zai-glm-5-3</dt><dd>2</dd>
+          <dt>kimi-k3.1-pro</dt><dd>1</dd>
+        </dl>
+        <p class="note">Sessions per agent.</p>
+        <dl>
+          <dt>worker</dt><dd>31</dd>
+          <dt>reviewer</dt><dd>16</dd>
+          <dt>explore</dt><dd>12</dd>
+          <dt>orchestrator</dt><dd>2</dd>
+          <dt>build</dt><dd>1</dd>
+        </dl>
+      </section>
+    </div>
+
+    <div data-lang-layer="fr">
+      <section>
+        <h2>Outils et skills</h2>
+        <p class="note">Nombre d'appels par outil.</p>
+        <dl>
+          <dt>shell</dt><dd>638</dd>
+          <dt>read</dt><dd>313</dd>
+          <dt>execute</dt><dd>297</dd>
+          <dt>edit</dt><dd>258</dd>
+          <dt>grep</dt><dd>83</dd>
+          <dt>hindsight_search_pages</dt><dd>62</dd>
+          <dt>subagent</dt><dd>58</dd>
+          <dt>question</dt><dd>37</dd>
+          <dt>todowrite</dt><dd>35</dd>
+          <dt>write</dt><dd>27</dd>
+        </dl>
+        <p class="note">Skill: <code>browser</code>, 5 chargements reussis.</p>
+      </section>
+    </div>
+    <div data-lang-layer="en">
+      <section>
+        <h2>Tools and skills</h2>
+        <p class="note">Calls per tool.</p>
+        <dl>
+          <dt>shell</dt><dd>638</dd>
+          <dt>read</dt><dd>313</dd>
+          <dt>execute</dt><dd>297</dd>
+          <dt>edit</dt><dd>258</dd>
+          <dt>grep</dt><dd>83</dd>
+          <dt>hindsight_search_pages</dt><dd>62</dd>
+          <dt>subagent</dt><dd>58</dd>
+          <dt>question</dt><dd>37</dd>
+          <dt>todowrite</dt><dd>35</dd>
+          <dt>write</dt><dd>27</dd>
+        </dl>
+        <p class="note">Skill: <code>browser</code>, 5 successful loads.</p>
+      </section>
+    </div>
+
+    <div data-lang-layer="fr">
+      <section>
+        <h2>Hindsight</h2>
+        <dl>
+          <dt>Pages</dt><dd class="big">17</dd>
+          <dt>Documents de conversation</dt><dd>159</dd>
+          <dt>Diffs git indexes</dt><dd>101</dd>
+        </dl>
+        <p class="note">La banque <code>cv-suite</code> est partagee entre plusieurs projets. Ces chiffres ne sont donc pas propres a agent-profile.</p>
+      </section>
+    </div>
+    <div data-lang-layer="en">
+      <section>
+        <h2>Hindsight</h2>
+        <dl>
+          <dt>Pages</dt><dd class="big">17</dd>
+          <dt>Conversation documents</dt><dd>159</dd>
+          <dt>Indexed git diffs</dt><dd>101</dd>
+        </dl>
+        <p class="note">The <code>cv-suite</code> bank is shared across several projects. These figures are therefore not specific to agent-profile.</p>
+      </section>
+    </div>
+  </div>
+
+  <div data-lang-layer="fr">
+    <footer>Source: opencode.db, projet <code>bd669f6e5d598fd7af4a0c0db4e3c76cdcc781b6</code>, tables <code>session_v2</code>, <code>session_message</code> et <code>session_part</code>; etat Hindsight <code>hindsight_sync_status</code>. Instantane au 2026-11-29.</footer>
+  </div>
+  <div data-lang-layer="en">
+    <footer>Source: opencode.db, project <code>bd669f6e5d598fd7af4a0c0db4e3c76cdcc781b6</code>, tables <code>session_v2</code>, <code>session_message</code> and <code>session_part</code>; Hindsight status <code>hindsight_sync_status</code>. Snapshot as of 2026-11-29.</footer>
+  </div>
+</main>
+<script>
+(function () {
+  var lang = new URLSearchParams(location.search).get('lang');
+  if (lang !== 'fr' && lang !== 'en') lang = 'fr';
+  document.documentElement.lang = lang;
+  var layers = document.querySelectorAll('[data-lang-layer]');
+  for (var i = 0; i < layers.length; i++) {
+    layers[i].hidden = layers[i].getAttribute('data-lang-layer') !== lang;
+  }
+  var links = document.querySelectorAll('[data-lang-link]');
+  for (var j = 0; j < links.length; j++) {
+    links[j].setAttribute('aria-current', String(links[j].getAttribute('data-lang-link') === lang));
+  }
+  var closeBtn = document.getElementById('stats-close');
+  var backLink = document.getElementById('stats-back');
+  if (window.opener) {
+    closeBtn.addEventListener('click', function () { window.close(); });
+  } else {
+    closeBtn.hidden = true;
+    backLink.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

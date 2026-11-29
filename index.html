@@ -444,11 +444,22 @@
   :root { --minos-w: clamp(56px, 6vw, 96px); }
   .minos[hidden] { display: none; }
   .minos {
-    position: fixed; bottom: 6px; left: 0; z-index: 140; pointer-events: none;
+    position: fixed; bottom: 6px; left: 0; z-index: 140; cursor: pointer;
     width: var(--minos-w); height: calc(var(--minos-w) * 208 / 192);
     background: url('img/minos/spritesheet.png') 0 0 / calc(var(--minos-w) * 6) calc(var(--minos-w) * 208 / 192 * 9) no-repeat;
     animation: minos-walk 36s linear infinite, minos-frames .6s steps(6) infinite;
     will-change: transform, background-position;
+  }
+  .minos.is-petted::after {
+    content: "\2665";
+    position: absolute; left: 50%; top: -18px;
+    color: #e11d48; font-size: 18px; line-height: 1;
+    pointer-events: none;
+    animation: minos-heart 1.2s ease-out forwards;
+  }
+  @keyframes minos-heart {
+    0% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, -22px); }
   }
   @keyframes minos-walk {
     0% { transform: translateX(calc(var(--minos-w) * -1.25)) scaleX(1); }
@@ -468,13 +479,15 @@
     from { background-position: 0 0; }
     to { background-position: calc(var(--minos-w) * -6) 0; }
   }
-  .minos.is-sitting {
+  .minos.is-sitting, .minos.is-petted {
     animation-name: minos-walk, minos-frames-sit;
     animation-play-state: paused, running;
   }
   .minos.is-paused { animation-play-state: paused, paused; }
   @media (prefers-reduced-motion: reduce) {
     .minos { animation: none; transform: translateX(12px); background-position-y: 0; }
+    .minos.is-sitting, .minos.is-petted { animation-play-state: paused, paused; }
+    .minos.is-petted::after { animation: none; transform: translate(-50%, 0); opacity: 1; }
   }
   @media print {
     .rail, .bar { display: none; }
@@ -558,6 +571,57 @@
   html[data-theme="xp"] .xp-ico { width: 20px; height: 20px; border: 1px solid #24428c; border-radius: 2px; }
   html[data-theme="xp"] #xp-submenu .xp-item::before { content: "\2022"; color: #0a246a; margin-right: 3px; }
   html[data-theme="xp"] #xp-submenu .xp-item[aria-checked="true"]::after { content: "\2713"; color: #1e6b2f; }
+  .props-panel[hidden] { display: none; }
+  .props-panel {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(760px, calc(100vw - 24px)); height: min(620px, calc(100vh - 24px));
+    z-index: 350; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+  .props-panel.is-unlocked { transform: none; }
+  .props-bar {
+    display: flex; align-items: center; gap: 6px; padding: 4px 8px 4px 14px;
+    background: var(--chrome); border-bottom: 1px solid var(--line);
+    color: var(--head); font-size: 13px; font-weight: 600; user-select: none;
+  }
+  .props-panel:has(#props-lock[aria-checked="false"]) .props-bar { cursor: move; }
+  .props-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .props-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent;
+    border-radius: 6px; background: transparent; color: var(--ink);
+    font: inherit; font-size: 18px; line-height: 1; cursor: pointer;
+  }
+  .props-btn:hover { background: var(--tint); border-color: var(--line); color: var(--head); }
+  .props-lock-ico {
+    position: relative; display: inline-block; width: 14px; height: 11px; margin-top: 5px;
+    border: 1.5px solid currentColor; border-radius: 2px; background: currentColor;
+  }
+  .props-lock-ico::before {
+    content: ""; position: absolute; left: 2px; top: -8px; width: 7px; height: 7px;
+    border: 1.5px solid currentColor; border-bottom: 0; border-radius: 5px 5px 0 0;
+  }
+  .props-lock-ico::after {
+    content: ""; position: absolute; left: 5px; top: 3px; width: 2px; height: 4px;
+    background: var(--chrome); border-radius: 1px;
+  }
+  #props-lock[aria-checked="false"] .props-lock-ico::before {
+    transform: translate(3px, -1px) rotate(22deg); transform-origin: right bottom;
+  }
+  #props-frame { flex: 1; width: 100%; height: 100%; border: 0; background: var(--bg); }
+  html[data-theme="xp"] .props-panel {
+    border: 3px solid #0054e3; border-radius: 8px 8px 0 0;
+    box-shadow: 0 10px 28px rgba(10,36,106,.32);
+  }
+  html[data-theme="xp"] .props-bar {
+    background: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #06f 88%, #003dd9 100%);
+    border-bottom: 1px solid #0a246a; color: #ffffff;
+    font: 700 12px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a;
+  }
+  html[data-theme="xp"] .props-btn { color: #ffffff; }
+  html[data-theme="xp"] .props-btn:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.65); color: #ffffff; }
+  html[data-theme="xp"] .props-lock-ico::after { background: #0050ee; }
 </style>
 </head>
 <body>
@@ -1136,7 +1200,15 @@ handshake_agent=machine-signal
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="dark"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Dark" data-fr="Sombre">Dark</span></button>
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="light"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Light" data-fr="Clair">Light</span></button>
 </div>
-<div class="minos" id="minos" aria-hidden="true" hidden></div>
+<div class="minos" id="minos" role="button" tabindex="0" aria-label="Pet Minos" data-en="Pet Minos" data-fr="Caresser Minos" hidden></div>
+<div class="props-panel" id="props-panel" role="dialog" aria-label="Properties" data-en="Properties" data-fr="Propriétés" hidden>
+  <div class="props-bar" id="props-drag">
+    <span class="props-title" id="props-title" data-en="Properties" data-fr="Propriétés">Properties</span>
+    <button type="button" class="props-btn" id="props-lock" role="switch" aria-checked="true" aria-label="Unlock window" title="Unlock window" data-en="Unlock window" data-fr="Déverrouiller la fenêtre"><span class="props-lock-ico" aria-hidden="true"></span></button>
+    <button type="button" class="props-btn" id="props-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  </div>
+  <iframe id="props-frame" data-src="stats.html" title="Properties" data-en="Properties" data-fr="Propriétés"></iframe>
+</div>
 <script>
 (() => {
   const langButtons = [...document.querySelectorAll('.lang-switch button')];
@@ -1155,9 +1227,9 @@ handshake_agent=machine-signal
       el.setAttribute('placeholder', value);
       if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', value);
       if (el.hasAttribute('title')) el.setAttribute('title', value);
-    } else if (el.hasAttribute('aria-label') && (!el.children.length || el.textContent.trim() === '')) {
+    } else if (el.hasAttribute('aria-label') && !el.children.length) {
       el.setAttribute('aria-label', value);
-      if (!el.children.length && el.textContent.trim() !== '') el.textContent = value;
+      if (el.textContent.trim() !== '') el.textContent = value;
       if (el.hasAttribute('title')) el.setAttribute('title', value);
     } else if (el.hasAttribute('aria-label')) {
       el.setAttribute('aria-label', value);
@@ -1264,11 +1336,11 @@ handshake_agent=machine-signal
     openwithMenu.setAttribute('aria-hidden', 'true');
     openwithParent.setAttribute('aria-expanded', 'false');
   };
-  const openOpenwith = () => {
+  const openOpenwith = moveFocus => {
     const r = openwithParent.getBoundingClientRect();
     place(openwithMenu, r.right + 2, r.top);
     openwithParent.setAttribute('aria-expanded', 'true');
-    openwithOptions[0].focus();
+    if (moveFocus) openwithOptions[0].focus();
   };
   const closeSubmenu = () => {
     clearTimeout(submenuTimer);
@@ -1296,24 +1368,53 @@ handshake_agent=machine-signal
     options.forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeValue === next)));
     if (persist) { try { localStorage.setItem('profile-theme', next); } catch (e) {} }
     closeAll();
+    document.dispatchEvent(new CustomEvent('profile-themechange', { detail: { theme: next } }));
   };
   let sitTimer = null;
+  let petTimer = null;
   const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sit = () => { if (!minos) return; minos.classList.add('is-sitting'); sitTimer = setTimeout(stand, 2600); };
+  const stand = () => { if (!minos) return; minos.classList.remove('is-sitting'); sitTimer = setTimeout(sit, 6000); };
+  const petMinos = e => {
+    if (!minos || minos.hidden) return;
+    if (e) e.stopPropagation();
+    clearTimeout(sitTimer);
+    clearTimeout(petTimer);
+    minos.classList.remove('is-sitting', 'is-petted');
+    void minos.offsetWidth;
+    minos.classList.add('is-petted');
+    petTimer = setTimeout(() => {
+      minos.classList.remove('is-petted');
+      if (minos.hidden) return;
+      if (reduced()) { minos.classList.add('is-sitting'); return; }
+      sitTimer = setTimeout(sit, 6000);
+    }, 2000);
+  };
+  if (minos) {
+    minos.addEventListener('click', petMinos);
+    minos.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        petMinos(e);
+      }
+    });
+  }
   const setBaguette = on => {
     if (baguette) baguette.setAttribute('aria-checked', String(on));
     if (!minos) return;
     minos.hidden = !on;
     clearTimeout(sitTimer);
+    clearTimeout(petTimer);
     if (!on) {
+      minos.classList.remove('is-petted', 'is-sitting');
       minos.classList.add('is-paused');
       return;
     }
-    minos.classList.remove('is-paused', 'is-sitting');
+    minos.classList.remove('is-paused', 'is-sitting', 'is-petted');
     if (reduced()) { minos.classList.add('is-sitting'); return; }
-    const sit = () => { minos.classList.add('is-sitting'); sitTimer = setTimeout(stand, 2600); };
-    const stand = () => { minos.classList.remove('is-sitting'); sitTimer = setTimeout(sit, 6000); };
     sitTimer = setTimeout(sit, 6000);
   };
+  document.addEventListener('profile-themechange', () => setBaguette(false));
   if (baguette) baguette.addEventListener('click', e => {
     e.stopPropagation();
     setBaguette(baguette.getAttribute('aria-checked') !== 'true');
@@ -1348,7 +1449,7 @@ handshake_agent=machine-signal
     }
     if (e.key === 'ArrowRight' && document.activeElement === openwithParent) {
       e.preventDefault();
-      openOpenwith();
+      openOpenwith(true);
       return;
     }
     cycle(items, e);
@@ -1386,10 +1487,10 @@ handshake_agent=machine-signal
     }
     cycle(openwithOptions, e);
   });
-  const maybeOpenWith = () => { if (!openwithReturning && !keyboardFocus) openOpenwith(); };
-  openwithParent.addEventListener('mouseenter', maybeOpenWith);
-  openwithParent.addEventListener('click', maybeOpenWith);
-  menu.addEventListener('focusin', e => { if (e.target === openwithParent) maybeOpenWith(); });
+  const maybeOpenWith = moveFocus => { if (!openwithReturning && !keyboardFocus) openOpenwith(moveFocus); };
+  openwithParent.addEventListener('mouseenter', () => maybeOpenWith(false));
+  openwithParent.addEventListener('click', () => maybeOpenWith(true));
+  menu.addEventListener('focusin', e => { if (e.target === openwithParent) maybeOpenWith(false); });
   openwithParent.addEventListener('mouseleave', () => {
     clearTimeout(openwithTimer);
     openwithTimer = setTimeout(() => { if (!openwithMenu.matches(':hover')) closeOpenwith(); }, 120);
@@ -1518,6 +1619,109 @@ handshake_agent=machine-signal
       first.scrollIntoView({ block: 'center' });
     }
   };
+  const propsPanel = document.getElementById('props-panel');
+  const propsDrag = document.getElementById('props-drag');
+  const propsLock = document.getElementById('props-lock');
+  const propsClose = document.getElementById('props-close');
+  const propsFrame = document.getElementById('props-frame');
+  let propsOpener = null;
+  let propsDragState = null;
+  let propsFrameKey = null;
+  const unbindPropsFrame = () => {
+    if (!propsFrameKey) return;
+    try { propsFrameKey.doc.removeEventListener('keydown', propsFrameKey.fn); } catch (e) {}
+    propsFrameKey = null;
+  };
+  const bindPropsFrame = () => {
+    if (!propsFrame) return;
+    const doc = propsFrame.contentDocument;
+    if (!doc || (propsFrameKey && propsFrameKey.doc === doc)) return;
+    unbindPropsFrame();
+    const fn = e => {
+      if (e.key === 'Escape') { e.preventDefault(); closeProps(); }
+    };
+    doc.addEventListener('keydown', fn);
+    propsFrameKey = { doc, fn };
+  };
+  const openProps = opener => {
+    if (!propsPanel) return;
+    propsOpener = opener || null;
+    if (propsFrame && !propsFrame.getAttribute('src')) {
+      propsFrame.setAttribute('src', propsFrame.dataset.src || 'stats.html');
+    }
+    propsPanel.hidden = false;
+    bindPropsFrame();
+    if (propsClose) propsClose.focus();
+  };
+  const closeProps = () => {
+    if (!propsPanel || propsPanel.hidden) return;
+    propsPanel.hidden = true;
+    propsDragState = null;
+    unbindPropsFrame();
+    const usable = el => el && typeof el.focus === 'function' &&
+                         !el.closest('[hidden]') && el.getClientRects().length > 0;
+    if (usable(propsOpener)) propsOpener.focus();
+    else {
+      const main = document.getElementById('main-content');
+      if (main && typeof main.focus === 'function') main.focus();
+    }
+  };
+  if (propsFrame) propsFrame.addEventListener('load', bindPropsFrame);
+  if (propsClose) propsClose.addEventListener('click', closeProps);
+  if (propsLock) {
+    propsLock.addEventListener('click', () => {
+      const wasLocked = propsLock.getAttribute('aria-checked') === 'true';
+      if (wasLocked) {
+        const r = propsPanel.getBoundingClientRect();
+        propsPanel.classList.add('is-unlocked');
+        propsPanel.style.left = Math.round(r.left) + 'px';
+        propsPanel.style.top = Math.round(r.top) + 'px';
+        propsLock.setAttribute('aria-checked', 'false');
+      } else {
+        propsLock.setAttribute('aria-checked', 'true');
+        propsDragState = null;
+      }
+    });
+  }
+  if (propsDrag) {
+    propsDrag.addEventListener('pointerdown', e => {
+      if (propsLock.getAttribute('aria-checked') === 'true') return;
+      if (e.target.closest('button')) return;
+      e.preventDefault();
+      const r = propsPanel.getBoundingClientRect();
+      propsDragState = {
+        id: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        origX: r.left,
+        origY: r.top,
+        w: r.width,
+        h: r.height
+      };
+      try { propsDrag.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    const moveProps = e => {
+      if (!propsDragState || (e.pointerId !== undefined && propsDragState.id !== undefined && e.pointerId !== propsDragState.id)) return;
+      if (propsLock.getAttribute('aria-checked') === 'true') return;
+      const viewW = document.documentElement.clientWidth;
+      const viewH = document.documentElement.clientHeight;
+      const nx = Math.max(0, Math.min(propsDragState.origX + (e.clientX - propsDragState.startX), viewW - propsDragState.w));
+      const ny = Math.max(0, Math.min(propsDragState.origY + (e.clientY - propsDragState.startY), viewH - propsDragState.h));
+      propsPanel.style.left = Math.round(nx) + 'px';
+      propsPanel.style.top = Math.round(ny) + 'px';
+    };
+    const endProps = e => {
+      if (!propsDragState) return;
+      if (e && e.pointerId !== undefined && propsDragState.id !== undefined && e.pointerId !== propsDragState.id) return;
+      try { if (e && e.pointerId !== undefined) propsDrag.releasePointerCapture(e.pointerId); } catch (err) {}
+      propsDragState = null;
+    };
+    propsDrag.addEventListener('pointermove', moveProps);
+    propsDrag.addEventListener('pointerup', endProps);
+    propsDrag.addEventListener('pointercancel', endProps);
+    window.addEventListener('pointermove', moveProps);
+    window.addEventListener('pointerup', endProps);
+  }
   const actions = {
     open: () => { location.href = '/index.md'; },
     copy: () => copyUrl(),
@@ -1526,14 +1730,11 @@ handshake_agent=machine-signal
       if (box) { box.open = true; box.scrollIntoView({ block: 'center' }); }
     },
     refresh: () => navigateToHash(location.hash || navTargets().top),
-    properties: () => {
-      const popup = window.open('stats.html', 'agent-profile-properties', 'width=760,height=620,resizable=yes,scrollbars=yes');
-      if (!popup) window.location.href = 'stats.html';
-    }
+    properties: btn => openProps(btn)
   };
   menu.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
     closeAll();
-    actions[b.dataset.action]();
+    actions[b.dataset.action](b);
   }));
 
   const addrDrop = document.getElementById('xp-addr-drop');
@@ -1554,13 +1755,14 @@ handshake_agent=machine-signal
   }
 
   document.addEventListener('click', e => {
-    if (!menu.contains(e.target) && !submenu.contains(e.target)) closeAll();
+    if (!menu.contains(e.target) && !submenu.contains(e.target) && !openwithMenu.contains(e.target)) closeAll();
     if (!e.target.closest('.xp-addr-box')) closeAddrHist();
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       closeAll();
       closeAddrHist();
+      closeProps();
     }
   });
   window.addEventListener('blur', () => {

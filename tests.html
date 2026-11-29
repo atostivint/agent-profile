@@ -85,6 +85,91 @@
     return waitFor(() => w().document.documentElement.lang === 'en', 800);
   };
 
+  /* Machine-discoverability assertions, folded into chrome_and_removals so the
+     harness keeps its ten named tests. Reads the iframe head, not the parent.
+     Every JSON-LD claim is also checked against the page: a URL the graph
+     asserts must be a link in the page, and the counts must match the content,
+     so the markup cannot drift away from what is displayed. */
+  const metadataChecks = () => {
+    const head = d().head;
+    const meta = (attr, name) => {
+      const el = head.querySelector('meta[' + attr + '="' + name + '"]');
+      return el ? el.getAttribute('content') : null;
+    };
+    const description = meta('name', 'description');
+    const title = (head.querySelector('title') || {}).textContent;
+    const ldEl = head.querySelector('script[type="application/ld+json"]');
+    let graph = null;
+    try { graph = ldEl ? JSON.parse(ldEl.textContent) : null; } catch (e) { graph = null; }
+    const nodes = graph && Array.isArray(graph['@graph']) ? graph['@graph'] : [];
+    const types = nodes.map(node => node && node['@type']);
+    const has = type => types.indexOf(type) >= 0;
+    const person = nodes.filter(node => node && node['@type'] === 'Person')[0] || null;
+    const ldOk = !!graph && graph['@context'] === 'https://schema.org' &&
+                 has('Person') && has('ProfilePage') && has('WebSite');
+    const socialOk = meta('property', 'og:type') === 'profile' &&
+                     meta('property', 'og:title') === title &&
+                     meta('property', 'og:description') === description &&
+                     meta('property', 'og:url') === 'https://alexandre.tostivint.bzh/' &&
+                     meta('name', 'twitter:card') === 'summary' &&
+                     meta('name', 'twitter:title') === title &&
+                     meta('name', 'twitter:description') === description &&
+                     !!description;
+    const profileOk = meta('property', 'profile:first_name') === 'Alexandre' &&
+                      meta('property', 'profile:last_name') === 'Tostivint' &&
+                      meta('property', 'profile:username') === 'atostivint';
+    const hrefs = new Set(qa('a[href]').map(a => a.getAttribute('href')));
+    const list = key => person && Array.isArray(person[key]) ? person[key] : [];
+    const knows = list('knowsAbout');
+    const credentials = list('hasCredential');
+    const alumni = list('alumniOf');
+    const owns = list('owns');
+    const sameAs = list('sameAs');
+    const identity = ['https://www.linkedin.com/in/alexandretostivint/',
+                      'https://github.com/atostivint',
+                      'https://hashnode.com/@atostivint',
+                      'https://cv.alexandre.tostivint.bzh/resume.pdf'];
+    /* The fourteen category labels of index.md stay in knowsAbout, and the
+       concrete tokens the page states are not traded away against them. */
+    const categories = ['AWS', 'Azure', 'GCP', 'Architecture', 'Security and governance',
+                        'FinOps and advisory', 'Networking', 'IaC', 'Containers and Kubernetes',
+                        'Serverless and eventing', 'Observability', 'CI/CD', 'GitOps and AI agents',
+                        'Scripting and operations'];
+    const tokens = ['Kubernetes', 'Terraform', 'FinOps', 'Well-Architected', 'MCP', 'RAG',
+                    'AWS', 'IAM', 'Docker', 'GitHub Actions', 'Ansible'];
+    const missing = categories.concat(tokens).filter(x => knows.indexOf(x) < 0);
+    const knowsOk = !missing.length && new Set(knows).size === knows.length;
+    const credentialsOk = credentials.length === 6 && credentials.every(c => !!c.url && hrefs.has(c.url));
+    const alumniOk = alumni.length === 2;
+    const ownsOk = owns.length === 9 && owns.every(o =>
+      o['@type'] === 'SoftwareSourceCode' && !!o.name && !!o.url && hrefs.has(o.url));
+    const sameAsOk = sameAs.length === identity.length && identity.every(u => sameAs.indexOf(u) >= 0);
+    /* The graph date is the one the footer prints in each language layer:
+       same string, so the markup cannot claim a fresher page than the page. */
+    const page = nodes.filter(node => node && node['@type'] === 'ProfilePage')[0] || null;
+    const dateModified = page && typeof page.dateModified === 'string' ? page.dateModified : '';
+    const footers = qa('#lang-en footer.page, #lang-fr footer.page');
+    const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(dateModified) && footers.length === 2 &&
+                   footers.every(f => f.textContent.indexOf(dateModified) >= 0);
+    /* One label per language layer: check the one the visitor can actually see. */
+    const layer = d().querySelector('#lang-' + w().document.documentElement.lang);
+    const stats = qa('a[href="stats.html"]');
+    const statsLink = layer && layer.querySelector('footer a[href="stats.html"]');
+    const statsOk = stats.length === 2 && !!statsLink && visible(statsLink) &&
+                    statsLink.textContent.trim() === 'Propriétés du système / System Properties';
+    return { ok: ldOk && socialOk && profileOk && knowsOk && credentialsOk && alumniOk &&
+                 ownsOk && sameAsOk && dateOk && statsOk,
+             detail: 'ld=' + ldOk + ' [' + types.join(',') + '], og/twitter=' + socialOk +
+                     ', profile=' + profileOk + ', knows=' + knows.length + '/' + knowsOk +
+                     (missing.length ? ' missing:' + missing.join('|') : '') +
+                     ', creds=' + credentials.length + '/' + credentialsOk +
+                     ', alumni=' + alumni.length + '/' + alumniOk +
+                     ', owns=' + owns.length + '/' + ownsOk +
+                     ', sameAs=' + sameAs.length + '/' + sameAsOk +
+                     ', date=' + dateModified + '/' + dateOk +
+                     ', stats=' + statsOk + ' (' + stats.length + ')' };
+  };
+
   const quicklinkIcons = theme => {
     const names = ['pdf', 'linkedin', 'mail', 'blog'];
     const lang = w().document.documentElement.lang;
@@ -138,6 +223,7 @@
   const tests = [
     ['chrome_and_removals', async () => {
       await setTheme('default');
+      const metadata = metadataChecks();
       const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="min"]', '[data-window="close"]'];
       const remaining = removed.filter(s => q(s));
       if (remaining.length) return { ok: false, detail: 'still present: ' + remaining.join(', ') };
@@ -168,12 +254,13 @@
       const ok = !shownDefault.length && dotsDefault === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controls === 1 && macIcons.ok && xpIcons.ok && macMenuIconsHidden && xpMenuIconsShown &&
-                 flagsOk && openwithReady && propertiesMac;
+                 flagsOk && openwithReady && propertiesMac && metadata.ok;
       return { ok, detail: 'defaultShown=' + shownDefault.join(',') + ', dots=' + dotsDefault + '/' + dotsXp +
                           ', xpMissing=' + missingXp.join(',') + ', controls=' + controls +
                           ', icons=macos:' + macIcons.count + '/8 xp:' + xpIcons.count + '/8' +
                           ', menuIcons=' + macMenuIconsHidden + '/' + xpMenuIconsShown + ', flags=' + flagsOk +
-                           ', openwith=' + openwithReady + ', properties=' + propertiesMac };
+                           ', openwith=' + openwithReady + ', properties=' + propertiesMac +
+                           ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' };
     }],
 
     ['toolbar_navigation', async () => {

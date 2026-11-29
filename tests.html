@@ -246,6 +246,17 @@
       }
       click('#xp-baguette');
       const shown = await waitFor(() => baguette.getAttribute('aria-checked') === 'true' && visible(minos));
+      const clickable = shown && w().getComputedStyle(minos).pointerEvents !== 'none' &&
+                        minos.getAttribute('role') === 'button' && minos.getAttribute('tabindex') === '0' &&
+                        !minos.hasAttribute('aria-hidden') && !!minos.getAttribute('aria-label');
+      click('#minos');
+      const petted = await waitFor(() => minos.classList.contains('is-petted') &&
+                     cssPseudo('#minos', '::after', 'content').indexOf('\u2665') >= 0 &&
+                     w().getComputedStyle(minos).animationPlayState.indexOf('paused') === 0);
+      const unpetted = await waitFor(() => !minos.classList.contains('is-petted'), 2500);
+      minos.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      const keyPetted = await waitFor(() => minos.classList.contains('is-petted') &&
+                        cssPseudo('#minos', '::after', 'content').indexOf('\u2665') >= 0);
       d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
       await waitFor(() => visible(q('#xp-menu')));
       click('#xp-baguette');
@@ -264,16 +275,118 @@
       const subClosed = await waitFor(() => hidden(q('#xp-submenu')));
       d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
       const menuClosed = await waitFor(() => hidden(q('#xp-menu')));
+      /* Properties inline panel: open without window.open, load local stats.html, lock/unlock/drag/close */
+      let popupCalled = false;
+      const origOpen = w().open;
+      w().open = () => { popupCalled = true; return null; };
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 170, clientY: 170, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-menu [data-action="properties"]');
+      w().open = origOpen;
+      const propsPanel = q('#props-panel');
+      const propsFrame = q('#props-frame');
+      const propsLock = q('#props-lock');
+      const propsDrag = q('#props-drag');
+      const propsClose = q('#props-close');
+      const propsOpen = !popupCalled && await waitFor(() => visible(propsPanel));
+      const frameLoaded = await waitFor(() => {
+        if (!propsFrame || !propsFrame.getAttribute('src')) return false;
+        const u = new URL(propsFrame.src, w().location.href);
+        return u.origin === w().location.origin && u.pathname.endsWith('stats.html') &&
+               propsFrame.contentDocument && propsFrame.contentDocument.readyState === 'complete' &&
+               propsFrame.contentDocument.querySelector('h1');
+      }, 2500);
+      const closeGlyph = () => {
+        const span = propsClose && propsClose.querySelector('[aria-hidden="true"]');
+        return span ? span.textContent.trim() : '';
+      };
+      const glyphEn = closeGlyph();
+      const labelEn = propsClose && propsClose.getAttribute('aria-label');
+      click('.lang-switch button[data-lang="fr"]');
+      await sleep(80);
+      const glyphFr = closeGlyph();
+      const labelFr = propsClose && propsClose.getAttribute('aria-label');
+      click('.lang-switch button[data-lang="en"]');
+      await sleep(80);
+      const glyphOk = glyphEn === '×' && glyphFr === '×' && labelEn === 'Close' && labelFr === 'Fermer' &&
+                      propsClose.textContent.trim() === '×';
+      const lockedDefault = propsLock && propsLock.getAttribute('aria-checked') === 'true' &&
+                            !propsPanel.classList.contains('is-unlocked');
+      const beforeLocked = propsPanel.getBoundingClientRect();
+      propsDrag.dispatchEvent(new (w().PointerEvent)('pointerdown', { clientX: beforeLocked.left + 40, clientY: beforeLocked.top + 12, pointerId: 1, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointermove', { clientX: beforeLocked.left + 90, clientY: beforeLocked.top + 52, pointerId: 1, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointerup', { clientX: beforeLocked.left + 90, clientY: beforeLocked.top + 52, pointerId: 1, bubbles: true }));
+      const afterLocked = propsPanel.getBoundingClientRect();
+      const lockedStayed = Math.round(afterLocked.left) === Math.round(beforeLocked.left) &&
+                           Math.round(afterLocked.top) === Math.round(beforeLocked.top);
+      click('#props-lock');
+      const unlocked = propsLock.getAttribute('aria-checked') === 'false' &&
+                       propsPanel.classList.contains('is-unlocked') &&
+                       w().getComputedStyle(propsPanel).transform === 'none';
+      const beforeDrag = propsPanel.getBoundingClientRect();
+      propsDrag.dispatchEvent(new (w().PointerEvent)('pointerdown', { clientX: beforeDrag.left + 40, clientY: beforeDrag.top + 12, pointerId: 2, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointermove', { clientX: beforeDrag.left + 80, clientY: beforeDrag.top + 32, pointerId: 2, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointerup', { clientX: beforeDrag.left + 80, clientY: beforeDrag.top + 32, pointerId: 2, bubbles: true }));
+      const afterDrag = propsPanel.getBoundingClientRect();
+      const dragged = Math.round(afterDrag.left - beforeDrag.left) === 40 &&
+                      Math.round(afterDrag.top - beforeDrag.top) === 20;
+      const viewW = w().document.documentElement.clientWidth;
+      const viewH = w().document.documentElement.clientHeight;
+      propsDrag.dispatchEvent(new (w().PointerEvent)('pointerdown', { clientX: afterDrag.left + 40, clientY: afterDrag.top + 12, pointerId: 3, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointermove', { clientX: viewW + 500, clientY: viewH + 500, pointerId: 3, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointerup', { clientX: viewW + 500, clientY: viewH + 500, pointerId: 3, bubbles: true }));
+      const clamped = propsPanel.getBoundingClientRect().right <= viewW + 1 &&
+                      propsPanel.getBoundingClientRect().bottom <= viewH + 1;
+      click('#props-lock');
+      const relocked = propsLock.getAttribute('aria-checked') === 'true' &&
+                       w().getComputedStyle(propsDrag).cursor !== 'move';
+      const iframeDoc = propsFrame.contentDocument;
+      const innerFocus = iframeDoc && iframeDoc.querySelector('button, a');
+      if (innerFocus) innerFocus.focus();
+      if (iframeDoc) iframeDoc.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+      const escapeClosed = await waitFor(() => hidden(propsPanel));
+      const focusRestored = !!(d().activeElement && !d().activeElement.closest('[hidden]') &&
+                               d().activeElement.getClientRects().length > 0);
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 170, clientY: 170, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-menu [data-action="properties"]');
+      await waitFor(() => visible(propsPanel));
+      click('#props-close');
+      const propsClosed = await waitFor(() => hidden(propsPanel));
+      /* Theme change resets Minos / mode baguette */
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-baguette');
+      await waitFor(() => visible(minos) && baguette.getAttribute('aria-checked') === 'true');
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-theme-parent');
+      await waitFor(() => visible(q('#xp-submenu')));
+      click('#xp-submenu [data-theme-value="dark"]');
+      const themeHidMinos = await waitFor(() => hidden(minos) && baguette.getAttribute('aria-checked') === 'false' &&
+                                                !minos.classList.contains('is-petted') && !minos.classList.contains('is-sitting'));
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-theme-parent');
+      await waitFor(() => visible(q('#xp-submenu')));
+      click('#xp-submenu [data-theme-value="xp"]');
       const ok = menuOpen && inMenu && shown && hiddenAgain && subOpen && subClosed && menuClosed &&
                  sameLabel && startsHidden && sprite && framesExact && keyboardReached &&
+                 clickable && petted && unpetted && keyPetted &&
                  openwithOpen && openwithClosed &&
                  openwithLabels.join('|') === 'GitHub|Adobe Acrobat Reader' &&
-                 options.length === 4 && options.indexOf('xp') >= 0;
+                 options.length === 4 && options.indexOf('xp') >= 0 &&
+                 propsOpen && frameLoaded && glyphOk && lockedDefault && lockedStayed && unlocked &&
+                 dragged && clamped && relocked && escapeClosed && focusRestored && propsClosed &&
+                 themeHidMinos;
       return { ok, detail: 'open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
                           menuClosed + ', baguette=' + inMenu + '/' + shown + '/' + hiddenAgain +
+                          ', pet=' + clickable + '/' + petted + '/' + unpetted + '/' + keyPetted +
                           ', sprite=' + sprite + ', frames=' + framesExact + ' (' + Math.round(mw) + 'px)' +
                           ', keyboard=' + keyboardReached + ', openwith=' + openwithOpen + '/' + openwithClosed +
-                           ', options=' + options.join(',') };
+                          ', props=' + propsOpen + '/' + frameLoaded + '/' + glyphOk + '/' + lockedDefault + '/' + lockedStayed + '/' + unlocked + '/' + dragged +
+                          '/' + clamped + '/' + relocked + '/' + escapeClosed + '/' + focusRestored + '/' + propsClosed +
+                          ', themeReset=' + themeHidMinos + ', options=' + options.join(',') };
     }],
 
     ['layout_and_window', async () => {

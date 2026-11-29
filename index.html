@@ -97,7 +97,6 @@
   .xp-toolbar, .xp-address, .xp-window-icon, .xp-controls { display: none; }
   /* Local IE artwork, only in the XP theme */
   .xp-ie-icon { display: none; width: 16px; height: 16px; flex: 0 0 16px; object-fit: contain; }
-  html:not([data-theme="xp"]) .xp-ie-icon { display: none; }
   html[data-theme="xp"] .xp-window-icon { display: inline-flex; }
   html[data-theme="xp"] .xp-ie-icon { display: inline-block; }
   html[data-theme="xp"] .bar { padding-right: 0; }
@@ -270,9 +269,10 @@
   .quicklinks a:hover { color: var(--accent); border-color: var(--accent); }
   .quicklinks a img { width: 16px; height: 16px; flex: 0 0 16px; object-fit: contain; }
   .icon-xp { display: none; }
-  .icon-modern { display: inline-block; }
+  .icon-macos { display: inline-block; }
   html[data-theme="xp"] .icon-xp { display: inline-block; }
-  html[data-theme="xp"] .icon-modern { display: none; }
+  html[data-theme="xp"] .icon-macos { display: none; }
+  html:not([data-theme="xp"]) .xp-menu .xp-ico { display: none; }
   /* project cards: a static grid, no GitHub call from the page */
   .projects-details:not([open]) { margin-bottom: 18px; }
   .projects-details summary {
@@ -306,7 +306,6 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
   .skip { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 10px 14px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
   .skip:focus { left: 8px; top: 8px; }
-  .sections-toggle, .sections-label { display: none; }
 
   /* ---- shell: rail + terminal window ----------------------------------- */
   .shell { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); max-width: none; margin: 0; }
@@ -319,7 +318,7 @@
   }
   .rail .nm { font-weight: 600; font-size: 13.5px; color: var(--head); }
   .rail .rl { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); margin-top: 4px; }
-  .rail .id { padding: 0 8px; margin-bottom: 22px; }
+  .rail .id { padding: 0 8px; }
   .rail nav { display: flex; flex-direction: column; overflow: auto; }
   .rail nav a {
     color: var(--dim); font-size: 13px; line-height: 1.4; padding: 6px 8px 6px 12px;
@@ -378,7 +377,7 @@
   strong { color: var(--head); }
   code { background: var(--code); padding: .1em .35em; border-radius: 3px; color: var(--subhead); }
   /* a blockquote closes each work entry: "Ask me about ..." */
-  blockquote { margin: 1rem 0 0; padding: 7px 0 7px 12px; border-left: 2px solid var(--prompt); font-size: .92em; }
+  blockquote { margin: 1rem 0 0; padding: 7px 0 7px 12px; border-left: 2px solid var(--prompt); background: var(--quote); font-size: .92em; }
   blockquote p { margin: 0; color: var(--dim); }
   table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; }
   th {
@@ -392,13 +391,6 @@
   .projects-details + p { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--dim); margin: -.4rem 0 1.6rem; }
   .projects-details + p em { font-style: normal; }
   .projects-details + p a { display: block; margin-top: 3px; }
-
-  /* rules for agents: real content, deliberately quiet */
-  .agentnote { margin: 2.4rem 0 0; padding: 16px 18px; border: 1px dashed var(--line); border-radius: 8px; }
-  .agentnote h2 { margin: 0 0 .6rem; padding: 0; border: 0; font-size: .8rem; color: var(--dim); }
-  .agentnote h2::before { content: "// "; }
-  .agentnote p, .agentnote li { font-size: .86rem; color: var(--dim); }
-  .agentnote ul { margin: .5rem 0 0; }
 
   footer.page { margin-top: 2.4rem; padding-top: 14px; border-top: 1px solid var(--line);
                 font-size: 12.5px; color: var(--dim); }
@@ -416,6 +408,7 @@
     .win .body { padding: 18px 16px; }
     h1 { font-size: 1.4rem; }
     body { font-size: 16px; }
+    .lang-switch { margin: 0; }
   }
   @media (max-width: 430px) {
     h1::before { content: "\276F\00a0"; }
@@ -442,33 +435,39 @@
     .rail .util, .rail .mdlink { display: none; }
     main { padding: 0 8px; }
     .win { margin: 10px 4px; }
-    .win .body { padding: 16px 12px; }
+    .win .body { padding: 16px 12px; border-radius: 8px; }
     .win .body ul.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .projects .pdesc { font-size: 12px; }
-    .win .body { border-radius: 8px; }
   }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
   /* Minos: local spritesheet, 6 frames per row, 6 columns x 9 rows */
+  :root { --minos-w: clamp(56px, 6vw, 96px); }
   .minos[hidden] { display: none; }
   .minos {
     position: fixed; bottom: 6px; left: 0; z-index: 140; pointer-events: none;
-    width: 48px; height: 52px;
-    background: url('img/minos/spritesheet.png') 0 0 / 288px 468px no-repeat;
+    width: var(--minos-w); height: calc(var(--minos-w) * 208 / 192);
+    background: url('img/minos/spritesheet.png') 0 0 / calc(var(--minos-w) * 6) calc(var(--minos-w) * 208 / 192 * 9) no-repeat;
     animation: minos-walk 36s linear infinite, minos-frames .6s steps(6) infinite;
     will-change: transform, background-position;
   }
   @keyframes minos-walk {
-    0% { transform: translateX(-60px) scaleX(1); }
+    0% { transform: translateX(calc(var(--minos-w) * -1.25)) scaleX(1); }
     4% { transform: translateX(8px) scaleX(1); }
-    44% { transform: translateX(calc(50vw - 24px)) scaleX(1); }
-    46.99% { transform: translateX(calc(50vw - 24px)) scaleX(1); }
-    47% { transform: translateX(calc(50vw - 24px)) scaleX(-1); }
+    44% { transform: translateX(calc(50vw - var(--minos-w) / 2)) scaleX(1); }
+    46.99% { transform: translateX(calc(50vw - var(--minos-w) / 2)) scaleX(1); }
+    47% { transform: translateX(calc(50vw - var(--minos-w) / 2)) scaleX(-1); }
     87.99% { transform: translateX(8px) scaleX(-1); }
     88% { transform: translateX(8px) scaleX(1); }
-    96%, 100% { transform: translateX(-60px) scaleX(1); }
+    96%, 100% { transform: translateX(calc(var(--minos-w) * -1.25)) scaleX(1); }
   }
-  @keyframes minos-frames { from { background-position: 0 -52px; } to { background-position: -288px -52px; } }
-  @keyframes minos-frames-sit { from { background-position: 0 0; } to { background-position: -288px 0; } }
+  @keyframes minos-frames {
+    from { background-position: 0 calc(var(--minos-w) * 208 / 192 * -1); }
+    to { background-position: calc(var(--minos-w) * -6) calc(var(--minos-w) * 208 / 192 * -1); }
+  }
+  @keyframes minos-frames-sit {
+    from { background-position: 0 0; }
+    to { background-position: calc(var(--minos-w) * -6) 0; }
+  }
   .minos.is-sitting {
     animation-name: minos-walk, minos-frames-sit;
     animation-play-state: paused, running;
@@ -499,11 +498,10 @@
   .lang-switch button { font: inherit; font-size: 12px; min-height: 44px; min-width: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
   .lang-switch button[aria-pressed="true"] { color: var(--head); border-color: var(--prompt); }
   .lang-switch button:focus-visible { outline: 2px solid var(--prompt); outline-offset: 2px; }
-  .lang-switch button img { display: block; width: 24px; height: 16px; object-fit: contain; background: #ffffff; border: 1px solid rgba(127,127,127,.55); border-radius: 2px; }
+  .lang-switch button img { display: block; width: 30px; height: 20px; object-fit: contain; background: #ffffff; border: 1px solid rgba(127,127,127,.6); border-radius: 3px; }
   .lang-switch button[aria-pressed="false"] img { opacity: .55; }
   html[data-theme="xp"] .lang-switch button[aria-pressed="true"] { border-color: var(--prompt); box-shadow: 0 0 0 1px var(--prompt); }
   .rail .id { margin-bottom: 8px; }
-  @media (max-width: 900px) { .lang-switch { margin: 0; } }
   .xp-menu {
     position: fixed; z-index: 300; min-width: 18rem; max-height: calc(100vh - 16px); overflow-y: auto; padding: 5px;
     background: rgba(246,246,246,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
@@ -571,9 +569,7 @@
       <div class="rl">Senior Cloud Architect</div>
       <div class="rl">Rennes, France</div>
     </div>
-    <div class="lang-switch" role="group" aria-label="Language" data-en="Language" data-fr="Langue"><button type="button" data-lang="fr" aria-pressed="false" aria-label="French" title="French" data-en="French" data-fr="Français"><img src="img/flags/fr.svg" alt="" width="24" height="16" /></button><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English" data-en="English" data-fr="Anglais"><img src="img/flags/us.svg" alt="" width="24" height="16" /></button></div>
-    <input class="sections-toggle" type="checkbox" id="sections-toggle" data-en="Show sections" data-fr="Afficher les sections" aria-label="Afficher les sections" />
-    <label class="sections-label" for="sections-toggle" data-en="Sections" data-fr="Sections">Sections &#9662;</label>
+    <div class="lang-switch" role="group" aria-label="Language" data-en="Language" data-fr="Langue"><button type="button" data-lang="fr" aria-pressed="false" aria-label="French" title="French" data-en="French" data-fr="Français"><img src="img/flags/fr.svg" alt="" width="30" height="20" /></button><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English" data-en="English" data-fr="Anglais"><img src="img/flags/us.svg" alt="" width="30" height="20" /></button></div>
     <nav aria-label="Sections" data-en="Sections" data-fr="Sections">
       <a href="#about-me" data-en="About me" data-fr="À propos">About me</a>
       <a href="#missions" data-en="Missions" data-fr="Missions">Missions</a>
@@ -643,10 +639,10 @@
 <p class="intro">My goal is to align business needs and constraints with the right technology so teams can innovate without friction.</p>
 <p class="intro">I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</p>
 <div class="quicklinks" role="group" aria-label="Links">
-<a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><img class="icon-xp" src="img/icons/xp/pdf.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/pdf.ico" alt="" width="16" height="16" />CV (PDF)</a>
-<a href="https://www.linkedin.com/in/alexandretostivint/"><img class="icon-xp" src="img/icons/xp/linkedin.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/linkedin.ico" alt="" width="16" height="16" />LinkedIn</a>
-<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#108;&#101;&#120;&#97;&#110;&#100;&#114;&#101;&#64;&#116;&#111;&#115;&#116;&#105;&#118;&#105;&#110;&#116;&#46;&#98;&#122;&#104;"><img class="icon-xp" src="img/icons/xp/mail.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/mail.ico" alt="" width="16" height="16" />Email</a>
-<a href="https://hashnode.com/@atostivint"><img class="icon-xp" src="img/icons/xp/blog.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/blog.ico" alt="" width="16" height="16" />Blog</a>
+<a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><img class="icon-xp" src="img/icons/xp/pdf.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/pdf.png" alt="" width="16" height="16" />CV (PDF)</a>
+<a href="https://www.linkedin.com/in/alexandretostivint/"><img class="icon-xp" src="img/icons/xp/linkedin.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/linkedin.png" alt="" width="16" height="16" />LinkedIn</a>
+<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#108;&#101;&#120;&#97;&#110;&#100;&#114;&#101;&#64;&#116;&#111;&#115;&#116;&#105;&#118;&#105;&#110;&#116;&#46;&#98;&#122;&#104;"><img class="icon-xp" src="img/icons/xp/mail.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/mail.png" alt="" width="16" height="16" />Email</a>
+<a href="https://hashnode.com/@atostivint"><img class="icon-xp" src="img/icons/xp/blog.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/blog.png" alt="" width="16" height="16" />Blog</a>
 </div>
 <details class="projects-details"><summary>Projects (9)</summary>
 <ul class="projects" role="list" aria-label="Projects">
@@ -880,10 +876,10 @@ handshake_agent=machine-signal
 <p class="intro">Mon objectif est d'aligner les besoins et contraintes métier sur les bonnes technologies, pour permettre aux équipes d'innover sans obstacle.</p>
 <p class="intro">Je recherche un poste d'architecte senior pour mettre en œuvre les technologies de demain que je maîtrise déjà : DevOps, systèmes agentiques (MCP, RAG) et développement assisté par IA. Basé à Rennes, je suis ouvert aux postes hybrides ou en télétravail à Rennes et Paris.</p>
 <div class="quicklinks" role="group" aria-label="Liens">
-<a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><img class="icon-xp" src="img/icons/xp/pdf.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/pdf.ico" alt="" width="16" height="16" />CV (PDF)</a>
-<a href="https://www.linkedin.com/in/alexandretostivint/"><img class="icon-xp" src="img/icons/xp/linkedin.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/linkedin.ico" alt="" width="16" height="16" />LinkedIn</a>
-<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#108;&#101;&#120;&#97;&#110;&#100;&#114;&#101;&#64;&#116;&#111;&#115;&#116;&#105;&#118;&#105;&#110;&#116;&#46;&#98;&#122;&#104;"><img class="icon-xp" src="img/icons/xp/mail.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/mail.ico" alt="" width="16" height="16" />E-mail</a>
-<a href="https://hashnode.com/@atostivint"><img class="icon-xp" src="img/icons/xp/blog.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/blog.ico" alt="" width="16" height="16" />Blog</a>
+<a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><img class="icon-xp" src="img/icons/xp/pdf.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/pdf.png" alt="" width="16" height="16" />CV (PDF)</a>
+<a href="https://www.linkedin.com/in/alexandretostivint/"><img class="icon-xp" src="img/icons/xp/linkedin.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/linkedin.png" alt="" width="16" height="16" />LinkedIn</a>
+<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#108;&#101;&#120;&#97;&#110;&#100;&#114;&#101;&#64;&#116;&#111;&#115;&#116;&#105;&#118;&#105;&#110;&#116;&#46;&#98;&#122;&#104;"><img class="icon-xp" src="img/icons/xp/mail.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/mail.png" alt="" width="16" height="16" />E-mail</a>
+<a href="https://hashnode.com/@atostivint"><img class="icon-xp" src="img/icons/xp/blog.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/blog.png" alt="" width="16" height="16" />Blog</a>
 </div>
 <details class="projects-details"><summary>Projets (9)</summary>
 <ul class="projects" role="list" aria-label="Projets">
@@ -1040,7 +1036,7 @@ handshake_agent=machine-signal
 <li><strong>Institut Universitaire Technologique de Saint-Malo</strong>, 2012 à 2014, diplôme universitaire de technologie (DUT), réseaux et télécommunications.</li>
 </ul>
 <a id="fit-check-fr"></a>
-<h2>Où je me situe</h2>
+<h2 id="where-i-fit-fr">Où je me situe</h2>
 <p>Évaluation directe : bonne adéquation, adéquation fragile, pas d'adéquation.</p>
 <p><strong>Bonne adéquation</strong></p>
 <ul>
@@ -1115,7 +1111,7 @@ handshake_agent=machine-signal
 </div>
 <div class="xp-menu" id="xp-menu" role="menu" aria-label="Context menu" data-en="Context menu" data-fr="Menu contextuel" aria-hidden="true" hidden>
   <button type="button" role="menuitem" class="xp-item" data-action="open"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Open" data-fr="Ouvrir">Open</span></button>
-  <button type="button" role="menuitem" class="xp-item" data-action="open-with"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span data-en="Open with" data-fr="Ouvrir avec">Open with</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
+  <button type="button" role="menuitem" class="xp-item" id="xp-openwith-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span data-en="Open with" data-fr="Ouvrir avec">Open with</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
   <div class="xp-sep" role="separator"></div>
   <button type="button" role="menuitem" class="xp-item mac-only" data-action="quick"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Quick Look" data-fr="Quick Look">Quick Look</span></button>
   <button type="button" role="menuitem" class="xp-item" data-action="copy"><span class="xp-ico xp-ico-copy" aria-hidden="true"></span><span data-en="Copy" data-fr="Copier">Copy</span></button>
@@ -1128,7 +1124,11 @@ handshake_agent=machine-signal
   <button type="button" role="menuitemradio" class="xp-item" id="xp-baguette" aria-checked="false"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span>mode baguette</span></button>
   <button type="button" role="menuitem" class="xp-item" id="xp-theme-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Theme" data-fr="Thème">Theme</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
   <div class="xp-sep xp-only" role="separator"></div>
-  <button type="button" role="menuitem" class="xp-item xp-only" data-action="properties"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-action="properties"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
+</div>
+<div class="xp-menu" id="xp-openwith-submenu" role="menu" aria-label="Open with" data-en="Open with" data-fr="Ouvrir avec" aria-hidden="true" hidden>
+  <button type="button" role="menuitem" class="xp-item" data-open-target="https://github.com/atostivint"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span>GitHub</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-open-target="https://cv.alexandre.tostivint.bzh/resume.pdf"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span>Adobe Acrobat Reader</span></button>
 </div>
 <div class="xp-menu" id="xp-submenu" role="menu" aria-label="Theme" data-en="Theme" data-fr="Thème" aria-hidden="true" hidden>
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="true" data-theme-value="default"><span class="xp-ico" aria-hidden="true"></span><span data-en="Default" data-fr="Par défaut">Default</span></button>
@@ -1194,12 +1194,14 @@ handshake_agent=machine-signal
   };
   const params = new URLSearchParams(location.search);
   const explicit = params.get('lang');
-  const initial = explicit || localStorage.getItem('profile-lang') || (navigator.language.startsWith('fr') ? 'fr' : 'en');
+  let saved = null;
+  try { saved = localStorage.getItem('profile-lang'); } catch (e) {}
+  const initial = explicit || saved || (navigator.language.startsWith('fr') ? 'fr' : 'en');
   applyLang(initial, false);
   langButtons.forEach(b => b.addEventListener('click', () => {
     const lang = b.dataset.lang === 'fr' ? 'fr' : 'en';
     applyLang(lang, true);
-    localStorage.setItem('profile-lang', lang);
+    try { localStorage.setItem('profile-lang', lang); } catch (e) {}
   }));
 
   const links = [...document.querySelectorAll('.rail nav a')];
@@ -1229,14 +1231,6 @@ handshake_agent=machine-signal
     }
   };
   refreshSpy();
-  const sectionsToggle = document.getElementById('sections-toggle');
-  if (sectionsToggle) links.forEach(a => a.addEventListener('click', () => { sectionsToggle.checked = false; }));
-  document.querySelectorAll('.rail nav a').forEach(a => a.addEventListener('click', () => {
-    if (a.getAttribute('href').startsWith('#appendix-rules-for-agents')) {
-      const box = document.getElementById(a.getAttribute('href').slice(1));
-      if (box) box.open = true;
-    }
-  }));
 })();
 </script>
 <script>
@@ -1244,6 +1238,9 @@ handshake_agent=machine-signal
   const menu = document.getElementById('xp-menu');
   const submenu = document.getElementById('xp-submenu');
   const themeParent = document.getElementById('xp-theme-parent');
+  const openwithMenu = document.getElementById('xp-openwith-submenu');
+  const openwithParent = document.getElementById('xp-openwith-parent');
+  const openwithOptions = [...openwithMenu.querySelectorAll('[data-open-target]')];
   const baguette = document.getElementById('xp-baguette');
   const minos = document.getElementById('minos');
   const items = [...menu.querySelectorAll('.xp-item')];
@@ -1259,6 +1256,20 @@ handshake_agent=machine-signal
   };
   let returning = false;
   let submenuTimer = null;
+  let openwithTimer = null;
+  let openwithReturning = false;
+  const closeOpenwith = () => {
+    clearTimeout(openwithTimer);
+    openwithMenu.hidden = true;
+    openwithMenu.setAttribute('aria-hidden', 'true');
+    openwithParent.setAttribute('aria-expanded', 'false');
+  };
+  const openOpenwith = () => {
+    const r = openwithParent.getBoundingClientRect();
+    place(openwithMenu, r.right + 2, r.top);
+    openwithParent.setAttribute('aria-expanded', 'true');
+    openwithOptions[0].focus();
+  };
   const closeSubmenu = () => {
     clearTimeout(submenuTimer);
     submenu.hidden = true;
@@ -1269,6 +1280,7 @@ handshake_agent=machine-signal
     menu.hidden = true;
     menu.setAttribute('aria-hidden', 'true');
     closeSubmenu();
+    closeOpenwith();
   };
   const openSubmenu = () => {
     const r = themeParent.getBoundingClientRect();
@@ -1309,23 +1321,34 @@ handshake_agent=machine-signal
   });
   document.addEventListener('contextmenu', e => {
     e.preventDefault();
-    if (menu.contains(e.target) || submenu.contains(e.target)) return;
+    if (menu.contains(e.target) || submenu.contains(e.target) || openwithMenu.contains(e.target)) return;
     closeAll();
     closeAddrHist();
     place(menu, e.clientX, e.clientY);
     items[0].focus();
   });
+  let keyboardFocus = false;
   const cycle = (list, e) => {
     if (['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].indexOf(e.key) < 0) return;
     e.preventDefault();
-    const i = list.indexOf(document.activeElement);
+    const visibleItems = list.filter(el => el.getClientRects().length > 0 &&
+                                     window.getComputedStyle(el).display !== 'none');
+    if (!visibleItems.length) return;
+    const i = visibleItems.indexOf(document.activeElement);
     const step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
-    list[(i + step + list.length) % list.length].focus();
+    keyboardFocus = true;
+    visibleItems[(i + step + visibleItems.length) % visibleItems.length].focus();
+    keyboardFocus = false;
   };
   menu.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' && document.activeElement === themeParent) {
       e.preventDefault();
       openSubmenu();
+      return;
+    }
+    if (e.key === 'ArrowRight' && document.activeElement === openwithParent) {
+      e.preventDefault();
+      openOpenwith();
       return;
     }
     cycle(items, e);
@@ -1341,9 +1364,8 @@ handshake_agent=machine-signal
     }
     cycle(options, e);
   });
-  const maybeOpenSubmenu = () => { if (!returning) openSubmenu(); };
+  const maybeOpenSubmenu = () => { if (!returning && !keyboardFocus) openSubmenu(); };
   themeParent.addEventListener('mouseenter', maybeOpenSubmenu);
-  themeParent.addEventListener('focus', maybeOpenSubmenu);
   themeParent.addEventListener('click', maybeOpenSubmenu);
   menu.addEventListener('focusin', e => { if (e.target === themeParent) maybeOpenSubmenu(); });
   themeParent.addEventListener('mouseleave', () => {
@@ -1352,6 +1374,33 @@ handshake_agent=machine-signal
   });
   submenu.addEventListener('mouseenter', () => clearTimeout(submenuTimer));
   options.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeValue, true)));
+
+  openwithMenu.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'Escape') {
+      e.preventDefault();
+      closeOpenwith();
+      openwithReturning = true;
+      openwithParent.focus();
+      openwithReturning = false;
+      return;
+    }
+    cycle(openwithOptions, e);
+  });
+  const maybeOpenWith = () => { if (!openwithReturning && !keyboardFocus) openOpenwith(); };
+  openwithParent.addEventListener('mouseenter', maybeOpenWith);
+  openwithParent.addEventListener('click', maybeOpenWith);
+  menu.addEventListener('focusin', e => { if (e.target === openwithParent) maybeOpenWith(); });
+  openwithParent.addEventListener('mouseleave', () => {
+    clearTimeout(openwithTimer);
+    openwithTimer = setTimeout(() => { if (!openwithMenu.matches(':hover')) closeOpenwith(); }, 120);
+  });
+  openwithMenu.addEventListener('mouseenter', () => clearTimeout(openwithTimer));
+  openwithOptions.forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    closeAll();
+    const win = window.open(b.dataset.openTarget, '_blank', 'noopener');
+    if (!win) window.location.href = b.dataset.openTarget;
+  }));
 
   const win = document.querySelector('.win');
 
@@ -1408,6 +1457,7 @@ handshake_agent=machine-signal
       const parent = m.parentNode;
       while (m.firstChild) parent.insertBefore(m.firstChild, m);
       parent.removeChild(m);
+      parent.normalize();
     });
   };
   const resetSearch = () => {
@@ -1460,20 +1510,26 @@ handshake_agent=machine-signal
       });
     }
     findStatus.hidden = false;
-    const unit = fr ? (count === 1 ? ' resultat' : ' resultats') : (count === 1 ? ' result' : ' results');
-    findStatus.textContent = count ? count + unit : (fr ? 'Aucun resultat' : 'No results');
-    if (first) first.scrollIntoView({ block: 'center' });
+    const unit = fr ? (count === 1 ? ' résultat' : ' résultats') : (count === 1 ? ' result' : ' results');
+    findStatus.textContent = count ? count + unit : (fr ? 'Aucun résultat' : 'No results');
+    if (first) {
+      const details = first.closest('details.projects-details');
+      if (details && !details.open) details.open = true;
+      first.scrollIntoView({ block: 'center' });
+    }
   };
   const actions = {
     open: () => { location.href = '/index.md'; },
-    'open-with': () => { location.href = 'https://github.com/atostivint/agent-profile'; },
     copy: () => copyUrl(),
     quick: () => {
       const box = document.querySelector('#lang-' + (document.documentElement.lang === 'fr' ? 'fr' : 'en') + ' details.projects-details');
       if (box) { box.open = true; box.scrollIntoView({ block: 'center' }); }
     },
     refresh: () => navigateToHash(location.hash || navTargets().top),
-    properties: () => navigateToHash(navTargets().about)
+    properties: () => {
+      const popup = window.open('stats.html', 'agent-profile-properties', 'width=760,height=620,resizable=yes,scrollbars=yes');
+      if (!popup) window.location.href = 'stats.html';
+    }
   };
   menu.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
     closeAll();

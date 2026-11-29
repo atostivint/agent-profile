@@ -55,8 +55,15 @@
     if (!url || new URL(url).origin !== w().location.origin) return false;
     const img = new (w().Image)();
     img.src = url;
-    for (let i = 0; i < 20 && !img.naturalWidth; i++) await sleep(80);
-    return img.naturalWidth === 1152 && img.naturalHeight === 1872;
+    const decoded = await Promise.race([
+      img.decode().then(() => true, () => false),
+      new Promise(resolve => { const start = Date.now(); const poll = () => {
+        if (img.naturalWidth) resolve(true);
+        else if (Date.now() - start > 2000) resolve(false);
+        else setTimeout(poll, 40);
+      }; poll(); })
+    ]);
+    return decoded && img.naturalWidth === 576 && img.naturalHeight === 936;
   };
   const visible = el => {
     if (!el) return false;
@@ -77,7 +84,8 @@
     for (const layer of ['en', 'fr']) {
       qa('#lang-' + layer + ' .quicklinks a').forEach((a, idx) => {
         const imgs = [...a.querySelectorAll('img')];
-        const expected = 'img/icons/' + theme + '/' + names[idx] + '.ico';
+        const ext = theme === 'macos' ? '.png' : '.ico';
+        const expected = 'img/icons/' + theme + '/' + names[idx] + ext;
         const present = imgs.length === 2 && imgs.some(i => i.getAttribute('src') === expected && i.naturalWidth > 0);
         const local = imgs.every(i => new URL(i.src).origin === w().location.origin);
         const shown = imgs.filter(visible);
@@ -129,19 +137,35 @@
       const shownDefault = xpBits.filter(s => visible(q(s)));
       const dotsDefault = qa('.bar .dot').filter(visible).length;
       const before = cssPseudo('h1', '::before', 'content');
-      const modernIcons = quicklinkIcons('modern');
+      const macIcons = quicklinkIcons('macos');
+      const menuIconSelectors = ['#xp-menu', '#xp-submenu', '#xp-openwith-submenu'];
+      const macMenuIconsHidden = menuIconSelectors.every(s => qa(s + ' .xp-ico').every(x => w().getComputedStyle(x).display === 'none'));
+      const openwithReady = !!q('#xp-openwith-parent') && !!q('#xp-openwith-submenu') &&
+                            qa('#xp-openwith-submenu [data-open-target]').map(b => b.dataset.openTarget).join(',') ===
+                            'https://github.com/atostivint,https://cv.alexandre.tostivint.bzh/resume.pdf';
+      const propertiesMac = !!q('#xp-menu [data-action="properties"]') && !q('#xp-menu [data-action="properties"]').classList.contains('xp-only');
+      const flags = qa('.lang-switch button img').map(i => ({
+        w: Math.round(i.getBoundingClientRect().width), h: Math.round(i.getBoundingClientRect().height),
+        nw: i.naturalWidth, fit: w().getComputedStyle(i).objectFit,
+        local: new URL(i.src).origin === w().location.origin
+      }));
+      const flagsOk = flags.length === 2 && flags.every(f => f.w === 30 && f.h === 20 && f.nw > 0 && f.fit === 'contain' && f.local);
       await setTheme('xp');
       const missingXp = xpBits.filter(s => hidden(q(s)));
       const dotsXp = qa('.bar .dot').filter(visible).length;
       const title = (q('.title-xp') || {}).textContent || '';
       const controls = qa('.xp-controls button').length;
       const xpIcons = quicklinkIcons('xp');
+      const xpMenuIconsShown = menuIconSelectors.every(s => qa(s + ' .xp-ico').some(x => w().getComputedStyle(x).display !== 'none'));
       const ok = !shownDefault.length && dotsDefault === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
-                 controls === 1 && modernIcons.ok && xpIcons.ok;
+                 controls === 1 && macIcons.ok && xpIcons.ok && macMenuIconsHidden && xpMenuIconsShown &&
+                 flagsOk && openwithReady && propertiesMac;
       return { ok, detail: 'defaultShown=' + shownDefault.join(',') + ', dots=' + dotsDefault + '/' + dotsXp +
                           ', xpMissing=' + missingXp.join(',') + ', controls=' + controls +
-                          ', icons=modern:' + modernIcons.count + '/8 xp:' + xpIcons.count + '/8' };
+                          ', icons=macos:' + macIcons.count + '/8 xp:' + xpIcons.count + '/8' +
+                          ', menuIcons=' + macMenuIconsHidden + '/' + xpMenuIconsShown + ', flags=' + flagsOk +
+                           ', openwith=' + openwithReady + ', properties=' + propertiesMac };
     }],
 
     ['toolbar_navigation', async () => {
@@ -199,6 +223,15 @@
     ['xp_context_menu', async () => {
       await setTheme('xp');
       const sprite = await spriteLoaded();
+      const m = q('#minos');
+      const mcs = w().getComputedStyle(m);
+      const mw = parseFloat(mcs.width);
+      const mh = parseFloat(mcs.height);
+      const bs = mcs.backgroundSize.split(' ').map(parseFloat);
+      const frameW = Math.round((bs[0] / 6) * 1000) / 1000;
+      const framesExact = Math.abs(mw - frameW) < 0.1 &&
+                          Math.abs(bs[1] - mh * 9) < 1 &&
+                          Math.abs(mh - mw * 208 / 192) < 1;
       const baguette = q('#xp-baguette');
       const minos = q('#minos');
       const sameLabel = baguette && baguette.textContent.trim() === 'mode baguette';
@@ -206,12 +239,23 @@
       d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 150, clientY: 150, bubbles: true, cancelable: true }));
       const menuOpen = await waitFor(() => visible(q('#xp-menu')));
       const inMenu = menuOpen && visible(baguette);
+      let keyboardReached = false;
+      for (let i = 0; i < qa('#xp-menu .xp-item').length + 2 && !keyboardReached; i++) {
+        d().activeElement.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowDown', bubbles: true }));
+        keyboardReached = d().activeElement.id === 'xp-baguette';
+      }
       click('#xp-baguette');
       const shown = await waitFor(() => baguette.getAttribute('aria-checked') === 'true' && visible(minos));
       d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
       await waitFor(() => visible(q('#xp-menu')));
       click('#xp-baguette');
       const hiddenAgain = await waitFor(() => baguette.getAttribute('aria-checked') === 'false' && hidden(minos));
+      click('#xp-openwith-parent');
+      const openwithOpen = await waitFor(() => visible(q('#xp-openwith-submenu')));
+      const openwithLabels = qa('#xp-openwith-submenu [data-open-target]').map(b => b.textContent.trim());
+      q('#xp-openwith-parent').dispatchEvent(new (w().MouseEvent)('mouseleave', { bubbles: false }));
+      q('#xp-openwith-submenu').dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowLeft', bubbles: true }));
+      const openwithClosed = await waitFor(() => hidden(q('#xp-openwith-submenu')));
       click('#xp-theme-parent');
       const subOpen = await waitFor(() => visible(q('#xp-submenu')));
       const options = qa('#xp-submenu [data-theme-value]').map(b => b.getAttribute('data-theme-value'));
@@ -221,16 +265,20 @@
       d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
       const menuClosed = await waitFor(() => hidden(q('#xp-menu')));
       const ok = menuOpen && inMenu && shown && hiddenAgain && subOpen && subClosed && menuClosed &&
-                 sameLabel && startsHidden && sprite &&
+                 sameLabel && startsHidden && sprite && framesExact && keyboardReached &&
+                 openwithOpen && openwithClosed &&
+                 openwithLabels.join('|') === 'GitHub|Adobe Acrobat Reader' &&
                  options.length === 4 && options.indexOf('xp') >= 0;
       return { ok, detail: 'open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
                           menuClosed + ', baguette=' + inMenu + '/' + shown + '/' + hiddenAgain +
-                          ', sprite=' + sprite + ', options=' + options.join(',') };
+                          ', sprite=' + sprite + ', frames=' + framesExact + ' (' + Math.round(mw) + 'px)' +
+                          ', keyboard=' + keyboardReached + ', openwith=' + openwithOpen + '/' + openwithClosed +
+                           ', options=' + options.join(',') };
     }],
 
     ['layout_and_window', async () => {
       await setTheme('xp');
-      const rail = [], center = [];
+      const rail = [], center = [], minosSizes = [];
       for (const width of [1000, 1370]) {
         frame.style.width = width + 'px';
         await sleep(200);
@@ -242,6 +290,9 @@
         const winRect = q('.win').getBoundingClientRect();
         rail.push(width + ':' + railLeft);
         center.push(width + ':' + Math.abs(Math.round(winRect.left - left) - Math.round(right - winRect.right)));
+        const mw = parseFloat(w().getComputedStyle(q('#minos')).width);
+        const expected = Math.min(96, Math.max(56, w().innerWidth * 0.06));
+        minosSizes.push(width + ':' + (Math.abs(mw - expected) < 1));
       }
       frame.style.width = '';
       const win = q('.win');
@@ -253,8 +304,10 @@
       await sleep(70);
       const restored = !win.classList.contains('is-maximized') &&
                        q('[data-window="max"]').getAttribute('aria-pressed') === 'false';
-      const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) && maxed && restored;
+      const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) &&
+                 minosSizes.every(x => x.endsWith(':true')) && maxed && restored;
       return { ok, detail: 'rail=' + rail.join(',') + ', centerDelta=' + center.join(',') +
+                          ', minos=' + minosSizes.join(',') +
                           ', max=' + maxed + ', restore=' + restored };
     }],
 
@@ -311,9 +364,14 @@
     ['punctuation', async () => {
       await setTheme('xp');
       const bad = /[\u2013\u2014\u2026\u2018\u2019\u201C\u201D\u00AB\u00BB]/;
-      const text = d().body.innerText;
-      const match = text.match(bad);
-      return { ok: !match, detail: match ? 'found U+' + match[0].charCodeAt(0).toString(16) : 'none' };
+      if (w().document.documentElement.lang !== 'fr') click('.lang-switch button[data-lang="fr"]');
+      await sleep(80);
+      const matchFr = d().body.innerText.match(bad);
+      click('.lang-switch button[data-lang="en"]');
+      await sleep(80);
+      const matchEn = d().body.innerText.match(bad);
+      const found = matchFr || matchEn;
+      return { ok: !found, detail: found ? 'found U+' + found[0].charCodeAt(0).toString(16) : 'fr=none, en=none' };
     }],
 
     ['no_horizontal_overflow', async () => {

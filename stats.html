@@ -4,301 +4,544 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light dark" />
-<title>Proprietes / About this session</title>
-<meta name="description" content="Instantane date au 2026-11-29 sur la facon dont Alexandre travaille avec l'IA." />
+<title data-en="System Properties" data-fr="Propriétés du système">Propriétés du système</title>
+<meta name="description" content="Propriétés de la session: prompts, modeles, outils et memoire de projet, en fenetre facon Windows XP ou en reglages macOS." />
 <style>
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
   :root {
-    --bg:#f7f8fa; --panel:#ffffff; --ink:#1d2430; --dim:#5b6573;
-    --line:#d9dee5; --accent:#1f4fd8; --code:#eef1f6;
+    color-scheme:light;
+    --bg:#e9e9ee; --win:#f6f6f8; --card:#ffffff; --ink:#1d1d1f; --dim:#6e6e73;
+    --line:rgba(0,0,0,.10); --line-strong:rgba(0,0,0,.16); --accent:#0a7cff;
+    --sel:#e4e4ea; --code:#eeeef2;
+    --shadow:0 24px 64px rgba(15,23,42,.20), 0 2px 8px rgba(15,23,42,.08);
+    --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg:#0d1117; --panel:#151b23; --ink:#e2e8f0; --dim:#9aa6b6;
-      --line:#2b3542; --accent:#79c0ff; --code:#1d2631;
+      color-scheme:dark;
+      --bg:#141416; --win:#1f1f22; --card:#2a2a2e; --ink:#f2f2f5; --dim:#a0a0a6;
+      --line:rgba(255,255,255,.11); --line-strong:rgba(255,255,255,.16); --accent:#0a84ff;
+      --sel:#3a3a40; --code:#333338;
+      --shadow:0 28px 70px rgba(0,0,0,.62), 0 2px 8px rgba(0,0,0,.40);
     }
   }
   html[data-theme="light"] {
-    --bg:#f7f8fa; --panel:#ffffff; --ink:#1d2430; --dim:#5b6573;
-    --line:#d9dee5; --accent:#1f4fd8; --code:#eef1f6;
+    color-scheme:light;
+    --bg:#e9e9ee; --win:#f6f6f8; --card:#ffffff; --ink:#1d1d1f; --dim:#6e6e73;
+    --line:rgba(0,0,0,.10); --line-strong:rgba(0,0,0,.16); --accent:#0a7cff;
+    --sel:#e4e4ea; --code:#eeeef2;
+    --shadow:0 24px 64px rgba(15,23,42,.20), 0 2px 8px rgba(15,23,42,.08);
   }
   html[data-theme="dark"] {
-    --bg:#0d1117; --panel:#151b23; --ink:#e2e8f0; --dim:#9aa6b6;
-    --line:#2b3542; --accent:#79c0ff; --code:#1d2631;
+    color-scheme:dark;
+    --bg:#141416; --win:#1f1f22; --card:#2a2a2e; --ink:#f2f2f5; --dim:#a0a0a6;
+    --line:rgba(255,255,255,.11); --line-strong:rgba(255,255,255,.16); --accent:#0a84ff;
+    --sel:#3a3a40; --code:#333338;
+    --shadow:0 28px 70px rgba(0,0,0,.62), 0 2px 8px rgba(0,0,0,.40);
   }
   html[data-theme="xp"] {
-    --bg:#ece9d8; --panel:#ffffff; --ink:#1b1b1b; --dim:#465770;
-    --line:#b7c0cd; --accent:#0a246a; --code:#e4e8ee;
+    color-scheme:light;
+    --bg:#ece9d8; --win:#ece9d8; --card:#ffffff; --ink:#000000; --dim:#465770;
+    --line:#d6d2c2; --line-strong:#7f9db9; --accent:#0a246a;
+    --sel:#ece9d8; --code:#f1efe2;
+    --shadow:0 10px 26px rgba(10,36,106,.34);
+    --font:Tahoma, Verdana, sans-serif;
   }
-  * { box-sizing:border-box; }
-  [hidden] { display:none !important; }
-  html, body { height:100%; }
   body {
-    margin:0; padding:32px 20px 56px; background:var(--bg); color:var(--ink);
-    font:400 15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    max-height:100vh; overflow-y:auto;
+    margin:0; min-height:100%; display:flex; justify-content:center; align-items:flex-start;
+    padding:18px 16px 22px; background:var(--bg); color:var(--ink);
+    font:400 15px/1.5 var(--font);
+    -webkit-font-smoothing:antialiased;
   }
-  .winbar { display:flex; justify-content:flex-end; gap:8px; max-width:62rem; margin:0 auto 8px; }
-  .winbar button, .winbar a {
-    display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px;
-    padding:0 12px; border:1px solid var(--line); border-radius:6px;
-    background:var(--panel); color:var(--ink); font:inherit; font-size:13px;
-    text-decoration:none; cursor:pointer;
+  .app {
+    display:flex; flex-direction:column; width:100%; max-width:860px;
+    min-height:min(500px, calc(100vh - 40px)); min-height:min(500px, calc(100dvh - 40px));
+    max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px);
+    background:var(--win); border:1px solid var(--line-strong);
+    border-radius:14px; box-shadow:var(--shadow); overflow:hidden;
   }
-  .winbar button { font-size:20px; line-height:1; }
-  main { max-width:62rem; margin:0 auto; }
-  h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; }
-  .intro { color:var(--dim); margin:0 0 1rem; }
-  .meta { font-size:13px; color:var(--dim); margin:0 0 1.2rem; }
-  .lang { display:flex; gap:6px; margin:0 0 24px; }
-  .lang a {
-    display:inline-flex; align-items:center; min-height:44px; padding:6px 14px;
-    border:1px solid var(--line); border-radius:6px; color:var(--ink);
-    text-decoration:none; font-size:13px;
+  .sr-only {
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
   }
-  .lang a[aria-current="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
-  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(18rem,1fr)); }
-  section {
-    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px;
+  /* Title bar belongs to the Windows XP skin; the macOS skin has none. */
+  .titlebar { display:none; }
+  .body {
+    display:grid; grid-template-columns:212px minmax(0,1fr);
+    flex:1 1 auto; min-height:0;
   }
-  h2 { font-size:1.05rem; margin:0 0 .8rem; }
-  p { margin:0 0 .8rem; }
-  dl { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 14px; margin:.4rem 0 1rem; }
-  dt { color:var(--dim); }
-  dd { margin:0; font-variant-numeric:tabular-nums; text-align:right; }
-  .big { font-size:1.4rem; font-weight:700; color:var(--accent); }
-  .note { font-size:12.5px; color:var(--dim); }
-  code { background:var(--code); padding:.1em .35em; border-radius:3px; font-size:.92em; }
-  footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--line); font-size:12.5px; color:var(--dim); }
+  .tabs {
+    display:flex; flex-direction:column; gap:2px; padding:12px 9px;
+    background:var(--sel); border-right:1px solid var(--line);
+    overflow:auto; min-height:0;
+  }
+  .tabs [role="tab"] {
+    display:flex; align-items:center; gap:8px; width:100%; min-height:44px;
+    padding:6px 10px; border:1px solid transparent; border-radius:8px;
+    background:transparent; color:var(--ink); font:inherit; font-size:13.5px;
+    text-align:left; cursor:pointer;
+  }
+  .tabs [role="tab"]:hover { background:rgba(127,127,127,.14); }
+  .tabs [role="tab"][aria-selected="true"] {
+    background:var(--accent); border-color:transparent; color:#ffffff; font-weight:600;
+  }
+  .pane {
+    min-width:0; min-height:0; overflow:auto;
+    padding:22px 24px 26px; background:var(--win);
+  }
+  .brand { display:flex; align-items:center; gap:14px; margin:0 0 18px; }
+  .brand-logo { display:none; width:52px; height:52px; }
+  .brand-txt { margin:0; min-width:0; }
+  .brand-name { margin:0; font-size:26px; line-height:1.2; font-weight:600; letter-spacing:-.01em; }
+  .brand-role { margin:2px 0 0; font-size:13.5px; color:var(--dim); }
+  .brand-place { margin:0; font-size:13.5px; color:var(--dim); }
+  .group-title { margin:0 0 8px; font-size:13px; font-weight:600; color:var(--dim); }
+  .card {
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    margin:0 0 16px; overflow:hidden;
+  }
+  .row {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline;
+    gap:12px; padding:10px 14px; border-top:1px solid var(--line); font-size:14px;
+  }
+  .card > .row:first-child, .list-head + .row { border-top:0; }
+  .row .k { min-width:0; overflow-wrap:anywhere; }
+  .v { text-align:right; font-variant-numeric:tabular-nums; color:var(--dim); overflow-wrap:anywhere; }
+  .v.big { color:var(--ink); font-weight:600; font-size:16px; }
+  .list-head { display:none; }
+  .lead { margin:0 0 14px; font-size:14.5px; }
+  .note { margin:12px 0 0; font-size:12.5px; color:var(--dim); }
+  code {
+    font:500 .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background:var(--code); padding:.1em .35em; border-radius:4px;
+  }
+  /* Direct visit only: inside the parent panel this would be a way out of the panel. */
+  .back-link { margin:22px 0 0; font-size:12px; }
+  .back-link a { color:var(--dim); text-decoration:underline; text-underline-offset:2px; }
+  .back-link a:hover { color:var(--ink); }
+  html[data-embedded="true"] .back-link { display:none; }
+  html[data-theme="xp"] .back-link { margin:12px 0 0; font-size:11px; }
+  html[data-theme="xp"] .back-link a { color:#0a246a; }
+  .actions { display:none; }
   :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  /* Windows XP Properties look, applied when the parent window sends the xp theme. */
-  html[data-theme="xp"] body {
-    background:#ece9d8; font-family:Tahoma, Verdana, sans-serif; font-size:13px;
-    padding:16px 14px 40px;
+  html[data-theme="xp"] :focus-visible { outline:1px dotted #0a246a; outline-offset:1px; }
+  html[data-theme="xp"] .actions button:focus-visible { outline:1px dotted #000000; outline-offset:-4px; }
+
+  /* Windows XP System Properties, served when the parent sends theme xp. */
+  html[data-theme="xp"] body { padding:12px 10px 16px; font-size:12px; }
+  html[data-theme="xp"] .app {
+    max-width:820px; background:#ece9d8; border:3px solid #0054e3;
+    border-radius:8px 8px 0 0; box-shadow:var(--shadow);
   }
-  html[data-theme="xp"] h1 { color:#0a246a; font-size:1.25rem; }
-  html[data-theme="xp"] h2 { color:#0a246a; }
-  html[data-theme="xp"] .intro, html[data-theme="xp"] .meta, html[data-theme="xp"] .note { color:#465770; }
-  html[data-theme="xp"] section {
-    background:#ffffff; border:1px solid #b7c0cd; border-radius:2px;
-    box-shadow: inset 0 1px 0 #ffffff; padding:16px;
+  html[data-theme="xp"] .titlebar {
+    display:flex; align-items:center; gap:6px; flex:0 0 auto;
+    padding:3px 4px 4px 7px; color:#ffffff; font:700 12px/1.25 Tahoma, Verdana, sans-serif;
+    text-shadow:1px 1px 1px #0a246a; border-bottom:1px solid #0a246a;
+    background:linear-gradient(180deg, #0997ff 0%, #0053ee 12%, #0050ee 46%, #0066ff 88%, #003dd9 100%);
   }
-  html[data-theme="xp"] .big { color:#0a246a; }
-  html[data-theme="xp"] .winbar button, html[data-theme="xp"] .winbar a,
-  html[data-theme="xp"] .lang a {
-    border:1px solid #7f9db9; border-radius:3px;
-    background:linear-gradient(#ffffff, #ece9d8); color:#0a246a;
+  html[data-theme="xp"] .tb-ico { display:inline-flex; }
+  html[data-theme="xp"] .tb-ico img { display:block; width:16px; height:16px; }
+  html[data-theme="xp"] .tb-title {
+    flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   }
-  html[data-theme="xp"] .lang a[aria-current="true"] {
-    border-color:#245edb; box-shadow: inset 0 0 0 1px #b9d0f0; color:#0a246a;
+  html[data-theme="xp"] .tb-btns { display:flex; gap:2px; margin-left:auto; }
+  html[data-theme="xp"] .tb-btn {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:21px; height:20px; border:1px solid #0a3ea8; border-radius:3px;
+    background:linear-gradient(#5aa7ff, #1a5fe0 55%, #0b45c4);
+    color:#ffffff; font:700 11px/1 Tahoma, sans-serif;
   }
-  html[data-theme="xp"] footer { border-top-color:#b7c0cd; }
-  html[data-theme="xp"] :focus-visible { outline-color:#245edb; }
-  @media (max-width:600px) {
-    body { padding:20px 14px 40px; }
-    section { padding:16px; }
+  html[data-theme="xp"] .tb-btn.tb-x { background:linear-gradient(#f28b7a, #d9402b 55%, #b32514); }
+  html[data-theme="xp"] .body { display:flex; flex-direction:column; background:#ece9d8; }
+  html[data-theme="xp"] .tabs {
+    display:flex; flex-direction:row; flex-wrap:wrap; gap:0; flex:0 0 auto; padding:10px 8px 0;
+    background:#ece9d8; border-right:0; overflow:visible;
   }
+  html[data-theme="xp"] .tabs [role="tab"] {
+    flex:1 1 28%; width:auto; min-width:96px; min-height:24px; justify-content:center;
+    margin:0 2px -1px 0; padding:4px 8px; text-align:center;
+    border:1px solid #919b9c; border-radius:4px 4px 0 0;
+    background:linear-gradient(#fdfdfb, #ece9d8 55%, #dcd6c6);
+    color:#0a246a; font:400 12px/1.35 Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .tabs [role="tab"]:hover {
+    background:linear-gradient(#ffffff, #f2f6fd 55%, #dbe6f6);
+  }
+  html[data-theme="xp"] .tabs [role="tab"][aria-selected="true"] {
+    position:relative; z-index:2; background:#ffffff; border-color:#7f9db9;
+    border-bottom-color:#ffffff; color:#0a246a; font-weight:700; box-shadow:0 1px 0 #ffffff;
+  }
+  html[data-theme="xp"] .pane {
+    flex:1 1 auto; min-height:0; overflow:auto; margin:0 8px 8px; padding:12px 14px 14px;
+    background:#ffffff; border:1px solid #7f9db9;
+    box-shadow:inset 1px 1px 4px rgba(16,24,40,.10);
+  }
+  html[data-theme="xp"] .brand {
+    gap:10px; margin:0 0 10px; padding:0 0 10px; border-bottom:1px solid #d6d2c2;
+  }
+  html[data-theme="xp"] .brand-logo { display:block; width:46px; height:46px; }
+  html[data-theme="xp"] .brand-name { font:700 13px/1.3 Tahoma, sans-serif; color:#0a246a; }
+  html[data-theme="xp"] .brand-role, html[data-theme="xp"] .brand-place { font-size:11.5px; color:#465770; }
+  html[data-theme="xp"] .group-title { margin:0 0 6px; font:700 12px Tahoma, sans-serif; color:#0a246a; }
+  html[data-theme="xp"] .card {
+    margin:0 0 12px; border:1px solid #d6d2c2; border-radius:0; background:#fbfaf6;
+  }
+  html[data-theme="xp"] .row { padding:5px 8px; border-top:1px solid #e6e2d4; font-size:12px; }
+  html[data-theme="xp"] .v { color:#000000; }
+  html[data-theme="xp"] .v.big { font-size:12px; font-weight:700; color:#0a246a; }
+  html[data-theme="xp"] .lead { font-size:12px; margin:0 0 10px; }
+  html[data-theme="xp"] .note { font-size:11px; color:#465770; margin:8px 0 0; }
+  html[data-theme="xp"] code {
+    background:#f1efe2; border:1px solid #d6d2c2; border-radius:0; padding:0 2px;
+    font-family:"Courier New", monospace;
+  }
+  html[data-theme="xp"] .card.list {
+    max-height:180px; overflow:auto; background:#ffffff; border-color:#7f9db9;
+    scrollbar-color:#cdc9b8 #f1efe2; scrollbar-width:thin;
+  }
+  html[data-theme="xp"] .list-head {
+    display:grid; grid-template-columns:minmax(0,1fr) 78px; gap:8px;
+    position:sticky; top:0; z-index:1; padding:3px 8px;
+    background:linear-gradient(#ffffff, #ece9d8); border-bottom:1px solid #7f9db9;
+    font:700 11.5px Tahoma, sans-serif; color:#0a246a;
+  }
+  html[data-theme="xp"] .list-head span:last-child { text-align:right; }
+  html[data-theme="xp"] .list .row { grid-template-columns:minmax(0,1fr) 78px; }
+  html[data-theme="xp"] .list::-webkit-scrollbar { width:16px; height:16px; }
+  html[data-theme="xp"] .list::-webkit-scrollbar-track { background:#f1efe2; border-left:1px solid #d6d2c2; }
+  html[data-theme="xp"] .list::-webkit-scrollbar-thumb {
+    background:linear-gradient(#fdfdfb, #d7d2c2); border:1px solid #a9a494;
+  }
+  html[data-theme="xp"] .actions {
+    display:flex; justify-content:flex-end; gap:6px; flex:0 0 auto;
+    padding:6px 10px 10px; background:#ece9d8;
+  }
+  html[data-theme="xp"] .actions button {
+    min-width:75px; min-height:24px; padding:2px 10px; cursor:pointer;
+    border:1px solid #003c74; border-radius:3px; color:#000000;
+    background:linear-gradient(#ffffff, #f2f1ea 45%, #ded9c9 55%, #cfcaba);
+    font:400 12px Tahoma, Verdana, sans-serif; box-shadow:inset 0 1px 0 #ffffff;
+  }
+  html[data-theme="xp"] .actions button:hover {
+    border-color:#e5a400;
+    background:linear-gradient(#ffffff, #fdf3d8 45%, #f3dfae 55%, #e7c977);
+  }
+  html[data-theme="xp"] .actions button:active {
+    background:linear-gradient(#ded9c9, #f2f1ea); border-color:#003c74;
+  }
+  html[data-theme="xp"] .actions button[aria-disabled="true"] {
+    color:#8d8a7d; border-color:#b9b5a6; cursor:default;
+    background:linear-gradient(#fbfaf5, #e9e6db 55%, #ddd9cd); box-shadow:none;
+  }
+  @media (max-width:640px) {
+    body { padding:12px 10px 18px; }
+    .app { max-height:calc(100vh - 30px); max-height:calc(100dvh - 30px); }
+    .body { grid-template-columns:1fr; }
+    .pane { padding:16px 14px 20px; }
+    .tabs {
+      flex-direction:row; gap:4px; padding:8px; overflow-x:auto;
+      border-right:0; border-bottom:1px solid var(--line);
+    }
+    .tabs [role="tab"] {
+      flex:0 0 auto; width:auto; min-height:38px; white-space:nowrap;
+    }
+    .brand-name { font-size:22px; }
+    html[data-theme="xp"] .pane { padding:10px 11px 12px; margin:0 6px 6px; }
+  }
+  /* Inside the parent panel the iframe is the window content: the parent already
+     draws the border, the title bar and the buttons, so fill the frame and hide
+     the local title bar instead of showing a second window chrome. These rules
+     come last so they also override the XP skin. */
+  html[data-embedded="true"],
+  html[data-embedded="true"] body { height:100%; }
+  html[data-embedded="true"] body,
+  html[data-embedded="true"][data-theme="xp"] body {
+    display:block; padding:0;
+  }
+  html[data-embedded="true"] .app,
+  html[data-embedded="true"][data-theme="xp"] .app {
+    width:100%; max-width:none; height:100%; min-height:0; max-height:none;
+    border:0; border-radius:0; box-shadow:none;
+  }
+  html[data-embedded="true"] .titlebar,
+  html[data-embedded="true"][data-theme="xp"] .titlebar { display:none; }
 </style>
 </head>
 <body>
-<div class="winbar">
-  <a href="index.html" id="stats-back" hidden>Retour au profil / Back to profile</a>
-  <button type="button" id="stats-close" aria-label="Close" title="Close">&#215;</button>
+<div class="app">
+  <div class="titlebar" aria-hidden="true">
+    <span class="tb-ico"><img src="img/xp/windows-xp-logo.svg" alt="" width="16" height="16" /></span>
+    <span class="tb-title" data-en="System Properties" data-fr="Propriétés du système">Propriétés du système</span>
+    <span class="tb-btns">
+      <span class="tb-btn">_</span>
+      <span class="tb-btn">&#9633;</span>
+      <span class="tb-btn tb-x">&#215;</span>
+    </span>
+  </div>
+
+  <div class="body">
+    <div class="tabs" role="tablist" aria-orientation="horizontal" data-en-label="Sections" data-fr-label="Sections">
+      <button type="button" role="tab" id="tab-system" aria-controls="panel-system" aria-selected="true" tabindex="0" data-tab="system"><span data-en="General" data-fr="Général">Général</span></button>
+      <button type="button" role="tab" id="tab-prompts" aria-controls="panel-prompts" aria-selected="false" tabindex="-1" data-tab="prompts"><span data-en="Prompts" data-fr="Prompts">Prompts</span></button>
+      <button type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" tabindex="-1" data-tab="models"><span data-en="Models" data-fr="Modèles">Modèles</span></button>
+      <button type="button" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1" data-tab="tools"><span data-en="Tools" data-fr="Outils">Outils</span></button>
+      <button type="button" role="tab" id="tab-hindsight" aria-controls="panel-hindsight" aria-selected="false" tabindex="-1" data-tab="hindsight"><span data-en="Hindsight" data-fr="Hindsight">Hindsight</span></button>
+      <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-tab="about"><span data-en="About" data-fr="À propos">À propos</span></button>
+    </div>
+
+    <div class="pane">
+      <h1 class="sr-only" data-en="Session properties" data-fr="Propriétés de la session">Propriétés de la session</h1>
+      <div class="brand">
+        <img class="brand-logo" src="img/xp/windows-xp-logo.svg" alt="" width="52" height="52" />
+        <div class="brand-txt">
+          <p class="brand-name">Alexandre Tostivint</p>
+          <p class="brand-role">Senior Cloud Architect</p>
+          <p class="brand-place">Rennes, France</p>
+        </div>
+      </div>
+
+      <section role="tabpanel" id="panel-system" aria-labelledby="tab-system" tabindex="0">
+        <h2 class="group-title" data-en="About this session" data-fr="À propos de cette session">À propos de cette session</h2>
+        <p class="lead" data-en="This page shows how Alexandre works with AI: prompts, models, tools and project memory. It describes a fixed past period, not a live state." data-fr="Cette page montre comment Alexandre travaille avec l'IA: quels prompts, quels modèles, quels outils et quelle mémoire de projet. Elle décrit une période passée et précise, pas un état en direct.">Cette page montre comment Alexandre travaille avec l'IA: quels prompts, quels modèles, quels outils et quelle mémoire de projet. Elle décrit une période passée et précise, pas un état en direct.</p>
+        <div class="card">
+          <div class="row"><span class="k" data-en="Data cut off" data-fr="Données arrêtées au">Données arrêtées au</span><span class="v">2026-11-29</span></div>
+          <div class="row"><span class="k" data-en="Period covered" data-fr="Période couverte">Période couverte</span><span class="v" data-en="2026-11-16 to 2026-11-29" data-fr="du 2026-11-16 au 2026-11-29">du 2026-11-16 au 2026-11-29</span></div>
+          <div class="row"><span class="k" data-en="Source" data-fr="Source">Source</span><span class="v">opencode.db</span></div>
+        </div>
+        <p class="note" data-en="Fixed snapshot: the figures do not change when you visit." data-fr="Instantané figé: les chiffres ne bougent pas avec la visite.">Instantané figé: les chiffres ne bougent pas avec la visite.</p>
+      </section>
+
+      <section role="tabpanel" id="panel-prompts" aria-labelledby="tab-prompts" tabindex="0" hidden>
+        <h2 class="group-title" data-en="Prompts and tokens" data-fr="Prompts et tokens">Prompts et tokens</h2>
+        <div class="card">
+          <div class="row"><span class="k" data-en="Sessions" data-fr="Sessions">Sessions</span><span class="v big">62</span></div>
+          <div class="row"><span class="k" data-en="User messages (prompts)" data-fr="Messages utilisateur (prompts)">Messages utilisateur (prompts)</span><span class="v big">227</span></div>
+          <div class="row"><span class="k" data-en="Input tokens" data-fr="Tokens en entrée">Tokens en entrée</span><span class="v">29 405 019</span></div>
+          <div class="row"><span class="k" data-en="Output tokens" data-fr="Tokens en sortie">Tokens en sortie</span><span class="v">1 063 699</span></div>
+          <div class="row"><span class="k" data-en="Reasoning tokens" data-fr="Tokens de raisonnement">Tokens de raisonnement</span><span class="v">863 755</span></div>
+          <div class="row"><span class="k" data-en="Cache, read" data-fr="Cache, lecture">Cache, lecture</span><span class="v">740 870 338</span></div>
+          <div class="row"><span class="k" data-en="Cache, write" data-fr="Cache, écriture">Cache, écriture</span><span class="v">261 029</span></div>
+          <div class="row"><span class="k" data-en="Cumulative cost" data-fr="Coût cumulé">Coût cumulé</span><span class="v">0,48</span></div>
+        </div>
+        <p class="note" data-en="Internal cost, not a price. Raw value: 0,48191368. Cache read dominates the token volume." data-fr="Coût interne, pas un tarif. Valeur brute: 0,48191368. La lecture du cache domine largement le volume de tokens.">Coût interne, pas un tarif. Valeur brute: 0,48191368. La lecture du cache domine largement le volume de tokens.</p>
+      </section>
+
+      <section role="tabpanel" id="panel-models" aria-labelledby="tab-models" tabindex="0" hidden>
+        <h2 class="group-title" data-en="Sessions per model" data-fr="Sessions par modèle">Sessions par modèle</h2>
+        <div class="card list">
+          <div class="list-head" aria-hidden="true"><span data-en="Item name" data-fr="Élément">Élément</span><span data-en="Value" data-fr="Valeur">Valeur</span></div>
+          <div class="row"><span class="k">hy4-flash-free</span><span class="v">35</span></div>
+          <div class="row"><span class="k">glm-5.3</span><span class="v">9</span></div>
+          <div class="row"><span class="k">gemini-4-argon</span><span class="v">5</span></div>
+          <div class="row"><span class="k">mistral-large-4</span><span class="v">4</span></div>
+          <div class="row"><span class="k">gpt-6-luna</span><span class="v">3</span></div>
+          <div class="row"><span class="k">deepseek-v4-pro</span><span class="v">3</span></div>
+          <div class="row"><span class="k">zai-glm-5-3</span><span class="v">2</span></div>
+          <div class="row"><span class="k">kimi-k3.1-pro</span><span class="v">1</span></div>
+        </div>
+        <h2 class="group-title" data-en="Sessions per agent" data-fr="Sessions par agent">Sessions par agent</h2>
+        <div class="card list">
+          <div class="list-head" aria-hidden="true"><span data-en="Item name" data-fr="Élément">Élément</span><span data-en="Value" data-fr="Valeur">Valeur</span></div>
+          <div class="row"><span class="k">worker</span><span class="v">31</span></div>
+          <div class="row"><span class="k">reviewer</span><span class="v">16</span></div>
+          <div class="row"><span class="k">explore</span><span class="v">12</span></div>
+          <div class="row"><span class="k">orchestrator</span><span class="v">2</span></div>
+          <div class="row"><span class="k">build</span><span class="v">1</span></div>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" tabindex="0" hidden>
+        <h2 class="group-title" data-en="Calls per tool" data-fr="Appels par outil">Appels par outil</h2>
+        <div class="card list">
+          <div class="list-head" aria-hidden="true"><span data-en="Item name" data-fr="Élément">Élément</span><span data-en="Value" data-fr="Valeur">Valeur</span></div>
+          <div class="row"><span class="k">shell</span><span class="v">638</span></div>
+          <div class="row"><span class="k">read</span><span class="v">313</span></div>
+          <div class="row"><span class="k">execute</span><span class="v">297</span></div>
+          <div class="row"><span class="k">edit</span><span class="v">258</span></div>
+          <div class="row"><span class="k">grep</span><span class="v">83</span></div>
+          <div class="row"><span class="k">hindsight_search_pages</span><span class="v">62</span></div>
+          <div class="row"><span class="k">subagent</span><span class="v">58</span></div>
+          <div class="row"><span class="k">question</span><span class="v">37</span></div>
+          <div class="row"><span class="k">todowrite</span><span class="v">35</span></div>
+          <div class="row"><span class="k">write</span><span class="v">27</span></div>
+        </div>
+        <p class="note" data-en="Skill browser: 5 successful loads." data-fr="Skill browser: 5 chargements réussis.">Skill browser: 5 chargements réussis.</p>
+      </section>
+
+      <section role="tabpanel" id="panel-hindsight" aria-labelledby="tab-hindsight" tabindex="0" hidden>
+        <h2 class="group-title" data-en="Project memory" data-fr="Mémoire de projet">Mémoire de projet</h2>
+        <div class="card">
+          <div class="row"><span class="k" data-en="Pages" data-fr="Pages">Pages</span><span class="v big">17</span></div>
+          <div class="row"><span class="k" data-en="Conversation documents" data-fr="Documents de conversation">Documents de conversation</span><span class="v">159</span></div>
+          <div class="row"><span class="k" data-en="Indexed git diffs" data-fr="Diffs git indexés">Diffs git indexés</span><span class="v">101</span></div>
+        </div>
+        <p class="note" data-en="The cv-suite bank is shared across several projects. These figures are therefore not specific to agent-profile." data-fr="La banque cv-suite est partagée entre plusieurs projets. Ces chiffres ne sont donc pas propres à agent-profile.">La banque cv-suite est partagée entre plusieurs projets. Ces chiffres ne sont donc pas propres à agent-profile.</p>
+      </section>
+
+      <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0" hidden>
+        <h2 class="group-title" data-en="About this page" data-fr="À propos de cette page">À propos de cette page</h2>
+        <div class="card">
+          <div class="row"><span class="k" data-en="Project" data-fr="Projet">Projet</span><span class="v">bd669f6e5d598fd7af4a0c0db4e3c76cdcc781b6</span></div>
+          <div class="row"><span class="k" data-en="Tables" data-fr="Tables">Tables</span><span class="v">session_v2, session_message, session_part</span></div>
+          <div class="row"><span class="k" data-en="Hindsight status" data-fr="État Hindsight">État Hindsight</span><span class="v">hindsight_sync_status</span></div>
+        </div>
+        <p class="note" data-en="Figures taken on one development machine, not a product metric. No personal data beyond the name and location published on the profile." data-fr="Chiffres relevés sur une machine de développement, pas une mesure produit. Aucune donnée personnelle au-delà du nom et de la localisation publiés sur le profil.">Chiffres relevés sur une machine de développement, pas une mesure produit. Aucune donnée personnelle au-delà du nom et de la localisation publiés sur le profil.</p>
+      </section>
+      <p class="back-link" id="back-profile"><a href="index.html">Retour au profil / Back to profile</a></p>
+    </div>
+  </div>
+
+  <div class="actions" id="actions">
+    <button type="button" id="btn-ok" data-en="OK" data-fr="OK">OK</button>
+    <button type="button" id="btn-cancel" data-en="Cancel" data-fr="Annuler">Annuler</button>
+    <button type="button" id="btn-apply" aria-disabled="true" disabled data-en="Apply" data-fr="Appliquer">Appliquer</button>
+  </div>
 </div>
-<main>
-  <h1>Proprietes / About this session</h1>
-
-  <div data-lang-layer="fr">
-    <p class="intro">Cette page montre comment Alexandre travaille avec l'IA: quels prompts, quels modeles, quels outils et quelle memoire de projet. Elle decrit une periode passe et precise, pas un etat en direct.</p>
-    <p class="meta">Donnees arretees au 2026-11-29. Periode couverte: du 2026-11-16 au 2026-11-29.</p>
-    <nav class="lang" aria-label="Langue"><a href="stats.html?lang=fr" data-lang-link="fr">Francais</a><a href="stats.html?lang=en" data-lang-link="en">English</a></nav>
-  </div>
-  <div data-lang-layer="en">
-    <p class="intro">This page shows how Alexandre works with AI: prompts, models, tools and project memory. It describes a fixed past period, not a live state.</p>
-    <p class="meta">Data cut off: 2026-11-29. Period covered: 2026-11-16 to 2026-11-29.</p>
-    <nav class="lang" aria-label="Language"><a href="stats.html?lang=fr" data-lang-link="fr">Francais</a><a href="stats.html?lang=en" data-lang-link="en">English</a></nav>
-  </div>
-
-  <div class="grid">
-    <div data-lang-layer="fr">
-      <section>
-        <h2>Prompts et tokens</h2>
-        <dl>
-          <dt>Sessions</dt><dd class="big">62</dd>
-          <dt>Messages utilisateur (prompts)</dt><dd class="big">227</dd>
-          <dt>Tokens en entree</dt><dd>29 405 019</dd>
-          <dt>Tokens en sortie</dt><dd>1 063 699</dd>
-          <dt>Tokens de raisonnement</dt><dd>863 755</dd>
-          <dt>Cache, lecture</dt><dd>740 870 338</dd>
-          <dt>Cache, ecriture</dt><dd>261 029</dd>
-          <dt>Cout cumule</dt><dd>0,48</dd>
-        </dl>
-        <p class="note">Cout interne, pas un tarif. Valeur brute: 0,48191368. La lecture du cache domine largement le volume de tokens.</p>
-      </section>
-    </div>
-    <div data-lang-layer="en">
-      <section>
-        <h2>Prompts and tokens</h2>
-        <dl>
-          <dt>Sessions</dt><dd class="big">62</dd>
-          <dt>User messages (prompts)</dt><dd class="big">227</dd>
-          <dt>Input tokens</dt><dd>29 405 019</dd>
-          <dt>Output tokens</dt><dd>1 063 699</dd>
-          <dt>Reasoning tokens</dt><dd>863 755</dd>
-          <dt>Cache, read</dt><dd>740 870 338</dd>
-          <dt>Cache, write</dt><dd>261 029</dd>
-          <dt>Cumulative cost</dt><dd>0,48</dd>
-        </dl>
-        <p class="note">Internal cost, not a price. Raw value: 0,48191368. Cache read dominates the token volume.</p>
-      </section>
-    </div>
-
-    <div data-lang-layer="fr">
-      <section>
-        <h2>Modeles et agents</h2>
-        <p class="note">Nombre de sessions par modele.</p>
-        <dl>
-          <dt>hy4-flash-free</dt><dd>35</dd>
-          <dt>glm-5.3</dt><dd>9</dd>
-          <dt>gemini-4-argon</dt><dd>5</dd>
-          <dt>mistral-large-4</dt><dd>4</dd>
-          <dt>gpt-6-luna</dt><dd>3</dd>
-          <dt>deepseek-v4-pro</dt><dd>3</dd>
-          <dt>zai-glm-5-3</dt><dd>2</dd>
-          <dt>kimi-k3.1-pro</dt><dd>1</dd>
-        </dl>
-        <p class="note">Nombre de sessions par agent.</p>
-        <dl>
-          <dt>worker</dt><dd>31</dd>
-          <dt>reviewer</dt><dd>16</dd>
-          <dt>explore</dt><dd>12</dd>
-          <dt>orchestrator</dt><dd>2</dd>
-          <dt>build</dt><dd>1</dd>
-        </dl>
-      </section>
-    </div>
-    <div data-lang-layer="en">
-      <section>
-        <h2>Models and agents</h2>
-        <p class="note">Sessions per model.</p>
-        <dl>
-          <dt>hy4-flash-free</dt><dd>35</dd>
-          <dt>glm-5.3</dt><dd>9</dd>
-          <dt>gemini-4-argon</dt><dd>5</dd>
-          <dt>mistral-large-4</dt><dd>4</dd>
-          <dt>gpt-6-luna</dt><dd>3</dd>
-          <dt>deepseek-v4-pro</dt><dd>3</dd>
-          <dt>zai-glm-5-3</dt><dd>2</dd>
-          <dt>kimi-k3.1-pro</dt><dd>1</dd>
-        </dl>
-        <p class="note">Sessions per agent.</p>
-        <dl>
-          <dt>worker</dt><dd>31</dd>
-          <dt>reviewer</dt><dd>16</dd>
-          <dt>explore</dt><dd>12</dd>
-          <dt>orchestrator</dt><dd>2</dd>
-          <dt>build</dt><dd>1</dd>
-        </dl>
-      </section>
-    </div>
-
-    <div data-lang-layer="fr">
-      <section>
-        <h2>Outils et skills</h2>
-        <p class="note">Nombre d'appels par outil.</p>
-        <dl>
-          <dt>shell</dt><dd>638</dd>
-          <dt>read</dt><dd>313</dd>
-          <dt>execute</dt><dd>297</dd>
-          <dt>edit</dt><dd>258</dd>
-          <dt>grep</dt><dd>83</dd>
-          <dt>hindsight_search_pages</dt><dd>62</dd>
-          <dt>subagent</dt><dd>58</dd>
-          <dt>question</dt><dd>37</dd>
-          <dt>todowrite</dt><dd>35</dd>
-          <dt>write</dt><dd>27</dd>
-        </dl>
-        <p class="note">Skill: <code>browser</code>, 5 chargements reussis.</p>
-      </section>
-    </div>
-    <div data-lang-layer="en">
-      <section>
-        <h2>Tools and skills</h2>
-        <p class="note">Calls per tool.</p>
-        <dl>
-          <dt>shell</dt><dd>638</dd>
-          <dt>read</dt><dd>313</dd>
-          <dt>execute</dt><dd>297</dd>
-          <dt>edit</dt><dd>258</dd>
-          <dt>grep</dt><dd>83</dd>
-          <dt>hindsight_search_pages</dt><dd>62</dd>
-          <dt>subagent</dt><dd>58</dd>
-          <dt>question</dt><dd>37</dd>
-          <dt>todowrite</dt><dd>35</dd>
-          <dt>write</dt><dd>27</dd>
-        </dl>
-        <p class="note">Skill: <code>browser</code>, 5 successful loads.</p>
-      </section>
-    </div>
-
-    <div data-lang-layer="fr">
-      <section>
-        <h2>Hindsight</h2>
-        <dl>
-          <dt>Pages</dt><dd class="big">17</dd>
-          <dt>Documents de conversation</dt><dd>159</dd>
-          <dt>Diffs git indexes</dt><dd>101</dd>
-        </dl>
-        <p class="note">La banque <code>cv-suite</code> est partagee entre plusieurs projets. Ces chiffres ne sont donc pas propres a agent-profile.</p>
-      </section>
-    </div>
-    <div data-lang-layer="en">
-      <section>
-        <h2>Hindsight</h2>
-        <dl>
-          <dt>Pages</dt><dd class="big">17</dd>
-          <dt>Conversation documents</dt><dd>159</dd>
-          <dt>Indexed git diffs</dt><dd>101</dd>
-        </dl>
-        <p class="note">The <code>cv-suite</code> bank is shared across several projects. These figures are therefore not specific to agent-profile.</p>
-      </section>
-    </div>
-  </div>
-
-  <div data-lang-layer="fr">
-    <footer>Source: opencode.db, projet <code>bd669f6e5d598fd7af4a0c0db4e3c76cdcc781b6</code>, tables <code>session_v2</code>, <code>session_message</code> et <code>session_part</code>; etat Hindsight <code>hindsight_sync_status</code>. Instantane au 2026-11-29.</footer>
-  </div>
-  <div data-lang-layer="en">
-    <footer>Source: opencode.db, project <code>bd669f6e5d598fd7af4a0c0db4e3c76cdcc781b6</code>, tables <code>session_v2</code>, <code>session_message</code> and <code>session_part</code>; Hindsight status <code>hindsight_sync_status</code>. Snapshot as of 2026-11-29.</footer>
-  </div>
-</main>
 <script>
 (function () {
-  var themes = ['default', 'xp', 'dark', 'light'];
-  window.addEventListener('message', function (e) {
-    if (e.origin !== location.origin) return;
-    var data = e.data;
-    if (!data || data.type !== 'profile-theme') return;
-    var theme = themes.indexOf(data.theme) >= 0 ? data.theme : 'default';
-    document.documentElement.setAttribute('data-theme', theme);
+  var root = document.documentElement;
+  var THEMES = ['default', 'xp', 'dark', 'light'];
+  var TABS = ['system', 'prompts', 'models', 'tools', 'hindsight', 'about'];
+  var tablist = document.querySelector('.tabs');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var actions = document.getElementById('actions');
+  /* The parent says so in profile-context (embedded:true); the parent test only
+     covers the first paint, before that message arrives. */
+  var embedded = !!(window.parent && window.parent !== window);
+
+  function applyEmbedded(value) {
+    embedded = value === true;
+    if (embedded) root.setAttribute('data-embedded', 'true');
+    else root.removeAttribute('data-embedded');
+    if (actions) actions.hidden = !embedded;
+  }
+
+  /* The tab strip is a column on wide screens, a row under 640px and a row in the
+     XP skin. aria-orientation must describe what is rendered, not the theme alone. */
+  function syncOrientation() {
+    if (!tablist) return;
+    var narrow = window.matchMedia && window.matchMedia('(max-width:640px)').matches;
+    var horizontal = narrow || root.getAttribute('data-theme') === 'xp';
+    tablist.setAttribute('aria-orientation', horizontal ? 'horizontal' : 'vertical');
+  }
+
+  function setTheme(value) {
+    var theme = THEMES.indexOf(value) >= 0 ? value : 'default';
+    root.setAttribute('data-theme', theme);
+    syncOrientation();
+  }
+
+  /* The parent page owns the language. A local ?lang= query parameter is ignored on purpose:
+     it would duplicate the parent switch, so only profile-context (or navigator.language
+     when this page is opened on its own) decides between fr and en. */
+  function resolveLang(value) {
+    if (value === 'fr' || value === 'en') return value;
+    return (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+  }
+
+  function setLang(value) {
+    var lang = resolveLang(value);
+    root.lang = lang;
+    var nodes = document.querySelectorAll('[data-en][data-fr]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = nodes[i].getAttribute(lang === 'fr' ? 'data-fr' : 'data-en');
+    }
+    var labels = document.querySelectorAll('[data-en-label][data-fr-label]');
+    for (var j = 0; j < labels.length; j++) {
+      labels[j].setAttribute('aria-label', labels[j].getAttribute(lang === 'fr' ? 'data-fr-label' : 'data-en-label'));
+    }
+  }
+
+  function isTab(name) {
+    return typeof name === 'string' && TABS.indexOf(name) >= 0;
+  }
+
+  function selectTab(name, moveFocus) {
+    var target = isTab(name) ? name : 'system';
+    var active = null;
+    for (var i = 0; i < tabs.length; i++) {
+      var tab = tabs[i];
+      var on = tab.getAttribute('data-tab') === target;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+      if (on) active = tab;
+    }
+    if (active) {
+      if (moveFocus) active.focus();
+      /* Keep the selected tab inside the strip when it scrolls horizontally at 390px. */
+      try { active.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (err) {}
+    }
+  }
+
+  function tabFromEvent(event) {
+    var node = event.target;
+    while (node && node !== tablist && node.getAttribute('role') !== 'tab') node = node.parentNode;
+    return node && node.getAttribute('role') === 'tab' ? node : null;
+  }
+
+  if (tablist) {
+    tablist.addEventListener('keydown', function (event) {
+      var tab = tabFromEvent(event);
+      if (!tab) return;
+      var index = tabs.indexOf(tab);
+      var next;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = index + 1;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = index - 1;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      next = (next + tabs.length) % tabs.length;
+      selectTab(tabs[next].getAttribute('data-tab'), true);
+    });
+  }
+
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener('click', function () {
+      selectTab(this.getAttribute('data-tab'), false);
+    });
+  }
+
+  function requestClose() {
+    if (!embedded) return;
+    try { window.parent.postMessage({ type: 'profile-close' }, location.origin); } catch (err) {}
+  }
+
+  var ok = document.getElementById('btn-ok');
+  var cancel = document.getElementById('btn-cancel');
+  var apply = document.getElementById('btn-apply');
+  if (ok) ok.addEventListener('click', requestClose);
+  if (cancel) cancel.addEventListener('click', requestClose);
+  if (apply) apply.setAttribute('aria-disabled', 'true');
+
+  window.addEventListener('message', function (event) {
+    /* Same origin and the exact parent frame: a sibling frame must not drive this one. */
+    if (event.origin !== location.origin || event.source !== window.parent) return;
+    var data = event.data;
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'profile-context') {
+      if (data.embedded === true) applyEmbedded(true);
+      if (typeof data.theme === 'string') setTheme(data.theme);
+      if (data.lang === 'fr' || data.lang === 'en') setLang(data.lang);
+      if (isTab(data.tab)) selectTab(data.tab, false);
+      return;
+    }
+    if (data.type === 'profile-tab') {
+      if (isTab(data.tab)) selectTab(data.tab, false);
+    }
   });
-  var lang = new URLSearchParams(location.search).get('lang');
-  if (lang !== 'fr' && lang !== 'en') lang = 'fr';
-  document.documentElement.lang = lang;
-  var layers = document.querySelectorAll('[data-lang-layer]');
-  for (var i = 0; i < layers.length; i++) {
-    layers[i].hidden = layers[i].getAttribute('data-lang-layer') !== lang;
-  }
-  var links = document.querySelectorAll('[data-lang-link]');
-  for (var j = 0; j < links.length; j++) {
-    links[j].setAttribute('aria-current', String(links[j].getAttribute('data-lang-link') === lang));
-  }
-  var closeBtn = document.getElementById('stats-close');
-  var backLink = document.getElementById('stats-back');
-  if (window.opener) {
-    closeBtn.addEventListener('click', function () { window.close(); });
-  } else {
-    closeBtn.hidden = true;
-    backLink.hidden = false;
+
+  window.addEventListener('resize', syncOrientation);
+  setTheme(root.getAttribute('data-theme'));
+  setLang(null);
+  selectTab('system', false);
+  applyEmbedded(embedded);
+
+  if (embedded) {
+    try { window.parent.postMessage({ type: 'profile-ready' }, location.origin); } catch (err) {}
   }
 })();
 </script>

@@ -623,6 +623,7 @@
     font: inherit; font-size: 18px; line-height: 1; cursor: pointer;
   }
   .props-btn:hover { background: var(--tint); border-color: var(--line); color: var(--head); }
+  .props-help { font-weight: 700; }
   .props-lock-ico {
     position: relative; display: inline-block; width: 14px; height: 11px; margin-top: 5px;
     border: 1.5px solid currentColor; border-radius: 2px; background: currentColor;
@@ -661,6 +662,15 @@
     border-color: #245edb; color: #0a246a;
   }
   html[data-theme="xp"] .props-lock-ico::after { background: #e8e7dd; }
+  html[data-theme="xp"] .props-help {
+    border-radius: 50%; border-color: #0a3ea8; color: #ffffff;
+    background: linear-gradient(#5aa7ff, #1a5fe0 55%, #0b45c4);
+    text-shadow: 1px 1px 1px #0a246a;
+  }
+  html[data-theme="xp"] .props-help:hover {
+    border-color: #0a3ea8; color: #ffffff;
+    background: linear-gradient(#7cbcff, #2a6fe8 55%, #1550cf);
+  }
   html[data-theme="xp"] #props-frame { background: #ffffff; }
 </style>
 </head>
@@ -1241,13 +1251,14 @@ handshake_agent=machine-signal
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="light"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Light" data-fr="Clair">Light</span></button>
 </div>
 <div class="minos" id="minos" role="button" tabindex="0" aria-label="Pet Minos" data-en="Pet Minos" data-fr="Caresser Minos" hidden></div>
-<div class="props-panel" id="props-panel" role="dialog" aria-label="Properties" data-en="Properties" data-fr="Propriétés" hidden>
+<div class="props-panel" id="props-panel" role="dialog" aria-label="System Properties" data-en="System Properties" data-fr="Propriétés du système" hidden>
   <div class="props-bar" id="props-drag">
-    <span class="props-title" id="props-title" data-en="Properties" data-fr="Propriétés">Properties</span>
+    <span class="props-title" id="props-title" data-en="System Properties" data-fr="Propriétés du système">System Properties</span>
     <button type="button" class="props-btn" id="props-lock" role="switch" aria-checked="true" aria-label="Unlock window" title="Unlock window" data-en="Unlock window" data-fr="Déverrouiller la fenêtre"><span class="props-lock-ico" aria-hidden="true"></span></button>
+    <button type="button" class="props-btn props-help" id="props-about" aria-label="Help" title="Help" data-en="Help" data-fr="Aide"><span aria-hidden="true">?</span></button>
     <button type="button" class="props-btn" id="props-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
   </div>
-  <iframe id="props-frame" data-src="stats.html" title="Properties" data-en="Properties" data-fr="Propriétés"></iframe>
+  <iframe id="props-frame" data-src="stats.html" title="System Properties" data-en="System Properties" data-fr="Propriétés du système"></iframe>
 </div>
 <script>
 (() => {
@@ -1303,6 +1314,7 @@ handshake_agent=machine-signal
     if (updateUrl) syncUrl(next);
     if (refreshSpy) refreshSpy();
     langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
+    document.dispatchEvent(new CustomEvent('profile-langchange', { detail: { lang: next } }));
   };
   const params = new URLSearchParams(location.search);
   const explicit = params.get('lang');
@@ -1662,16 +1674,22 @@ handshake_agent=machine-signal
   const propsPanel = document.getElementById('props-panel');
   const propsDrag = document.getElementById('props-drag');
   const propsLock = document.getElementById('props-lock');
+  const propsAbout = document.getElementById('props-about');
   const propsClose = document.getElementById('props-close');
   const propsFrame = document.getElementById('props-frame');
   let propsOpener = null;
   let propsDragState = null;
   let propsFrameKey = null;
   const propsTheme = () => document.documentElement.getAttribute('data-theme') || 'default';
-  const postPropsTheme = () => {
+  const propsLang = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
+  /* tab is optional: only an explicit open names a tab. Theme and language changes
+     omit it so the iframe keeps the tab the visitor is on. */
+  const postPropsContext = tab => {
     if (!propsFrame || !propsFrame.contentWindow) return;
+    const message = { type: 'profile-context', theme: propsTheme(), lang: propsLang(), embedded: true };
+    if (typeof tab === 'string') message.tab = tab;
     try {
-      propsFrame.contentWindow.postMessage({ type: 'profile-theme', theme: propsTheme() }, location.origin);
+      propsFrame.contentWindow.postMessage(message, location.origin);
     } catch (e) {}
   };
   const unbindPropsFrame = () => {
@@ -1698,7 +1716,7 @@ handshake_agent=machine-signal
     }
     propsPanel.hidden = false;
     bindPropsFrame();
-    postPropsTheme();
+    postPropsContext('system');
     if (propsClose) propsClose.focus();
   };
   const closeProps = () => {
@@ -1714,8 +1732,23 @@ handshake_agent=machine-signal
       if (main && typeof main.focus === 'function') main.focus();
     }
   };
-  if (propsFrame) propsFrame.addEventListener('load', () => { bindPropsFrame(); postPropsTheme(); });
-  document.addEventListener('profile-themechange', postPropsTheme);
+  if (propsFrame) propsFrame.addEventListener('load', () => { bindPropsFrame(); postPropsContext(); });
+  document.addEventListener('profile-themechange', () => postPropsContext());
+  document.addEventListener('profile-langchange', () => postPropsContext());
+  if (propsAbout) propsAbout.addEventListener('click', () => {
+    if (!propsFrame || !propsFrame.contentWindow) return;
+    try {
+      propsFrame.contentWindow.postMessage({ type: 'profile-tab', tab: 'about' }, location.origin);
+    } catch (e) {}
+  });
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin) return;
+    if (!propsFrame || e.source !== propsFrame.contentWindow) return;
+    const data = e.data;
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'profile-close') closeProps();
+    else if (data.type === 'profile-ready') postPropsContext();
+  });
   if (propsClose) propsClose.addEventListener('click', closeProps);
   if (propsLock) {
     propsLock.addEventListener('click', () => {

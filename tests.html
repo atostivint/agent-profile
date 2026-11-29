@@ -60,6 +60,24 @@
   };
   const click = sel => { const el = q(sel); if (!el) throw new Error('missing ' + sel); el.click(); };
 
+  const quicklinkIcons = theme => {
+    const names = ['pdf', 'linkedin', 'mail', 'blog'];
+    const lang = w().document.documentElement.lang;
+    const results = [];
+    for (const layer of ['en', 'fr']) {
+      qa('#lang-' + layer + ' .quicklinks a').forEach((a, idx) => {
+        const imgs = [...a.querySelectorAll('img')];
+        const expected = 'img/icons/' + theme + '/' + names[idx] + '.ico';
+        const present = imgs.length === 2 && imgs.some(i => i.getAttribute('src') === expected && i.naturalWidth > 0);
+        const local = imgs.every(i => new URL(i.src).origin === w().location.origin);
+        const shown = imgs.filter(visible);
+        const rightShown = layer !== lang || (shown.length === 1 && shown[0].getAttribute('src') === expected);
+        results.push(present && local && rightShown);
+      });
+    }
+    return { ok: results.length === 8 && results.every(Boolean), count: results.filter(Boolean).length };
+  };
+
   function watch(win) {
     win.onerror = (msg) => errors.push(String(msg));
     if (win.console) win.console.error = (...args) => errors.push(args.map(String).join(' '));
@@ -101,16 +119,19 @@
       const shownDefault = xpBits.filter(s => visible(q(s)));
       const dotsDefault = qa('.bar .dot').filter(visible).length;
       const before = cssPseudo('h1', '::before', 'content');
+      const modernIcons = quicklinkIcons('modern');
       await setTheme('xp');
       const missingXp = xpBits.filter(s => hidden(q(s)));
       const dotsXp = qa('.bar .dot').filter(visible).length;
       const title = (q('.title-xp') || {}).textContent || '';
       const controls = qa('.xp-controls button').length;
+      const xpIcons = quicklinkIcons('xp');
       const ok = !shownDefault.length && dotsDefault === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
-                 controls === 1;
+                 controls === 1 && modernIcons.ok && xpIcons.ok;
       return { ok, detail: 'defaultShown=' + shownDefault.join(',') + ', dots=' + dotsDefault + '/' + dotsXp +
-                          ', xpMissing=' + missingXp.join(',') + ', controls=' + controls };
+                          ', xpMissing=' + missingXp.join(',') + ', controls=' + controls +
+                          ', icons=modern:' + modernIcons.count + '/8 xp:' + xpIcons.count + '/8' };
     }],
 
     ['toolbar_navigation', async () => {

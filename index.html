@@ -264,10 +264,15 @@
   /* link-in-bio strip: four pills, never above a 44px touch target */
   .quicklinks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
   .quicklinks a {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+    display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px;
     border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 12.5px;
   }
   .quicklinks a:hover { color: var(--accent); border-color: var(--accent); }
+  .quicklinks a img { width: 16px; height: 16px; flex: 0 0 16px; object-fit: contain; }
+  .icon-xp { display: none; }
+  .icon-modern { display: inline-block; }
+  html[data-theme="xp"] .icon-xp { display: inline-block; }
+  html[data-theme="xp"] .icon-modern { display: none; }
   /* project cards: a static grid, no GitHub call from the page */
   .projects-details:not([open]) { margin-bottom: 18px; }
   .projects-details summary {
@@ -607,10 +612,10 @@
 <p class="intro">My goal is to align business needs and constraints with the right technology so teams can innovate without friction.</p>
 <p class="intro">I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</p>
 <div class="quicklinks" role="group" aria-label="Links">
-<a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a>
-<a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a>
-<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#108;&#101;&#120;&#97;&#110;&#100;&#114;&#101;&#64;&#116;&#111;&#115;&#116;&#105;&#118;&#105;&#110;&#116;&#46;&#98;&#122;&#104;">Email</a>
-<a href="https://hashnode.com/@atostivint">Blog</a>
+<a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><img class="icon-xp" src="img/icons/xp/pdf.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/pdf.ico" alt="" width="16" height="16" />CV (PDF)</a>
+<a href="https://www.linkedin.com/in/alexandretostivint/"><img class="icon-xp" src="img/icons/xp/linkedin.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/linkedin.ico" alt="" width="16" height="16" />LinkedIn</a>
+<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#108;&#101;&#120;&#97;&#110;&#100;&#114;&#101;&#64;&#116;&#111;&#115;&#116;&#105;&#118;&#105;&#110;&#116;&#46;&#98;&#122;&#104;"><img class="icon-xp" src="img/icons/xp/mail.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/mail.ico" alt="" width="16" height="16" />Email</a>
+<a href="https://hashnode.com/@atostivint"><img class="icon-xp" src="img/icons/xp/blog.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/blog.ico" alt="" width="16" height="16" />Blog</a>
 </div>
 <details class="projects-details"><summary>Projects (9)</summary>
 <ul class="projects" role="list" aria-label="Projects">
@@ -844,10 +849,10 @@ handshake_agent=machine-signal
 <p class="intro">Mon objectif est d'aligner les besoins et contraintes métier sur les bonnes technologies, pour permettre aux équipes d'innover sans obstacle.</p>
 <p class="intro">Je recherche un poste d'architecte senior pour mettre en œuvre les technologies de demain que je maîtrise déjà : DevOps, systèmes agentiques (MCP, RAG) et développement assisté par IA. Basé à Rennes, je suis ouvert aux postes hybrides ou en télétravail à Rennes et Paris.</p>
 <div class="quicklinks" role="group" aria-label="Liens">
-<a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a>
-<a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a>
-<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#108;&#101;&#120;&#97;&#110;&#100;&#114;&#101;&#64;&#116;&#111;&#115;&#116;&#105;&#118;&#105;&#110;&#116;&#46;&#98;&#122;&#104;">E-mail</a>
-<a href="https://hashnode.com/@atostivint">Blog</a>
+<a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><img class="icon-xp" src="img/icons/xp/pdf.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/pdf.ico" alt="" width="16" height="16" />CV (PDF)</a>
+<a href="https://www.linkedin.com/in/alexandretostivint/"><img class="icon-xp" src="img/icons/xp/linkedin.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/linkedin.ico" alt="" width="16" height="16" />LinkedIn</a>
+<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#108;&#101;&#120;&#97;&#110;&#100;&#114;&#101;&#64;&#116;&#111;&#115;&#116;&#105;&#118;&#105;&#110;&#116;&#46;&#98;&#122;&#104;"><img class="icon-xp" src="img/icons/xp/mail.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/mail.ico" alt="" width="16" height="16" />E-mail</a>
+<a href="https://hashnode.com/@atostivint"><img class="icon-xp" src="img/icons/xp/blog.ico" alt="" width="16" height="16" /><img class="icon-modern" src="img/icons/modern/blog.ico" alt="" width="16" height="16" />Blog</a>
 </div>
 <details class="projects-details"><summary>Projets (9)</summary>
 <ul class="projects" role="list" aria-label="Projets">

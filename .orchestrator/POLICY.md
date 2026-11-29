@@ -32,6 +32,8 @@ Un rapport sans diff ni commande est renvoyé une fois, puis clos en échec. Apr
 
 Après **chaque** worker, avant acceptation et avant commit, lancer un `reviewer` indépendant en lecture seule sur le diff exact du SCOPE. Le modèle du reviewer pro est **`opencode-go/glm-5.3`** (GLM-5.3), fixé par l'utilisateur ; ne pas le remplacer sans demande explicite. Pour un changement visuel, exiger une capture ou une mesure de rendu via `browse`. Le reviewer rend : constats classés bloquant / non bloquant avec fichier:ligne, preuve observée, correctif précis, puis `verdict: accept | fix`. Ses constats bloquants sont renvoyés au worker ; le cycle continue jusqu'à `verdict: accept`. Le reviewer ne modifie aucun fichier et ne commite pas. Toute modification d'interface doit rejouer `tests.html` et rendre `10 passed, 0 failed` avant publication.
 
+Le preset gratuit actif n'autorise pas `opencode-go/glm-5.3` : le reviewer pro fixé plus haut est donc bloqué. Règle : si le modèle pro n'est pas autorisé par le preset actif, utiliser un reviewer disponible et le documenter dans `gaps:` (modèle utilisé, raison du blocage, constats rendus). La revue reste obligatoire ; seul le modèle change, pas la procédure ni le critère `verdict: accept`.
+
 ## Collaboration avec l'utilisateur
 
 Autorisation explicite de l'utilisateur du 2026-11-28 de modifier ces paramètres pour travailler mieux ensemble.

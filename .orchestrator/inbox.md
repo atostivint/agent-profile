@@ -45,6 +45,9 @@
 | SIDE-1 | revoir la configuration de la sidebar avec l'utilisateur | content | ready | à traiter en session dédiée, captures à l'appui | |
 | MINOS-2 | agrandir Minos selon la taille d'écran | content | done | `a878261` ; `clamp(56px,6vw,96px)`, keyframes en variable, sprite réduit 576×936 (543 Ko), six frames vérifiées | |
 | CLIPPY-1 | bulle d'assistant façon Clippy attachée à Minos | content | ready | en attente de la photo et des précisions de l'utilisateur ; html uniquement | |
+| PET-1 | pouvoir caresser Minos en cliquant dessus | content | done | `8a874c8` ; cœur + pause 2 s à la souris et au clavier, `prefers-reduced-motion` respecté ; revue `accept`, harnais `10 passed, 0 failed`, Pages `46296724892` vert | |
+| DRAG-1 | fenêtre Propriétés intégrée à la page, déplaçable après déverrouillage | content | done | `8a874c8` ; panneau intégré avec iframe `stats.html`, cadenas verrouillé par défaut, déplacement après déverrouillage, bouton de fermeture ; revue `accept`, Pages `46296724892` vert | |
+| MINOS-3 | recharger Minos lors d'un changement de thème | content | done | `8a874c8` ; Minos masqué au changement de thème puis réaffiché ; revue `accept`, Pages `46296724892` vert | |
 | MAC-ICONS-1 | thème par défaut = macOS : icônes non XP et menu sans icônes | content | done | `a878261` ; 4 PNG macOS (Adobe Reader/Network/Mail/Safari) hors XP, jeu XP conservé, menu macOS sans icônes y compris sous-menus | |
 | FLAGS-VERIFY-2 | retravailler les boutons de pays/drapeaux | content | done | `a878261` ; drapeaux 30×20, `object-fit:contain`, cadrage vérifié dans les trois thèmes | |
 | OPENWEAVE-1 | sous-menu « Ouvrir avec » : GitHub / Adobe Acrobat Reader | content | done | `a878261` ; dans les deux menus contextuels, icônes XP uniquement, cibles GitHub et CV PDF | |
@@ -52,7 +55,6 @@
 | STATS-2 | ouvrir Propriétés en pop-up fermable, contenu complet avec scroll | content | done | `a878261` ; `window.open` + repli, bouton ×, lien retour si ouverture directe, défilement interne | |
 | CLEAN-1 | corrections de la revue de qualité GLM-5.3 | content | done | `a878261` ; clavier filtré, localStorage protégé, `normalize()`, accents FR, CSS/JS morts supprimés ; 2 mineurs UX résiduels notés | |
 | ORCH-2 | ajuster les paramètres d'orchestration | agent-docs | done | `POLICY.md` : questions sur intention ambiguë, capture avant commit, revue GLM-5.3, vrais assets, pas de réintroduction | |
-| XP-SIMPLIFY | supprimer taskbar/Démarrer/menu XP, barre d'outils profil, rail collée gauche | content | done | livré dans `2916814` puis vérifié dans les passes suivantes | |
 | WRAP-1 | mesure de lecture 80 caractères, fenêtre 52 rem centrée | content | done | `e7da458` ; blanc intérieur 119 px à 1370 px au lieu de 440, marges 98/98, `overflow-wrap: anywhere` corrige les URL à 360 px ; Pages `46151622487` vert, live vérifié | |
 | FIX-2 | bugs remontés par 3 audits + lisibilité : rail FR, `?lang=`, fragment, skip link, 9 projets, estampille, typographie 65ch/gauche, rail étroite fixe | content | done | `13b478e` ; preuve complète (5 largeurs, scénarios FR/EN, diff), Pages en cours de vérification | |
 | THEME-1 | menu contextuel de thèmes au clic droit | content | done | `5d8b011` ; défaut / XP Luna / sombre / clair, persistance localStorage, clamp + Échap + flèches, libellés FR/EN ; Pages `46156588515` vert, live vérifié | |

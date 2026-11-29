@@ -4,8 +4,8 @@ Deux domaines. `session` est le `sessionID` rendu par l'outil subagent : le repa
 
 | domain | session | last item | files in play | status |
 |---|---|---|---|---|
-| content | ses_ddd2edd4dffeooWCxQaZJKjhNM | XP-IE fenêtre Internet Explorer complète | `index.html` | in_progress |
-| agent-docs | ses_e1966539affeAMf700bj0rCssA | SIMP-1 simplification du dépôt | `.orchestrator/**`, `.opencode/domains/**` | done |
+| content | ses_dd66a893bffedPAmAwEiWnzNFe | SITEMAP-1 sitemap, robots et favicon | `sitemap.xml`, `robots.txt`, `favicon.ico`, `index.html`, `tests.html` | in_progress |
+| agent-docs | ses_dd66ab719ffe1KHvfwzWzlfS0I | DISCOVER-1 préparation des actions externes | `.orchestrator/discoverability-plan.md` | done |
 
 ## Historique des sessions
 

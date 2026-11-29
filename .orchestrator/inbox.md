@@ -70,4 +70,8 @@
 | ASSETS-1 | vrais logos locaux, espacement boutons XP, typographie menu macOS | content | done | `48993d3` ; 3 SVG Wikimedia dans `img/xp/` (IE, XP, dossier), boutons 32 px gap 2 px collés à droite, menu macOS 12 px/18 rem ; harnais `10 passed, 0 failed`, Pages `46167680336` vert ; capture browse montrée | |
 | REVIEW-1 | revue indépendante post-worker (procédure permanente) | agent-docs | done | règle ajoutée à `POLICY.md` ; premier reviewer pro (GPT-6 Luna) sur `0835d89..48993d3` : verdict `accept`, aucun bloquant, `10 passed, 0 failed` | |
 
+| DISCOVER-1 | préparer les actions externes de découvrabilité (correction /bonjour, soumission GSC/Bing, textes de liens vers /index.md) | agent-docs | done | `.orchestrator/discoverability-plan.md` : /bonjour en 404, cible Hashnode vivante `hashnode.com/@atostivint`, deux remèdes, URLs de soumission, textes à coller ; revue deux passes `accept` ; aucune action externe effectuée | |
+| SITEMAP-1 | ajouter sitemap.xml, robots.txt et favicon.ico local, avec link rel=icon et assertions | content | ready | revient sur la décision du 2026-11-29 qui reportait ces fichiers ; sans build, faits inchangés | |
+| OG-1 | carte Open Graph 1200x630 composée depuis les assets locaux | content | ready | à montrer avant publication ; dépend de SITEMAP-1 (un seul item actif par domaine) | |
+
 Statuts : `ready`, `blocked`, `in_progress`, `done`, `cancelled`. Les arbitrages sont dans `decisions.md`.

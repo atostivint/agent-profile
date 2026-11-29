@@ -4,7 +4,7 @@ Deux domaines. `session` est le `sessionID` rendu par l'outil subagent : le repa
 
 | domain | session | last item | files in play | status |
 |---|---|---|---|---|
-| content | ses_dd66a893bffedPAmAwEiWnzNFe | SITEMAP-1 sitemap, robots et favicon | `sitemap.xml`, `robots.txt`, `favicon.ico`, `index.html`, `tests.html` | in_progress |
+| content | ses_dd66a893bffedPAmAwEiWnzNFe | SITEMAP-1 sitemap, robots et favicon | `sitemap.xml`, `robots.txt`, `favicon.ico`, `index.html`, `tests.html` | done |
 | agent-docs | ses_dd66ab719ffe1KHvfwzWzlfS0I | DISCOVER-1 préparation des actions externes | `.orchestrator/discoverability-plan.md` | done |
 
 ## Historique des sessions

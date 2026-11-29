@@ -71,7 +71,10 @@
 | REVIEW-1 | revue indépendante post-worker (procédure permanente) | agent-docs | done | règle ajoutée à `POLICY.md` ; premier reviewer pro (GPT-6 Luna) sur `0835d89..48993d3` : verdict `accept`, aucun bloquant, `10 passed, 0 failed` | |
 
 | DISCOVER-1 | préparer les actions externes de découvrabilité (correction /bonjour, soumission GSC/Bing, textes de liens vers /index.md) | agent-docs | done | `.orchestrator/discoverability-plan.md` : /bonjour en 404, cible Hashnode vivante `hashnode.com/@atostivint`, deux remèdes, URLs de soumission, textes à coller ; revue deux passes `accept` ; aucune action externe effectuée | |
-| SITEMAP-1 | ajouter sitemap.xml, robots.txt et favicon.ico local, avec link rel=icon et assertions | content | ready | revient sur la décision du 2026-11-29 qui reportait ces fichiers ; sans build, faits inchangés | |
+| FLAGS-3 | boutons de langue rectangulaires au lieu des carrés | content | ready | choix confirmé le 2026-11-30 : boutons 54×36, drapeaux 44×30 ; symétrie FR/EN, cibles tactiles et harnais à vérifier | |
+| COPILOT-1 | libellé « Ouvrir avec GitHub » à remplacer par « Ouvrir avec GitHub Copilot » | content | ready | choix final de l'utilisateur le 2026-11-30 : libellé GitHub Copilot dans les deux menus, cible `https://github.com/atostivint/agent-profile` (page du projet, pas le profil GitHub ni la page produit Copilot) ; à regrouper avec XP-ICONS-1 | |
+| XP-ICONS-1 | icônes manquantes dans le menu XP | content | ready | périmètre confirmé le 2026-11-30 : sous-menu « Ouvrir avec » et menu contextuel principal ; pas la barre IE ni le panneau Propriétés | |
+| SITEMAP-1 | ajouter sitemap.xml, robots.txt et favicon.ico local, avec link rel=icon et assertions | content | done | `favicon.ico` vrai asset Wikimedia (Emblem-person-blue.svg, Inductiveload, domaine public), `<link rel=icon>` dans le head, robots.txt et sitemap à trois URL avec `lastmod` par page ; harnais `10 passed, 0 failed`, revue `accept` ; publication à confirmer | |
 | OG-1 | carte Open Graph 1200x630 composée depuis les assets locaux | content | ready | à montrer avant publication ; dépend de SITEMAP-1 (un seul item actif par domaine) | |
 
 Statuts : `ready`, `blocked`, `in_progress`, `done`, `cancelled`. Les arbitrages sont dans `decisions.md`.

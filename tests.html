@@ -296,18 +296,52 @@
                propsFrame.contentDocument && propsFrame.contentDocument.readyState === 'complete' &&
                propsFrame.contentDocument.querySelector('h1');
       }, 2500);
+      const iframeWin = propsFrame && propsFrame.contentWindow;
+      const seen = [];
+      if (iframeWin) iframeWin.addEventListener('message', e => {
+        if (e.origin !== w().location.origin) return;
+        if (!e.data || typeof e.data !== 'object') return;
+        if (e.data.type === 'profile-context' || e.data.type === 'profile-tab') {
+          seen.push({ type: e.data.type, theme: e.data.theme, lang: e.data.lang, tab: e.data.tab, embedded: e.data.embedded });
+        }
+      });
+      const parentTitle = () => (q('#props-title') || {}).textContent.trim();
+      const iframeLangIs = value => !!(propsFrame.contentDocument &&
+        propsFrame.contentDocument.documentElement.lang === value);
+      const aboutIsSelected = () => {
+        const fdoc = propsFrame.contentDocument;
+        if (!fdoc) return false;
+        const tab = fdoc.getElementById('tab-about');
+        const panel = fdoc.getElementById('panel-about');
+        return !!tab && tab.getAttribute('aria-selected') === 'true' && !!panel && !panel.hidden;
+      };
+      const tabOrientation = () => {
+        const strip = propsFrame.contentDocument && propsFrame.contentDocument.querySelector('.tabs');
+        return strip ? strip.getAttribute('aria-orientation') : null;
+      };
       const closeGlyph = () => {
         const span = propsClose && propsClose.querySelector('[aria-hidden="true"]');
         return span ? span.textContent.trim() : '';
       };
+      const titleEn = parentTitle();
       const glyphEn = closeGlyph();
       const labelEn = propsClose && propsClose.getAttribute('aria-label');
       click('.lang-switch button[data-lang="fr"]');
-      await sleep(80);
+      const langFrUpdated = await waitFor(() => iframeLangIs('fr') &&
+        (propsFrame.contentDocument.querySelector('#tab-system span') || {}).textContent === 'Général');
+      const titleFr = parentTitle();
       const glyphFr = closeGlyph();
       const labelFr = propsClose && propsClose.getAttribute('aria-label');
       click('.lang-switch button[data-lang="en"]');
-      await sleep(80);
+      const langEnUpdated = await waitFor(() => iframeLangIs('en') &&
+        (propsFrame.contentDocument.querySelector('#tab-system span') || {}).textContent === 'General');
+      const contextSeen = seen.some(c => c.type === 'profile-context' && c.theme === 'xp' &&
+                                         c.lang === 'fr' && c.embedded === true) &&
+                          seen.some(c => c.type === 'profile-context' && c.theme === 'xp' &&
+                                         c.lang === 'en' && c.embedded === true);
+      /* A language or theme change retransmits the context without tab: nothing to reset. */
+      const retransmitNoTab = seen.filter(c => c.type === 'profile-context').every(c => c.tab === undefined);
+      const titleLocalized = titleEn === 'System Properties' && titleFr === 'Propriétés du système';
       const glyphOk = glyphEn === '×' && glyphFr === '×' && labelEn === 'Close' && labelFr === 'Fermer' &&
                       propsClose.textContent.trim() === '×';
       const lockedDefault = propsLock && propsLock.getAttribute('aria-checked') === 'true' &&
@@ -351,6 +385,24 @@
       await waitFor(() => visible(q('#xp-menu')));
       click('#xp-menu [data-action="properties"]');
       await waitFor(() => visible(propsPanel));
+      /* One title bar only: the parent panel owns it, the embedded frame hides its own. */
+      const iframeTitleHidden = await waitFor(() => {
+        const fdoc = propsFrame.contentDocument;
+        const bar = fdoc && fdoc.querySelector('.titlebar');
+        return !!bar && iframeWin.getComputedStyle(bar).display === 'none';
+      });
+      const singleTitle = qa('.props-title').filter(visible).length === 1 && iframeTitleHidden;
+      const noInnerLang = !!propsFrame.contentDocument &&
+        !propsFrame.contentDocument.querySelector('.lang-switch, [data-lang], #lang-en, #lang-fr');
+      click('#props-about');
+      const aboutSelected = await waitFor(() => aboutIsSelected() &&
+               seen.some(c => c.type === 'profile-tab' && c.tab === 'about'));
+      /* The context retransmitted on a language or theme change carries no tab:
+         the About tab opened with ? must stay selected. */
+      click('.lang-switch button[data-lang="fr"]');
+      const aboutAfterLangFr = await waitFor(() => aboutIsSelected() && iframeLangIs('fr'));
+      click('.lang-switch button[data-lang="en"]');
+      const aboutAfterLangEn = await waitFor(() => aboutIsSelected() && iframeLangIs('en'));
       /* Properties window and content follow the theme */
       const panelLook = () => {
         const bar = q('.props-bar');
@@ -378,11 +430,27 @@
       };
       const xpLook = panelLook();
       const defLook = await pickTheme('default');
+      const aboutAfterThemeDefault = aboutIsSelected() && tabOrientation() === 'vertical';
       await pickTheme('xp');
+      const aboutAfterThemeXp = aboutIsSelected() && tabOrientation() === 'horizontal';
       const styleDiffers = xpLook.bg !== defLook.bg && xpLook.font !== defLook.font;
       const themeFollows = xpLook.theme === 'xp' && defLook.theme === 'default' && styleDiffers;
       click('#props-close');
       const propsClosed = await waitFor(() => hidden(propsPanel));
+      /* Opening the panel again starts on the first tab and says so in the context. */
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 170, clientY: 170, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-menu [data-action="properties"]');
+      const propsReopened = await waitFor(() => visible(propsPanel));
+      const openOnSystem = await waitFor(() => {
+        const fdoc = propsFrame.contentDocument;
+        const tab = fdoc && fdoc.getElementById('tab-system');
+        const panel = fdoc && fdoc.getElementById('panel-system');
+        return !!tab && tab.getAttribute('aria-selected') === 'true' && !!panel && !panel.hidden &&
+               seen.some(c => c.type === 'profile-context' && c.tab === 'system' && c.embedded === true);
+      });
+      click('#props-close');
+      const propsClosedAgain = await waitFor(() => hidden(propsPanel));
       /* Theme change resets Minos / mode baguette */
       d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
       await waitFor(() => visible(q('#xp-menu')));
@@ -408,6 +476,11 @@
                  options.length === 4 && options.indexOf('xp') >= 0 &&
                  propsOpen && frameLoaded && glyphOk && lockedDefault && lockedStayed && unlocked &&
                  dragged && clamped && relocked && escapeClosed && focusRestored && propsClosed &&
+                 singleTitle && titleLocalized && langFrUpdated && langEnUpdated && contextSeen &&
+                 retransmitNoTab && aboutSelected && noInnerLang &&
+                 aboutAfterLangFr && aboutAfterLangEn &&
+                 aboutAfterThemeDefault && aboutAfterThemeXp &&
+                 propsReopened && openOnSystem && propsClosedAgain &&
                  themeFollows && themeHidMinos;
       return { ok, detail: 'open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
                           menuClosed + ', baguette=' + inMenu + '/' + shown + '/' + hiddenAgain +
@@ -416,6 +489,12 @@
                           ', keyboard=' + keyboardReached + ', openwith=' + openwithOpen + '/' + openwithClosed +
                           ', props=' + propsOpen + '/' + frameLoaded + '/' + glyphOk + '/' + lockedDefault + '/' + lockedStayed + '/' + unlocked + '/' + dragged +
                           '/' + clamped + '/' + relocked + '/' + escapeClosed + '/' + focusRestored + '/' + propsClosed +
+                          ', chrome=' + singleTitle + '/' + titleEn + '>' + titleFr +
+                          ', langctx=' + langFrUpdated + '/' + langEnUpdated + '/' + contextSeen +
+                          ', about=' + aboutSelected + '/' + aboutAfterLangFr + '/' + aboutAfterLangEn +
+                          '/' + aboutAfterThemeDefault + '/' + aboutAfterThemeXp +
+                          ', reopen=' + propsReopened + '/' + openOnSystem + '/' + propsClosedAgain +
+                          ', noTab=' + retransmitNoTab + ', innerLang=' + noInnerLang +
                           ', theme=' + themeFollows + ' [' + xpLook.theme + '/' + defLook.theme + ' ' + styleDiffers + ']' +
                           ', themeReset=' + themeHidMinos + ', options=' + options.join(',') };
     }],

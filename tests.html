@@ -882,6 +882,138 @@
         bubbles.push(width + ':' + bubbleInside);
         opens.push(width + ':' + visible(q('#minos-assistant')));
       }
+      /* Touch: a 500 ms press opens the same menu, a moved finger cancels it,
+         and a text fallback exists where a long press is not discoverable.
+         The harness must stay green on a coarse pointer too, so weight is
+         asserted conditionally instead of assuming a desktop pointer. */
+      frame.style.width = '390px';
+      await sleep(180);
+      const root = d().documentElement;
+      const coarse = w().matchMedia('(pointer: coarse)').matches;
+      const touchMenu = q('#touch-menu');
+      const fallbackPresent = !!touchMenu && touchMenu.tagName === 'BUTTON' &&
+                              touchMenu.getAttribute('data-en') === 'Menu' &&
+                              touchMenu.getAttribute('data-fr') === 'Menu' &&
+                              touchMenu.getAttribute('aria-haspopup') === 'menu' &&
+                              touchMenu.getAttribute('aria-controls') === 'xp-menu';
+      const fallbackVisibility = coarse ? visible(touchMenu) : hidden(touchMenu);
+      const fallbackSize = !coarse || (() => {
+        const r = touchMenu.getBoundingClientRect();
+        return r.width >= 44 && r.height >= 44;
+      })();
+      const cssText = [...d().querySelectorAll('style')].map(s => s.textContent).join('\n');
+      const coarseRule = /@media\s*\(pointer:\s*coarse\)[\s\S]{0,600}\.touch-menu[\s\S]{0,400}min-width:\s*44px[\s\S]{0,120}min-height:\s*44px/.test(cssText);
+      const touchAt = (x, y) => new (w().Touch)({ identifier: 21, target: d().body, clientX: x, clientY: y, pageX: x, pageY: y });
+      const fireTouch = (type, t, live) => d().body.dispatchEvent(new (w().TouchEvent)(type, {
+        bubbles: true, cancelable: true,
+        touches: live ? [t] : [], changedTouches: [t], targetTouches: live ? [t] : []
+      }));
+      /* A tap shorter than 500 ms stays a tap. */
+      const quick = touchAt(150, 480);
+      fireTouch('touchstart', quick, true);
+      const pressClass = root.classList.contains('is-long-pressing');
+      const pressNoSelect = w().getComputedStyle(root).getPropertyValue('user-select') === 'none' &&
+                            w().getComputedStyle(d().body).getPropertyValue('user-select') === 'none';
+      await sleep(120);
+      fireTouch('touchend', quick, false);
+      await sleep(520);
+      const shortTapNoMenu = hidden(q('#xp-menu'));
+      /* More than 10 px of travel cancels the candidate press. */
+      const moving = touchAt(150, 480);
+      fireTouch('touchstart', moving, true);
+      await sleep(120);
+      fireTouch('touchmove', touchAt(190, 480), true);
+      await sleep(520);
+      const movedNoMenu = hidden(q('#xp-menu')) && !root.classList.contains('is-long-pressing');
+      fireTouch('touchend', moving, false);
+      /* 500 ms without moving opens the existing menu, clamped on screen. */
+      let menuFocusCount = 0;
+      q('#xp-menu').addEventListener('focusin', () => { menuFocusCount += 1; });
+      const held = touchAt(240, 520);
+      fireTouch('touchstart', held, true);
+      const longPressOpen = await waitFor(() => visible(q('#xp-menu')), 1400);
+      const pressClassCleared = !root.classList.contains('is-long-pressing');
+      const ariaOpen = touchMenu.getAttribute('aria-expanded') === 'true';
+      const focusAfterOpen = menuFocusCount;
+      /* Android also fires contextmenu around 500 ms: it must not reopen the
+         menu, move focus again or overwrite the ARIA state. */
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 240, clientY: 520, bubbles: true, cancelable: true }));
+      await sleep(80);
+      const contextSuppressed = visible(q('#xp-menu')) && menuFocusCount === focusAfterOpen &&
+                                touchMenu.getAttribute('aria-expanded') === 'true';
+      fireTouch('touchend', held, false);
+      const menuRect = q('#xp-menu').getBoundingClientRect();
+      /* place() clamps against innerWidth/innerHeight, the layout viewport;
+         the scrollbar gutter is outside that box, so clientWidth is not the
+         right bound here. Horizontal overflow is asserted separately. */
+      const menuInView = menuRect.left >= 0 && menuRect.top >= 0 &&
+                         menuRect.right <= w().innerWidth + 1 &&
+                         menuRect.bottom <= w().innerHeight + 1;
+      /* Submenus open on a tap, not only on hover. */
+      const tap = sel => {
+        const el = q(sel);
+        if (!el) return false;
+        const t = new (w().Touch)({ identifier: 22, target: el, clientX: 0, clientY: 0 });
+        el.dispatchEvent(new (w().TouchEvent)('touchstart', { bubbles: true, cancelable: true, touches: [t], changedTouches: [t] }));
+        el.dispatchEvent(new (w().TouchEvent)('touchend', { bubbles: true, cancelable: true, touches: [], changedTouches: [t] }));
+        el.click();
+        return true;
+      };
+      /* place() clamps the menu under the finger, so the release click lands on
+         an item: it is swallowed once, whatever its target. This click belongs
+         to the release itself, so no new touchstart precedes it. */
+      q('#xp-theme-parent').dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
+      const releaseSwallowed = visible(q('#xp-menu')) && hidden(q('#xp-submenu'));
+      /* The very next tap behaves normally. */
+      tap('#xp-theme-parent');
+      const secondTapWorks = await waitFor(() => visible(q('#xp-submenu')));
+      const menuNoOverflow = root.scrollWidth === root.clientWidth;
+      tap('#xp-openwith-parent');
+      const openwithTap = await waitFor(() => visible(q('#xp-openwith-submenu')));
+      d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
+      const touchClosed = await waitFor(() => hidden(q('#xp-menu')) && hidden(q('#xp-submenu')) &&
+                                             hidden(q('#xp-openwith-submenu')));
+      /* The fallback button opens the same menu, keeps ARIA in sync, and takes
+         its focus back when the menu closes. */
+      touchMenu.click();
+      const buttonOpens = visible(q('#xp-menu')) &&
+                          touchMenu.getAttribute('aria-expanded') === 'true';
+      d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
+      const buttonClosed = await waitFor(() => hidden(q('#xp-menu')) &&
+                          touchMenu.getAttribute('aria-expanded') === 'false');
+      const buttonFocus = !coarse || d().activeElement === touchMenu;
+      /* A press held beyond the old 1.2 s window must still swallow its release:
+         no item may fire after 1250 ms of contact. */
+      const longHold = touchAt(200, 420);
+      fireTouch('touchstart', longHold, true);
+      const longHoldOpen = await waitFor(() => visible(q('#xp-menu')), 1400);
+      await sleep(800);
+      fireTouch('touchend', longHold, false);
+      q('#xp-menu [data-action="properties"]').dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
+      const heldSafe = longHoldOpen && visible(q('#xp-menu')) && hidden(q('#props-panel'));
+      d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
+      await waitFor(() => hidden(q('#xp-menu')), 600);
+      /* Two mouse contextmenus 300 ms apart at different points: the Android
+         guard must not block the second, so the menu is replaced and focused. */
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 20, clientY: 120, bubbles: true, cancelable: true }));
+      const firstCtx = await waitFor(() => visible(q('#xp-menu')));
+      const ctxRect1 = q('#xp-menu').getBoundingClientRect();
+      await sleep(300);
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 300, clientY: 600, bubbles: true, cancelable: true }));
+      await sleep(60);
+      const ctxRect2 = q('#xp-menu').getBoundingClientRect();
+      const mouseReposition = firstCtx && visible(q('#xp-menu')) &&
+        (Math.round(ctxRect1.left) !== Math.round(ctxRect2.left) ||
+         Math.round(ctxRect1.top) !== Math.round(ctxRect2.top)) &&
+        q('#xp-menu').contains(d().activeElement);
+      d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
+      const ctxClosed = await waitFor(() => hidden(q('#xp-menu')), 600);
+      const touchOk = fallbackPresent && fallbackVisibility && coarseRule && fallbackSize &&
+                      pressClass && pressNoSelect && shortTapNoMenu && movedNoMenu &&
+                      longPressOpen && ariaOpen && pressClassCleared && contextSuppressed &&
+                      menuInView && releaseSwallowed && secondTapWorks && openwithTap &&
+                      menuNoOverflow && touchClosed && buttonOpens && buttonClosed && buttonFocus &&
+                      heldSafe && mouseReposition && ctxClosed;
       frame.style.width = '';
       /* Escape closes the bubble and hands focus back to the pet. */
       q('#minos-assistant-close').focus();
@@ -890,10 +1022,16 @@
       const escapeFocus = d().activeElement === q('#minos');
       return { ok: baguetteOff && assistantOpen && opens.every(x => x.endsWith(':true')) &&
                    results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&
-                   escapeClosed && escapeFocus,
+                   escapeClosed && escapeFocus && touchOk,
                detail: 'baguetteOff=' + baguetteOff + ', assistantOpen=' + assistantOpen +
                        ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +
-                       ', bubble=' + bubbles.join(', ') + ', escape=' + escapeClosed + '/' + escapeFocus };
+                       ', bubble=' + bubbles.join(', ') + ', escape=' + escapeClosed + '/' + escapeFocus +
+                       ', coarse=' + coarse +
+                       ', touch=' + [fallbackPresent, fallbackVisibility, coarseRule, fallbackSize, pressClass,
+                         pressNoSelect, shortTapNoMenu, movedNoMenu, longPressOpen, ariaOpen, pressClassCleared,
+                         contextSuppressed, menuInView, releaseSwallowed, secondTapWorks, openwithTap,
+                         menuNoOverflow, touchClosed, buttonOpens, buttonClosed, buttonFocus,
+                         heldSafe, mouseReposition, ctxClosed].join('/') };
     }],
 
     ['console_clean', async () => {

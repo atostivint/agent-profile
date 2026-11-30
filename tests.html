@@ -318,14 +318,14 @@
       const macMenuIconsHidden = menuIconSelectors.every(s => qa(s + ' .xp-ico').every(x => w().getComputedStyle(x).display === 'none'));
       const openwithReady = !!q('#xp-openwith-parent') && !!q('#xp-openwith-submenu') &&
                             qa('#xp-openwith-submenu [data-open-target]').map(b => b.dataset.openTarget).join(',') ===
-                            'https://github.com/atostivint,https://cv.alexandre.tostivint.bzh/resume.pdf';
+                            'https://github.com/atostivint/agent-profile,https://cv.alexandre.tostivint.bzh/resume.pdf';
       const propertiesMac = !!q('#xp-menu [data-action="properties"]') && !q('#xp-menu [data-action="properties"]').classList.contains('xp-only');
       const flags = qa('.lang-switch button img').map(i => ({
         w: Math.round(i.getBoundingClientRect().width), h: Math.round(i.getBoundingClientRect().height),
         nw: i.naturalWidth, fit: w().getComputedStyle(i).objectFit,
         local: new URL(i.src).origin === w().location.origin
       }));
-      const flagsOk = flags.length === 2 && flags.every(f => f.w === 30 && f.h === 20 && f.nw > 0 && f.fit === 'contain' && f.local);
+      const flagsOk = flags.length === 2 && flags.every(f => f.w === 44 && f.h === 30 && f.nw > 0 && f.fit === 'contain' && f.local);
       await setTheme('xp');
       const missingXp = xpBits.filter(s => hidden(q(s)));
       const dotsXp = qa('.bar .dot').filter(visible).length;
@@ -717,7 +717,7 @@
                  sameLabel && startsHidden && sprite && framesExact && keyboardReached &&
                  clickable && petted && unpetted && keyPetted &&
                  openwithOpen && openwithClosed &&
-                 openwithLabels.join('|') === 'GitHub|Adobe Acrobat Reader' &&
+                 openwithLabels.join('|') === 'GitHub Copilot|Adobe Acrobat Reader' &&
                  options.length === 4 && options.indexOf('xp') >= 0 &&
                  propsOpen && frameLoaded && glyphOk && lockedDefault && lockedStayed && unlocked &&
                  dragged && clamped && relocked && escapeClosed && focusRestored && propsClosed &&
@@ -841,8 +841,8 @@
                            flagLook[0].top === flagLook[1].top && flagLook[0].left === flagLook[1].left &&
                            flagLook[0].bw === flagLook[1].bw && flagLook[0].bh === flagLook[1].bh &&
                            flagLook[0].border === flagLook[1].border && flagLook[0].radius === flagLook[1].radius;
-      const flagsSized = flagLook.every(f => f.opacity === '1' && f.w === 30 && f.h === 20 &&
-                                            f.fit === 'contain' && f.bw >= 44 && f.bh >= 44 &&
+      const flagsSized = flagLook.every(f => f.opacity === '1' && f.w === 44 && f.h === 30 &&
+                                            f.fit === 'contain' && f.bw === 54 && f.bh === 36 &&
                                             f.border === 1);
       const pressedLegible = frBtn.getAttribute('aria-pressed') === 'true' &&
                              enBtn.getAttribute('aria-pressed') === 'false';

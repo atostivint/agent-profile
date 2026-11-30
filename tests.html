@@ -111,10 +111,20 @@
                      meta('property', 'og:title') === title &&
                      meta('property', 'og:description') === description &&
                      meta('property', 'og:url') === 'https://alexandre.tostivint.bzh/' &&
-                     meta('name', 'twitter:card') === 'summary' &&
+                     meta('name', 'twitter:card') === 'summary_large_image' &&
                      meta('name', 'twitter:title') === title &&
                      meta('name', 'twitter:description') === description &&
                      !!description;
+    const ogImageUrl = 'https://alexandre.tostivint.bzh/img/og-card.png';
+    const ogImageAlt = meta('property', 'og:image:alt');
+    const badPunct = /[\u2013\u2014\u2026\u2018\u2019\u201C\u201D\u00AB\u00BB]/;
+    const ogImageMetaOk = meta('property', 'og:image') === ogImageUrl &&
+                          meta('property', 'og:image:type') === 'image/png' &&
+                          meta('property', 'og:image:width') === '1200' &&
+                          meta('property', 'og:image:height') === '630' &&
+                          !!ogImageAlt && !badPunct.test(ogImageAlt) &&
+                          meta('name', 'twitter:image') === ogImageUrl &&
+                          meta('name', 'twitter:image:alt') === ogImageAlt;
     const profileOk = meta('property', 'profile:first_name') === 'Alexandre' &&
                       meta('property', 'profile:last_name') === 'Tostivint' &&
                       meta('property', 'profile:username') === 'atostivint';
@@ -199,10 +209,36 @@
                   expectedLastmods.every((d, i) => lastmods[i] === d);
       sitemapDetail = sitemapRes.status + '/' + locs.length + '/' + lastmods.join(',');
     } catch (e) { sitemapDetail = 'error'; }
-    return { ok: ldOk && socialOk && profileOk && knowsOk && credentialsOk && alumniOk &&
+    let ogImageServed = false;
+    let ogImageDetail = 'not fetched';
+    try {
+      const ogSrc = new URL('img/og-card.png', w().location.href);
+      const ogRes = await fetch(ogSrc, { cache: 'no-store' });
+      const ogType = ogRes.headers.get('content-type') || '';
+      const ogImg = new (w().Image)();
+      ogImg.src = ogSrc.href;
+      const ogDecoded = await Promise.race([
+        ogImg.decode().then(() => true, () => false),
+        new Promise(resolve => {
+          const start = Date.now();
+          const poll = () => {
+            if (ogImg.naturalWidth) resolve(true);
+            else if (Date.now() - start > 2000) resolve(false);
+            else setTimeout(poll, 40);
+          };
+          poll();
+        })
+      ]);
+      ogImageServed = ogRes.status === 200 && ogType.indexOf('image/png') >= 0 &&
+                      ogDecoded && ogImg.naturalWidth === 1200 && ogImg.naturalHeight === 630;
+      ogImageDetail = ogRes.status + '/' + ogImg.naturalWidth + 'x' + ogImg.naturalHeight;
+    } catch (e) { ogImageDetail = 'error'; }
+    return { ok: ldOk && socialOk && ogImageMetaOk && ogImageServed &&
+                 profileOk && knowsOk && credentialsOk && alumniOk &&
                  ownsOk && sameAsOk && dateOk && statsOk &&
                  iconOk && iconServed && robotsOk && sitemapOk,
              detail: 'ld=' + ldOk + ' [' + types.join(',') + '], og/twitter=' + socialOk +
+                     ', ogImage=' + ogImageMetaOk + '/' + ogImageServed + ' (' + ogImageDetail + ')' +
                      ', profile=' + profileOk + ', knows=' + knows.length + '/' + knowsOk +
                      (missing.length ? ' missing:' + missing.join('|') : '') +
                      ', creds=' + credentials.length + '/' + credentialsOk +

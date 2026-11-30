@@ -908,7 +908,7 @@
       const results = [];
       const bubbles = [];
       const opens = [];
-      for (const width of [390, 756, 1370]) {
+      for (const width of [360, 390, 756, 1370]) {
         frame.style.width = width + 'px';
         await sleep(180);
         const root = d().documentElement;
@@ -918,13 +918,45 @@
         bubbles.push(width + ':' + bubbleInside);
         opens.push(width + ':' + visible(q('#minos-assistant')));
       }
-      /* Touch: a 500 ms press opens the same menu, a moved finger cancels it,
-         and a text fallback exists where a long press is not discoverable.
-         The harness must stay green on a coarse pointer too, so weight is
-         asserted conditionally instead of assuming a desktop pointer. */
+      /* Mobile mode (<= 600 px): full-width window, 1-row XP toolbar, and
+         off-canvas rail drawer with /index.md, util links, and Escape focus restore. */
       frame.style.width = '390px';
       await sleep(180);
       const root = d().documentElement;
+      const winFull = q('.win').getBoundingClientRect().width >= 350;
+      const xpToolbarSingleRow = q('.xp-toolbar').getBoundingClientRect().height <= 76;
+      const railToggle = q('#rail-toggle');
+      const railDrawer = q('#rail-drawer');
+      const railBackdrop = q('#rail-backdrop');
+      const railClose = q('#rail-close');
+      const toggleRect = railToggle ? railToggle.getBoundingClientRect() : { width: 0, height: 0 };
+      const drawerStartsClosed = !!railToggle && !!railDrawer && !!railBackdrop &&
+                                 visible(railToggle) && toggleRect.width >= 44 && toggleRect.height >= 44 &&
+                                 hidden(railDrawer) && hidden(railBackdrop) &&
+                                 railToggle.getAttribute('aria-expanded') === 'false';
+      click('#rail-toggle');
+      const drawerOpened = await waitFor(() => visible(railDrawer) && visible(railBackdrop) &&
+                                  railToggle.getAttribute('aria-expanded') === 'true' &&
+                                  visible(q('.rail-drawer .mdlink')) &&
+                                  qa('.rail-drawer .util a').filter(visible).length === 4 &&
+                                  root.scrollWidth === root.clientWidth && d().activeElement === railClose, 600);
+      const closeRect = railClose.getBoundingClientRect();
+      const navLink = q('.rail-drawer nav a[href="#missions"]');
+      const navRect = navLink ? navLink.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
+      const drawerOnTop = drawerOpened &&
+                          railDrawer.contains(d().elementFromPoint(closeRect.left + closeRect.width / 2, closeRect.top + closeRect.height / 2)) &&
+                          railDrawer.contains(d().elementFromPoint(navRect.left + navRect.width / 2, navRect.top + navRect.height / 2));
+      if (navLink) navLink.click();
+      const drawerLinkClosed = await waitFor(() => hidden(railDrawer) && hidden(railBackdrop) &&
+                                    w().location.hash.indexOf('missions') >= 0, 600);
+      click('#rail-toggle');
+      await waitFor(() => visible(railDrawer), 600);
+      d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+      const drawerClosed = await waitFor(() => hidden(railDrawer) && hidden(railBackdrop) &&
+                                  railToggle.getAttribute('aria-expanded') === 'false' &&
+                                  d().activeElement === railToggle, 600);
+      const mobileModeOk = winFull && xpToolbarSingleRow && drawerStartsClosed && drawerOpened &&
+                           drawerOnTop && drawerLinkClosed && drawerClosed;
       const coarse = w().matchMedia('(pointer: coarse)').matches;
       const touchMenu = q('#touch-menu');
       const fallbackPresent = !!touchMenu && touchMenu.tagName === 'BUTTON' &&
@@ -1058,10 +1090,11 @@
       const escapeFocus = d().activeElement === q('#minos');
       return { ok: baguetteOff && assistantOpen && opens.every(x => x.endsWith(':true')) &&
                    results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&
-                   escapeClosed && escapeFocus && touchOk,
+                   escapeClosed && escapeFocus && mobileModeOk && touchOk,
                detail: 'baguetteOff=' + baguetteOff + ', assistantOpen=' + assistantOpen +
                        ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +
                        ', bubble=' + bubbles.join(', ') + ', escape=' + escapeClosed + '/' + escapeFocus +
+                       ', mobile=' + [winFull, xpToolbarSingleRow, drawerStartsClosed, drawerOpened, drawerClosed].join('/') +
                        ', coarse=' + coarse +
                        ', touch=' + [fallbackPresent, fallbackVisibility, coarseRule, fallbackSize, pressClass,
                          pressNoSelect, shortTapNoMenu, movedNoMenu, longPressOpen, ariaOpen, pressClassCleared,

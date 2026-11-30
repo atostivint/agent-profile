@@ -4,7 +4,7 @@ Deux domaines. `session` est le `sessionID` rendu par l'outil subagent : le repa
 
 | domain | session | last item | files in play | status |
 |---|---|---|---|---|
-| content | ses_dd1bffc3effePsvoGAqVi6clO4 | MOBILE-MENU-1 menu contextuel tactile | `index.html`, `tests.html` | done |
+| content | ses_dd1bffc3effePsvoGAqVi6clO4 | OG-1 carte Open Graph locale 1200x630 | `img/og-card.png`, `index.html`, `tests.html` | done |
 | agent-docs | ses_dd66ab719ffe1KHvfwzWzlfS0I | DISCOVER-1 préparation des actions externes | `.orchestrator/discoverability-plan.md` | done |
 
 ## Historique des sessions

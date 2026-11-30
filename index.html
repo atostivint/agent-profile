@@ -679,6 +679,21 @@
   .lang-switch button:focus-visible { outline: 2px solid var(--prompt); outline-offset: 2px; }
   .lang-switch button img { display: block; width: 30px; height: 20px; object-fit: contain; opacity: 1; background: #ffffff; border: 1px solid rgba(127,127,127,.6); border-radius: 3px; }
   html[data-theme="xp"] .lang-switch button[aria-pressed="true"] { border-color: var(--prompt); }
+  /* Touch fallback: the context menu needs a visible trigger where a long
+     press is not discoverable. Hidden under a fine pointer, so the desktop
+     layout does not change. */
+  .touch-menu { display: none; }
+  @media (pointer: coarse) {
+    .touch-menu {
+      display: inline-flex; align-items: center; justify-content: center;
+      align-self: flex-start; min-width: 44px; min-height: 44px;
+      margin: 0 0 12px; padding: 0 14px; border: 1px solid var(--line);
+      border-radius: 5px; background: transparent; color: var(--dim);
+      font: inherit; font-size: 13px; cursor: pointer;
+    }
+    .touch-menu[aria-expanded="true"] { color: var(--head); border-color: var(--prompt); }
+    .touch-menu:focus-visible { outline: 2px solid var(--prompt); outline-offset: 2px; }
+  }
   .rail .id { margin-bottom: 8px; }
   .xp-menu {
     position: fixed; z-index: 300; min-width: 18rem; max-height: calc(100vh - 16px); overflow-y: auto; padding: 5px;
@@ -691,6 +706,13 @@
     .xp-menu { background: #f6f6f6; }
   }
   .xp-menu[hidden] { display: none; }
+  /* While a press is a candidate long press, iOS must not select text or lift
+     its callout. The class is removed on move, end, cancel or scroll. */
+  html.is-long-pressing, html.is-long-pressing body,
+  html.is-long-pressing body * {
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+  }
   .xp-item {
     display: flex; align-items: center; gap: 8px; width: 100%; min-height: 28px;
     padding: 3px 9px; border: 0; border-radius: 4px; background: transparent; color: inherit;
@@ -910,6 +932,7 @@
       <div class="rl">Rennes, France</div>
     </div>
     <div class="lang-switch" role="group" aria-label="Language" data-en="Language" data-fr="Langue"><button type="button" data-lang="fr" aria-pressed="false" aria-label="French" title="French" data-en="French" data-fr="Français"><img src="img/flags/fr.svg" alt="" width="30" height="20" /></button><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English" data-en="English" data-fr="Anglais"><img src="img/flags/us.svg" alt="" width="30" height="20" /></button></div>
+    <button type="button" class="touch-menu" id="touch-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="xp-menu" data-en="Menu" data-fr="Menu">Menu</button>
     <nav aria-label="Sections" data-en="Sections" data-fr="Sections">
       <a href="#about-me" data-en="About me" data-fr="À propos">About me</a>
       <a href="#missions" data-en="Missions" data-fr="Missions">Missions</a>
@@ -1601,6 +1624,7 @@ handshake_agent=machine-signal
   const openwithMenu = document.getElementById('xp-openwith-submenu');
   const openwithParent = document.getElementById('xp-openwith-parent');
   const openwithOptions = [...openwithMenu.querySelectorAll('[data-open-target]')];
+  const touchMenuBtn = document.getElementById('touch-menu');
   const baguette = document.getElementById('xp-baguette');
   const minos = document.getElementById('minos');
   const items = [...menu.querySelectorAll('.xp-item')];
@@ -1636,11 +1660,24 @@ handshake_agent=machine-signal
     submenu.setAttribute('aria-hidden', 'true');
     themeParent.setAttribute('aria-expanded', 'false');
   };
+  /* The fallback button hands its focus to the menu; closing it while focus is
+     inside gives that focus back, so a keyboard or switch user is not dropped
+     on the body. A right-click menu opened from the page has no host. */
+  let menuFocusHost = null;
+  let menuOpenedAt = 0;
+  let menuOpenPoint = null;
   const closeAll = () => {
+    const active = document.activeElement;
+    const inside = !!active && (menu.contains(active) || submenu.contains(active) ||
+                                openwithMenu.contains(active));
+    const host = menuFocusHost;
     menu.hidden = true;
     menu.setAttribute('aria-hidden', 'true');
+    if (touchMenuBtn) touchMenuBtn.setAttribute('aria-expanded', 'false');
     closeSubmenu();
     closeOpenwith();
+    menuFocusHost = null;
+    if (host && inside) host.focus({ preventScroll: true });
   };
   const openSubmenu = () => {
     const r = themeParent.getBoundingClientRect();
@@ -1817,10 +1854,17 @@ handshake_agent=machine-signal
   document.addEventListener('contextmenu', e => {
     e.preventDefault();
     if (menu.contains(e.target) || submenu.contains(e.target) || openwithMenu.contains(e.target)) return;
-    closeAll();
-    closeAddrHist();
-    place(menu, e.clientX, e.clientY);
-    items[0].focus();
+    /* Android fires contextmenu around 500 ms as well, just after the long
+       press opened the menu: reopening would close, replace and refocus it.
+       A mouse right-click must keep repositioning at once, so the guard only
+       applies to a touch-sourced event. When sourceCapabilities is missing,
+       the same open point is the fallback signal. */
+    const caps = e.sourceCapabilities;
+    const fromTouch = caps ? !!caps.firesTouchEvents :
+      (!!menuOpenPoint && Math.abs(e.clientX - menuOpenPoint.x) <= 2 &&
+       Math.abs(e.clientY - menuOpenPoint.y) <= 2);
+    if (fromTouch && !menu.hidden && Date.now() - menuOpenedAt < 1000) return;
+    openMenuAt(e.clientX, e.clientY);
   });
   let keyboardFocus = false;
   const cycle = (list, e) => {
@@ -2194,6 +2238,90 @@ handshake_agent=machine-signal
     closeAll();
     closeAddrHist();
   });
+
+  /* Touch: a 500 ms press on the page opens the same #xp-menu, at the finger.
+     The visible Menu button is the fallback where a long press is not
+     discoverable. Both go through place(), so there is one menu, not two. */
+  const openMenuAt = (x, y, host) => {
+    closeAll();
+    closeAddrHist();
+    menuFocusHost = host || null;
+    menuOpenedAt = Date.now();
+    menuOpenPoint = { x, y };
+    place(menu, x, y);
+    if (touchMenuBtn) touchMenuBtn.setAttribute('aria-expanded', 'true');
+    const first = items.find(el => el.getClientRects().length > 0 &&
+      window.getComputedStyle(el).display !== 'none');
+    if (first) first.focus({ preventScroll: true });
+  };
+  let pressTimer = null;
+  let pressPoint = null;
+  let pressSwallow = false;
+  let pressOpenedMenu = false;
+  const clearPress = () => {
+    if (pressTimer) clearTimeout(pressTimer);
+    pressTimer = null;
+    pressPoint = null;
+    document.documentElement.classList.remove('is-long-pressing');
+    /* The release click of a press that opened the menu is swallowed, however
+       long the finger stayed down: no timer, no window. */
+    if (pressOpenedMenu) {
+      pressOpenedMenu = false;
+      pressSwallow = true;
+    }
+  };
+  /* A press on a field, a link or a button is that control's tap, never ours. */
+  const pressBlocked = el => !el || !el.closest ||
+    !!el.closest('input, textarea, select, a, button, [contenteditable], .xp-menu, .xp-addr-hist');
+  document.addEventListener('touchstart', e => {
+    clearPress();
+    /* A new gesture starts clean: whatever the previous release left armed is
+       spent by its own click, never carried into this tap. */
+    pressSwallow = false;
+    if (e.touches.length !== 1 || pressBlocked(e.target)) return;
+    const t = e.touches[0];
+    pressPoint = { x: t.clientX, y: t.clientY };
+    document.documentElement.classList.add('is-long-pressing');
+    pressTimer = setTimeout(() => {
+      pressTimer = null;
+      const at = pressPoint;
+      pressPoint = null;
+      document.documentElement.classList.remove('is-long-pressing');
+      if (!at) return;
+      /* Android may have fired contextmenu first and opened the menu: opening
+         again here would close, replace and refocus it. Either way this press
+         owns a menu, so its release click has to be swallowed. */
+      pressOpenedMenu = true;
+      if (!menu.hidden && Date.now() - menuOpenedAt < 1000) return;
+      openMenuAt(at.x, at.y);
+    }, 500);
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!pressPoint || !e.touches.length) return;
+    const t = e.touches[0];
+    const dx = t.clientX - pressPoint.x;
+    const dy = t.clientY - pressPoint.y;
+    if (dx * dx + dy * dy > 100) clearPress();
+  }, { passive: true });
+  document.addEventListener('touchend', clearPress, { passive: true });
+  document.addEventListener('touchcancel', clearPress, { passive: true });
+  window.addEventListener('scroll', clearPress, { passive: true, capture: true });
+  /* place() may clamp the menu under the finger, so the release click can land
+     on an item. Swallow the first click after a long press whatever its
+     target, exactly once: the next tap is a normal tap. */
+  document.addEventListener('click', e => {
+    if (!pressSwallow) return;
+    pressSwallow = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+  if (touchMenuBtn) touchMenuBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (!menu.hidden) { closeAll(); return; }
+    const r = touchMenuBtn.getBoundingClientRect();
+    openMenuAt(r.left, r.bottom + 4, touchMenuBtn);
+  });
+
   document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', e => {
     e.stopPropagation();
     closeAddrHist();

@@ -680,11 +680,11 @@
   details.agent-notes[open] summary { margin-bottom: .8rem; }
   .win .body h2 + h3 { border-top: 0; padding-top: .4rem; }
   .lang[hidden] { display: none; }
-  .lang-switch { display: flex; gap: 2px; margin: 6px 0 10px; }
-  .lang-switch button { font: inherit; font-size: 12px; width: 44px; height: 44px; min-height: 44px; min-width: 44px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+  .lang-switch { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 10px; }
+  .lang-switch button { font: inherit; font-size: 12px; width: 54px; height: 36px; min-height: 36px; min-width: 54px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
   .lang-switch button[aria-pressed="true"] { color: var(--head); border-color: var(--prompt); }
   .lang-switch button:focus-visible { outline: 2px solid var(--prompt); outline-offset: 2px; }
-  .lang-switch button img { display: block; width: 30px; height: 20px; object-fit: contain; opacity: 1; background: #ffffff; border: 1px solid rgba(127,127,127,.6); border-radius: 3px; }
+  .lang-switch button img { display: block; width: 44px; height: 30px; object-fit: contain; opacity: 1; background: #ffffff; border: 1px solid rgba(127,127,127,.6); border-radius: 3px; }
   html[data-theme="xp"] .lang-switch button[aria-pressed="true"] { border-color: var(--prompt); }
   /* Touch fallback: the context menu needs a visible trigger where a long
      press is not discoverable. Hidden under a fine pointer, so the desktop
@@ -938,7 +938,7 @@
       <div class="rl">Senior Cloud Architect</div>
       <div class="rl">Rennes, France</div>
     </div>
-    <div class="lang-switch" role="group" aria-label="Language" data-en="Language" data-fr="Langue"><button type="button" data-lang="fr" aria-pressed="false" aria-label="French" title="French" data-en="French" data-fr="Français"><img src="img/flags/fr.svg" alt="" width="30" height="20" /></button><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English" data-en="English" data-fr="Anglais"><img src="img/flags/us.svg" alt="" width="30" height="20" /></button></div>
+    <div class="lang-switch" role="group" aria-label="Language" data-en="Language" data-fr="Langue"><button type="button" data-lang="fr" aria-pressed="false" aria-label="French" title="French" data-en="French" data-fr="Français"><img src="img/flags/fr.svg" alt="" width="44" height="30" /></button><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English" data-en="English" data-fr="Anglais"><img src="img/flags/us.svg" alt="" width="44" height="30" /></button></div>
     <button type="button" class="touch-menu" id="touch-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="xp-menu" data-en="Menu" data-fr="Menu">Menu</button>
     <nav aria-label="Sections" data-en="Sections" data-fr="Sections">
       <a href="#about-me" data-en="About me" data-fr="À propos">About me</a>
@@ -1497,7 +1497,7 @@ handshake_agent=machine-signal
   <button type="button" role="menuitem" class="xp-item" data-action="properties"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
 </div>
 <div class="xp-menu" id="xp-openwith-submenu" role="menu" aria-label="Open with" data-en="Open with" data-fr="Ouvrir avec" aria-hidden="true" hidden>
-  <button type="button" role="menuitem" class="xp-item" data-open-target="https://github.com/atostivint"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span>GitHub</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-open-target="https://github.com/atostivint/agent-profile"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span>GitHub Copilot</span></button>
   <button type="button" role="menuitem" class="xp-item" data-open-target="https://cv.alexandre.tostivint.bzh/resume.pdf"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span>Adobe Acrobat Reader</span></button>
 </div>
 <div class="xp-menu" id="xp-submenu" role="menu" aria-label="Theme" data-en="Theme" data-fr="Thème" aria-hidden="true" hidden>

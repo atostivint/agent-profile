@@ -4,7 +4,7 @@ Deux domaines. `session` est le `sessionID` rendu par l'outil subagent : le repa
 
 | domain | session | last item | files in play | status |
 |---|---|---|---|---|
-| content | ses_dd1bffc3effePsvoGAqVi6clO4 | FLAGS-3 + COPILOT-1 drapeaux 54x36 et GitHub Copilot | `index.html`, `tests.html` | done |
+| content | ses_dd1bffc3effePsvoGAqVi6clO4 | MOBILE-MODE-1 mode mobile + tiroir + XP 1 ligne | `index.html`, `tests.html` | done |
 | agent-docs | ses_dd66ab719ffe1KHvfwzWzlfS0I | DISCOVER-1 préparation des actions externes | `.orchestrator/discoverability-plan.md` | done |
 
 ## Historique des sessions

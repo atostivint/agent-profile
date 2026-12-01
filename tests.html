@@ -105,8 +105,9 @@
     const types = nodes.map(node => node && node['@type']);
     const has = type => types.indexOf(type) >= 0;
     const person = nodes.filter(node => node && node['@type'] === 'Person')[0] || null;
+    const faq = nodes.filter(node => node && node['@type'] === 'FAQPage')[0] || null;
     const ldOk = !!graph && graph['@context'] === 'https://schema.org' &&
-                 has('Person') && has('ProfilePage') && has('WebSite');
+                 has('Person') && has('ProfilePage') && has('WebSite') && has('FAQPage');
     const socialOk = meta('property', 'og:type') === 'profile' &&
                      meta('property', 'og:title') === title &&
                      meta('property', 'og:description') === description &&
@@ -150,19 +151,33 @@
     const missing = categories.concat(tokens).filter(x => knows.indexOf(x) < 0);
     const knowsOk = !missing.length && new Set(knows).size === knows.length;
     const credentialsOk = credentials.length === 6 && credentials.every(c => !!c.url && hrefs.has(c.url));
-    const alumniOk = alumni.length === 2;
+    const alumniOk = alumni.length === 2 &&
+                     alumni.every(a => /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(a.sameAs || ''));
     const ownsOk = owns.length === 9 && owns.every(o =>
       o['@type'] === 'SoftwareSourceCode' && !!o.name && !!o.url && hrefs.has(o.url));
     const sameAsOk = sameAs.length === identity.length && identity.every(u => sameAs.indexOf(u) >= 0);
     /* The graph date is the one the footer prints in each language layer:
        same string, so the markup cannot claim a fresher page than the page. */
     const page = nodes.filter(node => node && node['@type'] === 'ProfilePage')[0] || null;
+    const personImageOk = !!person && person.image === ogImageUrl;
+    const pagePrimaryImageOk = !!page && !!page.primaryImageOfPage &&
+                               page.primaryImageOfPage.url === ogImageUrl &&
+                               page.primaryImageOfPage.width === 1200 &&
+                               page.primaryImageOfPage.height === 630;
+    const faqItems = faq && Array.isArray(faq.mainEntity) ? faq.mainEntity : [];
+    const faqOk = faqItems.length === 4 && faqItems.every(q =>
+      q['@type'] === 'Question' && !!q.name && !badPunct.test(q.name) &&
+      q.acceptedAnswer && q.acceptedAnswer['@type'] === 'Answer' &&
+      !!q.acceptedAnswer.text && !badPunct.test(q.acceptedAnswer.text));
     const dateModified = page && typeof page.dateModified === 'string' ? page.dateModified : '';
     const footers = qa('#lang-en footer.page, #lang-fr footer.page');
     const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(dateModified) && footers.length === 2 &&
                    footers.every(f => f.textContent.indexOf(dateModified) >= 0);
     /* One label per language layer: check the one the visitor can actually see. */
     const layer = d().querySelector('#lang-' + w().document.documentElement.lang);
+    const semanticOk = !!layer &&
+                       layer.querySelectorAll('section[aria-labelledby]').length === 14 &&
+                       layer.querySelectorAll('article').length === 6;
     const stats = qa('a[href="stats.html"]');
     const statsLink = layer && layer.querySelector('footer a[href="stats.html"]');
     const statsOk = stats.length === 2 && !!statsLink && visible(statsLink) &&
@@ -176,8 +191,10 @@
     const iconOk = !!iconEl && iconHref === '/favicon.ico' && iconEl.getAttribute('sizes') === 'any';
     let iconServed = false;
     let robotsOk = false;
+    let llmsOk = false;
     let sitemapOk = false;
     let robotsDetail = 'not fetched';
+    let llmsDetail = 'not fetched';
     let sitemapDetail = 'not fetched';
     try {
       const iconRes = await fetch(new URL('/favicon.ico', w().location.href), { cache: 'no-store' });
@@ -187,9 +204,20 @@
       const robotsRes = await fetch(new URL('robots.txt', w().location.href), { cache: 'no-store' });
       const robotsText = robotsRes.status === 200 ? await robotsRes.text() : '';
       const hasSitemap = /^Sitemap:\s*https:\/\/alexandre\.tostivint\.bzh\/sitemap\.xml\s*$/m.test(robotsText);
-      robotsOk = robotsRes.status === 200 && hasSitemap;
-      robotsDetail = robotsRes.status + '/' + hasSitemap;
+      const hasAiBots = ['OAI-SearchBot', 'GPTBot', 'PerplexityBot', 'ClaudeBot']
+        .every(bot => robotsText.indexOf('User-agent: ' + bot) >= 0);
+      robotsOk = robotsRes.status === 200 && hasSitemap && hasAiBots;
+      robotsDetail = robotsRes.status + '/' + hasSitemap + '/' + hasAiBots;
     } catch (e) { robotsDetail = 'error'; }
+    try {
+      const llmsRes = await fetch(new URL('llms.txt', w().location.href), { cache: 'no-store' });
+      const llmsText = llmsRes.status === 200 ? await llmsRes.text() : '';
+      llmsOk = llmsRes.status === 200 &&
+               llmsText.indexOf('https://alexandre.tostivint.bzh/index.md') >= 0 &&
+               llmsText.indexOf('https://cv.alexandre.tostivint.bzh/resume.pdf') >= 0 &&
+               !badPunct.test(llmsText);
+      llmsDetail = llmsRes.status + '/' + llmsOk;
+    } catch (e) { llmsDetail = 'error'; }
     try {
       const sitemapRes = await fetch(new URL('sitemap.xml', w().location.href), { cache: 'no-store' });
       const sitemapText = sitemapRes.status === 200 ? await sitemapRes.text() : '';
@@ -197,12 +225,12 @@
       const expected = ['https://alexandre.tostivint.bzh/',
                         'https://alexandre.tostivint.bzh/index.md',
                         'https://alexandre.tostivint.bzh/stats.html'];
-      /* Each date follows its own page: the homepage changed with the icon
-         link today, index.md follows its last content commit b0d9091, and
+      /* Each date follows its own page: the homepage changed with the GEO
+         enrichment today, index.md follows its last content commit b0d9091, and
          stats.html follows the 2026-12-01 figures snapshot. One shared date
          would claim a content change that did not happen. */
       const lastmods = (sitemapText.match(/<lastmod>[^<]+<\/lastmod>/g) || []).map(x => x.slice(9, -10));
-      const expectedLastmods = ['2026-11-30', '2026-11-28', '2026-12-01'];
+      const expectedLastmods = ['2026-12-01', '2026-11-28', '2026-12-01'];
       sitemapOk = sitemapRes.status === 200 && /<urlset[\s>]/.test(sitemapText) &&
                   locs.length === expected.length && expected.every((u, i) => locs[i] === u) &&
                   lastmods.length === expectedLastmods.length &&
@@ -234,11 +262,14 @@
       ogImageDetail = ogRes.status + '/' + ogImg.naturalWidth + 'x' + ogImg.naturalHeight;
     } catch (e) { ogImageDetail = 'error'; }
     return { ok: ldOk && socialOk && ogImageMetaOk && ogImageServed &&
+                 personImageOk && pagePrimaryImageOk && faqOk && semanticOk &&
                  profileOk && knowsOk && credentialsOk && alumniOk &&
                  ownsOk && sameAsOk && dateOk && statsOk &&
-                 iconOk && iconServed && robotsOk && sitemapOk,
+                 iconOk && iconServed && robotsOk && llmsOk && sitemapOk,
              detail: 'ld=' + ldOk + ' [' + types.join(',') + '], og/twitter=' + socialOk +
                      ', ogImage=' + ogImageMetaOk + '/' + ogImageServed + ' (' + ogImageDetail + ')' +
+                     ', jsonImg=' + personImageOk + '/' + pagePrimaryImageOk +
+                     ', faq=' + faqItems.length + '/' + faqOk + ', semantic=' + semanticOk +
                      ', profile=' + profileOk + ', knows=' + knows.length + '/' + knowsOk +
                      (missing.length ? ' missing:' + missing.join('|') : '') +
                      ', creds=' + credentials.length + '/' + credentialsOk +
@@ -249,6 +280,7 @@
                      ', stats=' + statsOk + ' (' + stats.length + ')' +
                      ', icon=' + iconOk + '/' + iconServed + ' (' + iconHref + ')' +
                      ', robots=' + robotsOk + ' (' + robotsDetail + ')' +
+                     ', llms=' + llmsOk + ' (' + llmsDetail + ')' +
                      ', sitemap=' + sitemapOk + ' (' + sitemapDetail + ')' };
   };
 

@@ -199,10 +199,10 @@
                         'https://alexandre.tostivint.bzh/stats.html'];
       /* Each date follows its own page: the homepage changed with the icon
          link today, index.md follows its last content commit b0d9091, and
-         stats.html was last changed in 94277ca. One shared date would claim
-         a content change that did not happen. */
+         stats.html follows the 2026-12-01 figures snapshot. One shared date
+         would claim a content change that did not happen. */
       const lastmods = (sitemapText.match(/<lastmod>[^<]+<\/lastmod>/g) || []).map(x => x.slice(9, -10));
-      const expectedLastmods = ['2026-11-30', '2026-11-28', '2026-11-29'];
+      const expectedLastmods = ['2026-11-30', '2026-11-28', '2026-12-01'];
       sitemapOk = sitemapRes.status === 200 && /<urlset[\s>]/.test(sitemapText) &&
                   locs.length === expected.length && expected.every((u, i) => locs[i] === u) &&
                   lastmods.length === expectedLastmods.length &&

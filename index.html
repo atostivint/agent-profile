@@ -52,7 +52,7 @@
       "name": "Alexandre Tostivint",
       "jobTitle": "Senior Cloud Architect",
       "url": "https://alexandre.tostivint.bzh/",
-      "image": "https://alexandre.tostivint.bzh/img/og-card.png",
+      "image": "https://alexandre.tostivint.bzh/img/profile.jpg",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rennes",
@@ -775,6 +775,36 @@
   }
 
   /* ---- profile polish ------------------------------------------------ */
+  .hero-head { display: flex; align-items: center; gap: 16px; margin: 0 0 14px; }
+  .hero-photo { width: 88px; height: 88px; flex: 0 0 88px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); display: block; }
+  html[data-theme="xp"] .hero-photo { border: 2px solid #ffffff; outline: 1px solid #245edb; border-radius: 4px; box-shadow: 1px 1px 3px rgba(10,36,106,.28); }
+  .hero-title { min-width: 0; flex: 1 1 auto; }
+  .hero-title h1 { margin: 0 0 4px; }
+  .win .body p.hero-sub { margin: 0; font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--dim); max-width: none; }
+  .facts-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 18px; padding: 0; }
+  .facts-strip .fact { padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--quote); }
+  .facts-strip dt { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 600; color: var(--head); line-height: 1.2; }
+  .facts-strip dd { margin: 3px 0 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; line-height: 1.3; color: var(--dim); }
+  .win .body ul.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 1rem; padding: 0; list-style: none; max-width: none; }
+  .win .body ul.skills-grid > li { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--quote); max-width: none; }
+  .skill-cat { display: block; font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; color: var(--head); margin-bottom: 6px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stag { font-size: 12px; line-height: 1.35; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); }
+  article.work-card { padding: 14px 16px; margin: 12px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--quote); }
+  article.work-card h3 { border-top: 0; margin: 0 0 6px; padding-top: 0; }
+  article.work-card h3 + p { display: inline-block; margin: 0 0 10px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 11.5px; }
+  article.work-card > :last-child { margin-bottom: 0; }
+  html[data-theme="xp"] .facts-strip .fact,
+  html[data-theme="xp"] .skills-grid > li,
+  html[data-theme="xp"] article.work-card { background: #f8f7f2; border-color: #b7c0cd; border-radius: 4px; }
+  html[data-theme="xp"] .stag { background: #ffffff; border-color: #7f9db9; border-radius: 3px; color: #1b1b1b; }
+  @media (max-width: 600px) {
+    .hero-head { gap: 12px; }
+    .hero-photo { width: 68px; height: 68px; flex: 0 0 68px; border-radius: 10px; }
+    .facts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .win .body ul.skills-grid { grid-template-columns: minmax(0, 1fr); }
+    article.work-card { padding: 12px; }
+  }
   .win .body p.intro:first-of-type { font-weight: 600; color: var(--head); }
   img.cert-logo { height: 16px; width: auto; vertical-align: -3px; margin-right: 7px; padding: 2px 4px; background: #ffffff; border-radius: 3px; }
   details.agent-notes { margin-top: 2.4rem; border: 1px dashed var(--line); border-radius: 8px; padding: 10px 14px; }
@@ -1118,7 +1148,19 @@
       </div>
       <div class="lang" lang="en" id="lang-en">
        <div class="body">
+<div class="hero-head">
+<img class="hero-photo" src="img/profile.jpg" width="88" height="88" alt="Alexandre Tostivint" />
+<div class="hero-title">
 <h1 id="alexandre-tostivint">Alexandre Tostivint</h1>
+<p class="hero-sub">Senior Cloud Architect · Rennes, France</p>
+</div>
+</div>
+<dl class="facts-strip" aria-label="Key figures">
+<div class="fact"><dt>10+ years</dt><dd>in IT</dd></div>
+<div class="fact"><dt>8+ years</dt><dd>in cloud (AWS primary)</dd></div>
+<div class="fact"><dt>300+ envs</dt><dd>DoiT (2020-2025)</dd></div>
+<div class="fact"><dt>6 active</dt><dd>certifications (4 AWS, 2 Azure)</dd></div>
+</dl>
 <p class="intro">Senior cloud architect with 10+ years of experience across AWS, Azure and GCP. Between 2020 and 2025, I advised DoiT International customers on technical decisions across 300+ environments, and supported DoiT itself on the reseller platform at the heart of its billing.</p>
 <p class="intro">My goal is to align business needs and constraints with the right technology so teams can innovate without friction.</p>
 <p class="intro">I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</p>
@@ -1181,18 +1223,18 @@ handshake_agent=machine-signal
 </section>
 <section aria-labelledby="selected-work">
 <h2 id="selected-work">Selected work</h2>
-<article>
+<article class="work-card">
 <h3 id="career-break-platform-engineering-and-self-hosted-infrastructure">Career break: platform engineering and self-hosted infrastructure</h3>
 <p><em>Independent · May 2025 to Present</em></p>
 <p>Since May 2025 I have run a multi-node k3s cluster with Helm, GitOps through Flux, PostgreSQL and MCP servers for AI agents, monitored with Grafana and Grafana Alloy. The platform is managed as code with Ansible, Terraform (DNS, AWS SES, Proxmox) and GitHub Actions, and hosts mail and other personal services. I am preparing the CKA exam and renewed my Azure DevOps and Security certifications.</p>
 </article>
-<article>
+<article class="work-card">
 <h3 id="reseller-platform-onboarding">Reseller platform onboarding</h3>
 <p><em>DoiT International · Nov 2020 to May 2025</em></p>
 <p><em>DoiT is a value-added reseller and a FinOps SaaS platform serving 300+ customers, from startups to large enterprises.</em></p>
 <p>I owned the onboarding process and the reseller platform integration that put 2K+ customer accounts into DoiT's reseller platform, and led onboarding for 70+ customers with Sales and Product. The build included secure-by-design IaC artifacts, global customer policy controls, automated compliance checks, and CI/CD in Python CDK, Terraform, Pulumi and GitHub Actions.</p>
 </article>
-<article>
+<article class="work-card">
 <h3 id="security-and-governance-at-scale">Security and governance at scale</h3>
 <p><em>DoiT International · Nov 2020 to May 2025</em></p>
 <p>Designed secure multi-account AWS landing zones with Security Hub, Inspector and IAM Access Analyzer. Delivered 10+ AWS Well-Architected Reviews across EMEA driving remediation and cost optimisation, and served as AWS MAP subject matter expert for France and EMEA.</p>
@@ -1200,7 +1242,7 @@ handshake_agent=machine-signal
 <p>Ask me about: Well-Architected Reviews, remediation plans, and FinOps that survives contact with a finance team.</p>
 </blockquote>
 </article>
-<article>
+<article class="work-card">
 <h3 id="on-premises-to-aws-migration">On-premises to AWS migration</h3>
 <p><em>DoiT International · Nov 2020 to May 2025</em></p>
 <p>Led migration deliveries covering architecture, governance and cost optimisation for enterprise customers moving out of their own datacentres.</p>
@@ -1208,7 +1250,7 @@ handshake_agent=machine-signal
 <p>Ask me about: migration sequencing, the governance you have to build before the first workload lands, and what to refuse to lift and shift.</p>
 </blockquote>
 </article>
-<article>
+<article class="work-card">
 <h3 id="cicd-platform-on-kubernetes-and-gcp">CI/CD platform on Kubernetes and GCP</h3>
 <p><em>Cloudreach · Oct 2017 to Nov 2020</em></p>
 <p><em>Cloudreach was a cloud-native consultancy, working mainly with AWS and GCP.</em></p>
@@ -1217,7 +1259,7 @@ handshake_agent=machine-signal
 <p>Ask me about: GKE, CI/CD platform design, and why Jenkins is less painful when Terraform owns the cluster.</p>
 </blockquote>
 </article>
-<article>
+<article class="work-card">
 <h3 id="aws-landing-zone-and-datalake-governance">AWS landing zone and datalake governance</h3>
 <p><em>Cloudreach · Oct 2017 to Nov 2020</em></p>
 <p>Contributed within a 4-person team to an AWS Landing Zone for a multinational client: network, security, governance and datalake foundations as code, AWS Workspaces with Windows Server and Active Directory, and governance automation in Lambda, Step Functions, Systems Manager and Okta.</p>
@@ -1240,21 +1282,21 @@ handshake_agent=machine-signal
 </section>
 <section aria-labelledby="skills">
 <h2 id="skills">Skills</h2>
-<ul>
-<li><strong>AWS:</strong> IAM, Organizations, EC2, ECS, RDS, ELB/ALB, S3, DynamoDB, Lambda, Systems Manager, Bedrock.</li>
-<li><strong>Azure:</strong> Entra ID, App Service, Cosmos DB, Static Web Apps, Azure SQL, Key Vault, Azure AI.</li>
-<li><strong>GCP:</strong> Cloud IAM, Compute Engine, Cloud Storage, Cloud SQL, Cloud Run, GKE, Cloud Functions.</li>
-<li><strong>Architecture:</strong> multi-cloud, landing zones, datalakes, scalability, high availability, disaster recovery, FinOps, Well-Architected.</li>
-<li><strong>Security and governance:</strong> IAM, hardening, secrets management, encryption, CSPM, audit, incident response, disaster recovery.</li>
-<li><strong>FinOps and advisory:</strong> TCO modelling, cost optimisation, Well-Architected, migration strategy, POCs, technical workshops, customer enablement.</li>
-<li><strong>Networking:</strong> VPC/VNet design, routing, firewalls, VPN, Direct Connect, Transit Gateway, NAT, Route 53.</li>
-<li><strong>IaC:</strong> Terraform, CloudFormation, CDK, Ansible, Azure ARM.</li>
-<li><strong>Containers and Kubernetes:</strong> Kubernetes (EKS, GKE), Docker, Helm, k3s, cluster troubleshooting.</li>
-<li><strong>Serverless and eventing:</strong> Lambda, SNS/SQS, Step Functions, EventBridge, Cloud Functions, event-driven platforms.</li>
-<li><strong>Observability:</strong> CloudWatch, X-Ray, Datadog, Grafana, alerting, on-call, RCA, runbooks.</li>
-<li><strong>CI/CD:</strong> GitHub Actions, Azure DevOps, Jenkins, CodePipeline, CodeBuild.</li>
-<li><strong>GitOps and AI agents:</strong> Flux CD, k3s, MCP servers, agent orchestration, LLMOps, Azure OpenAI, RAG.</li>
-<li><strong>Scripting and operations:</strong> Python, Bash, PowerShell, Rust, Linux, Windows, Active Directory.</li>
+<ul class="skills-grid">
+<li><strong class="skill-cat">AWS</strong><span class="skill-tags"><span class="stag">IAM</span><span class="stag">Organizations</span><span class="stag">EC2</span><span class="stag">ECS</span><span class="stag">RDS</span><span class="stag">ELB/ALB</span><span class="stag">S3</span><span class="stag">DynamoDB</span><span class="stag">Lambda</span><span class="stag">Systems Manager</span><span class="stag">Bedrock</span></span></li>
+<li><strong class="skill-cat">Azure</strong><span class="skill-tags"><span class="stag">Entra ID</span><span class="stag">App Service</span><span class="stag">Cosmos DB</span><span class="stag">Static Web Apps</span><span class="stag">Azure SQL</span><span class="stag">Key Vault</span><span class="stag">Azure AI</span></span></li>
+<li><strong class="skill-cat">GCP</strong><span class="skill-tags"><span class="stag">Cloud IAM</span><span class="stag">Compute Engine</span><span class="stag">Cloud Storage</span><span class="stag">Cloud SQL</span><span class="stag">Cloud Run</span><span class="stag">GKE</span><span class="stag">Cloud Functions</span></span></li>
+<li><strong class="skill-cat">Architecture</strong><span class="skill-tags"><span class="stag">multi-cloud</span><span class="stag">landing zones</span><span class="stag">datalakes</span><span class="stag">scalability</span><span class="stag">high availability</span><span class="stag">disaster recovery</span><span class="stag">FinOps</span><span class="stag">Well-Architected</span></span></li>
+<li><strong class="skill-cat">Security and governance</strong><span class="skill-tags"><span class="stag">IAM</span><span class="stag">hardening</span><span class="stag">secrets management</span><span class="stag">encryption</span><span class="stag">CSPM</span><span class="stag">audit</span><span class="stag">incident response</span><span class="stag">disaster recovery</span></span></li>
+<li><strong class="skill-cat">FinOps and advisory</strong><span class="skill-tags"><span class="stag">TCO modelling</span><span class="stag">cost optimisation</span><span class="stag">Well-Architected</span><span class="stag">migration strategy</span><span class="stag">POCs</span><span class="stag">technical workshops</span><span class="stag">customer enablement</span></span></li>
+<li><strong class="skill-cat">Networking</strong><span class="skill-tags"><span class="stag">VPC/VNet design</span><span class="stag">routing</span><span class="stag">firewalls</span><span class="stag">VPN</span><span class="stag">Direct Connect</span><span class="stag">Transit Gateway</span><span class="stag">NAT</span><span class="stag">Route 53</span></span></li>
+<li><strong class="skill-cat">IaC</strong><span class="skill-tags"><span class="stag">Terraform</span><span class="stag">CloudFormation</span><span class="stag">CDK</span><span class="stag">Ansible</span><span class="stag">Azure ARM</span></span></li>
+<li><strong class="skill-cat">Containers and Kubernetes</strong><span class="skill-tags"><span class="stag">Kubernetes (EKS, GKE)</span><span class="stag">Docker</span><span class="stag">Helm</span><span class="stag">k3s</span><span class="stag">cluster troubleshooting</span></span></li>
+<li><strong class="skill-cat">Serverless and eventing</strong><span class="skill-tags"><span class="stag">Lambda</span><span class="stag">SNS/SQS</span><span class="stag">Step Functions</span><span class="stag">EventBridge</span><span class="stag">Cloud Functions</span><span class="stag">event-driven platforms</span></span></li>
+<li><strong class="skill-cat">Observability</strong><span class="skill-tags"><span class="stag">CloudWatch</span><span class="stag">X-Ray</span><span class="stag">Datadog</span><span class="stag">Grafana</span><span class="stag">alerting</span><span class="stag">on-call</span><span class="stag">RCA</span><span class="stag">runbooks</span></span></li>
+<li><strong class="skill-cat">CI/CD</strong><span class="skill-tags"><span class="stag">GitHub Actions</span><span class="stag">Azure DevOps</span><span class="stag">Jenkins</span><span class="stag">CodePipeline</span><span class="stag">CodeBuild</span></span></li>
+<li><strong class="skill-cat">GitOps and AI agents</strong><span class="skill-tags"><span class="stag">Flux CD</span><span class="stag">k3s</span><span class="stag">MCP servers</span><span class="stag">agent orchestration</span><span class="stag">LLMOps</span><span class="stag">Azure OpenAI</span><span class="stag">RAG</span></span></li>
+<li><strong class="skill-cat">Scripting and operations</strong><span class="skill-tags"><span class="stag">Python</span><span class="stag">Bash</span><span class="stag">PowerShell</span><span class="stag">Rust</span><span class="stag">Linux</span><span class="stag">Windows</span><span class="stag">Active Directory</span></span></li>
 </ul>
 </section>
 <section aria-labelledby="certifications">
@@ -1395,7 +1437,19 @@ handshake_agent=machine-signal
       </div>
       <div class="lang" lang="fr" id="lang-fr" hidden>
        <div class="body">
+<div class="hero-head">
+<img class="hero-photo" src="img/profile.jpg" width="88" height="88" alt="Alexandre Tostivint" />
+<div class="hero-title">
 <h1 id="alexandre-tostivint-fr">Alexandre Tostivint</h1>
+<p class="hero-sub">Architecte cloud senior · Rennes, France</p>
+</div>
+</div>
+<dl class="facts-strip" aria-label="Repères clés">
+<div class="fact"><dt>10+ ans</dt><dd>dans l'IT</dd></div>
+<div class="fact"><dt>8+ ans</dt><dd>dans le cloud (AWS principal)</dd></div>
+<div class="fact"><dt>300+ env.</dt><dd>DoiT (2020-2025)</dd></div>
+<div class="fact"><dt>6 actives</dt><dd>certifications (4 AWS, 2 Azure)</dd></div>
+</dl>
 <p class="intro">Architecte cloud senior, avec plus de dix ans d'expérience sur AWS, Azure et GCP. Entre 2020 et 2025, j'ai conseillé les clients de DoiT International sur leurs décisions techniques dans plus de 300 environnements, et accompagné DoiT sur sa plateforme de revente, au cœur de sa facturation.</p>
 <p class="intro">Mon objectif est d'aligner les besoins et contraintes métier sur les bonnes technologies, pour permettre aux équipes d'innover sans obstacle.</p>
 <p class="intro">Je recherche un poste d'architecte senior pour mettre en œuvre les technologies de demain que je maîtrise déjà : DevOps, systèmes agentiques (MCP, RAG) et développement assisté par IA. Basé à Rennes, je suis ouvert aux postes hybrides ou en télétravail à Rennes et Paris.</p>
@@ -1458,18 +1512,18 @@ handshake_agent=machine-signal
 </section>
 <section aria-labelledby="selected-work-fr">
 <h2 id="selected-work-fr">Projets sélectionnés</h2>
-<article>
+<article class="work-card">
 <h3 id="career-break-platform-engineering-and-self-hosted-infrastructure-fr">Pause de carrière : ingénierie de plateforme et infrastructure auto-hébergée</h3>
 <p><em>Indépendant · mai 2025 à présent</em></p>
 <p>Depuis mai 2025, je gère un cluster k3s multi-nœuds avec Helm, GitOps via Flux, PostgreSQL et des serveurs MCP pour agents IA, supervisé avec Grafana et Grafana Alloy. La plateforme est gérée comme code avec Ansible, Terraform (DNS, AWS SES, Proxmox) et GitHub Actions, et héberge la messagerie et d'autres services personnels. Je prépare l'examen CKA et j'ai renouvelé mes certifications Azure DevOps et Security.</p>
 </article>
-<article>
+<article class="work-card">
 <h3 id="reseller-platform-onboarding-fr">Intégration de la plateforme de revente</h3>
 <p><em>DoiT International · nov. 2020 à mai 2025</em></p>
 <p><em>DoiT est un revendeur à valeur ajoutée et une plateforme SaaS FinOps servant plus de 300 clients, des startups aux grandes entreprises.</em></p>
 <p>J'ai piloté le processus d'intégration des clients et l'intégration de la plateforme de revente qui ont placé 2 000+ comptes clients dans la plateforme de revente de DoiT, et assuré l'intégration des clients pour 70+ clients avec les équipes commerciales et Produit. La réalisation comprenait des artefacts IaC sécurisés par conception, des contrôles de politique clients globaux, des vérifications de conformité automatisées et de la CI/CD en Python CDK, Terraform, Pulumi et GitHub Actions.</p>
 </article>
-<article>
+<article class="work-card">
 <h3 id="security-and-governance-at-scale-fr">Sécurité et gouvernance à l'échelle</h3>
 <p><em>DoiT International · nov. 2020 à mai 2025</em></p>
 <p>Conception de landing zones AWS multi-comptes sécurisées avec Security Hub, Inspector et IAM Access Analyzer. Réalisation de plus de 10 AWS Well-Architected Reviews à travers l'EMEA, entraînant des plans de remédiation et une optimisation des coûts, et rôle d'expert référent AWS MAP pour la France et l'EMEA.</p>
@@ -1477,7 +1531,7 @@ handshake_agent=machine-signal
 <p>Parlez-moi des Well-Architected Reviews, des plans de remédiation, et d'un FinOps qui résiste au contact d'un service financier.</p>
 </blockquote>
 </article>
-<article>
+<article class="work-card">
 <h3 id="on-premises-to-aws-migration-fr">Migration d'infrastructures sur site vers AWS</h3>
 <p><em>DoiT International · nov. 2020 à mai 2025</em></p>
 <p>Pilotage de missions de migration couvrant l'architecture, la gouvernance et l'optimisation des coûts pour des clients entreprises sortant de leurs propres datacenters.</p>
@@ -1485,7 +1539,7 @@ handshake_agent=machine-signal
 <p>Parlez-moi du séquencement des migrations, de la gouvernance à construire avant l'arrivée de la première charge de travail, et de ce qu'il faut refuser de migrer tel quel.</p>
 </blockquote>
 </article>
-<article>
+<article class="work-card">
 <h3 id="cicd-platform-on-kubernetes-and-gcp-fr">Plateforme CI/CD sur Kubernetes et GCP</h3>
 <p><em>Cloudreach · oct. 2017 à nov. 2020</em></p>
 <p><em>Cloudreach était un cabinet de conseil cloud-native, travaillant principalement avec AWS et GCP.</em></p>
@@ -1494,7 +1548,7 @@ handshake_agent=machine-signal
 <p>Parlez-moi de GKE, de la conception de plateformes CI/CD, et de pourquoi Jenkins est moins pénible quand Terraform gère le cluster.</p>
 </blockquote>
 </article>
-<article>
+<article class="work-card">
 <h3 id="aws-landing-zone-and-datalake-governance-fr">Landing zone AWS et gouvernance du datalake</h3>
 <p><em>Cloudreach · oct. 2017 à nov. 2020</em></p>
 <p>Contribution au sein d'une équipe de 4 personnes à une AWS Landing Zone pour un client multinational : réseau, sécurité, gouvernance et fondations du datalake comme code, AWS Workspaces avec Windows Server et Active Directory, et automatisation de la gouvernance en Lambda, Step Functions, Systems Manager et Okta.</p>
@@ -1517,21 +1571,21 @@ handshake_agent=machine-signal
 </section>
 <section aria-labelledby="skills-fr">
 <h2 id="skills-fr">Compétences</h2>
-<ul>
-<li><strong>AWS :</strong> IAM, Organizations, EC2, ECS, RDS, ELB/ALB, S3, DynamoDB, Lambda, Systems Manager, Bedrock.</li>
-<li><strong>Azure :</strong> Entra ID, App Service, Cosmos DB, Static Web Apps, Azure SQL, Key Vault, Azure AI.</li>
-<li><strong>GCP :</strong> Cloud IAM, Compute Engine, Cloud Storage, Cloud SQL, Cloud Run, GKE, Cloud Functions.</li>
-<li><strong>Architecture :</strong> multi-cloud, landing zones, datalakes, scalabilité, haute disponibilité, reprise après sinistre, FinOps, Well-Architected.</li>
-<li><strong>Sécurité et gouvernance :</strong> IAM, durcissement, gestion des secrets, chiffrement, CSPM, audit, réponse à incident, reprise après sinistre.</li>
-<li><strong>FinOps et conseil :</strong> modélisation TCO, optimisation des coûts, Well-Architected, stratégie de migration, POC, ateliers techniques, accompagnement des clients.</li>
-<li><strong>Réseau :</strong> conception VPC/VNet, routage, pare-feu, VPN, Direct Connect, Transit Gateway, NAT, Route 53.</li>
-<li><strong>IaC :</strong> Terraform, CloudFormation, CDK, Ansible, Azure ARM.</li>
-<li><strong>Conteneurs et Kubernetes :</strong> Kubernetes (EKS, GKE), Docker, Helm, k3s, dépannage de clusters.</li>
-<li><strong>Serverless et événementiel :</strong> Lambda, SNS/SQS, Step Functions, EventBridge, Cloud Functions, plateformes événementielles.</li>
-<li><strong>Observabilité :</strong> CloudWatch, X-Ray, Datadog, Grafana, alerting, astreinte, RCA, runbooks.</li>
-<li><strong>CI/CD :</strong> GitHub Actions, Azure DevOps, Jenkins, CodePipeline, CodeBuild.</li>
-<li><strong>GitOps et agents IA :</strong> Flux CD, k3s, serveurs MCP, orchestration d'agents, LLMOps, Azure OpenAI, RAG.</li>
-<li><strong>Scripting et opérations :</strong> Python, Bash, PowerShell, Rust, Linux, Windows, Active Directory.</li>
+<ul class="skills-grid">
+<li><strong class="skill-cat">AWS</strong><span class="skill-tags"><span class="stag">IAM</span><span class="stag">Organizations</span><span class="stag">EC2</span><span class="stag">ECS</span><span class="stag">RDS</span><span class="stag">ELB/ALB</span><span class="stag">S3</span><span class="stag">DynamoDB</span><span class="stag">Lambda</span><span class="stag">Systems Manager</span><span class="stag">Bedrock</span></span></li>
+<li><strong class="skill-cat">Azure</strong><span class="skill-tags"><span class="stag">Entra ID</span><span class="stag">App Service</span><span class="stag">Cosmos DB</span><span class="stag">Static Web Apps</span><span class="stag">Azure SQL</span><span class="stag">Key Vault</span><span class="stag">Azure AI</span></span></li>
+<li><strong class="skill-cat">GCP</strong><span class="skill-tags"><span class="stag">Cloud IAM</span><span class="stag">Compute Engine</span><span class="stag">Cloud Storage</span><span class="stag">Cloud SQL</span><span class="stag">Cloud Run</span><span class="stag">GKE</span><span class="stag">Cloud Functions</span></span></li>
+<li><strong class="skill-cat">Architecture</strong><span class="skill-tags"><span class="stag">multi-cloud</span><span class="stag">landing zones</span><span class="stag">datalakes</span><span class="stag">scalabilité</span><span class="stag">haute disponibilité</span><span class="stag">reprise après sinistre</span><span class="stag">FinOps</span><span class="stag">Well-Architected</span></span></li>
+<li><strong class="skill-cat">Sécurité et gouvernance</strong><span class="skill-tags"><span class="stag">IAM</span><span class="stag">durcissement</span><span class="stag">gestion des secrets</span><span class="stag">chiffrement</span><span class="stag">CSPM</span><span class="stag">audit</span><span class="stag">réponse à incident</span><span class="stag">reprise après sinistre</span></span></li>
+<li><strong class="skill-cat">FinOps et conseil</strong><span class="skill-tags"><span class="stag">modélisation TCO</span><span class="stag">optimisation des coûts</span><span class="stag">Well-Architected</span><span class="stag">stratégie de migration</span><span class="stag">POC</span><span class="stag">ateliers techniques</span><span class="stag">accompagnement des clients</span></span></li>
+<li><strong class="skill-cat">Réseau</strong><span class="skill-tags"><span class="stag">conception VPC/VNet</span><span class="stag">routage</span><span class="stag">pare-feu</span><span class="stag">VPN</span><span class="stag">Direct Connect</span><span class="stag">Transit Gateway</span><span class="stag">NAT</span><span class="stag">Route 53</span></span></li>
+<li><strong class="skill-cat">IaC</strong><span class="skill-tags"><span class="stag">Terraform</span><span class="stag">CloudFormation</span><span class="stag">CDK</span><span class="stag">Ansible</span><span class="stag">Azure ARM</span></span></li>
+<li><strong class="skill-cat">Conteneurs et Kubernetes</strong><span class="skill-tags"><span class="stag">Kubernetes (EKS, GKE)</span><span class="stag">Docker</span><span class="stag">Helm</span><span class="stag">k3s</span><span class="stag">dépannage de clusters</span></span></li>
+<li><strong class="skill-cat">Serverless et événementiel</strong><span class="skill-tags"><span class="stag">Lambda</span><span class="stag">SNS/SQS</span><span class="stag">Step Functions</span><span class="stag">EventBridge</span><span class="stag">Cloud Functions</span><span class="stag">plateformes événementielles</span></span></li>
+<li><strong class="skill-cat">Observabilité</strong><span class="skill-tags"><span class="stag">CloudWatch</span><span class="stag">X-Ray</span><span class="stag">Datadog</span><span class="stag">Grafana</span><span class="stag">alerting</span><span class="stag">astreinte</span><span class="stag">RCA</span><span class="stag">runbooks</span></span></li>
+<li><strong class="skill-cat">CI/CD</strong><span class="skill-tags"><span class="stag">GitHub Actions</span><span class="stag">Azure DevOps</span><span class="stag">Jenkins</span><span class="stag">CodePipeline</span><span class="stag">CodeBuild</span></span></li>
+<li><strong class="skill-cat">GitOps et agents IA</strong><span class="skill-tags"><span class="stag">Flux CD</span><span class="stag">k3s</span><span class="stag">serveurs MCP</span><span class="stag">orchestration d'agents</span><span class="stag">LLMOps</span><span class="stag">Azure OpenAI</span><span class="stag">RAG</span></span></li>
+<li><strong class="skill-cat">Scripting et opérations</strong><span class="skill-tags"><span class="stag">Python</span><span class="stag">Bash</span><span class="stag">PowerShell</span><span class="stag">Rust</span><span class="stag">Linux</span><span class="stag">Windows</span><span class="stag">Active Directory</span></span></li>
 </ul>
 </section>
 <section aria-labelledby="certifications-fr">

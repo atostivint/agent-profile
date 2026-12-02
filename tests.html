@@ -159,7 +159,8 @@
     /* The graph date is the one the footer prints in each language layer:
        same string, so the markup cannot claim a fresher page than the page. */
     const page = nodes.filter(node => node && node['@type'] === 'ProfilePage')[0] || null;
-    const personImageOk = !!person && person.image === ogImageUrl;
+    const personImageUrl = 'https://alexandre.tostivint.bzh/img/profile.jpg';
+    const personImageOk = !!person && person.image === personImageUrl;
     const pagePrimaryImageOk = !!page && !!page.primaryImageOfPage &&
                                page.primaryImageOfPage.url === ogImageUrl &&
                                page.primaryImageOfPage.width === 1200 &&
@@ -178,6 +179,19 @@
     const semanticOk = !!layer &&
                        layer.querySelectorAll('section[aria-labelledby]').length === 14 &&
                        layer.querySelectorAll('article').length === 6;
+    const readabilityOk = !!layer &&
+                          layer.querySelectorAll('.facts-strip .fact').length === 4 &&
+                          layer.querySelectorAll('ul.skills-grid > li').length === 14 &&
+                          layer.querySelectorAll('article.work-card').length === 6;
+    const heroPhoto = layer && layer.querySelector('.hero-photo');
+    let heroPhotoOk = false;
+    if (heroPhoto && visible(heroPhoto)) {
+      const pu = new URL(heroPhoto.src, w().location.href);
+      for (let i = 0; i < 10 && (!heroPhoto.complete || !heroPhoto.naturalWidth); i++) await sleep(50);
+      heroPhotoOk = pu.origin === w().location.origin &&
+                    pu.pathname.endsWith('/img/profile.jpg') &&
+                    heroPhoto.naturalWidth === 256 && heroPhoto.naturalHeight === 256;
+    }
     const stats = qa('a[href="stats.html"]');
     const statsLink = layer && layer.querySelector('footer a[href="stats.html"]');
     const statsOk = stats.length === 2 && !!statsLink && visible(statsLink) &&
@@ -230,7 +244,7 @@
          stats.html follows the 2026-12-01 figures snapshot. One shared date
          would claim a content change that did not happen. */
       const lastmods = (sitemapText.match(/<lastmod>[^<]+<\/lastmod>/g) || []).map(x => x.slice(9, -10));
-      const expectedLastmods = ['2026-12-01', '2026-11-28', '2026-12-01'];
+      const expectedLastmods = ['2026-12-02', '2026-11-28', '2026-12-01'];
       sitemapOk = sitemapRes.status === 200 && /<urlset[\s>]/.test(sitemapText) &&
                   locs.length === expected.length && expected.every((u, i) => locs[i] === u) &&
                   lastmods.length === expectedLastmods.length &&
@@ -263,6 +277,7 @@
     } catch (e) { ogImageDetail = 'error'; }
     return { ok: ldOk && socialOk && ogImageMetaOk && ogImageServed &&
                  personImageOk && pagePrimaryImageOk && faqOk && semanticOk &&
+                 readabilityOk && heroPhotoOk &&
                  profileOk && knowsOk && credentialsOk && alumniOk &&
                  ownsOk && sameAsOk && dateOk && statsOk &&
                  iconOk && iconServed && robotsOk && llmsOk && sitemapOk,
@@ -270,6 +285,7 @@
                      ', ogImage=' + ogImageMetaOk + '/' + ogImageServed + ' (' + ogImageDetail + ')' +
                      ', jsonImg=' + personImageOk + '/' + pagePrimaryImageOk +
                      ', faq=' + faqItems.length + '/' + faqOk + ', semantic=' + semanticOk +
+                     ', read=' + readabilityOk + '/' + heroPhotoOk +
                      ', profile=' + profileOk + ', knows=' + knows.length + '/' + knowsOk +
                      (missing.length ? ' missing:' + missing.join('|') : '') +
                      ', creds=' + credentials.length + '/' + credentialsOk +

@@ -180,9 +180,9 @@
                        layer.querySelectorAll('section[aria-labelledby]').length === 14 &&
                        layer.querySelectorAll('article').length === 6;
     const readabilityOk = !!layer &&
-                          layer.querySelectorAll('.facts-strip .fact').length === 4 &&
-                          layer.querySelectorAll('ul.skills-grid > li').length === 14 &&
-                          layer.querySelectorAll('article.work-card').length === 6;
+                          !layer.querySelector('.facts-strip') &&
+                          layer.querySelectorAll('ul.skills-list > li').length === 14 &&
+                          layer.querySelectorAll('article').length === 6;
     const heroPhoto = layer && layer.querySelector('.hero-photo');
     let heroPhotoOk = false;
     if (heroPhoto && visible(heroPhoto)) {

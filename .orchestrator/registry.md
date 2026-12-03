@@ -4,7 +4,7 @@ Deux domaines. `session` est le `sessionID` rendu par l'outil subagent : le repa
 
 | domain | session | last item | files in play | status |
 |---|---|---|---|---|
-| content | ses_dd1bffc3effePsvoGAqVi6clO4 | HERO-SIMPLIFY-1 simplification structurelle + fenêtre 44rem + alignement mobile | `index.html`, `tests.html` | done |
+| content | ses_dc2738006ffeUS7Faz5XCSR3y4 | DEFAULT-XP-1 XP par défaut et fond Vortec | `index.html`, `tests.html`, `img/xp/vortec-space.jpg` | done |
 | agent-docs | ses_dd66ab719ffe1KHvfwzWzlfS0I | GEO-4 trames Hashnode et checklists P2/P3 | `.orchestrator/hashnode-drafts.md` | done |
 
 ## Historique des sessions

@@ -339,6 +339,16 @@
     });
   }
 
+  /* First visit: nothing stored, so the XP theme has to be the one the page
+     picks on its own. */
+  async function reloadWithoutTheme() {
+    await new Promise(resolve => {
+      frame.onload = () => { watch(w()); setTimeout(resolve, 160); };
+      w().localStorage.removeItem('profile-theme');
+      w().location.reload();
+    });
+  }
+
   async function waitImages(lang) {
     const all = [...d().querySelectorAll('#lang-' + lang + ' ul.projects img')];
     all.forEach(x => { x.loading = 'eager'; x.src = x.src; });
@@ -352,7 +362,54 @@
 
   const tests = [
     ['chrome_and_removals', async () => {
+      /* No stored preference: XP is the opening theme, the four menu options
+         are still offered, and the wallpaper is the local file, served. */
+      await reloadWithoutTheme();
+      const noPrefTheme = w().document.documentElement.dataset.theme;
+      const noPrefScheme = (q('meta[name="color-scheme"]') || {}).content;
+      const noPrefOptions = qa('#xp-submenu [data-theme-value]').map(b => b.dataset.themeValue);
+      const noPrefChecked = qa('#xp-submenu [data-theme-value="xp"]')[0];
+      const noPrefCheckedOk = !!noPrefChecked && noPrefChecked.getAttribute('aria-checked') === 'true' &&
+                              qa('#xp-submenu [data-theme-value]')
+                                .filter(b => b.dataset.themeValue !== 'xp')
+                                .every(b => b.getAttribute('aria-checked') === 'false');
+      const bodyCs = w().getComputedStyle(d().body);
+      const wmRaw = bodyCs.backgroundImage.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+      let wmUrl = null;
+      try { wmUrl = new URL(wmRaw, w().location.href); } catch (e) { wmUrl = null; }
+      const wmLocal = !!wmUrl && wmUrl.origin === w().location.origin &&
+                      wmUrl.pathname.endsWith('/img/xp/vortec-space.jpg');
+      let wmServed = 0;
+      let wmSize = '';
+      try {
+        const res = await fetch(wmUrl, { cache: 'no-store' });
+        wmServed = res.status;
+        const img = new (w().Image)();
+        img.src = wmUrl.href;
+        for (let i = 0; i < 20 && !img.naturalWidth; i++) await sleep(50);
+        wmSize = img.naturalWidth + 'x' + img.naturalHeight;
+      } catch (e) { wmServed = 0; }
+      const wallpaperOk = wmLocal && wmServed === 200 && wmSize === '800x600' &&
+                           bodyCs.backgroundSize === 'cover' &&
+                           bodyCs.backgroundAttachment === 'fixed' &&
+                           bodyCs.backgroundPosition.indexOf('50% 50%') === 0;
+      /* A stored choice is honoured, so the fallback never overwrites it. */
+      await setTheme('dark');
+      const darkKept = w().document.documentElement.dataset.theme === 'dark' &&
+                       (q('meta[name="color-scheme"]') || {}).content === 'dark';
+      /* A stored value the menu never offers is not a choice: it falls back to
+         XP, light colour scheme, wallpaper present. */
+      await setTheme('bogus');
+      const bogusTheme = w().document.documentElement.getAttribute('data-theme');
+      const bogusScheme = (q('meta[name="color-scheme"]') || {}).content;
+      const bogusBg = w().getComputedStyle(d().body).backgroundImage;
+      const bogusOk = bogusTheme === 'xp' && bogusScheme === 'light' &&
+                      bogusBg.indexOf('img/xp/vortec-space.jpg') >= 0;
+      /* A stored "default" is a real choice: no attribute, no XP wallpaper. */
       await setTheme('default');
+      const defAttr = w().document.documentElement.getAttribute('data-theme');
+      const defBg = w().getComputedStyle(d().body).backgroundImage;
+      const defaultStoredOk = defAttr === null && defBg === 'none';
       const metadata = await metadataChecks();
       const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="min"]', '[data-window="close"]'];
       const remaining = removed.filter(s => q(s));
@@ -381,11 +438,19 @@
       const controls = qa('.xp-controls button').length;
       const xpIcons = quicklinkIcons('xp');
       const xpMenuIconsShown = menuIconSelectors.every(s => qa(s + ' .xp-ico').some(x => w().getComputedStyle(x).display !== 'none'));
-      const ok = !shownDefault.length && dotsDefault === 3 && before && before !== 'none' &&
+      const ok = noPrefTheme === 'xp' && noPrefScheme === 'light' && noPrefOptions.length === 4 &&
+                 noPrefOptions.join(',') === 'default,xp,dark,light' && noPrefCheckedOk &&
+                 wallpaperOk && darkKept && bogusOk && defaultStoredOk &&
+                 !shownDefault.length && dotsDefault === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controls === 1 && macIcons.ok && xpIcons.ok && macMenuIconsHidden && xpMenuIconsShown &&
                  flagsOk && openwithReady && propertiesMac && metadata.ok;
-      return { ok, detail: 'defaultShown=' + shownDefault.join(',') + ', dots=' + dotsDefault + '/' + dotsXp +
+      return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
+                          noPrefOptions.join(',') + '/' + noPrefCheckedOk + ', wallpaper=' + wallpaperOk +
+                          ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', darkKept=' + darkKept +
+                          ', bogus=' + bogusTheme + '/' + bogusScheme + '/' + bogusOk +
+                          ', defaultStored=' + defaultStoredOk + ' (' + defAttr + '/' + defBg + ')' +
+                          ', defaultShown=' + shownDefault.join(',') + ', dots=' + dotsDefault + '/' + dotsXp +
                           ', xpMissing=' + missingXp.join(',') + ', controls=' + controls +
                           ', icons=macos:' + macIcons.count + '/8 xp:' + xpIcons.count + '/8' +
                           ', menuIcons=' + macMenuIconsHidden + '/' + xpMenuIconsShown + ', flags=' + flagsOk +

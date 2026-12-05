@@ -607,6 +607,7 @@
       const launcher = q('#minos-launcher');
       const launcherCs = launcher ? w().getComputedStyle(launcher) : null;
       const launcherRect = launcher ? launcher.getBoundingClientRect() : null;
+      const bubbleRect = assistantEl.getBoundingClientRect();
       const assistantLook = assistantShown &&
                             assistantEl.getAttribute('role') === 'dialog' &&
                             ['Minos assistant', 'Assistant Minos'].indexOf(assistantEl.getAttribute('aria-label')) >= 0 &&
@@ -614,6 +615,9 @@
                             acs.borderTopWidth === '1px' && acs.borderTopColor === 'rgb(0, 0, 0)' &&
                             acs.borderTopLeftRadius === '8px' && acs.borderBottomRightRadius === '8px' &&
                             acs.boxShadow === 'none' && /Tahoma/.test(acs.fontFamily) &&
+                            Math.round(bubbleRect.width) === 220 &&
+                            bubbleRect.height >= 150 &&
+                            bubbleRect.height > 144 &&
                             !!tail && tailBlack === 'rgb(0, 0, 0)' && tailFill === 'rgb(255, 255, 225)' &&
                             !!radioGroup && radioGroup.getAttribute('role') === 'radiogroup' &&
                             radios.length === 3 && rovingOk &&
@@ -1016,6 +1020,7 @@
                           ', assistant=' + assistantStartsHidden + '/' + assistantOutsideXp + '/' + assistantShown +
                           '/' + assistantLook + '/' + suggestMissions + '/' + suggestProjects + '/' + suggestContact +
                           '/' + assistantClosed + '/' + assistantOnce +
+                          ', bubble=' + Math.round(bubbleRect.width) + 'x' + Math.round(bubbleRect.height) +
                           ', radios=' + radioKeyboard + ' [' + radios.map(r => r.textContent.trim() + ':' +
                             r.getAttribute('aria-checked')).join(',') + ']' +
                           ', launcher=' + launcherToggle + ' (' +
@@ -1182,6 +1187,7 @@
       const assistantOpen = baguetteOff && await waitFor(() => visible(q('#minos-assistant')), 1200);
       const results = [];
       const bubbles = [];
+      const widths = [];
       const opens = [];
       for (const width of [360, 390, 756, 1370]) {
         frame.style.width = width + 'px';
@@ -1191,6 +1197,7 @@
         const bubbleInside = rect.left >= -1 && rect.right <= root.clientWidth + 1;
         results.push(width + ':' + (root.scrollWidth === root.clientWidth));
         bubbles.push(width + ':' + bubbleInside);
+        widths.push(width + ':' + Math.round(rect.width));
         opens.push(width + ':' + visible(q('#minos-assistant')));
       }
       /* Mobile mode (<= 600 px): full-width window, 1-row XP toolbar, and
@@ -1390,10 +1397,12 @@
       const dismissOk = dismissStored && dismissFlagRead && dismissHolds && dismissCleared;
       return { ok: baguetteOff && assistantOpen && opens.every(x => x.endsWith(':true')) &&
                    results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&
+                   widths.every(x => x.endsWith(':220')) &&
                    escapeClosed && escapeFocus && dismissOk && mobileModeOk && touchOk,
                detail: 'baguetteOff=' + baguetteOff + ', assistantOpen=' + assistantOpen +
                        ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +
-                       ', bubble=' + bubbles.join(', ') + ', escape=' + escapeClosed + '/' + escapeFocus +
+                       ', bubble=' + bubbles.join(', ') + ', bubbleWidth=' + widths.join(', ') +
+                       ', escape=' + escapeClosed + '/' + escapeFocus +
                        ', dismiss=' + [dismissOpen, dismissStored, dismissFlagRead, petBack, dismissHolds, dismissCleared].join('/') +
                        ', mobile=' + [winFull, xpToolbarSingleRow, drawerStartsClosed, drawerOpened, drawerClosed].join('/') +
                        ', coarse=' + coarse +

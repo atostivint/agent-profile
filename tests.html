@@ -342,6 +342,15 @@
     });
   }
 
+  /* Same page, fresh document: load() rewrites the src attribute, which is a
+     no-op when it already holds that value, so a real reload is used instead. */
+  async function reloadFrame() {
+    await new Promise(resolve => {
+      frame.onload = () => { watch(w()); setTimeout(resolve, 160); };
+      w().location.reload();
+    });
+  }
+
   /* First visit: nothing stored, so the XP theme has to be the one the page
      picks on its own. */
   async function reloadWithoutTheme() {
@@ -524,9 +533,11 @@
     }],
 
     ['xp_context_menu', async () => {
-      /* Replayable: forget the once-per-session prompt flag shared with the iframe,
-         then reload so a second consecutive pass in the same tab still sees it. */
+      /* Replayable: forget the once-per-session prompt flag shared with the iframe
+         and the cross-session dismissal, then reload so a second consecutive pass
+         in the same tab still sees the tip. */
       try { sessionStorage.removeItem('profile-minos-assistant'); } catch (e) {}
+      try { w().localStorage.removeItem('profile-minos-assistant-dismissed'); } catch (e) {}
       await setTheme('xp');
       const langReset = await ensureEnglish();
       const assistantStartsHidden = !!q('#minos-assistant') && hidden(q('#minos-assistant'));
@@ -570,7 +581,8 @@
                         minos.getAttribute('role') === 'button' && minos.getAttribute('tabindex') === '0' &&
                         !minos.hasAttribute('aria-hidden') && !!minos.getAttribute('aria-label');
       /* Minos assistant: a Clippy-style speech bubble, automatic, XP-only and
-         shown once per session. */
+         shown once per session, with a radio list of destinations and a
+         cross-session "do not show me this tip again" checkbox. */
       const assistantEl = q('#minos-assistant');
       const assistantShown = await waitFor(() => visible(assistantEl), 1200);
       const acs = w().getComputedStyle(assistantEl);
@@ -579,32 +591,94 @@
       const tail = assistantEl.querySelector('.ma-tail');
       const tailBlack = tail ? w().getComputedStyle(tail, '::before').borderTopColor : '';
       const tailFill = tail ? w().getComputedStyle(tail, '::after').borderTopColor : '';
-      const chips = qa('#minos-assistant [data-ma-nav]');
-      const chipCs = chips.length ? w().getComputedStyle(chips[0]) : null;
+      const xGlyph = closeBtn.querySelector('.ma-x');
+      const xCs = xGlyph ? w().getComputedStyle(xGlyph) : null;
+      const radioGroup = q('#minos-assistant [role="radiogroup"]');
+      const radios = qa('#minos-assistant [role="radio"]');
+      const checkedRadios = () => radios.filter(r => r.getAttribute('aria-checked') === 'true');
+      const rovingOk = checkedRadios().length === 1 && radios.filter(r => r.tabIndex === 0).length === 1 &&
+                       checkedRadios()[0].tabIndex === 0;
+      const optionCs = radios.length ? w().getComputedStyle(radios[0]) : null;
+      const ringCs = radios.length ? w().getComputedStyle(radios[0], '::before') : null;
+      const dismissBox = q('#minos-assistant input[type="checkbox"]');
+      const dismissLabel = dismissBox ? dismissBox.closest('label') : null;
+      const dismissText = dismissLabel ? dismissLabel.textContent.trim() : '';
+      const dismissRect = dismissBox ? dismissBox.getBoundingClientRect() : { width: 0, height: 0 };
+      const launcher = q('#minos-launcher');
+      const launcherCs = launcher ? w().getComputedStyle(launcher) : null;
+      const launcherRect = launcher ? launcher.getBoundingClientRect() : null;
       const assistantLook = assistantShown &&
                             assistantEl.getAttribute('role') === 'dialog' &&
                             ['Minos assistant', 'Assistant Minos'].indexOf(assistantEl.getAttribute('aria-label')) >= 0 &&
                             acs.backgroundColor === 'rgb(255, 255, 225)' &&
                             acs.borderTopWidth === '1px' && acs.borderTopColor === 'rgb(0, 0, 0)' &&
-                            acs.borderTopLeftRadius === '0px' && acs.borderBottomRightRadius === '0px' &&
+                            acs.borderTopLeftRadius === '8px' && acs.borderBottomRightRadius === '8px' &&
                             acs.boxShadow === 'none' && /Tahoma/.test(acs.fontFamily) &&
                             !!tail && tailBlack === 'rgb(0, 0, 0)' && tailFill === 'rgb(255, 255, 225)' &&
-                            chips.length === 3 &&
-                            !!chipCs && chipCs.backgroundColor === 'rgb(212, 208, 200)' &&
-                            chipCs.borderTopColor === 'rgb(255, 255, 255)' &&
-                            chipCs.borderBottomColor === 'rgb(128, 128, 128)' &&
-                            chipCs.borderTopLeftRadius === '0px' &&
+                            !!radioGroup && radioGroup.getAttribute('role') === 'radiogroup' &&
+                            radios.length === 3 && rovingOk &&
+                            radios.map(r => r.textContent.trim()).join('|') === 'Missions|Projects|Contact' &&
+                            !!optionCs && optionCs.backgroundColor === 'rgba(0, 0, 0, 0)' &&
+                            parseFloat(optionCs.borderTopWidth) === 0 &&
+                            !!ringCs && ringCs.borderTopLeftRadius === '50%' &&
+                            ringCs.borderTopColor === 'rgb(0, 0, 0)' && parseFloat(ringCs.borderTopWidth) === 1 &&
+                            !!dismissBox && dismissBox.type === 'checkbox' && !dismissBox.checked &&
+                            /tip again/.test(dismissText) && dismissRect.width >= 13 && dismissRect.height >= 13 &&
+                            !!xCs && xCs.backgroundColor === 'rgba(0, 0, 0, 0)' &&
+                            parseFloat(xCs.borderTopWidth) === 0 && xCs.color === 'rgb(0, 0, 0)' &&
                             closeRect.width >= 44 && closeRect.height >= 44 &&
                             !!closeBtn.getAttribute('aria-label') &&
-                            !q('#minos-assistant input, #minos-assistant form, #minos-assistant textarea');
+                            !!launcher && launcher.tagName === 'BUTTON' &&
+                            !!launcher.getAttribute('aria-label') &&
+                            launcher.getAttribute('aria-controls') === 'minos-assistant' &&
+                            launcher.getAttribute('aria-expanded') === 'true' &&
+                            !!launcherCs && launcherCs.position === 'fixed' && launcherCs.display !== 'none' &&
+                            launcherCs.backgroundImage.indexOf('spritesheet.png') >= 0 &&
+                            launcherRect.width >= 32 && launcherRect.width <= 40 &&
+                            launcherRect.right <= w().innerWidth + 1 && launcherRect.bottom <= w().innerHeight + 1 &&
+                            launcherRect.left >= w().innerWidth - 80 && launcherRect.top >= w().innerHeight - 80 &&
+                            !q('#minos-assistant form, #minos-assistant textarea') &&
+                            qa('#minos-assistant input').length === 1;
       /* Focus stayed in the field the visitor was typing in: no theft. */
       const focusKept = d().activeElement === q('#xp-search');
+      /* The options start on the first one, before any click moves them. */
+      const radiosStartOnFirst = checkedRadios().length === 1 && checkedRadios()[0] === radios[0];
       click('#minos-assistant [data-ma-nav="missions"]');
       const suggestMissions = await waitFor(() => w().location.hash.indexOf('missions') >= 0, 800);
       click('#minos-assistant [data-ma-nav="projects"]');
       const suggestProjects = await waitFor(() => w().location.hash.indexOf('open-source-projects') >= 0, 800);
       click('#minos-assistant [data-ma-nav="contact"]');
       const suggestContact = await waitFor(() => w().location.hash.indexOf('contact') >= 0, 800);
+      /* Arrows move the selection inside the group without navigating, Enter
+         activates the checked option, and only one option stays checked. */
+      radios[0].focus();
+      const arrowDown = new (w().KeyboardEvent)('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true });
+      radios[0].dispatchEvent(arrowDown);
+      const arrowSelects = checkedRadios().length === 1 && checkedRadios()[0] === radios[1] &&
+                           d().activeElement === radios[1] && radios[1].tabIndex === 0 && radios[0].tabIndex === -1;
+      const arrowNoNav = w().location.hash.indexOf('contact') >= 0;
+      const arrowUp = new (w().KeyboardEvent)('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true });
+      radios[1].dispatchEvent(arrowUp);
+      const arrowWraps = checkedRadios()[0] === radios[0];
+      radios[0].dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'End', bubbles: true, cancelable: true }));
+      const endSelects = checkedRadios()[0] === radios[2];
+      radios[2].dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+      const arrowWrapsForward = checkedRadios()[0] === radios[0];
+      radios[0].dispatchEvent(arrowDown);
+      radios[1].dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      const enterNavigates = await waitFor(() => w().location.hash.indexOf('open-source-projects') >= 0, 800);
+      const enterKeptOneChecked = checkedRadios().length === 1 && checkedRadios()[0] === radios[1];
+      const radioKeyboard = radiosStartOnFirst && arrowSelects && arrowNoNav && arrowWraps && endSelects &&
+                            arrowWrapsForward && enterNavigates && enterKeptOneChecked;
+      /* The pinned icon toggles the bubble on demand and keeps ARIA in sync. */
+      const toggledClosed = (() => {
+        launcher.click();
+        return hidden(q('#minos-assistant')) && launcher.getAttribute('aria-expanded') === 'false';
+      })();
+      launcher.click();
+      const toggledOpen = await waitFor(() => visible(q('#minos-assistant')) &&
+                                             launcher.getAttribute('aria-expanded') === 'true', 600);
+      const launcherToggle = toggledClosed && toggledOpen;
       /* Closing from inside the bubble hands focus back to the visible pet. */
       closeBtn.focus();
       click('#minos-assistant-close');
@@ -916,6 +990,7 @@
                  propsReopened && openOnSystem && propsClosedAgain &&
                  themeFollows && themeHidMinos &&
                  assistantStartsHidden && assistantOutsideXp && assistantShown && assistantLook &&
+                 radioKeyboard && launcherToggle &&
                  suggestMissions && suggestProjects && suggestContact && assistantClosed && assistantOnce &&
                  focusKept && focusReturned;
       return { ok, detail: 'langReset=' + langReset + ', open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
@@ -941,6 +1016,11 @@
                           ', assistant=' + assistantStartsHidden + '/' + assistantOutsideXp + '/' + assistantShown +
                           '/' + assistantLook + '/' + suggestMissions + '/' + suggestProjects + '/' + suggestContact +
                           '/' + assistantClosed + '/' + assistantOnce +
+                          ', radios=' + radioKeyboard + ' [' + radios.map(r => r.textContent.trim() + ':' +
+                            r.getAttribute('aria-checked')).join(',') + ']' +
+                          ', launcher=' + launcherToggle + ' (' +
+                            (launcherRect ? Math.round(launcherRect.left) + ',' + Math.round(launcherRect.top) + ' ' +
+                              Math.round(launcherRect.width) + 'x' + Math.round(launcherRect.height) : 'none') + ')' +
                           ', focus=' + focusKept + '/' + focusReturned +
                           '(' + (returnedTo && (returnedTo.id || returnedTo.tagName)) + ')' +
                           ', options=' + options.join(',') };
@@ -1078,11 +1158,13 @@
     }],
 
     ['no_horizontal_overflow', async () => {
-      /* Independent of the order: forget the once-per-session prompt flag, then
-         reload so the page reads it as unseen, and put mode baguette back to
-         off. xp_context_menu leaves it on, and clicking it while it is already
-         on would turn the pet off instead of opening the assistant. */
+      /* Independent of the order: forget the once-per-session prompt flag and
+         the cross-session dismissal, then reload so the page reads the tip as
+         unseen, and put mode baguette back to off. xp_context_menu leaves it
+         on, and clicking it while it is already on would turn the pet off
+         instead of opening the assistant. */
       try { sessionStorage.removeItem('profile-minos-assistant'); } catch (e) {}
+      try { w().localStorage.removeItem('profile-minos-assistant-dismissed'); } catch (e) {}
       await setTheme('xp');
       const baguetteOff = await (async () => {
         const b = q('#xp-baguette');
@@ -1281,12 +1363,38 @@
       d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
       const escapeClosed = await waitFor(() => hidden(q('#minos-assistant')), 600);
       const escapeFocus = d().activeElement === q('#minos');
+      /* The dismiss box is remembered across sessions: checked once, the tip
+         never comes back on its own, even with a fresh session flag. */
+      click('#minos-launcher');
+      const dismissOpen = await waitFor(() => visible(q('#minos-assistant')), 600);
+      const dismiss = q('#minos-assistant input[type="checkbox"]');
+      dismiss.checked = true;
+      dismiss.dispatchEvent(new (w().Event)('change', { bubbles: true }));
+      await sleep(60);
+      const dismissStored = w().localStorage.getItem('profile-minos-assistant-dismissed') === '1';
+      try { w().sessionStorage.removeItem('profile-minos-assistant'); } catch (e) {}
+      await reloadFrame();
+      const dismissFlagRead = q('#minos-assistant input[type="checkbox"]').checked && hidden(q('#minos-assistant'));
+      q('#minos-assistant').dataset.delay = '60';
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 150, clientY: 150, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-baguette');
+      const petBack = await waitFor(() => visible(q('#minos')), 800);
+      await sleep(700);
+      const dismissHolds = petBack && hidden(q('#minos-assistant'));
+      /* Leave no preference behind: the harness has to pass twice in a row. */
+      w().localStorage.removeItem('profile-minos-assistant-dismissed');
+      try { w().sessionStorage.removeItem('profile-minos-assistant'); } catch (e) {}
+      await reloadFrame();
+      const dismissCleared = !q('#minos-assistant input[type="checkbox"]').checked;
+      const dismissOk = dismissStored && dismissFlagRead && dismissHolds && dismissCleared;
       return { ok: baguetteOff && assistantOpen && opens.every(x => x.endsWith(':true')) &&
                    results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&
-                   escapeClosed && escapeFocus && mobileModeOk && touchOk,
+                   escapeClosed && escapeFocus && dismissOk && mobileModeOk && touchOk,
                detail: 'baguetteOff=' + baguetteOff + ', assistantOpen=' + assistantOpen +
                        ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +
                        ', bubble=' + bubbles.join(', ') + ', escape=' + escapeClosed + '/' + escapeFocus +
+                       ', dismiss=' + [dismissOpen, dismissStored, dismissFlagRead, petBack, dismissHolds, dismissCleared].join('/') +
                        ', mobile=' + [winFull, xpToolbarSingleRow, drawerStartsClosed, drawerOpened, drawerClosed].join('/') +
                        ', coarse=' + coarse +
                        ', touch=' + [fallbackPresent, fallbackVisibility, coarseRule, fallbackSize, pressClass,

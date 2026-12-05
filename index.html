@@ -1130,17 +1130,37 @@
   html[data-theme="kde3"] .props-lock-ico::after { background: #d6d3ce; }
   html[data-theme="kde3"] #props-frame { background: #ffffff; }
 
+  /* Minos launcher: one frame of the existing spritesheet, pinned to the
+     bottom-right corner, so the assistant can be asked for on demand. The
+     walker keeps its own click (petting). XP only, like the bubble it opens. */
+  .minos-launcher { display: none; }
+  html[data-theme="xp"] .minos-launcher {
+    display: block;
+    position: fixed; right: 8px; bottom: 8px; z-index: 146;
+    width: 40px; height: calc(40px * 208 / 192);
+    margin: 0; padding: 0; border: 0; border-radius: 0;
+    background-color: transparent;
+    background-image: url('img/minos/spritesheet.png');
+    background-repeat: no-repeat; background-position: 0 0;
+    background-size: calc(40px * 6) calc(40px * 208 / 192 * 9);
+    cursor: pointer;
+  }
+  html[data-theme="xp"] .minos-launcher:hover { transform: translateY(-2px); }
+  html[data-theme="xp"] .minos-launcher:focus-visible { outline: 2px dotted #ffffff; outline-offset: 2px; }
+  @media print { html[data-theme="xp"] .minos-launcher { display: none; } }
   /* Minos assistant: an XP-only Clippy-style speech bubble above the pet.
-     Office 97 palette: pale yellow fill, one black hairline, square corners,
-     Tahoma at 11px, grey bevelled buttons, and a two-triangle tail. */
+     Office 97 palette: pale yellow fill, one black hairline, an 8px rounded
+     corner as in the Clippy reference, no shadow, Tahoma at 11px, a plain
+     black close glyph on a 44px target, a two-triangle tail under the bubble,
+     and one "do not show again" checkbox kept across sessions. */
   .minos-assistant[hidden] { display: none; }
   .minos-assistant {
     display: none;
-    position: fixed; left: 8px; bottom: calc(var(--minos-w) * 208 / 192 + 20px);
+    position: fixed; left: 8px; top: 8px; bottom: auto;
     z-index: 145; width: min(320px, calc(100vw - 24px));
     box-sizing: border-box;
     background: #FFFFE1; color: #000000;
-    border: 1px solid #000000; border-radius: 0;
+    border: 1px solid #000000; border-radius: 8px;
     box-shadow: none;
     padding: 6px 8px 7px;
     font: 11px/1.45 Tahoma, "MS Sans Serif", Verdana, sans-serif;
@@ -1149,33 +1169,55 @@
      text keeps clear of its full width: clicking the end of a line must never
      read as clicking the button. */
   .minos-assistant .ma-text { margin: 0 44px 8px 0; }
-  .minos-assistant .ma-suggest { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
-  .minos-assistant .ma-chip {
-    min-height: 22px; padding: 2px 9px 3px; margin: 0;
-    background: #d4d0c8; color: #000000;
-    border: 1px solid; border-color: #ffffff #808080 #808080 #ffffff;
-    border-radius: 0; box-shadow: none;
-    font: 11px/1.3 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+  /* Options: a vertical radio list, one checked at a time. The ring is drawn
+     by ::before and the dot by ::after, so the option keeps a plain text node
+     and the language switch can still rewrite its label. */
+  .minos-assistant .ma-options { display: block; margin: 2px 0 0; padding: 0; }
+  .minos-assistant .ma-option {
+    position: relative;
+    display: flex; align-items: center; gap: 6px;
+    width: 100%; min-height: 22px; padding: 1px 2px 1px 0; margin: 0;
+    background: none; border: 0; border-radius: 0; box-shadow: none;
+    color: #000000; text-align: left; cursor: pointer;
+    font: 11px/1.4 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+  }
+  .minos-assistant .ma-option::before {
+    content: ""; flex: 0 0 auto;
+    width: 12px; height: 12px; box-sizing: border-box;
+    background: #ffffff; border: 1px solid #000000; border-radius: 50%;
+  }
+  .minos-assistant .ma-option::after {
+    content: ""; position: absolute; left: 3px; top: 50%;
+    width: 6px; height: 6px; margin-top: -3px;
+    background: #000000; border-radius: 50%;
+    opacity: 0; pointer-events: none;
+  }
+  .minos-assistant .ma-option[aria-checked="true"]::after { opacity: 1; }
+  .minos-assistant .ma-option:hover::before { background: #f4f4d2; }
+  /* Dismiss: the Clippy "do not show me this tip again" line, remembered in
+     localStorage so the bubble never comes back on its own. */
+  .minos-assistant .ma-dismiss {
+    display: flex; align-items: center; gap: 5px;
+    margin: 8px 0 0; padding: 0;
+    font: 11px/1.4 Tahoma, "MS Sans Serif", Verdana, sans-serif;
     cursor: pointer;
   }
-  .minos-assistant .ma-chip:hover { background: #e4e0d8; }
-  .minos-assistant .ma-chip:active { border-color: #808080 #ffffff #ffffff #808080; }
+  .minos-assistant .ma-dismiss input { flex: 0 0 auto; width: 13px; height: 13px; margin: 0; }
   .minos-assistant .ma-close {
     position: absolute; top: 0; right: 0;
     display: flex; align-items: flex-start; justify-content: flex-end;
     width: 44px; height: 44px; padding: 2px; margin: 0;
     background: none; border: 0; border-radius: 0; box-shadow: none; cursor: pointer;
   }
+  /* Plain black glyph: no grey pad behind it, the 44px target stays. */
   .minos-assistant .ma-x {
     display: flex; align-items: center; justify-content: center;
     width: 15px; height: 15px;
-    background: #d4d0c8; color: #000000;
-    border: 1px solid; border-color: #ffffff #808080 #808080 #ffffff;
-    font: 700 10px/1 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    background: none; color: #000000; border: 0;
+    font: 700 12px/1 Tahoma, "MS Sans Serif", Verdana, sans-serif;
   }
-  .minos-assistant .ma-close:hover .ma-x { background: #e4e0d8; }
-  .minos-assistant .ma-close:active .ma-x { border-color: #808080 #ffffff #ffffff #808080; }
-  .minos-assistant .ma-chip:focus-visible,
+  .minos-assistant .ma-close:hover .ma-x { color: #666666; }
+  .minos-assistant .ma-option:focus-visible,
   .minos-assistant .ma-close:focus-visible { outline: 1px dotted #000000; outline-offset: 1px; }
   /* Two stacked triangles: the black one draws the outline, the yellow one
      fills it, so the tail reads as part of the bubble. */
@@ -1874,14 +1916,19 @@ handshake_agent=machine-signal
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="kde3"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="KDE 3" data-fr="KDE 3">KDE 3</span></button>
 </div>
 <div class="minos" id="minos" role="button" tabindex="0" aria-label="Pet Minos" data-en="Pet Minos" data-fr="Caresser Minos" hidden></div>
+<button type="button" class="minos-launcher" id="minos-launcher" aria-label="Minos assistant" title="Minos assistant" aria-controls="minos-assistant" aria-expanded="false" data-en="Minos assistant" data-fr="Assistant Minos"></button>
 <div class="minos-assistant" id="minos-assistant" role="dialog" aria-label="Minos assistant" data-en="Minos assistant" data-fr="Assistant Minos" hidden>
   <button type="button" class="ma-close" id="minos-assistant-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span class="ma-x" aria-hidden="true">&#215;</span></button>
-  <p class="ma-text" data-en="It looks like you're reading a cloud architect profile. Need help?" data-fr="On dirait que vous lisez le profil d'un architecte cloud. Besoin d'aide ?">It looks like you're reading a cloud architect profile. Need help?</p>
-  <div class="ma-suggest" role="group" aria-label="Suggestions" data-en="Suggestions" data-fr="Suggestions">
-    <button type="button" class="ma-chip" data-ma-nav="missions" data-en="Missions" data-fr="Missions">Missions</button>
-    <button type="button" class="ma-chip" data-ma-nav="projects" data-en="Projects" data-fr="Projets">Projects</button>
-    <button type="button" class="ma-chip" data-ma-nav="contact" data-en="Contact" data-fr="Contact">Contact</button>
+  <p class="ma-text" id="minos-assistant-prompt" data-en="It looks like you're reading a cloud architect profile. Need help?" data-fr="On dirait que vous lisez le profil d'un architecte cloud. Besoin d'aide ?">It looks like you're reading a cloud architect profile. Need help?</p>
+  <div class="ma-options" role="radiogroup" aria-label="Suggestions" aria-describedby="minos-assistant-prompt" data-en="Suggestions" data-fr="Suggestions">
+    <button type="button" class="ma-option" role="radio" aria-checked="true" tabindex="0" data-ma-nav="missions" data-en="Missions" data-fr="Missions">Missions</button>
+    <button type="button" class="ma-option" role="radio" aria-checked="false" tabindex="-1" data-ma-nav="projects" data-en="Projects" data-fr="Projets">Projects</button>
+    <button type="button" class="ma-option" role="radio" aria-checked="false" tabindex="-1" data-ma-nav="contact" data-en="Contact" data-fr="Contact">Contact</button>
   </div>
+  <label class="ma-dismiss" for="minos-assistant-dismiss">
+    <input type="checkbox" id="minos-assistant-dismiss" />
+    <span data-en="Don't show me this tip again" data-fr="Ne plus afficher cette astuce">Don't show me this tip again</span>
+  </label>
   <span class="ma-tail" aria-hidden="true"></span>
 </div>
 <div class="props-panel" id="props-panel" role="dialog" aria-label="System Properties" data-en="System Properties" data-fr="Propriétés du système" hidden>
@@ -2136,14 +2183,23 @@ handshake_agent=machine-signal
     setBaguette(baguette.getAttribute('aria-checked') !== 'true');
     closeAll();
   });
-  /* Minos assistant: an XP-only Clippy-style bubble, once per session. */
+  /* Minos assistant: an XP-only Clippy-style bubble, once per session, plus a
+     pinned launcher that opens and closes it on demand. */
   const assistant = document.getElementById('minos-assistant');
   const assistantClose = document.getElementById('minos-assistant-close');
   const assistantTail = assistant ? assistant.querySelector('.ma-tail') : null;
+  const assistantLauncher = document.getElementById('minos-launcher');
+  const assistantDismissBox = document.getElementById('minos-assistant-dismiss');
+  const assistantGroup = assistant ? assistant.querySelector('[role="radiogroup"]') : null;
+  const assistantOptions = assistant ? [...assistant.querySelectorAll('[role="radio"]')] : [];
   const assistantSeenKey = 'profile-minos-assistant';
+  const assistantDismissKey = 'profile-minos-assistant-dismissed';
   let assistantTimer = null;
   let assistantSeen = false;
+  let assistantDismissed = false;
+  let assistantTrackFrame = 0;
   try { assistantSeen = sessionStorage.getItem(assistantSeenKey) === 'seen'; } catch (e) {}
+  try { assistantDismissed = localStorage.getItem(assistantDismissKey) === '1'; } catch (e) {}
   const assistantIsXp = () => (document.documentElement.getAttribute('data-theme') || 'default') === 'xp';
   const assistantDelay = () => {
     const value = assistant ? parseInt(assistant.dataset.delay, 10) : NaN;
@@ -2153,6 +2209,17 @@ handshake_agent=machine-signal
     assistantSeen = true;
     try { sessionStorage.setItem(assistantSeenKey, 'seen'); } catch (e) {}
   };
+  const syncDismissBox = () => { if (assistantDismissBox) assistantDismissBox.checked = assistantDismissed; };
+  const rememberDismiss = on => {
+    assistantDismissed = !!on;
+    try {
+      if (assistantDismissed) localStorage.setItem(assistantDismissKey, '1');
+      else localStorage.removeItem(assistantDismissKey);
+    } catch (e) {}
+    syncDismissBox();
+    if (assistantDismissed) rememberAssistant();
+  };
+  syncDismissBox();
   /* hideAssistant is a declaration because setBaguette above refers to it, but
      nothing relies on hoisting across a temporal dead zone: it only runs from
      event handlers and from the closing applyTheme call, once this block has
@@ -2179,38 +2246,74 @@ handshake_agent=machine-signal
     clearTimeout(assistantTimer);
     assistantTimer = null;
     if (!assistant || assistant.hidden) return;
+    stopAssistantTracking();
     const handBack = assistantHandBack();
     assistant.hidden = true;
+    syncLauncher();
     if (!handBack) return;
     const target = assistantFallbackFocus();
     if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
   }
+  /* The bubble follows the pet horizontally, clamped to the viewport, with the
+     tail underneath pointing at it. The launcher is the anchor when the pet is
+     off, so the bubble never flies to a corner with nothing to point at. */
+  const assistantAnchor = () => {
+    if (minos && !minos.hidden && minos.getClientRects().length) return minos.getBoundingClientRect();
+    if (assistantLauncher && assistantLauncher.getClientRects().length) return assistantLauncher.getBoundingClientRect();
+    return null;
+  };
   const placeAssistant = () => {
-    if (!assistant || assistant.hidden || !minos) return;
-    const m = minos.getBoundingClientRect();
+    if (!assistant || assistant.hidden) return;
+    const anchor = assistantAnchor();
     const w = assistant.offsetWidth;
     const h = assistant.offsetHeight;
-    const left = Math.max(8, Math.min(m.left, window.innerWidth - w - 8));
-    const top = Math.max(8, Math.min(m.top - h - 12, window.innerHeight - h - 8));
+    let left = Math.max(8, window.innerWidth - w - 8);
+    let top = Math.max(8, window.innerHeight - h - 8);
+    if (anchor) {
+      left = Math.max(8, Math.min(anchor.left + anchor.width / 2 - w / 2, window.innerWidth - w - 8));
+      top = Math.max(8, Math.min(anchor.top - h - 12, window.innerHeight - h - 8));
+    }
     assistant.style.left = left + 'px';
     assistant.style.top = top + 'px';
     assistant.style.bottom = 'auto';
     /* The tail keeps pointing at the pet even when the bubble is clamped to a
        screen edge, so it never runs off the side of the bubble. */
     if (assistantTail) {
-      const centre = m.left + m.width / 2 - left;
-      assistantTail.style.left = Math.max(8, Math.min(centre - 8, w - 24)) + 'px';
+      const centre = anchor ? anchor.left + anchor.width / 2 : window.innerWidth - 28;
+      assistantTail.style.left = Math.max(8, Math.min(centre - left - 8, w - 24)) + 'px';
+    }
+  };
+  /* Redraw each frame so the bubble keeps up with the walking pet. */
+  function trackAssistant() {
+    assistantTrackFrame = 0;
+    if (!assistant || assistant.hidden) return;
+    placeAssistant();
+    assistantTrackFrame = requestAnimationFrame(trackAssistant);
+  }
+  const startAssistantTracking = () => {
+    if (!assistantTrackFrame) assistantTrackFrame = requestAnimationFrame(trackAssistant);
+  };
+  const stopAssistantTracking = () => {
+    if (assistantTrackFrame) cancelAnimationFrame(assistantTrackFrame);
+    assistantTrackFrame = 0;
+  };
+  const syncLauncher = () => {
+    if (assistantLauncher && assistant) {
+      assistantLauncher.setAttribute('aria-expanded', String(!assistant.hidden));
     }
   };
   const openAssistant = () => {
     assistantTimer = null;
-    if (!assistant || assistantSeen) return;
+    if (!assistant || assistantSeen || assistantDismissed) return;
     if (!assistantIsXp() || !minos || minos.hidden) return;
     rememberAssistant();
     assistant.hidden = false;
+    syncDismissBox();
+    syncLauncher();
     /* Minos stops to speak, and the bubble is placed just above it. */
     minos.classList.add('is-paused');
     placeAssistant();
+    startAssistantTracking();
     /* Non-modal bubble: never take focus from a visitor who is already typing
        in a field of their own. When nothing meaningful holds focus, the close
        control takes it so a screen reader announces the bubble. */
@@ -2223,7 +2326,8 @@ handshake_agent=machine-signal
   function scheduleAssistant() {
     clearTimeout(assistantTimer);
     assistantTimer = null;
-    if (!assistant || assistantSeen || !assistantIsXp() || !minos || minos.hidden) return;
+    if (!assistant || assistantSeen || assistantDismissed || !assistantIsXp() ||
+        !minos || minos.hidden) return;
     assistantTimer = setTimeout(openAssistant, assistantDelay());
   }
   window.addEventListener('resize', placeAssistant);
@@ -2233,12 +2337,68 @@ handshake_agent=machine-signal
     if (minos && !minos.hidden) minos.classList.remove('is-paused');
     rememberAssistant();
   };
-  if (assistant) {
-    assistant.querySelectorAll('[data-ma-nav]').forEach(b => b.addEventListener('click', () => {
-      const target = navTargets()[b.dataset.maNav];
-      if (target) navigateToHash(target);
-    }));
-  }
+  /* The pinned icon is an explicit request, so it still opens a bubble the
+     visitor dismissed earlier; dismissing only silences the unsolicited tip. */
+  const toggleAssistant = () => {
+    if (!assistant) return;
+    if (!assistant.hidden) { closeAssistant(); return; }
+    if (!assistantIsXp()) return;
+    rememberAssistant();
+    assistant.hidden = false;
+    syncDismissBox();
+    syncLauncher();
+    if (minos && !minos.hidden) minos.classList.add('is-paused');
+    placeAssistant();
+    startAssistantTracking();
+    const first = assistantOptions.find(o => o.getAttribute('aria-checked') === 'true') || assistantOptions[0];
+    if (first) first.focus({ preventScroll: true });
+  };
+  if (assistantLauncher) assistantLauncher.addEventListener('click', toggleAssistant);
+  /* One option checked at a time, roving tabindex: the group is one tab stop
+     and the arrows move the selection, as a native radio group does. */
+  const selectAssistantOption = (option, moveFocus) => {
+    if (!option) return;
+    assistantOptions.forEach(o => {
+      const on = o === option;
+      o.setAttribute('aria-checked', String(on));
+      o.tabIndex = on ? 0 : -1;
+    });
+    if (moveFocus) option.focus({ preventScroll: true });
+  };
+  const activateAssistantOption = option => {
+    if (!option) return;
+    selectAssistantOption(option, false);
+    const target = navTargets()[option.dataset.maNav];
+    if (target) navigateToHash(target);
+  };
+  assistantOptions.forEach(option => {
+    option.addEventListener('click', () => activateAssistantOption(option));
+  });
+  if (assistantGroup) assistantGroup.addEventListener('keydown', e => {
+    const focused = assistantOptions.indexOf(document.activeElement);
+    const checked = assistantOptions.findIndex(o => o.getAttribute('aria-checked') === 'true');
+    const from = focused >= 0 ? focused : (checked >= 0 ? checked : 0);
+    const count = assistantOptions.length;
+    if (!count) return;
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      const current = assistantOptions[from];
+      if (!current) return;
+      e.preventDefault();
+      activateAssistantOption(current);
+      return;
+    }
+    let next = -1;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (from + 1) % count;
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (from - 1 + count) % count;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = count - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    selectAssistantOption(assistantOptions[next], true);
+  });
+  if (assistantDismissBox) assistantDismissBox.addEventListener('change', () => {
+    rememberDismiss(assistantDismissBox.checked);
+  });
   if (assistantClose) assistantClose.addEventListener('click', closeAssistant);
   document.addEventListener('contextmenu', e => {
     e.preventDefault();

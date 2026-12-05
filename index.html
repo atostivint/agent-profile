@@ -545,6 +545,102 @@
   .desk-item:focus-visible { outline: 1px dotted #ffffff; outline-offset: -3px; }
   a.desk-item, a.desk-item:hover, a.desk-item:focus-visible { border-bottom: 0; color: #ffffff; }
 
+  /* ---- Projets folder, opened in the page (AT-PROJ-1) --------------------
+     The desktop shortcut opens a second window instead of leaving the page:
+     nine icons, one per project published in projects.md, and a click on one
+     of them opens the small details window beside it. Both are plain windows,
+     draggable by their title bar and closable, like the Properties one. The
+     neutral shell is driven by the theme variables; XP Luna, and the two
+     other themes through those variables, follow below. */
+  .proj-win[hidden], .proj-detail[hidden], .proj-card[hidden] { display: none; }
+  .proj-win, .proj-detail {
+    position: fixed; z-index: 340;
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .22);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .proj-win {
+    left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(620px, calc(100vw - 24px));
+    max-height: min(560px, calc(100vh - 24px));
+  }
+  .proj-detail {
+    width: min(330px, calc(100vw - 24px));
+    max-height: min(360px, calc(100vh - 24px));
+  }
+  .proj-win.is-moved, .proj-detail.is-moved { transform: none; }
+  .proj-bar {
+    display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 8px;
+    background: var(--chrome); border-bottom: 1px solid var(--line);
+    color: var(--head); font-size: 13px; font-weight: 600;
+    user-select: none; cursor: move; touch-action: none;
+  }
+  .proj-bar-ico { flex: 0 0 auto; width: 16px; height: 16px; }
+  .proj-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .proj-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 28px; min-height: 24px; padding: 0; border: 1px solid var(--line);
+    border-radius: 3px; background: var(--tint); color: var(--ink);
+    font: inherit; font-size: 14px; line-height: 1; cursor: pointer;
+  }
+  .proj-btn:hover { border-color: var(--accent); }
+  .proj-body { padding: 10px; overflow: auto; }
+  .proj-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 2px; margin: 0; padding: 0; list-style: none;
+  }
+  .proj-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    width: 100%; min-width: 0; padding: 6px 4px; border: 1px solid transparent;
+    border-radius: 3px; background: transparent; font: inherit; color: var(--ink);
+    text-align: center; cursor: pointer;
+  }
+  .proj-item img { flex: 0 0 auto; width: 32px; height: 32px; }
+  .proj-lbl { max-width: 100%; font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
+  .proj-item:hover, .proj-item:focus-visible,
+  .proj-item[aria-expanded="true"] { border-color: var(--accent); background: var(--tint); }
+  .proj-item[aria-expanded="true"] .proj-lbl { font-weight: 600; }
+  .proj-foot { margin: 8px 2px 0; font-size: 11px; line-height: 1.5; color: var(--dim); }
+  .proj-detail-body { padding: 10px 12px 12px; overflow: auto; }
+  .proj-desc { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: var(--ink); }
+  .proj-meta { margin: 0 0 6px; font-size: 11px; line-height: 1.4; color: var(--dim); }
+  .proj-k { margin-right: 4px; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; color: var(--dim); }
+  .proj-meta a { overflow-wrap: anywhere; }
+  /* Each description is published in both languages; the page already sets the
+     document language, so the pair switches with it. */
+  .proj-l[data-lang] { display: none; }
+  html[lang="en"] .proj-l[data-lang="en"], html[lang="fr"] .proj-l[data-lang="fr"] { display: inline; }
+  html[data-theme="xp"] .proj-win, html[data-theme="xp"] .proj-detail {
+    background: #ece9d8; border: 3px solid #0054e3; border-radius: 8px 8px 0 0;
+    box-shadow: 0 12px 30px rgba(10, 36, 106, .38);
+    font-family: Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .proj-bar {
+    background: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #06f 88%, #003dd9 100%);
+    border-bottom: 1px solid #0a246a; color: #ffffff; padding: 3px 5px 3px 8px;
+    font: 700 12px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+  }
+  html[data-theme="xp"] .proj-btn {
+    color: #0a246a; border: 1px solid #7f9db9; border-radius: 3px;
+    background: linear-gradient(#ffffff 0%, #f4f3ec 45%, #e2e1d7 55%, #d4d3c7 100%);
+    box-shadow: inset 0 1px 0 #ffffff;
+  }
+  html[data-theme="xp"] .proj-btn:hover {
+    border-color: #245edb;
+    background: linear-gradient(#ffffff 0%, #eef4fd 45%, #dbe7f8 55%, #c4d6ef 100%);
+  }
+  html[data-theme="xp"] .proj-body, html[data-theme="xp"] .proj-detail-body { background: #ffffff; }
+  html[data-theme="xp"] .proj-desc { color: #1b1b1b; }
+  html[data-theme="xp"] .proj-item:hover, html[data-theme="xp"] .proj-item:focus-visible,
+  html[data-theme="xp"] .proj-item[aria-expanded="true"] {
+    background: #316ac5; border-color: #316ac5; color: #ffffff;
+  }
+  html[data-theme="xp"] .proj-item:hover .proj-lbl,
+  html[data-theme="xp"] .proj-item:focus-visible .proj-lbl,
+  html[data-theme="xp"] .proj-item[aria-expanded="true"] .proj-lbl { color: #ffffff; }
+
   .rail {
     position: sticky; top: 0; align-self: start; height: 100vh;
     display: flex; flex-direction: column;
@@ -1356,14 +1452,14 @@
 
   <!-- Desktop shortcuts: real XP bitmaps copied into img/xp/ from the
        authenticated icon set (see MANIFEST.md), 32 px, never redrawn. The
-       sheet opens the properties panel, the folder and the document are plain
-       links; the Projets folder opens the dedicated projects.html page in the
-       same window, the way a desktop folder opens Explorer. -->
+       Projets folder opens a second window inside this page, the way a desktop
+       folder opens Explorer; the sheet opens the properties panel, and the
+       repository and the document are plain links. -->
   <nav class="desk" id="desk" aria-label="Desktop shortcuts" data-en="Desktop shortcuts" data-fr="Raccourcis du bureau">
-    <a class="desk-item" href="projects.html" title="Projets" data-en="Open-source projects" data-fr="Projets open source">
+    <button type="button" class="desk-item" id="desk-projets" aria-haspopup="dialog" aria-expanded="false" title="Projets" data-en="Open-source projects" data-fr="Projets open source">
       <img src="img/xp/xp-open-folder.png" alt="" width="32" height="32" />
       <span class="desk-lbl" data-en="Projects" data-fr="Projets">Projets</span>
-    </a>
+    </button>
     <button type="button" class="desk-item" id="desk-props" aria-haspopup="dialog" title="Propriétés du projet" data-en="Project properties" data-fr="Propriétés du projet">
       <img src="img/xp/xp-properties.png" alt="" width="32" height="32" />
       <span class="desk-lbl" data-en="Project properties" data-fr="Propriétés du projet">Propriétés du projet</span>
@@ -2049,6 +2145,82 @@ handshake_agent=machine-signal
     <button type="button" class="props-btn" id="props-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
   </div>
   <iframe id="props-frame" data-src="stats.html" title="System Properties" data-en="System Properties" data-fr="Propriétés du système"></iframe>
+</div>
+
+<!-- Projets folder, opened inside the page by the desktop shortcut. The nine
+     icons are the nine projects published in projects.md, same order, same
+     links; clicking one opens the small window below with its description and
+     the links projects.md publishes for it. No value is added here: both
+     languages are copied from the text this page already publishes. -->
+<div class="proj-win" id="proj-win" role="dialog" aria-label="Open-source projects" data-en="Open-source projects" data-fr="Projets open source" hidden>
+  <div class="proj-bar" id="proj-bar">
+    <img class="proj-bar-ico" src="img/xp/xp-open-folder.png" alt="" width="16" height="16" />
+    <span class="proj-title"><span data-en="Open-source projects" data-fr="Projets open source">Projets open source</span></span>
+    <button type="button" class="proj-btn" id="proj-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  </div>
+  <div class="proj-body">
+    <ul class="proj-grid" role="list" aria-label="Projects" data-en="Projects" data-fr="Projets">
+      <li><button type="button" class="proj-item" data-proj="bc250-gateway" aria-haspopup="dialog" aria-expanded="false"><img src="img/projects/bc250-gateway.svg" alt="" width="32" height="32" /><span class="proj-lbl">bc250-gateway</span></button></li>
+      <li><button type="button" class="proj-item" data-proj="memedl" aria-haspopup="dialog" aria-expanded="false"><img src="img/projects/memedl.svg" alt="" width="32" height="32" /><span class="proj-lbl">memedl</span></button></li>
+      <li><button type="button" class="proj-item" data-proj="ha-carel-pcoweb" aria-haspopup="dialog" aria-expanded="false"><img src="img/projects/ha-carel-pcoweb.svg" alt="" width="32" height="32" /><span class="proj-lbl">ha-carel-pcoweb</span></button></li>
+      <li><button type="button" class="proj-item" data-proj="hermes-adaptive-effort" aria-haspopup="dialog" aria-expanded="false"><img src="img/projects/hermes-adaptive-effort.svg" alt="" width="32" height="32" /><span class="proj-lbl">hermes-adaptive-effort</span></button></li>
+      <li><button type="button" class="proj-item" data-proj="hermes-vitals-light" aria-haspopup="dialog" aria-expanded="false"><img src="img/projects/hermes-vitals-light.svg" alt="" width="32" height="32" /><span class="proj-lbl">hermes-vitals-light</span></button></li>
+      <li><button type="button" class="proj-item" data-proj="hermes-whoami" aria-haspopup="dialog" aria-expanded="false"><img src="img/projects/hermes-whoami.png" alt="" width="32" height="32" /><span class="proj-lbl">hermes-whoami</span></button></li>
+      <li><button type="button" class="proj-item" data-proj="hermes-compute-priority" aria-haspopup="dialog" aria-expanded="false"><img src="img/projects/hermes-compute-priority.svg" alt="" width="32" height="32" /><span class="proj-lbl">hermes-compute-priority</span></button></li>
+      <li><button type="button" class="proj-item" data-proj="hermes-hindsight-plus" aria-haspopup="dialog" aria-expanded="false"><img src="img/projects/hermes-hindsight-plus.svg" alt="" width="32" height="32" /><span class="proj-lbl">hermes-hindsight-plus</span></button></li>
+      <li><button type="button" class="proj-item" data-proj="tronic-printer-app" aria-haspopup="dialog" aria-expanded="false"><img src="img/projects/tronic-printer-app.svg" alt="" width="32" height="32" /><span class="proj-lbl">tronic-printer-app</span></button></li>
+    </ul>
+    <p class="proj-foot"><span data-en="Inventory for agents" data-fr="Inventaire pour les agents">Inventaire pour les agents</span> <a href="/projects.md">/projects.md</a> <span data-en="and the rendered page" data-fr="et la page rendue">et la page rendue</span> <a href="projects.html">projects.html</a></p>
+  </div>
+</div>
+
+<div class="proj-detail" id="proj-detail" role="dialog" aria-label="Project details" data-en="Project details" data-fr="Détails du projet" hidden>
+  <div class="proj-bar" id="proj-detail-bar">
+    <span class="proj-title" id="proj-detail-title">bc250-gateway</span>
+    <button type="button" class="proj-btn" id="proj-detail-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  </div>
+  <div class="proj-detail-body">
+      <div class="proj-card" data-proj="bc250-gateway" hidden>
+        <p class="proj-desc"><span class="proj-l" data-lang="en">An OpenAI gateway that wakes a machine on demand and shuts it down when idle</span><span class="proj-l" data-lang="fr">Une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive</span></p>
+        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/bc250-gateway">atostivint/bc250-gateway</a></p>
+      </div>
+      <div class="proj-card" data-proj="memedl" hidden>
+        <p class="proj-desc"><span class="proj-l" data-lang="en">Downloads media from a shared X or Instagram link to a NAS share</span><span class="proj-l" data-lang="fr">Télécharge des médias depuis un lien X ou Instagram partagé vers un partage NAS</span></p>
+        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/memedl">atostivint/memedl</a></p>
+      </div>
+      <div class="proj-card" data-proj="ha-carel-pcoweb" hidden>
+        <p class="proj-desc"><span class="proj-l" data-lang="en">Read-only Home Assistant integration for a Dimplex heat pump on a Carel pCOWeb controller</span><span class="proj-l" data-lang="fr">Intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb</span></p>
+        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/ha-carel-pcoweb">atostivint/ha-carel-pcoweb</a></p>
+      </div>
+      <div class="proj-card" data-proj="hermes-adaptive-effort" hidden>
+        <p class="proj-desc"><span class="proj-l" data-lang="en">A separate scorer picks the reasoning effort for each request</span><span class="proj-l" data-lang="fr">Un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête</span></p>
+        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/hermes-adaptive-effort">atostivint/hermes-adaptive-effort</a></p>
+        <p class="proj-meta"><span class="proj-k" data-en="Marketplace" data-fr="Marketplace">Marketplace</span> <a href="https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort">hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort</a></p>
+      </div>
+      <div class="proj-card" data-proj="hermes-vitals-light" hidden>
+        <p class="proj-desc"><span class="proj-l" data-lang="en">Server health in the Hermes Desktop status bar</span><span class="proj-l" data-lang="fr">L'état du serveur dans la barre d'état de Hermes Desktop</span></p>
+        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/hermes-vitals-light">atostivint/hermes-vitals-light</a></p>
+        <p class="proj-meta"><span class="proj-k" data-en="Marketplace" data-fr="Marketplace">Marketplace</span> <a href="https://hermes-agent.nousresearch.com/marketplace/hermes-vitals-light">hermes-agent.nousresearch.com/marketplace/hermes-vitals-light</a></p>
+      </div>
+      <div class="proj-card" data-proj="hermes-whoami" hidden>
+        <p class="proj-desc"><span class="proj-l" data-lang="en">Shows which profile the next session will use</span><span class="proj-l" data-lang="fr">Affiche le profil que la prochaine session utilisera</span></p>
+        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/hermes-whoami">atostivint/hermes-whoami</a></p>
+        <p class="proj-meta"><span class="proj-k" data-en="Marketplace" data-fr="Marketplace">Marketplace</span> <a href="https://hermes-agent.nousresearch.com/marketplace/whoami">hermes-agent.nousresearch.com/marketplace/whoami</a></p>
+      </div>
+      <div class="proj-card" data-proj="hermes-compute-priority" hidden>
+        <p class="proj-desc"><span class="proj-l" data-lang="en">Keeps the Desktop connection ahead of isolated turn workers on CPU-constrained hosts</span><span class="proj-l" data-lang="fr">Priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité</span></p>
+        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/hermes-compute-priority">atostivint/hermes-compute-priority</a></p>
+        <p class="proj-meta"><span class="proj-k" data-en="Marketplace" data-fr="Marketplace">Marketplace</span> <a href="https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority">hermes-agent.nousresearch.com/marketplace/hermes-compute-priority</a></p>
+      </div>
+      <div class="proj-card" data-proj="hermes-hindsight-plus" hidden>
+        <p class="proj-desc"><span class="proj-l" data-lang="en">Experimental, injects Hindsight mental models into the first turn</span><span class="proj-l" data-lang="fr">Expérimental, injecte les modèles mentaux de Hindsight dans le premier tour</span></p>
+        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/hermes-hindsight-plus">atostivint/hermes-hindsight-plus</a></p>
+      </div>
+      <div class="proj-card" data-proj="tronic-printer-app" hidden>
+        <p class="proj-desc"><span class="proj-l" data-lang="en">Prints text, images, QR codes and receipts on a Lidl Tronic pocket printer over Bluetooth LE</span><span class="proj-l" data-lang="fr">Imprime texte, images, QR codes et tickets sur une imprimante de poche Lidl Tronic en Bluetooth LE</span></p>
+        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/tronic-printer-app">atostivint/tronic-printer-app</a></p>
+      </div>
+  </div>
 </div>
 <script>
 (() => {
@@ -3063,6 +3235,136 @@ handshake_agent=machine-signal
   let stored = 'xp';
   try { stored = localStorage.getItem('profile-theme') || 'xp'; } catch (e) {}
   applyTheme(stored, false);
+})();
+</script>
+
+<script>
+(() => {
+  /* Projets folder: a window inside the page, not a page. The nine projects,
+     their descriptions in both languages and their links are already in the
+     markup, so this script opens, closes, drags and swaps the visible card. It
+     adds no content of its own. */
+  const win = document.getElementById('proj-win');
+  if (!win) return;
+  const deskBtn = document.getElementById('desk-projets');
+  const winBar = document.getElementById('proj-bar');
+  const winClose = document.getElementById('proj-close');
+  const detail = document.getElementById('proj-detail');
+  const detailBar = document.getElementById('proj-detail-bar');
+  const detailClose = document.getElementById('proj-detail-close');
+  const detailTitle = document.getElementById('proj-detail-title');
+  const items = [...win.querySelectorAll('[data-proj]')];
+  const cards = [...detail.querySelectorAll('.proj-card')];
+  let opener = null;
+  let detailOpener = null;
+  const viewport = () => ({
+    w: document.documentElement.clientWidth,
+    h: document.documentElement.clientHeight
+  });
+  /* Every move lands on a whole pixel and stays inside the viewport, so a
+     dragged window never adds a scrollbar to the page behind it. */
+  const put = (el, x, y) => {
+    const v = viewport();
+    el.classList.add('is-moved');
+    el.style.left = Math.round(Math.max(0, Math.min(x, v.w - el.offsetWidth))) + 'px';
+    el.style.top = Math.round(Math.max(0, Math.min(y, v.h - el.offsetHeight))) + 'px';
+  };
+  const openDetail = item => {
+    detailOpener = item;
+    const slug = item.dataset.proj;
+    cards.forEach(card => { card.hidden = card.dataset.proj !== slug; });
+    const label = item.querySelector('.proj-lbl');
+    detailTitle.textContent = label ? label.textContent.trim() : slug;
+    items.forEach(i => i.setAttribute('aria-expanded', String(i === item)));
+    detail.hidden = false;
+    /* Beside the folder window when there is room, under it otherwise, and
+       above it as a last resort. */
+    const r = win.getBoundingClientRect();
+    const v = viewport();
+    let x = r.right + 10;
+    let y = r.top + 8;
+    if (x + detail.offsetWidth > v.w) {
+      x = r.left;
+      y = r.bottom + 10;
+      if (y + detail.offsetHeight > v.h) y = r.top - detail.offsetHeight - 10;
+    }
+    put(detail, x, y);
+    if (detailClose) detailClose.focus();
+  };
+  const closeDetail = restore => {
+    if (detail.hidden) return;
+    detail.hidden = true;
+    items.forEach(i => i.setAttribute('aria-expanded', 'false'));
+    if (!restore) return;
+    /* The icon that opened the details takes the focus back, as a dialog that
+       is not modal should. */
+    const back = detailOpener && detailOpener.getClientRects().length ? detailOpener : items[0];
+    if (back) back.focus();
+  };
+  const openWin = from => {
+    opener = from || null;
+    win.hidden = false;
+    win.classList.remove('is-moved');
+    win.style.left = '';
+    win.style.top = '';
+    if (deskBtn) deskBtn.setAttribute('aria-expanded', 'true');
+    if (items[0]) items[0].focus();
+  };
+  const closeWin = () => {
+    if (win.hidden) return;
+    closeDetail(false);
+    win.hidden = true;
+    if (deskBtn) deskBtn.setAttribute('aria-expanded', 'false');
+    if (opener && opener.getClientRects().length) opener.focus();
+  };
+  const dragify = (el, handle) => {
+    if (!handle) return;
+    let state = null;
+    handle.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      state = { id: e.pointerId, x: e.clientX, y: e.clientY, left: r.left, top: r.top };
+      el.classList.add('is-moved');
+      el.style.left = Math.round(r.left) + 'px';
+      el.style.top = Math.round(r.top) + 'px';
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    const move = e => {
+      if (!state || (e.pointerId !== undefined && e.pointerId !== state.id)) return;
+      put(el, state.left + (e.clientX - state.x), state.top + (e.clientY - state.y));
+    };
+    const end = e => {
+      if (!state) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== state.id) return;
+      try { if (e && e.pointerId !== undefined) handle.releasePointerCapture(e.pointerId); } catch (err) {}
+      state = null;
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+  };
+  if (deskBtn) deskBtn.addEventListener('click', () => {
+    if (win.hidden) openWin(deskBtn);
+    else closeWin();
+  });
+  if (winClose) winClose.addEventListener('click', closeWin);
+  if (detailClose) detailClose.addEventListener('click', () => closeDetail(true));
+  items.forEach(item => item.addEventListener('click', () => openDetail(item)));
+  dragify(win, winBar);
+  dragify(detail, detailBar);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!detail.hidden) {
+      e.preventDefault();
+      closeDetail(true);
+    } else if (!win.hidden) {
+      e.preventDefault();
+      closeWin();
+    }
+  });
 })();
 </script>
 </body>

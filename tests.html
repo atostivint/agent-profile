@@ -484,8 +484,11 @@
         try { deskServed.push((await fetch(new URL(img.getAttribute('src'), w().location.href), { cache: 'no-store' })).status); }
         catch (e) { deskServed.push(0); }
       }
+      /* Projets is a button now: it opens the folder window inside this page,
+         so only the repository and the document are anchors. */
       const deskLinks = qa('.desk a.desk-item').map(a => a.getAttribute('href')).join(',') ===
-                        'projects.html,https://github.com/atostivint/agent-profile,https://cv.alexandre.tostivint.bzh/resume.pdf';
+                        'https://github.com/atostivint/agent-profile,https://cv.alexandre.tostivint.bzh/resume.pdf' &&
+                        !!q('#desk-projets');
       const deskLabelsOk = /^(Projects|Projets)$/.test(deskLabels[0] || '') &&
                            /^(Project properties|Propriétés du projet)$/.test(deskLabels[1] || '') &&
                            deskLabels[2] === 'agent-profile' &&

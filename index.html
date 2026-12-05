@@ -35,12 +35,11 @@
 (function () {
   try {
     var t = localStorage.getItem('profile-theme');
-    /* No stored preference, or a value the menu does not offer, falls back to
-       the XP theme; an explicit "default" stays the system-driven theme. */
-    if (t === 'default') return;
-    var next = (t === 'xp' || t === 'dark' || t === 'light') ? t : 'xp';
+    /* No stored preference, or a value the menu does not offer (including the
+       retired light and dark themes), falls back to the XP theme. */
+    var next = (t === 'xp' || t === 'highcontrast' || t === 'kde3') ? t : 'xp';
     document.documentElement.setAttribute('data-theme', next);
-    document.querySelector('meta[name="color-scheme"]').setAttribute('content', next === 'dark' ? 'dark' : 'light');
+    document.querySelector('meta[name="color-scheme"]').setAttribute('content', next === 'highcontrast' ? 'dark' : 'light');
   } catch (e) {
     /* localStorage blocked: same fallback, and the same light colour scheme,
        so the browser chrome never stays in the dark default. */
@@ -254,34 +253,11 @@
 </script>
 <style>
   /* ---- palettes ---------------------------------------------------------
-     Dark is the operator view (hard-edged, green prompt, amber headings).
-     Light borrows the greys and the blue accent of the spec-sheet sketch on
-     plain white, so it reads like a technical document rather than a
-     washed-out terminal. Both are driven by the same variables.            */
+     Three themes, all driven by the same variables: XP Luna (the default),
+     the XP high contrast black scheme, and KDE 3 (grey 3D bevels, closer to
+     Windows 98 than to XP, and assumed). `:root` keeps the neutral light
+     palette as the last-resort fallback, never used once a theme is set.    */
   :root {
-    --bg:#0a0c0f; --rail:#0d1117; --panel:#11151a; --chrome:#0e1216;
-    --line:#232a33; --ink:#d6dee7; --head:#ffffff; --dim:#8f98a4;
-    --accent:#79c0ff; --prompt:#7ee787; --subhead:#f0b429; --mark:#7d8794;
-    --quote:#0d1216; --code:#161c22; --shadow:0 24px 60px rgba(0,0,0,.45);
-    --rule-dot:#1c232b; --tint:rgba(214,222,231,.07);
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg:#ffffff; --rail:#f7f8fa; --panel:#ffffff; --chrome:#f3f5f8;
-      --line:#e6e8eb; --ink:#333a43; --head:#14181d; --dim:#5b6470;
-      --accent:#1f4fd8; --prompt:#0f7b3f; --subhead:#334155; --mark:#5b6470;
-      --quote:#f8f9fb; --code:#f3f5f8; --shadow:0 18px 44px rgba(15,23,42,.08);
-      --rule-dot:#e6e8eb; --tint:rgba(20,24,29,.07);
-    }
-  }
-  html[data-theme="dark"] {
-    --bg:#0a0c0f; --rail:#0d1117; --panel:#11151a; --chrome:#0e1216;
-    --line:#232a33; --ink:#d6dee7; --head:#ffffff; --dim:#8f98a4;
-    --accent:#79c0ff; --prompt:#7ee787; --subhead:#f0b429; --mark:#7d8794;
-    --quote:#0d1216; --code:#161c22; --shadow:0 24px 60px rgba(0,0,0,.45);
-    --rule-dot:#1c232b; --tint:rgba(214,222,231,.07);
-  }
-  html[data-theme="light"] {
     --bg:#ffffff; --rail:#f7f8fa; --panel:#ffffff; --chrome:#f3f5f8;
     --line:#e6e8eb; --ink:#333a43; --head:#14181d; --dim:#5b6470;
     --accent:#1f4fd8; --prompt:#0f7b3f; --subhead:#334155; --mark:#5b6470;
@@ -294,6 +270,25 @@
     --accent:#0a246a; --prompt:#1e6b2f; --subhead:#0a246a; --mark:#6b7280;
     --quote:#f5f6f7; --code:#e4e8ee; --shadow:0 8px 24px rgba(10,36,106,.12);
     --rule-dot:#c9d1db; --tint:rgba(10,36,106,.07);
+  }
+  /* XP high contrast black: the scheme Windows XP ships for low vision.
+     Pure black surfaces, white text, the yellow highlight the scheme uses for
+     headings and links, and hard edges instead of shadows and blur. */
+  html[data-theme="highcontrast"] {
+    --bg:#000000; --rail:#000000; --panel:#000000; --chrome:#000000;
+    --line:#ffffff; --ink:#ffffff; --head:#ffff00; --dim:#ffffff;
+    --accent:#ffff00; --prompt:#00ff00; --subhead:#ffff00; --mark:#ffffff;
+    --quote:#000000; --code:#000000; --shadow:none;
+    --rule-dot:#ffffff; --tint:rgba(255,255,255,.16);
+  }
+  /* KDE 3: the warm grey of the KDE 3 window manager, sunken white entry
+     fields, 1px 3D bevels, square corners and the blue selection. */
+  html[data-theme="kde3"] {
+    --bg:#d6d3ce; --rail:#d6d3ce; --panel:#ffffff; --chrome:#d6d3ce;
+    --line:#8f8a82; --ink:#000000; --head:#000000; --dim:#4a463f;
+    --accent:#0033cc; --prompt:#006600; --subhead:#003399; --mark:#5a564e;
+    --quote:#efede9; --code:#efede9; --shadow:0 4px 14px rgba(0,0,0,.22);
+    --rule-dot:#a8a29a; --tint:rgba(0,0,0,.07);
   }
   html[data-theme="xp"] body { font-family: Tahoma, Verdana, sans-serif; font-size: 12px; }
   /* Local XP-era wallpaper behind the window, not inside it: .win and .rail
@@ -903,7 +898,8 @@
   html[data-theme="xp"] #xp-submenu .xp-item::before { content: "\2022"; color: #0a246a; margin-right: 3px; }
   html[data-theme="xp"] #xp-submenu .xp-item[aria-checked="true"]::after { content: "\2713"; color: #1e6b2f; }
   .props-panel[hidden] { display: none; }
-  /* Properties window: modern macOS by default, Windows XP under data-theme="xp". */
+  /* Properties window: neutral shell, then Windows XP under data-theme="xp",
+     XP high contrast and KDE 3 further down. */
   .props-panel {
     position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
     width: min(760px, calc(100vw - 24px)); height: min(620px, calc(100vh - 24px));
@@ -915,35 +911,13 @@
     -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   }
   .props-panel.is-unlocked { transform: none; }
-  @media (prefers-color-scheme: dark) {
-    html:not([data-theme]) .props-panel {
-      background: rgba(22,27,34,.96); border-color: rgba(255,255,255,.14);
-      box-shadow: 0 18px 44px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.4);
-    }
-  }
-  html[data-theme="dark"] .props-panel {
-    background: rgba(22,27,34,.96); border-color: rgba(255,255,255,.14);
-    box-shadow: 0 18px 44px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.4);
-  }
-  html[data-theme="light"] .props-panel {
-    background: rgba(250,250,252,.94); border-color: rgba(0,0,0,.14);
-  }
   @supports not ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
     .props-panel { background: #fbfbfd; }
-    html[data-theme="dark"] .props-panel { background: #161b22; }
   }
   .props-bar {
     display: flex; align-items: center; gap: 6px; padding: 4px 8px 4px 14px;
     background: rgba(255,255,255,.62); border-bottom: 1px solid rgba(0,0,0,.10);
     color: var(--head); font-size: 13px; font-weight: 600; user-select: none;
-  }
-  @media (prefers-color-scheme: dark) {
-    html:not([data-theme]) .props-bar {
-      background: rgba(255,255,255,.06); border-bottom-color: rgba(255,255,255,.10);
-    }
-  }
-  html[data-theme="dark"] .props-bar {
-    background: rgba(255,255,255,.06); border-bottom-color: rgba(255,255,255,.10);
   }
   .props-panel:has(#props-lock[aria-checked="false"]) .props-bar { cursor: move; }
   .props-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1003,6 +977,140 @@
     background: linear-gradient(#7cbcff, #2a6fe8 55%, #1550cf);
   }
   html[data-theme="xp"] #props-frame { background: #ffffff; }
+
+  /* ---- XP high contrast black -------------------------------------------
+     The XP palette is gone, the XP shape stays: black surfaces, one white
+     hairline everywhere a border was soft, square corners, no shadow, no
+     blur, and the yellow the scheme reserves for headings and links. */
+  html[data-theme="highcontrast"] body {
+    background: #000000; font-family: Tahoma, Verdana, sans-serif; font-size: 12px;
+  }
+  html[data-theme="highcontrast"] .win {
+    background: #000000; border: 1px solid #ffffff; border-radius: 0; box-shadow: none;
+  }
+  html[data-theme="highcontrast"] .bar {
+    background: #000000; border-bottom: 1px solid #ffffff; border-radius: 0;
+    padding: 6px 8px; box-shadow: none;
+  }
+  html[data-theme="highcontrast"] .bar .title { color: #ffffff; font-weight: 700; text-shadow: none; }
+  html[data-theme="highcontrast"] .dot { background: #000000; border: 1px solid #ffffff; }
+  html[data-theme="highcontrast"] .rail { background: #000000; border-right: 1px solid #ffffff; }
+  html[data-theme="highcontrast"] .rail nav a { color: #ffffff; }
+  html[data-theme="highcontrast"] .rail nav a.active {
+    background: #ffffff; color: #000000; border-left-color: #ffff00;
+  }
+  html[data-theme="highcontrast"] a { color: #ffff00; border-bottom-color: #ffff00; }
+  html[data-theme="highcontrast"] :focus-visible { outline: 1px dotted #ffffff; outline-offset: 2px; }
+  html[data-theme="highcontrast"] .quicklinks a,
+  html[data-theme="highcontrast"] .lang-switch button,
+  html[data-theme="highcontrast"] .projects-details summary {
+    background: #000000; border: 1px solid #ffffff; border-radius: 0; color: #ffffff;
+  }
+  html[data-theme="highcontrast"] .quicklinks a:hover,
+  html[data-theme="highcontrast"] .lang-switch button:hover,
+  html[data-theme="highcontrast"] .projects-details summary:hover {
+    background: #ffffff; color: #000000; border-color: #ffffff;
+  }
+  html[data-theme="highcontrast"] .win .body .projects a {
+    background: #000000; border: 1px solid #ffffff; border-radius: 0; color: #ffffff;
+  }
+  html[data-theme="highcontrast"] .projects .ptag,
+  html[data-theme="highcontrast"] .stag {
+    background: #000000; border: 1px solid #ffffff; border-radius: 0; color: #ffffff;
+  }
+  html[data-theme="highcontrast"] code { border: 1px solid #ffffff; border-radius: 0; }
+  html[data-theme="highcontrast"] mark[data-search-hit] { background: #ffff00; color: #000000; }
+  html[data-theme="highcontrast"] .xp-menu {
+    background: #000000; border: 1px solid #ffffff; border-radius: 0; box-shadow: none;
+    color: #ffffff; font-family: Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="highcontrast"] .xp-item:hover,
+  html[data-theme="highcontrast"] .xp-item:focus { background: #ffffff; color: #000000; }
+  html[data-theme="highcontrast"] .props-panel {
+    background: #000000; border: 1px solid #ffffff; border-radius: 0; box-shadow: none;
+    font-family: Tahoma, Verdana, sans-serif;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html[data-theme="highcontrast"] .props-bar {
+    background: #000000; border-bottom: 1px solid #ffffff; color: #ffff00;
+  }
+  html[data-theme="highcontrast"] .props-btn {
+    background: #000000; border: 1px solid #ffffff; border-radius: 0; color: #ffffff;
+  }
+  html[data-theme="highcontrast"] .props-btn:hover {
+    background: #ffffff; border-color: #ffffff; color: #000000;
+  }
+  html[data-theme="highcontrast"] #props-frame { background: #000000; }
+
+  /* ---- KDE 3 ------------------------------------------------------------
+     The KDE 3 window manager, drawn in CSS only: warm grey surfaces, 1px 3D
+     bevels on every framed element, square corners, a light blue title bar
+     with dark bold text and the KDE blue selection. Closer to Windows 98
+     than to XP, which is the point. No image, no font file. */
+  html[data-theme="kde3"] body { font-family: Verdana, Tahoma, "DejaVu Sans", sans-serif; }
+  html[data-theme="kde3"] .win {
+    background: #ffffff; border: 1px solid; border-color: #ffffff #5a564e #5a564e #ffffff;
+    border-radius: 0; box-shadow: none;
+  }
+  html[data-theme="kde3"] .bar {
+    background: linear-gradient(180deg, #c2d0e5 0%, #9db2d1 50%, #8095ba 100%);
+    border-bottom: 1px solid #5a564e; border-radius: 0; padding: 5px 8px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  html[data-theme="kde3"] .bar .dot { background: #d6d3ce; border: 1px outset #f4f2ef; border-radius: 0; }
+  html[data-theme="kde3"] .bar .title { color: #000000; font-weight: 700; }
+  html[data-theme="kde3"] .rail { background: #d6d3ce; border-right: 1px solid #5a564e; }
+  html[data-theme="kde3"] .rail nav a { color: #000000; }
+  html[data-theme="kde3"] .rail nav a.active {
+    background: #3366cc; color: #ffffff; border-left-color: #3366cc;
+  }
+  html[data-theme="kde3"] :focus-visible { outline: 1px dotted #000000; outline-offset: 1px; border-radius: 0; }
+  html[data-theme="kde3"] .quicklinks a,
+  html[data-theme="kde3"] .lang-switch button,
+  html[data-theme="kde3"] .projects-details summary {
+    background: linear-gradient(180deg, #f4f2ef, #d6d3ce);
+    border: 1px solid; border-color: #ffffff #5a564e #5a564e #ffffff;
+    border-radius: 0; color: #000000; box-shadow: none;
+  }
+  html[data-theme="kde3"] .quicklinks a:hover,
+  html[data-theme="kde3"] .lang-switch button:hover,
+  html[data-theme="kde3"] .projects-details summary:hover {
+    background: linear-gradient(180deg, #fdfcfa, #e4e1dc); color: #000000;
+  }
+  html[data-theme="kde3"] .win .body .projects a {
+    background: #ffffff; border: 1px solid; border-color: #5a564e #ffffff #ffffff #5a564e;
+    border-radius: 0;
+  }
+  html[data-theme="kde3"] .projects .ptag,
+  html[data-theme="kde3"] .stag {
+    background: #efede9; border: 1px solid #5a564e; border-radius: 0; color: #000000;
+  }
+  html[data-theme="kde3"] .xp-menu {
+    background: #d6d3ce; border: 1px solid; border-color: #ffffff #5a564e #5a564e #ffffff;
+    border-radius: 0; box-shadow: 0 4px 14px rgba(0,0,0,.28);
+    color: #000000; font-family: Verdana, Tahoma, "DejaVu Sans", sans-serif;
+  }
+  html[data-theme="kde3"] .xp-item:hover,
+  html[data-theme="kde3"] .xp-item:focus { background: #3366cc; color: #ffffff; }
+  html[data-theme="kde3"] .props-panel {
+    background: #d6d3ce; border: 1px solid; border-color: #ffffff #5a564e #5a564e #ffffff;
+    border-radius: 0; box-shadow: 0 4px 14px rgba(0,0,0,.28);
+    font-family: Verdana, Tahoma, "DejaVu Sans", sans-serif;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html[data-theme="kde3"] .props-bar {
+    background: linear-gradient(180deg, #c2d0e5 0%, #9db2d1 50%, #8095ba 100%);
+    border-bottom: 1px solid #5a564e; color: #000000; font-weight: 700;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  html[data-theme="kde3"] .props-btn {
+    background: #d6d3ce; border: 1px solid; border-color: #ffffff #5a564e #5a564e #ffffff;
+    border-radius: 0; color: #000000; box-shadow: none;
+  }
+  html[data-theme="kde3"] .props-btn:hover { background: #e4e1dc; }
+  html[data-theme="kde3"] .props-lock-ico::after { background: #d6d3ce; }
+  html[data-theme="kde3"] #props-frame { background: #ffffff; }
+
   /* Minos assistant: an XP-only Clippy-style speech bubble above the pet.
      Office 97 palette: pale yellow fill, one black hairline, square corners,
      Tahoma at 11px, grey bevelled buttons, and a two-triangle tail. */
@@ -1740,10 +1848,9 @@ handshake_agent=machine-signal
   <button type="button" role="menuitem" class="xp-item" data-open-target="https://cv.alexandre.tostivint.bzh/resume.pdf"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span>Adobe Acrobat Reader</span></button>
 </div>
 <div class="xp-menu" id="xp-submenu" role="menu" aria-label="Theme" data-en="Theme" data-fr="Thème" aria-hidden="true" hidden>
-  <button type="button" role="menuitemradio" class="xp-item" aria-checked="true" data-theme-value="default"><span class="xp-ico" aria-hidden="true"></span><span data-en="Default" data-fr="Par défaut">Default</span></button>
-  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="xp"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="XP Luna" data-fr="XP Luna">XP Luna</span></button>
-  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="dark"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Dark" data-fr="Sombre">Dark</span></button>
-  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="light"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Light" data-fr="Clair">Light</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="true" data-theme-value="xp"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="XP Luna" data-fr="XP Luna">XP Luna</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="highcontrast"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="High Contrast" data-fr="Contraste élevé">High Contrast</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="kde3"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="KDE 3" data-fr="KDE 3">KDE 3</span></button>
 </div>
 <div class="minos" id="minos" role="button" tabindex="0" aria-label="Pet Minos" data-en="Pet Minos" data-fr="Caresser Minos" hidden></div>
 <div class="minos-assistant" id="minos-assistant" role="dialog" aria-label="Minos assistant" data-en="Minos assistant" data-fr="Assistant Minos" hidden>
@@ -1876,7 +1983,7 @@ handshake_agent=machine-signal
   const items = [...menu.querySelectorAll('.xp-item')];
   const options = [...submenu.querySelectorAll('[data-theme-value]')];
   const meta = document.querySelector('meta[name="color-scheme"]');
-  const valid = ['default', 'xp', 'dark', 'light'];
+  const valid = ['xp', 'highcontrast', 'kde3'];
   const place = (el, x, y) => {
     el.hidden = false;
     el.setAttribute('aria-hidden', 'false');
@@ -1933,9 +2040,8 @@ handshake_agent=machine-signal
   };
   const applyTheme = (theme, persist) => {
     const next = valid.indexOf(theme) >= 0 ? theme : 'xp';
-    if (next === 'default') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', next);
-    meta.setAttribute('content', next === 'dark' ? 'dark' : next === 'default' ? 'dark light' : 'light');
+    document.documentElement.setAttribute('data-theme', next);
+    meta.setAttribute('content', next === 'highcontrast' ? 'dark' : 'light');
     options.forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeValue === next)));
     if (persist) { try { localStorage.setItem('profile-theme', next); } catch (e) {} }
     closeAll();

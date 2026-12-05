@@ -614,15 +614,70 @@
       await waitFor(() => visible(q('#xp-menu')));
       click('#xp-baguette');
       const hiddenAgain = await waitFor(() => baguette.getAttribute('aria-checked') === 'false' && hidden(minos));
+      /* Turning mode baguette off closes the menu, so it is opened again here:
+         the submenu checks below measure a menu a visitor can actually see. */
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
+      const menuReopened = await waitFor(() => visible(q('#xp-menu')));
       click('#xp-openwith-parent');
       const openwithOpen = await waitFor(() => visible(q('#xp-openwith-submenu')));
       const openwithLabels = qa('#xp-openwith-submenu [data-open-target]').map(b => b.textContent.trim());
+      /* Both submenus cascade to the right of their parent item and leave the
+         parent menu readable, the Windows behaviour this menu imitates. */
+      const menuBoxOpenwith = q('#xp-menu').getBoundingClientRect();
+      const openwithItem = q('#xp-openwith-parent').getBoundingClientRect();
+      const openwithBox = q('#xp-openwith-submenu').getBoundingClientRect();
+      const openwithCascade = openwithBox.left >= menuBoxOpenwith.right - 3 &&
+                              openwithBox.left >= openwithItem.right - 3 &&
+                              Math.abs(openwithBox.top - openwithItem.top) <= 4;
       q('#xp-openwith-parent').dispatchEvent(new (w().MouseEvent)('mouseleave', { bubbles: false }));
       q('#xp-openwith-submenu').dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowLeft', bubbles: true }));
       const openwithClosed = await waitFor(() => hidden(q('#xp-openwith-submenu')));
       click('#xp-theme-parent');
       const subOpen = await waitFor(() => visible(q('#xp-submenu')));
       const options = qa('#xp-submenu [data-theme-value]').map(b => b.getAttribute('data-theme-value'));
+      const menuBox = q('#xp-menu').getBoundingClientRect();
+      const themeItem = q('#xp-theme-parent').getBoundingClientRect();
+      const subBox = q('#xp-submenu').getBoundingClientRect();
+      const cascadeRight = subBox.left >= menuBox.right - 3 && subBox.left >= themeItem.right - 3;
+      const cascadeAligned = Math.abs(subBox.top - themeItem.top) <= 4;
+      const parentKept = visible(q('#xp-menu')) && menuBox.left >= 0 &&
+                         menuBox.right <= w().innerWidth + 1 && subBox.right <= w().innerWidth + 1;
+      /* One bitmap per item, from img/xp/, every file served by the site, and no
+         border left over from the placeholder squares. */
+      const icoOf = sel => {
+        const el = q(sel);
+        const span = el ? el.querySelector('.xp-ico') : null;
+        return span ? w().getComputedStyle(span).backgroundImage : '';
+      };
+      const icoMap = {
+        open: '#xp-menu [data-action="open"]',
+        openwith: '#xp-openwith-parent',
+        quick: '#xp-menu [data-action="quick"]',
+        copy: '#xp-menu [data-action="copy"]',
+        refresh: '#xp-menu [data-action="refresh"]',
+        baguette: '#xp-baguette',
+        theme: '#xp-theme-parent',
+        properties: '#xp-menu [data-action="properties"]',
+        copilot: '#xp-openwith-submenu [data-open-target$="atostivint/agent-profile"]',
+        adobe: '#xp-openwith-submenu [data-open-target$="resume.pdf"]'
+      };
+      const icoFiles = Object.keys(icoMap).map(k => icoOf(icoMap[k]));
+      const icoAll = icoFiles.every(v => /\/img\/xp\/xp-[a-z-]+\.png/.test(v));
+      const icoDistinct = new Set(icoFiles).size === icoFiles.length;
+      let icoServedCount = 0;
+      for (const v of icoFiles) {
+        const url = v.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+        try {
+          const res = await fetch(new URL(url, w().location.href).href, { cache: 'no-store' });
+          if (res.status === 200) icoServedCount += 1;
+        } catch (e) {}
+      }
+      const icoServed = icoServedCount === icoFiles.length;
+      const icoNoBorder = qa('#xp-menu .xp-ico, #xp-submenu .xp-ico, #xp-openwith-submenu .xp-ico')
+        .every(x => {
+          const cs = w().getComputedStyle(x);
+          return cs.borderTopWidth === '0px' && cs.width === '20px' && cs.height === '20px';
+        });
       q('#xp-theme-parent').dispatchEvent(new (w().MouseEvent)('mouseleave', { bubbles: false }));
       q('#xp-submenu').dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowLeft', bubbles: true }));
       const subClosed = await waitFor(() => hidden(q('#xp-submenu')));
@@ -829,9 +884,11 @@
       const ok = langReset && menuOpen && inMenu && shown && hiddenAgain && subOpen && subClosed && menuClosed &&
                  sameLabel && startsHidden && sprite && framesExact && keyboardReached &&
                  clickable && petted && unpetted && keyPetted &&
-                 openwithOpen && openwithClosed &&
+                 menuReopened && openwithOpen && openwithClosed && openwithCascade &&
                  openwithLabels.join('|') === 'GitHub Copilot|Adobe Acrobat Reader' &&
                  options.length === 4 && options.indexOf('xp') >= 0 &&
+                 cascadeRight && cascadeAligned && parentKept &&
+                 icoAll && icoDistinct && icoServed && icoNoBorder &&
                  propsOpen && frameLoaded && glyphOk && lockedDefault && lockedStayed && unlocked &&
                  dragged && clamped && relocked && escapeClosed && focusRestored && propsClosed &&
                  singleTitle && titleLocalized && langFrUpdated && langEnUpdated && contextSeen &&
@@ -848,6 +905,11 @@
                           ', pet=' + clickable + '/' + petted + '/' + unpetted + '/' + keyPetted +
                           ', sprite=' + sprite + ', frames=' + framesExact + ' (' + Math.round(mw) + 'px)' +
                           ', keyboard=' + keyboardReached + ', openwith=' + openwithOpen + '/' + openwithClosed +
+                          ', cascade=' + [openwithCascade, cascadeRight, cascadeAligned, parentKept].join('/') +
+                          ', box=' + [menuBoxOpenwith.left, menuBoxOpenwith.right, openwithItem.top, openwithBox.left,
+                            openwithBox.top, openwithBox.right, menuBox.left, menuBox.right, themeItem.top,
+                            subBox.left, subBox.top, subBox.right, w().innerWidth, w().innerHeight].map(Math.round).join(',') +
+                          ', ico=' + [icoAll, icoDistinct, icoServedCount, icoNoBorder].join('/') +
                           ', props=' + propsOpen + '/' + frameLoaded + '/' + glyphOk + '/' + lockedDefault + '/' + lockedStayed + '/' + unlocked + '/' + dragged +
                           '/' + clamped + '/' + relocked + '/' + escapeClosed + '/' + focusRestored + '/' + propsClosed +
                           ', chrome=' + singleTitle + '/' + titleEn + '>' + titleFr +

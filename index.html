@@ -850,6 +850,12 @@
     .xp-menu { background: #f6f6f6; }
   }
   .xp-menu[hidden] { display: none; }
+  /* Below 620 px two 18 rem panels cannot sit side by side: both size to their
+     content, so a cascade submenu still opens on the right of its parent item
+     and leaves the parent menu readable. */
+  @media (max-width: 620px) {
+    .xp-menu { min-width: 0; max-width: calc(100vw - 16px); }
+  }
   /* While a press is a candidate long press, iOS must not select text or lift
      its callout. The class is removed on move, end, cancel or scroll. */
   html.is-long-pressing, html.is-long-pressing body,
@@ -866,13 +872,26 @@
   .xp-item[aria-checked="true"] { font-weight: 600; }
   #xp-submenu .xp-item[aria-checked="true"]::after { content: "\2713"; margin-left: auto; color: #0a6cff; }
   .xp-sep { height: 1px; margin: 4px 8px; background: #d6d6d6; }
-  .xp-ico { width: 16px; height: 16px; flex: 0 0 auto; border: 1px solid rgba(0,0,0,.18); border-radius: 3px; background: #dce6f7; }
-  .xp-ico-open { background: #f9d776; }
-  .xp-ico-with { background: #b9d6f2; }
-  .xp-ico-copy { background: #dedede; }
-  .xp-ico-refresh { background: #c8e6c9; }
-  .xp-ico-theme { background: #d5c7ef; }
-  .xp-ico-props { background: #e6e6e6; }
+  /* One class per bitmap, so no two items share an image. The files are 32x32
+     PNG from img/xp/ and the box below scales them down. */
+  .xp-ico {
+    width: 16px; height: 16px; flex: 0 0 auto;
+    border: 0; border-radius: 0; background-color: transparent;
+    background-repeat: no-repeat; background-position: center; background-size: 100% 100%;
+  }
+  .xp-ico-open-folder { background-image: url("img/xp/xp-open-folder.png"); }
+  .xp-ico-open-with { background-image: url("img/xp/xp-open-with.png"); }
+  .xp-ico-quick-look { background-image: url("img/xp/xp-quick-look.png"); }
+  .xp-ico-copy { background-image: url("img/xp/xp-copy.png"); }
+  .xp-ico-refresh { background-image: url("img/xp/xp-refresh.png"); }
+  .xp-ico-baguette { background-image: url("img/xp/xp-baguette.png"); }
+  .xp-ico-theme { background-image: url("img/xp/xp-theme.png"); }
+  .xp-ico-properties { background-image: url("img/xp/xp-properties.png"); }
+  .xp-ico-github-copilot { background-image: url("img/xp/xp-github-copilot.png"); }
+  .xp-ico-adobe-reader { background-image: url("img/xp/xp-adobe-acrobat-reader.png"); }
+  /* Native 32 px pixels stay hard at 20 px; the five downscaled artworks do not. */
+  .xp-ico-open-folder, .xp-ico-open-with, .xp-ico-quick-look,
+  .xp-ico-github-copilot, .xp-ico-adobe-reader { image-rendering: pixelated; }
   .xp-arrow { margin-left: auto; font-size: 11px; }
   #xp-baguette[aria-checked="true"]::after { content: "\2713"; margin-left: auto; color: #0a4fc4; }
   html[data-theme="xp"] #xp-baguette[aria-checked="true"]::after { color: #1e6b2f; }
@@ -899,8 +918,7 @@
   html[data-theme="xp"] .xp-item { min-height: 30px; padding: 3px 6px; border-radius: 0; gap: 6px; }
   html[data-theme="xp"] .xp-item:hover, html[data-theme="xp"] .xp-item:focus { background: #316ac5; color: #ffffff; }
   html[data-theme="xp"] .xp-sep { height: 0; margin: 3px 4px; border-top: 1px solid #ffffff; border-bottom: 1px solid #a9b4c2; background: transparent; }
-  html[data-theme="xp"] .xp-ico { width: 20px; height: 20px; border: 1px solid #24428c; border-radius: 2px; }
-  html[data-theme="xp"] #xp-submenu .xp-item::before { content: "\2022"; color: #0a246a; margin-right: 3px; }
+  html[data-theme="xp"] .xp-ico { width: 20px; height: 20px; }
   html[data-theme="xp"] #xp-submenu .xp-item[aria-checked="true"]::after { content: "\2713"; color: #1e6b2f; }
   .props-panel[hidden] { display: none; }
   /* Properties window: modern macOS by default, Windows XP under data-theme="xp". */
@@ -1719,10 +1737,10 @@ handshake_agent=machine-signal
   </main>
 </div>
 <div class="xp-menu" id="xp-menu" role="menu" aria-label="Context menu" data-en="Context menu" data-fr="Menu contextuel" aria-hidden="true" hidden>
-  <button type="button" role="menuitem" class="xp-item" data-action="open"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Open" data-fr="Ouvrir">Open</span></button>
-  <button type="button" role="menuitem" class="xp-item" id="xp-openwith-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span data-en="Open with" data-fr="Ouvrir avec">Open with</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-action="open"><span class="xp-ico xp-ico-open-folder" aria-hidden="true"></span><span data-en="Open" data-fr="Ouvrir">Open</span></button>
+  <button type="button" role="menuitem" class="xp-item" id="xp-openwith-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-open-with" aria-hidden="true"></span><span data-en="Open with" data-fr="Ouvrir avec">Open with</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
   <div class="xp-sep" role="separator"></div>
-  <button type="button" role="menuitem" class="xp-item mac-only" data-action="quick"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Quick Look" data-fr="Quick Look">Quick Look</span></button>
+  <button type="button" role="menuitem" class="xp-item mac-only" data-action="quick"><span class="xp-ico xp-ico-quick-look" aria-hidden="true"></span><span data-en="Quick Look" data-fr="Quick Look">Quick Look</span></button>
   <button type="button" role="menuitem" class="xp-item" data-action="copy"><span class="xp-ico xp-ico-copy" aria-hidden="true"></span><span data-en="Copy" data-fr="Copier">Copy</span></button>
   <button type="button" role="menuitem" class="xp-item xp-only" data-action="refresh"><span class="xp-ico xp-ico-refresh" aria-hidden="true"></span><span data-en="Refresh" data-fr="Actualiser">Refresh</span></button>
   <div class="xp-sep" role="separator"></div>
@@ -1730,20 +1748,20 @@ handshake_agent=machine-signal
     <span class="xp-dot-red"></span><span class="xp-dot-orange"></span><span class="xp-dot-yellow"></span>
     <span class="xp-dot-green"></span><span class="xp-dot-blue"></span><span class="xp-dot-purple"></span><span class="xp-dot-grey"></span>
   </div>
-  <button type="button" role="menuitemradio" class="xp-item" id="xp-baguette" aria-checked="false"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span>mode baguette</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" id="xp-baguette" aria-checked="false"><span class="xp-ico xp-ico-baguette" aria-hidden="true"></span><span>mode baguette</span></button>
   <button type="button" role="menuitem" class="xp-item" id="xp-theme-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Theme" data-fr="Thème">Theme</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
   <div class="xp-sep xp-only" role="separator"></div>
-  <button type="button" role="menuitem" class="xp-item" data-action="properties"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-action="properties"><span class="xp-ico xp-ico-properties" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
 </div>
 <div class="xp-menu" id="xp-openwith-submenu" role="menu" aria-label="Open with" data-en="Open with" data-fr="Ouvrir avec" aria-hidden="true" hidden>
-  <button type="button" role="menuitem" class="xp-item" data-open-target="https://github.com/atostivint/agent-profile"><span class="xp-ico xp-ico-with" aria-hidden="true"></span><span>GitHub Copilot</span></button>
-  <button type="button" role="menuitem" class="xp-item" data-open-target="https://cv.alexandre.tostivint.bzh/resume.pdf"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span>Adobe Acrobat Reader</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-open-target="https://github.com/atostivint/agent-profile"><span class="xp-ico xp-ico-github-copilot" aria-hidden="true"></span><span>GitHub Copilot</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-open-target="https://cv.alexandre.tostivint.bzh/resume.pdf"><span class="xp-ico xp-ico-adobe-reader" aria-hidden="true"></span><span>Adobe Acrobat Reader</span></button>
 </div>
 <div class="xp-menu" id="xp-submenu" role="menu" aria-label="Theme" data-en="Theme" data-fr="Thème" aria-hidden="true" hidden>
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="true" data-theme-value="default"><span class="xp-ico" aria-hidden="true"></span><span data-en="Default" data-fr="Par défaut">Default</span></button>
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="xp"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="XP Luna" data-fr="XP Luna">XP Luna</span></button>
-  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="dark"><span class="xp-ico xp-ico-props" aria-hidden="true"></span><span data-en="Dark" data-fr="Sombre">Dark</span></button>
-  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="light"><span class="xp-ico xp-ico-open" aria-hidden="true"></span><span data-en="Light" data-fr="Clair">Light</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="dark"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Dark" data-fr="Sombre">Dark</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="light"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Light" data-fr="Clair">Light</span></button>
 </div>
 <div class="minos" id="minos" role="button" tabindex="0" aria-label="Pet Minos" data-en="Pet Minos" data-fr="Caresser Minos" hidden></div>
 <div class="minos-assistant" id="minos-assistant" role="dialog" aria-label="Minos assistant" data-en="Minos assistant" data-fr="Assistant Minos" hidden>
@@ -1884,6 +1902,24 @@ handshake_agent=machine-signal
     el.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px';
     el.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
   };
+  /* A cascade submenu opens against the right edge of its parent item, the way
+     Windows opens one, so the parent menu keeps its items visible. When the
+     right side lacks room it flips to the left of the item instead of covering
+     the parent; only a viewport too narrow for both panels leaves the submenu
+     clamped inside the screen and partly over the parent. */
+  const placeCascade = (el, anchor) => {
+    el.hidden = false;
+    el.setAttribute('aria-hidden', 'false');
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const margin = 8;
+    let left = anchor.right + 2;
+    if (left + w > innerWidth - margin) {
+      const flipped = anchor.left - w - 2;
+      left = flipped >= margin ? flipped : Math.max(margin, Math.min(left, innerWidth - w - margin));
+    }
+    el.style.left = left + 'px';
+    el.style.top = Math.max(margin, Math.min(anchor.top, innerHeight - h - margin)) + 'px';
+  };
   let returning = false;
   let submenuTimer = null;
   let openwithTimer = null;
@@ -1895,8 +1931,7 @@ handshake_agent=machine-signal
     openwithParent.setAttribute('aria-expanded', 'false');
   };
   const openOpenwith = moveFocus => {
-    const r = openwithParent.getBoundingClientRect();
-    place(openwithMenu, r.right + 2, r.top);
+    placeCascade(openwithMenu, openwithParent.getBoundingClientRect());
     openwithParent.setAttribute('aria-expanded', 'true');
     if (moveFocus) openwithOptions[0].focus();
   };
@@ -1926,8 +1961,7 @@ handshake_agent=machine-signal
     if (host && inside) host.focus({ preventScroll: true });
   };
   const openSubmenu = () => {
-    const r = themeParent.getBoundingClientRect();
-    place(submenu, r.right + 2, r.top);
+    placeCascade(submenu, themeParent.getBoundingClientRect());
     themeParent.setAttribute('aria-expanded', 'true');
     options[0].focus();
   };

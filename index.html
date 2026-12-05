@@ -314,7 +314,6 @@
   html[data-theme="xp"] .bar .title { margin-left: 2px; color: #ffffff; font: 700 12px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a; }
   html[data-theme="xp"] h1::before, html[data-theme="xp"] h2::before { content: none; }
   html[data-theme="xp"] h3::before { content: none; }
-  html[data-theme="xp"] .lang-switch button,
   html[data-theme="xp"] .quicklinks a,
   html[data-theme="xp"] .projects-details summary {
     background: linear-gradient(#ffffff, #ece9d8); border: 1px solid #245edb;
@@ -571,6 +570,17 @@
     cursor: pointer;
   }
   .desk-item img { width: 32px; height: 32px; image-rendering: pixelated; flex: 0 0 auto; }
+  /* Language shortcut: the flag of the language the click leads to, so the
+     icon advertises the destination instead of the current page. Once the
+     language toggle left the rail, this is the only control that flips it,
+     and it stays on the strip in the one column layout. It keeps the 32 px
+     box of every other desktop icon, with the flag letterboxed inside on a
+     white card so the white and red panels stay readable on the wallpaper. */
+  .desk-item .desk-flag {
+    width: 32px; height: 32px; object-fit: contain;
+    background: #ffffff; border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 2px;
+  }
   .desk-item .desk-lbl {
     font: 11px/1.25 Tahoma, Verdana, sans-serif; color: #ffffff;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, .9);
@@ -682,7 +692,6 @@
     .win .body { padding: 18px 16px; }
     h1 { font-size: 1.4rem; }
     body { font-size: 16px; }
-    .lang-switch { margin: 0; }
   }
   @media (max-width: 430px) {
     h1::before { content: "\276F\00a0"; }
@@ -736,7 +745,6 @@
     }
     .rail .id { display: none; }
     .rail-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }
-    .rail-actions .lang-switch { margin: 0; flex-wrap: nowrap; gap: 3px; }
     .rail-actions .touch-menu { margin: 0; padding: 0 10px; font-size: 12px; }
     .rail-drawer { display: none; }
     html.nav-open .rail { z-index: 260; }
@@ -919,12 +927,6 @@
   details.agent-notes[open] summary { margin-bottom: .8rem; }
   .win .body h2 + h3, .win .body h2 + article > h3:first-child { border-top: 0; padding-top: .4rem; }
   .lang[hidden] { display: none; }
-  .lang-switch { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 10px; }
-  .lang-switch button { font: inherit; font-size: 12px; width: 54px; height: 36px; min-height: 36px; min-width: 54px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--dim); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
-  .lang-switch button[aria-pressed="true"] { color: var(--head); border-color: var(--prompt); }
-  .lang-switch button:focus-visible { outline: 2px solid var(--prompt); outline-offset: 2px; }
-  .lang-switch button img { display: block; width: 44px; height: 30px; object-fit: contain; opacity: 1; background: #ffffff; border: 1px solid rgba(127,127,127,.6); border-radius: 3px; }
-  html[data-theme="xp"] .lang-switch button[aria-pressed="true"] { border-color: var(--prompt); }
   /* Touch fallback: the context menu needs a visible trigger where a long
      press is not discoverable. Hidden under a fine pointer, so the desktop
      layout does not change. */
@@ -1127,12 +1129,10 @@
   html[data-theme="highcontrast"] a { color: #ffff00; border-bottom-color: #ffff00; }
   html[data-theme="highcontrast"] :focus-visible { outline: 1px dotted #ffffff; outline-offset: 2px; }
   html[data-theme="highcontrast"] .quicklinks a,
-  html[data-theme="highcontrast"] .lang-switch button,
   html[data-theme="highcontrast"] .projects-details summary {
     background: #000000; border: 1px solid #ffffff; border-radius: 0; color: #ffffff;
   }
   html[data-theme="highcontrast"] .quicklinks a:hover,
-  html[data-theme="highcontrast"] .lang-switch button:hover,
   html[data-theme="highcontrast"] .projects-details summary:hover {
     background: #ffffff; color: #000000; border-color: #ffffff;
   }
@@ -1191,14 +1191,12 @@
   }
   html[data-theme="kde3"] :focus-visible { outline: 1px dotted #000000; outline-offset: 1px; border-radius: 0; }
   html[data-theme="kde3"] .quicklinks a,
-  html[data-theme="kde3"] .lang-switch button,
   html[data-theme="kde3"] .projects-details summary {
     background: linear-gradient(180deg, #f4f2ef, #d6d3ce);
     border: 1px solid; border-color: #ffffff #5a564e #5a564e #ffffff;
     border-radius: 0; color: #000000; box-shadow: none;
   }
   html[data-theme="kde3"] .quicklinks a:hover,
-  html[data-theme="kde3"] .lang-switch button:hover,
   html[data-theme="kde3"] .projects-details summary:hover {
     background: linear-gradient(180deg, #fdfcfa, #e4e1dc); color: #000000;
   }
@@ -1311,7 +1309,6 @@
         <div class="rl">Rennes, France</div>
       </div>
       <div class="rail-actions">
-        <div class="lang-switch" role="group" aria-label="Language" data-en="Language" data-fr="Langue"><button type="button" data-lang="fr" aria-pressed="false" aria-label="French" title="French" data-en="French" data-fr="Français"><img src="img/flags/fr.svg" alt="" width="44" height="30" /></button><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English" data-en="English" data-fr="Anglais"><img src="img/flags/us.svg" alt="" width="44" height="30" /></button></div>
         <button type="button" class="touch-menu" id="touch-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="xp-menu" data-en="Menu" data-fr="Menu">Menu</button>
       </div>
     </div>
@@ -1370,6 +1367,16 @@
       <img src="img/xp/xp-file-pdf.png" alt="" width="32" height="32" />
       <span class="desk-lbl">Alexandre.Tostivint.pdf</span>
     </a>
+    <!-- AT-LANG-1: the language toggle moves from the rail to the desktop, as a
+         single flag. The icon is the flag of the language the click leads to and
+         the label names it, so the shortcut reads as a destination in either
+         language. The script fills src, title, aria-label and label on every
+         language change, so no data-en/data-fr here: the label is the target
+         language, not the current one. -->
+    <button type="button" class="desk-item desk-lang" id="desk-lang" data-lang="en">
+      <img class="desk-flag" src="img/flags/us.svg" alt="" width="32" height="32" />
+      <span class="desk-lbl">English</span>
+    </button>
   </nav>
 
   <main id="main-content" tabindex="-1">
@@ -2041,7 +2048,27 @@ handshake_agent=machine-signal
 </div>
 <script>
 (() => {
-  const langButtons = [...document.querySelectorAll('.lang-switch button')];
+  /* The language toggle is a single flag on the desktop strip. The icon is the
+     flag of the language one click away, and the label, title and aria-label
+     all describe that destination in the language currently on screen. A two
+     button selector in the rail made the state explicit but cost a row of the
+     rail on every theme; one shortcut carries the same state. */
+  const langToggle = document.getElementById('desk-lang');
+  const langToggleImg = langToggle && langToggle.querySelector('img');
+  const langToggleLbl = langToggle && langToggle.querySelector('.desk-lbl');
+  const LANG_TOGGLE = {
+    fr: { target: 'en', flag: 'img/flags/us.svg', action: "Passer à l'anglais", label: 'English' },
+    en: { target: 'fr', flag: 'img/flags/fr.svg', action: 'Switch to French', label: 'Français' }
+  };
+  const setLangToggle = lang => {
+    if (!langToggle) return;
+    const spec = LANG_TOGGLE[lang] || LANG_TOGGLE.en;
+    if (langToggleImg) langToggleImg.src = spec.flag;
+    if (langToggleLbl) langToggleLbl.textContent = spec.label;
+    langToggle.dataset.lang = spec.target;
+    langToggle.setAttribute('aria-label', spec.action);
+    langToggle.setAttribute('title', spec.action);
+  };
   let refreshSpy = null;
   const labelled = [...document.querySelectorAll('[data-en][data-fr]')];
   const setNavLang = lang => {
@@ -2092,7 +2119,7 @@ handshake_agent=machine-signal
     setLabels(next);
     if (updateUrl) syncUrl(next);
     if (refreshSpy) refreshSpy();
-    langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
+    setLangToggle(next);
     document.dispatchEvent(new CustomEvent('profile-langchange', { detail: { lang: next } }));
   };
   const params = new URLSearchParams(location.search);
@@ -2101,11 +2128,11 @@ handshake_agent=machine-signal
   try { saved = localStorage.getItem('profile-lang'); } catch (e) {}
   const initial = explicit || saved || (navigator.language.startsWith('fr') ? 'fr' : 'en');
   applyLang(initial, false);
-  langButtons.forEach(b => b.addEventListener('click', () => {
-    const lang = b.dataset.lang === 'fr' ? 'fr' : 'en';
+  if (langToggle) langToggle.addEventListener('click', () => {
+    const lang = langToggle.dataset.lang === 'fr' ? 'fr' : 'en';
     applyLang(lang, true);
     try { localStorage.setItem('profile-lang', lang); } catch (e) {}
-  }));
+  });
 
   const links = [...document.querySelectorAll('.rail nav a')];
   if (!links.length) return;
@@ -2929,12 +2956,13 @@ handshake_agent=machine-signal
       b.setAttribute('aria-pressed', String(on));
     }
   }));
-  document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => {
+  const deskLang = document.getElementById('desk-lang');
+  if (deskLang) deskLang.addEventListener('click', () => {
     closeAll();
     closeAddrHist();
     resetSearch();
     updateAddr(location.hash);
-  }));
+  });
 
   let stored = 'xp';
   try { stored = localStorage.getItem('profile-theme') || 'xp'; } catch (e) {}

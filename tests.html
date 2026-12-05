@@ -78,12 +78,16 @@
   const click = sel => { const el = q(sel); if (!el) throw new Error('missing ' + sel); el.click(); };
   /* The chosen language is persisted in localStorage, so a test that starts
      after a failure in a French block would inherit it. Each test that asserts
-     English ids asks for English explicitly instead of assuming it. */
-  const ensureEnglish = async () => {
-    if (w().document.documentElement.lang === 'en') return true;
-    click('.lang-switch button[data-lang="en"]');
-    return waitFor(() => w().document.documentElement.lang === 'en', 800);
+     English ids asks for English explicitly instead of assuming it. AT-LANG-1
+     moved the control to one flag on the desktop strip, which advertises the
+     other language, so asking for a language means clicking once and only
+     when the page is not already on it. */
+  const setLang = async lang => {
+    if (w().document.documentElement.lang === lang) return true;
+    click('#desk-lang');
+    return waitFor(() => w().document.documentElement.lang === lang, 800);
   };
+  const ensureEnglish = () => setLang('en');
 
   /* Machine-discoverability assertions, folded into chrome_and_removals so the
      harness keeps its ten named tests. Reads the iframe head, not the parent.
@@ -422,7 +426,7 @@
       const kdeBar = w().getComputedStyle(q('.bar')).backgroundImage;
       const kdeStyled = kdeBar.indexOf('linear-gradient') >= 0 && kdeBar.indexOf('rgb(194, 208, 229)') >= 0;
       const metadata = await metadataChecks();
-      const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="min"]', '[data-window="close"]'];
+      const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="min"]', '[data-window="close"]', '.rail .lang-switch'];
       const remaining = removed.filter(s => q(s));
       if (remaining.length) return { ok: false, detail: 'still present: ' + remaining.join(', ') };
       const xpBits = ['.xp-toolbar', '.xp-address', '.xp-controls', '.bar .xp-ie-icon'];
@@ -436,12 +440,19 @@
                             qa('#xp-openwith-submenu [data-open-target]').map(b => b.dataset.openTarget).join(',') ===
                             'https://github.com/atostivint/agent-profile,https://cv.alexandre.tostivint.bzh/resume.pdf';
       const propertiesMac = !!q('#xp-menu [data-action="properties"]') && !q('#xp-menu [data-action="properties"]').classList.contains('xp-only');
-      const flags = qa('.lang-switch button img').map(i => ({
-        w: Math.round(i.getBoundingClientRect().width), h: Math.round(i.getBoundingClientRect().height),
-        nw: i.naturalWidth, fit: w().getComputedStyle(i).objectFit,
-        local: new URL(i.src).origin === w().location.origin
-      }));
-      const flagsOk = flags.length === 2 && flags.every(f => f.w === 44 && f.h === 30 && f.nw > 0 && f.fit === 'contain' && f.local);
+      /* AT-LANG-1: the two rail flags are gone, replaced by one desktop
+         shortcut. The shortcut always advertises the other language, so the
+         expected file is derived from the language the page is on rather than
+         assumed: this test runs before the ones that force English. */
+      const flag = q('#desk-lang img.desk-flag');
+      const flagLang = w().document.documentElement.lang === 'fr' ? 'fr' : 'en';
+      const flagBox = flag ? flag.getBoundingClientRect() : { width: 0, height: 0 };
+      const flagsOk = !!flag && !!q('#desk') && q('#desk').contains(q('#desk-lang')) &&
+                      new URL(flag.src).pathname.endsWith('/img/flags/' +
+                        (flagLang === 'fr' ? 'us.svg' : 'fr.svg')) &&
+                      Math.round(flagBox.width) === 32 && Math.round(flagBox.height) === 32 &&
+                      flag.naturalWidth > 0 && w().getComputedStyle(flag).objectFit === 'contain' &&
+                      new URL(flag.src).origin === w().location.origin;
       await setTheme('xp');
       const missingXp = xpBits.filter(s => hidden(q(s)));
       const dotsXp = qa('.bar .dot').filter(visible).length;
@@ -452,22 +463,29 @@
       /* Desktop shortcuts: four real XP bitmaps served from img/xp/ at 32 px,
          the properties sheet opening #props-panel on a single click, the
          Projets folder opening projects.html, the repository and the document
-         as plain links, and the same four shown in each of the three themes on
-         offer. */
+         as plain links, and all of them shown in each of the three themes on
+         offer. AT-LANG-1 adds a fifth shortcut, the language flag: an SVG, so
+         it is checked for its box and its target rather than for a 32x32
+         bitmap, and it is the only one whose label is the target language. */
       const deskItems = qa('.desk .desk-item');
       /* read while the nodes are still the live ones: the theme loop below
          reloads the page three times and detaches them */
-      const deskShown = deskItems.length === 4 && deskItems.every(visible);
+      const deskShown = deskItems.length === 5 && deskItems.every(visible);
       const deskLabels = qa('.desk .desk-lbl').map(s => s.textContent.trim());
-      const deskIcons = qa('.desk .desk-item img').map(i => i.naturalWidth + 'x' + i.naturalHeight);
+      const deskIcons = qa('.desk .desk-item img:not(.desk-flag)')
+        .map(i => i.naturalWidth + 'x' + i.naturalHeight);
       const deskThemes = [];
       for (const theme of ['xp', 'highcontrast', 'kde3']) {
         await setTheme(theme);
         const items = qa('.desk .desk-item');
-        const sized = qa('.desk .desk-item img')
+        const sized = qa('.desk .desk-item img:not(.desk-flag)')
           .every(i => Math.round(i.getBoundingClientRect().width) === 32 &&
                       Math.round(i.getBoundingClientRect().height) === 32);
-        deskThemes.push(theme + ':' + (items.length === 4 && items.every(visible) && sized));
+        const flagSized = qa('.desk .desk-item img.desk-flag')
+          .every(i => Math.round(i.getBoundingClientRect().width) === 32 &&
+                      Math.round(i.getBoundingClientRect().height) === 32);
+        deskThemes.push(theme + ':' + (items.length === 5 && items.every(visible) &&
+                                      sized && flagSized));
       }
       await setTheme('xp');
       const deskServed = [];
@@ -480,10 +498,11 @@
       const deskLabelsOk = /^(Projects|Projets)$/.test(deskLabels[0] || '') &&
                            /^(Project properties|Propriétés du projet)$/.test(deskLabels[1] || '') &&
                            deskLabels[2] === 'agent-profile' &&
-                           deskLabels[3] === 'Alexandre.Tostivint.pdf';
+                           deskLabels[3] === 'Alexandre.Tostivint.pdf' &&
+                           /^(English|Français)$/.test(deskLabels[4] || '');
       const deskXpOk = deskShown && deskLinks && deskLabelsOk &&
                        deskIcons.length === 4 && deskIcons.every(s => s === '32x32') &&
-                       deskServed.length === 4 && deskServed.every(s => s === 200);
+                       deskServed.length === 5 && deskServed.every(s => s === 200);
       click('#desk-props');
       const deskOpened = await waitFor(() => visible(q('#props-panel')), 1500);
       const deskFrameEl = q('#props-frame');
@@ -534,13 +553,11 @@
         navOk = navOk && good;
         details.push(key + '=' + h);
       }
-      click('.lang-switch button[data-lang="fr"]');
-      await sleep(90);
+      await setLang('fr');
       click('.xp-toolbar button[data-tool="skills"]');
       await sleep(70);
       const frHash = w().location.hash;
-      click('.lang-switch button[data-lang="en"]');
-      await sleep(90);
+      await setLang('en');
       const frOk = frHash.indexOf('skills-fr') >= 0;
       const ok = langReset && ordered && hasField && navOk && frOk;
       return { ok, detail: 'langReset=' + langReset + ', order=' + order.join(',') + ', field=' + hasField +
@@ -792,13 +809,13 @@
       const titleEn = parentTitle();
       const glyphEn = closeGlyph();
       const labelEn = propsClose && propsClose.getAttribute('aria-label');
-      click('.lang-switch button[data-lang="fr"]');
+      await setLang('fr');
       const langFrUpdated = await waitFor(() => iframeLangIs('fr') &&
         (propsFrame.contentDocument.querySelector('#tab-system span') || {}).textContent === 'Général');
       const titleFr = parentTitle();
       const glyphFr = closeGlyph();
       const labelFr = propsClose && propsClose.getAttribute('aria-label');
-      click('.lang-switch button[data-lang="en"]');
+      await setLang('en');
       const langEnUpdated = await waitFor(() => iframeLangIs('en') &&
         (propsFrame.contentDocument.querySelector('#tab-system span') || {}).textContent === 'General');
       const contextSeen = seen.some(c => c.type === 'profile-context' && c.theme === 'xp' &&
@@ -865,9 +882,9 @@
                seen.some(c => c.type === 'profile-tab' && c.tab === 'about'));
       /* The context retransmitted on a language or theme change carries no tab:
          the About tab opened with ? must stay selected. */
-      click('.lang-switch button[data-lang="fr"]');
+      await setLang('fr');
       const aboutAfterLangFr = await waitFor(() => aboutIsSelected() && iframeLangIs('fr'));
-      click('.lang-switch button[data-lang="en"]');
+      await setLang('en');
       const aboutAfterLangEn = await waitFor(() => aboutIsSelected() && iframeLangIs('en'));
       /* Properties window and content follow the theme */
       const panelLook = () => {
@@ -1047,8 +1064,7 @@
       await sleep(120);
       const enCards = en.querySelectorAll('ul.projects li > a').length;
       const enImgs = await waitImages('en');
-      click('.lang-switch button[data-lang="fr"]');
-      await sleep(120);
+      await setLang('fr');
       click('#lang-fr details.projects-details summary');
       await sleep(120);
       const frCards = fr.querySelectorAll('ul.projects li > a').length;
@@ -1060,74 +1076,79 @@
     }],
 
     ['language_switch', async () => {
+      /* AT-LANG-1: one flag on the desktop strip replaces the two rail
+         buttons. There is no pressed state left to read, since the control
+         advertises the language one click away, so the test checks that
+         destination, the label in the current language, the URL the click
+         produces, and a reload of the bare URL to prove localStorage still
+         drives the first paint. */
       await load('index.html?lang=fr');
-      const railFr = q('.rail nav a').textContent.trim();
-      const frBtn = q('.lang-switch button[data-lang="fr"]');
-      const enBtn = q('.lang-switch button[data-lang="en"]');
-      const frImg = frBtn && frBtn.querySelector('img');
-      const enImg = enBtn && enBtn.querySelector('img');
-      for (let i = 0; i < 10 && (!frImg || !enImg || !frImg.naturalWidth || !enImg.naturalWidth); i++) await sleep(80);
-      const srcOk = !!frImg && !!enImg &&
-                    new URL(frImg.src).pathname.endsWith('/img/flags/fr.svg') &&
-                    new URL(enImg.src).pathname.endsWith('/img/flags/us.svg');
-      const imagesLoaded = !!frImg && !!enImg && frImg.naturalWidth > 0 && enImg.naturalWidth > 0;
-      const flagLook = [frBtn, enBtn].map(btn => {
-        const img = btn.querySelector('img');
-        const br = btn.getBoundingClientRect();
-        const ir = img.getBoundingClientRect();
-        const ics = w().getComputedStyle(img);
-        const bcs = w().getComputedStyle(btn);
+      const stored = () => { try { return w().localStorage.getItem('profile-lang'); } catch (e) { return null; } };
+      const snap = () => {
+        const t = q('#desk-lang');
+        const img = t && t.querySelector('img');
+        const lbl = t && t.querySelector('.desk-lbl');
+        const r = img ? img.getBoundingClientRect() : { width: 0, height: 0 };
+        let path = '';
+        try { path = img ? new URL(img.src).pathname : ''; } catch (e) {}
         return {
-          opacity: ics.opacity, fit: ics.objectFit,
-          w: Math.round(ir.width), h: Math.round(ir.height),
-          top: Math.round(ir.top - br.top), left: Math.round(ir.left - br.left),
-          bw: Math.round(br.width), bh: Math.round(br.height),
-          border: parseFloat(bcs.borderTopWidth), radius: bcs.borderTopLeftRadius
+          target: t ? t.dataset.lang : '', label: lbl ? lbl.textContent.trim() : '',
+          aria: t ? t.getAttribute('aria-label') : '', title: t ? t.getAttribute('title') : '',
+          file: path.split('/').pop(), box: Math.round(r.width) + 'x' + Math.round(r.height),
+          fit: img ? w().getComputedStyle(img).objectFit : '', loaded: !!img && img.naturalWidth > 0
         };
-      });
-      /* Both flags share one look: no dimming, same box, same centring. */
-      const flagsMatched = flagLook.length === 2 &&
-                           flagLook[0].opacity === flagLook[1].opacity &&
-                           flagLook[0].w === flagLook[1].w && flagLook[0].h === flagLook[1].h &&
-                           flagLook[0].top === flagLook[1].top && flagLook[0].left === flagLook[1].left &&
-                           flagLook[0].bw === flagLook[1].bw && flagLook[0].bh === flagLook[1].bh &&
-                           flagLook[0].border === flagLook[1].border && flagLook[0].radius === flagLook[1].radius;
-      const flagsSized = flagLook.every(f => f.opacity === '1' && f.w === 44 && f.h === 30 &&
-                                            f.fit === 'contain' && f.bw === 54 && f.bh === 36 &&
-                                            f.border === 1);
-      const pressedLegible = frBtn.getAttribute('aria-pressed') === 'true' &&
-                             enBtn.getAttribute('aria-pressed') === 'false';
-      const frLabels = [frBtn.getAttribute('aria-label'), enBtn.getAttribute('aria-label')];
-      const frPressed = [frBtn.getAttribute('aria-pressed'), enBtn.getAttribute('aria-pressed')];
-      click('.lang-switch button[data-lang="en"]');
+      };
+      const railSelectorGone = !q('.rail .lang-switch') && qa('.rail button[data-lang]').length === 0;
+      const railFr = q('.rail nav a').textContent.trim();
+      const urlFr = new URL(w().location.href).searchParams.get('lang');
+      for (let i = 0; i < 10 && !snap().loaded; i++) await sleep(80);
+      const fr = snap();
+      /* A French page points at English, and says so in French. */
+      const frOk = fr.file === 'us.svg' && fr.target === 'en' && fr.label === 'English' &&
+                   fr.aria === "Passer à l'anglais" && fr.title === fr.aria;
+      const frSized = fr.loaded && fr.box === '32x32' && fr.fit === 'contain';
+      click('#desk-lang');
       await sleep(120);
       const railEn = q('.rail nav a').textContent.trim();
-      const enLabels = [frBtn.getAttribute('aria-label'), enBtn.getAttribute('aria-label')];
-      const enPressed = [frBtn.getAttribute('aria-pressed'), enBtn.getAttribute('aria-pressed')];
-      const lang = new URL(w().location.href).searchParams.get('lang');
-      const ok = railFr === 'À propos' && railEn === 'About me' && lang === 'en' &&
-                 srcOk && imagesLoaded &&
-                 frLabels.join(',') === 'Français,Anglais' && frPressed.join(',') === 'true,false' &&
-                 enLabels.join(',') === 'French,English' && enPressed.join(',') === 'false,true' &&
-                 flagsMatched && flagsSized && pressedLegible;
-      return { ok, detail: 'fr=' + railFr + ', en=' + railEn + ', lang=' + lang +
-                          ', src=' + srcOk + ', loaded=' + imagesLoaded +
-                          ', labels=' + frLabels.join('/') + '->' + enLabels.join('/') +
-                          ', pressed=' + frPressed.join('/') + '->' + enPressed.join('/') +
-                          ', flags=' + flagsMatched + '/' + flagsSized + '/' + pressedLegible +
-                          ' [' + flagLook.map(f => f.opacity + ' ' + f.w + 'x' + f.h + ' top' + f.top +
-                                                   ' ' + f.bw + 'x' + f.bh).join(' | ') + ']' };
+      const urlEn = new URL(w().location.href).searchParams.get('lang');
+      const storedEn = stored();
+      const en = snap();
+      /* Now an English page points at French, and says so in English. */
+      const enOk = en.file === 'fr.svg' && en.target === 'fr' && en.label === 'Français' &&
+                   en.aria === 'Switch to French' && en.title === en.aria;
+      click('#desk-lang');
+      await sleep(120);
+      const railBackFr = q('.rail nav a').textContent.trim();
+      const urlBackFr = new URL(w().location.href).searchParams.get('lang');
+      const backFr = snap();
+      const roundTrip = railBackFr === 'À propos' && urlBackFr === 'fr' && backFr.file === 'us.svg' &&
+                        stored() === 'fr';
+      /* Persistence: no ?lang in the URL, so localStorage alone has to decide. */
+      await load('index.html');
+      const keptLang = w().document.documentElement.lang;
+      const keptRail = q('.rail nav a').textContent.trim();
+      const kept = snap();
+      const persisted = keptLang === 'fr' && keptRail === 'À propos' && kept.file === 'us.svg' &&
+                        kept.label === 'English';
+      const ok = railSelectorGone && railFr === 'À propos' && urlFr === 'fr' && frOk && frSized &&
+                 railEn === 'About me' && urlEn === 'en' && storedEn === 'en' && enOk &&
+                 roundTrip && persisted;
+      return { ok, detail: 'railGone=' + railSelectorGone + ', fr=' + railFr + '/' + urlFr +
+                          ', frFlag=' + fr.file + '/' + fr.label + '/' + fr.aria + '/' + fr.target +
+                          ', frBox=' + fr.box + '/' + fr.fit + '/' + fr.loaded +
+                          ', en=' + railEn + '/' + urlEn + '/stored:' + storedEn +
+                          ', enFlag=' + en.file + '/' + en.label + '/' + en.aria + '/' + en.target +
+                          ', roundTrip=' + railBackFr + '/' + urlBackFr + '/' + backFr.file +
+                          ', persisted=' + keptLang + '/' + keptRail + '/' + kept.file };
     }],
 
     ['punctuation', async () => {
       await setTheme('xp');
       const bad = /[\u2013\u2014\u2026\u2018\u2019\u201C\u201D\u00AB\u00BB]/;
-      if (w().document.documentElement.lang !== 'fr') click('.lang-switch button[data-lang="fr"]');
-      await sleep(80);
+      await setLang('fr');
       const matchFr = d().body.innerText.match(bad);
       const assistantFr = q('#minos-assistant').textContent.match(bad);
-      click('.lang-switch button[data-lang="en"]');
-      await sleep(80);
+      await setLang('en');
       const matchEn = d().body.innerText.match(bad);
       const assistantEn = q('#minos-assistant').textContent.match(bad);
       const found = matchFr || matchEn || assistantFr || assistantEn;

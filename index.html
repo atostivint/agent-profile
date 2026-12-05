@@ -373,57 +373,20 @@
   }
   .xp-search-status[hidden] { display: none; }
   mark[data-search-hit] { background: #fff2a8; color: #1b1b1b; }
+  /* Toolbar icons: real Windows XP shell32.dll bitmaps, 32x32 native frames.
+     One class per bitmap, no drawing, no shared image. */
   .xp-ic {
-    display: inline-block; position: relative; width: 22px; height: 22px; flex: 0 0 22px;
+    display: inline-block; position: relative; width: 32px; height: 32px; flex: 0 0 32px;
+    border: 0; border-radius: 0; background-color: transparent;
+    background-repeat: no-repeat; background-position: center; background-size: 100% 100%;
+    image-rendering: pixelated;
   }
-  /* Home: house with red roof and walls */
-  .xp-ic-home::before {
-    content: ""; position: absolute; left: 2px; top: 2px;
-    border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 8px solid #c93b2b;
-  }
-  .xp-ic-home::after {
-    content: ""; position: absolute; left: 5px; top: 10px; width: 12px; height: 10px;
-    background: linear-gradient(90deg, #f6e7c1 0 38%, #3b5998 38% 62%, #f6e7c1 62% 100%);
-    border: 1px solid #5c4b37; box-sizing: border-box;
-  }
-  /* Search: magnifying glass */
-  .xp-ic-search::before {
-    content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px;
-    border: 2.5px solid #1e5bb5; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffffff, #a7d8ff);
-    box-sizing: border-box;
-  }
-  .xp-ic-search::after {
-    content: ""; position: absolute; left: 13px; top: 13px; width: 7px; height: 3px;
-    background: #8a5a18; transform: rotate(45deg); transform-origin: left center; border-radius: 1px;
-  }
-  /* Folders: local Wikimedia artwork */
-  .xp-ic-folder { display: block; width: 20px; height: 20px; object-fit: contain; }
-  /* Favorites: golden 5-point star via clip-path */
-  .xp-ic-star::before {
-    content: ""; position: absolute; inset: 1px;
-    background: linear-gradient(180deg, #fff176, #f59e0b);
-    clip-path: polygon(50% 4%, 63% 36%, 98% 38%, 70% 59%, 80% 94%, 50% 74%, 20% 94%, 30% 59%, 2% 38%, 37% 36%);
-  }
-  /* Mail envelope icon */
-  .xp-ic-mail::before {
-    content: ""; position: absolute; left: 2px; top: 5px; width: 18px; height: 13px;
-    background: linear-gradient(180deg, #ffffff, #dfe8f6); border: 1px solid #2b4c7e; border-radius: 1px;
-    box-sizing: border-box;
-  }
-  .xp-ic-mail::after {
-    content: ""; position: absolute; left: 5px; top: 4px; width: 10px; height: 10px;
-    border-right: 1.5px solid #2b4c7e; border-bottom: 1.5px solid #2b4c7e; transform: rotate(45deg);
-  }
-  /* Document / CV icon */
-  .xp-ic-doc::before {
-    content: ""; position: absolute; left: 4px; top: 2px; width: 14px; height: 18px;
-    background: linear-gradient(180deg, #ffffff, #e6eef8); border: 1px solid #2b4c7e;
-    box-sizing: border-box;
-  }
-  .xp-ic-doc::after {
-    content: ""; position: absolute; left: 7px; top: 7px; width: 8px; height: 2px;
-    background: #245edb; box-shadow: 0 4px 0 #245edb, 0 8px 0 #245edb;
-  }
+  .xp-ic-home { background-image: url("img/xp/xp-tool-home.png"); }
+  .xp-ic-missions { background-image: url("img/xp/xp-tool-missions.png"); }
+  .xp-ic-projects { background-image: url("img/xp/xp-tool-projects.png"); }
+  .xp-ic-skills { background-image: url("img/xp/xp-tool-skills.png"); }
+  .xp-ic-contact { background-image: url("img/xp/xp-tool-contact.png"); }
+  .xp-ic-search { background-image: url("img/xp/xp-tool-search.png"); }
   html[data-theme="xp"] .xp-search {
     min-height: 32px; width: 146px; border: 1px solid #7f9db9; font: 11.5px Tahoma, sans-serif; padding: 4px 6px;
     background: #ffffff; color: #1b1b1b;
@@ -1375,10 +1338,10 @@
       </div>
       <div class="xp-toolbar" role="group" aria-label="Toolbar" data-en="Toolbar" data-fr="Barre d'outils">
         <button type="button" data-tool="home" data-nav="top"><span class="xp-ic xp-ic-home" aria-hidden="true"></span><span data-en="Home" data-fr="Accueil">Home</span></button>
-        <button type="button" data-tool="missions" data-nav="missions"><span class="xp-ic"><img class="xp-ic-folder" src="img/xp/folder.svg" alt="" width="20" height="20" /></span><span data-en="Missions" data-fr="Missions">Missions</span></button>
-        <button type="button" data-tool="projects" data-nav="projects"><span class="xp-ic xp-ic-star" aria-hidden="true"></span><span data-en="Projects" data-fr="Projets">Projects</span></button>
-        <button type="button" data-tool="skills" data-nav="skills"><span class="xp-ic xp-ic-doc" aria-hidden="true"></span><span data-en="Skills" data-fr="Compétences">Skills</span></button>
-        <button type="button" data-tool="contact" data-nav="contact"><span class="xp-ic xp-ic-mail" aria-hidden="true"></span><span data-en="Contact" data-fr="Contact">Contact</span></button>
+        <button type="button" data-tool="missions" data-nav="missions"><span class="xp-ic xp-ic-missions" aria-hidden="true"></span><span data-en="Missions" data-fr="Missions">Missions</span></button>
+        <button type="button" data-tool="projects" data-nav="projects"><span class="xp-ic xp-ic-projects" aria-hidden="true"></span><span data-en="Projects" data-fr="Projets">Projects</span></button>
+        <button type="button" data-tool="skills" data-nav="skills"><span class="xp-ic xp-ic-skills" aria-hidden="true"></span><span data-en="Skills" data-fr="Compétences">Skills</span></button>
+        <button type="button" data-tool="contact" data-nav="contact"><span class="xp-ic xp-ic-contact" aria-hidden="true"></span><span data-en="Contact" data-fr="Contact">Contact</span></button>
         <button type="button" data-tool="search"><span class="xp-ic xp-ic-search" aria-hidden="true"></span><span data-en="Search" data-fr="Rechercher">Search</span></button>
         <input class="xp-search" id="xp-search" type="search" placeholder="Find in page" aria-label="Find in page" data-en="Find in page" data-fr="Rechercher dans la page" />
         <span class="xp-search-status" id="xp-search-status" role="status" aria-live="polite" hidden></span>

@@ -496,9 +496,35 @@
       click('.lang-switch button[data-lang="en"]');
       await sleep(90);
       const frOk = frHash.indexOf('skills-fr') >= 0;
-      const ok = langReset && ordered && hasField && navOk && frOk;
+      /* Real XP bitmaps: one class per button, six distinct files under img/xp/,
+         no border or drawn pseudo-element left from the placeholders, all served. */
+      const icoSpans = qa('.xp-toolbar button .xp-ic');
+      const icoCss = icoSpans.map(sp => w().getComputedStyle(sp));
+      const icoUrls = icoCss.map(cs => cs.backgroundImage);
+      const icoAllPng = icoUrls.length === 6 && icoUrls.every(v => /\/img\/xp\/xp-tool-[a-z]+\.png/.test(v));
+      const icoDistinct = new Set(icoUrls).size === icoUrls.length;
+      const icoClean = icoSpans.every(sp => {
+        const cs = w().getComputedStyle(sp);
+        const before = w().getComputedStyle(sp, '::before').content;
+        const after = w().getComputedStyle(sp, '::after').content;
+        return cs.borderTopWidth === '0px' && cs.width === '32px' && cs.height === '32px' &&
+               (before === 'none' || before === 'normal') && (after === 'none' || after === 'normal');
+      });
+      let icoServedCount = 0;
+      for (const v of icoUrls) {
+        const url = v.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+        try {
+          const res = await fetch(new URL(url, w().location.href).href, { cache: 'no-store' });
+          if (res.status === 200) icoServedCount += 1;
+        } catch (e) {}
+      }
+      const icoOk = icoAllPng && icoDistinct && icoClean && icoServedCount === icoUrls.length;
+      const ok = langReset && ordered && hasField && navOk && frOk && icoOk;
       return { ok, detail: 'langReset=' + langReset + ', order=' + order.join(',') + ', field=' + hasField +
-                          ', nav=' + navOk + ', fr=' + frHash + '/' + frOk + ' | ' + details.join(' ') };
+                          ', nav=' + navOk + ', fr=' + frHash + '/' + frOk +
+                          ', ico=' + icoAllPng + '/' + icoDistinct + '/' + icoClean + '/' +
+                          icoServedCount + 'of' + icoUrls.length +
+                          ' | ' + details.join(' ') };
     }],
 
     ['functional_search', async () => {

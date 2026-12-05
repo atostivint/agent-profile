@@ -307,23 +307,21 @@
                      ', sitemap=' + sitemapOk + ' (' + sitemapDetail + ')' };
   };
 
-  const quicklinkIcons = theme => {
-    const names = ['pdf', 'linkedin', 'mail', 'blog'];
-    const lang = w().document.documentElement.lang;
-    const results = [];
-    for (const layer of ['en', 'fr']) {
-      qa('#lang-' + layer + ' .quicklinks a').forEach((a, idx) => {
-        const imgs = [...a.querySelectorAll('img')];
-        const ext = theme === 'macos' ? '.png' : '.ico';
-        const expected = 'img/icons/' + theme + '/' + names[idx] + ext;
-        const present = imgs.length === 2 && imgs.some(i => i.getAttribute('src') === expected && i.naturalWidth > 0);
-        const local = imgs.every(i => new URL(i.src).origin === w().location.origin);
-        const shown = imgs.filter(visible);
-        const rightShown = layer !== lang || (shown.length === 1 && shown[0].getAttribute('src') === expected);
-        results.push(present && local && rightShown);
-      });
-    }
-    return { ok: results.length === 8 && results.every(Boolean), count: results.filter(Boolean).length };
+  /* AT-DESKTOP-2: the hero quicklinks bar (CV/LinkedIn/E-mail/Blog + the
+     Projects (9) accordion) and the rail-foot quicklinks (.util) are gone in
+     both language layers; the /index.md link for agents stays in the rail
+     foot. Checked at the harness width and again at 390 px by the caller. */
+  const quicklinksGone = () => {
+    const hero = qa('#lang-en .quicklinks, #lang-fr .quicklinks').length === 0 &&
+                 qa('#lang-en .projects-details, #lang-fr .projects-details').length === 0;
+    const rail = !q('.rail .util') && !q('.rail-drawer .util') &&
+                 qa('.rail a[href="https://cv.alexandre.tostivint.bzh/resume.pdf"],' +
+                    '.rail a[href="https://www.linkedin.com/in/alexandretostivint/"],' +
+                    '.rail a[href="https://github.com/atostivint"],' +
+                    '.rail a[href="mailto:alexandre@tostivint.bzh"]').length === 0;
+    const mdlink = qa('.rail .mdlink a[href="/index.md"]').length === 1 &&
+                   qa('.rail-drawer .mdlink a[href="/index.md"]').length === 1;
+    return { ok: hero && rail && mdlink, hero, rail, mdlink };
   };
 
   function watch(win) {
@@ -446,7 +444,7 @@
       const shownKde = xpBits.filter(s => visible(q(s)));
       const dotsKde = qa('.bar .dot').filter(visible).length;
       const before = cssPseudo('h1', '::before', 'content');
-      const macIcons = quicklinkIcons('macos');
+      const quickGone0 = quicklinksGone();
       const menuIconSelectors = ['#xp-menu', '#xp-submenu', '#xp-openwith-submenu'];
       const macMenuIconsHidden = menuIconSelectors.every(s => qa(s + ' .xp-ico').every(x => w().getComputedStyle(x).display === 'none'));
       const openwithReady = !!q('#xp-openwith-parent') && !!q('#xp-openwith-submenu') &&
@@ -471,34 +469,35 @@
       const dotsXp = qa('.bar .dot').filter(visible).length;
       const title = (q('.title-xp') || {}).textContent || '';
       const controls = qa('.xp-controls button').length;
-      const xpIcons = quicklinkIcons('xp');
+      const quickGoneXp = quicklinksGone();
       const xpMenuIconsShown = menuIconSelectors.every(s => qa(s + ' .xp-ico').some(x => w().getComputedStyle(x).display !== 'none'));
-      /* Desktop shortcuts: four real XP bitmaps served from img/xp/ at 32 px,
-         the properties sheet opening #props-panel on a single click, the
-         Projets folder opening projects.html, the repository and the document
-         as plain links, and all of them shown in each of the three themes on
-         offer. AT-LANG-1 adds a fifth shortcut, the language flag: an SVG, so
-         it is checked for its box and its target rather than for a 32x32
-         bitmap, and it is the only one whose label is the target language. */
+      /* Desktop shortcuts (AT-DESKTOP-2): seven content icons - the Projets
+         folder, the properties sheet, agent-profile (GitHub) drawn as the XP
+         network drive, the CV PDF, LinkedIn, E-mail and Blog - plus the
+         AT-LANG-1 flag, so eight .desk-item nodes. Every bitmap is a real
+         file served from the repo in a 32 px box, in each of the three themes.
+         Every icon except the Projets folder carries the real XP shortcut
+         arrow exactly over its icon box. */
       const deskItems = qa('.desk .desk-item');
+      const deskContent = qa('.desk .desk-item:not(.desk-lang)');
       /* read while the nodes are still the live ones: the theme loop below
          reloads the page three times and detaches them */
-      const deskShown = deskItems.length === 5 && deskItems.every(visible);
+      const deskShown = deskItems.length === 8 && deskContent.length === 7 &&
+                        deskItems.every(visible);
       const deskLabels = qa('.desk .desk-lbl').map(s => s.textContent.trim());
-      const deskIcons = qa('.desk .desk-item img:not(.desk-flag)')
-        .map(i => i.naturalWidth + 'x' + i.naturalHeight);
+      const deskIcons = qa('.desk .desk-item img:not(.desk-flag):not(.desk-arrow)')
+        .map(i => Math.round(i.getBoundingClientRect().width) + 'x' +
+                  Math.round(i.getBoundingClientRect().height));
       const deskThemes = [];
       for (const theme of ['xp', 'highcontrast', 'kde3']) {
         await setTheme(theme);
         const items = qa('.desk .desk-item');
-        const sized = qa('.desk .desk-item img:not(.desk-flag)')
+        const content = qa('.desk .desk-item:not(.desk-lang)');
+        const sized = qa('.desk .desk-item img')
           .every(i => Math.round(i.getBoundingClientRect().width) === 32 &&
                       Math.round(i.getBoundingClientRect().height) === 32);
-        const flagSized = qa('.desk .desk-item img.desk-flag')
-          .every(i => Math.round(i.getBoundingClientRect().width) === 32 &&
-                      Math.round(i.getBoundingClientRect().height) === 32);
-        deskThemes.push(theme + ':' + (items.length === 5 && items.every(visible) &&
-                                      sized && flagSized));
+        deskThemes.push(theme + ':' + (items.length === 8 && content.length === 7 &&
+                                      items.every(visible) && sized));
       }
       await setTheme('xp');
       const deskServed = [];
@@ -506,33 +505,103 @@
         try { deskServed.push((await fetch(new URL(img.getAttribute('src'), w().location.href), { cache: 'no-store' })).status); }
         catch (e) { deskServed.push(0); }
       }
-      /* Projets is a button now: it opens the folder window inside this page,
-         so only the repository and the document are anchors. */
+      /* Projets is a button now: it opens the folder window inside this page;
+         the repository, the CV, LinkedIn, E-mail and the blog are anchors. */
       const deskLinks = qa('.desk a.desk-item').map(a => a.getAttribute('href')).join(',') ===
-                        'https://github.com/atostivint/agent-profile,https://cv.alexandre.tostivint.bzh/resume.pdf' &&
-                        !!q('#desk-projets');
+                        'https://github.com/atostivint/agent-profile,https://cv.alexandre.tostivint.bzh/resume.pdf,https://www.linkedin.com/in/alexandretostivint/,mailto:alexandre@tostivint.bzh,https://hashnode.com/@atostivint' &&
+                        !!q('#desk-projets') && !!q('#desk-props');
       const deskLabelsOk = /^(Projects|Projets)$/.test(deskLabels[0] || '') &&
                            /^(Project properties|Propriétés du projet)$/.test(deskLabels[1] || '') &&
-                           deskLabels[2] === 'agent-profile' &&
+                           deskLabels[2] === 'agent-profile (GitHub)' &&
                            deskLabels[3] === 'Alexandre.Tostivint.pdf' &&
-                           /^(English|Français)$/.test(deskLabels[4] || '');
-      const deskXpOk = deskShown && deskLinks && deskLabelsOk &&
-                       deskIcons.length === 4 && deskIcons.every(s => s === '32x32') &&
-                       deskServed.length === 5 && deskServed.every(s => s === 200);
+                           deskLabels[4] === 'LinkedIn' &&
+                           /^(Email|E-mail)$/.test(deskLabels[5] || '') &&
+                           deskLabels[6] === 'Blog' &&
+                           /^(English|Français)$/.test(deskLabels[7] || '');
+      /* the agent-profile icon is the XP network drive bitmap, not a folder */
+      const repoImg = q('#desk-repo .desk-ico img:not(.desk-arrow)');
+      const repoIconOk = !!repoImg &&
+                         new URL(repoImg.getAttribute('src'), w().location.href).pathname.endsWith('/img/xp/xp-network-drive.png') &&
+                         repoImg.naturalWidth === 32 && repoImg.naturalHeight === 32;
+      /* shortcut arrows: exactly one per non-folder icon, none on Projets,
+         each exactly over its 32 px icon box */
+      const arrowItems = qa('.desk .desk-item:not(#desk-projets)');
+      const arrowsOk = qa('#desk-projets .desk-arrow').length === 0 &&
+                       arrowItems.length === 7 &&
+                       arrowItems.every(el => {
+                         const found = el.querySelectorAll('.desk-arrow');
+                         if (found.length !== 1) return false;
+                         const arrow = found[0];
+                         const box = arrow.getBoundingClientRect();
+                         const icon = el.querySelector('.desk-ico img:not(.desk-arrow)');
+                         const ib = icon ? icon.getBoundingClientRect() : { left: 0, top: 0 };
+                         return new URL(arrow.getAttribute('src'), w().location.href).pathname.endsWith('/img/xp/xp-shortcut-arrow.png') &&
+                                arrow.naturalWidth === 32 &&
+                                Math.round(box.width) === 32 && Math.round(box.height) === 32 &&
+                                Math.abs(box.left - ib.left) <= 1 && Math.abs(box.top - ib.top) <= 1;
+                       });
+      const deskXpOk = deskShown && deskLinks && deskLabelsOk && repoIconOk && arrowsOk &&
+                       deskIcons.length === 7 && deskIcons.every(s => s === '32x32') &&
+                       deskServed.length === 15 && deskServed.every(s => s === 200);
       click('#desk-props');
       const deskOpened = await waitFor(() => visible(q('#props-panel')), 1500);
       const deskFrameEl = q('#props-frame');
       const deskFrame = deskFrameEl ? (deskFrameEl.getAttribute('src') || '') : '';
       click('#props-close');
       const deskClosed = await waitFor(() => hidden(q('#props-panel')), 1000);
+      /* AT-DESKTOP-2 drag & drop: a pointer drag moves the icon, stores its
+         position under the dedicated localStorage key, and the position is
+         restored after a reload; the key is then removed so the harness can
+         run twice in a row. */
+      const dragEl = q('#desk-cv');
+      const d0 = dragEl.getBoundingClientRect();
+      const pev = (type, x, y) => dragEl.dispatchEvent(new (w().PointerEvent)(type, {
+        bubbles: true, cancelable: true, pointerId: 7, pointerType: 'mouse',
+        button: 0, buttons: 1, clientX: x, clientY: y
+      }));
+      pev('pointerdown', d0.left + 16, d0.top + 16);
+      pev('pointermove', d0.left + 16 + 40, d0.top + 16 + 30);
+      pev('pointermove', d0.left + 16 + 90, d0.top + 16 + 80);
+      pev('pointerup', d0.left + 16 + 90, d0.top + 16 + 80);
+      const d1 = dragEl.getBoundingClientRect();
+      const deskR = q('#desk').getBoundingClientRect();
+      const movedOk = Math.sqrt((d1.left - d0.left) * (d1.left - d0.left) +
+                                (d1.top - d0.top) * (d1.top - d0.top)) > 60 &&
+                      dragEl.classList.contains('is-floating');
+      let storedPos = null;
+      try { storedPos = JSON.parse(w().localStorage.getItem('profile-desk-layout') || 'null'); } catch (e) {}
+      const storedOk = !!storedPos && !!storedPos.cv &&
+                       typeof storedPos.cv.x === 'number' && typeof storedPos.cv.y === 'number';
+      const storedMatch = storedOk &&
+                          Math.abs(storedPos.cv.x - Math.round(d1.left - deskR.left)) <= 1 &&
+                          Math.abs(storedPos.cv.y - Math.round(d1.top - deskR.top)) <= 1;
+      await load('index.html');
+      const dragEl2 = q('#desk-cv');
+      const d2 = dragEl2.getBoundingClientRect();
+      const deskR2 = q('#desk').getBoundingClientRect();
+      const restoredOk = storedOk && dragEl2.classList.contains('is-floating') &&
+                         Math.abs((d2.left - deskR2.left) - storedPos.cv.x) <= 2 &&
+                         Math.abs((d2.top - deskR2.top) - storedPos.cv.y) <= 2;
+      w().localStorage.removeItem('profile-desk-layout');
+      await load('index.html');
+      const cleanOk = w().localStorage.getItem('profile-desk-layout') === null &&
+                      !q('#desk-cv').classList.contains('is-floating');
+      const dragOk = movedOk && storedOk && storedMatch && restoredOk && cleanOk;
+      /* quicklinks gone at 390 px too (the one column layout) */
+      frame.style.width = '390px';
+      await sleep(220);
+      const quickGoneMobile = quicklinksGone();
+      frame.style.width = '';
+      await sleep(150);
       const deskOk = deskXpOk && deskThemes.every(x => x.endsWith(':true')) &&
-                     deskOpened && deskClosed && deskFrame.endsWith('stats.html');
+                     deskOpened && deskClosed && deskFrame.endsWith('stats.html') && dragOk;
       const ok = noPrefTheme === 'xp' && noPrefScheme === 'light' && noPrefOptions.length === 3 &&
                  noPrefOptions.join(',') === 'xp,highcontrast,kde3' && noPrefCheckedOk &&
                  wallpaperOk && hcKept && bogusOk && defaultStoredOk && kdeStyled &&
                  !shownKde.length && dotsKde === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
-                 controls === 1 && macIcons.ok && xpIcons.ok && macMenuIconsHidden && xpMenuIconsShown &&
+                 controls === 1 && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok &&
+                 macMenuIconsHidden && xpMenuIconsShown &&
                  flagsOk && openwithReady && propertiesMac && deskOk && metadata.ok;
       return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
                           noPrefOptions.join(',') + '/' + noPrefCheckedOk + ', wallpaper=' + wallpaperOk +
@@ -542,12 +611,14 @@
                           ', kdeStyled=' + kdeStyled + ', kdeShown=' + shownKde.join(',') +
                           ', dots=' + dotsKde + '/' + dotsXp +
                           ', xpMissing=' + missingXp.join(',') + ', controls=' + controls +
-                          ', icons=macos:' + macIcons.count + '/8 xp:' + xpIcons.count + '/8' +
+                          ', quicklinksGone=' + quickGone0.ok + '/' + quickGoneXp.ok + '/' + quickGoneMobile.ok +
+                          ' (' + quickGone0.hero + quickGone0.rail + quickGone0.mdlink + ')' +
                           ', menuIcons=' + macMenuIconsHidden + '/' + xpMenuIconsShown + ', flags=' + flagsOk +
                            ', openwith=' + openwithReady + ', properties=' + propertiesMac +
                            ', desk=' + deskOk + ' (' + deskItems.length + '/' + deskIcons.join('+') + '/' +
                            deskServed.join('+') + '/' + deskLabelsOk + '/' + deskThemes.join(',') + '/' +
-                           deskLinks + '/' + deskOpened + '/' + deskClosed + '/' + deskFrame + ')' +
+                           deskLinks + '/' + repoIconOk + '/' + arrowsOk + '/' + dragOk + '/' +
+                           deskOpened + '/' + deskClosed + '/' + deskFrame + ')' +
                            ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' };
     }],
 
@@ -1175,22 +1246,43 @@
     }],
 
     ['projects_cards', async () => {
+      /* AT-DESKTOP-2: the hero accordion and quicklinks are gone; the nine
+         projects stay in the open-source section (both languages) and in the
+         Projets folder window opened from the desktop icon, with the small
+         details window on a click, as before. */
       await setTheme('xp');
-      const en = q('#lang-en'), fr = q('#lang-fr');
-      const closedInitially = !q('#lang-en details.projects-details').open;
-      click('#lang-en details.projects-details summary');
-      await sleep(120);
-      const enCards = en.querySelectorAll('ul.projects li > a').length;
-      const enImgs = await waitImages('en');
-      await setLang('fr');
-      click('#lang-fr details.projects-details summary');
-      await sleep(120);
-      const frCards = fr.querySelectorAll('ul.projects li > a').length;
-      const frImgs = await waitImages('fr');
-      const opened = q('#lang-fr details.projects-details').open;
-      return { ok: closedInitially && opened && enCards === 9 && frCards === 9 && enImgs === 9 && frImgs === 9,
-               detail: 'closedInitially=' + closedInitially + ', cards=' + enCards + '/' + frCards +
-                       ', images=' + enImgs + '/' + frImgs + ', opened=' + opened };
+      await ensureEnglish();
+      const heroGone = !q('#lang-en details.projects-details') && !q('#lang-fr details.projects-details') &&
+                       qa('#lang-en .quicklinks, #lang-fr .quicklinks').length === 0;
+      const secEn = q('#lang-en section[aria-labelledby="open-source-projects"]');
+      const secFr = q('#lang-fr section[aria-labelledby="open-source-projects-fr"]');
+      /* nine projects = nine li; some li carry a second (Code) link */
+      const enLinks = secEn ? secEn.querySelectorAll(':scope > ul > li').length : 0;
+      const frLinks = secFr ? secFr.querySelectorAll(':scope > ul > li').length : 0;
+      click('#desk-projets');
+      const winOpen = await waitFor(() => visible(q('#proj-win')), 1200);
+      const winItems = qa('#proj-win [data-proj]').length;
+      let imgsOk = 0;
+      for (const im of qa('#proj-win .proj-item img')) {
+        try {
+          const r = await fetch(new URL(im.getAttribute('src'), w().location.href), { cache: 'no-store' });
+          if (r.status === 200) imgsOk++;
+        } catch (e) {}
+      }
+      click('#proj-win [data-proj="memedl"]');
+      const detailOpen = await waitFor(() => visible(q('#proj-detail')) &&
+                                    q('#proj-detail .proj-card[data-proj="memedl"]') &&
+                                    !q('#proj-detail .proj-card[data-proj="memedl"]').hidden, 800);
+      const detailTitle = (q('#proj-detail-title') || {}).textContent || '';
+      click('#proj-detail-close');
+      const detailClosed = await waitFor(() => hidden(q('#proj-detail')), 600);
+      click('#proj-close');
+      const winClosed = await waitFor(() => hidden(q('#proj-win')), 600);
+      const ok = heroGone && enLinks === 9 && frLinks === 9 && winOpen && winItems === 9 &&
+                 imgsOk === 9 && detailOpen && detailTitle === 'memedl' && detailClosed && winClosed;
+      return { ok, detail: 'heroGone=' + heroGone + ', section=' + enLinks + '/' + frLinks +
+                          ', win=' + winOpen + '/' + winItems + '/' + winClosed + ', imgs=' + imgsOk +
+                          ', detail=' + detailOpen + '/' + detailTitle + '/' + detailClosed };
     }],
 
     ['language_switch', async () => {
@@ -1270,8 +1362,19 @@
       const matchEn = d().body.innerText.match(bad);
       const assistantEn = q('#minos-assistant').textContent.match(bad);
       const found = matchFr || matchEn || assistantFr || assistantEn;
-      return { ok: !found, detail: found ? 'found U+' + found[0].charCodeAt(0).toString(16) :
-               'fr=none, en=none, assistant=none (textContent)' };
+      /* the same nine characters are also forbidden in the published files
+         themselves, not only in the rendered text */
+      const files = ['index.html', 'stats.html', 'projects.html', 'tests.html', 'index.md', 'AGENTS.md'];
+      const badFiles = [];
+      for (const f of files) {
+        try {
+          const txt = await (await fetch(f, { cache: 'no-store' })).text();
+          const m = txt.match(bad);
+          if (m) badFiles.push(f + ':U+' + m[0].charCodeAt(0).toString(16));
+        } catch (e) { badFiles.push(f + ':fetch-failed'); }
+      }
+      return { ok: !found && badFiles.length === 0, detail: (found ? 'found U+' + found[0].charCodeAt(0).toString(16) :
+               'page=none (fr, en, assistant)') + ', files=' + (badFiles.length ? badFiles.join(',') : '6 clean') };
     }],
 
     ['no_horizontal_overflow', async () => {
@@ -1332,7 +1435,8 @@
       const drawerOpened = await waitFor(() => visible(railDrawer) && visible(railBackdrop) &&
                                   railToggle.getAttribute('aria-expanded') === 'true' &&
                                   visible(q('.rail-drawer .mdlink')) &&
-                                  qa('.rail-drawer .util a').filter(visible).length === 4 &&
+                                  !q('.rail-drawer .util') &&
+                                  qa('.rail-drawer .mdlink a[href="/index.md"]').filter(visible).length === 1 &&
                                   root.scrollWidth === root.clientWidth && d().activeElement === railClose, 600);
       const closeRect = railClose.getBoundingClientRect();
       const navLink = q('.rail-drawer nav a[href="#missions"]');

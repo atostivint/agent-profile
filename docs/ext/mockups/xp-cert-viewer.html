@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Certificate Properties - Alexandre Tostivint</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #1b4f9c url("../../../img/xp/vortec-space.jpg") center/cover fixed no-repeat;
+    font-family: Tahoma, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #1b1b1b;
+  }
+  .xp-dialog {
+    width: min(560px, 100%);
+    background: #ece9d8;
+    border: 3px solid #0054e3;
+    border-radius: 8px 8px 4px 4px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+  .xp-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    background: linear-gradient(180deg, #0058e6 0%, #3a93ff 12%, #0055e5 88%, #003db3 100%);
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.5);
+  }
+  .lang-btn {
+    background: #ece9d8;
+    color: #0a246a;
+    border: 1px solid #fff;
+    border-radius: 2px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .xp-body { padding: 12px; display: grid; grid-template-columns: 200px 1fr; gap: 12px; }
+  @media (max-width: 580px) { .xp-body { grid-template-columns: 1fr; } }
+  .cert-list {
+    background: #ffffff;
+    border: 1px solid #7f9db9;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cert-item {
+    text-align: left;
+    border: 0;
+    background: transparent;
+    padding: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    color: #1b1b1b;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .cert-item[aria-selected="true"] {
+    background: #316ac5;
+    color: #ffffff;
+  }
+  .tabs { display: flex; gap: 2px; margin-bottom: -1px; position: relative; z-index: 1; }
+  .tab-btn {
+    background: #e1ded0;
+    border: 1px solid #919b9c;
+    border-bottom: 0;
+    border-radius: 3px 3px 0 0;
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: #ffffff;
+    border-top: 2px solid #e68b2c;
+    font-weight: bold;
+  }
+  .tab-panel {
+    background: #ffffff;
+    border: 1px solid #919b9c;
+    padding: 12px;
+    min-height: 210px;
+  }
+  .cert-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #d9d6c9; }
+  .cert-head img { width: 32px; height: 32px; object-fit: contain; }
+  .cert-head h2 { margin: 0; font-size: 13px; color: #0a246a; }
+  dl { margin: 10px 0 0; display: grid; grid-template-columns: 100px 1fr; gap: 6px 8px; }
+  dt { font-weight: bold; color: #465770; }
+  dd { margin: 0; word-break: break-word; }
+  .verify-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 10px;
+    background: linear-gradient(180deg, #ffffff 0%, #e3e0d3 100%);
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    color: #0a246a;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 11px;
+  }
+  .xp-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-top: 1px solid #aca899;
+    font-size: 11px;
+    color: #465770;
+  }
+</style>
+</head>
+<body>
+<div class="xp-dialog" role="dialog" aria-labelledby="dlg-title">
+  <div class="xp-titlebar">
+    <span id="dlg-title">Certificate Properties (6 valid)</span>
+    <button type="button" class="lang-btn" id="lang-toggle">FR</button>
+  </div>
+  <div class="xp-body">
+    <div class="cert-list" role="listbox" aria-label="Certifications" id="cert-list"></div>
+    <div>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" id="tab-general">General</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-details">Details</button>
+      </div>
+      <div class="tab-panel" id="tab-panel"></div>
+    </div>
+  </div>
+  <div class="xp-footer">
+    <span id="footer-note">All six certifications are current (source: index.md).</span>
+    <span>certmgr.msc</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CERTS = [
+    {
+      name: 'AWS Certified Solutions Architect - Professional',
+      issuer: 'Amazon Web Services (AWS)',
+      logo: '../../../img/aws_logo.png',
+      valid: 'Mar 2022 - Feb 2028',
+      cred: '21Y63B62CN4EQ2WE',
+      url: 'https://cp.certmetrics.com/amazon/en/public/verify/credential/21Y63B62CN4EQ2WE'
+    },
+    {
+      name: 'AWS Certified DevOps Engineer - Professional',
+      issuer: 'Amazon Web Services (AWS)',
+      logo: '../../../img/aws_logo.png',
+      valid: 'May 2022 - Mar 2028',
+      cred: '0QCVWRNLFM141Z5D',
+      url: 'https://cp.certmetrics.com/amazon/en/public/verify/credential/0QCVWRNLFM141Z5D'
+    },
+    {
+      name: 'AWS Certified Developer - Associate',
+      issuer: 'Amazon Web Services (AWS)',
+      logo: '../../../img/aws_logo.png',
+      valid: 'Jan 2025 - Mar 2028',
+      cred: 'C1KCZ8T2KBRQ1H97',
+      url: 'https://cp.certmetrics.com/amazon/en/public/verify/credential/C1KCZ8T2KBRQ1H97'
+    },
+    {
+      name: 'AWS Certified AI - Practitioner',
+      issuer: 'Amazon Web Services (AWS)',
+      logo: '../../../img/aws_logo.png',
+      valid: 'Sep 2024 - Sep 2027',
+      cred: '9f99ed898f704784b63ffdaff54bc3ab',
+      url: 'https://cp.certmetrics.com/amazon/en/public/verify/credential/9f99ed898f704784b63ffdaff54bc3ab'
+    },
+    {
+      name: 'Microsoft Certified: Azure DevOps Engineer Expert',
+      issuer: 'Microsoft',
+      logo: '../../../img/azure_logo.png',
+      valid: 'Feb 2020 - Feb 2027',
+      cred: 'aa018fbfbd69c281',
+      url: 'https://learn.microsoft.com/fr-fr/users/atostivint/credentials/aa018fbfbd69c281'
+    },
+    {
+      name: 'Microsoft Certified: Azure Security Engineer Associate',
+      issuer: 'Microsoft',
+      logo: '../../../img/azure_logo.png',
+      valid: 'Mar 2020 - Mar 2027',
+      cred: 'AE1E15066B027E25',
+      url: 'https://learn.microsoft.com/api/credentials/share/fr-fr/atostivint/AE1E15066B027E25?sharingId=AA1D7245678CBBD5'
+    }
+  ];
+
+  var lang = 'en';
+  var selected = 0;
+  var activeTab = 'general';
+
+  var L = {
+    en: {
+      dlgTitle: 'Certificate Properties (6 valid)',
+      toggle: 'FR',
+      general: 'General',
+      details: 'Details',
+      issuedTo: 'Issued to',
+      issuedBy: 'Issued by',
+      validity: 'Valid from/to',
+      credId: 'Credential ID',
+      status: 'Status',
+      statusVal: 'Active / Valid',
+      verify: 'Verify with issuer',
+      footer: 'All six certifications are current (source: index.md).'
+    },
+    fr: {
+      dlgTitle: 'Proprietes du certificat (6 valides)',
+      toggle: 'EN',
+      general: 'General',
+      details: 'Details',
+      issuedTo: 'Delivre a',
+      issuedBy: 'Emetteur',
+      validity: 'Validite',
+      credId: 'Identifiant',
+      status: 'Statut',
+      statusVal: 'Active / Valide',
+      verify: 'Verifier aupres de l emetteur',
+      footer: 'Les six certifications sont a jour (source : index.md).'
+    }
+  };
+
+  function render() {
+    var t = L[lang];
+    var c = CERTS[selected];
+    document.getElementById('dlg-title').textContent = t.dlgTitle;
+    document.getElementById('lang-toggle').textContent = t.toggle;
+    document.getElementById('tab-general').textContent = t.general;
+    document.getElementById('tab-details').textContent = t.details;
+    document.getElementById('footer-note').textContent = t.footer;
+
+    var list = document.getElementById('cert-list');
+    list.innerHTML = '';
+    CERTS.forEach(function (item, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cert-item';
+      b.setAttribute('role', 'option');
+      b.setAttribute('aria-selected', idx === selected ? 'true' : 'false');
+      b.textContent = item.name;
+      b.addEventListener('click', function () { selected = idx; render(); });
+      list.appendChild(b);
+    });
+
+    document.getElementById('tab-general').setAttribute('aria-selected', activeTab === 'general' ? 'true' : 'false');
+    document.getElementById('tab-details').setAttribute('aria-selected', activeTab === 'details' ? 'true' : 'false');
+
+    var panel = document.getElementById('tab-panel');
+    if (activeTab === 'general') {
+      panel.innerHTML =
+        '<div class="cert-head">' +
+        '<img src="' + c.logo + '" alt="" width="32" height="32" />' +
+        '<h2>' + c.name + '</h2></div>' +
+        '<dl>' +
+        '<dt>' + t.issuedTo + '</dt><dd>Alexandre Tostivint</dd>' +
+        '<dt>' + t.issuedBy + '</dt><dd>' + c.issuer + '</dd>' +
+        '<dt>' + t.validity + '</dt><dd>' + c.valid + '</dd>' +
+        '<dt>' + t.status + '</dt><dd>' + t.statusVal + '</dd>' +
+        '</dl>' +
+        '<a class="verify-link" href="' + c.url + '" target="_blank" rel="noopener">' + t.verify + '</a>';
+    } else {
+      panel.innerHTML =
+        '<dl>' +
+        '<dt>' + t.credId + '</dt><dd><code>' + c.cred + '</code></dd>' +
+        '<dt>URL</dt><dd><code>' + c.url + '</code></dd>' +
+        '</dl>';
+    }
+  }
+
+  document.getElementById('tab-general').addEventListener('click', function () { activeTab = 'general'; render(); });
+  document.getElementById('tab-details').addEventListener('click', function () { activeTab = 'details'; render(); });
+  document.getElementById('lang-toggle').addEventListener('click', function () { lang = (lang === 'en') ? 'fr' : 'en'; render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

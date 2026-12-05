@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Role Fit Wizard - Alexandre Tostivint</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #1b4f9c url("../../../img/xp/vortec-space.jpg") center/cover fixed no-repeat;
+    font-family: Tahoma, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #1b1b1b;
+  }
+  .xp-dialog {
+    width: min(500px, 100%);
+    background: #ece9d8;
+    border: 3px solid #0054e3;
+    border-radius: 8px 8px 4px 4px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+  .xp-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    background: linear-gradient(180deg, #0058e6 0%, #3a93ff 12%, #0055e5 88%, #003db3 100%);
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.5);
+  }
+  .xp-titlebar-actions { display: flex; gap: 6px; align-items: center; }
+  .lang-btn {
+    background: #ece9d8;
+    color: #0a246a;
+    border: 1px solid #fff;
+    border-radius: 2px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .xp-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #aca899;
+    padding: 14px 18px;
+  }
+  .xp-banner h1 { margin: 0 0 4px; font-size: 13px; color: #0a246a; }
+  .xp-banner p { margin: 0; font-size: 11px; color: #465770; }
+  .xp-step-badge {
+    font-size: 11px;
+    font-weight: bold;
+    color: #0a246a;
+    background: #e4ebf7;
+    border: 1px solid #8ea8d4;
+    padding: 4px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .xp-content { padding: 16px 18px; min-height: 190px; }
+  fieldset { border: 1px solid #b8b4a6; padding: 12px; margin: 0; border-radius: 3px; }
+  legend { font-weight: bold; color: #0a246a; padding: 0 6px; }
+  .opt { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; cursor: pointer; }
+  .opt input { margin-top: 2px; }
+  .verdict {
+    padding: 12px;
+    border-radius: 3px;
+    border: 1px solid #7f9db9;
+    background: #ffffff;
+  }
+  .verdict.strong { border-left: 5px solid #1e6b2f; }
+  .verdict.weak { border-left: 5px solid #b45309; }
+  .verdict.nofit { border-left: 5px solid #b91c1c; }
+  .verdict h2 { margin: 0 0 6px; font-size: 14px; }
+  .verdict ul { margin: 8px 0 0 18px; padding: 0; }
+  .verdict li { margin: 4px 0; }
+  .xp-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 10px 16px;
+    border-top: 1px solid #aca899;
+    background: #ece9d8;
+  }
+  .xp-btn {
+    min-width: 82px;
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 11px;
+    color: #1b1b1b;
+    background: linear-gradient(180deg, #ffffff 0%, #e3e0d3 100%);
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .xp-btn:disabled { opacity: 0.5; cursor: default; border-color: #888; }
+  .xp-btn.primary { box-shadow: inset 0 0 0 1px #6ca0e0; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="xp-dialog" role="dialog" aria-labelledby="wiz-title">
+  <div class="xp-titlebar">
+    <span id="wiz-title">Role Fit Wizard - Alexandre Tostivint</span>
+    <div class="xp-titlebar-actions">
+      <button type="button" class="lang-btn" id="lang-toggle">FR</button>
+    </div>
+  </div>
+  <div class="xp-banner">
+    <div>
+      <h1 id="banner-title">Check role compatibility</h1>
+      <p id="banner-sub">Based strictly on index.md (Where I fit)</p>
+    </div>
+    <span class="xp-step-badge" id="step-badge">Step 1 of 3</span>
+  </div>
+  <div class="xp-content" id="step-host"></div>
+  <div class="xp-footer">
+    <button type="button" class="xp-btn" id="btn-back" disabled>&lt; Back</button>
+    <button type="button" class="xp-btn primary" id="btn-next">Next &gt;</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lang = 'en';
+  var step = 0;
+  var answers = { cloud: 'aws', loc: 'rennes_remote', role: 'arch' };
+
+  var T = {
+    en: {
+      title: 'Role Fit Wizard - Alexandre Tostivint',
+      toggle: 'FR',
+      bannerTitle: 'Check role compatibility',
+      bannerSub: 'Based strictly on index.md (Where I fit)',
+      stepOf: function (n) { return n < 3 ? 'Step ' + (n + 1) + ' of 3' : 'Result'; },
+      back: '< Back',
+      next: 'Next >',
+      finish: 'Finish',
+      restart: 'Start over',
+      steps: [
+        {
+          key: 'cloud',
+          legend: '1. Primary cloud environment',
+          options: [
+            ['aws', 'AWS-first (or multi-cloud with AWS primary)'],
+            ['azure_gcp', 'Azure-first or GCP-first (no AWS content)'],
+            ['martech', 'Marketing, CDP or MarTech architecture']
+          ]
+        },
+        {
+          key: 'loc',
+          legend: '2. Location and remote policy',
+          options: [
+            ['rennes_remote', 'Rennes (hybrid/onsite) or fully remote in the EU'],
+            ['paris', 'Paris (hybrid or mostly remote, move possible if timing works)'],
+            ['reloc', 'Relocation required outside France']
+          ]
+        },
+        {
+          key: 'role',
+          legend: '3. Role scope',
+          options: [
+            ['arch', 'Cloud / Solution / Platform Architect (or pre-sales / AI-platform angle)'],
+            ['lead', 'Tech-lead or team-lead with hands-on architecture half'],
+            ['ticket', 'Title says architect, but ticket-driven implementation with no design authority'],
+            ['mgmt', 'People management as 100% of the job from day one']
+          ]
+        }
+      ],
+      verdicts: {
+        strong: { cls: 'strong', title: 'Strong fit', summary: 'This matches Alexandre\'s core profile from index.md.' },
+        weak: { cls: 'weak', title: 'Weak fit (worth discussing)', summary: 'There is a gap to address openly up front.' },
+        nofit: { cls: 'nofit', title: 'Not a fit', summary: 'index.md explicitly rules out this combination.' }
+      },
+      reasons: {
+        aws: 'AWS is primary (8+ years cloud, 300+ DoiT environments 2020-2025).',
+        azure_gcp: 'Azure/GCP are secondary clouds (working knowledge, not primary).',
+        martech: 'No production experience in Marketing, CDP or MarTech architecture.',
+        rennes_remote: 'Based in Rennes; open to Rennes hybrid or remote EU.',
+        paris: 'Open to Paris hybrid/remote if timing works.',
+        reloc: 'Declines relocation outside France.',
+        arch: 'Matches senior architect / pre-sales / Kubernetes-Terraform-AI platform focus.',
+        lead: 'Open to tech-lead with hands-on architecture and progressive management.',
+        ticket: 'Ticket-driven implementation with no design authority is a weak fit.',
+        mgmt: 'People management as the entire job from day one is not a fit.'
+      }
+    },
+    fr: {
+      title: 'Assistant de compatibilite - Alexandre Tostivint',
+      toggle: 'EN',
+      bannerTitle: 'Verifier la compatibilite du poste',
+      bannerSub: 'Base uniquement sur index.md (Ou je me situe)',
+      stepOf: function (n) { return n < 3 ? 'Etape ' + (n + 1) + ' sur 3' : 'Resultat'; },
+      back: '< Precedent',
+      next: 'Suivant >',
+      finish: 'Terminer',
+      restart: 'Recommencer',
+      steps: [
+        {
+          key: 'cloud',
+          legend: '1. Environnement cloud principal',
+          options: [
+            ['aws', 'AWS en principal (ou multi-cloud avec AWS dominant)'],
+            ['azure_gcp', 'Azure uniquement ou GCP uniquement (sans AWS)'],
+            ['martech', 'Architecture Marketing, CDP ou MarTech']
+          ]
+        },
+        {
+          key: 'loc',
+          legend: '2. Localisation et teletravail',
+          options: [
+            ['rennes_remote', 'Rennes (hybride/site) ou full remote en UE'],
+            ['paris', 'Paris (hybride ou majoritairement remote, mobilite envisageable)'],
+            ['reloc', 'Expatriation / relocation requise hors de France']
+          ]
+        },
+        {
+          key: 'role',
+          legend: '3. Perimetre du poste',
+          options: [
+            ['arch', 'Architecte Cloud / Solution / Plateforme (ou avant-vente / plateforme IA)'],
+            ['lead', 'Tech-lead ou team-lead avec moitie architecture hands-on'],
+            ['ticket', 'Titre architecte mais execution de tickets sans autorite de design'],
+            ['mgmt', 'Management pur des le premier jour (100% hors technique)']
+          ]
+        }
+      ],
+      verdicts: {
+        strong: { cls: 'strong', title: 'Forte compatibilite (Strong fit)', summary: 'Correspond directement au profil decrit dans index.md.' },
+        weak: { cls: 'weak', title: 'Compatibilite partielle (a discuter)', summary: 'Un ecart existe et doit etre clarifie des le premier echange.' },
+        nofit: { cls: 'nofit', title: 'Hors perimetre (Not a fit)', summary: 'index.md exclut explicitement ce critere.' }
+      },
+      reasons: {
+        aws: 'AWS est le cloud principal (8+ ans cloud, 300+ env. DoiT 2020-2025).',
+        azure_gcp: 'Azure et GCP sont des clouds secondaires.',
+        martech: 'Aucune experience en production sur Marketing, CDP ou MarTech.',
+        rennes_remote: 'Base a Rennes ; ouvert a Rennes hybride ou remote UE.',
+        paris: 'Ouvert a Paris si le calendrier convient.',
+        reloc: 'Pas de relocation hors de France.',
+        arch: 'Aligne avec les roles architecte senior, avant-vente et plateforme Kubernetes/IA.',
+        lead: 'Ouvert au tech-lead avec part architecture hands-on et montee progressive.',
+        ticket: 'Execution par tickets sans autorite de design : compatibilite faible.',
+        mgmt: 'Management pur des le premier jour : hors perimetre.'
+      }
+    }
+  };
+
+  function evaluate() {
+    if (answers.cloud === 'martech' || answers.loc === 'reloc' || answers.role === 'mgmt') return 'nofit';
+    if (answers.cloud === 'azure_gcp' || answers.role === 'ticket') return 'weak';
+    return 'strong';
+  }
+
+  function render() {
+    var d = T[lang];
+    document.getElementById('wiz-title').textContent = d.title;
+    document.getElementById('lang-toggle').textContent = d.toggle;
+    document.getElementById('banner-title').textContent = d.bannerTitle;
+    document.getElementById('banner-sub').textContent = d.bannerSub;
+    document.getElementById('step-badge').textContent = d.stepOf(step);
+    document.getElementById('btn-back').textContent = d.back;
+    document.getElementById('btn-back').disabled = (step === 0);
+
+    var host = document.getElementById('step-host');
+    if (step < 3) {
+      var s = d.steps[step];
+      var html = '<fieldset><legend>' + s.legend + '</legend>';
+      s.options.forEach(function (opt) {
+        var checked = answers[s.key] === opt[0] ? ' checked' : '';
+        html += '<label class="opt"><input type="radio" name="' + s.key + '" value="' + opt[0] + '"' + checked + ' /><span>' + opt[1] + '</span></label>';
+      });
+      html += '</fieldset>';
+      host.innerHTML = html;
+      host.querySelectorAll('input[type="radio"]').forEach(function (inp) {
+        inp.addEventListener('change', function () { answers[s.key] = inp.value; });
+      });
+      document.getElementById('btn-next').textContent = (step === 2 ? d.finish : d.next);
+    } else {
+      var res = evaluate();
+      var v = d.verdicts[res];
+      host.innerHTML =
+        '<div class="verdict ' + v.cls + '">' +
+        '<h2>' + v.title + '</h2>' +
+        '<p>' + v.summary + '</p>' +
+        '<ul>' +
+        '<li>' + d.reasons[answers.cloud] + '</li>' +
+        '<li>' + d.reasons[answers.loc] + '</li>' +
+        '<li>' + d.reasons[answers.role] + '</li>' +
+        '</ul></div>';
+      document.getElementById('btn-next').textContent = d.restart;
+    }
+  }
+
+  document.getElementById('btn-back').addEventListener('click', function () {
+    if (step > 0) { step--; render(); }
+  });
+  document.getElementById('btn-next').addEventListener('click', function () {
+    if (step < 3) { step++; } else { step = 0; }
+    render();
+  });
+  document.getElementById('lang-toggle').addEventListener('click', function () {
+    lang = (lang === 'en') ? 'fr' : 'en';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

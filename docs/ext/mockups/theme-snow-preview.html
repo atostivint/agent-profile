@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr" data-theme="snow" data-snow-variant="day" data-snow-anim="on">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Snow Theme Preview - Alexandre Tostivint</title>
+<link rel="stylesheet" href="../themes/snow-theme.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-size: 14px; line-height: 1.55; }
+  .shell { display: grid; grid-template-columns: 196px 1fr; min-height: 100vh; position: relative; z-index: 1; }
+  .rail { padding: 14px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .rail .id-name { font-weight: 700; color: var(--head); font-size: 14px; }
+  .rail .id-role { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 10px; }
+  .rail a { display: block; padding: 5px 8px; border-radius: 3px; text-decoration: none; color: var(--ink); font-size: 12px; }
+  .rail-controls { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .ctrl-btn {
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--panel);
+    color: var(--head);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .stage {
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 18px;
+    align-items: start;
+    min-width: 0;
+  }
+  .desk { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .desk-item { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; text-align: center; width: 84px; }
+  .desk-lbl { font-size: 11px; line-height: 1.25; padding: 1px 4px; border-radius: 2px; word-break: break-word; }
+  .win { max-width: 720px; width: 100%; min-width: 0; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; font-weight: 700; font-size: 12px; }
+  .shell > *, .stage > * { min-width: 0; }
+  .bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .xp-toolbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 5px 10px; font-size: 11px; }
+  .xp-address { display: flex; align-items: center; gap: 8px; padding: 5px 10px; font-size: 11px; }
+  .xp-addr-box { flex: 1; min-width: 0; background: var(--panel); border: 1px solid var(--line); padding: 3px 8px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .body { padding: 22px 24px; overflow-wrap: break-word; }
+  h1 { margin: 0 0 12px; color: var(--head); font-size: 24px; }
+  .intro-wrap { display: flex; gap: 16px; align-items: flex-start; }
+  .hero-photo { width: 88px; height: 88px; object-fit: cover; border: 2px solid var(--line); border-radius: 3px; flex-shrink: 0; }
+  .intro-copy p { margin: 0 0 10px; max-width: 62ch; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .fact-card { background: var(--quote); border: 1px solid var(--line); border-radius: 3px; padding: 10px; }
+  .fact-num { font-size: 18px; font-weight: 700; color: var(--head); }
+  .fact-lbl { font-size: 11px; color: var(--dim); }
+  .certs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  .cert-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; background: var(--quote); border: 1px solid var(--line); border-radius: 3px; font-size: 11px; color: var(--ink); }
+  .footer-note { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 11px; color: var(--mark); }
+  @media (max-width: 720px) {
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { font-size: 13px; }
+    .shell { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 100%; overflow-x: hidden; }
+    .rail { border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; }
+    .rail-links { display: none; }
+    .rail-controls { margin-top: 0; padding-top: 0; border-top: 0; flex-direction: row; flex-wrap: wrap; }
+    .stage { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 10px; width: 100%; }
+    .desk { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .win { width: 100%; max-width: 100%; }
+    .bar span { white-space: normal; }
+    .intro-wrap { flex-direction: column; }
+    .intro-copy { min-width: 0; width: 100%; }
+    .body { padding: 12px; }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
+
+<div class="shell">
+  <aside class="rail" aria-label="Navigation">
+    <div>
+      <div class="id-name">Alexandre Tostivint</div>
+      <div class="id-role" id="role-lbl">Architecte Cloud Senior</div>
+    </div>
+    <div class="rail-links">
+      <a href="#about" class="active" id="nav-about">A propos</a>
+      <a href="#missions" id="nav-missions">Missions</a>
+      <a href="#skills" id="nav-skills">Competences</a>
+      <a href="#contact" id="nav-contact">Contact</a>
+    </div>
+    <div class="rail-controls">
+      <button type="button" class="ctrl-btn" id="btn-lang">Lang: FR -> EN</button>
+      <button type="button" class="ctrl-btn" id="btn-variant">Mode: Day Frost</button>
+      <button type="button" class="ctrl-btn" id="btn-snow">Neige: ON</button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <nav class="desk" aria-label="Desktop shortcuts">
+      <a class="desk-item" href="#projects">
+        <img src="../../../img/xp/xp-open-folder.png" alt="" width="32" height="32" />
+        <span class="desk-lbl" id="d-proj">Projets</span>
+      </a>
+      <a class="desk-item" href="#props">
+        <img src="../../../img/xp/xp-properties.png" alt="" width="32" height="32" />
+        <span class="desk-lbl" id="d-props">Proprietes</span>
+      </a>
+      <a class="desk-item" href="https://cv.alexandre.tostivint.bzh/resume.pdf">
+        <img src="../../../img/xp/xp-file-pdf.png" alt="" width="32" height="32" />
+        <span class="desk-lbl">Alexandre.Tostivint.pdf</span>
+      </a>
+    </nav>
+
+    <div class="win">
+      <div class="bar">
+        <img src="../../../img/xp/ie-logo.svg" alt="" width="16" height="16" />
+        <span id="win-title">Alexandre Tostivint, Senior Cloud Architect - Theme Neige XP</span>
+      </div>
+      <div class="xp-toolbar" id="toolbar-lbl">
+        <span>Accueil</span><span>Missions</span><span>Projets</span><span>Competences</span><span>Contact</span>
+      </div>
+      <div class="xp-address">
+        <span id="addr-lbl">Adresse</span>
+        <div class="xp-addr-box">https://alexandre.tostivint.bzh/?theme=snow</div>
+      </div>
+      <div class="body">
+        <h1>Alexandre Tostivint</h1>
+        <div class="intro-wrap">
+          <img class="hero-photo" src="../../../img/profile.jpg" width="88" height="88" alt="Alexandre Tostivint" />
+          <div class="intro-copy">
+            <p id="p1">Architecte cloud senior, avec plus de dix ans d'experience sur AWS, Azure et GCP. Entre 2020 et 2025, j'ai conseille les clients de DoiT International sur leurs decisions techniques dans plus de 300 environnements, et accompagne DoiT sur sa plateforme de revente, au coeur de sa facturation.</p>
+            <p id="p2">Base a Rennes, je suis ouvert aux postes hybrides ou en teletravail a Rennes et Paris.</p>
+          </div>
+        </div>
+        <div class="facts">
+          <div class="fact-card"><div class="fact-num">9</div><div class="fact-lbl" id="f1">projets open source</div></div>
+          <div class="fact-card"><div class="fact-num">6</div><div class="fact-lbl" id="f2">certifications actives</div></div>
+          <div class="fact-card"><div class="fact-num">300+</div><div class="fact-lbl" id="f3">environnements DoiT (2020-2025)</div></div>
+        </div>
+        <div class="certs">
+          <span class="cert-pill"><img src="../../../img/aws_logo.png" alt="" width="18" height="11" /> AWS Solutions Architect Pro</span>
+          <span class="cert-pill"><img src="../../../img/azure_logo.png" alt="" width="14" height="14" /> Azure DevOps Expert</span>
+        </div>
+        <div class="footer-note" id="foot-note">Maquette theme Neige (CSS pur + canvas leger, respecte prefers-reduced-motion).</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var lang = 'fr';
+  var variant = 'day';
+  var snowOn = true;
+
+  var T = {
+    fr: {
+      role: 'Architecte Cloud Senior',
+      navAbout: 'A propos',
+      navMissions: 'Missions',
+      navSkills: 'Competences',
+      navContact: 'Contact',
+      dProj: 'Projets',
+      dProps: 'Proprietes',
+      addr: 'Adresse',
+      p1: "Architecte cloud senior, avec plus de dix ans d'experience sur AWS, Azure et GCP. Entre 2020 et 2025, j'ai conseille les clients de DoiT International sur leurs decisions techniques dans plus de 300 environnements, et accompagne DoiT sur sa plateforme de revente, au coeur de sa facturation.",
+      p2: 'Base a Rennes, je suis ouvert aux postes hybrides ou en teletravail a Rennes et Paris.',
+      f1: 'projets open source',
+      f2: 'certifications actives',
+      f3: 'environnements DoiT (2020-2025)',
+      foot: 'Maquette theme Neige (CSS pur + canvas leger, respecte prefers-reduced-motion).',
+      langBtn: 'Lang: FR -> EN'
+    },
+    en: {
+      role: 'Senior Cloud Architect',
+      navAbout: 'About me',
+      navMissions: 'Missions',
+      navSkills: 'Skills',
+      navContact: 'Contact',
+      dProj: 'Projects',
+      dProps: 'Properties',
+      addr: 'Address',
+      p1: 'Senior cloud architect with 10+ years of experience across AWS, Azure and GCP. Between 2020 and 2025, I advised DoiT International customers on technical decisions across 300+ environments, and supported DoiT itself on the reseller platform at the heart of its billing.',
+      p2: 'Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.',
+      f1: 'open source projects',
+      f2: 'current certifications',
+      f3: 'DoiT environments (2020-2025)',
+      foot: 'Snow theme preview (pure CSS + lightweight canvas, respects prefers-reduced-motion).',
+      langBtn: 'Lang: EN -> FR'
+    }
+  };
+
+  function applyLang() {
+    var d = T[lang];
+    document.getElementById('role-lbl').textContent = d.role;
+    document.getElementById('nav-about').textContent = d.navAbout;
+    document.getElementById('nav-missions').textContent = d.navMissions;
+    document.getElementById('nav-skills').textContent = d.navSkills;
+    document.getElementById('nav-contact').textContent = d.navContact;
+    document.getElementById('d-proj').textContent = d.dProj;
+    document.getElementById('d-props').textContent = d.dProps;
+    document.getElementById('addr-lbl').textContent = d.addr;
+    document.getElementById('p1').textContent = d.p1;
+    document.getElementById('p2').textContent = d.p2;
+    document.getElementById('f1').textContent = d.f1;
+    document.getElementById('f2').textContent = d.f2;
+    document.getElementById('f3').textContent = d.f3;
+    document.getElementById('foot-note').textContent = d.foot;
+    document.getElementById('btn-lang').textContent = d.langBtn;
+  }
+
+  document.getElementById('btn-lang').addEventListener('click', function () {
+    lang = (lang === 'fr') ? 'en' : 'fr';
+    applyLang();
+  });
+  document.getElementById('btn-variant').addEventListener('click', function () {
+    variant = (variant === 'day') ? 'night' : 'day';
+    document.documentElement.setAttribute('data-snow-variant', variant);
+    this.textContent = 'Mode: ' + (variant === 'day' ? 'Day Frost' : 'Alpine Night');
+  });
+  document.getElementById('btn-snow').addEventListener('click', function () {
+    snowOn = !snowOn;
+    document.documentElement.setAttribute('data-snow-anim', snowOn ? 'on' : 'off');
+    this.textContent = 'Neige: ' + (snowOn ? 'ON' : 'OFF');
+  });
+
+  // Lightweight deterministic snowfall
+  var canvas = document.getElementById('snow-canvas');
+  var ctx = canvas.getContext('2d');
+  var flakes = [];
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  for (var i = 0; i < 48; i++) {
+    flakes.push({
+      x: (i * 97) % canvas.width,
+      y: (i * 53) % canvas.height,
+      r: 1.5 + (i % 3),
+      v: 0.5 + (i % 4) * 0.25,
+      dx: ((i % 5) - 2) * 0.15
+    });
+  }
+  function tick() {
+    if (snowOn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.beginPath();
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.v;
+        f.x += f.dx;
+        if (f.y > canvas.height) { f.y = -4; f.x = (f.x + canvas.width) % canvas.width; }
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>

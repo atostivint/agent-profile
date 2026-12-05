@@ -1,0 +1,116 @@
+/* Snow / Winter XP theme module (ext/theme-snow)
+   Pure CSS, zero external assets, WCAG AA+ contrast. */
+
+html[data-theme="snow"] {
+  --bg: #183d6b;
+  --rail: #edf4fa;
+  --panel: #ffffff;
+  --chrome: #dce9f5;
+  --line: #9ab9d9;
+  --ink: #132236;
+  --head: #0b2d5c;
+  --dim: #3d526b;
+  --accent: #0f4c9a;
+  --prompt: #135e4b;
+  --subhead: #0b2d5c;
+  --mark: #475d75;
+  --quote: #f2f7fc;
+  --code: #e4eef7;
+  --shadow: 0 10px 28px rgba(11, 45, 92, 0.28);
+  --rule-dot: #b9cfe5;
+  --tint: rgba(15, 76, 154, 0.08);
+}
+
+html[data-theme="snow"][data-snow-variant="night"] {
+  --bg: #081526;
+  --rail: #102136;
+  --panel: #13253b;
+  --chrome: #18304c;
+  --line: #335880;
+  --ink: #e8f1fa;
+  --head: #a8d1ff;
+  --dim: #b4cbe3;
+  --accent: #7cc0ff;
+  --prompt: #7ee2b8;
+  --subhead: #9ecbff;
+  --mark: #9db6cf;
+  --quote: #18304c;
+  --code: #1d3857;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --rule-dot: #2f5278;
+  --tint: rgba(124, 192, 255, 0.14);
+}
+
+html[data-theme="snow"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 20% 15%, rgba(214, 236, 255, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 25%, rgba(185, 222, 255, 0.25) 0%, transparent 45%),
+    linear-gradient(180deg, #0f294a 0%, #255387 58%, #7fa8cf 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+}
+
+html[data-theme="snow"][data-snow-variant="night"] body {
+  background-image:
+    radial-gradient(ellipse at 25% 15%, rgba(120, 175, 235, 0.18) 0%, transparent 50%),
+    linear-gradient(180deg, #050d18 0%, #0d233d 60%, #1c3f66 100%);
+}
+
+html[data-theme="snow"] .win {
+  background: var(--panel);
+  border: 3px solid #3b82c4;
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="snow"] .bar {
+  background: linear-gradient(180deg, #1e4d8c 0%, #5b9be0 14%, #2b6cb0 86%, #184377 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  border-bottom: 1px solid #163b6b;
+}
+
+html[data-theme="snow"] .xp-toolbar,
+html[data-theme="snow"] .xp-address {
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+html[data-theme="snow"] .rail {
+  background: var(--rail);
+  border-right: 1px solid var(--line);
+  color: var(--ink);
+}
+
+html[data-theme="snow"] .rail a.active {
+  background: #2b6cb0;
+  color: #ffffff;
+}
+
+html[data-theme="snow"] .desk-lbl {
+  color: #ffffff;
+  text-shadow: 0 1px 2px #000000, 0 0 5px rgba(8, 21, 38, 0.9);
+}
+
+/* Snowfall overlay */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+html[data-snow-anim="off"] .snow-canvas {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-canvas {
+    display: none !important;
+  }
+}

@@ -540,8 +540,47 @@
   .skip { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 10px 14px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
   .skip:focus { left: 8px; top: 8px; }
 
-  /* ---- shell: rail + terminal window ----------------------------------- */
-  .shell { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); max-width: none; margin: 0; }
+  /* ---- shell: rail + desktop icons + terminal window ------------------- */
+  .shell { display: grid; grid-template-columns: 16.5rem 8.25rem minmax(0, 1fr); max-width: none; margin: 0; }
+
+  /* Desktop shortcuts, XP style: a 32 px bitmap, a white label under it, one
+     below the other, pinned to the top left of the screen over the wallpaper.
+     Shown in all three themes, so the strip has to stand on its own: the XP
+     theme already paints the Vortec picture on <body>, so here it stays
+     transparent and the wallpaper runs on unbroken behind the labels; the
+     other two themes leave it to paint the same file itself, otherwise the
+     white labels would sit on a flat page. The image is fixed, so the crop in
+     the strip lines up with the one on <body>. */
+  .desk {
+    position: sticky; top: 0; align-self: start; height: 100vh;
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 14px 6px; overflow: hidden;
+    background-color: #0b1a4a;
+    background-image: url("img/xp/vortec-space.jpg");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  html[data-theme="xp"] .desk { background: transparent; }
+  .desk-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    width: 100%; min-width: 0; padding: 4px 2px;
+    border: 0; border-radius: 3px; background: transparent;
+    font: inherit; color: #ffffff; text-align: center; text-decoration: none;
+    cursor: pointer;
+  }
+  .desk-item img { width: 32px; height: 32px; image-rendering: pixelated; flex: 0 0 auto; }
+  .desk-item .desk-lbl {
+    font: 11px/1.25 Tahoma, Verdana, sans-serif; color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, .9);
+    /* a long file name wraps inside the strip instead of being clipped by it */
+    min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+  }
+  .desk-item:hover, .desk-item:focus-visible { background: rgba(49, 106, 197, .45); outline: 0; }
+  .desk-item:hover .desk-lbl, .desk-item:focus-visible .desk-lbl { background: #316ac5; }
+  .desk-item:focus-visible { outline: 1px dotted #ffffff; outline-offset: -3px; }
+  a.desk-item, a.desk-item:hover, a.desk-item:focus-visible { border-bottom: 0; color: #ffffff; }
 
   .rail {
     position: sticky; top: 0; align-self: start; height: 100vh;
@@ -631,7 +670,9 @@
 
   /* ---- responsive ------------------------------------------------------ */
   @media (max-width: 900px) {
-    .shell { grid-template-columns: 11rem minmax(0, 1fr); }
+    .shell { grid-template-columns: 11rem 7.5rem minmax(0, 1fr); }
+    .desk { padding: 12px 4px; gap: 8px; }
+    .desk-item .desk-lbl { font-size: 10px; }
     .rail { padding: 12px 10px; }
     .rail .id .rl { display: none; }
     .rail nav a { font-size: 11.5px; overflow-wrap: anywhere; }
@@ -666,6 +707,15 @@
     #lang-fr td:nth-child(3)::before { content: "Organisation \00b7\00a0"; }
     .bar { display: none; }
     .shell { grid-template-columns: minmax(0, 1fr); }
+    /* one screen column left: the shortcuts turn into a row under the bar,
+       still over the wallpaper strip, each one a third of the width and
+       allowed to shrink, so the row never pushes the page sideways */
+    .desk {
+      position: static; height: auto; flex-direction: row; align-items: flex-start;
+      gap: 4px; padding: 8px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+    }
+    .desk-item { flex: 1 1 0; min-width: 0; }
     .rail {
       position: sticky; top: 0; height: auto; z-index: 200;
       border-right: 0; border-bottom: 1px solid var(--line); padding: 6px 8px;
@@ -1241,6 +1291,25 @@
       <div class="mdlink"><a href="/index.md">/index.md</a> <span data-en="for agents" data-fr="pour les agents">for agents</span></div>
     </div>
   </aside>
+
+  <!-- Desktop shortcuts: three real XP bitmaps copied into img/xp/ from the
+       authenticated icon set (see MANIFEST.md), 32 px, never redrawn. The
+       sheet opens the properties panel, the folder and the document are plain
+       links. -->
+  <nav class="desk" id="desk" aria-label="Desktop shortcuts" data-en="Desktop shortcuts" data-fr="Raccourcis du bureau">
+    <button type="button" class="desk-item" id="desk-props" aria-haspopup="dialog" title="Propriétés du projet" data-en="Project properties" data-fr="Propriétés du projet">
+      <img src="img/xp/xp-properties.png" alt="" width="32" height="32" />
+      <span class="desk-lbl" data-en="Project properties" data-fr="Propriétés du projet">Propriétés du projet</span>
+    </button>
+    <a class="desk-item" href="https://github.com/atostivint" title="GitHub, atostivint">
+      <img src="img/xp/xp-open-folder.png" alt="" width="32" height="32" />
+      <span class="desk-lbl">agent-profile</span>
+    </a>
+    <a class="desk-item" href="https://cv.alexandre.tostivint.bzh/resume.pdf" title="Alexandre.Tostivint.pdf">
+      <img src="img/xp/xp-file-pdf.png" alt="" width="32" height="32" />
+      <span class="desk-lbl">Alexandre.Tostivint.pdf</span>
+    </a>
+  </nav>
 
   <main id="main-content" tabindex="-1">
     <div class="win">
@@ -2508,6 +2577,8 @@ handshake_agent=machine-signal
     }
   };
   if (propsFrame) propsFrame.addEventListener('load', () => { bindPropsFrame(); postPropsContext(); });
+  const deskProps = document.getElementById('desk-props');
+  if (deskProps) deskProps.addEventListener('click', () => openProps(deskProps));
   document.addEventListener('profile-themechange', () => postPropsContext());
   document.addEventListener('profile-langchange', () => postPropsContext());
   if (propsAbout) propsAbout.addEventListener('click', () => {

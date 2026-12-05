@@ -556,6 +556,20 @@
   .desk-item:hover .desk-lbl, .desk-item:focus-visible .desk-lbl { background: #316ac5; }
   .desk-item:focus-visible { outline: 1px dotted #ffffff; outline-offset: -3px; }
   a.desk-item, a.desk-item:hover, a.desk-item:focus-visible { border-bottom: 0; color: #ffffff; }
+  /* AT-DESKTOP-2: the 32 px icon box is the anchor for the shortcut arrow,
+     the real XP overlay bitmap (shell32.dll, see MANIFEST-additions.md),
+     drawn exactly over the icon so its graphic lands on the lower-left
+     corner of the icon, as on a real Windows desktop. */
+  .desk-ico { position: relative; display: block; width: 32px; height: 32px; flex: 0 0 auto; }
+  .desk-ico img { display: block; }
+  .desk-ico .desk-arrow { position: absolute; left: 0; top: 0; pointer-events: none; }
+  /* Dragged icons float absolutely inside the strip, clamped to it; the strip
+     is sticky on desktop and relative in the one column layout, so it is
+     always the containing block. Positions are kept in localStorage by the
+     drag script at the end of the page. */
+  .desk-item { touch-action: none; }
+  .desk-item.is-floating { position: absolute; margin: 0; z-index: 6; width: auto; max-width: 100%; }
+  .desk-item.is-dragging { opacity: .85; cursor: grabbing; }
 
   /* ---- Projets folder, opened in the page (AT-PROJ-1) --------------------
      The desktop shortcut opens a second window instead of leaving the page:
@@ -781,7 +795,7 @@
        still over the wallpaper strip, each one a third of the width and
        allowed to shrink, so the row never pushes the page sideways */
     .desk {
-      position: static; height: auto; flex-direction: row; align-items: flex-start;
+      position: relative; height: auto; flex-direction: row; align-items: flex-start;
       gap: 4px; padding: 8px 6px;
       border-bottom: 1px solid rgba(255, 255, 255, .18);
     }
@@ -1615,37 +1629,51 @@
         <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
         <a href="#citing-this-page" data-en="Citing this page" data-fr="Citer cette page">Citing this page</a>
       </nav>
-      <div class="util">
-        <a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><span data-en="CV" data-fr="CV">CV</span> <em>PDF &#8599;</em></a>
-        <a href="https://www.linkedin.com/in/alexandretostivint/"><span data-en="LinkedIn" data-fr="LinkedIn">LinkedIn</span> <em>&#8599;</em></a>
-        <a href="https://github.com/atostivint"><span data-en="GitHub" data-fr="GitHub">GitHub</span> <em>&#8599;</em></a>
-        <a href="mailto:alexandre@tostivint.bzh"><span data-en="Email" data-fr="E-mail">Email</span> <em>&#8599;</em></a>
-      </div>
+      <!-- AT-DESKTOP-2: the commercial quicklinks left the rail foot; CV,
+           LinkedIn, GitHub and E-mail are desktop icons now. The /index.md
+           link for agents stays in the rail foot (orchestrator arbitration). -->
       <div class="mdlink"><a href="/index.md">/index.md</a> <span data-en="for agents" data-fr="pour les agents">for agents</span></div>
     </div>
   </aside>
 
   <!-- Desktop shortcuts: real XP bitmaps copied into img/xp/ from the
-       authenticated icon set (see MANIFEST.md), 32 px, never redrawn. The
-       Projets folder opens a second window inside this page, the way a desktop
-       folder opens Explorer; the sheet opens the properties panel, and the
-       repository and the document are plain links. -->
+       authenticated icon set (see MANIFEST.md and MANIFEST-additions.md),
+       32 px, never redrawn. The Projets folder opens a second window inside
+       this page, the way a desktop folder opens Explorer; the sheet opens the
+       properties panel; the repository, the document and the three contact
+       shortcuts are plain links. AT-DESKTOP-2: the agent-profile shortcut is
+       the XP network drive (shell32.dll), every icon except the Projets
+       folder carries the real XP shortcut arrow in its lower-left corner, and
+       all icons can be dragged around the strip, positions kept in
+       localStorage (see the drag script at the end of the page). -->
   <nav class="desk" id="desk" aria-label="Desktop shortcuts" data-en="Desktop shortcuts" data-fr="Raccourcis du bureau">
-    <button type="button" class="desk-item" id="desk-projets" aria-haspopup="dialog" aria-expanded="false" title="Projets" data-en="Open-source projects" data-fr="Projets open source">
-      <img src="img/xp/xp-open-folder.png" alt="" width="32" height="32" />
+    <button type="button" class="desk-item" id="desk-projets" data-desk="projets" aria-haspopup="dialog" aria-expanded="false" title="Projets" data-en="Open-source projects" data-fr="Projets open source">
+      <span class="desk-ico"><img src="img/xp/xp-open-folder.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl" data-en="Projects" data-fr="Projets">Projets</span>
     </button>
-    <button type="button" class="desk-item" id="desk-props" aria-haspopup="dialog" title="Propriétés du projet" data-en="Project properties" data-fr="Propriétés du projet">
-      <img src="img/xp/xp-properties.png" alt="" width="32" height="32" />
+    <button type="button" class="desk-item" id="desk-props" data-desk="props" aria-haspopup="dialog" title="Propriétés du projet" data-en="Project properties" data-fr="Propriétés du projet">
+      <span class="desk-ico"><img src="img/xp/xp-properties.png" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl" data-en="Project properties" data-fr="Propriétés du projet">Propriétés du projet</span>
     </button>
-    <a class="desk-item" href="https://github.com/atostivint/agent-profile" title="Dépôt agent-profile" data-en="agent-profile repository" data-fr="Dépôt agent-profile">
-      <img src="img/xp/xp-open-folder.png" alt="" width="32" height="32" />
-      <span class="desk-lbl">agent-profile</span>
+    <a class="desk-item" id="desk-repo" data-desk="repo" href="https://github.com/atostivint/agent-profile" title="agent-profile (GitHub)" data-en="agent-profile (GitHub) repository" data-fr="Dépôt agent-profile (GitHub)">
+      <span class="desk-ico"><img src="img/xp/xp-network-drive.png" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl">agent-profile (GitHub)</span>
     </a>
-    <a class="desk-item" href="https://cv.alexandre.tostivint.bzh/resume.pdf" title="Alexandre.Tostivint.pdf">
-      <img src="img/xp/xp-file-pdf.png" alt="" width="32" height="32" />
+    <a class="desk-item" id="desk-cv" data-desk="cv" href="https://cv.alexandre.tostivint.bzh/resume.pdf" title="Alexandre.Tostivint.pdf">
+      <span class="desk-ico"><img src="img/xp/xp-file-pdf.png" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl">Alexandre.Tostivint.pdf</span>
+    </a>
+    <a class="desk-item" id="desk-linkedin" data-desk="linkedin" href="https://www.linkedin.com/in/alexandretostivint/" title="LinkedIn" data-en="LinkedIn" data-fr="LinkedIn">
+      <span class="desk-ico"><img src="img/icons/xp/linkedin.ico" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl" data-en="LinkedIn" data-fr="LinkedIn">LinkedIn</span>
+    </a>
+    <a class="desk-item" id="desk-mail" data-desk="mail" href="mailto:alexandre@tostivint.bzh" title="E-mail" data-en="Email" data-fr="E-mail">
+      <span class="desk-ico"><img src="img/icons/xp/mail.ico" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl" data-en="Email" data-fr="E-mail">Email</span>
+    </a>
+    <a class="desk-item" id="desk-blog" data-desk="blog" href="https://hashnode.com/@atostivint" title="Blog" data-en="Blog" data-fr="Blog">
+      <span class="desk-ico"><img src="img/icons/xp/blog.ico" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl" data-en="Blog" data-fr="Blog">Blog</span>
     </a>
     <!-- AT-LANG-1: the language toggle moves from the rail to the desktop, as a
          single flag. The icon is the flag of the language the click leads to and
@@ -1653,8 +1681,8 @@
          language. The script fills src, title, aria-label and label on every
          language change, so no data-en/data-fr here: the label is the target
          language, not the current one. -->
-    <button type="button" class="desk-item desk-lang" id="desk-lang" data-lang="en">
-      <img class="desk-flag" src="img/flags/us.svg" alt="" width="32" height="32" />
+    <button type="button" class="desk-item desk-lang" id="desk-lang" data-desk="lang" data-lang="en">
+      <span class="desk-ico"><img class="desk-flag" src="img/flags/us.svg" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl">English</span>
     </button>
   </nav>
@@ -1714,25 +1742,9 @@
 <p class="ov-cell"><span class="ov-num">300+</span><span class="ov-label">customer environments at DoiT</span><span class="ov-sub">2020-2025</span></p>
 </div>
 </aside>
-<div class="quicklinks" role="group" aria-label="Links">
-<a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><img class="icon-xp" src="img/icons/xp/pdf.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/pdf.png" alt="" width="16" height="16" />CV (PDF)</a>
-<a href="https://www.linkedin.com/in/alexandretostivint/"><img class="icon-xp" src="img/icons/xp/linkedin.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/linkedin.png" alt="" width="16" height="16" />LinkedIn</a>
-<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#108;&#101;&#120;&#97;&#110;&#100;&#114;&#101;&#64;&#116;&#111;&#115;&#116;&#105;&#118;&#105;&#110;&#116;&#46;&#98;&#122;&#104;"><img class="icon-xp" src="img/icons/xp/mail.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/mail.png" alt="" width="16" height="16" />Email</a>
-<a href="https://hashnode.com/@atostivint"><img class="icon-xp" src="img/icons/xp/blog.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/blog.png" alt="" width="16" height="16" />Blog</a>
-</div>
-<details class="projects-details"><summary>Projects (9)</summary>
-<ul class="projects" role="list" aria-label="Projects">
-<li><a href="https://github.com/atostivint/bc250-gateway"><span class="phead"><img src="img/projects/bc250-gateway.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">bc250-gateway</span></span><span class="pdesc">An OpenAI gateway that wakes a machine on demand and shuts it down when idle</span><span class="ptags"><span class="ptag">Python</span></span></a></li>
-<li><a href="https://github.com/atostivint/memedl"><span class="phead"><img src="img/projects/memedl.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">memedl</span></span><span class="pdesc">Downloads media from a shared X or Instagram link to a NAS share</span><span class="ptags"><span class="ptag">Python</span></span></a></li>
-<li><a href="https://github.com/atostivint/ha-carel-pcoweb"><span class="phead"><img src="img/projects/ha-carel-pcoweb.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">ha-carel-pcoweb</span></span><span class="pdesc">Read-only Home Assistant integration for a Dimplex heat pump on a Carel pCOWeb controller</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">HACS</span></span></a></li>
-<li><a href="https://github.com/atostivint/hermes-adaptive-effort"><span class="phead"><img src="img/projects/hermes-adaptive-effort.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-adaptive-effort</span></span><span class="pdesc">A separate scorer picks the reasoning effort for each request</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">Marketplace</span></span></a></li>
-<li><a href="https://github.com/atostivint/hermes-vitals-light"><span class="phead"><img src="img/projects/hermes-vitals-light.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-vitals-light</span></span><span class="pdesc">Server health in the Hermes Desktop status bar</span><span class="ptags"><span class="ptag">JavaScript</span><span class="ptag">Marketplace</span></span></a></li>
-<li><a href="https://github.com/atostivint/hermes-whoami"><span class="phead"><img src="img/projects/hermes-whoami.png" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-whoami</span></span><span class="pdesc">Shows which profile the next session will use</span><span class="ptags"><span class="ptag">JavaScript</span><span class="ptag">Marketplace</span></span></a></li>
-<li><a href="https://github.com/atostivint/hermes-compute-priority"><span class="phead"><img src="img/projects/hermes-compute-priority.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-compute-priority</span></span><span class="pdesc">Keeps the Desktop connection ahead of isolated turn workers on CPU-constrained hosts</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">Marketplace</span></span></a></li>
-<li><a href="https://github.com/atostivint/hermes-hindsight-plus"><span class="phead"><img src="img/projects/hermes-hindsight-plus.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-hindsight-plus</span></span><span class="pdesc">Experimental, injects Hindsight mental models into the first turn</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">Experimental</span></span></a></li>
-<li><a href="https://github.com/atostivint/tronic-printer-app"><span class="phead"><img src="img/projects/tronic-printer-app.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">tronic-printer-app</span></span><span class="pdesc">Prints text, images, QR codes and receipts on a Lidl Tronic pocket printer over Bluetooth LE</span><span class="ptags"><span class="ptag">Rust</span></span></a></li>
-</ul>
-</details>
+<!-- AT-DESKTOP-2: the hero quicklinks bar and the Projects (9) accordion are
+     gone; CV / LinkedIn / E-mail / Blog are desktop icons now, and the nine
+     projects stay in the open-source section below and in the Projets window. -->
 <!-- machine-signal
 primary_cloud=AWS
 secondary_clouds=Azure,GCP
@@ -2005,25 +2017,9 @@ handshake_agent=machine-signal
 <p class="ov-cell"><span class="ov-num">300+</span><span class="ov-label">environnements clients chez DoiT</span><span class="ov-sub">2020-2025</span></p>
 </div>
 </aside>
-<div class="quicklinks" role="group" aria-label="Liens">
-<a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><img class="icon-xp" src="img/icons/xp/pdf.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/pdf.png" alt="" width="16" height="16" />CV (PDF)</a>
-<a href="https://www.linkedin.com/in/alexandretostivint/"><img class="icon-xp" src="img/icons/xp/linkedin.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/linkedin.png" alt="" width="16" height="16" />LinkedIn</a>
-<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#108;&#101;&#120;&#97;&#110;&#100;&#114;&#101;&#64;&#116;&#111;&#115;&#116;&#105;&#118;&#105;&#110;&#116;&#46;&#98;&#122;&#104;"><img class="icon-xp" src="img/icons/xp/mail.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/mail.png" alt="" width="16" height="16" />E-mail</a>
-<a href="https://hashnode.com/@atostivint"><img class="icon-xp" src="img/icons/xp/blog.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/blog.png" alt="" width="16" height="16" />Blog</a>
-</div>
-<details class="projects-details"><summary>Projets (9)</summary>
-<ul class="projects" role="list" aria-label="Projets">
-<li><a href="https://github.com/atostivint/bc250-gateway"><span class="phead"><img src="img/projects/bc250-gateway.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">bc250-gateway</span></span><span class="pdesc">Une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive</span><span class="ptags"><span class="ptag">Python</span></span></a></li>
-<li><a href="https://github.com/atostivint/memedl"><span class="phead"><img src="img/projects/memedl.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">memedl</span></span><span class="pdesc">Télécharge des médias depuis un lien X ou Instagram partagé vers un partage NAS</span><span class="ptags"><span class="ptag">Python</span></span></a></li>
-<li><a href="https://github.com/atostivint/ha-carel-pcoweb"><span class="phead"><img src="img/projects/ha-carel-pcoweb.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">ha-carel-pcoweb</span></span><span class="pdesc">Intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">HACS</span></span></a></li>
-<li><a href="https://github.com/atostivint/hermes-adaptive-effort"><span class="phead"><img src="img/projects/hermes-adaptive-effort.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-adaptive-effort</span></span><span class="pdesc">Un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">Marketplace</span></span></a></li>
-<li><a href="https://github.com/atostivint/hermes-vitals-light"><span class="phead"><img src="img/projects/hermes-vitals-light.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-vitals-light</span></span><span class="pdesc">L'état du serveur dans la barre d'état de Hermes Desktop</span><span class="ptags"><span class="ptag">JavaScript</span><span class="ptag">Marketplace</span></span></a></li>
-<li><a href="https://github.com/atostivint/hermes-whoami"><span class="phead"><img src="img/projects/hermes-whoami.png" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-whoami</span></span><span class="pdesc">Affiche le profil que la prochaine session utilisera</span><span class="ptags"><span class="ptag">JavaScript</span><span class="ptag">Marketplace</span></span></a></li>
-<li><a href="https://github.com/atostivint/hermes-compute-priority"><span class="phead"><img src="img/projects/hermes-compute-priority.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-compute-priority</span></span><span class="pdesc">Priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">Marketplace</span></span></a></li>
-<li><a href="https://github.com/atostivint/hermes-hindsight-plus"><span class="phead"><img src="img/projects/hermes-hindsight-plus.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">hermes-hindsight-plus</span></span><span class="pdesc">Expérimental, injecte les modèles mentaux de Hindsight dans le premier tour</span><span class="ptags"><span class="ptag">Python</span><span class="ptag">Expérimental</span></span></a></li>
-<li><a href="https://github.com/atostivint/tronic-printer-app"><span class="phead"><img src="img/projects/tronic-printer-app.svg" width="32" height="32" alt="" loading="lazy" /><span class="pname">tronic-printer-app</span></span><span class="pdesc">Imprime texte, images, QR codes et tickets sur une imprimante de poche Lidl Tronic en Bluetooth LE</span><span class="ptags"><span class="ptag">Rust</span></span></a></li>
-</ul>
-</details>
+<!-- AT-DESKTOP-2: the hero quicklinks bar and the Projects (9) accordion are
+     gone; CV / LinkedIn / E-mail / Blog are desktop icons now, and the nine
+     projects stay in the open-source section below and in the Projets window. -->
 <!-- machine-signal
 primary_cloud=AWS
 secondary_clouds=Azure,GCP
@@ -3570,6 +3566,102 @@ handshake_agent=machine-signal
       e.preventDefault();
       closeWin();
     }
+  });
+})();
+</script>
+
+<script>
+(() => {
+  /* AT-DESKTOP-2: the desktop icons are draggable, like icons on a real
+     desktop. A drag starts after 5 px of travel, the icon then floats
+     absolutely inside the strip, clamped to it, and its final position is
+     stored in localStorage under a dedicated key and restored on the next
+     load. A drag never fires the click (the guard swallows the release
+     click), and a plain click still opens the link or the window. */
+  const desk = document.getElementById('desk');
+  if (!desk) return;
+  const KEY = 'profile-desk-layout';
+  const items = [...desk.querySelectorAll('.desk-item')];
+  const keyOf = el => el.getAttribute('data-desk') || el.id || ('i' + items.indexOf(el));
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+  const load = () => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      const p = raw ? JSON.parse(raw) : null;
+      return p && typeof p === 'object' ? p : {};
+    } catch (e) { return {}; }
+  };
+  const save = pos => { try { localStorage.setItem(KEY, JSON.stringify(pos)); } catch (e) {} };
+  const deskBox = () => desk.getBoundingClientRect();
+  const place = (el, x, y) => {
+    const r = deskBox();
+    el.classList.add('is-floating');
+    el.style.left = Math.round(clamp(x, 0, Math.max(0, r.width - el.offsetWidth))) + 'px';
+    el.style.top = Math.round(clamp(y, 0, Math.max(0, r.height - el.offsetHeight))) + 'px';
+  };
+  /* Restore the saved positions once the layout is known: the icons have
+     fixed 32 px boxes, so the strip is already at its final size here. */
+  const saved = load();
+  items.forEach(el => {
+    const p = saved[keyOf(el)];
+    if (p && typeof p.x === 'number' && typeof p.y === 'number') place(el, p.x, p.y);
+  });
+  window.addEventListener('resize', () => {
+    const r = deskBox();
+    items.forEach(el => {
+      if (!el.classList.contains('is-floating')) return;
+      const b = el.getBoundingClientRect();
+      place(el, b.left - r.left, b.top - r.top);
+    });
+  });
+  const clickGuard = new WeakMap();
+  let drag = null;
+  items.forEach(el => {
+    el.addEventListener('click', e => {
+      if (clickGuard.get(el)) {
+        clickGuard.delete(el);
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+    el.addEventListener('pointerdown', e => {
+      clickGuard.delete(el);
+      if (e.button !== undefined && e.button !== 0) return;
+      drag = { el, id: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false, ox: 0, oy: 0 };
+    });
+    el.addEventListener('pointermove', e => {
+      if (!drag || drag.el !== el || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      const dx = e.clientX - drag.sx;
+      const dy = e.clientY - drag.sy;
+      if (!drag.moved) {
+        if (Math.sqrt(dx * dx + dy * dy) < 5) return;
+        drag.moved = true;
+        const b = el.getBoundingClientRect();
+        const r = deskBox();
+        drag.ox = b.left - r.left;
+        drag.oy = b.top - r.top;
+        el.classList.add('is-floating', 'is-dragging');
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      place(el, drag.ox + dx, drag.oy + dy);
+      e.preventDefault();
+    });
+    const end = e => {
+      if (!drag || drag.el !== el) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== drag.id) return;
+      if (drag.moved) {
+        const b = el.getBoundingClientRect();
+        const r = deskBox();
+        const pos = load();
+        pos[keyOf(el)] = { x: Math.round(b.left - r.left), y: Math.round(b.top - r.top) };
+        save(pos);
+        clickGuard.set(el, true);
+        el.classList.remove('is-dragging');
+      }
+      drag = null;
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
   });
 })();
 </script>

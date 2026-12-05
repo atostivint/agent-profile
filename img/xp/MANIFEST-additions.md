@@ -1,0 +1,49 @@
+# MANIFEST-additions - AT-DESKTOP-2 (branche vibe/at-desktop-2)
+
+Ajouts d'assets pour la tâche AT-DESKTOP-2. **Aucun asset inventé ou redessiné** :
+les deux nouveaux fichiers sont des extraits natifs de `shell32.dll` de Windows XP,
+les autres icônes utilisées sont des fichiers déjà présents dans le dépôt.
+Tous sont servis en HTTP 200 depuis ce dépôt (test `tests.html`, boucle `deskServed`).
+
+## Nouveaux fichiers ajoutés par AT-DESKTOP-2
+
+| fichier | SHA-256 | dimensions | source exacte |
+|---|---|---|---|
+| `img/xp/xp-network-drive.png` | `7f571cb15db3b44719b5f4c778139bebe062991cc67cff6e84893664f167a171` | PNG 32x32, 8 bits, RGBA (colortype 6), non entrelacé, 1552 octets | `shell32.dll` Windows XP (PE32 " 4.10 ", 8 461 312 octets, SHA-256 `7c201e812138e2b9cbc2aa94e41d5573775d893b8104833a997acc79486d9a3a`), ressource **RT_GROUP_ICON n° 10** (" lecteur réseau " / montage réseau), frame natif **32 px 32 bpp** extrait sans redimensionnement |
+| `img/xp/xp-shortcut-arrow.png` | `30b5da19ea04b97c44be3324b8383df8064d1211b49180f93a0178bbc19e193e` | PNG 32x32, 8 bits, RGBA (colortype 6), non entrelacé, 164 octets | idem, ressource **RT_GROUP_ICON n° 30** (flèche de raccourci, overlay), frame natif **32 px 32 bpp** ; le graphique occupe le coin bas-gauche du bitmap 32x32, comme le overlay XP |
+
+Source A (dépôt) : `bartekl1/windows-ui-assets`, fichier
+<https://raw.githubusercontent.com/bartekl1/windows-ui-assets/main/Icons/Windows%20XP/dll/shell32.dll>
+(SHA-256 du DLL vérifié localement : `7c201e812138e2b9cbc2aa94e41d5573775d893b8104833a997acc79486d9a3a`,
+copie de travail `C:/Users/elekt/AppData/Local/Temp/shell32_xp.dll`).
+Extraction : script `pefile` (worktree de l'ancien worker, staging
+`C:/Users/elekt/AppData/Local/Temp/xp-icons/_desktop2-work/extract.py`) ; ICO
+intermédiaires reconstruits conservés dans
+`C:/Users/elekt/AppData/Local/Temp/xp-icons/_desktop2-work/source/` :
+`shell32_xp_icon10.ico` SHA-256 `b11583d69b93da1071964345c9399402558419f70ede6f6ee9465266384efa66`,
+`shell32_xp_icon30.ico` SHA-256 `c2b9da2954942d515f2b01f2889ae9cdf84c48ce90ca832033e4800637230402`.
+Récupération (salvage) depuis le worktree de l'ancien worker `08c1ef35` (mort sur
+API 520) : `C:/Users/elekt/.vibe/worktrees/agent-profile-4f1d6eacbb27/tu-es-le-worker-d-imple/img/xp/`,
+fichiers non commités copiés tels quels (SHA-256 identiques après copie).
+Licence : binaire Microsoft, dépôt " unofficial collection " (pas de licence
+explicite) ; même traitement que les 10 icônes du staging `xp-authentic/`
+(voir `MANIFEST.md` de ce staging).
+
+## Fichiers déjà dans le dépôt, utilisés par les nouvelles icônes bureau
+
+| fichier | SHA-256 | rôle |
+|---|---|---|
+| `img/xp/xp-open-folder.png` | `7a7502886fbbb5eee09309c4d6fbfefd12c443c35ce316126d9f2dd6fd4df873` | dossier " Projets " (existant, staging xp-authentic, shell32.dll ressource 5) |
+| `img/xp/xp-properties.png` | `3fb24eac378148067f7f1dcede0bec65bb76a5eb589c4278220d13f3c31bad15` | " Propriétés du projet " (existant, staging xp-authentic) |
+| `img/xp/xp-file-pdf.png` | `3e437b9c0a06aaa412fba8018c8dfb3a53d797bd4ab0b106038772ae9269025e` | " Alexandre.Tostivint.pdf " (existant) |
+| `img/icons/xp/linkedin.ico` | `19b079c09197fba68d021fa3ba394ec91703909ffd237efa3eb9a2bca13148ec` | icône bureau LinkedIn (ICO multi-frames, frame 32x32 32 bpp présent) |
+| `img/icons/xp/mail.ico` | `65edad016e3ffd1689b18e9454748ac0cf0ac301cd9df8de9f82b489b60ee5c4` | icône bureau E-mail |
+| `img/icons/xp/blog.ico` | `77be29cb4f5ecd04a3be2a97a8a2b1c5fe18c8314ff514af0f8173a09647c3e4` | icône bureau Blog |
+
+## Vérifications effectuées
+
+- Magic PNG `89 50 4E 47 0D 0A 1A 0A`, IHDR 32x32, bit depth 8, color type 6 (RGBA),
+  pour les deux nouveaux fichiers (lecture d'en-tête + décodage complet des pixels).
+- SHA-256 recalculés après copie dans ce worktree (valeurs ci-dessus).
+- HTTP 200 pour chaque fichier served depuis la racine du dépôt
+  (serveur de branche `python3 -m http.server 8766`, port dédié, 8765 reste sur main).

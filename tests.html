@@ -476,7 +476,7 @@
         catch (e) { deskServed.push(0); }
       }
       const deskLinks = qa('.desk a.desk-item').map(a => a.getAttribute('href')).join(',') ===
-                        'projects.html,https://github.com/atostivint,https://cv.alexandre.tostivint.bzh/resume.pdf';
+                        'projects.html,https://github.com/atostivint/agent-profile,https://cv.alexandre.tostivint.bzh/resume.pdf';
       const deskLabelsOk = /^(Projects|Projets)$/.test(deskLabels[0] || '') &&
                            /^(Project properties|Propriétés du projet)$/.test(deskLabels[1] || '') &&
                            deskLabels[2] === 'agent-profile' &&

@@ -786,6 +786,62 @@
     .win .body .projects li { break-inside: avoid; }
   }
 
+  /* ---- hero overview applet ------------------------------------------ */
+  /* An old-web widget, the kind of grey panel a Java applet or an IE
+     component drew in 2000: a raised face, sunken counters, an etched rule.
+     The numbers are the ones index.md states (9 open source projects, 6
+     certifications, 300+ DoiT customer environments 2020-2025). They stand
+     on their own, in their period, and are not recalculated here. */
+  .overview-applet {
+    --ov-lit: #ffffff; --ov-shade: #808080;
+    margin: 0 0 1.15rem; padding: 6px 7px 7px; border-radius: 0;
+    color: var(--ink); font-family: Tahoma, Verdana, sans-serif;
+    background-color: var(--chrome);
+    background-image: repeating-linear-gradient(45deg, var(--tint) 0 1px, transparent 1px 4px);
+    border: 2px solid;
+    border-color: var(--ov-lit) var(--ov-shade) var(--ov-shade) var(--ov-lit);
+  }
+  html[data-theme="xp"] .overview-applet { --ov-shade: #808080; }
+  html[data-theme="kde3"] .overview-applet { --ov-shade: #6f6a63; }
+  html[data-theme="highcontrast"] .overview-applet { --ov-shade: #ffffff; }
+  .overview-applet .ov-title {
+    margin: 0 0 6px; padding: 0 1px 4px;
+    font-size: 11px; font-weight: 700; line-height: 1.2;
+    text-transform: uppercase; letter-spacing: .1em; color: var(--dim);
+    text-shadow: 1px 1px 0 var(--ov-lit);
+    border-bottom: 1px solid var(--ov-shade);
+  }
+  html[data-theme="highcontrast"] .overview-applet .ov-title { text-shadow: none; }
+  .overview-applet .ov-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .overview-applet .ov-cell {
+    margin: 0; padding: 6px 8px 7px; min-width: 0; border-radius: 0;
+    background: var(--panel); border: 2px solid;
+    border-color: var(--ov-shade) var(--ov-lit) var(--ov-lit) var(--ov-shade);
+  }
+  .overview-applet .ov-num {
+    display: block;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 27px; line-height: 1; font-weight: 700;
+    color: var(--head); font-variant-numeric: tabular-nums;
+  }
+  .overview-applet .ov-label {
+    display: block; margin-top: 3px; min-width: 0;
+    font-size: 11px; line-height: 1.25; color: var(--dim); overflow-wrap: anywhere;
+  }
+  .overview-applet .ov-sub {
+    display: block; margin-top: 1px;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px; line-height: 1.2; color: var(--dim); white-space: nowrap;
+  }
+  @media (max-width: 520px) {
+    .overview-applet .ov-grid { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+    .overview-applet .ov-cell { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 9px; }
+    .overview-applet .ov-num { font-size: 21px; min-width: 3.4em; }
+    .overview-applet .ov-label { margin-top: 0; flex: 1 1 auto; }
+    .overview-applet .ov-sub { margin-top: 0; }
+  }
+  @media print { .overview-applet { break-inside: avoid; } }
+
   /* ---- profile polish ------------------------------------------------ */
   .intro-wrap { display: flex; align-items: flex-start; gap: 20px; margin: .8rem 0 1.2rem; }
   .hero-photo { width: 108px; height: 108px; flex: 0 0 108px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); display: block; margin-top: 3px; }
@@ -1289,6 +1345,14 @@
 <p class="intro">I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</p>
 </div>
 </div>
+<aside class="overview-applet" aria-labelledby="ov-title">
+<p class="ov-title" id="ov-title">Overview</p>
+<div class="ov-grid">
+<p class="ov-cell"><span class="ov-num">9</span><span class="ov-label">open source projects</span></p>
+<p class="ov-cell"><span class="ov-num">6</span><span class="ov-label">certifications</span></p>
+<p class="ov-cell"><span class="ov-num">300+</span><span class="ov-label">DoiT customer environments</span><span class="ov-sub">2020-2025</span></p>
+</div>
+</aside>
 <div class="quicklinks" role="group" aria-label="Links">
 <a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><img class="icon-xp" src="img/icons/xp/pdf.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/pdf.png" alt="" width="16" height="16" />CV (PDF)</a>
 <a href="https://www.linkedin.com/in/alexandretostivint/"><img class="icon-xp" src="img/icons/xp/linkedin.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/linkedin.png" alt="" width="16" height="16" />LinkedIn</a>
@@ -1572,6 +1636,14 @@ handshake_agent=machine-signal
 <p class="intro">Je recherche un poste d'architecte senior pour mettre en œuvre les technologies de demain que je maîtrise déjà : DevOps, systèmes agentiques (MCP, RAG) et développement assisté par IA. Basé à Rennes, je suis ouvert aux postes hybrides ou en télétravail à Rennes et Paris.</p>
 </div>
 </div>
+<aside class="overview-applet" aria-labelledby="ov-title-fr">
+<p class="ov-title" id="ov-title-fr">Vue d'ensemble</p>
+<div class="ov-grid">
+<p class="ov-cell"><span class="ov-num">9</span><span class="ov-label">projets open source</span></p>
+<p class="ov-cell"><span class="ov-num">6</span><span class="ov-label">certifications</span></p>
+<p class="ov-cell"><span class="ov-num">300+</span><span class="ov-label">environnements clients DoiT</span><span class="ov-sub">2020-2025</span></p>
+</div>
+</aside>
 <div class="quicklinks" role="group" aria-label="Liens">
 <a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><img class="icon-xp" src="img/icons/xp/pdf.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/pdf.png" alt="" width="16" height="16" />CV (PDF)</a>
 <a href="https://www.linkedin.com/in/alexandretostivint/"><img class="icon-xp" src="img/icons/xp/linkedin.ico" alt="" width="16" height="16" /><img class="icon-macos" src="img/icons/macos/linkedin.png" alt="" width="16" height="16" />LinkedIn</a>

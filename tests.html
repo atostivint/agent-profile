@@ -449,13 +449,56 @@
       const controls = qa('.xp-controls button').length;
       const xpIcons = quicklinkIcons('xp');
       const xpMenuIconsShown = menuIconSelectors.every(s => qa(s + ' .xp-ico').some(x => w().getComputedStyle(x).display !== 'none'));
+      /* Desktop shortcuts: four real XP bitmaps served from img/xp/ at 32 px,
+         the properties sheet opening #props-panel on a single click, the
+         Projets folder opening projects.html, the repository and the document
+         as plain links, and the same four shown in each of the three themes on
+         offer. */
+      const deskItems = qa('.desk .desk-item');
+      /* read while the nodes are still the live ones: the theme loop below
+         reloads the page three times and detaches them */
+      const deskShown = deskItems.length === 4 && deskItems.every(visible);
+      const deskLabels = qa('.desk .desk-lbl').map(s => s.textContent.trim());
+      const deskIcons = qa('.desk .desk-item img').map(i => i.naturalWidth + 'x' + i.naturalHeight);
+      const deskThemes = [];
+      for (const theme of ['xp', 'highcontrast', 'kde3']) {
+        await setTheme(theme);
+        const items = qa('.desk .desk-item');
+        const sized = qa('.desk .desk-item img')
+          .every(i => Math.round(i.getBoundingClientRect().width) === 32 &&
+                      Math.round(i.getBoundingClientRect().height) === 32);
+        deskThemes.push(theme + ':' + (items.length === 4 && items.every(visible) && sized));
+      }
+      await setTheme('xp');
+      const deskServed = [];
+      for (const img of qa('.desk .desk-item img')) {
+        try { deskServed.push((await fetch(new URL(img.getAttribute('src'), w().location.href), { cache: 'no-store' })).status); }
+        catch (e) { deskServed.push(0); }
+      }
+      const deskLinks = qa('.desk a.desk-item').map(a => a.getAttribute('href')).join(',') ===
+                        'projects.html,https://github.com/atostivint,https://cv.alexandre.tostivint.bzh/resume.pdf';
+      const deskLabelsOk = /^(Projects|Projets)$/.test(deskLabels[0] || '') &&
+                           /^(Project properties|Propriétés du projet)$/.test(deskLabels[1] || '') &&
+                           deskLabels[2] === 'agent-profile' &&
+                           deskLabels[3] === 'Alexandre.Tostivint.pdf';
+      const deskXpOk = deskShown && deskLinks && deskLabelsOk &&
+                       deskIcons.length === 4 && deskIcons.every(s => s === '32x32') &&
+                       deskServed.length === 4 && deskServed.every(s => s === 200);
+      click('#desk-props');
+      const deskOpened = await waitFor(() => visible(q('#props-panel')), 1500);
+      const deskFrameEl = q('#props-frame');
+      const deskFrame = deskFrameEl ? (deskFrameEl.getAttribute('src') || '') : '';
+      click('#props-close');
+      const deskClosed = await waitFor(() => hidden(q('#props-panel')), 1000);
+      const deskOk = deskXpOk && deskThemes.every(x => x.endsWith(':true')) &&
+                     deskOpened && deskClosed && deskFrame.endsWith('stats.html');
       const ok = noPrefTheme === 'xp' && noPrefScheme === 'light' && noPrefOptions.length === 3 &&
                  noPrefOptions.join(',') === 'xp,highcontrast,kde3' && noPrefCheckedOk &&
                  wallpaperOk && hcKept && bogusOk && defaultStoredOk && kdeStyled &&
                  !shownKde.length && dotsKde === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controls === 1 && macIcons.ok && xpIcons.ok && macMenuIconsHidden && xpMenuIconsShown &&
-                 flagsOk && openwithReady && propertiesMac && metadata.ok;
+                 flagsOk && openwithReady && propertiesMac && deskOk && metadata.ok;
       return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
                           noPrefOptions.join(',') + '/' + noPrefCheckedOk + ', wallpaper=' + wallpaperOk +
                           ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', highcontrastKept=' + hcKept +
@@ -467,6 +510,9 @@
                           ', icons=macos:' + macIcons.count + '/8 xp:' + xpIcons.count + '/8' +
                           ', menuIcons=' + macMenuIconsHidden + '/' + xpMenuIconsShown + ', flags=' + flagsOk +
                            ', openwith=' + openwithReady + ', properties=' + propertiesMac +
+                           ', desk=' + deskOk + ' (' + deskItems.length + '/' + deskIcons.join('+') + '/' +
+                           deskServed.join('+') + '/' + deskLabelsOk + '/' + deskThemes.join(',') + '/' +
+                           deskLinks + '/' + deskOpened + '/' + deskClosed + '/' + deskFrame + ')' +
                            ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' };
     }],
 

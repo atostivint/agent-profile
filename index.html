@@ -540,8 +540,8 @@
   .skip { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 10px 14px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
   .skip:focus { left: 8px; top: 8px; }
 
-  /* ---- shell: rail + desktop shortcuts + terminal window --------------- */
-  .shell { display: grid; grid-template-columns: 16.5rem 7.5rem minmax(0, 1fr); max-width: none; margin: 0; }
+  /* ---- shell: rail + desktop icons + terminal window ------------------- */
+  .shell { display: grid; grid-template-columns: 16.5rem 8.25rem minmax(0, 1fr); max-width: none; margin: 0; }
 
   /* Desktop shortcuts, XP style: a 32 px bitmap, a white label under it, one
      below the other, pinned to the top left of the screen over the wallpaper.
@@ -550,9 +550,7 @@
      transparent and the wallpaper runs on unbroken behind the labels; the
      other two themes leave it to paint the same file itself, otherwise the
      white labels would sit on a flat page. The image is fixed, so the crop in
-     the strip lines up with the one on <body>.
-     AT-PROJ-1 lands the column with a single shortcut, the Projets folder that
-     opens its own page; AT-DESKTOP-1 adds the remaining icons to this list. */
+     the strip lines up with the one on <body>. */
   .desk {
     position: sticky; top: 0; align-self: start; height: 100vh;
     display: flex; flex-direction: column; gap: 10px;
@@ -672,7 +670,7 @@
 
   /* ---- responsive ------------------------------------------------------ */
   @media (max-width: 900px) {
-    .shell { grid-template-columns: 11rem 6.25rem minmax(0, 1fr); }
+    .shell { grid-template-columns: 11rem 7.5rem minmax(0, 1fr); }
     .desk { padding: 12px 4px; gap: 8px; }
     .desk-item .desk-lbl { font-size: 10px; }
     .rail { padding: 12px 10px; }
@@ -710,16 +708,14 @@
     .bar { display: none; }
     .shell { grid-template-columns: minmax(0, 1fr); }
     /* one screen column left: the shortcuts turn into a row under the bar,
-       still over the wallpaper strip. Each one keeps its own width, so a
-       single shortcut stays on the left of the strip like a desktop icon, and
-       each one may shrink and wrap its label, so the row never pushes the page
-       sideways */
+       still over the wallpaper strip, each one a third of the width and
+       allowed to shrink, so the row never pushes the page sideways */
     .desk {
       position: static; height: auto; flex-direction: row; align-items: flex-start;
-      gap: 4px 14px; padding: 8px 6px;
+      gap: 4px; padding: 8px 6px;
       border-bottom: 1px solid rgba(255, 255, 255, .18);
     }
-    .desk-item { width: auto; flex: 0 1 auto; min-width: 0; }
+    .desk-item { flex: 1 1 0; min-width: 0; }
     .rail {
       position: sticky; top: 0; height: auto; z-index: 200;
       border-right: 0; border-bottom: 1px solid var(--line); padding: 6px 8px;
@@ -1353,13 +1349,26 @@
   </aside>
 
   <!-- Desktop shortcuts: real XP bitmaps copied into img/xp/ from the
-       authenticated icon set (see MANIFEST.md), 32 px, never redrawn. AT-PROJ-1
-       adds the Projets folder, which opens the dedicated projects.html page in
-       the same window, the way a desktop folder opens Explorer. -->
+       authenticated icon set (see MANIFEST.md), 32 px, never redrawn. The
+       sheet opens the properties panel, the folder and the document are plain
+       links; the Projets folder opens the dedicated projects.html page in the
+       same window, the way a desktop folder opens Explorer. -->
   <nav class="desk" id="desk" aria-label="Desktop shortcuts" data-en="Desktop shortcuts" data-fr="Raccourcis du bureau">
     <a class="desk-item" href="projects.html" title="Projets" data-en="Open-source projects" data-fr="Projets open source">
       <img src="img/xp/xp-open-folder.png" alt="" width="32" height="32" />
       <span class="desk-lbl" data-en="Projects" data-fr="Projets">Projets</span>
+    </a>
+    <button type="button" class="desk-item" id="desk-props" aria-haspopup="dialog" title="Propriétés du projet" data-en="Project properties" data-fr="Propriétés du projet">
+      <img src="img/xp/xp-properties.png" alt="" width="32" height="32" />
+      <span class="desk-lbl" data-en="Project properties" data-fr="Propriétés du projet">Propriétés du projet</span>
+    </button>
+    <a class="desk-item" href="https://github.com/atostivint" title="GitHub, atostivint">
+      <img src="img/xp/xp-open-folder.png" alt="" width="32" height="32" />
+      <span class="desk-lbl">agent-profile</span>
+    </a>
+    <a class="desk-item" href="https://cv.alexandre.tostivint.bzh/resume.pdf" title="Alexandre.Tostivint.pdf">
+      <img src="img/xp/xp-file-pdf.png" alt="" width="32" height="32" />
+      <span class="desk-lbl">Alexandre.Tostivint.pdf</span>
     </a>
   </nav>
 
@@ -2645,6 +2654,8 @@ handshake_agent=machine-signal
     }
   };
   if (propsFrame) propsFrame.addEventListener('load', () => { bindPropsFrame(); postPropsContext(); });
+  const deskProps = document.getElementById('desk-props');
+  if (deskProps) deskProps.addEventListener('click', () => openProps(deskProps));
   document.addEventListener('profile-themechange', () => postPropsContext());
   document.addEventListener('profile-langchange', () => postPropsContext());
   if (propsAbout) propsAbout.addEventListener('click', () => {

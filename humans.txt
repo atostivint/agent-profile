@@ -1,0 +1,16 @@
+/* TEAM */
+Name: Alexandre Tostivint
+Role: Senior Cloud Architect
+Location: Rennes, France
+Site: https://alexandre.tostivint.bzh/
+Canonical Markdown: https://alexandre.tostivint.bzh/index.md
+CV: https://cv.alexandre.tostivint.bzh/resume.pdf
+GitHub: https://github.com/atostivint
+LinkedIn: https://www.linkedin.com/in/alexandretostivint/
+Blog: https://hashnode.com/@atostivint
+
+/* SITE */
+Languages: French, English
+Standards: HTML5, CSS3, Vanilla JS, Markdown, Schema.org JSON-LD, Open Graph
+Assets: Local only (no third-party CDN requests)
+Hosting: GitHub Pages

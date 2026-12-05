@@ -11,3 +11,4 @@
 - [Human profile (HTML, EN/FR)](https://alexandre.tostivint.bzh/): Static bilingual rendering of `/index.md`.
 - [Open-source projects (HTML, EN/FR)](https://alexandre.tostivint.bzh/projects.html): Human rendering of `/projects.md`, same nine rows.
 - [System Properties snapshot](https://alexandre.tostivint.bzh/stats.html): Local tooling and session statistics snapshot.
+- [Credits and site stack (humans.txt)](https://alexandre.tostivint.bzh/humans.txt): Static site metadata and links.

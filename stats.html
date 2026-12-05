@@ -92,24 +92,50 @@
   .v { text-align:right; font-variant-numeric:tabular-nums; color:var(--dim); overflow-wrap:anywhere; }
   .v.big { color:var(--ink); font-weight:600; font-size:16px; }
   .list-head { display:none; }
-  /* Overview gauges: horizontal bars, pure CSS. A bar is the published count
-     divided by the largest published count of the same gauge, so it encodes a
-     ratio and never a number that is not already printed beside it. */
-  .gauge { margin:0 0 10px; }
-  .gauge-head { display:flex; align-items:baseline; gap:10px; font-size:13.5px; }
-  .gauge-k { min-width:0; overflow-wrap:anywhere; }
-  .gauge-v { margin-left:auto; font-variant-numeric:tabular-nums; color:var(--dim); }
-  .gauge-track {
-    height:8px; margin-top:3px; background:var(--sel);
-    border:1px solid var(--line); border-radius:4px; overflow:hidden;
+  /* Overview charts, pure CSS and inline SVG, no library and no request.
+     The pie divides one published total into its five published parts; a bar is
+     one published count against the largest count of the same series. Neither
+     encodes a number that is not printed beside it. */
+  .pie-card { padding:12px 14px 10px; }
+  .pie { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .pie-svg { flex:0 0 auto; width:132px; height:132px; }
+  .pie-legend { flex:1 1 230px; min-width:0; margin:0; padding:0; list-style:none; }
+  .pie-item {
+    display:grid; grid-template-columns:12px minmax(0,1fr) auto auto;
+    gap:8px; align-items:baseline; padding:2px 0; font-size:12.5px;
   }
-  .gauge-fill {
+  .pie-chip {
+    width:10px; height:10px; align-self:center;
+    border:1px solid var(--line-strong);
+  }
+  .pie-k { min-width:0; overflow-wrap:anywhere; }
+  .pie-v { text-align:right; font-variant-numeric:tabular-nums; }
+  .pie-p {
+    min-width:56px; text-align:right; color:var(--dim);
+    font-variant-numeric:tabular-nums;
+  }
+  .chart-card { padding:10px 12px 8px; }
+  .chart-row {
+    display:grid; grid-template-columns:minmax(0,138px) minmax(0,1fr) 58px;
+    gap:8px; align-items:center; margin:0 0 4px;
+  }
+  .chart-row:last-child { margin-bottom:0; }
+  .chart-k { font-size:12.5px; line-height:1.25; overflow-wrap:anywhere; }
+  .chart-v {
+    font-size:12.5px; text-align:right; color:var(--dim);
+    font-variant-numeric:tabular-nums;
+  }
+  .chart-track {
+    display:block; height:12px; background:var(--sel);
+    border:1px solid var(--line); border-radius:3px; overflow:hidden;
+  }
+  .chart-bar {
     display:block; min-width:2px; height:100%;
-    background:var(--accent); border-radius:3px;
+    background:var(--accent); border-radius:2px;
   }
-  .gauge-card { padding:12px 14px 4px; }
   .lead { margin:0 0 14px; font-size:14.5px; }
   .note { margin:12px 0 0; font-size:12.5px; color:var(--dim); }
+  .note + .group-title { margin-top:16px; }
   code {
     font:500 .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     background:var(--code); padding:.1em .35em; border-radius:4px;
@@ -227,16 +253,24 @@
   html[data-theme="xp"] .v.big { font-size:12px; font-weight:700; color:#0a246a; }
   html[data-theme="xp"] .lead { font-size:12px; margin:0 0 10px; }
   html[data-theme="xp"] .note { font-size:11px; color:#465770; margin:8px 0 0; }
-  html[data-theme="xp"] .gauge-card { padding:7px 8px 3px; background:#ffffff; border-color:#7f9db9; }
-  html[data-theme="xp"] .gauge { margin:0 0 7px; }
-  html[data-theme="xp"] .gauge-head { font:400 12px Tahoma, Verdana, sans-serif; gap:8px; }
-  html[data-theme="xp"] .gauge-v { color:#000000; }
-  html[data-theme="xp"] .gauge-track {
-    height:10px; margin-top:2px; background:#ffffff; border:1px solid #7f9db9;
-    border-radius:0; box-shadow:inset 1px 1px 2px rgba(16,24,40,.12);
+  html[data-theme="xp"] .note + .group-title { margin-top:12px; }
+  html[data-theme="xp"] .pie-card,
+  html[data-theme="xp"] .chart-card { background:#ffffff; border-color:#7f9db9; }
+  html[data-theme="xp"] .pie-card { padding:8px 10px; }
+  html[data-theme="xp"] .pie-item { padding:1px 0; font:400 12px Tahoma, Verdana, sans-serif; }
+  html[data-theme="xp"] .pie-chip { border-color:#0a246a; }
+  html[data-theme="xp"] .pie-p { color:#465770; }
+  html[data-theme="xp"] .chart-card { padding:7px 8px 6px; }
+  html[data-theme="xp"] .chart-row { margin:0 0 3px; }
+  html[data-theme="xp"] .chart-k,
+  html[data-theme="xp"] .chart-v { font:400 12px/1.3 Tahoma, Verdana, sans-serif; color:#000000; }
+  html[data-theme="xp"] .chart-track {
+    height:12px; background:#ffffff; border:1px solid #7f9db9; border-radius:0;
+    box-shadow:inset 1px 1px 2px rgba(16,24,40,.12);
   }
-  html[data-theme="xp"] .gauge-fill {
-    border-radius:0; background:linear-gradient(#8fc6ff, #1e65ec 55%, #0d3cb3);
+  html[data-theme="xp"] .chart-bar {
+    border-radius:0; border-right:1px solid #0a246a;
+    background:linear-gradient(#8fc6ff, #1e65ec 55%, #0d3cb3);
   }
   html[data-theme="xp"] code {
     background:#f1efe2; border:1px solid #d6d2c2; border-radius:0; padding:0 2px;
@@ -305,10 +339,15 @@
   html[data-theme="highcontrast"] .brand-name,
   html[data-theme="highcontrast"] .group-title { color:#ffff00; }
   html[data-theme="highcontrast"] .v.big { color:#ffffff; }
-  html[data-theme="highcontrast"] .gauge-track {
-    background:#000000; border:1px solid #ffffff; border-radius:0;
+  html[data-theme="highcontrast"] .chart-track {
+    background:#000000; border:1px solid #ffffff; border-radius:0; box-shadow:none;
   }
-  html[data-theme="highcontrast"] .gauge-fill { background:#ffff00; border-radius:0; }
+  html[data-theme="highcontrast"] .chart-bar {
+    background:#ffff00; border-radius:0; border-right:1px solid #000000;
+  }
+  html[data-theme="highcontrast"] .chart-v,
+  html[data-theme="highcontrast"] .pie-p { color:#ffffff; }
+  html[data-theme="highcontrast"] .pie-chip { border-color:#ffffff; }
   html[data-theme="highcontrast"] code {
     background:#000000; border:1px solid #ffffff; border-radius:0;
   }
@@ -346,11 +385,16 @@
   html[data-theme="kde3"] .group-title { color:#003399; }
   html[data-theme="kde3"] .card { margin:0 0 12px; border:1px solid #8f8a82; border-radius:0; }
   html[data-theme="kde3"] .row { padding:7px 10px; border-top:1px solid #d6d3ce; }
-  html[data-theme="kde3"] .gauge-track {
+  html[data-theme="kde3"] .chart-track {
     background:#ffffff; border:1px solid; border-color:#5a564e #ffffff #ffffff #5a564e;
     border-radius:0;
   }
-  html[data-theme="kde3"] .gauge-fill { background:#0033cc; border-radius:0; }
+  html[data-theme="kde3"] .chart-bar {
+    background:#0033cc; border-radius:0; border-right:1px solid #5a564e;
+  }
+  html[data-theme="kde3"] .chart-v,
+  html[data-theme="kde3"] .pie-p { color:#4a463f; }
+  html[data-theme="kde3"] .pie-chip { border-color:#5a564e; }
   html[data-theme="kde3"] code {
     background:#efede9; border:1px solid #a8a29a; border-radius:0; padding:0 2px;
     font-family:"Courier New", monospace;
@@ -428,7 +472,7 @@
 
       <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
         <h2 class="group-title" data-en="Overview" data-fr="Vue d'ensemble">Vue d'ensemble</h2>
-        <p class="lead" data-en="These gauges repeat the figures already published in this snapshot, nothing else. A bar is the published figure divided by the largest published figure of the same gauge; the exact number stays printed beside it." data-fr="Ces jauges reprennent les chiffres déjà publiés dans cet instantané, rien d'autre. Une barre vaut le chiffre publié divisé par le plus grand chiffre publié de la même jauge; le nombre exact reste affiché à côté.">Ces jauges reprennent les chiffres déjà publiés dans cet instantané, rien d'autre. Une barre vaut le chiffre publié divisé par le plus grand chiffre publié de la même jauge; le nombre exact reste affiché à côté.</p>
+        <p class="lead" data-en="Everything below is drawn from the figures already published in this snapshot: no new number, no estimate. The pie splits the token volume, the bars compare one series at a time." data-fr="Tout ce qui suit est tracé à partir des chiffres déjà publiés dans cet instantané: aucun chiffre nouveau, aucune estimation. Le camembert découpe le volume de tokens, les barres comparent une série à la fois.">Tout ce qui suit est tracé à partir des chiffres déjà publiés dans cet instantané: aucun chiffre nouveau, aucune estimation. Le camembert découpe le volume de tokens, les barres comparent une série à la fois.</p>
         <div class="card">
           <div class="row"><span class="k" data-en="Period covered" data-fr="Période couverte">Période couverte</span><span class="v" data-en="2026-11-16 to 2026-12-03" data-fr="du 2026-11-16 au 2026-12-03">du 2026-11-16 au 2026-12-03</span></div>
           <div class="row"><span class="k" data-en="Data cut off" data-fr="Données arrêtées au">Données arrêtées au</span><span class="v">2026-12-04</span></div>
@@ -436,53 +480,74 @@
           <div class="row"><span class="k" data-en="User messages (prompts)" data-fr="Messages utilisateur (prompts)">Messages utilisateur (prompts)</span><span class="v big">341</span></div>
         </div>
 
-        <h2 class="group-title" data-en="Token volume" data-fr="Volumétrie des tokens">Volumétrie des tokens</h2>
-        <div class="card gauge-card">
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k" data-en="Cache, read" data-fr="Cache, lecture">Cache, lecture</span><span class="gauge-v">1 136 431 086</span></div><div class="gauge-track"><span class="gauge-fill" style="width:100%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k" data-en="Input tokens" data-fr="Tokens en entrée">Tokens en entrée</span><span class="gauge-v">45 741 469</span></div><div class="gauge-track"><span class="gauge-fill" style="width:4.02%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k" data-en="Output tokens" data-fr="Tokens en sortie">Tokens en sortie</span><span class="gauge-v">1 823 905</span></div><div class="gauge-track"><span class="gauge-fill" style="width:0.16%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k" data-en="Reasoning tokens" data-fr="Tokens de raisonnement">Tokens de raisonnement</span><span class="gauge-v">1 747 773</span></div><div class="gauge-track"><span class="gauge-fill" style="width:0.15%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k" data-en="Cache, write" data-fr="Cache, écriture">Cache, écriture</span><span class="gauge-v">261 029</span></div><div class="gauge-track"><span class="gauge-fill" style="width:0.02%"></span></div></div>
+        <h2 class="group-title" data-en="Token composition" data-fr="Composition des tokens">Composition des tokens</h2>
+        <div class="card pie-card">
+          <div class="pie">
+            <svg class="pie-svg" viewBox="0 0 120 120" width="132" height="132" role="img" aria-labelledby="pie-tokens-title">
+              <title id="pie-tokens-title" data-en="Token composition of the snapshot: cache read 1 136 431 086, input 45 741 469, output 1 823 905, reasoning 1 747 773, cache write 261 029" data-fr="Composition des tokens de l'instantané: cache lecture 1 136 431 086, entrée 45 741 469, sortie 1 823 905, raisonnement 1 747 773, écriture 261 029">Composition des tokens de l'instantané: cache lecture 1 136 431 086, entrée 45 741 469, sortie 1 823 905, raisonnement 1 747 773, écriture 261 029</title>
+              <path d="M60.00 8.00 A52.00 52.00 0 1 1 46.50 9.78 L53.25 34.89 A26.00 26.00 0 1 0 60.00 34.00 Z" fill="#0054e3" stroke="#ffffff" stroke-width="0.6"><title data-en="Cache, read: 1 136 431 086 tokens, 95.82% of the published tokens" data-fr="Cache, lecture: 1 136 431 086 tokens, 95,82 % des tokens publiés">Cache, lecture: 1 136 431 086 tokens, 95,82 % des tokens publiés</title></path>
+              <path d="M46.50 9.78 A52.00 52.00 0 0 1 58.94 8.01 L59.47 34.01 A26.00 26.00 0 0 0 53.25 34.89 Z" fill="#d9402b" stroke="#ffffff" stroke-width="0.6"><title data-en="Input tokens: 45 741 469, 3.86% of the published tokens" data-fr="Tokens en entrée: 45 741 469, 3,86 % des tokens publiés">Tokens en entrée: 45 741 469, 3,86 % des tokens publiés</title></path>
+              <path d="M58.94 8.01 A52.00 52.00 0 0 1 59.45 8.00 L59.72 34.00 A26.00 26.00 0 0 0 59.47 34.01 Z" fill="#2f9e41" stroke="#ffffff" stroke-width="0.6"><title data-en="Output tokens: 1 823 905, 0.15% of the published tokens" data-fr="Tokens en sortie: 1 823 905, 0,15 % des tokens publiés">Tokens en sortie: 1 823 905, 0,15 % des tokens publiés</title></path>
+              <path d="M59.45 8.00 A52.00 52.00 0 0 1 59.93 8.00 L59.96 34.00 A26.00 26.00 0 0 0 59.72 34.00 Z" fill="#e5a400" stroke="#ffffff" stroke-width="0.6"><title data-en="Reasoning tokens: 1 747 773, 0.15% of the published tokens" data-fr="Tokens de raisonnement: 1 747 773, 0,15 % des tokens publiés">Tokens de raisonnement: 1 747 773, 0,15 % des tokens publiés</title></path>
+              <path d="M59.93 8.00 A52.00 52.00 0 0 1 60.00 8.00 L60.00 34.00 A26.00 26.00 0 0 0 59.96 34.00 Z" fill="#8a2fbe" stroke="#ffffff" stroke-width="0.6"><title data-en="Cache, write: 261 029, 0.02% of the published tokens" data-fr="Cache, écriture: 261 029, 0,02 % des tokens publiés">Cache, écriture: 261 029, 0,02 % des tokens publiés</title></path>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#0a246a" stroke-width="1"></circle>
+              <circle cx="60" cy="60" r="26" fill="none" stroke="#0a246a" stroke-width="1"></circle>
+            </svg>
+            <ul class="pie-legend">
+              <li class="pie-item"><span class="pie-chip" style="background:#0054e3" aria-hidden="true"></span><span class="pie-k" data-en="Cache, read" data-fr="Cache, lecture">Cache, lecture</span><span class="pie-v">1 136 431 086</span><span class="pie-p">95,82 %</span></li>
+              <li class="pie-item"><span class="pie-chip" style="background:#d9402b" aria-hidden="true"></span><span class="pie-k" data-en="Input tokens" data-fr="Tokens en entrée">Tokens en entrée</span><span class="pie-v">45 741 469</span><span class="pie-p">3,86 %</span></li>
+              <li class="pie-item"><span class="pie-chip" style="background:#2f9e41" aria-hidden="true"></span><span class="pie-k" data-en="Output tokens" data-fr="Tokens en sortie">Tokens en sortie</span><span class="pie-v">1 823 905</span><span class="pie-p">0,15 %</span></li>
+              <li class="pie-item"><span class="pie-chip" style="background:#e5a400" aria-hidden="true"></span><span class="pie-k" data-en="Reasoning tokens" data-fr="Tokens de raisonnement">Tokens de raisonnement</span><span class="pie-v">1 747 773</span><span class="pie-p">0,15 %</span></li>
+              <li class="pie-item"><span class="pie-chip" style="background:#8a2fbe" aria-hidden="true"></span><span class="pie-k" data-en="Cache, write" data-fr="Cache, écriture">Cache, écriture</span><span class="pie-v">261 029</span><span class="pie-p">0,02 %</span></li>
+            </ul>
+          </div>
         </div>
-        <p class="note" data-en="Cache read is the largest published value, so it fills the bar; the four others are tiny on that scale but printed exactly." data-fr="La lecture du cache est la plus grande valeur publiée, elle remplit la barre; les quatre autres sont minuscules à cette échelle mais imprimées exactement.">La lecture du cache est la plus grande valeur publiée, elle remplit la barre; les quatre autres sont minuscules à cette échelle mais imprimées exactement.</p>
+        <p class="note" data-en="Shares are each published value against the sum of the five, and the three smallest are thinner than a pixel: read them in the legend. Cache read is the story." data-fr="Les parts rapportent chaque valeur publiée à la somme des cinq, et les trois plus petites sont plus fines qu'un pixel: elles se lisent dans la légende. La lecture du cache est l'histoire.">Les parts rapportent chaque valeur publiée à la somme des cinq, et les trois plus petites sont plus fines qu'un pixel: elles se lisent dans la légende. La lecture du cache est l'histoire.</p>
 
         <h2 class="group-title" data-en="Sessions per model" data-fr="Sessions par modèle">Sessions par modèle</h2>
-        <div class="card gauge-card">
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">hy4-flash-free</span><span class="gauge-v">48</span></div><div class="gauge-track"><span class="gauge-fill" style="width:100%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">deepseek-v4.1-flash</span><span class="gauge-v">44</span></div><div class="gauge-track"><span class="gauge-fill" style="width:91.67%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">glm-5.3</span><span class="gauge-v">13</span></div><div class="gauge-track"><span class="gauge-fill" style="width:27.08%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">gemini-4-argon</span><span class="gauge-v">7</span></div><div class="gauge-track"><span class="gauge-fill" style="width:14.58%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">mistral-large-4</span><span class="gauge-v">4</span></div><div class="gauge-track"><span class="gauge-fill" style="width:8.33%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">gpt-6-luna</span><span class="gauge-v">3</span></div><div class="gauge-track"><span class="gauge-fill" style="width:6.25%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">deepseek-v4-pro</span><span class="gauge-v">3</span></div><div class="gauge-track"><span class="gauge-fill" style="width:6.25%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">zai-glm-5-3</span><span class="gauge-v">2</span></div><div class="gauge-track"><span class="gauge-fill" style="width:4.17%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">kimi-k3.1-pro</span><span class="gauge-v">1</span></div><div class="gauge-track"><span class="gauge-fill" style="width:2.08%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">hy4-flash</span><span class="gauge-v">1</span></div><div class="gauge-track"><span class="gauge-fill" style="width:2.08%"></span></div></div>
+        <div class="card chart-card">
+          <div class="chart">
+            <div class="chart-row"><span class="chart-k">hy4-flash-free</span><span class="chart-track"><span class="chart-bar" style="width:100%" aria-hidden="true"></span></span><span class="chart-v">48</span></div>
+            <div class="chart-row"><span class="chart-k">deepseek-v4.1-flash</span><span class="chart-track"><span class="chart-bar" style="width:91.67%" aria-hidden="true"></span></span><span class="chart-v">44</span></div>
+            <div class="chart-row"><span class="chart-k">glm-5.3</span><span class="chart-track"><span class="chart-bar" style="width:27.08%" aria-hidden="true"></span></span><span class="chart-v">13</span></div>
+            <div class="chart-row"><span class="chart-k">gemini-4-argon</span><span class="chart-track"><span class="chart-bar" style="width:14.58%" aria-hidden="true"></span></span><span class="chart-v">7</span></div>
+            <div class="chart-row"><span class="chart-k">mistral-large-4</span><span class="chart-track"><span class="chart-bar" style="width:8.33%" aria-hidden="true"></span></span><span class="chart-v">4</span></div>
+            <div class="chart-row"><span class="chart-k">gpt-6-luna</span><span class="chart-track"><span class="chart-bar" style="width:6.25%" aria-hidden="true"></span></span><span class="chart-v">3</span></div>
+            <div class="chart-row"><span class="chart-k">deepseek-v4-pro</span><span class="chart-track"><span class="chart-bar" style="width:6.25%" aria-hidden="true"></span></span><span class="chart-v">3</span></div>
+            <div class="chart-row"><span class="chart-k">zai-glm-5-3</span><span class="chart-track"><span class="chart-bar" style="width:4.17%" aria-hidden="true"></span></span><span class="chart-v">2</span></div>
+            <div class="chart-row"><span class="chart-k">kimi-k3.1-pro</span><span class="chart-track"><span class="chart-bar" style="width:2.08%" aria-hidden="true"></span></span><span class="chart-v">1</span></div>
+            <div class="chart-row"><span class="chart-k">hy4-flash</span><span class="chart-track"><span class="chart-bar" style="width:2.08%" aria-hidden="true"></span></span><span class="chart-v">1</span></div>
+          </div>
         </div>
 
         <h2 class="group-title" data-en="Sessions per agent" data-fr="Sessions par agent">Sessions par agent</h2>
-        <div class="card gauge-card">
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">worker</span><span class="gauge-v">67</span></div><div class="gauge-track"><span class="gauge-fill" style="width:100%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">reviewer</span><span class="gauge-v">41</span></div><div class="gauge-track"><span class="gauge-fill" style="width:61.19%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">explore</span><span class="gauge-v">15</span></div><div class="gauge-track"><span class="gauge-fill" style="width:22.39%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">orchestrator</span><span class="gauge-v">2</span></div><div class="gauge-track"><span class="gauge-fill" style="width:2.99%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">build</span><span class="gauge-v">1</span></div><div class="gauge-track"><span class="gauge-fill" style="width:1.49%"></span></div></div>
+        <div class="card chart-card">
+          <div class="chart">
+            <div class="chart-row"><span class="chart-k">worker</span><span class="chart-track"><span class="chart-bar" style="width:100%" aria-hidden="true"></span></span><span class="chart-v">67</span></div>
+            <div class="chart-row"><span class="chart-k">reviewer</span><span class="chart-track"><span class="chart-bar" style="width:61.19%" aria-hidden="true"></span></span><span class="chart-v">41</span></div>
+            <div class="chart-row"><span class="chart-k">explore</span><span class="chart-track"><span class="chart-bar" style="width:22.39%" aria-hidden="true"></span></span><span class="chart-v">15</span></div>
+            <div class="chart-row"><span class="chart-k">orchestrator</span><span class="chart-track"><span class="chart-bar" style="width:2.99%" aria-hidden="true"></span></span><span class="chart-v">2</span></div>
+            <div class="chart-row"><span class="chart-k">build</span><span class="chart-track"><span class="chart-bar" style="width:1.49%" aria-hidden="true"></span></span><span class="chart-v">1</span></div>
+          </div>
         </div>
+        <p class="note" data-en="Agents are the orchestration roles of this snapshot, nothing else: the tool history carries no per-application split, so none is drawn." data-fr="Les agents sont les rôles d'orchestration de cet instantané, rien d'autre: l'historique des outils ne porte aucune répartition par application, donc aucune n'est dessinée.">Les agents sont les rôles d'orchestration de cet instantané, rien d'autre: l'historique des outils ne porte aucune répartition par application, donc aucune n'est dessinée.</p>
 
         <h2 class="group-title" data-en="Calls per tool" data-fr="Appels par outil">Appels par outil</h2>
-        <div class="card gauge-card">
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">shell</span><span class="gauge-v">1470</span></div><div class="gauge-track"><span class="gauge-fill" style="width:100%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">execute</span><span class="gauge-v">1386</span></div><div class="gauge-track"><span class="gauge-fill" style="width:94.29%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">read</span><span class="gauge-v">670</span></div><div class="gauge-track"><span class="gauge-fill" style="width:45.58%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">edit</span><span class="gauge-v">528</span></div><div class="gauge-track"><span class="gauge-fill" style="width:35.92%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">grep</span><span class="gauge-v">215</span></div><div class="gauge-track"><span class="gauge-fill" style="width:14.63%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">subagent</span><span class="gauge-v">141</span></div><div class="gauge-track"><span class="gauge-fill" style="width:9.59%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">hindsight_search_pages</span><span class="gauge-v">127</span></div><div class="gauge-track"><span class="gauge-fill" style="width:8.64%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">todowrite</span><span class="gauge-v">62</span></div><div class="gauge-track"><span class="gauge-fill" style="width:4.22%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">question</span><span class="gauge-v">59</span></div><div class="gauge-track"><span class="gauge-fill" style="width:4.01%"></span></div></div>
-          <div class="gauge"><div class="gauge-head"><span class="gauge-k">write</span><span class="gauge-v">46</span></div><div class="gauge-track"><span class="gauge-fill" style="width:3.13%"></span></div></div>
+        <div class="card chart-card">
+          <div class="chart">
+            <div class="chart-row"><span class="chart-k">shell</span><span class="chart-track"><span class="chart-bar" style="width:100%" aria-hidden="true"></span></span><span class="chart-v">1470</span></div>
+            <div class="chart-row"><span class="chart-k">execute</span><span class="chart-track"><span class="chart-bar" style="width:94.29%" aria-hidden="true"></span></span><span class="chart-v">1386</span></div>
+            <div class="chart-row"><span class="chart-k">read</span><span class="chart-track"><span class="chart-bar" style="width:45.58%" aria-hidden="true"></span></span><span class="chart-v">670</span></div>
+            <div class="chart-row"><span class="chart-k">edit</span><span class="chart-track"><span class="chart-bar" style="width:35.92%" aria-hidden="true"></span></span><span class="chart-v">528</span></div>
+            <div class="chart-row"><span class="chart-k">grep</span><span class="chart-track"><span class="chart-bar" style="width:14.63%" aria-hidden="true"></span></span><span class="chart-v">215</span></div>
+            <div class="chart-row"><span class="chart-k">subagent</span><span class="chart-track"><span class="chart-bar" style="width:9.59%" aria-hidden="true"></span></span><span class="chart-v">141</span></div>
+            <div class="chart-row"><span class="chart-k">hindsight_search_pages</span><span class="chart-track"><span class="chart-bar" style="width:8.64%" aria-hidden="true"></span></span><span class="chart-v">127</span></div>
+            <div class="chart-row"><span class="chart-k">todowrite</span><span class="chart-track"><span class="chart-bar" style="width:4.22%" aria-hidden="true"></span></span><span class="chart-v">62</span></div>
+            <div class="chart-row"><span class="chart-k">question</span><span class="chart-track"><span class="chart-bar" style="width:4.01%" aria-hidden="true"></span></span><span class="chart-v">59</span></div>
+            <div class="chart-row"><span class="chart-k">write</span><span class="chart-track"><span class="chart-bar" style="width:3.13%" aria-hidden="true"></span></span><span class="chart-v">46</span></div>
+          </div>
         </div>
-        <p class="note" data-en="Tool calls are the ten most called tools of the snapshot, on the scale of the largest of them. No total is published, so none is claimed here." data-fr="Les appels couvrent les dix outils les plus appelés de l'instantané, à l'échelle du plus grand d'entre eux. Aucun total n'est publié, donc aucun n'est avancé ici.">Les appels couvrent les dix outils les plus appelés de l'instantané, à l'échelle du plus grand d'entre eux. Aucun total n'est publié, donc aucun n'est avancé ici.</p>
+        <p class="note" data-en="Bars are each call count against the largest of the ten, so the ten compare with each other. No total is published, so none is claimed here." data-fr="Les barres rapportent chaque nombre d'appels au plus grand des dix, pour que les dix se comparent entre eux. Aucun total n'est publié, donc aucun n'est avancé ici.">Les barres rapportent chaque nombre d'appels au plus grand des dix, pour que les dix se comparent entre eux. Aucun total n'est publié, donc aucun n'est avancé ici.</p>
         <p class="note" data-en="Repository language breakdown and per-period activity are not published in this snapshot: they are not shown, rather than estimated." data-fr="La répartition des langages du dépôt et l'activité par période ne sont pas publiées dans cet instantané: elles ne sont pas affichées plutôt que d'être estimées.">La répartition des langages du dépôt et l'activité par période ne sont pas publiées dans cet instantané: elles ne sont pas affichées plutôt que d'être estimées.</p>
       </section>
 

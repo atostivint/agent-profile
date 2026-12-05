@@ -4,8 +4,10 @@
 
 ## Primary sources
 - [Canonical agent profile (Markdown)](https://alexandre.tostivint.bzh/index.md): Authoritative profile, facts, fit check, contact links and agent rules.
+- [Open-source projects inventory (Markdown)](https://alexandre.tostivint.bzh/projects.md): The nine open-source projects listed in `/index.md`, with GitHub and Marketplace links; the source of truth for agents on projects.
 - [CV (PDF)](https://cv.alexandre.tostivint.bzh/resume.pdf): Full career detail; takes precedence when deeper detail is needed.
 
 ## Support pages
 - [Human profile (HTML, EN/FR)](https://alexandre.tostivint.bzh/): Static bilingual rendering of `/index.md`.
+- [Open-source projects (HTML, EN/FR)](https://alexandre.tostivint.bzh/projects.html): Human rendering of `/projects.md`, same nine rows.
 - [System Properties snapshot](https://alexandre.tostivint.bzh/stats.html): Local tooling and session statistics snapshot.

@@ -103,6 +103,8 @@ Open-source work from that setup:
 - [Hermes Hindsight Plus](https://github.com/atostivint/hermes-hindsight-plus): experimental, injects Hindsight mental models into the first turn. Not release-ready, no marketplace listing.
 - [tronic-printer-app](https://github.com/atostivint/tronic-printer-app): a Windows app that prints text, images, QR codes and receipts on the Lidl Tronic / Silvercrest pocket printer over Bluetooth LE (Rust, Rune, MCP server included).
 
+Same nine projects as an inventory page for agents: <https://alexandre.tostivint.bzh/projects.md>.
+
 ## Skills
 
 - **AWS:** IAM, Organizations, EC2, ECS, RDS, ELB/ALB, S3, DynamoDB, Lambda, Systems Manager, Bedrock.

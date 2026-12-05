@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title data-en="Open-source projects" data-fr="Projets open source">Projets open source</title>
+<meta name="description" content="Les neuf projets open source d'Alexandre Tostivint, en dossier facon Explorateur Windows XP. Source de verite pour les agents: projects.md." />
+<link rel="canonical" href="https://alexandre.tostivint.bzh/projects.html" />
+<link rel="alternate" type="text/markdown" href="/projects.md" title="Open-source projects inventory" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    color-scheme: light;
+    --luna:#0054e3; --luna-dark:#0a246a; --face:#ece9d8; --ink:#000000; --dim:#465770;
+    --line:#7f9db9; --line-soft:#d6d2c2;
+    --font:Tahoma, Verdana, sans-serif;
+  }
+  body {
+    margin:0; padding:18px 14px 24px; background:#3a6ea5; color:var(--ink);
+    font:400 12px/1.45 var(--font);
+    display:flex; justify-content:center; align-items:flex-start;
+  }
+  .win {
+    width:100%; max-width:980px; background:var(--face);
+    border:3px solid var(--luna); border-radius:8px 8px 0 0;
+    box-shadow:0 10px 28px rgba(10,36,106,.34);
+    display:flex; flex-direction:column;
+  }
+  /* Title bar measured on index.html .win .bar in the XP theme. The three chips
+     are decoration: this page is a document, not a window manager. */
+  .bar {
+    display:flex; align-items:center; gap:6px; padding:3px 0 3px 6px;
+    border-bottom:1px solid var(--luna-dark); border-radius:5px 5px 0 0;
+    background:linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #0066ff 88%, #003dd9 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .bar-ico { display:block; width:16px; height:16px; }
+  .bar-title {
+    flex:1 1 auto; min-width:0; margin-left:2px; overflow:hidden; white-space:nowrap;
+    text-overflow:ellipsis; color:#ffffff; font:700 12px var(--font); text-shadow:1px 1px 1px var(--luna-dark);
+  }
+  .bar-btns { display:flex; gap:2px; margin-left:auto; }
+  .bar-btn { position:relative; width:32px; height:32px; display:flex; align-items:center; justify-content:center; }
+  .bar-btn::before {
+    content:""; width:18px; height:18px; border-radius:3px; border:1px solid #ffffff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 1px 1px rgba(0,0,0,.35);
+    background:radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
+  }
+  .bar-btn::after { content:""; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }
+  .b-min::after { width:10px; height:3px; background:#ffffff; }
+  .b-max::after { width:10px; height:9px; border:1.5px solid #ffffff; border-top-width:3px; }
+  .b-close::before { background:radial-gradient(circle at 30% 25%, #ff9d8c 0%, #d9402b 60%, #a8200f 100%); }
+  .b-close::after {
+    width:10px; height:10px;
+    background:
+      linear-gradient(45deg, transparent 44%, #ffffff 44%, #ffffff 56%, transparent 56%),
+      linear-gradient(-45deg, transparent 44%, #ffffff 44%, #ffffff 56%, transparent 56%);
+  }
+  .frame {
+    margin:8px; padding:12px 14px 14px; background:#ffffff;
+    border:1px solid var(--line); box-shadow:inset 1px 1px 4px rgba(16,24,40,.10);
+  }
+  .path { margin:0 0 12px; padding:3px 6px; background:var(--face); border:1px solid var(--line-soft); font-size:11px; color:var(--dim); }
+  .path code { font-family:"Courier New", monospace; color:var(--ink); }
+  h1 { margin:0 0 8px; font:700 15px var(--font); color:var(--luna-dark); }
+  .lead { margin:0 0 14px; font-size:12px; color:var(--ink); }
+  .tiles {
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+    gap:2px; margin:0 0 16px; padding:8px 6px; list-style:none;
+    background:var(--face); border:1px solid var(--line-soft);
+  }
+  .tiles a {
+    display:flex; align-items:center; gap:7px; padding:4px 6px; min-height:40px;
+    color:var(--ink); text-decoration:none; border:1px solid transparent;
+  }
+  .tiles img { flex:0 0 auto; width:32px; height:32px; }
+  .tiles a:hover, .tiles a:focus-visible { background:#316ac5; color:#ffffff; border-color:#316ac5; }
+  .entries { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:10px; }
+  .entry { border:1px solid var(--line-soft); background:#fbfaf6; padding:8px 10px 10px; }
+  .entry:target { border-color:var(--luna); box-shadow:0 0 0 1px var(--luna); }
+  .entry-name { display:flex; align-items:center; gap:8px; margin:0 0 6px; font:700 12px var(--font); color:var(--luna-dark); }
+  .entry-name img { flex:0 0 auto; width:32px; height:32px; }
+  .entry-desc { margin:0 0 8px; font-size:12px; }
+  .entry-fields { margin:0; display:grid; grid-template-columns:auto minmax(0,1fr); gap:2px 8px; font-size:11.5px; }
+  .entry-fields .f { display:contents; }
+  .entry-fields dt { color:var(--dim); }
+  .entry-fields dd { margin:0; min-width:0; overflow-wrap:anywhere; }
+  .entry-fields a { color:#0a246a; }
+  .empty { color:#8d8a7d; font-style:italic; }
+  .note { margin:14px 0 0; padding:6px 8px; background:#ffffe1; border:1px solid #d6d2c2; font-size:11.5px; }
+  .status {
+    display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 0; padding:3px 8px;
+    background:var(--face); border-top:1px solid var(--line-soft); font-size:11px; color:var(--dim);
+  }
+  .status a { color:#0a246a; }
+  :focus-visible { outline:1px dotted var(--luna-dark); outline-offset:1px; }
+  @media (max-width:640px) {
+    body { padding:10px 8px 14px; }
+    .frame { margin:6px; padding:10px; }
+    .entries { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar" aria-hidden="true">
+    <img class="bar-ico" src="img/xp/folder.svg" alt="" width="16" height="16" />
+    <span class="bar-title" data-en="Open-source projects" data-fr="Projets open source">Projets open source</span>
+    <span class="bar-btns"><span class="bar-btn b-min"></span><span class="bar-btn b-max"></span><span class="bar-btn b-close"></span></span>
+  </div>
+
+  <div class="frame">
+    <p class="path"><span data-en="Address" data-fr="Adresse">Adresse</span> <code>alexandre.tostivint.bzh / projects.md</code></p>
+
+    <h1 data-en="Open-source projects" data-fr="Projets open source">Projets open source</h1>
+    <p class="lead" data-en="Human rendering of projects.md, resynchronised by hand: same nine projects, same order, same links. Names, descriptions and links are copied from index.md, which stays the authority. A Marketplace link appears only where index.md has one." data-fr="Rendu humain de projects.md, resynchronisé à la main : mêmes neuf projets, même ordre, mêmes liens. Noms, descriptions et liens sont copiés de index.md, qui reste l'autorité. Un lien Marketplace n'apparaît que là où index.md en a un.">Rendu humain de projects.md, resynchronisé à la main : mêmes neuf projets, même ordre, mêmes liens. Noms, descriptions et liens sont copiés de index.md, qui reste l'autorité. Un lien Marketplace n'apparaît que là où index.md en a un.</p>
+
+    <ul class="tiles">
+      <li><a href="#bc250-gateway"><img src="img/projects/bc250-gateway.svg" alt="" width="32" height="32" /><span>bc250-gateway</span></a></li>
+      <li><a href="#memedl"><img src="img/projects/memedl.svg" alt="" width="32" height="32" /><span>memedl</span></a></li>
+      <li><a href="#ha-carel-pcoweb"><img src="img/projects/ha-carel-pcoweb.svg" alt="" width="32" height="32" /><span>ha-carel-pcoweb</span></a></li>
+      <li><a href="#hermes-adaptive-effort"><img src="img/projects/hermes-adaptive-effort.svg" alt="" width="32" height="32" /><span>Hermes Adaptive Effort</span></a></li>
+      <li><a href="#hermes-vitals-light"><img src="img/projects/hermes-vitals-light.svg" alt="" width="32" height="32" /><span>Hermes Vitals Light</span></a></li>
+      <li><a href="#hermes-whoami"><img src="img/projects/hermes-whoami.png" alt="" width="32" height="32" /><span>whoami</span></a></li>
+      <li><a href="#hermes-compute-priority"><img src="img/projects/hermes-compute-priority.svg" alt="" width="32" height="32" /><span>Hermes Compute Priority</span></a></li>
+      <li><a href="#hermes-hindsight-plus"><img src="img/projects/hermes-hindsight-plus.svg" alt="" width="32" height="32" /><span>Hermes Hindsight Plus</span></a></li>
+      <li><a href="#tronic-printer-app"><img src="img/projects/tronic-printer-app.svg" alt="" width="32" height="32" /><span>tronic-printer-app</span></a></li>
+    </ul>
+
+    <div class="entries">
+      <article class="entry" id="bc250-gateway">
+        <h2 class="entry-name"><img src="img/projects/bc250-gateway.svg" alt="" width="32" height="32" /><span>bc250-gateway</span></h2>
+        <p class="entry-desc" data-en="an OpenAI gateway that wakes a machine on demand and shuts it down when idle (Python, FastAPI, Kubernetes, wake-on-LAN)." data-fr="une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive (Python, FastAPI, Kubernetes, wake-on-LAN).">une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive (Python, FastAPI, Kubernetes, wake-on-LAN).</p>
+        <dl class="entry-fields">
+          <div class="f"><dt data-en="GitHub" data-fr="GitHub">GitHub</dt><dd><a href="https://github.com/atostivint/bc250-gateway">atostivint/bc250-gateway</a></dd></div>
+          <div class="f"><dt data-en="Marketplace" data-fr="Marketplace">Marketplace</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Related app" data-fr="Lié à quelle app">Lié à quelle app</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+        </dl>
+      </article>
+      <article class="entry" id="memedl">
+        <h2 class="entry-name"><img src="img/projects/memedl.svg" alt="" width="32" height="32" /><span>memedl</span></h2>
+        <p class="entry-desc" data-en="downloads media from a shared X or Instagram link to a NAS share (Python)." data-fr="télécharge des médias depuis un lien X ou Instagram partagé vers un partage NAS (Python).">télécharge des médias depuis un lien X ou Instagram partagé vers un partage NAS (Python).</p>
+        <dl class="entry-fields">
+          <div class="f"><dt data-en="GitHub" data-fr="GitHub">GitHub</dt><dd><a href="https://github.com/atostivint/memedl">atostivint/memedl</a></dd></div>
+          <div class="f"><dt data-en="Marketplace" data-fr="Marketplace">Marketplace</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Related app" data-fr="Lié à quelle app">Lié à quelle app</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+        </dl>
+      </article>
+      <article class="entry" id="ha-carel-pcoweb">
+        <h2 class="entry-name"><img src="img/projects/ha-carel-pcoweb.svg" alt="" width="32" height="32" /><span>ha-carel-pcoweb</span></h2>
+        <p class="entry-desc" data-en="a read-only Home Assistant integration for a Dimplex heat pump on a Carel pCOWeb controller, installable through HACS (Python)." data-fr="une intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb, installable via HACS (Python).">une intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb, installable via HACS (Python).</p>
+        <dl class="entry-fields">
+          <div class="f"><dt data-en="GitHub" data-fr="GitHub">GitHub</dt><dd><a href="https://github.com/atostivint/ha-carel-pcoweb">atostivint/ha-carel-pcoweb</a></dd></div>
+          <div class="f"><dt data-en="Marketplace" data-fr="Marketplace">Marketplace</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Related app" data-fr="Lié à quelle app">Lié à quelle app</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+        </dl>
+      </article>
+      <article class="entry" id="hermes-adaptive-effort">
+        <h2 class="entry-name"><img src="img/projects/hermes-adaptive-effort.svg" alt="" width="32" height="32" /><span>Hermes Adaptive Effort</span></h2>
+        <p class="entry-desc" data-en="a separate scorer picks the reasoning effort for each request." data-fr="un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête.">un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête.</p>
+        <dl class="entry-fields">
+          <div class="f"><dt data-en="GitHub" data-fr="GitHub">GitHub</dt><dd><a href="https://github.com/atostivint/hermes-adaptive-effort">atostivint/hermes-adaptive-effort</a></dd></div>
+          <div class="f"><dt data-en="Marketplace" data-fr="Marketplace">Marketplace</dt><dd><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort">hermes-adaptive-effort</a></dd></div>
+          <div class="f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Related app" data-fr="Lié à quelle app">Lié à quelle app</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+        </dl>
+      </article>
+      <article class="entry" id="hermes-vitals-light">
+        <h2 class="entry-name"><img src="img/projects/hermes-vitals-light.svg" alt="" width="32" height="32" /><span>Hermes Vitals Light</span></h2>
+        <p class="entry-desc" data-en="server health in the Hermes Desktop status bar." data-fr="l'état du serveur dans la barre d'état de Hermes Desktop.">l'état du serveur dans la barre d'état de Hermes Desktop.</p>
+        <dl class="entry-fields">
+          <div class="f"><dt data-en="GitHub" data-fr="GitHub">GitHub</dt><dd><a href="https://github.com/atostivint/hermes-vitals-light">atostivint/hermes-vitals-light</a></dd></div>
+          <div class="f"><dt data-en="Marketplace" data-fr="Marketplace">Marketplace</dt><dd><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-vitals-light">hermes-vitals-light</a></dd></div>
+          <div class="f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Related app" data-fr="Lié à quelle app">Lié à quelle app</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+        </dl>
+      </article>
+      <article class="entry" id="hermes-whoami">
+        <h2 class="entry-name"><img src="img/projects/hermes-whoami.png" alt="" width="32" height="32" /><span>whoami</span></h2>
+        <p class="entry-desc" data-en="shows which profile the next session will use." data-fr="affiche le profil que la prochaine session utilisera.">affiche le profil que la prochaine session utilisera.</p>
+        <dl class="entry-fields">
+          <div class="f"><dt data-en="GitHub" data-fr="GitHub">GitHub</dt><dd><a href="https://github.com/atostivint/hermes-whoami">atostivint/hermes-whoami</a></dd></div>
+          <div class="f"><dt data-en="Marketplace" data-fr="Marketplace">Marketplace</dt><dd><a href="https://hermes-agent.nousresearch.com/marketplace/whoami">whoami</a></dd></div>
+          <div class="f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Related app" data-fr="Lié à quelle app">Lié à quelle app</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+        </dl>
+      </article>
+      <article class="entry" id="hermes-compute-priority">
+        <h2 class="entry-name"><img src="img/projects/hermes-compute-priority.svg" alt="" width="32" height="32" /><span>Hermes Compute Priority</span></h2>
+        <p class="entry-desc" data-en="keeps the Desktop connection ahead of isolated turn workers on CPU-constrained hosts." data-fr="priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité.">priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité.</p>
+        <dl class="entry-fields">
+          <div class="f"><dt data-en="GitHub" data-fr="GitHub">GitHub</dt><dd><a href="https://github.com/atostivint/hermes-compute-priority">atostivint/hermes-compute-priority</a></dd></div>
+          <div class="f"><dt data-en="Marketplace" data-fr="Marketplace">Marketplace</dt><dd><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority">hermes-compute-priority</a></dd></div>
+          <div class="f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Related app" data-fr="Lié à quelle app">Lié à quelle app</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+        </dl>
+      </article>
+      <article class="entry" id="hermes-hindsight-plus">
+        <h2 class="entry-name"><img src="img/projects/hermes-hindsight-plus.svg" alt="" width="32" height="32" /><span>Hermes Hindsight Plus</span></h2>
+        <p class="entry-desc" data-en="experimental, injects Hindsight mental models into the first turn. Not release-ready, no marketplace listing." data-fr="expérimental, injecte les modèles mentaux de Hindsight dans le premier tour. Pas prêt pour une version finale, aucune fiche sur le marketplace.">expérimental, injecte les modèles mentaux de Hindsight dans le premier tour. Pas prêt pour une version finale, aucune fiche sur le marketplace.</p>
+        <dl class="entry-fields">
+          <div class="f"><dt data-en="GitHub" data-fr="GitHub">GitHub</dt><dd><a href="https://github.com/atostivint/hermes-hindsight-plus">atostivint/hermes-hindsight-plus</a></dd></div>
+          <div class="f"><dt data-en="Marketplace" data-fr="Marketplace">Marketplace</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Related app" data-fr="Lié à quelle app">Lié à quelle app</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+        </dl>
+      </article>
+      <article class="entry" id="tronic-printer-app">
+        <h2 class="entry-name"><img src="img/projects/tronic-printer-app.svg" alt="" width="32" height="32" /><span>tronic-printer-app</span></h2>
+        <p class="entry-desc" data-en="a Windows app that prints text, images, QR codes and receipts on the Lidl Tronic / Silvercrest pocket printer over Bluetooth LE (Rust, Rune, MCP server included)." data-fr="une application Windows qui imprime texte, images, QR codes et tickets sur l'imprimante de poche Lidl Tronic / Silvercrest en Bluetooth LE (Rust, Rune, serveur MCP inclus).">une application Windows qui imprime texte, images, QR codes et tickets sur l'imprimante de poche Lidl Tronic / Silvercrest en Bluetooth LE (Rust, Rune, serveur MCP inclus).</p>
+        <dl class="entry-fields">
+          <div class="f"><dt data-en="GitHub" data-fr="GitHub">GitHub</dt><dd><a href="https://github.com/atostivint/tronic-printer-app">atostivint/tronic-printer-app</a></dd></div>
+          <div class="f"><dt data-en="Marketplace" data-fr="Marketplace">Marketplace</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Related app" data-fr="Lié à quelle app">Lié à quelle app</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+          <div class="f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd><span class="empty" data-en="empty" data-fr="vide">vide</span></dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <p class="note" data-en="Maintained, related app and last update are empty on purpose: they are an inventory Alexandre fills in. An empty field means unknown here, not no." data-fr="Maintenu, lié à quelle app et dernière mise à jour sont vides exprès : c'est un inventaire qu'Alexandre remplit. Un champ vide veut dire inconnu ici, pas non.">Maintenu, lié à quelle app et dernière mise à jour sont vides exprès : c'est un inventaire qu'Alexandre remplit. Un champ vide veut dire inconnu ici, pas non.</p>
+
+    <p class="status">
+      <span data-en="9 objects" data-fr="9 objets">9 objets</span>
+      <span><a href="/projects.md">/projects.md</a></span>
+      <span><a href="/index.html"><span data-en="Back to the profile" data-fr="Retour au profil">Retour au profil</span></a></span>
+      <span data-en="Last updated 2026-12-05" data-fr="Dernière mise à jour 2026-12-05">Dernière mise à jour 2026-12-05</span>
+    </p>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  /* Same preference key as index.html, so a French reader stays French here. */
+  var saved = null;
+  try { saved = localStorage.getItem('profile-lang'); } catch (e) {}
+  var lang = (saved === 'fr' || saved === 'en') ? saved
+    : ((navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+  root.lang = lang;
+  var nodes = document.querySelectorAll('[data-en][data-fr]');
+  for (var i = 0; i < nodes.length; i++) {
+    nodes[i].textContent = nodes[i].getAttribute(lang === 'fr' ? 'data-fr' : 'data-en');
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,14 +1,19 @@
 <!doctype html>
-<html lang="fr" data-theme="default">
+<html lang="fr" data-theme="xp">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <title data-en="System Properties" data-fr="Propriétés du système">Propriétés du système</title>
-<meta name="description" content="Propriétés de la session: prompts, modeles, outils et memoire de projet, en fenetre facon Windows XP ou en reglages macOS." />
+<meta name="description" content="Propriétés de la session: prompts, modeles, outils et memoire de projet, en fenetre facon Windows XP, en contraste eleve ou en KDE 3." />
 <style>
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
+  /* ---- palettes ---------------------------------------------------------
+     Three themes, the same three the profile page offers and the same
+     variables: XP Luna (the default), the XP high contrast black scheme and
+     KDE 3. `:root` keeps the neutral light palette as the last-resort
+     fallback, never used once a theme is set, exactly as index.html does.   */
   :root {
     color-scheme:light;
     --bg:#e9e9ee; --win:#f6f6f8; --card:#ffffff; --ink:#1d1d1f; --dim:#6e6e73;
@@ -16,29 +21,6 @@
     --sel:#e4e4ea; --code:#eeeef2;
     --shadow:0 24px 64px rgba(15,23,42,.20), 0 2px 8px rgba(15,23,42,.08);
     --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme:dark;
-      --bg:#141416; --win:#1f1f22; --card:#2a2a2e; --ink:#f2f2f5; --dim:#a0a0a6;
-      --line:rgba(255,255,255,.11); --line-strong:rgba(255,255,255,.16); --accent:#0a84ff;
-      --sel:#3a3a40; --code:#333338;
-      --shadow:0 28px 70px rgba(0,0,0,.62), 0 2px 8px rgba(0,0,0,.40);
-    }
-  }
-  html[data-theme="light"] {
-    color-scheme:light;
-    --bg:#e9e9ee; --win:#f6f6f8; --card:#ffffff; --ink:#1d1d1f; --dim:#6e6e73;
-    --line:rgba(0,0,0,.10); --line-strong:rgba(0,0,0,.16); --accent:#0a7cff;
-    --sel:#e4e4ea; --code:#eeeef2;
-    --shadow:0 24px 64px rgba(15,23,42,.20), 0 2px 8px rgba(15,23,42,.08);
-  }
-  html[data-theme="dark"] {
-    color-scheme:dark;
-    --bg:#141416; --win:#1f1f22; --card:#2a2a2e; --ink:#f2f2f5; --dim:#a0a0a6;
-    --line:rgba(255,255,255,.11); --line-strong:rgba(255,255,255,.16); --accent:#0a84ff;
-    --sel:#3a3a40; --code:#333338;
-    --shadow:0 28px 70px rgba(0,0,0,.62), 0 2px 8px rgba(0,0,0,.40);
   }
   html[data-theme="xp"] {
     color-scheme:light;
@@ -298,6 +280,84 @@
     color:#8d8a7d; border-color:#b9b5a6; cursor:default;
     background:linear-gradient(#fbfaf5, #e9e6db 55%, #ddd9cd); box-shadow:none;
   }
+  /* XP high contrast black: the scheme Windows XP ships for low vision, on the
+     perimeter of this panel. Same palette as index.html: pure black surfaces,
+     one white hairline wherever a border was soft, the yellow the scheme
+     reserves for headings and links, square corners, no shadow and no blur. */
+  html[data-theme="highcontrast"] {
+    color-scheme:dark;
+    --bg:#000000; --win:#000000; --card:#000000; --ink:#ffffff; --dim:#ffffff;
+    --line:#ffffff; --line-strong:#ffffff; --accent:#ffff00;
+    --sel:#000000; --code:#000000;
+    --shadow:none;
+    --font:Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="highcontrast"] body { padding:12px 10px 16px; font-size:12px; }
+  html[data-theme="highcontrast"] .app { border-radius:0; }
+  html[data-theme="highcontrast"] .tabs [role="tab"] { border-radius:0; }
+  html[data-theme="highcontrast"] .tabs [role="tab"]:hover { background:rgba(255,255,255,.16); }
+  /* The yellow accent is a link and heading colour here: the selected tab takes
+     the white and black inversion the XP scheme uses for its active item. */
+  html[data-theme="highcontrast"] .tabs [role="tab"][aria-selected="true"] {
+    background:#ffffff; border-color:#ffffff; color:#000000;
+  }
+  html[data-theme="highcontrast"] .card { border-radius:0; }
+  html[data-theme="highcontrast"] .brand-name,
+  html[data-theme="highcontrast"] .group-title { color:#ffff00; }
+  html[data-theme="highcontrast"] .v.big { color:#ffffff; }
+  html[data-theme="highcontrast"] .gauge-track {
+    background:#000000; border:1px solid #ffffff; border-radius:0;
+  }
+  html[data-theme="highcontrast"] .gauge-fill { background:#ffff00; border-radius:0; }
+  html[data-theme="highcontrast"] code {
+    background:#000000; border:1px solid #ffffff; border-radius:0;
+  }
+  html[data-theme="highcontrast"] .back-link a { color:#ffff00; }
+  html[data-theme="highcontrast"] :focus-visible { outline:1px dotted #ffffff; outline-offset:2px; }
+
+  /* KDE 3: the warm grey of the KDE 3 window manager, on the perimeter of this
+     panel. Same palette as index.html: grey #d6d3ce surfaces, 1px 3D bevels,
+     square corners, a white content well, the KDE blue at #0033cc for the
+     accent and #3366cc for the selection, no blur, no shadow. The light blue
+     title bar of the scheme belongs to the parent panel, which draws the
+     window chrome around this frame. */
+  html[data-theme="kde3"] {
+    color-scheme:light;
+    --bg:#d6d3ce; --win:#ffffff; --card:#ffffff; --ink:#000000; --dim:#4a463f;
+    --line:#a8a29a; --line-strong:#5a564e; --accent:#0033cc;
+    --sel:#d6d3ce; --code:#efede9;
+    --shadow:0 4px 14px rgba(0,0,0,.22);
+    --font:Verdana, Tahoma, "DejaVu Sans", sans-serif;
+  }
+  html[data-theme="kde3"] body { font-size:12.5px; }
+  html[data-theme="kde3"] .app {
+    background:#d6d3ce; border:1px solid; border-color:#ffffff #5a564e #5a564e #ffffff;
+    border-radius:0;
+  }
+  html[data-theme="kde3"] .tabs { border-right:1px solid #5a564e; }
+  html[data-theme="kde3"] .tabs [role="tab"] {
+    border:1px solid transparent; border-radius:0; color:#000000; font-size:12.5px;
+  }
+  html[data-theme="kde3"] .tabs [role="tab"]:hover { background:#e4e1dc; }
+  html[data-theme="kde3"] .tabs [role="tab"][aria-selected="true"] {
+    background:#3366cc; border-color:#3366cc; color:#ffffff; font-weight:700;
+  }
+  html[data-theme="kde3"] .pane { background:#ffffff; padding:14px 16px 16px; }
+  html[data-theme="kde3"] .group-title { color:#003399; }
+  html[data-theme="kde3"] .card { margin:0 0 12px; border:1px solid #8f8a82; border-radius:0; }
+  html[data-theme="kde3"] .row { padding:7px 10px; border-top:1px solid #d6d3ce; }
+  html[data-theme="kde3"] .gauge-track {
+    background:#ffffff; border:1px solid; border-color:#5a564e #ffffff #ffffff #5a564e;
+    border-radius:0;
+  }
+  html[data-theme="kde3"] .gauge-fill { background:#0033cc; border-radius:0; }
+  html[data-theme="kde3"] code {
+    background:#efede9; border:1px solid #a8a29a; border-radius:0; padding:0 2px;
+    font-family:"Courier New", monospace;
+  }
+  html[data-theme="kde3"] .back-link a { color:#0033cc; }
+  html[data-theme="kde3"] :focus-visible { outline:1px dotted #000000; outline-offset:1px; }
+
   @media (max-width:640px) {
     body { padding:12px 10px 18px; }
     .app { max-height:calc(100vh - 30px); max-height:calc(100dvh - 30px); }
@@ -528,7 +588,7 @@
 <script>
 (function () {
   var root = document.documentElement;
-  var THEMES = ['default', 'xp', 'dark', 'light'];
+  var THEMES = ['xp', 'highcontrast', 'kde3'];
   var TABS = ['overview', 'system', 'prompts', 'models', 'tools', 'hindsight', 'about'];
   var tablist = document.querySelector('.tabs');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
@@ -553,9 +613,15 @@
     tablist.setAttribute('aria-orientation', horizontal ? 'horizontal' : 'vertical');
   }
 
+  /* An unknown theme, including the retired default, dark and light values a
+     stored context may still carry, lands on XP, the opening theme. The meta
+     tag follows, so the browser chrome asks for a dark scheme only in the high
+     contrast scheme. */
   function setTheme(value) {
-    var theme = THEMES.indexOf(value) >= 0 ? value : 'default';
+    var theme = THEMES.indexOf(value) >= 0 ? value : 'xp';
     root.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.setAttribute('content', theme === 'highcontrast' ? 'dark' : 'light');
     syncOrientation();
   }
 

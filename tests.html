@@ -828,11 +828,13 @@
         const bar = q('.props-bar');
         const cs = w().getComputedStyle(bar);
         const fdoc = propsFrame && propsFrame.contentDocument;
+        const fwin = fdoc && fdoc.defaultView;
         return {
           bg: cs.backgroundColor,
           skin: cs.backgroundImage,
           font: cs.fontFamily,
-          theme: fdoc && fdoc.documentElement ? fdoc.documentElement.getAttribute('data-theme') : null
+          theme: fdoc && fdoc.documentElement ? fdoc.documentElement.getAttribute('data-theme') : null,
+          frameBg: fdoc && fdoc.body && fwin ? fwin.getComputedStyle(fdoc.body).backgroundColor : null
         };
       };
       const pickTheme = async (value, frameTheme) => {
@@ -843,9 +845,9 @@
         await waitFor(() => visible(q('#xp-submenu')));
         click('#xp-submenu [data-theme-value="' + value + '"]');
         await waitFor(() => w().document.documentElement.getAttribute('data-theme') === value);
-        /* stats.html keeps its own short theme list and falls back to its neutral
-           look for a theme it does not know: the parent decides, the frame stays
-           legible, and the tab orientation follows the theme it landed on. */
+        /* stats.html knows the same three themes as the parent, so every one of
+           them reaches the frame as itself and paints its own palette. The tab
+           orientation follows the theme the frame landed on. */
         const frameSettled = await waitFor(() => {
           const fdoc = propsFrame && propsFrame.contentDocument;
           const t = fdoc && fdoc.documentElement ? fdoc.documentElement.getAttribute('data-theme') : null;
@@ -854,13 +856,22 @@
         return { look: panelLook(), frameSettled };
       };
       const xpLook = panelLook();
-      const kdePick = await pickTheme('kde3', 'default');
+      const kdePick = await pickTheme('kde3');
       const kdeLook = kdePick.look;
       const aboutAfterThemeKde = aboutIsSelected() && tabOrientation() === 'vertical';
+      const hcPick = await pickTheme('highcontrast');
+      const hcLook = hcPick.look;
       const xpPick = await pickTheme('xp');
       const aboutAfterThemeXp = xpPick.frameSettled && aboutIsSelected() && tabOrientation() === 'horizontal';
       const styleDiffers = xpLook.skin !== kdeLook.skin && xpLook.font !== kdeLook.font;
-      const themeFollows = xpLook.theme === 'xp' && kdeLook.theme === 'default' && styleDiffers;
+      const themeFollows = xpLook.theme === 'xp' && kdeLook.theme === 'kde3' &&
+                           hcLook.theme === 'highcontrast' && styleDiffers;
+      /* The frame paints its own palette and no longer falls back to a neutral
+         look it alone knew: #ece9d8 under XP, #d6d3ce under KDE 3, pure black
+         under high contrast. */
+      const framePalettes = xpLook.frameBg === 'rgb(236, 233, 216)' &&
+                            kdeLook.frameBg === 'rgb(214, 211, 206)' &&
+                            hcLook.frameBg === 'rgb(0, 0, 0)';
       click('#props-close');
       const propsClosed = await waitFor(() => hidden(propsPanel));
       /* Opening the panel again starts on the first tab and says so in the context. */
@@ -914,7 +925,7 @@
                  aboutAfterLangFr && aboutAfterLangEn &&
                  aboutAfterThemeKde && kdePick.frameSettled && aboutAfterThemeXp &&
                  propsReopened && openOnSystem && propsClosedAgain &&
-                 themeFollows && themeHidMinos &&
+                 themeFollows && framePalettes && themeHidMinos &&
                  assistantStartsHidden && assistantOutsideXp && assistantShown && assistantLook &&
                  suggestMissions && suggestProjects && suggestContact && assistantClosed && assistantOnce &&
                  focusKept && focusReturned;
@@ -936,7 +947,8 @@
                           '/' + aboutAfterThemeKde + '/' + aboutAfterThemeXp +
                           ', reopen=' + propsReopened + '/' + openOnSystem + '/' + propsClosedAgain +
                           ', noTab=' + retransmitNoTab + ', innerLang=' + noInnerLang +
-                          ', theme=' + themeFollows + ' [' + xpLook.theme + '/' + kdeLook.theme + ' ' + styleDiffers + ']' +
+                          ', theme=' + themeFollows + ' [' + xpLook.theme + '/' + kdeLook.theme + '/' + hcLook.theme + ' ' + styleDiffers + ']' +
+                          ', framePalettes=' + framePalettes + ' [' + [xpLook.frameBg, kdeLook.frameBg, hcLook.frameBg].join('/') + ']' +
                           ', themeReset=' + themeHidMinos +
                           ', assistant=' + assistantStartsHidden + '/' + assistantOutsideXp + '/' + assistantShown +
                           '/' + assistantLook + '/' + suggestMissions + '/' + suggestProjects + '/' + suggestContact +

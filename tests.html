@@ -417,10 +417,14 @@
       const defScheme = (q('meta[name="color-scheme"]') || {}).content;
       const defaultStoredOk = defAttr === 'xp' && defScheme === 'light';
       /* KDE 3 is served by CSS only: same neutral shell, its own colours. A
-         live probe reads the title bar back, so an empty rule is caught. */
+         live probe reads the title bar back, so an empty rule is caught. The
+         two colours are the stops the KDE 3.5 reference capture shows on its
+         title bar: the light top edge and the dark dip below it. */
       await setTheme('kde3');
       const kdeBar = w().getComputedStyle(q('.bar')).backgroundImage;
-      const kdeStyled = kdeBar.indexOf('linear-gradient') >= 0 && kdeBar.indexOf('rgb(194, 208, 229)') >= 0;
+      const kdeStyled = kdeBar.indexOf('linear-gradient') >= 0 &&
+                        kdeBar.indexOf('rgb(107, 166, 224)') >= 0 &&
+                        kdeBar.indexOf('rgb(53, 118, 187)') >= 0;
       const metadata = await metadataChecks();
       const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="min"]', '[data-window="close"]'];
       const remaining = removed.filter(s => q(s));

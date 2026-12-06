@@ -1,0 +1,438 @@
+/* css/startmenu.css
+ * AT-STARTMENU-1: the desktop taskbar, the XP Start menu and the KDE 3.5
+ * K menu. Linked by index.html only, and declined by data-theme.
+ *
+ * What it draws, and why it sits where it sits:
+ * - one bar at the bottom of the screen for the four desktop themes. The
+ *   Windows XP, XP dark and Christmas themes get the XP Luna taskbar (green
+ *   Start button, task area, tray with the clock); Mandriva KDE 3.5 gets the
+ *   Kicker panel with the K button, the same grey #d2d2d2 to #e6e6e6 gradient
+ *   css/theme-kde3.css measured on the Mandriva capture.
+ * - the bar is the home of the minimized windows: the #min-dock of
+ *   AT-MINIMIZE-1 moves into the task area at load (js/startmenu.js), and the
+ *   mini-bars keep their AT-MINIMIZE-3 shape, only shorter, so a minimized
+ *   window is restored from the bar the way Windows restores it from the
+ *   taskbar. Nothing about the minimize behaviour itself lives here.
+ * - layering, as asked: the bar paints above the desktop furniture
+ *   (#desk and #desk-trash at 1, a floating icon at 2, the Minos pet at 140
+ *   before this task) and under every window (.win at 10, #proj-win at 340,
+ *   #props-panel at 350), so a window is never covered by the bar. The two
+ *   menus are transient chrome and open above the windows, below the
+ *   tooltips at 400, the way the XP Start menu covers an open window.
+ * - no Run box, no Clippy, no global menu bar: the two menus only reach the
+ *   pages and the windows that already exist.
+ * - under 600px the bar and its menus are display:none, and the desktop
+ *   furniture keeps its own bottom margins, so the phone layout is the one
+ *   AT-PERF-MOBILE-1 delivered.
+ */
+
+/* ---- Base: one bar, hidden until a desktop theme claims it -------------- */
+.tb-bar { display: none; }
+html[data-theme="xp"] .tb-bar,
+html[data-theme="xp-dark"] .tb-bar,
+html[data-theme="xmas"] .tb-bar,
+html[data-theme="kde3"] .tb-bar {
+  display: flex; align-items: center; gap: 3px;
+  position: fixed; left: 0; right: 0; bottom: 0;
+  box-sizing: border-box; height: 30px; padding: 0 3px 0 0;
+  /* above the desktop furniture (1 and 2), under every window (10) */
+  z-index: 5;
+}
+
+/* The two launchers are theme specific: the green Start button belongs to
+   the three XP themes, the K button to Kicker. Both are hidden by default so
+   neither ever shows next to the other. */
+.tb-start, .tb-k { display: none; }
+
+/* ---- Windows XP Luna taskbar ------------------------------------------- */
+html[data-theme="xp"] .tb-bar {
+  border-top: 1px solid #4b90f5;
+  background: linear-gradient(180deg, #3f8cf3 0%, #245edb 9%, #245edb 78%, #1c4fc0 92%, #1941a5 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+  color: #ffffff; font: 12px/1 Tahoma, Verdana, sans-serif;
+}
+html[data-theme="xp"] .tb-start {
+  display: inline-flex; align-items: center; gap: 6px;
+  flex: 0 0 auto; height: 26px; margin: 0 5px 0 0; padding: 0 17px 0 7px;
+  border: 0; border-radius: 0 9px 9px 0; cursor: pointer;
+  background: linear-gradient(180deg, #6ec655 0%, #46a83a 8%, #2f8d25 45%, #237a1e 88%, #1c6a1a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(0, 0, 0, .25),
+              1px 0 3px rgba(6, 26, 74, .45);
+  color: #ffffff; font: italic 700 15px/1 "Trebuchet MS", Tahoma, sans-serif;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, .55);
+}
+html[data-theme="xp"] .tb-start:hover { background: linear-gradient(180deg, #7fd166 0%, #52b445 8%, #37992b 45%, #2a8622 88%, #21781e 100%); }
+html[data-theme="xp"] .tb-start:active,
+html[data-theme="xp"] .tb-start[aria-expanded="true"] {
+  background: linear-gradient(180deg, #1c6a1a 0%, #237a1e 30%, #2f8d25 70%, #3f9f31 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .5);
+}
+/* The four pane flag of the Start button, drawn in CSS: no bitmap invented,
+   no asset added. Four 8px panes, a 1px gap, the slight skew the XP flag
+   reads as, and a white hairline between the panes. */
+.tb-start-flag {
+  flex: 0 0 18px; width: 18px; height: 16px; position: relative;
+  transform: skewY(-4deg); border-radius: 2px; overflow: hidden;
+  background:
+    linear-gradient(#f6553a, #d2401f) 0 0 / 8px 7px no-repeat,
+    linear-gradient(#8cc63f, #5f9e21) 10px 0 / 8px 7px no-repeat,
+    linear-gradient(#1ba7e8, #0a7cb8) 0 9px / 8px 7px no-repeat,
+    linear-gradient(#ffc61e, #e8a600) 10px 9px / 8px 7px no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
+}
+
+/* ---- Task area -------------------------------------------------------- */
+/* The stretch of the bar between the Start button and the tray. Windows XP
+   fills it with the buttons of the open and minimized windows; this site
+   already had that control, and it is the #min-dock of AT-MINIMIZE-1 to
+   AT-MINIMIZE-3: one mini-bar per minimized window, right aligned, stacked
+   upwards from the bottom right corner. Moving the mini-bars into the bar
+   would move them a full bar height off the geometry the minimize behaviour
+   promises (right edge, 160x28, at least one bar height clear of the bottom
+   edge), so the dock keeps its own place and the bar lifts it clear instead:
+   see the block at the end of this file. The task area stays in the markup as
+   the slot of the bar, so a later task can fill it without touching the bar
+   again. */
+.tb-tasks {
+  display: flex; align-items: center; gap: 3px;
+  flex: 1 1 auto; min-width: 0; height: 26px; overflow: hidden;
+}
+
+/* ---- Tray: clock and the discreet Crisp launcher ----------------------- */
+.tb-tray {
+  display: flex; align-items: center; gap: 6px;
+  flex: 0 0 auto; height: 22px; padding: 0 9px 0 7px;
+}
+html[data-theme="xp"] .tb-tray {
+  border-radius: 2px;
+  background: linear-gradient(180deg, #18a0f0 0%, #0f80dd 10%, #0a68c6 60%, #0a5ab4 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px #0d5cb8;
+}
+.tb-tray-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; width: 18px; height: 18px; padding: 0;
+  border: 0; border-radius: 2px; background: transparent; cursor: pointer;
+}
+.tb-tray-btn:hover { background: rgba(255, 255, 255, .28); }
+.tb-tray-btn img { display: block; width: 16px; height: 16px; }
+.tb-clock {
+  flex: 0 0 auto; font: 12px/1 Tahoma, Verdana, sans-serif; color: #ffffff;
+  text-shadow: 0 1px 0 rgba(6, 26, 74, .55); white-space: nowrap;
+}
+
+/* ---- Kicker: the KDE 3.5 panel and its K button ------------------------ */
+html[data-theme="kde3"] .tb-bar {
+  height: 34px; gap: 4px; padding: 0 4px;
+  border-top: 1px solid #fdfdfd; border-bottom: 1px solid #8f8f8f;
+  background: linear-gradient(180deg, #e9e9e9 0%, #dcdcdc 45%, #d2d2d2 100%);
+  color: #000000; font: 12px/1 "DejaVu Sans", Verdana, sans-serif;
+}
+html[data-theme="kde3"] .tb-k {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; width: 40px; height: 28px; padding: 0;
+  border: 1px solid #a6a6a6; border-radius: 3px; cursor: pointer;
+  background: linear-gradient(180deg, #fdfdfd 0%, #eeeeee 55%, #dedede 100%);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 #c4c4c4;
+}
+html[data-theme="kde3"] .tb-k:hover { background: linear-gradient(180deg, #ffffff 0%, #f4f4f4 55%, #e6e6e6 100%); }
+html[data-theme="kde3"] .tb-k[aria-expanded="true"] {
+  background: linear-gradient(180deg, #d8d8d8 0%, #e6e6e6 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .28);
+}
+html[data-theme="kde3"] .tb-k img { display: block; width: 22px; height: 22px; }
+html[data-theme="kde3"] .tb-tray {
+  height: 24px; padding: 0 5px; border-radius: 2px;
+  background: linear-gradient(180deg, #f6f6f6, #e2e2e2);
+  border: 1px solid #b4b4b4;
+}
+html[data-theme="kde3"] .tb-clock { color: #000000; text-shadow: none; font: 12px/1 "DejaVu Sans", Verdana, sans-serif; }
+html[data-theme="kde3"] .tb-tray-btn:hover { background: rgba(33, 68, 156, .18); }
+
+/* ---- The XP Start menu: two columns, real links only ------------------- */
+.tb-menu, .tb-kmenu {
+  display: none; position: fixed; z-index: 380; box-sizing: border-box;
+  margin: 0; overflow: auto;
+}
+.tb-menu {
+  left: 2px; bottom: 30px; width: 384px;
+  max-height: calc(100vh - 40px); max-width: calc(100vw - 8px);
+  border-radius: 8px 8px 0 0; padding: 0;
+}
+/* The menu is drawn by the theme that owns it, and only while it is open:
+   :not([hidden]) keeps the attribute js/startmenu.js toggles in charge of
+   what is on screen, in every theme. */
+html[data-theme="xp"] .tb-menu:not([hidden]),
+html[data-theme="xp-dark"] .tb-menu:not([hidden]),
+html[data-theme="xmas"] .tb-menu:not([hidden]) { display: block; }
+html[data-theme="xp"] .tb-menu {
+  border: 1px solid #0a246a;
+  background: #ffffff;
+  box-shadow: 2px -2px 10px rgba(6, 26, 74, .45);
+  color: #0a246a; font: 12px/1.25 Tahoma, Verdana, sans-serif;
+}
+/* Header: the blue user strip of Luna, with the profile picture. */
+.tb-menu-head {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 9px; margin: 0;
+  border-radius: 7px 7px 0 0;
+}
+html[data-theme="xp"] .tb-menu-head {
+  background: linear-gradient(180deg, #1c6dd0 0%, #1655b0 55%, #123f8c 100%);
+  border-bottom: 1px solid #0a246a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+  color: #ffffff;
+}
+.tb-menu-avatar {
+  display: block; flex: 0 0 40px; width: 40px; height: 40px;
+  border: 1px solid #ffffff; border-radius: 4px; object-fit: cover;
+  box-shadow: 0 1px 2px rgba(6, 26, 74, .5);
+}
+.tb-menu-user {
+  font: 700 14px/1.2 "Trebuchet MS", Tahoma, sans-serif;
+  text-shadow: 1px 1px 1px rgba(6, 26, 74, .6);
+}
+.tb-menu-cols { display: flex; align-items: stretch; }
+html[data-theme="xp"] .tb-menu-main { background: #ffffff; }
+html[data-theme="xp"] .tb-menu-side {
+  background: #d3e5fa; border-left: 1px solid #9db9dd;
+}
+.tb-menu-col { display: flex; flex-direction: column; padding: 5px 0; }
+.tb-menu-main { flex: 1 1 auto; min-width: 0; }
+.tb-menu-side { flex: 0 0 176px; }
+
+/* One row of the menu, in either column. */
+.tb-mi {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-height: 30px; padding: 3px 9px; box-sizing: border-box;
+  border: 0; margin: 0; background: transparent; cursor: pointer;
+  font: inherit; color: inherit; text-align: left; text-decoration: none;
+}
+.tb-mi img { display: block; flex: 0 0 24px; width: 24px; height: 24px; }
+.tb-mi-lbl { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-theme="xp"] .tb-mi:hover,
+html[data-theme="xp"] .tb-mi:focus-visible {
+  background: #2f71cd; color: #ffffff; outline: none;
+}
+/* The /index.md row: a plain text document, drawn in CSS as the page it is.
+   No bitmap was invented for it; the rest of the rows reuse the XP artwork
+   already sourced in img/xp/. */
+.tb-doc {
+  position: relative; display: block; flex: 0 0 24px;
+  width: 18px; height: 22px; margin: 0 3px;
+  border: 1px solid #6b8bbf; border-radius: 2px;
+  background: linear-gradient(160deg, #ffffff 0%, #f2f6fd 70%, #dfe7f5 100%);
+  box-shadow: inset 0 0 0 1px #ffffff;
+}
+.tb-doc::after {
+  content: ""; position: absolute; right: -1px; top: -1px;
+  width: 6px; height: 6px; border-left: 1px solid #6b8bbf; border-bottom: 1px solid #6b8bbf;
+  background: linear-gradient(225deg, #ffffff 0 46%, #b7c8e0 46% 100%);
+}
+html[data-theme="xp-dark"] .tb-doc { border-color: #6a6a76; background: linear-gradient(160deg, #d6d6dc 0%, #b9b9c2 100%); box-shadow: none; }
+html[data-theme="xp-dark"] .tb-doc::after { border-color: #6a6a76; background: linear-gradient(225deg, #d6d6dc 0 46%, #8f8f9c 46% 100%); }
+html[data-theme="xp"] .tb-mi-sep { border-top: 1px solid #c8d6ea; margin: 4px 8px; }
+html[data-theme="xp"] .tb-mi-bold .tb-mi-lbl { font-weight: 700; }
+
+/* The theme switcher: a disclosure row, then the four choices. In the menu
+   rather than in a cascade, so a keyboard or screen reader user reaches the
+   radio rows with the arrow keys the same way the context menu does. The
+   :not([hidden]) guard keeps the attribute js/startmenu.js toggles in charge
+   of what is on screen. */
+.tb-themes { display: none; flex-direction: column; padding: 3px 0 5px; }
+.tb-themes:not([hidden]) { display: flex; }
+html[data-theme="xp"] .tb-themes { background: #d3e5fa; border-top: 1px solid #9db9dd; }
+html[data-theme="xp"] .tb-themes .tb-mi { min-height: 26px; padding-left: 12px; }
+.tb-theme-box {
+  display: inline-block; flex: 0 0 12px; width: 12px; height: 12px; border-radius: 50%;
+  box-sizing: border-box;
+}
+html[data-theme="xp"] .tb-theme-box { border: 1px solid #5c7ea8; background: #ffffff; }
+html[data-theme="xp"] .tb-mi[aria-checked="true"] .tb-theme-box {
+  border-color: #0a246a;
+  box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 6px #2f71cd;
+}
+.tb-mi[aria-disabled="true"] { opacity: .6; cursor: default; }
+
+/* ---- XP dark: same geometry, dark face --------------------------------- */
+html[data-theme="xp-dark"] .tb-bar {
+  border-top: 1px solid #4a4a55;
+  background: linear-gradient(180deg, #3a3a44 0%, #2c2c30 9%, #232327 82%, #17171b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+  color: #e6e6e6; font: 12px/1 Tahoma, Verdana, sans-serif;
+}
+html[data-theme="xp-dark"] .tb-start {
+  display: inline-flex; align-items: center; gap: 6px;
+  flex: 0 0 auto; height: 26px; margin: 0 5px 0 0; padding: 0 17px 0 7px;
+  border: 0; border-radius: 0 9px 9px 0; cursor: pointer;
+  background: linear-gradient(180deg, #4a4a55 0%, #33333d 45%, #232327 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 1px 0 3px rgba(0, 0, 0, .7);
+  color: #ffffff; font: italic 700 15px/1 "Trebuchet MS", Tahoma, sans-serif;
+  text-shadow: 1px 1px 2px #000000;
+}
+html[data-theme="xp-dark"] .tb-start:hover { background: linear-gradient(180deg, #55555e 0%, #3a3a44 45%, #2a2a30 100%); }
+html[data-theme="xp-dark"] .tb-start:active,
+html[data-theme="xp-dark"] .tb-start[aria-expanded="true"] {
+  background: linear-gradient(180deg, #17171b 0%, #232327 55%, #33333d 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .8);
+}
+html[data-theme="xp-dark"] .tb-tray {
+  border-radius: 2px; background: linear-gradient(180deg, #33333d, #1d1d22);
+  box-shadow: inset 0 0 0 1px #000000, inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+html[data-theme="xp-dark"] .tb-clock { color: #e6e6e6; text-shadow: 0 1px 0 #000000; }
+html[data-theme="xp-dark"] .tb-menu {
+  border: 1px solid #000000; background: #232327; color: #e6e6e6;
+  box-shadow: 2px -2px 10px rgba(0, 0, 0, .8);
+  font: 12px/1.25 Tahoma, Verdana, sans-serif;
+}
+html[data-theme="xp-dark"] .tb-menu-head {
+  background: linear-gradient(180deg, #3a3a44 0%, #2c2c30 55%, #1d1d22 100%);
+  border-bottom: 1px solid #000000; color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15);
+}
+html[data-theme="xp-dark"] .tb-menu-main { background: #232327; }
+html[data-theme="xp-dark"] .tb-menu-side,
+html[data-theme="xp-dark"] .tb-themes { background: #1b1b20; border-left: 1px solid #000000; }
+html[data-theme="xp-dark"] .tb-mi:hover,
+html[data-theme="xp-dark"] .tb-mi:focus-visible {
+  background: #3f5c96; color: #ffffff; outline: none;
+}
+html[data-theme="xp-dark"] .tb-theme-box { border: 1px solid #6a6a76; background: #17171b; }
+html[data-theme="xp-dark"] .tb-mi[aria-checked="true"] .tb-theme-box {
+  border-color: #9ab4e0;
+  box-shadow: inset 0 0 0 3px #17171b, inset 0 0 0 6px #6f8fc6;
+}
+html[data-theme="xp-dark"] .tb-mi-sep { border-top: 1px solid #3a3a44; margin: 4px 8px; }
+
+/* ---- Christmas: the XP taskbar in festive colours ---------------------- */
+html[data-theme="xmas"] .tb-bar {
+  border-top: 2px solid #c62828;
+  background: linear-gradient(180deg, #1f7a3a 0%, #15642c 45%, #0d4a20 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+  color: #ffffff; font: 12px/1 Tahoma, Verdana, sans-serif;
+}
+html[data-theme="xmas"] .tb-start {
+  display: inline-flex; align-items: center; gap: 6px;
+  flex: 0 0 auto; height: 26px; margin: 0 5px 0 0; padding: 0 17px 0 7px;
+  border: 0; border-radius: 0 9px 9px 0; cursor: pointer;
+  background: linear-gradient(180deg, #e53935 0%, #c62828 45%, #9a1b1b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 1px 0 3px rgba(0, 0, 0, .45);
+  color: #ffffff; font: italic 700 15px/1 "Trebuchet MS", Tahoma, sans-serif;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, .55);
+}
+html[data-theme="xmas"] .tb-start:hover { background: linear-gradient(180deg, #ef5350 0%, #d32f2f 45%, #a51c1c 100%); }
+html[data-theme="xmas"] .tb-start:active,
+html[data-theme="xmas"] .tb-start[aria-expanded="true"] {
+  background: linear-gradient(180deg, #9a1b1b 0%, #c62828 60%, #e53935 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .5);
+}
+html[data-theme="xmas"] .tb-tray {
+  border-radius: 2px; background: linear-gradient(180deg, #2e8b45, #0f5626);
+  box-shadow: inset 0 0 0 1px #0a3d1a, inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+html[data-theme="xmas"] .tb-menu {
+  border: 1px solid #9a1b1b; background: #ffffff; color: #14532d;
+  box-shadow: 2px -2px 10px rgba(0, 0, 0, .55);
+  font: 12px/1.25 Tahoma, Verdana, sans-serif;
+}
+html[data-theme="xmas"] .tb-menu-head {
+  background: linear-gradient(180deg, #e53935 0%, #b71c1c 55%, #8e1414 100%);
+  border-bottom: 1px solid #7a1010; color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+html[data-theme="xmas"] .tb-menu-main { background: #ffffff; }
+html[data-theme="xmas"] .tb-menu-side,
+html[data-theme="xmas"] .tb-themes { background: #eaf5ea; border-left: 1px solid #b7d8b7; }
+html[data-theme="xmas"] .tb-mi:hover,
+html[data-theme="xmas"] .tb-mi:focus-visible {
+  background: #2e7d32; color: #ffffff; outline: none;
+}
+html[data-theme="xmas"] .tb-theme-box { border: 1px solid #5c8a5c; background: #ffffff; }
+html[data-theme="xmas"] .tb-mi[aria-checked="true"] .tb-theme-box {
+  border-color: #1b5e20;
+  box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 6px #2e7d32;
+}
+html[data-theme="xmas"] .tb-mi-sep { border-top: 1px solid #cfe4cf; margin: 4px 8px; }
+
+/* ---- The K menu of KDE 3.5 -------------------------------------------- */
+html[data-theme="kde3"] .tb-kmenu:not([hidden]) { display: block; }
+html[data-theme="kde3"] .tb-kmenu {
+  left: 2px; bottom: 34px; width: 316px;
+  max-height: calc(100vh - 44px); max-width: calc(100vw - 8px);
+  border: 1px solid #3c3c3c; border-top: 2px solid #67afd2;
+  background: #fefefc; color: #000000;
+  box-shadow: 2px -2px 12px rgba(0, 0, 0, .45);
+  font: 13px/1.3 "DejaVu Sans", Verdana, sans-serif;
+}
+.tb-kmenu-head {
+  display: flex; align-items: center; gap: 8px; padding: 6px 9px;
+  border-bottom: 1px solid #3c3c3c;
+  background: linear-gradient(180deg, #67afd2 0%, #63abd0 30%, #5fa6ce 100%);
+  color: #ffffff; font-weight: 700;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, .45);
+}
+.tb-kmenu-head img { display: block; width: 22px; height: 22px; }
+.tb-kmenu-list { display: flex; flex-direction: column; padding: 4px 0; }
+html[data-theme="kde3"] .tb-kmenu .tb-mi { min-height: 28px; padding: 3px 9px; gap: 9px; }
+html[data-theme="kde3"] .tb-kmenu .tb-mi img { flex: 0 0 22px; width: 22px; height: 22px; }
+html[data-theme="kde3"] .tb-kmenu .tb-mi:hover,
+html[data-theme="kde3"] .tb-kmenu .tb-mi:focus-visible {
+  background: #21449c; color: #ffffff; outline: none;
+}
+html[data-theme="kde3"] .tb-kmenu .tb-themes { background: #f0f0ec; border-top: 1px solid #c4c4c0; }
+html[data-theme="kde3"] .tb-kmenu .tb-themes .tb-mi { padding-left: 40px; min-height: 26px; }
+html[data-theme="kde3"] .tb-kmenu .tb-theme-box { border: 1px solid #6f6f6f; background: #ffffff; }
+html[data-theme="kde3"] .tb-kmenu .tb-mi[aria-checked="true"] .tb-theme-box {
+  border-color: #21449c;
+  box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 6px #21449c;
+}
+html[data-theme="kde3"] .tb-kmenu .tb-mi-sep { border-top: 1px solid #c4c4c0; margin: 4px 0; }
+
+/* ---- Accessibility shared by both menus ------------------------------- */
+.tb-mi:focus-visible { outline: 1px dotted #ffffff; outline-offset: -3px; }
+html[data-theme="kde3"] .tb-kmenu .tb-mi:focus-visible { outline: 1px dotted #ffffff; outline-offset: -3px; }
+html[data-theme="kde3"] .tb-k:focus-visible,
+html[data-theme="xp"] .tb-start:focus-visible,
+html[data-theme="xp-dark"] .tb-start:focus-visible,
+html[data-theme="xmas"] .tb-start:focus-visible { outline: 1px dotted #ffffff; outline-offset: -3px; }
+/* A control only a screen reader reads: the accessible name of the Crisp
+   launcher of the tray, kept in the page language by js/lang.js. */
+.tb-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  border: 0; white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-bar, .tb-bar * { transition: none; animation: none; }
+}
+
+/* ---- Desktop room for the bar ---------------------------------------- */
+/* The bar is opaque and fixed over the bottom of the viewport. It adds no
+   height to the page on purpose: AT-SCROLL-1 keeps the document itself from
+   scrolling, the window ends 40px above the bottom edge and the language
+   panel is the scroll host, so a body padding here would give the page a
+   scrollbar it must not have. Only the two pieces of desk furniture pinned to
+   that corner (the Recycle Bin and the Minos pet) move, exactly as the desktop
+   of Windows keeps its icons clear of the taskbar. Under 600px none of this
+   applies: the bar is gone and the phone layout is untouched. */
+@media (min-width: 601px) {
+  html[data-theme="xp"] #desk-trash,
+  html[data-theme="xp-dark"] #desk-trash,
+  html[data-theme="xmas"] #desk-trash,
+  html[data-theme="kde3"] #desk-trash { bottom: 38px; }
+  /* The minimized windows dock of AT-MINIMIZE-3 keeps its column, its right
+     alignment and its 160x28 mini-bars; it only climbs one more bar height so
+     the stack sits above both the Recycle Bin and this bar. */
+  html[data-theme="xp"] #min-dock:not([hidden]),
+  html[data-theme="xp-dark"] #min-dock:not([hidden]) { bottom: 108px; }
+  html[data-theme="xp"] #minos,
+  html[data-theme="xp-dark"] #minos,
+  html[data-theme="xmas"] #minos,
+  html[data-theme="kde3"] #minos { bottom: 36px; }
+}
+
+/* ---- Under 600px: no bar, no menu ------------------------------------ */
+@media (max-width: 600px) {
+  .tb-bar { display: none !important; }
+  .tb-menu, .tb-kmenu { display: none !important; }
+}

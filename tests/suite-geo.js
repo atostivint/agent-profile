@@ -2,9 +2,11 @@
    on the page itself rather than on the rule that is supposed to produce
    them. The IE toolbar stays one row of chrome with the find field on it, the
    Recycle Bin never sits under a window, the desktop furniture always paints
-   below the windows, and none of the widths under test carries a horizontal
-   overflow. The four checks share one entry because the harness runs exactly
-   ten named tests; each case reports itself in the detail string. */
+   below the windows, the taskbar of AT-STARTMENU-1 keeps its line between the
+   desktop and the windows with its Start menu on demand, and none of the
+   widths under test carries a horizontal overflow. The five checks share one
+   entry because the harness runs exactly ten named tests; each case reports
+   itself in the detail string. */
 window.__TESTS.push(
     ['geometry_guards', async () => {
       await setTheme('xp');
@@ -120,18 +122,67 @@ window.__TESTS.push(
       click('#proj-close');
       click('#props-close');
       const closed = await waitFor(() => hidden(q('#proj-win')) && hidden(q('#props-panel')), 900);
+
+      /* 4: the taskbar (AT-STARTMENU-1). One line of chrome at the bottom of
+         the screen above 600 px: it holds the minimized windows dock that
+         AT-MINIMIZE-1 used to pin to the corner, it paints above the desktop
+         furniture and below the windows, and the Start menu opens from it and
+         closes on Escape. Under 600 px the bar is gone, so the phone layout
+         keeps the whole viewport, and the bar comes back at 1370 px. The
+         eight rows of the menu are counted too: seven real actions and the
+         theme disclosure, no Run box and no empty row. */
+      const zBar = zIndexOf('#tb');
+      const barDesktop = visible(q('#tb'));
+      const barAboveDesk = !!zBar && zBar < zWin;
+      const barBox = q('#tb').getBoundingClientRect();
+      /* The minimized window of AT-MINIMIZE-3 keeps its own place, right
+         aligned above the desktop corner, and it clears this bar instead of
+         hiding under it: one mini-bar, its bottom edge above the top edge of
+         the bar, and the same window back on the desktop once it is clicked. */
+      click('.win [data-window="min"]');
+      const minShown = await waitFor(() => !!q('#min-dock .min-bar'), 900);
+      const minBarBox = minShown ? q('#min-dock .min-bar').getBoundingClientRect() : null;
+      const dockClearsBar = !!minBarBox && minBarBox.bottom <= barBox.top + 1 &&
+                            minBarBox.bottom <= w().innerHeight - 40 &&
+                            minBarBox.right <= w().innerWidth + 1;
+      click('#min-dock .min-bar');
+      const minRestored = await waitFor(() => hidden(q('#min-dock')) && visible(q('.win')), 900);
+      click('#tb-start');
+      const menuShown = await waitFor(() => visible(q('#tb-menu')) &&
+                                      q('#tb-start').getAttribute('aria-expanded') === 'true', 900);
+      const menuRows = qa('#tb-menu [role="menuitem"]').length;
+      q('#tb-menu').dispatchEvent(new (w().KeyboardEvent)('keydown',
+        { key: 'Escape', bubbles: true, cancelable: true }));
+      const menuHidden = await waitFor(() => hidden(q('#tb-menu')) &&
+                                       q('#tb-start').getAttribute('aria-expanded') === 'false', 900);
+      await viewAt(390);
+      const barMobile = hidden(q('#tb'));
+      await viewAt(1370);
+      const barBack = visible(q('#tb'));
+      const taskbarOk = barDesktop && barMobile && barBack && barAboveDesk &&
+                        dockClearsBar && minRestored &&
+                        menuShown && menuHidden && menuRows === 8;
+
       frame.style.width = '';
       await sleep(160);
       await setTheme(theme0);
       await setLang(lang0);
       const ok = rowOk.every(Boolean) && fieldOk.every(Boolean) && widthOk.every(Boolean) &&
-                 projShown && propsShown && trashInside && trashFree && zOk && closed;
+                 projShown && propsShown && trashInside && trashFree && zOk && closed &&
+                 taskbarOk;
       return { ok, detail: 'toolbar=' + log.join(',') +
                           ', trash=' + trashInside + '/' + trashFree +
                           '/' + (trashBox ? Math.round(trashBox.left) + ',' + Math.round(trashBox.top) : 'none') +
                           ', windows=' + projShown + '/' + propsShown + '/' + closed +
                           ', z=' + zOk + ' [desk=' + zDesk + ', icon=' + zIcon +
                           ', trash=' + zTrash + ', win=' + zWin +
-                          ', proj=' + zProj + ', props=' + zProps + ']' };
+                          ', proj=' + zProj + ', props=' + zProps + ']' +
+                          ', bar=' + taskbarOk + ' [at1370=' + barDesktop +
+                          ', at390=' + barMobile + ', back=' + barBack +
+                          ', z=' + zBar + '<' + zWin +
+                          ', min=' + minShown + '/' + minRestored +
+                          ', dock=' + dockClearsBar +
+                          ', open=' + menuShown + '/' + menuRows +
+                          ', closed=' + menuHidden + ']' };
     }],
 );

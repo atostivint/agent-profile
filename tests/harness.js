@@ -310,23 +310,6 @@
                      ', sitemap=' + sitemapOk + ' (' + sitemapDetail + ')' };
   };
 
-  /* AT-DESKTOP-2: the hero quicklinks bar (CV/LinkedIn/E-mail/Blog + the
-     Projects (9) accordion) and the rail-foot quicklinks (.util) are gone in
-     both language layers; the /index.md link for agents stays in the rail
-     foot. Checked at the harness width and again at 390 px by the caller. */
-  const quicklinksGone = () => {
-    const hero = qa('#lang-en .quicklinks, #lang-fr .quicklinks').length === 0 &&
-                 qa('#lang-en .projects-details, #lang-fr .projects-details').length === 0;
-    const rail = !q('.rail .util') && !q('.rail-drawer .util') &&
-                 qa('.rail a[href="https://cv.alexandre.tostivint.bzh/resume.pdf"],' +
-                    '.rail a[href="https://www.linkedin.com/in/alexandretostivint/"],' +
-                    '.rail a[href="https://github.com/atostivint"],' +
-                    '.rail a[href="mailto:alexandre@tostivint.bzh"]').length === 0;
-    const mdlink = qa('.rail .mdlink a[href="/index.md"]').length === 1 &&
-                   qa('.rail-drawer .mdlink a[href="/index.md"]').length === 1;
-    return { ok: hero && rail && mdlink, hero, rail, mdlink };
-  };
-
   /* AT-WEBMCP-1: the page publishes three read only WebMCP tools when the
      browser provides document.modelContext.registerTool, and stays inert
      everywhere else. The harness cannot install an API before the page's own
@@ -784,7 +767,7 @@
   const published = {
     frame, errors, sleep, waitFor, w, d, q, qa, mainPanel, panelScroller,
     spriteLoaded, visible, hidden, cssPseudo, stylesText, click, setLang, ensureEnglish,
-    metadataChecks, quicklinksGone, webmcpChecks, watermarkChecks, crispChecks,
+    metadataChecks, webmcpChecks, watermarkChecks, crispChecks,
     load, setTheme, reloadFrame, reloadWithoutTheme
   };
   for (const key of Object.keys(published)) window[key] = published[key];

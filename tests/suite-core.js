@@ -223,8 +223,13 @@ window.__TESTS.push(
       const metadata = await metadataChecks();
       const webmcp = await webmcpChecks();
       /* AT-MINIMIZE-1 brings [data-window="min"] back on purpose, so it left
-         this removal list; [data-window="close"] stays removed. */
-      const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="close"]', '.rail .lang-switch'];
+         this removal list; [data-window="close"] stays removed. AT-RAIL-REMOVE-1
+         adds the sidebar itself: the aside, its sticky drawer, the hamburger
+         that opened it and the backdrop behind it are all gone, together with
+         the two rail language buttons AT-LANG-1 had already replaced. */
+      const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="close"]',
+                       '.rail .lang-switch', '#site-rail', '.rail', '.rail-drawer',
+                       '#rail-toggle', '#rail-backdrop'];
       const remaining = removed.filter(s => q(s));
       if (remaining.length) return { ok: false, detail: 'still present: ' + remaining.join(', ') };
       /* AT-MINIMIZE-1: exactly one minimize button per XP window (.win,
@@ -237,7 +242,24 @@ window.__TESTS.push(
       const shownKde = xpBits.filter(s => visible(q(s)));
       const dotsKde = qa('.bar .dot').filter(visible).length;
       const before = cssPseudo('h1', '::before', 'content');
-      const quickGone0 = quicklinksGone();
+      /* AT-RAIL-REMOVE-1: the hero quicklinks bar (CV, LinkedIn, E-mail, Blog
+         and the Projects (9) accordion) is gone in both language layers, and
+         the sidebar that carried the rail-foot copy of those links is gone
+         too. The /index.md link for agents no longer sits in the rail foot: it
+         lives in the information bar, which the notice checks below cover. The
+         three quicklinks checks of this suite keep their own definition here,
+         so the removal is asserted against the page and not against a helper
+         that still describes the sidebar. */
+      const quickGone = () => {
+        const hero = qa('#lang-en .quicklinks, #lang-fr .quicklinks').length === 0 &&
+                     qa('#lang-en .projects-details, #lang-fr .projects-details').length === 0;
+        const sidebar = !q('#site-rail') && !q('.rail') &&
+                        qa('.rail a, .rail-drawer a, #rail-toggle, #rail-drawer,' +
+                           ' #rail-backdrop, .rail-backdrop').length === 0;
+        const mdlink = qa('#ie-infobar a[href="/index.md"]').length === 1;
+        return { ok: hero && sidebar && mdlink, hero, sidebar, mdlink };
+      };
+      const quickGone0 = quickGone();
       const menuIconSelectors = ['#xp-menu', '#xp-submenu', '#xp-openwith-submenu'];
       const macMenuIconsHidden = menuIconSelectors.every(s => qa(s + ' .xp-ico').every(x => w().getComputedStyle(x).display === 'none'));
       const openwithReady = !!q('#xp-openwith-parent') && !!q('#xp-openwith-submenu') &&
@@ -268,6 +290,26 @@ window.__TESTS.push(
                       Math.round(flagBox.width) === 32 && Math.round(flagBox.height) === 32 &&
                       flag.naturalWidth > 0 && w().getComputedStyle(flag).objectFit === 'contain' &&
                       new URL(flag.src).origin === w().location.origin && flagClean;
+      /* AT-RAIL-REMOVE-1: the sidebar took a 16.5rem track of the shell. With
+         it gone the shell is the shortcut strip and the window, two tracks, so
+         the window starts one strip to the left of where it used to start. The
+         language toggle is the part of the sidebar that survives: the flag on
+         the strip flips the language, the URL and storage in one click, and
+         two clicks come back to where the page started. */
+      const shellTrack = w().getComputedStyle(q('.shell')).gridTemplateColumns;
+      const shellCols = shellTrack.split(' ').filter(Boolean).length;
+      const sidebarGone = !q('#site-rail') && !q('.rail') && !q('#rail-toggle') &&
+                          !q('#rail-drawer') && !q('.rail-backdrop') && shellCols === 2;
+      const langBefore = w().document.documentElement.lang;
+      click('#desk-lang');
+      await sleep(140);
+      const langAfter = w().document.documentElement.lang;
+      const langUrl = new URL(w().location.href).searchParams.get('lang');
+      const langFlipped = !!langBefore && !!langAfter && langBefore !== langAfter && langUrl === langAfter;
+      click('#desk-lang');
+      await sleep(140);
+      const langBack = w().document.documentElement.lang === langBefore;
+      const langOk = langFlipped && langBack;
       await setTheme('xp');
       const missingXp = xpBits.filter(s => hidden(q(s)));
       const dotsXp = qa('.bar .dot').filter(visible).length;
@@ -318,7 +360,7 @@ window.__TESTS.push(
       const toolbarDetail = [tbIdle, tbOpen, tbClosed].map((t, i) =>
         ['idle', 'open', 'closed'][i] + '=' + t.sameRow + '/' + t.bar + '/[' + t.below.join(',') + ']').join(' ') +
         ' field=' + Math.round(tbField.width) + 'x' + Math.round(tbField.height) + '/' + tbFieldInline;
-      const quickGoneXp = quicklinksGone();
+      const quickGoneXp = quickGone();
       const xpMenuIconsShown = menuIconSelectors.every(s => qa(s + ' .xp-ico').some(x => w().getComputedStyle(x).display !== 'none'));
       /* Desktop shortcuts (AT-DESKTOP-2): seven content icons - the Projets
          folder, the properties sheet, agent-profile (GitHub) drawn as the XP
@@ -744,7 +786,7 @@ window.__TESTS.push(
       /* quicklinks gone at 390 px too (the one column layout) */
       frame.style.width = '390px';
       await sleep(220);
-      const quickGoneMobile = quicklinksGone();
+      const quickGoneMobile = quickGone();
       frame.style.width = '';
       await sleep(150);
       const deskOk = deskXpOk && deskThemes.every(x => x.endsWith(':true')) &&
@@ -757,6 +799,7 @@ window.__TESTS.push(
                  !shownKde.length && dotsKde === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controlsOk && toolbarOneRow && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
+                 sidebarGone && langOk &&
                  macMenuIconsHidden && xpMenuIconsShown &&
                  flagsOk && openwithReady && propertiesMac && deskOk && barOk && closeOk && metadata.ok && webmcp.ok &&
                  watermark.ok;
@@ -773,7 +816,10 @@ window.__TESTS.push(
                           ', xpMissing=' + missingXp.join(',') + ', controls=' + controls + '/' + controlsOk + '/' + minBtnsOk +
                           ', toolbar=' + toolbarDetail +
                           ', quicklinksGone=' + quickGone0.ok + '/' + quickGoneXp.ok + '/' + quickGoneMobile.ok +
-                          ' (' + quickGone0.hero + quickGone0.rail + quickGone0.mdlink + ')' +
+                          ' (' + quickGone0.hero + quickGone0.sidebar + quickGone0.mdlink + ')' +
+                          ', sidebarGone=' + sidebarGone + ' (tracks=' + shellTrack + '/' + shellCols + ')' +
+                          ', lang=' + langOk + ' (' + langBefore + '>' + langAfter + '/' + langUrl +
+                          ', back=' + langBack + ')' +
                           ', menuIcons=' + macMenuIconsHidden + '/' + xpMenuIconsShown + ', flags=' + flagsOk + '/' + flagClean +
                            ', openwith=' + openwithReady + ', properties=' + propertiesMac +
                            ', desk=' + deskOk + ' (' + deskItems.length + '/' + deskIcons.join('+') + '/' +

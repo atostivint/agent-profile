@@ -47,8 +47,9 @@
     --rule-dot:#d0d0d0; --tint:rgba(0,0,0,.06);
   }
   html[data-theme="xp"] body { font-family: Tahoma, Verdana, sans-serif; font-size: 12px; }
-  /* Local XP-era wallpaper behind the window, not inside it: .win and .rail
-     paint their own opaque surfaces, so it only fills the margins. */
+  /* Local XP-era wallpaper behind the window, not inside it: .win paints its
+     own opaque surface, so the wallpaper only fills the margins around it and
+     the shortcut strip. */
 
   * { box-sizing: border-box; }
   body {
@@ -118,28 +119,14 @@
   .skip:focus { left: 8px; top: 8px; }
 
 
-  .rail {
-    position: sticky; top: 0; align-self: start; height: 100vh;
-    display: flex; flex-direction: column;
-    background: var(--rail); border-right: 1px solid var(--line);
-    padding: 24px 16px 18px;
-  }
-  .rail .nm { font-weight: 600; font-size: 13.5px; color: var(--head); }
-  .rail .rl { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); margin-top: 4px; }
-  .rail .id { padding: 0 8px; }
-  .rail nav { display: flex; flex-direction: column; overflow: auto; }
-  .rail nav a {
-    color: var(--dim); font-size: 13px; line-height: 1.4; padding: 6px 8px 6px 12px;
-    border: 0; border-left: 2px solid transparent;
-  }
-  .rail nav a:hover { color: var(--ink); background: var(--tint); }
-  .rail nav a.active { color: var(--head); border-left-color: var(--prompt); background: var(--tint); font-weight: 600; }
-  .rail .util { border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto; }
-  .rail .util a { display: flex; justify-content: space-between; gap: 10px; color: var(--ink); font-size: 12.5px; padding: 5px 8px; border: 0; }
-  .rail .util a em { color: var(--dim); font-style: normal; }
-  .rail .util a:hover { color: var(--accent); }
-  .rail .mdlink { margin-top: 10px; padding: 0 8px; font-size: 12px; color: var(--dim); }
-  .rail .mdlink a { border: 0; }
+  /* AT-RAIL-REMOVE-1: the sidebar is gone. It repeated what the desktop
+     shortcuts and the Internet Explorer chrome already carry (the language
+     flag, the section links in the toolbar and the address history), and it
+     cost 16.5rem of the window's width on every theme. The shell keeps the
+     shortcut strip and the window; css/mobile.css sets the two column track,
+     last in the cascade, because the sheet that declares .shell loads before
+     it. The --rail token stays: the floating windows of the shell still paint
+     their own panels with it. */
 
   main { min-width: 0; padding: 0 26px; }
 
@@ -197,9 +184,6 @@
      The one column layout, the touch targets and the mobile hide rules
      live in css/mobile.css, loaded after every module sheet, so the
      desktop declarations below cannot override them. */
-  .rail-toggle, .rail-drawer-head, .rail-backdrop { display: none; }
-  .rail-top, .rail-actions { display: contents; }
-  .rail-drawer { display: flex; flex-direction: column; flex: 1; min-height: 0; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 
   /* ---- hero overview applet ------------------------------------------ */
@@ -272,6 +256,8 @@
   /* Touch fallback: the context menu needs a visible trigger where a long
      press is not discoverable. Hidden under a fine pointer, so the desktop
      layout does not change; the coarse pointer rule that shows it lives in
-     css/mobile.css. */
+     css/mobile.css. AT-RAIL-REMOVE-1: the button itself sat in the sidebar
+     and left with it, so this rule and the coarse pointer block are the
+     styling of a trigger the page no longer mounts; they stay so the button
+     can be mounted again without writing new CSS. */
   .touch-menu { display: none; }
-  .rail .id { margin-bottom: 8px; }

@@ -7,14 +7,16 @@
  * base.css and silently override the responsive rules.
  * Shared by index.html, stats.html and projects.html.
  */
+  /* AT-RAIL-REMOVE-1: the sidebar is gone, so the shell is two tracks, the
+     shortcut strip and the window, at every width. css/desktop-icons.css
+     declares the three column track the sidebar used to occupy and loads
+     before this sheet, so the two column replacement is set here, outside the
+     breakpoints, and the blocks below narrow it from there. */
+  .shell { grid-template-columns: 8.25rem minmax(0, 1fr); }
   @media (max-width: 900px) {
-    .shell { grid-template-columns: 11rem 7.5rem minmax(0, 1fr); }
+    .shell { grid-template-columns: 7.5rem minmax(0, 1fr); }
     .desk { padding: 12px 4px; gap: 8px; }
     .desk-item .desk-lbl { font-size: 10px; }
-    .rail { padding: 12px 10px; }
-    .rail .id .rl { display: none; }
-    .rail nav a { font-size: 11.5px; overflow-wrap: anywhere; }
-    .rail .util a:not(:first-child) { display: none; }
     main { padding: 0 14px; }
     /* AT-WATERMARK-1: the window keeps its 26 px top band at these widths, so
        the two watermark lines still sit above the caption bar between 601 and
@@ -68,58 +70,16 @@
       border-bottom: 1px solid rgba(255, 255, 255, .18);
     }
     .desk-item { flex: 1 1 0; min-width: 0; }
-    .rail {
-      position: sticky; top: 0; height: auto; z-index: 200;
-      border-right: 0; border-bottom: 1px solid var(--line); padding: 6px 8px;
-    }
-    html[data-theme="xp"] .rail { border-right: 0; border-bottom: 1px solid #b7c0cd; }
-    .rail-top { display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; }
-    .rail-toggle {
-      display: inline-flex; align-items: center; justify-content: center;
-      flex: 0 0 44px; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
-      padding: 0; border: 1px solid var(--line); border-radius: 5px;
-      background: transparent; color: var(--head); font-size: 18px; line-height: 1; cursor: pointer;
-    }
-    .rail-toggle:focus-visible, .rail-close:focus-visible { outline: 2px solid var(--prompt); outline-offset: 2px; }
-    html[data-theme="xp"] .rail-toggle,
-    html[data-theme="xp"] .rail-close {
-      background: linear-gradient(#ffffff, #ece9d8); border-color: #245edb;
-      border-radius: 3px; color: #0a246a;
-    }
-    .rail .id { display: none; }
-    .rail-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }
-    .rail-actions .touch-menu { margin: 0; padding: 0 10px; font-size: 12px; }
-    .rail-drawer { display: none; }
-    html.nav-open .rail { z-index: 260; }
-    html.nav-open .rail-drawer {
-      display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0;
-      width: min(17.5rem, 84vw); z-index: 260; background: var(--rail);
-      border-right: 1px solid var(--line); padding: 12px 12px 18px;
-      overflow-y: auto; box-shadow: 0 18px 44px rgba(0,0,0,.45);
-    }
-    html[data-theme="xp"].nav-open .rail-drawer { background: #ece9d8; border-right: 2px solid #0054e3; }
-    .rail-drawer-head {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line);
-    }
-    .rail-drawer-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
-    .rail-close {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 44px; height: 44px; min-width: 44px; min-height: 44px;
-      padding: 0; border: 1px solid var(--line); border-radius: 5px;
-      background: transparent; color: var(--head); font-size: 20px; line-height: 1; cursor: pointer;
-    }
-    .rail-drawer nav a { font-size: 13.5px; line-height: 1.4; padding: 8px 10px; }
-    .rail-drawer .util, .rail-drawer .mdlink { display: block; }
-    .rail-drawer .util a, .rail .rail-drawer .util a:not(:first-child) { display: flex; }
-    .rail-backdrop:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 250; background: rgba(0,0,0,.45); }
+    /* AT-RAIL-REMOVE-1: the sticky bar and its off-canvas drawer left with
+       the sidebar. Nothing sits over the top of the page any more, so the
+       anchors no longer need the 68 px clearance the bar used to cost. */
     main { padding: 0 8px; }
     .win { margin: 8px 0 24px; max-width: none; }
     .win .body { padding: 18px 14px; border-radius: 8px; }
     .win .body ul.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .projects .pdesc { font-size: 12px; }
     #fit-check, #fit-check-fr { display: block; }
-    h1, h2, h3, details.agent-notes, #fit-check, #fit-check-fr { scroll-margin-top: 68px; }
+    h1, h2, h3, details.agent-notes, #fit-check, #fit-check-fr { scroll-margin-top: 18px; }
     html[data-theme="xp"] .xp-toolbar {
       flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; gap: 2px;
     }
@@ -142,6 +102,10 @@
     .skill-cat, .skill-tags { flex: none; }
   }
   @media (pointer: coarse) {
+    /* AT-RAIL-REMOVE-1: the trigger this block styles sat in the sidebar and
+       left with it. The rule stays for the same reason as the base one: a
+       coarse pointer still gets the context menu from a 500 ms press, and the
+       button only has to be mounted again to come back at this size. */
     .touch-menu {
       display: inline-flex; align-items: center; justify-content: center;
       align-self: flex-start; min-width: 44px; min-height: 44px;

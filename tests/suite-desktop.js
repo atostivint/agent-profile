@@ -1,19 +1,25 @@
-/* Desktop suite: the rail, the main window and the pixel geometry at 1000
-   and 1370 px. */
+/* Desktop suite: the shortcut strip, the main window and the pixel geometry
+   at 1000 and 1370 px. */
 window.__TESTS.push(
     ['layout_and_window', async () => {
       await setTheme('xp');
-      const rail = [], center = [], minosSizes = [];
+      const sidebar = [], center = [], minosSizes = [];
       for (const width of [1000, 1370]) {
         frame.style.width = width + 'px';
         await sleep(200);
-        const railLeft = Math.round(q('.rail').getBoundingClientRect().left);
+        /* AT-RAIL-REMOVE-1: the sidebar is gone, so the window starts where
+           the shortcut strip ends and the shell is two tracks wide, not
+           three. The old measurement of the rail left edge becomes the
+           absence of the aside plus that seam, so the freed width stays
+           under test instead of only the icon strip. */
+        const deskRect = q('#desk').getBoundingClientRect();
         const mainRect = q('main').getBoundingClientRect();
         const mcs = w().getComputedStyle(q('main'));
         const left = mainRect.left + parseFloat(mcs.paddingLeft);
         const right = mainRect.right - parseFloat(mcs.paddingRight);
         const winRect = q('.win').getBoundingClientRect();
-        rail.push(width + ':' + railLeft);
+        sidebar.push(width + ':' + (!q('.rail') && !q('#site-rail') && !q('#rail-toggle') &&
+                                    Math.abs(Math.round(mainRect.left - deskRect.right)) <= 1));
         center.push(width + ':' + Math.abs(Math.round(winRect.left - left) - Math.round(right - winRect.right)));
         const mw = parseFloat(w().getComputedStyle(q('#minos')).width);
         const expected = Math.min(96, Math.max(56, w().innerWidth * 0.06));
@@ -397,11 +403,11 @@ window.__TESTS.push(
       const zOk = zWinPos === 'relative' && zWin === 10 && zDesk === 1 &&
                   zTrash === 1 && zIconZ === 2 && zOver &&
                   zWin > zDesk && zWin > zTrash && zWin > zIconZ;
-      const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) &&
+      const ok = sidebar.every(x => x.endsWith(':true')) && center.every(x => x.endsWith(':0')) &&
                  minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
                  sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack && rzOk &&
                  scrollXpOk && kdeScrollOk && xdScrollOk && minOk && zOk;
-      return { ok, detail: 'rail=' + rail.join(',') + ', centerDelta=' + center.join(',') +
+      return { ok, detail: 'sidebarGone=' + sidebar.join(',') + ', centerDelta=' + center.join(',') +
                           ', minos=' + minosSizes.join(',') +
                           ', max=' + maxed + ', restore=' + restored +
                           ', statusbar=' + sbXpOk + ' (info=' + sbInfo + ', h=' + sbHeight +

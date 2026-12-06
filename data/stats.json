@@ -1,0 +1,20 @@
+{
+  "source": "stats.html",
+  "about": "Figures published in the System Properties sheet. Every value is copied from the rendered page; none is estimated or recomputed here.",
+  "store": "opencode.db",
+  "storeType": "session store, SQLite",
+  "period": {
+    "from": "2026-11-16",
+    "to": "2026-12-03"
+  },
+  "dataCutOff": "2026-12-04",
+  "sessions": 126,
+  "prompts": 341,
+  "tokens": {
+    "cacheRead": 1136431086,
+    "input": 45741469,
+    "output": 1823905,
+    "reasoning": 1747773,
+    "cacheWrite": 261029
+  }
+}

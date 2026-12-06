@@ -1,0 +1,154 @@
+/* css/mobile.css
+ * One column layout, touch targets and the mobile hide rules.
+ * Loaded last, after every module sheet, so these blocks win over the
+ * desktop declarations they narrow: the shell grid, the shortcut strip, the
+ * window frame and the fixed chrome (status bar, Recycle Bin, build
+ * watermark) are all laid out in the module sheets that used to come after
+ * base.css and silently override the responsive rules.
+ * Shared by index.html, stats.html and projects.html.
+ */
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 11rem 7.5rem minmax(0, 1fr); }
+    .desk { padding: 12px 4px; gap: 8px; }
+    .desk-item .desk-lbl { font-size: 10px; }
+    .rail { padding: 12px 10px; }
+    .rail .id .rl { display: none; }
+    .rail nav a { font-size: 11.5px; overflow-wrap: anywhere; }
+    .rail .util a:not(:first-child) { display: none; }
+    main { padding: 0 14px; }
+    /* AT-WATERMARK-1: the window keeps its 26 px top band at these widths, so
+       the two watermark lines still sit above the caption bar between 601 and
+       900 px; the column left of it is too narrow to hold the text, but the
+       box is right aligned over the wallpaper, so nothing collides. Under
+       600 px the window stops filling the screen and the watermark is removed,
+       see the 600 px block below. */
+    .win { margin: 26px auto 24px; }
+    .win .body { padding: 18px 16px; }
+    h1 { font-size: 1.4rem; }
+    body { font-size: 16px; }
+  }
+  @media (max-width: 430px) {
+    h1::before { content: "\276F\00a0"; }
+    h1 { font-size: 1.3rem; }
+    html[data-theme="xp"] .xp-addr-label { display: none; }
+  }
+  @media (max-width: 600px) {
+    table, tbody, tr, td { display: block; width: 100%; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+    tr:last-child { border-bottom: 0; }
+    td { border: 0; padding: 2px 0; }
+    td::before { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    td:nth-child(1)::before { content: "Years \00b7\00a0"; }
+    td:nth-child(2)::before { content: "Role \00b7\00a0"; }
+    td:nth-child(3)::before { content: "Organization \00b7\00a0"; }
+    #lang-fr td:nth-child(1)::before { content: "Années \00b7\00a0"; }
+    #lang-fr td:nth-child(2)::before { content: "Rôle \00b7\00a0"; }
+    #lang-fr td:nth-child(3)::before { content: "Organisation \00b7\00a0"; }
+    .bar { display: none; }
+    /* AT-STATUSBAR-1: the status bar is window chrome; under 600px it is
+       hidden cleanly, like the mac dots, so the 390px layout is unchanged. */
+    html[data-theme="xp"] .xp-statusbar { display: none; }
+    /* AT-TRASH-1: the fixed bottom-right Recycle Bin is desktop chrome; under
+       600px it is hidden cleanly, so the one column layout keeps no fixed
+       overlay and nothing overlaps while scrolling. */
+    .desk-trash { display: none; }
+    /* AT-WATERMARK-1: under 600px the window stops filling the screen and the
+       26 px band the watermark needs closes up; the box is desktop chrome like
+       the status bar above, so it is hidden cleanly here and the one column
+       layout keeps no fixed overlay in its top right corner. */
+    .desk-version { display: none; }
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    /* one screen column left: the shortcuts turn into a row under the bar,
+       still over the wallpaper strip, each one a third of the width and
+       allowed to shrink, so the row never pushes the page sideways */
+    .desk {
+      position: relative; height: auto; flex-direction: row; align-items: flex-start;
+      gap: 4px; padding: 8px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+    }
+    .desk-item { flex: 1 1 0; min-width: 0; }
+    .rail {
+      position: sticky; top: 0; height: auto; z-index: 200;
+      border-right: 0; border-bottom: 1px solid var(--line); padding: 6px 8px;
+    }
+    html[data-theme="xp"] .rail { border-right: 0; border-bottom: 1px solid #b7c0cd; }
+    .rail-top { display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; }
+    .rail-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex: 0 0 44px; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+      padding: 0; border: 1px solid var(--line); border-radius: 5px;
+      background: transparent; color: var(--head); font-size: 18px; line-height: 1; cursor: pointer;
+    }
+    .rail-toggle:focus-visible, .rail-close:focus-visible { outline: 2px solid var(--prompt); outline-offset: 2px; }
+    html[data-theme="xp"] .rail-toggle,
+    html[data-theme="xp"] .rail-close {
+      background: linear-gradient(#ffffff, #ece9d8); border-color: #245edb;
+      border-radius: 3px; color: #0a246a;
+    }
+    .rail .id { display: none; }
+    .rail-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }
+    .rail-actions .touch-menu { margin: 0; padding: 0 10px; font-size: 12px; }
+    .rail-drawer { display: none; }
+    html.nav-open .rail { z-index: 260; }
+    html.nav-open .rail-drawer {
+      display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0;
+      width: min(17.5rem, 84vw); z-index: 260; background: var(--rail);
+      border-right: 1px solid var(--line); padding: 12px 12px 18px;
+      overflow-y: auto; box-shadow: 0 18px 44px rgba(0,0,0,.45);
+    }
+    html[data-theme="xp"].nav-open .rail-drawer { background: #ece9d8; border-right: 2px solid #0054e3; }
+    .rail-drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
+    .rail-drawer-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+    .rail-close {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+      padding: 0; border: 1px solid var(--line); border-radius: 5px;
+      background: transparent; color: var(--head); font-size: 20px; line-height: 1; cursor: pointer;
+    }
+    .rail-drawer nav a { font-size: 13.5px; line-height: 1.4; padding: 8px 10px; }
+    .rail-drawer .util, .rail-drawer .mdlink { display: block; }
+    .rail-drawer .util a, .rail .rail-drawer .util a:not(:first-child) { display: flex; }
+    .rail-backdrop:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 250; background: rgba(0,0,0,.45); }
+    main { padding: 0 8px; }
+    .win { margin: 8px 0 24px; max-width: none; }
+    .win .body { padding: 18px 14px; border-radius: 8px; }
+    .win .body ul.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .projects .pdesc { font-size: 12px; }
+    #fit-check, #fit-check-fr { display: block; }
+    h1, h2, h3, details.agent-notes, #fit-check, #fit-check-fr { scroll-margin-top: 68px; }
+    html[data-theme="xp"] .xp-toolbar {
+      flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; gap: 2px;
+    }
+    html[data-theme="xp"] .xp-toolbar button { flex: 0 0 auto; white-space: nowrap; }
+    html[data-theme="xp"] .xp-search { flex: 0 0 120px; min-width: 120px; }
+    html[data-theme="xp"] .xp-search-status { flex: 0 0 auto; }
+  }
+  @media (max-width: 520px) {
+    .overview-applet .ov-grid { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+    .overview-applet .ov-cell { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 9px; }
+    .overview-applet .ov-num { font-size: 21px; min-width: 3.4em; }
+    .overview-applet .ov-label { margin-top: 0; flex: 1 1 auto; }
+    .overview-applet .ov-sub { margin-top: 0; }
+  }
+  @media (max-width: 600px) {
+    .intro-wrap { display: block; }
+    .hero-photo { float: left; width: 66px; height: 66px; margin: 4px 12px 0 0; border-radius: 10px; }
+    .intro-wrap::after { content: ""; display: table; clear: both; }
+    .win .body ul.skills-list > li { flex-direction: column; gap: 5px; }
+    .skill-cat, .skill-tags { flex: none; }
+  }
+  @media (pointer: coarse) {
+    .touch-menu {
+      display: inline-flex; align-items: center; justify-content: center;
+      align-self: flex-start; min-width: 44px; min-height: 44px;
+      margin: 0 0 12px; padding: 0 14px; border: 1px solid var(--line);
+      border-radius: 5px; background: transparent; color: var(--dim);
+      font: inherit; font-size: 13px; cursor: pointer;
+    }
+    .touch-menu[aria-expanded="true"] { color: var(--head); border-color: var(--prompt); }
+    .touch-menu:focus-visible { outline: 2px solid var(--prompt); outline-offset: 2px; }
+  }

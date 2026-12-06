@@ -1,0 +1,165 @@
+/* css/minos.css
+ * Minos the pet, its frames and the assistant bubble.
+ * Shared by index.html, stats.html and projects.html.
+ */
+  :root { --minos-w: clamp(56px, 6vw, 96px); }
+  .minos[hidden] { display: none; }
+  .minos {
+    position: fixed; bottom: 6px; left: 0; z-index: 140; cursor: pointer;
+    width: var(--minos-w); height: calc(var(--minos-w) * 208 / 192);
+    background: url('../img/minos/spritesheet.png') 0 0 / calc(var(--minos-w) * 6) calc(var(--minos-w) * 208 / 192 * 9) no-repeat;
+    animation: minos-walk 36s linear infinite, minos-frames .6s steps(6) infinite;
+    will-change: transform, background-position;
+  }
+  .minos.is-petted::after {
+    content: "\2665";
+    position: absolute; left: 50%; top: -18px;
+    color: #e11d48; font-size: 18px; line-height: 1;
+    pointer-events: none;
+    animation: minos-heart 1.2s ease-out forwards;
+  }
+  @keyframes minos-heart {
+    0% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, -22px); }
+  }
+  @keyframes minos-walk {
+    0% { transform: translateX(calc(var(--minos-w) * -1.25)) scaleX(1); }
+    4% { transform: translateX(8px) scaleX(1); }
+    44% { transform: translateX(calc(50vw - var(--minos-w) / 2)) scaleX(1); }
+    46.99% { transform: translateX(calc(50vw - var(--minos-w) / 2)) scaleX(1); }
+    47% { transform: translateX(calc(50vw - var(--minos-w) / 2)) scaleX(-1); }
+    87.99% { transform: translateX(8px) scaleX(-1); }
+    88% { transform: translateX(8px) scaleX(1); }
+    96%, 100% { transform: translateX(calc(var(--minos-w) * -1.25)) scaleX(1); }
+  }
+  @keyframes minos-frames {
+    from { background-position: 0 calc(var(--minos-w) * 208 / 192 * -1); }
+    to { background-position: calc(var(--minos-w) * -6) calc(var(--minos-w) * 208 / 192 * -1); }
+  }
+  @keyframes minos-frames-sit {
+    from { background-position: 0 0; }
+    to { background-position: calc(var(--minos-w) * -6) 0; }
+  }
+  .minos.is-sitting, .minos.is-petted {
+    animation-name: minos-walk, minos-frames-sit;
+    animation-play-state: paused, running;
+  }
+  .minos.is-paused { animation-play-state: paused, paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .minos { animation: none; transform: translateX(12px); background-position-y: 0; }
+    .minos.is-sitting, .minos.is-petted { animation-play-state: paused, paused; }
+    .minos.is-petted::after { animation: none; transform: translate(-50%, 0); opacity: 1; }
+  }
+  @media print {
+    .rail, .bar, .rail-backdrop, .rail-toggle, .rail-drawer-head { display: none; }
+    .win { border: 0; box-shadow: none; margin: 0; max-width: none; }
+    .win .body { padding: 0; }
+    .projects-details::details-content { content-visibility: visible !important; }
+    .projects-details > ul.projects { display: grid !important; }
+    .projects-details > summary { display: none; }
+    .win .body .projects li { break-inside: avoid; }
+  }
+
+
+  .minos-launcher { display: none; }
+  html[data-theme="xp"] .minos-launcher {
+    display: block;
+    position: fixed; right: 8px; bottom: 8px; z-index: 146;
+    width: 40px; height: calc(40px * 208 / 192);
+    margin: 0; padding: 0; border: 0; border-radius: 0;
+    background-color: transparent;
+    background-image: url('../img/minos/spritesheet.png');
+    background-repeat: no-repeat; background-position: 0 0;
+    background-size: calc(40px * 6) calc(40px * 208 / 192 * 9);
+    cursor: pointer;
+  }
+  html[data-theme="xp"] .minos-launcher:hover { transform: translateY(-2px); }
+  html[data-theme="xp"] .minos-launcher:focus-visible { outline: 2px dotted #ffffff; outline-offset: 2px; }
+  @media print { html[data-theme="xp"] .minos-launcher { display: none; } }
+  /* Minos assistant: an XP-only Clippy-style speech bubble above the pet.
+     Office 97 palette: pale yellow fill, one black hairline, an 8px rounded
+     corner as in the Clippy reference, no shadow, Tahoma at 11px, a plain
+     black close glyph on a 44px target, a two-triangle tail under the bubble,
+     and one "do not show again" checkbox kept across sessions. The bubble is
+     narrow and tall as in the reference: 220px wide, height from content. */
+  .minos-assistant[hidden] { display: none; }
+  .minos-assistant {
+    display: none;
+    position: fixed; left: 8px; top: 8px; bottom: auto;
+    z-index: 145; width: min(220px, calc(100vw - 24px));
+    box-sizing: border-box;
+    background: #FFFFE1; color: #000000;
+    border: 1px solid #000000; border-radius: 8px;
+    box-shadow: none;
+    padding: 6px 8px 7px;
+    font: 11px/1.45 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+  }
+  /* The 44x44 close target sits in the top-right corner of the bubble, so the
+     text keeps clear of its full width: clicking the end of a line must never
+     read as clicking the button. */
+  .minos-assistant .ma-text { margin: 0 44px 8px 0; }
+  /* Options: a vertical radio list, one checked at a time. The ring is drawn
+     by ::before and the dot by ::after, so the option keeps a plain text node
+     and the language switch can still rewrite its label. */
+  .minos-assistant .ma-options { display: block; margin: 2px 0 0; padding: 0; }
+  .minos-assistant .ma-option {
+    position: relative;
+    display: flex; align-items: center; gap: 6px;
+    width: 100%; min-height: 22px; padding: 1px 2px 1px 0; margin: 0;
+    background: none; border: 0; border-radius: 0; box-shadow: none;
+    color: #000000; text-align: left; cursor: pointer;
+    font: 11px/1.4 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+  }
+  .minos-assistant .ma-option::before {
+    content: ""; flex: 0 0 auto;
+    width: 12px; height: 12px; box-sizing: border-box;
+    background: #ffffff; border: 1px solid #000000; border-radius: 50%;
+  }
+  .minos-assistant .ma-option::after {
+    content: ""; position: absolute; left: 3px; top: 50%;
+    width: 6px; height: 6px; margin-top: -3px;
+    background: #000000; border-radius: 50%;
+    opacity: 0; pointer-events: none;
+  }
+  .minos-assistant .ma-option[aria-checked="true"]::after { opacity: 1; }
+  .minos-assistant .ma-option:hover::before { background: #f4f4d2; }
+  /* Dismiss: the Clippy "do not show me this tip again" line, remembered in
+     localStorage so the bubble never comes back on its own. */
+  .minos-assistant .ma-dismiss {
+    display: flex; align-items: center; gap: 5px;
+    margin: 8px 0 0; padding: 0;
+    font: 11px/1.4 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    cursor: pointer;
+  }
+  .minos-assistant .ma-dismiss input { flex: 0 0 auto; width: 13px; height: 13px; margin: 0; }
+  .minos-assistant .ma-close {
+    position: absolute; top: 0; right: 0;
+    display: flex; align-items: flex-start; justify-content: flex-end;
+    width: 44px; height: 44px; padding: 2px; margin: 0;
+    background: none; border: 0; border-radius: 0; box-shadow: none; cursor: pointer;
+  }
+  /* Plain black glyph: no grey pad behind it, the 44px target stays. */
+  .minos-assistant .ma-x {
+    display: flex; align-items: center; justify-content: center;
+    width: 15px; height: 15px;
+    background: none; color: #000000; border: 0;
+    font: 700 12px/1 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+  }
+  .minos-assistant .ma-close:hover .ma-x { color: #666666; }
+  .minos-assistant .ma-option:focus-visible,
+  .minos-assistant .ma-close:focus-visible { outline: 1px dotted #000000; outline-offset: 1px; }
+  /* Two stacked triangles: the black one draws the outline, the yellow one
+     fills it, so the tail reads as part of the bubble. */
+  .minos-assistant .ma-tail {
+    position: absolute; left: 18px; bottom: -9px;
+    width: 16px; height: 9px; pointer-events: none;
+  }
+  .minos-assistant .ma-tail::before,
+  .minos-assistant .ma-tail::after {
+    content: ""; position: absolute; top: 0; left: 0;
+    width: 0; height: 0; border-style: solid; border-color: transparent;
+  }
+  .minos-assistant .ma-tail::before { border-width: 9px 8px 0 8px; border-top-color: #000000; }
+  .minos-assistant .ma-tail::after { left: 1px; border-width: 8px 7px 0 7px; border-top-color: #FFFFE1; }
+  html[data-theme="xp"] .minos-assistant:not([hidden]) { display: block; }
+

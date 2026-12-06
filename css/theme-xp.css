@@ -1,0 +1,57 @@
+/* css/theme-xp.css
+ * Windows XP Luna desktop: Vortec wallpaper and the IE6 artwork.
+ * Shared by index.html, stats.html and projects.html.
+ */
+  html[data-theme="xp"] body {
+    background-color: #0b1a4a;
+    background-image: url("../img/xp/vortec-space.jpg");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  html[data-theme="xp"] .win { border: 3px solid #0054e3; border-radius: 8px 8px 0 0; box-shadow: 0 10px 28px rgba(10,36,106,.26); }
+  html[data-theme="xp"] .bar .dot, html[data-theme="xp"] .bar .title-default { display: none; }
+  .bar .title-xp { display: none; }
+  html[data-theme="xp"] .bar .title-xp { display: inline; }
+  html[data-theme="xp"] h1::before, html[data-theme="xp"] h2::before { content: none; }
+  html[data-theme="xp"] h3::before { content: none; }
+  html[data-theme="xp"] .quicklinks a,
+  html[data-theme="xp"] .projects-details summary {
+    background: linear-gradient(#ffffff, #ece9d8); border: 1px solid #245edb;
+    border-radius: 3px; color: #0a246a; box-shadow: inset 0 1px #ffffff;
+  }
+  html[data-theme="xp"] .rail { background: #ece9d8; border-right: 1px solid #b7c0cd; }
+  html[data-theme="xp"] .rail nav a { color: #0a246a; }
+  html[data-theme="xp"] .rail nav a.active { background: #316ac5; color: #ffffff; }
+  html[data-theme="xp"] .projects li > a { background: #f8f7f2; border: 1px solid #b7c0cd; border-radius: 6px; }
+  @media (max-width: 600px) {
+    html[data-theme="xp"] .bar { display: flex; }
+  }
+  .xp-toolbar, .xp-address, .xp-window-icon, .xp-controls { display: none; }
+  /* Local IE artwork, only in the XP theme */
+  .xp-ie-icon { display: none; width: 16px; height: 16px; flex: 0 0 16px; object-fit: contain; }
+  html[data-theme="xp"] .xp-window-icon { display: inline-flex; }
+  html[data-theme="xp"] .xp-ie-icon { display: inline-block; }
+  html[data-theme="xp"] .bar { padding-right: 0; }
+  html[data-theme="xp"] .xp-controls { display: flex; gap: 2px; margin-left: auto; margin-right: 0; }
+  html[data-theme="xp"] .xp-controls button {
+    display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0;
+    border: 0; background: transparent; cursor: pointer; position: relative;
+  }
+  html[data-theme="xp"] .xp-controls button::before {
+    content: ""; width: 18px; height: 18px; border-radius: 3px;
+    border: 1px solid #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 1px rgba(0,0,0,.35);
+    background: radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
+  }
+  html[data-theme="xp"] .xp-controls button:hover::before { filter: brightness(1.12); }
+  html[data-theme="xp"] .xp-controls .xp-max::after {
+    content: ""; position: absolute; width: 10px; height: 9px;
+    border: 1.5px solid #ffffff; border-top-width: 3px; box-sizing: border-box;
+  }
+  html[data-theme="xp"] .xp-controls .xp-max[aria-pressed="true"]::after {
+    width: 8px; height: 8px; transform: translate(-1px, 1px);
+    box-shadow: 3px -3px 0 -1px #ffffff, 3px -3px 0 0 #0a246a;
+  }
+  html[data-theme="xp"] .win.is-maximized { max-width: none; margin: 10px 8px; }

@@ -1,0 +1,432 @@
+/* css/projects-explorer.css
+ * Projets folder window: grid, cards, tabs, status bar.
+ * Shared by index.html, stats.html and projects.html.
+ */
+  /* ---- Projets folder, opened in the page (AT-PROJ-1, amendement 2026-12-05)
+     The desktop shortcut (the official GitHub Mark) opens an Explorer window
+     inside the page: nine 32px icons, one per project published in
+     projects.md, and a click on one of them opens a Properties window beside
+     it. Both are plain windows, draggable by their title bar and closable.
+     The neutral shell is driven by the theme variables; XP Luna, and the two
+     other themes through those variables, follow below. In XP the folder
+     window is a real Explorer window: Luna gradient title bar with icon and
+     red close button, 3px #0054e3 frame, white icon view, #316ac5 selection
+     and a status bar at the bottom; the details window is a Properties sheet
+     with a tab strip and bottom buttons. */
+  .proj-win[hidden], .proj-detail[hidden], .proj-card[hidden] { display: none; }
+  .proj-win, .proj-detail {
+    position: fixed; z-index: 340;
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .22);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .proj-win {
+    left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(620px, calc(100vw - 24px));
+    max-height: min(560px, calc(100vh - 24px));
+  }
+  .proj-detail {
+    width: min(430px, calc(100vw - 24px));
+    max-height: min(440px, calc(100vh - 24px));
+  }
+  .proj-win.is-moved, .proj-detail.is-moved { transform: none; }
+  .proj-bar {
+    display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 8px;
+    background: var(--chrome); border-bottom: 1px solid var(--line);
+    color: var(--head); font-size: 13px; font-weight: 600;
+    user-select: none; cursor: move; touch-action: none;
+  }
+  .proj-bar-ico { flex: 0 0 auto; width: 16px; height: 16px; }
+  .proj-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .proj-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 28px; min-height: 24px; padding: 0; border: 1px solid var(--line);
+    border-radius: 3px; background: var(--tint); color: var(--ink);
+    font: inherit; font-size: 14px; line-height: 1; cursor: pointer;
+  }
+  .proj-btn:hover { border-color: var(--accent); }
+  .proj-body { flex: 1 1 auto; padding: 10px; overflow: auto; }
+  .proj-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 2px; margin: 0; padding: 0; list-style: none;
+  }
+  .proj-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    width: 100%; min-width: 0; padding: 6px 4px; border: 1px solid transparent;
+    border-radius: 3px; background: transparent; font: inherit; color: var(--ink);
+    text-align: center; cursor: pointer;
+  }
+  .proj-item img { flex: 0 0 auto; width: 32px; height: 32px; }
+  .proj-lbl { max-width: 100%; font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
+  .proj-item:hover, .proj-item:focus-visible,
+  .proj-item[aria-expanded="true"] { border-color: var(--accent); background: var(--tint); }
+  .proj-item[aria-expanded="true"] .proj-lbl { font-weight: 600; }
+  /* Explorer status bar at the bottom of the folder window */
+  .proj-status {
+    display: flex; gap: 3px; padding: 2px 3px; flex: 0 0 auto;
+    background: var(--panel); border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--dim);
+  }
+  .proj-st-cell {
+    padding: 1px 8px; border: 1px solid var(--line); border-radius: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .proj-st-cell:first-child { flex: 1 1 auto; }
+  .proj-st-cell a { color: inherit; }
+  /* AT-STATUSBAR-1: the IE/XP status bar cells that only the XP theme shows
+     (scroll-position cell, resize grip). Hidden by default so the other
+     themes keep exactly their previous look. */
+  .sb-pos, .sb-grip { display: none; }
+  /* Properties sheet: tab strip, fields, bottom button row */
+  .proj-tabs { display: flex; gap: 2px; padding: 8px 10px 0; flex: 0 0 auto; background: var(--panel); }
+  .proj-tab {
+    padding: 3px 14px; font-size: 11px; border: 1px solid var(--line); border-bottom: 0;
+    border-radius: 3px 3px 0 0; background: var(--tint); color: var(--dim);
+  }
+  .proj-tab.is-active { background: var(--panel); color: var(--ink); font-weight: 600; position: relative; top: 1px; }
+  .proj-detail-body { flex: 1 1 auto; padding: 10px 12px 12px; overflow: auto; }
+  .proj-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+  .proj-head img { flex: 0 0 auto; width: 32px; height: 32px; }
+  .proj-name { font-size: 13px; font-weight: 700; color: var(--head); overflow-wrap: anywhere; }
+  .proj-desc { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: var(--ink); }
+  .proj-fields {
+    margin: 0 0 12px; display: grid; grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px 10px; font-size: 11px;
+  }
+  .proj-f { display: contents; }
+  .proj-f dt { color: var(--dim); }
+  .proj-f dd { margin: 0; min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
+  .proj-f dd a { color: var(--accent); }
+  .proj-empty { color: var(--dim); font-style: italic; }
+  .proj-actions {
+    display: flex; justify-content: flex-end; gap: 6px; padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .proj-pbtn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 73px; min-height: 23px; padding: 2px 12px;
+    border: 1px solid var(--line); border-radius: 3px; background: var(--tint);
+    color: var(--ink); font: inherit; font-size: 11px; text-decoration: none; cursor: pointer;
+  }
+  .proj-pbtn:hover { border-color: var(--accent); }
+  /* Each description is published in both languages; the page already sets the
+     document language, so the pair switches with it. */
+  .proj-l[data-lang] { display: none; }
+  html[lang="en"] .proj-l[data-lang="en"], html[lang="fr"] .proj-l[data-lang="fr"] { display: inline; }
+  html[data-theme="xp"] .proj-win, html[data-theme="xp"] .proj-detail {
+    background: #ece9d8; border: 3px solid #0054e3; border-radius: 8px 8px 0 0;
+    box-shadow: 0 12px 30px rgba(10, 36, 106, .38);
+    font-family: Tahoma, Verdana, sans-serif;
+  }
+  /* Same Luna gradient as .bar of the main window, measured on index.html. */
+  html[data-theme="xp"] .proj-bar {
+    background: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #0066ff 88%, #003dd9 100%);
+    border-bottom: 1px solid #0a246a; border-radius: 5px 5px 0 0; color: #ffffff; padding: 3px 5px 3px 8px;
+    font: 700 12px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+  }
+  /* Caption close button: the XP red gradient, same recipe as the caption
+     buttons of the main window (.xp-controls). */
+  html[data-theme="xp"] .proj-btn {
+    width: 21px; height: 21px; min-width: 21px; min-height: 21px; padding: 0;
+    border: 1px solid #ffffff; border-radius: 3px; color: #ffffff;
+    font-size: 13px; line-height: 1; text-shadow: none;
+    background: radial-gradient(circle at 30% 25%, #ff9d8c 0%, #d9402b 60%, #a8200f 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 1px 1px rgba(0, 0, 0, .35);
+  }
+  html[data-theme="xp"] .proj-btn:hover {
+    border-color: #ffffff; filter: brightness(1.12);
+    background: radial-gradient(circle at 30% 25%, #ff9d8c 0%, #d9402b 60%, #a8200f 100%);
+  }
+  html[data-theme="xp"] .proj-body { background: #ffffff; padding: 8px; }
+  html[data-theme="xp"] .proj-grid {
+    padding: 6px; border: 1px solid #7f9db9;
+    box-shadow: inset 1px 1px 3px rgba(16, 24, 40, .12);
+  }
+  html[data-theme="xp"] .proj-status { background: #ece9d8; border-top: 1px solid #d4d0c8; color: #1b1b1b; }
+  html[data-theme="xp"] .proj-st-cell {
+    border: 1px solid; border-color: #aca899 #ffffff #ffffff #aca899; border-radius: 0;
+    background: #ece9d8; box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .08);
+  }
+  html[data-theme="xp"] .proj-st-cell a { color: #0a246a; }
+  /* AT-STATUSBAR-1: IE6/Explorer status bar, XP theme only. #ece9d8 face,
+     sunken (inset) cells, Tahoma 11px, 22px tall, and the classic diagonal
+     dotted resize grip in the bottom-right corner, drawn in pure CSS. Since
+     AT-RESIZE-1 the grip resizes its own window from the bottom right
+     corner, on desktop only, like the XP frame it copies. */
+  .xp-statusbar { display: none; }
+  html[data-theme="xp"] .xp-statusbar {
+    display: flex; align-items: stretch; gap: 3px; height: 22px; padding: 2px 3px; flex: 0 0 auto;
+    background: #ece9d8; border-top: 1px solid #d4d0c8;
+    font: 11px/1 Tahoma, Verdana, sans-serif; color: #1b1b1b;
+  }
+  html[data-theme="xp"] .xp-statusbar .sb-cell {
+    display: flex; align-items: center; min-width: 0; padding: 0 8px;
+    border: 1px solid; border-color: #aca899 #ffffff #ffffff #aca899;
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .08);
+    background: #ece9d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[data-theme="xp"] .sb-info { flex: 1 1 auto; }
+  html[data-theme="xp"] .sb-pos { display: flex; flex: 0 0 auto; min-width: 42px; justify-content: flex-end; }
+  html[data-theme="xp"] .sb-grip {
+    display: block; flex: 0 0 auto; width: 15px; margin: -2px -3px -2px 0;
+    background-image: repeating-linear-gradient(135deg, #8f8b78 0, #8f8b78 1px, transparent 1px, transparent 4px);
+    cursor: nwse-resize;
+  }
+  html[data-theme="xp"] .proj-status { height: 22px; }
+  html[data-theme="xp"] .proj-status .sb-pos {
+    display: flex; align-items: center; flex: 0 0 auto; min-width: 42px; justify-content: flex-end;
+  }
+  html[data-theme="xp"] .proj-status .sb-grip {
+    display: block; flex: 0 0 auto; width: 15px; margin: -2px -3px -2px 0;
+    background-image: repeating-linear-gradient(135deg, #8f8b78 0, #8f8b78 1px, transparent 1px, transparent 4px);
+    cursor: nwse-resize;
+  }
+  html[data-theme="xp"] .proj-tabs { background: #ece9d8; padding: 8px 10px 0; gap: 3px; }
+  html[data-theme="xp"] .proj-tab {
+    padding: 4px 14px; border: 1px solid #919b9c; border-bottom: 0; border-radius: 4px 4px 0 0;
+    background: #d4d0c8; color: #1b1b1b; font: 11px Tahoma, Verdana, sans-serif;
+    position: relative; top: 2px;
+  }
+  html[data-theme="xp"] .proj-tab.is-active {
+    background: #ffffff; color: #1b1b1b; font-weight: 700; top: 1px; padding-bottom: 5px;
+  }
+  html[data-theme="xp"] .proj-detail-body { background: #ffffff; }
+  html[data-theme="xp"] .proj-name { color: #0a246a; }
+  html[data-theme="xp"] .proj-desc { color: #1b1b1b; }
+  html[data-theme="xp"] .proj-f dt { color: #465770; }
+  html[data-theme="xp"] .proj-f dd { color: #1b1b1b; }
+  html[data-theme="xp"] .proj-f dd a { color: #0a246a; }
+  html[data-theme="xp"] .proj-empty { color: #8d8a7d; }
+  html[data-theme="xp"] .proj-actions { border-top: 1px solid #d4d0c8; }
+  /* Bottom buttons: the standard XP push button face. */
+  html[data-theme="xp"] .proj-pbtn {
+    min-width: 73px; min-height: 23px; padding: 2px 12px;
+    border: 1px solid #7f9db9; border-radius: 3px; color: #1b1b1b;
+    background: linear-gradient(#ffffff 0%, #f4f3ec 45%, #e2e1d7 55%, #d4d3c7 100%);
+    box-shadow: inset 0 1px 0 #ffffff; font: 11px Tahoma, Verdana, sans-serif; text-decoration: none;
+  }
+  html[data-theme="xp"] .proj-pbtn:hover {
+    border-color: #245edb; color: #1b1b1b;
+    background: linear-gradient(#ffffff 0%, #eef4fd 45%, #dbe7f8 55%, #c4d6ef 100%);
+  }
+  html[data-theme="xp"] .proj-item:hover, html[data-theme="xp"] .proj-item:focus-visible,
+  html[data-theme="xp"] .proj-item[aria-expanded="true"] {
+    background: #316ac5; border-color: #316ac5; color: #ffffff;
+  }
+  html[data-theme="xp"] .proj-item:hover .proj-lbl,
+  html[data-theme="xp"] .proj-item:focus-visible .proj-lbl,
+  html[data-theme="xp"] .proj-item[aria-expanded="true"] .proj-lbl { color: #ffffff; }
+
+/* ---- projects.html page, scoped to html[data-page="projects"] ----
+   Projets page: the Explorer folder listing, the body of the projects.html page.
+   The rules keep the values they had inline, only the scope prefix
+   is new, so the page renders as it did while index.html never sees
+   them. */
+html[data-page="projects"] *{ box-sizing: border-box; }
+  html[data-page="projects"]{
+  color-scheme: light;
+  --luna:#0054e3; --luna-dark:#0a246a; --face:#ece9d8; --ink:#000000; --dim:#465770;
+  --line:#7f9db9; --line-soft:#d6d2c2;
+  --font:Tahoma, Verdana, sans-serif;
+}
+  html[data-page="projects"] body{
+  margin:0; padding:18px 14px 24px; background:#3a6ea5; color:var(--ink);
+  font:400 12px/1.45 var(--font);
+  display:flex; justify-content:center; align-items:flex-start;
+}
+  html[data-page="projects"] .win{
+  width:100%; max-width:980px; background:var(--face);
+  border:3px solid var(--luna); border-radius:8px 8px 0 0;
+  box-shadow:0 10px 28px rgba(10,36,106,.34);
+  display:flex; flex-direction:column;
+}
+  /* Title bar measured on index.html .win .bar in the XP theme. The three chips
+   are decoration: this page is a document, not a window manager. */
+  html[data-page="projects"] .bar{
+  display:flex; align-items:center; gap:6px; padding:3px 0 3px 6px;
+  border-bottom:1px solid var(--luna-dark); border-radius:5px 5px 0 0;
+  background:linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #0066ff 88%, #003dd9 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+}
+  html[data-page="projects"] .bar-ico{ display:block; width:16px; height:16px; }
+  html[data-page="projects"] .bar-title{
+  flex:1 1 auto; min-width:0; margin-left:2px; overflow:hidden; white-space:nowrap;
+  text-overflow:ellipsis; color:#ffffff; font:700 12px var(--font); text-shadow:1px 1px 1px var(--luna-dark);
+}
+  html[data-page="projects"] .bar-btns{ display:flex; gap:2px; margin-left:auto; }
+  html[data-page="projects"] .bar-btn{ position:relative; width:32px; height:32px; display:flex; align-items:center; justify-content:center; }
+  html[data-page="projects"] .bar-btn::before{
+  content:""; width:18px; height:18px; border-radius:3px; border:1px solid #ffffff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 1px 1px rgba(0,0,0,.35);
+  background:radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
+}
+  html[data-page="projects"] .bar-btn::after{ content:""; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }
+  html[data-page="projects"] .b-min::after{ width:10px; height:3px; background:#ffffff; }
+  html[data-page="projects"] .b-max::after{ width:10px; height:9px; border:1.5px solid #ffffff; border-top-width:3px; }
+  html[data-page="projects"] .b-close::before{ background:radial-gradient(circle at 30% 25%, #ff9d8c 0%, #d9402b 60%, #a8200f 100%); }
+  html[data-page="projects"] .b-close::after{
+  width:10px; height:10px;
+  background:
+    linear-gradient(45deg, transparent 44%, #ffffff 44%, #ffffff 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #ffffff 44%, #ffffff 56%, transparent 56%);
+}
+  html[data-page="projects"] .frame{
+  margin:8px; padding:12px 14px 14px; background:#ffffff;
+  border:1px solid var(--line); box-shadow:inset 1px 1px 4px rgba(16,24,40,.10);
+}
+  html[data-page="projects"] .path{ margin:0 0 12px; padding:3px 6px; background:var(--face); border:1px solid var(--line-soft); font-size:11px; color:var(--dim); }
+  html[data-page="projects"] .path code{ font-family:"Courier New", monospace; color:var(--ink); }
+  html[data-page="projects"] h1{ margin:0 0 8px; font:700 15px var(--font); color:var(--luna-dark); }
+  html[data-page="projects"] .lead{ margin:0 0 14px; font-size:12px; color:var(--ink); }
+  html[data-page="projects"] .tiles{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+  gap:2px; margin:0 0 16px; padding:8px 6px; list-style:none;
+  background:var(--face); border:1px solid var(--line-soft);
+}
+  html[data-page="projects"] .tiles a{
+  display:flex; align-items:center; gap:7px; padding:4px 6px; min-height:40px;
+  color:var(--ink); text-decoration:none; border:1px solid transparent;
+}
+  html[data-page="projects"] .tiles img{ flex:0 0 auto; width:32px; height:32px; }
+  html[data-page="projects"] .tiles a:hover,
+  html[data-page="projects"] .tiles a:focus-visible{ background:#316ac5; color:#ffffff; border-color:#316ac5; }
+  html[data-page="projects"] .entries{ display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:10px; }
+  html[data-page="projects"] .entry{ border:1px solid var(--line-soft); background:#fbfaf6; padding:8px 10px 10px; }
+  html[data-page="projects"] .entry:target{ border-color:var(--luna); box-shadow:0 0 0 1px var(--luna); }
+  html[data-page="projects"] .entry-name{ display:flex; align-items:center; gap:8px; margin:0 0 6px; font:700 12px var(--font); color:var(--luna-dark); }
+  html[data-page="projects"] .entry-name img{ flex:0 0 auto; width:32px; height:32px; }
+  html[data-page="projects"] .entry-desc{ margin:0 0 8px; font-size:12px; }
+  html[data-page="projects"] .entry-fields{ margin:0; display:grid; grid-template-columns:auto minmax(0,1fr); gap:2px 8px; font-size:11.5px; }
+  html[data-page="projects"] .entry-fields .f{ display:contents; }
+  html[data-page="projects"] .entry-fields dt{ color:var(--dim); }
+  html[data-page="projects"] .entry-fields dd{ margin:0; min-width:0; overflow-wrap:anywhere; }
+  html[data-page="projects"] .entry-fields a{ color:#0a246a; }
+  html[data-page="projects"] .empty{ color:#8d8a7d; font-style:italic; }
+  html[data-page="projects"] .note{ margin:14px 0 0; padding:6px 8px; background:#ffffe1; border:1px solid #d6d2c2; font-size:11.5px; }
+  html[data-page="projects"] .status{
+  display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 0; padding:3px 8px;
+  background:var(--face); border-top:1px solid var(--line-soft); font-size:11px; color:var(--dim);
+}
+  html[data-page="projects"] .status a{ color:#0a246a; }
+  html[data-page="projects"] :focus-visible{ outline:1px dotted var(--luna-dark); outline-offset:1px; }
+  /* Mandriva KDE 3.5 (data-theme="kde3"): the official Mandriva wallpaper on
+   the desktop and a Plastik window, as on the Mandriva Linux KDE 3.5.0
+   capture supplied 2026-12-05 ~22:10. Wallpaper: img/mandriva-wallpaper.png,
+   sourced in img/MANIFEST.md; the flat Mandriva blue #004e9c only shows
+   while it loads. Everything else is CSS. No task bar, no start menu. */
+  html[data-page="projects"][data-theme="kde3"] body{
+  background-color:#004e9c;
+  background-image:url("../img/mandriva-wallpaper.png");
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-attachment:fixed;
+  font-family:"DejaVu Sans", Verdana, Tahoma, sans-serif;
+}
+  html[data-page="projects"][data-theme="kde3"] .win{
+  background:#e2e2e2; border:1px solid #3c3c3c;
+  border-left:3px solid #5ba2cc; border-right:3px solid #5ba2cc;
+  border-radius:8px 8px 0 0; box-shadow:0 8px 24px rgba(0,0,0,.34);
+}
+  html[data-page="projects"][data-theme="kde3"] .bar{
+  background:linear-gradient(180deg, #67afd2 0%, #63abd0 30%, #5fa6ce 100%);
+  border-bottom:1px solid #3c3c3c; border-radius:7px 7px 0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+  html[data-page="projects"][data-theme="kde3"] .bar-title{
+  color:#ffffff; text-shadow:1px 1px 0 rgba(0,0,0,.5);
+  font-family:"DejaVu Sans", Verdana, sans-serif;
+}
+  /* AT-KDE3-3: this file is a document, but its title bar is chrome: in kde3 it
+   is the Konqueror file manager window that hosts it, so the title bar shows
+   the kfm icon of kdebase 3.5.9 instead of the XP folder, and names the
+   application after the document name, as Konqueror does. The bar is already
+   out of the accessibility tree, so the suffix stays pure decoration. */
+  html[data-page="projects"][data-theme="kde3"] .bar-ico{ content:url("../img/kde3/hi16-app-kfm.png"); }
+  html[data-page="projects"][data-theme="kde3"] .bar-title::after{ content:" - Konqueror"; }
+  html[data-page="projects"][data-theme="kde3"] .bar-btn::before{
+  width:14px; height:14px; border-radius:50%; border:1px solid #3c6a94;
+  background:linear-gradient(180deg, #5f9fd0 0%, #4f92c4 60%, #4788bb 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 1px 1px rgba(0,0,0,.35);
+}
+  html[data-page="projects"][data-theme="kde3"] .b-close::before{
+  background:linear-gradient(180deg, #d98a7a 0%, #c05a48 60%, #a8402f 100%);
+}
+  html[data-page="projects"][data-theme="kde3"] .frame{ background:#fefefc; border-color:#a8a8a8; }
+  html[data-page="projects"][data-theme="kde3"] .path{ background:#e2e2e2; border-color:#b4b4b4; }
+  html[data-page="projects"][data-theme="kde3"] h1{ color:#000000; font-family:"DejaVu Sans", Verdana, sans-serif; }
+  html[data-page="projects"][data-theme="kde3"] .tiles{ background:#e9e9e9; border-color:#b4b4b4; }
+  html[data-page="projects"][data-theme="kde3"] .tiles a:hover,
+  html[data-page="projects"][data-theme="kde3"] .tiles a:focus-visible{
+  background:#21449c; border-color:#21449c; color:#ffffff;
+}
+  html[data-page="projects"][data-theme="kde3"] .entry{ background:#fefefc; border-color:#b4b4b4; }
+  html[data-page="projects"][data-theme="kde3"] .entry:target{ border-color:#21449c; box-shadow:0 0 0 1px #21449c; }
+  html[data-page="projects"][data-theme="kde3"] .entry-name{ color:#000000; }
+  html[data-page="projects"][data-theme="kde3"] .entry-fields a,
+  html[data-page="projects"][data-theme="kde3"] .status a{ color:#0000ee; }
+  html[data-page="projects"][data-theme="kde3"] .note{ background:#f2f2f2; border-color:#b4b4b4; }
+  html[data-page="projects"][data-theme="kde3"] .status{ background:#e2e2e2; border-color:#b4b4b4; }
+  html[data-page="projects"][data-theme="kde3"] :focus-visible{ outline:1px dotted #000000; outline-offset:1px; }
+  /* XP dark, in the manner of Royale Noir, so the stored preference is
+   honoured here too: black title bar from #000000 to #434343 through
+   #2c2c30, dark frame, document on #1f1f23 with #e6e6e6 text, links
+   #8ab4f8, the #316ac5 selection blue, and the Vortec wallpaper of the
+   desktop behind the window. */
+  html[data-page="projects"][data-theme="xp-dark"] body{
+  background-color:#0b1a4a;
+  background-image:url("../img/xp/vortec-space.jpg");
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-attachment:fixed;
+  color:#e6e6e6;
+}
+  html[data-page="projects"][data-theme="xp-dark"] .win{
+  background:#1f1f23; border:3px solid #2c2c30; border-radius:8px 8px 0 0;
+  box-shadow:0 10px 28px rgba(0,0,0,.7);
+}
+  html[data-page="projects"][data-theme="xp-dark"] .bar{
+  background:linear-gradient(180deg, #000000 0%, #2c2c30 45%, #434343 88%, #2c2c30 100%);
+  border-bottom:1px solid #000000; border-radius:5px 5px 0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+  html[data-page="projects"][data-theme="xp-dark"] .bar-title{ color:#ffffff; text-shadow:1px 1px 1px #000000; }
+  html[data-page="projects"][data-theme="xp-dark"] .bar-btn::before{
+  border-color:#8a8a96;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 1px 1px rgba(0,0,0,.7);
+  background:radial-gradient(circle at 30% 25%, #6e6e7a 0%, #3a3a44 60%, #1b1b20 100%);
+}
+  html[data-page="projects"][data-theme="xp-dark"] .b-close::before{
+  border-color:#c89a92;
+  background:radial-gradient(circle at 30% 25%, #b5584a 0%, #8a2b1c 60%, #4a1208 100%);
+}
+  html[data-page="projects"][data-theme="xp-dark"] .frame{
+  background:#1f1f23; border-color:#45454d; box-shadow:inset 1px 1px 4px rgba(0,0,0,.6);
+}
+  html[data-page="projects"][data-theme="xp-dark"] .path{ background:#2c2c30; border-color:#45454d; color:#b4b4bd; }
+  html[data-page="projects"][data-theme="xp-dark"] .path code{ color:#e6e6e6; }
+  html[data-page="projects"][data-theme="xp-dark"] h1{ color:#ffffff; }
+  html[data-page="projects"][data-theme="xp-dark"] .lead{ color:#e6e6e6; }
+  html[data-page="projects"][data-theme="xp-dark"] .tiles{ background:#26262b; border-color:#45454d; }
+  html[data-page="projects"][data-theme="xp-dark"] .tiles a{ color:#e6e6e6; }
+  html[data-page="projects"][data-theme="xp-dark"] .tiles a:hover,
+  html[data-page="projects"][data-theme="xp-dark"] .tiles a:focus-visible{
+  background:#316ac5; border-color:#316ac5; color:#ffffff;
+}
+  html[data-page="projects"][data-theme="xp-dark"] .entry{ background:#26262b; border-color:#45454d; }
+  html[data-page="projects"][data-theme="xp-dark"] .entry:target{ border-color:#8ab4f8; box-shadow:0 0 0 1px #8ab4f8; }
+  html[data-page="projects"][data-theme="xp-dark"] .entry-name{ color:#ffffff; }
+  html[data-page="projects"][data-theme="xp-dark"] .entry-fields dt{ color:#b4b4bd; }
+  html[data-page="projects"][data-theme="xp-dark"] .entry-fields dd{ color:#e6e6e6; }
+  html[data-page="projects"][data-theme="xp-dark"] .entry-fields a{ color:#8ab4f8; }
+  html[data-page="projects"][data-theme="xp-dark"] .empty{ color:#8f8f99; }
+  html[data-page="projects"][data-theme="xp-dark"] .note{ background:#26262b; border-color:#45454d; color:#e6e6e6; }
+  html[data-page="projects"][data-theme="xp-dark"] .status{ background:#2c2c30; border-color:#45454d; color:#b4b4bd; }
+  html[data-page="projects"][data-theme="xp-dark"] .status a{ color:#8ab4f8; }
+  html[data-page="projects"][data-theme="xp-dark"] :focus-visible{ outline:1px dotted #ffffff; outline-offset:1px; }
+  @media (max-width:640px) {html[data-page="projects"] body{ padding:10px 8px 14px; }
+  html[data-page="projects"] .frame{ margin:6px; padding:10px; }
+  html[data-page="projects"] .entries{ grid-template-columns:1fr; }}

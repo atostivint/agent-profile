@@ -976,6 +976,139 @@
   .win .body { padding: 30px 34px 34px; counter-reset: work; }
   .win .body > :first-child { margin-top: 0; }
 
+  /* AT-SCROLL-1: above 600px the window fills the viewport height and its
+     visible language panel is the scroll host, so the desktop page never
+     scrolls and the scrollbar sits on the window edge like a document
+     window. Under 600px the window keeps its natural height and the page
+     scrolls, so the mobile layout is untouched. */
+  @media (min-width: 601px) {
+    .win { display: flex; flex-direction: column; height: calc(100vh - 66px); max-height: calc(100vh - 66px); }
+    .win.is-maximized { height: calc(100vh - 20px); max-height: calc(100vh - 20px); }
+    .win > .bar, .win > .xp-toolbar, .win > .xp-address, .win > .ie-infobar,
+    .win > .xp-statusbar { flex: 0 0 auto; }
+    .win .lang {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+      overscroll-behavior: contain;
+    }
+    /* base theme: a thin neutral gutter, replaced per theme below */
+    .win .lang::-webkit-scrollbar { width: 15px; height: 15px; }
+    .win .lang::-webkit-scrollbar-track { background: var(--chrome); box-shadow: inset 1px 0 0 var(--line); }
+    .win .lang::-webkit-scrollbar-thumb { background: var(--line); border-radius: 7px; }
+    .win .lang::-webkit-scrollbar-thumb:hover { background: var(--mark); }
+    .win .lang::-webkit-scrollbar-corner { background: var(--chrome); }
+
+    /* XP Luna: 17px beige gutter, sunken track, bevelled slider with the
+       three grip lines at its centre, arrow buttons in the same face. */
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar { width: 17px; height: 17px; }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-track {
+      background: #f1efe2; box-shadow: inset 1px 0 0 #d4d0c8;
+    }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-thumb {
+      background-color: #ece9d8;
+      background-image:
+        repeating-linear-gradient(180deg, #7f7c6d 0 1px, transparent 1px 4px),
+        linear-gradient(90deg, #ffffff 0%, #f1efe2 30%, #dcd8c8 70%, #b7b2a0 100%);
+      background-size: 7px 9px, 100% 100%;
+      background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+      border: 1px solid #c3bead; border-radius: 2px;
+      box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #a9a494;
+    }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-button:single-button {
+      display: block; width: 17px; height: 17px; background-color: #ece9d8;
+      background-image: linear-gradient(90deg, #ffffff 0%, #f1efe2 35%, #dcd8c8 75%, #b7b2a0 100%);
+      background-position: 0 0; background-repeat: no-repeat;
+      box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #a9a494;
+    }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-button:single-button:vertical:decrement {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M3.5 0 7 4H0z' fill='%231b1b1b'/%3E%3C/svg%3E"), linear-gradient(90deg, #ffffff 0%, #f1efe2 35%, #dcd8c8 75%, #b7b2a0 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-button:single-button:vertical:increment {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7L3.5 4z' fill='%231b1b1b'/%3E%3C/svg%3E"), linear-gradient(90deg, #ffffff 0%, #f1efe2 35%, #dcd8c8 75%, #b7b2a0 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-corner { background: #ece9d8; }
+
+    /* XP dark: the same geometry in the dark chrome (#26262b track, steel
+       slider with a light hairline, pale arrows). */
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar { width: 17px; height: 17px; }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-track {
+      background: #26262b; box-shadow: inset 1px 0 0 #000000;
+    }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-thumb {
+      background-color: #3a3a42;
+      background-image:
+        repeating-linear-gradient(180deg, #a9a9b4 0 1px, transparent 1px 4px),
+        linear-gradient(90deg, #7a7a86 0%, #56565f 45%, #33333a 100%);
+      background-size: 7px 9px, 100% 100%;
+      background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+      border: 1px solid #8a8a96; border-radius: 2px;
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .18), inset -1px -1px 0 #000000;
+    }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-button:single-button {
+      display: block; width: 17px; height: 17px; background-color: #3a3a42;
+      background-image: linear-gradient(90deg, #6e6e7a 0%, #4a4a54 45%, #26262b 100%);
+      background-position: 0 0; background-repeat: no-repeat;
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .18), inset -1px -1px 0 #000000;
+    }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-button:single-button:vertical:decrement {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M3.5 0 7 4H0z' fill='%23dcdce2'/%3E%3C/svg%3E"), linear-gradient(90deg, #6e6e7a 0%, #4a4a54 45%, #26262b 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-button:single-button:vertical:increment {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7L3.5 4z' fill='%23dcdce2'/%3E%3C/svg%3E"), linear-gradient(90deg, #6e6e7a 0%, #4a4a54 45%, #26262b 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-corner { background: #26262b; }
+
+    /* KDE 3.5 Plastik: 16px grey gutter, flat bevelled slider, no grip. */
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar { width: 16px; height: 16px; }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-track {
+      background: #e2e2e2; box-shadow: inset 1px 0 0 #b4b4b4;
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #fefefe 0%, #e6e6e6 45%, #c9c9c9 100%);
+      border: 1px solid #9a9a9a; border-radius: 0;
+      box-shadow: inset 1px 1px 0 #ffffff;
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(90deg, #ffffff 0%, #ededed 45%, #d5d5d5 100%);
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-button:single-button {
+      display: block; width: 16px; height: 16px; background-color: #e2e2e2;
+      background-image: linear-gradient(90deg, #fefefe 0%, #e6e6e6 45%, #c9c9c9 100%);
+      background-position: 0 0; background-repeat: no-repeat;
+      box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #b4b4b4;
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-button:single-button:vertical:decrement {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M3.5 0 7 4H0z' fill='%233a3a3a'/%3E%3C/svg%3E"), linear-gradient(90deg, #fefefe 0%, #e6e6e6 45%, #c9c9c9 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-button:single-button:vertical:increment {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7L3.5 4z' fill='%233a3a3a'/%3E%3C/svg%3E"), linear-gradient(90deg, #fefefe 0%, #e6e6e6 45%, #c9c9c9 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-corner { background: #e2e2e2; }
+
+    /* Firefox has no ::-webkit-scrollbar: it gets the standard properties at
+       the theme colours instead. Chromium ignores them, so the pseudo rules
+       above stay in charge there. */
+    @supports not selector(::-webkit-scrollbar) {
+      .win .lang { scrollbar-width: thin; scrollbar-color: var(--line) var(--chrome); }
+      html[data-theme="xp"] .win .lang { scrollbar-color: #cdcac1 #f1efe2; }
+      html[data-theme="xp-dark"] .win .lang { scrollbar-color: #56565f #26262b; }
+      html[data-theme="kde3"] .win .lang { scrollbar-color: #c9c9c9 #e2e2e2; }
+    }
+  }
+
   /* ---- document -------------------------------------------------------- */
   h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 .5rem; color: var(--head); letter-spacing: -.015em; }
   h1::before { content: "\276F whois "; color: var(--prompt); font-weight: 400; }
@@ -4483,9 +4616,10 @@ handshake_agent=machine-signal
 <script>
 (() => {
   /* AT-STATUSBAR-1: every status bar scroll cell (data-sb-pos) shows the
-     scroll position of its window: the page for the main window (no
-     data-sb-target), the window body for the in-page dialogs, the embedded
-     document for the Properties panel. Updated on scroll and resize. */
+     scroll position of its window: the visible language panel above 600px
+     and the page under it for the main window (no data-sb-target), the
+     window body for the in-page dialogs, the embedded document for the
+     Properties panel. Updated on scroll and resize. */
   const cells = [...document.querySelectorAll('[data-sb-pos]')];
   const targetOf = cell => {
     const sel = cell.getAttribute('data-sb-target');
@@ -4500,6 +4634,14 @@ handshake_agent=machine-signal
     if (target.tagName === 'IFRAME') return target.contentWindow || null;
     return target;
   };
+  /* AT-SCROLL-1: above 600px the main window scrolls its own visible
+     language panel, under 600px the page scrolls. Resolved on every read so
+     a language switch moves the cell to the panel now on screen. */
+  const mainPanel = () => {
+    const panel = document.querySelector('.win .lang:not([hidden])');
+    if (!panel) return null;
+    return panel.scrollHeight - panel.clientHeight > 1 ? panel : null;
+  };
   const pctOf = cell => {
     const target = targetOf(cell);
     if (target && target.tagName === 'IFRAME') {
@@ -4511,6 +4653,11 @@ handshake_agent=machine-signal
     if (target) {
       const max = target.scrollHeight - target.clientHeight;
       return max > 0 ? Math.round(target.scrollTop / max * 100) : 0;
+    }
+    const panel = mainPanel();
+    if (panel) {
+      const panelMax = panel.scrollHeight - panel.clientHeight;
+      return panelMax > 0 ? Math.round(panel.scrollTop / panelMax * 100) : 0;
     }
     const el = document.documentElement;
     const max = el.scrollHeight - window.innerHeight;
@@ -4524,7 +4671,9 @@ handshake_agent=machine-signal
     const host = hostOf(cell);
     if (host && host !== cell._sbHost && host.addEventListener) {
       cell._sbHost = host;
-      host.addEventListener('scroll', cell._sbFn, { passive: true });
+      /* capture: the main window scrolls an inner panel, and scroll does not
+         bubble, but it still reaches window on the way down */
+      host.addEventListener('scroll', cell._sbFn, { passive: true, capture: true });
     }
     update(cell);
   };

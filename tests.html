@@ -29,9 +29,13 @@
 <script src="tests/harness.js"></script>
 <script src="tests/suite-core.js"></script>
 <script src="tests/suite-chrome.js"></script>
-<script src="tests/suite-desktop.js"></script>
+<!-- The projects file exports its checks instead of pushing an entry, because
+     the harness runs ten named tests: the desktop entry calls it, so it is
+     loaded first. The geometry suite closes the list. -->
 <script src="tests/suite-projects.js"></script>
+<script src="tests/suite-desktop.js"></script>
 <script src="tests/suite-site.js"></script>
+<script src="tests/suite-geo.js"></script>
 <script>
 /* Every suite is a classic script and has pushed its entries by now, so this
    call is the only start signal the harness gets. */

@@ -1,7 +1,10 @@
 /* Desktop suite: the shortcut strip, the main window and the pixel geometry
-   at 1000 and 1370 px. */
+   at 1000 and 1370 px. The entry also runs the project window checks that
+   tests/suite-projects.js exports, so the shell keeps one named test in the
+   harness while the coverage of the Explorer and Properties windows stays
+   whole, and the new geometry suite can take the freed slot. */
 window.__TESTS.push(
-    ['layout_and_window', async () => {
+    ['desktop_and_projects', async () => {
       await setTheme('xp');
       const sidebar = [], center = [], minosSizes = [];
       for (const width of [1000, 1370]) {
@@ -407,7 +410,7 @@ window.__TESTS.push(
                  minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
                  sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack && rzOk &&
                  scrollXpOk && kdeScrollOk && xdScrollOk && minOk && zOk;
-      return { ok, detail: 'sidebarGone=' + sidebar.join(',') + ', centerDelta=' + center.join(',') +
+      const shell = { ok, detail: 'sidebarGone=' + sidebar.join(',') + ', centerDelta=' + center.join(',') +
                           ', minos=' + minosSizes.join(',') +
                           ', max=' + maxed + ', restore=' + restored +
                           ', statusbar=' + sbXpOk + ' (info=' + sbInfo + ', h=' + sbHeight +
@@ -427,5 +430,8 @@ window.__TESTS.push(
                           ', zindex=' + zOk + ' (desk=' + zDesk + ', icon=' + zIconZ +
                           ', trash=' + zTrash + ', win=' + zWin + '/' + zWinPos +
                           ', paintsOverTrash=' + zOver + ')' };
+      const projects = await window.__PROJECTS_CHECKS();
+      return { ok: shell.ok && projects.ok,
+               detail: shell.detail + ', projects=' + projects.detail };
     }],
 );

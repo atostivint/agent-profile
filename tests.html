@@ -324,6 +324,146 @@
     return { ok: hero && rail && mdlink, hero, rail, mdlink };
   };
 
+  /* AT-WEBMCP-1: the page publishes three read only WebMCP tools when the
+     browser provides document.modelContext.registerTool, and stays inert
+     everywhere else. The harness cannot install an API before the page's own
+     script runs, so it re-runs that same inline script - found in the DOM by
+     the two identifiers it is the only one to use - against a stand-in
+     modelContext, then removes the stand-in. Nothing inside the page is
+     stubbed, and every value the tools return is compared with the node it was
+     read from, so a tool cannot drift away from what the page displays. */
+  const webmcpChecks = async () => {
+    const doc = d();
+    const source = [...doc.querySelectorAll('script')]
+      .map(el => el.textContent || '')
+      .filter(src => src.indexOf('document.modelContext') >= 0 &&
+                     src.indexOf('context.registerTool') >= 0)[0];
+    if (!source) return { ok: false, detail: 'no modelContext script in the page' };
+    const run = () => new (w().Function)(source)();
+    const shadow = value => {
+      try {
+        w().Object.defineProperty(doc, 'modelContext', { value, configurable: true, writable: true });
+        return true;
+      } catch (e) { return false; }
+    };
+    const unshadow = () => { try { delete doc.modelContext; } catch (e) {} };
+    const calls = [];
+    const mock = { registerTool: tool => { calls.push(tool); return w().Promise.resolve(); } };
+    const state = () => {
+      const contact = doc.getElementById('contact');
+      const projects = doc.getElementById('proj-detail');
+      const contactLen = contact && contact.closest('section') ? contact.closest('section').innerHTML.length : 0;
+      return contactLen + ':' + (projects ? projects.innerHTML.length : 0);
+    };
+    let names = [];
+    let inert = false;
+    let shape = false;
+    let profileOk = false;
+    let projectsOk = false;
+    let contactOk = false;
+    let readOnly = false;
+    let detail = '';
+    try {
+      /* 1. No modelContext at all, then one without registerTool: the script
+         has to register nothing and throw nothing. */
+      const absent = shadow(undefined);
+      run();
+      const afterAbsent = calls.length;
+      const partial = shadow({});
+      run();
+      inert = absent && partial && afterAbsent === 0 && calls.length === 0;
+
+      /* 2. A modelContext that does have registerTool receives exactly three
+         tools, each one read only, with no input. */
+      shadow(mock);
+      const before = state();
+      run();
+      names = calls.map(tool => tool && tool.name);
+      const byName = {};
+      calls.forEach(tool => { if (tool && tool.name) byName[tool.name] = tool; });
+      const three = names.length === 3 && names.join(',') === 'getProfile,listProjects,getContact';
+      shape = three && calls.every(tool => typeof tool.execute === 'function' &&
+        tool.annotations && tool.annotations.readOnlyHint === true && tool.readOnlyHint === undefined &&
+        tool.inputSchema && tool.inputSchema.type === 'object' &&
+        !!tool.inputSchema.properties && Object.keys(tool.inputSchema.properties).length === 0 &&
+        typeof tool.description === 'string' && tool.description.length > 40);
+
+      const ld = doc.querySelector('script[type="application/ld+json"]');
+      let person = null;
+      try {
+        const graph = JSON.parse(ld.textContent);
+        person = (graph['@graph'] || []).filter(n => n && n['@type'] === 'Person')[0] || null;
+      } catch (e) { person = null; }
+      /* #contact is the heading; the links live in the section it titles. */
+      const contactBlock = doc.getElementById('contact').closest('section');
+      const contactLinks = [...contactBlock.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
+      const cards = [...doc.querySelectorAll('#proj-detail .proj-card')];
+      const cardNames = cards.map(card => ((card.querySelector('.proj-name') || {}).textContent || '').trim());
+      const published = (card, label) => {
+        const field = [...card.querySelectorAll('.proj-f')].filter(f => {
+          const dt = f.querySelector('dt');
+          return !!dt && dt.getAttribute('data-en') === label;
+        })[0];
+        const value = field && field.querySelector('dd');
+        return value && !value.classList.contains('proj-empty') ? value.textContent.trim() : undefined;
+      };
+
+      const profile = three ? byName.getProfile.execute() : null;
+      profileOk = !!profile && !!person && profile.readOnly === true &&
+        profile.name === person.name && profile.role === person.jobTitle &&
+        profile.basedIn === person.address.addressLocality &&
+        profile.links.home === person.url &&
+        /^https:\/\/alexandre\.tostivint\.bzh\/index\.md$/.test(profile.links.indexMd || '') &&
+        profile.locations.join(',') === 'Rennes,Paris,remote-EU' &&
+        profile.primaryCloud === 'AWS' &&
+        profile.secondaryClouds.join(',') === 'Azure,GCP' &&
+        profile.languages.join(',') === 'fr,en' &&
+        (person.knowsLanguage || []).join(',') === 'fr,en' &&
+        profile.availability === 'on request' &&
+        /Never state a rate/.test(profile.availabilityNote || '');
+
+      const projects = three ? byName.listProjects.execute() : null;
+      const marketCards = cards.filter(card => [...card.querySelectorAll('.proj-actions a[href]')]
+        .some(a => a.host !== 'github.com')).length;
+      projectsOk = Array.isArray(projects) && projects.length === 9 &&
+        projects.map(item => item.name).join('|') === cardNames.join('|') &&
+        projects.every(item => !!item.description && /^https:\/\/github\.com\/atostivint\//.test(item.github || '')) &&
+        projects.filter(item => item.marketplace).length === 4 &&
+        projects.filter(item => item.marketplace).length === marketCards &&
+        projects.filter(item => item.marketplace)
+          .every(item => /^https:\/\/hermes-agent\.nousresearch\.com\/marketplace\//.test(item.marketplace)) &&
+        projects.every((item, i) => item.stack === published(cards[i], 'Language / stack') &&
+                                    item.maintained === published(cards[i], 'Maintained') &&
+                                    item.lastUpdated === published(cards[i], 'Last update'));
+
+      const contact = three ? byName.getContact.execute() : null;
+      contactOk = !!contact &&
+        contact.email === 'alexandre@tostivint.bzh' &&
+        contactLinks.indexOf('mailto:' + contact.email) >= 0 &&
+        contact.linkedin === 'https://www.linkedin.com/in/alexandretostivint/' &&
+        contact.github === 'https://github.com/atostivint' &&
+        contact.blog === 'https://hashnode.com/@atostivint' &&
+        contact.cv === 'https://cv.alexandre.tostivint.bzh/resume.pdf' &&
+        contactLinks.indexOf(contact.linkedin) >= 0 && contactLinks.indexOf(contact.github) >= 0 &&
+        contactLinks.indexOf(contact.blog) >= 0 && contactLinks.indexOf(contact.cv) >= 0 &&
+        contact.readOnly === true && contact.requiresHumanAction === true &&
+        /Do not send email/.test(contact.note || '');
+
+      /* Read only means read only: a second call returns the same data and the
+         Contact section and the Projets window are untouched. */
+      const again = three ? JSON.stringify([byName.listProjects.execute(), byName.getContact.execute()]) : '';
+      const once = three ? JSON.stringify([projects, contact]) : 'x';
+      readOnly = three && again === once && state() === before;
+
+      detail = 'inert=' + inert + ', tools=' + names.join(',') + ', shape=' + shape +
+               ', profile=' + profileOk + ', projects=' + projectsOk + ', contact=' + contactOk +
+               ', readOnly=' + readOnly;
+      return { ok: inert && shape && profileOk && projectsOk && contactOk && readOnly, detail };
+    } finally {
+      unshadow();
+    }
+  };
+
   function watch(win) {
     win.onerror = (msg) => errors.push(String(msg));
     if (win.console) win.console.error = (...args) => errors.push(args.map(String).join(' '));
@@ -467,6 +607,7 @@
       await load('index.html');
       const kdePagesOk = kdePages.every(x => x.endsWith(':kde3'));
       const metadata = await metadataChecks();
+      const webmcp = await webmcpChecks();
       /* AT-MINIMIZE-1 brings [data-window="min"] back on purpose, so it left
          this removal list; [data-window="close"] stays removed. */
       const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="close"]', '.rail .lang-switch'];
@@ -850,7 +991,7 @@
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controlsOk && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
                  macMenuIconsHidden && xpMenuIconsShown &&
-                 flagsOk && openwithReady && propertiesMac && deskOk && barOk && metadata.ok;
+                 flagsOk && openwithReady && propertiesMac && deskOk && barOk && metadata.ok && webmcp.ok;
       return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
                           noPrefOptions.join(',') + '/' + noPrefCheckedOk + ', wallpaper=' + wallpaperOk +
                           ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', highcontrastKept=' + hcKept +
@@ -880,7 +1021,8 @@
                            ', infobar=' + barOk + ' (' + [barXpOk, barHcOk, barKdeOk].join('/') + '/' +
                            [barXp ? barXp.bg : 'none', barXp ? barXp.font : '', barXp ? barXp.size : '',
                             barXp ? barXp.href : '', barServed].join(' ') + ')' +
-                           ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' };
+                           ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' +
+                           ', webmcp=' + webmcp.ok + ' [' + webmcp.detail + ']' };
     }],
 
     ['toolbar_navigation', async () => {

@@ -167,3 +167,52 @@ aucune retouche, aucun dessin).
   `cr32-action-mail_generic.png`. Les themes XP et XP dark gardent les trois PNG
   ci-dessus. Assertions `tests.html` (`layout_and_window`, `chrome_and_removals`,
   `projects_cards`) : src, HTTP 200 et swap CSS verifies.
+
+## img/xmas/ (icones de Noel, theme "Noel", data-theme="xmas", AT-THEME-XMAS-2)
+
+Huit SVG Twemoji 14.0.2, copies binaires exactes (aucune retouche, aucun
+redimensionnement, aucune conversion, aucun dessin) des graphiques publics du
+projet Twemoji, version epinglee `v14.0.2` pour que l'URL et le SHA-256 restent
+reproductibles. Ils remplacent, en theme Noel uniquement, les bitmaps XP des
+raccourcis du bureau, par la meme technique `content` que les icones Crystal du
+theme Mandriva KDE 3.5 (voir `css/theme-kde3.css`). Le libelle de chaque
+raccourci ne change pas : le bureau dit toujours ce que l'icone ouvre.
+
+URL de base des huit fichiers :
+<https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/svg/>
+
+| fichier local | octets | SHA-256 | code source Twemoji | raccourci |
+| --- | --- | --- | --- | --- |
+| `twemoji-1f384-tree.svg` | 2 576 | `70f3677bc5e73d869cd121b1acfd958ea3e77de5b3c62fc0d31fe3a99c8ddeff` | `1f384.svg` sapin de Noel | `#desk-projets` (Projets) |
+| `twemoji-2b50-star.svg` | 554 | `2bf5907894a70b877089c24817fcc65db655cfed28840aa16c8f3810cd412620` | `2b50.svg` etoile | `#desk-props` (Proprietes du projet) |
+| `twemoji-1f381-gift.svg` | 656 | `05a6562177e8e5f89852e08f7bbd6b62597b35d70c92238fcab4d6674ec76048` | `1f381.svg` cadeau emballe | `#desk-repo` (agent-profile) |
+| `twemoji-1f385-santa.svg` | 1 433 | `ed180bd3bcb03bf405e15037f26b31b114dd5e50f48bc756c2b270cb851a1788` | `1f385.svg` pere Noel | `#desk-cv` (CV PDF) |
+| `twemoji-1f98c-reindeer.svg` | 2 220 | `eddcd2e43a46c652103e0df0fcb57a9be561e7c8cc5c7468ff643fe0ad397f75` | `1f98c.svg` renne | `#desk-linkedin` (LinkedIn) |
+| `twemoji-1f514-bell.svg` | 314 | `5f70fb8150f0a1f184b40f86d012db040d229056b9b0d8c681f08987cb124e5f` | `1f514.svg` cloche | `#desk-mail` (Email) |
+| `twemoji-1f56f-candle.svg` | 935 | `64ee251227c0023a7b0ebcbc9b12378f2953648a17139b8dd0286f2d7753f31b` | `1f56f.svg` bougie | `#desk-blog` (Blog) |
+| `twemoji-26c4-snowman.svg` | 1 833 | `e23687915ffe9e0717049ee1c492faaf48d043f38c804edb5593e094dddea16b` | `26c4.svg` bonhomme de neige | `#desk-trash` (Corbeille) |
+
+- Role : `css/desktop-icons.css`, bloc `html[data-theme="xmas"]`, une regle
+  `content: url("../img/xmas/...")` par raccourci. Les deux themes XP et KDE 3.5
+  ne changent pas, et la bascule de langue non plus : le drapeau de `#desk-lang`
+  garde son bitmap de langue, puisque l'icone annonce la langue vers laquelle le
+  clic mene.
+- Les huit fichiers sont servis en HTTP 200 depuis ce depot (fetch direct sur les
+  huit chemins releve le 2026-12-06). La suite `tests.html` de cette vague ne
+  couvre pas encore ces fichiers : elle verifie le src des bitmaps XP, que le
+  basculement CSS ne change pas, et la geometrie 32 px de l'image, que la regle
+  `content` conserve.
+- Verification des sources : les huit URL `.../v14.0.2/assets/svg/<code>.svg`
+  repondent HTTP 200 (releve du 2026-12-06), et les SHA-256 ci-dessus sont ceux
+  des fichiers du depot, calcules sur les octets servis.
+- Licence : `img/xmas/LICENSE-twemoji-graphics.txt` (18 524 octets, SHA-256
+  `8ae9438818c26e4873b91d8c6ad620526c011e27e125677f13031eda903f007c`), copie
+  exacte de <https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/LICENSE-GRAPHICS>.
+  Comme `img/kde3/LICENSE.crystalsvg`, ce SHA-256 est celui du contenu versionne
+  (fins de ligne LF dans l'index ; un checkout Windows avec core.autocrlf=true
+  les rend CRLF dans l'arbre de travail, ce qui change le SHA du fichier sur
+  disque sans changer celui du blob).
+  Graphiques Twemoji sous CC BY 4.0 (attribution : Twitter, Inc et autres
+  contributeurs, <https://github.com/twitter/twemoji>), code sous MIT.
+- Le reste du theme Noel ne depend d'aucune image : fond, neige et cadres sont
+  des gradients de `css/theme-xmas.css`.

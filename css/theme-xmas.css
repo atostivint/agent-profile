@@ -4,6 +4,11 @@
  * window decorator tokens of css/theme-modern.css, so the frame, the title
  * bars and the caption buttons keep one shape here and in the other themes.
  * Pure CSS: no image of its own, the wallpaper and the snow are gradients.
+ * AT-THEME-XMAS-2: a Christmas window keeps the Windows XP caption buttons
+ * (`[]` on this window, `X` on every window that can be closed, `_` where the
+ * mini-bar dock is live) in the pine and holly palette set below, and the
+ * desktop shortcuts wear real Christmas icons in that theme: they are
+ * declared in css/desktop-icons.css, from the sourced files in img/xmas/.
  */
   /* ---- palette ---------------------------------------------------------
      Night sky on the desktop, cream paper in the window, pine and brass on
@@ -37,12 +42,20 @@
     --wdg-bar-font:700 12px/1.3 Tahoma, Verdana, sans-serif;
     --wdg-bar-glow:1px 1px 2px #04220f;
     --wdg-bar-inset:inset 0 1px 0 rgba(255,255,255,.22);
+    /* AT-THEME-XMAS-2: the caption buttons are the Windows XP ones, not
+       baubles: the same three faces the other themes draw (`_`, `[]`, `X`), in
+       the pine and holly of the scheme. Each face is a top lit gradient like
+       Luna, so the glyph reads on every band of it: white on #2b7549 is 5.6:1
+       at the top of the pine face and 4.98:1 with the hover lift, 12.7:1 at
+       its foot; white on #b83a26 is 5.7:1 at the top of the close face and
+       5.03:1 lifted, 12.2:1 at its foot. The rim is pale brass (#e7d9a6,
+       5.6:1 against the pine bar) so each button keeps an edge on the bar. */
     --wdg-cap:21px; --wdg-cap-radius:3px; --wdg-cap-line:#e7d9a6;
-    --wdg-cap-bg:radial-gradient(circle at 30% 25%, #5fa877 0%, #1f6a41 60%, #0f3f27 100%);
+    --wdg-cap-bg:linear-gradient(180deg, #2b7549 0%, #1d6440 52%, #0f3a24 100%);
     --wdg-cap-fg:#ffffff;
-    --wdg-cap-inset:inset 0 1px 0 rgba(255,255,255,.45), 0 1px 1px rgba(4,18,10,.6);
-    --wdg-cap-lift:1.14; --wdg-cap-line-hover:#f4e6b4;
-    --wdg-close-bg:radial-gradient(circle at 30% 25%, #e2604c 0%, #b3261e 60%, #7a140d 100%);
+    --wdg-cap-inset:inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(4,18,10,.35), 0 1px 1px rgba(4,18,10,.6);
+    --wdg-cap-lift:1.08; --wdg-cap-line-hover:#f4e6b4;
+    --wdg-close-bg:linear-gradient(180deg, #b83a26 0%, #a52a19 52%, #6d0f09 100%);
     --wdg-close-line:#f2c9bd;
     --wdg-lock-hole:#0d3a22;
     --wdg-client-bg:#fffdf6;
@@ -126,29 +139,25 @@
   html[data-theme="xmas"] .desk-item:focus-visible .desk-lbl { background: #1c5c37; }
   html[data-theme="xmas"] .desk-item:focus-visible { outline: 1px dotted #e7d9a6; outline-offset: -3px; }
   /* ---- title bar -------------------------------------------------------
-     Three baubles hung on the pine bar, in the order the markup declares
-     them: holly red, brass, pine, each with a brass cap and a highlight, so
-     the caption row reads as a Christmas window instead of a mac one. */
-  html[data-theme="xmas"] .bar .dot {
-    position: relative; flex: 0 0 auto; width: 11px; height: 11px; border-radius: 50%;
-    border: 1px solid rgba(4,18,10,.55);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 1px rgba(4,18,10,.7);
-  }
-  html[data-theme="xmas"] .bar .dot.r { background: radial-gradient(circle at 32% 28%, #ef8d7c 0%, #b3261e 62%, #7a140d 100%); }
-  html[data-theme="xmas"] .bar .dot.y { background: radial-gradient(circle at 32% 28%, #f6e3a4 0%, #d9b64a 62%, #9a7a1c 100%); }
-  html[data-theme="xmas"] .bar .dot.g { background: radial-gradient(circle at 32% 28%, #8fd7ad 0%, #1f6a41 62%, #0f3f27 100%); }
-  html[data-theme="xmas"] .bar .dot::before {
-    content: ""; position: absolute; left: 50%; top: -3px; transform: translateX(-50%);
-    width: 3px; height: 3px; background: #c8a13a; border-radius: 1px;
-  }
+     AT-THEME-XMAS-2: a Christmas window, not a mac one. The three round
+     baubles the first pass hung on the left of the title are gone: the bar
+     now reads like Windows XP in December, a pine title with the real
+     caption buttons on the right: `[]` on this window, `X` on every window
+     that can be closed, both painted by the decorator with the pine and
+     holly faces set above. The dots stay in the markup for the two XP themes
+     and KDE 3, so they are hidden here instead of removed. */
+  html[data-theme="xmas"] .bar .dot { display: none; }
   html[data-theme="xmas"] .bar .title { color: #ffffff; }
   /* IE6 chrome of the scheme, in the pine and brass of the theme. */
   html[data-theme="xmas"] .xp-window-icon { display: inline-flex; }
   html[data-theme="xmas"] .xp-ie-icon { display: inline-block; }
   html[data-theme="xmas"] .xp-controls { display: flex; gap: 2px; margin-left: auto; margin-right: 0; }
   /* Reduce is the one caption button this theme does not offer: the mini-bar
-     dock of the scheme is wired to the two XP themes only, so the button is
-     left out rather than shown dead. */
+     dock of the scheme is wired to the two XP themes only (see
+     js/window-minimize.js), so the button is left out rather than painted
+     dead. AT-THEME-XMAS-2 keeps that call and gives the buttons that do work
+     their Windows XP faces: `[]` here, and `X` in every window that can be
+     closed. */
   html[data-theme="xmas"] .xp-controls .xp-min { display: none; }
   html[data-theme="xmas"] .win.is-maximized { max-width: none; margin: 10px 8px; }
   html[data-theme="xmas"] .xp-controls button:focus-visible {

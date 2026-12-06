@@ -467,9 +467,17 @@
       await load('index.html');
       const kdePagesOk = kdePages.every(x => x.endsWith(':kde3'));
       const metadata = await metadataChecks();
-      const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="min"]', '[data-window="close"]', '.rail .lang-switch'];
+      /* AT-MINIMIZE-1 brings [data-window="min"] back on purpose, so it left
+         this removal list; [data-window="close"] stays removed. */
+      const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="close"]', '.rail .lang-switch'];
       const remaining = removed.filter(s => q(s));
       if (remaining.length) return { ok: false, detail: 'still present: ' + remaining.join(', ') };
+      /* AT-MINIMIZE-1: exactly one minimize button per XP window (.win,
+         #proj-win, #proj-detail, #props-panel), and no taskbar to restore from. */
+      const minBtns = qa('[data-window="min"]');
+      const minBtnsOk = minBtns.length === 4 && !!q('.win [data-window="min"]') &&
+                        !!q('#proj-min') && !!q('#proj-detail-min') && !!q('#props-min');
+      if (!minBtnsOk) return { ok: false, detail: 'min buttons wrong: n=' + minBtns.length };
       const xpBits = ['.xp-toolbar', '.xp-address', '.xp-controls', '.bar .xp-ie-icon'];
       const shownKde = xpBits.filter(s => visible(q(s)));
       const dotsKde = qa('.bar .dot').filter(visible).length;
@@ -510,6 +518,9 @@
       const dotsXp = qa('.bar .dot').filter(visible).length;
       const title = (q('.title-xp') || {}).textContent || '';
       const controls = qa('.xp-controls button').length;
+      /* AT-MINIMIZE-1: the main window caption group is min + max (2 buttons). */
+      const controlsOk = controls === 2 && qa('.xp-controls [data-window="min"]').length === 1 &&
+                         qa('.xp-controls [data-window="max"]').length === 1;
       const quickGoneXp = quicklinksGone();
       const xpMenuIconsShown = menuIconSelectors.every(s => qa(s + ' .xp-ico').some(x => w().getComputedStyle(x).display !== 'none'));
       /* Desktop shortcuts (AT-DESKTOP-2): seven content icons - the Projets
@@ -674,7 +685,7 @@
                  mandrivaLabel && mandrivaOk && kdePagesOk &&
                  !shownKde.length && dotsKde === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
-                 controls === 1 && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok &&
+                 controlsOk && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
                  macMenuIconsHidden && xpMenuIconsShown &&
                  flagsOk && openwithReady && propertiesMac && deskOk && metadata.ok;
       return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
@@ -687,7 +698,7 @@
                           kdePages.join('|') + ')' +
                           ', kdeShown=' + shownKde.join(',') +
                           ', dots=' + dotsKde + '/' + dotsXp +
-                          ', xpMissing=' + missingXp.join(',') + ', controls=' + controls +
+                          ', xpMissing=' + missingXp.join(',') + ', controls=' + controls + '/' + controlsOk + '/' + minBtnsOk +
                           ', quicklinksGone=' + quickGone0.ok + '/' + quickGoneXp.ok + '/' + quickGoneMobile.ok +
                           ' (' + quickGone0.hero + quickGone0.rail + quickGone0.mdlink + ')' +
                           ', menuIcons=' + macMenuIconsHidden + '/' + xpMenuIconsShown + ', flags=' + flagsOk + '/' + flagClean +
@@ -1353,15 +1364,115 @@
       const sbHcHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar'));
       await setTheme('xp');
       const sbBack = visible(q('.win .xp-statusbar'));
+      /* AT-MINIMIZE-1: XP-only minimize through local mini-bars in #min-dock
+         (bottom left). Minimizing .win hides the window and shows one
+         160x28 mini-bar; clicking the mini-bar restores the window. Two
+         minimized windows give two mini-bars, each restores its own window.
+         Outside XP the minimize buttons are hidden and a no-op. At 390px
+         the dock stays inside the viewport with no horizontal overflow. */
+      const dock = q('#min-dock');
+      const dockIdle = !!dock && dock.hidden && hidden(dock) && qa('#min-dock .min-bar').length === 0;
+      click('.win [data-window="min"]');
+      await sleep(70);
+      const mainWinEl = q('.win');
+      const minMainHidden = mainWinEl.classList.contains('is-minimized') &&
+                            w().getComputedStyle(mainWinEl).display === 'none';
+      const bars1 = qa('#min-dock .min-bar');
+      const oneBar = bars1.length === 1 && !dock.hidden && visible(dock) &&
+                     bars1[0].getAttribute('data-win') === 'main';
+      const bb = oneBar ? bars1[0].getBoundingClientRect() : { left: -1, bottom: -1, width: 0, height: 0, right: -1 };
+      const barGeom = oneBar && bb.left >= 0 && bb.left <= 24 &&
+                      Math.abs(bb.bottom - w().innerHeight) <= 24 &&
+                      bb.width >= 150 && bb.width <= 170 && bb.height >= 26 && bb.height <= 30 &&
+                      (qa('#min-dock .min-bar .min-bar-lbl')[0].textContent || '').length > 3;
+      click('#min-dock .min-bar');
+      await sleep(70);
+      const mainRestored = !mainWinEl.classList.contains('is-minimized') && visible(mainWinEl) &&
+                           qa('#min-dock .min-bar').length === 0 && dock.hidden && hidden(dock);
+      /* two windows minimized at once -> two mini-bars, each restores its own */
+      click('#desk-projets');
+      await sleep(150);
+      const projOpened = !q('#proj-win').hidden && visible(q('#proj-win'));
+      click('#proj-min');
+      await sleep(70);
+      const projMin = q('#proj-win').hidden && q('#proj-win').getAttribute('data-minimized') === 'true' &&
+                      qa('#min-dock .min-bar[data-win="proj-win"]').length === 1;
+      click('#desk-props');
+      await sleep(150);
+      click('#props-min');
+      await sleep(70);
+      const propsMin = q('#props-panel').hidden && q('#props-panel').getAttribute('data-minimized') === 'true' &&
+                       qa('#min-dock .min-bar').length === 2 && !dock.hidden && visible(dock);
+      click('#min-dock .min-bar[data-win="proj-win"]');
+      await sleep(70);
+      const projRestored = !q('#proj-win').hidden && visible(q('#proj-win')) &&
+                           qa('#min-dock .min-bar').length === 1;
+      click('#min-dock .min-bar[data-win="props"]');
+      await sleep(70);
+      const propsRestored = !q('#props-panel').hidden && visible(q('#props-panel')) &&
+                            qa('#min-dock .min-bar').length === 0 && dock.hidden;
+      click('#proj-close');
+      click('#props-close');
+      await sleep(120);
+      const closedClean = q('#proj-win').hidden && q('#props-panel').hidden &&
+                          qa('#min-dock .min-bar').length === 0 && dock.hidden;
+      /* outside XP: minimize buttons hidden, and clicking them changes nothing */
+      await setTheme('kde3');
+      const kdeBtnsHidden = hidden(q('#proj-min')) && hidden(q('#props-min')) &&
+                            hidden(q('#proj-detail-min')) && hidden(q('.win [data-window="min"]'));
+      click('#desk-projets');
+      await sleep(150);
+      click('#proj-min');
+      await sleep(70);
+      const kdeNoEffect = !q('#proj-win').hidden && visible(q('#proj-win')) &&
+                          !q('#proj-win').hasAttribute('data-minimized') &&
+                          qa('#min-dock .min-bar').length === 0 && dock.hidden && hidden(dock);
+      click('#proj-close');
+      await sleep(70);
+      click('.win [data-window="min"]');
+      await sleep(70);
+      const kdeMainNoEffect = !q('.win').classList.contains('is-minimized') && visible(q('.win')) &&
+                              qa('#min-dock .min-bar').length === 0;
+      await setTheme('highcontrast');
+      click('.win [data-window="min"]');
+      await sleep(70);
+      const hcNoEffect = !q('.win').classList.contains('is-minimized') && qa('#min-dock .min-bar').length === 0;
+      await setTheme('xp');
+      /* 390px: mini-bar inside the viewport, no horizontal overflow, restore ok */
+      frame.style.width = '390px';
+      await sleep(250);
+      click('.win [data-window="min"]');
+      await sleep(70);
+      const root390 = d().documentElement;
+      const bar390 = qa('#min-dock .min-bar')[0] ? qa('#min-dock .min-bar')[0].getBoundingClientRect() : null;
+      const mobileOk = !!bar390 && bar390.left >= 0 && bar390.right <= root390.clientWidth + 1 &&
+                       bar390.bottom <= w().innerHeight + 1 &&
+                       root390.scrollWidth === root390.clientWidth;
+      click('#min-dock .min-bar');
+      await sleep(70);
+      const mobileRestore = !q('.win').classList.contains('is-minimized') &&
+                            root390.scrollWidth === root390.clientWidth && dock.hidden;
+      frame.style.width = '';
+      await sleep(150);
+      const minOk = dockIdle && minMainHidden && oneBar && barGeom && mainRestored &&
+                    projOpened && projMin && propsMin && projRestored && propsRestored &&
+                    closedClean && kdeBtnsHidden && kdeNoEffect && kdeMainNoEffect &&
+                    hcNoEffect && mobileOk && mobileRestore;
       const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) &&
                  minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
-                 sbXpOk && sbKdeHidden && sbHcHidden && sbBack;
+                 sbXpOk && sbKdeHidden && sbHcHidden && sbBack && minOk;
       return { ok, detail: 'rail=' + rail.join(',') + ', centerDelta=' + center.join(',') +
                           ', minos=' + minosSizes.join(',') +
                           ', max=' + maxed + ', restore=' + restored +
                           ', statusbar=' + sbXpOk + ' (info=' + sbInfo + ', h=' + sbHeight +
                           ', grip=' + sbGripOk + ', scroll=' + midTxt + '/' + endPct + '/' + topTxt + ')' +
-                          ', off-xp=' + sbKdeHidden + '/' + sbHcHidden + ', back=' + sbBack };
+                          ', off-xp=' + sbKdeHidden + '/' + sbHcHidden + ', back=' + sbBack +
+                          ', minimize=' + minOk + ' (idle=' + dockIdle + ', hide=' + minMainHidden +
+                          ', bar=' + oneBar + '/' + barGeom + ', restore=' + mainRestored +
+                          ', two=' + projMin + '/' + propsMin + ', restores=' + projRestored + '/' +
+                          propsRestored + '/' + closedClean + ', off-xp=' + kdeBtnsHidden + '/' +
+                          kdeNoEffect + '/' + kdeMainNoEffect + '/' + hcNoEffect +
+                          ', 390=' + mobileOk + '/' + mobileRestore + ')' };
     }],
 
     ['projects_cards', async () => {

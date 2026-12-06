@@ -357,6 +357,66 @@
     box-shadow: 3px -3px 0 -1px #ffffff, 3px -3px 0 0 #0a246a;
   }
   html[data-theme="xp"] .win.is-maximized { max-width: none; margin: 10px 8px; }
+  /* AT-MINIMIZE-1: the "_" caption button of the main window, same Luna
+     recipe as the other caption buttons, with the white underscore glyph
+     at the bottom of the button. */
+  html[data-theme="xp"] .xp-controls .xp-min::after {
+    content: ""; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 2px; background: #ffffff;
+  }
+  html[data-theme="xp"] .win.is-minimized { display: none; }
+  /* AT-MINIMIZE-1: minimize buttons of the in-page windows. Hidden outside
+     the XP theme so kde3 and highcontrast keep exactly their previous look;
+     in XP they are the blue Luna caption button with the underscore glyph. */
+  html:not([data-theme="xp"]) .xp-min-btn { display: none; }
+  html[data-theme="xp"] .proj-bar .xp-min-btn, html[data-theme="xp"] .props-bar .xp-min-btn {
+    border: 1px solid #ffffff; border-radius: 3px; color: #ffffff; text-shadow: none;
+    background: radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 1px rgba(0,0,0,.35);
+    position: relative; font-size: 13px; line-height: 1;
+  }
+  html[data-theme="xp"] .proj-bar .xp-min-btn {
+    width: 21px; height: 21px; min-width: 21px; min-height: 21px; padding: 0;
+  }
+  html[data-theme="xp"] .xp-min-btn::after {
+    content: ""; position: absolute; bottom: 25%; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 2px; background: #ffffff;
+  }
+  html[data-theme="xp"] .proj-bar .xp-min-btn:hover, html[data-theme="xp"] .props-bar .xp-min-btn:hover {
+    filter: brightness(1.12); border-color: #ffffff;
+    background: radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
+  }
+  /* AT-MINIMIZE-1: local mini-bar dock, bottom left of the desktop. It is
+     not a taskbar: no Start button, no clock, no global bar. It exists only
+     while at least one XP window is minimized, and each mini-bar restores
+     its own window. Fixed and wrapped inside the viewport at every width,
+     so it never adds horizontal overflow on mobile. */
+  #min-dock { display: none; }
+  html[data-theme="xp"] #min-dock:not([hidden]) {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px;
+    position: fixed; left: 8px; bottom: 8px; z-index: 360;
+    max-width: calc(100vw - 16px);
+  }
+  .min-bar {
+    display: inline-flex; align-items: center; gap: 6px;
+    width: 160px; height: 28px; padding: 2px 8px;
+    border: 1px solid #0d3cb3; border-radius: 3px;
+    background: linear-gradient(180deg, #4d9bf7 0%, #2f7ce8 48%, #2263d2 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.35);
+    color: #ffffff; font: 12px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a;
+    cursor: pointer;
+  }
+  .min-bar:hover { filter: brightness(1.12); }
+  .min-bar:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
+  .min-bar img { flex: 0 0 16px; width: 16px; height: 16px; }
+  .min-bar .min-bar-lbl {
+    flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; text-align: left;
+  }
+  @media (max-width: 600px) {
+    html[data-theme="xp"] #min-dock:not([hidden]) { left: 6px; bottom: 6px; max-width: calc(100vw - 12px); gap: 3px; }
+    .min-bar { width: 150px; }
+  }
   /* IE6 Toolbar with CSS-drawn icons */
   html[data-theme="xp"] .xp-toolbar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 3px; padding: 3px 6px;
@@ -1863,6 +1923,7 @@
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
         <span class="title"><span class="title-default">alexandre@tostivint:~ % curl alexandre.tostivint.bzh</span><span class="title-xp">Alexandre Tostivint, Senior Cloud Architect - Microsoft Internet Explorer</span></span>
         <span class="xp-controls" role="group" aria-label="Window controls" data-en="Window controls" data-fr="Contrôles de la fenêtre">
+          <button type="button" class="xp-min" data-window="min" aria-label="Minimize" title="Minimize" data-en="Minimize" data-fr="Réduire"></button>
           <button type="button" class="xp-max" data-window="max" aria-label="Maximize" aria-pressed="false" title="Maximize" data-en="Maximize" data-fr="Agrandir"></button>
         </span>
       </div>
@@ -2502,6 +2563,7 @@ handshake_agent=machine-signal
     <span class="props-title" id="props-title" data-en="System Properties" data-fr="Propriétés du système">System Properties</span>
     <button type="button" class="props-btn" id="props-lock" role="switch" aria-checked="true" aria-label="Unlock window" title="Unlock window" data-en="Unlock window" data-fr="Déverrouiller la fenêtre"><span class="props-lock-ico" aria-hidden="true"></span></button>
     <button type="button" class="props-btn props-help" id="props-about" aria-label="Help" title="Help" data-en="Help" data-fr="Aide"><span aria-hidden="true">?</span></button>
+    <button type="button" class="props-btn xp-min-btn" id="props-min" data-window="min" aria-label="Minimize" title="Minimize" data-en="Minimize" data-fr="Réduire"></button>
     <button type="button" class="props-btn" id="props-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
   </div>
   <iframe id="props-frame" data-src="stats.html" title="System Properties" data-en="System Properties" data-fr="Propriétés du système"></iframe>
@@ -2527,6 +2589,7 @@ handshake_agent=machine-signal
   <div class="proj-bar" id="proj-bar">
     <img class="proj-bar-ico" src="img/xp/github-mark.png" alt="" width="16" height="16" />
     <span class="proj-title"><span data-en="Open-source projects" data-fr="Projets open source">Projets open source</span></span>
+    <button type="button" class="proj-btn xp-min-btn" id="proj-min" data-window="min" aria-label="Minimize" title="Minimize" data-en="Minimize" data-fr="Réduire"></button>
     <button type="button" class="proj-btn" id="proj-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
   </div>
   <div class="proj-body">
@@ -2557,6 +2620,7 @@ handshake_agent=machine-signal
   <div class="proj-bar" id="proj-detail-bar">
     <img class="proj-bar-ico" id="proj-detail-ico" src="img/xp/xp-properties.png" alt="" width="16" height="16" />
     <span class="proj-title" id="proj-detail-title"><span id="proj-detail-prefix" data-en="Properties of" data-fr="Propriétés de">Propriétés de</span> <span id="proj-detail-name">bc250-gateway</span></span>
+    <button type="button" class="proj-btn xp-min-btn" id="proj-detail-min" data-window="min" aria-label="Minimize" title="Minimize" data-en="Minimize" data-fr="Réduire"></button>
     <button type="button" class="proj-btn" id="proj-detail-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
   </div>
   <div class="proj-tabs" role="tablist">
@@ -2728,6 +2792,11 @@ handshake_agent=machine-signal
     <span class="sb-grip" aria-hidden="true"></span>
   </div>
 </div>
+
+<!-- AT-MINIMIZE-1: local dock for minimized XP windows, bottom left of the
+     desktop. Hidden while empty; each mini-bar restores its window on click.
+     Deliberately no global taskbar, no Start button. -->
+<div id="min-dock" role="group" aria-label="Minimized windows" data-en="Minimized windows" data-fr="Fenêtres réduites" hidden></div>
 <script>
 (() => {
   /* The language toggle is a single flag on the desktop strip. The icon is the
@@ -4052,6 +4121,108 @@ handshake_agent=machine-signal
   /* the embedded stats.html loads lazily: rebind and refresh once it is in */
   const propsFrame = document.getElementById('props-frame');
   if (propsFrame) propsFrame.addEventListener('load', () => cells.forEach(bind));
+})();
+</script>
+
+<script>
+(() => {
+  /* AT-MINIMIZE-1: minimize/restore through local mini-bars, XP theme only.
+     The "_" caption button of an XP window (.win, #proj-win, #proj-detail,
+     #props-panel) hides the window and leaves a 160x28 mini-bar in #min-dock
+     at the bottom left of the desktop; clicking a mini-bar restores its
+     window and removes the mini-bar. Several minimized windows stack as
+     several mini-bars in the same dock. Outside the XP theme the buttons
+     are hidden and this handler is a no-op, so the other themes keep their
+     exact behaviour. */
+  const root = document.documentElement;
+  const dock = document.getElementById('min-dock');
+  if (!dock) return;
+  const isXp = () => root.getAttribute('data-theme') === 'xp';
+  const bars = new Map();
+  const windows = [
+    { key: 'main', el: document.querySelector('.win'),
+      btn: document.querySelector('.win [data-window="min"]'),
+      title: () => { const t = document.querySelector('.win .bar .title-xp'); return (t ? t.textContent : '').trim(); },
+      ico: () => { const i = document.querySelector('.win .bar .xp-window-icon img'); return i ? i.getAttribute('src') : ''; },
+      hide: el => el.classList.add('is-minimized'),
+      show: el => el.classList.remove('is-minimized'),
+      isHidden: el => el.classList.contains('is-minimized') },
+    { key: 'proj-win', el: document.getElementById('proj-win'),
+      btn: document.getElementById('proj-min'),
+      title: () => { const t = document.querySelector('#proj-win .proj-title'); return (t ? t.textContent : '').trim(); },
+      ico: () => { const i = document.querySelector('#proj-win .proj-bar-ico'); return i ? i.getAttribute('src') : ''; },
+      hide: el => { el.hidden = true; },
+      show: el => { el.hidden = false; },
+      isHidden: el => el.hidden },
+    { key: 'proj-detail', el: document.getElementById('proj-detail'),
+      btn: document.getElementById('proj-detail-min'),
+      title: () => { const t = document.getElementById('proj-detail-title'); return (t ? t.textContent : '').trim(); },
+      ico: () => { const i = document.getElementById('proj-detail-ico'); return i ? i.getAttribute('src') : ''; },
+      hide: el => { el.hidden = true; },
+      show: el => { el.hidden = false; },
+      isHidden: el => el.hidden },
+    { key: 'props', el: document.getElementById('props-panel'),
+      btn: document.getElementById('props-min'),
+      title: () => { const t = document.getElementById('props-title'); return (t ? t.textContent : '').trim(); },
+      ico: () => 'img/xp/xp-properties.png',
+      hide: el => { el.hidden = true; },
+      show: el => { el.hidden = false; },
+      isHidden: el => el.hidden }
+  ].filter(cfg => cfg.el && cfg.btn);
+
+  const syncDock = () => { dock.hidden = bars.size === 0; };
+  const removeBar = cfg => {
+    const bar = bars.get(cfg.el);
+    if (bar) bar.remove();
+    bars.delete(cfg.el);
+    cfg.el.removeAttribute('data-minimized');
+    syncDock();
+  };
+  const restore = cfg => {
+    if (!bars.has(cfg.el)) return;
+    removeBar(cfg);
+    cfg.show(cfg.el);
+    try { cfg.btn.focus({ preventScroll: true }); } catch (e) { cfg.btn.focus(); }
+  };
+  const minimize = cfg => {
+    if (!isXp() || bars.has(cfg.el) || cfg.isHidden(cfg.el)) return;
+    cfg.hide(cfg.el);
+    cfg.el.setAttribute('data-minimized', 'true');
+    const label = cfg.title();
+    const bar = document.createElement('button');
+    bar.type = 'button';
+    bar.className = 'min-bar';
+    bar.setAttribute('data-win', cfg.key);
+    const ico = cfg.ico();
+    if (ico) {
+      const img = document.createElement('img');
+      img.src = ico; img.alt = ''; img.width = 16; img.height = 16;
+      bar.appendChild(img);
+    }
+    const lbl = document.createElement('span');
+    lbl.className = 'min-bar-lbl';
+    lbl.textContent = label;
+    bar.appendChild(lbl);
+    bar.setAttribute('aria-label', (root.getAttribute('lang') === 'fr' ? 'Restaurer ' : 'Restore ') + label);
+    bar.addEventListener('click', () => restore(cfg));
+    dock.appendChild(bar);
+    bars.set(cfg.el, bar);
+    syncDock();
+  };
+  windows.forEach(cfg => cfg.btn.addEventListener('click', () => minimize(cfg)));
+  /* A window reopened by another control while minimized (desktop icon,
+     Escape, context menu) drops its mini-bar: the minimized state is gone. */
+  const mo = new MutationObserver(muts => {
+    muts.forEach(m => {
+      if (m.attributeName === 'hidden' && !m.target.hidden) {
+        const cfg = windows.find(c => c.el === m.target);
+        if (cfg && bars.has(cfg.el)) removeBar(cfg);
+      }
+    });
+  });
+  windows.forEach(cfg => {
+    if (cfg.key !== 'main') mo.observe(cfg.el, { attributes: true, attributeFilter: ['hidden'] });
+  });
 })();
 </script>
 </body>

@@ -8,6 +8,62 @@ window.__TESTS.push(
       const expected = ['home', 'missions', 'projects', 'skills', 'contact', 'search'];
       const ordered = order.join(',') === expected.join(',');
       const hasField = !!q('#xp-search');
+      /* AT-CRISP-POLISH-1: a support chat call to action added after js/crisp.js
+         ran, the way the hero and mission CTAs of index.html arrive, is wired by
+         the delegated listener alone: one lazy script, the open flag set, the
+         trigger read as expanded, and the themed icon of its theme. The injected
+         script is pulled back out by a MutationObserver before it executes, so
+         the harness never talks to the third party, and the Contact click of the
+         navigation loop below stays offline too: this reads the wiring and not
+         the network. */
+      const injected = [];
+      const scrub = new (w().MutationObserver)(records => {
+        records.forEach(record => [...record.addedNodes].forEach(node => {
+          if (node && node.tagName === 'SCRIPT' && /client\.crisp\.chat/.test(node.src || '')) {
+            injected.push(node.src);
+            node.remove();
+          }
+        }));
+      });
+      scrub.observe(d().head, { childList: true });
+      const crisp = w().profileCrisp;
+      const chatRoot = d().documentElement;
+      const chatCta = d().createElement('button');
+      chatCta.type = 'button';
+      chatCta.setAttribute('data-crisp-open', '');
+      const chatLabel = d().createElement('span');
+      chatLabel.textContent = 'Discuter d une mission';
+      chatCta.appendChild(chatLabel);
+      d().querySelector('main').appendChild(chatCta);
+      const iconPainted = await waitFor(() => !!chatCta.querySelector('.crisp-ic'), 600);
+      const chatIcon = chatCta.querySelector('.crisp-ic');
+      const iconXp = chatIcon ? w().getComputedStyle(chatIcon).backgroundImage : '';
+      chatRoot.dataset.theme = 'kde3';
+      await sleep(40);
+      const iconKde3 = chatIcon ? w().getComputedStyle(chatIcon).backgroundImage : '';
+      chatRoot.dataset.theme = 'xp';
+      await sleep(40);
+      const chatThemeIcons = /xp-tool-contact\.png/.test(iconXp) &&
+                             /cr32-action-mail_generic\.png/.test(iconKde3);
+      const chatIconUrls = [iconXp, iconKde3]
+        .map(v => v.replace(/^url\(["']?/, '').replace(/["']?\)$/, ''));
+      let chatIconServed = 0;
+      for (const u of chatIconUrls) {
+        try {
+          const res = await fetch(new URL(u, w().location.href).href, { cache: 'no-store' });
+          if (res.status === 200) chatIconServed += 1;
+        } catch (e) {}
+      }
+      const chatIcons = chatThemeIcons && chatIconServed === 2;
+      chatCta.click();
+      await waitFor(() => injected.length > 0, 800);
+      await sleep(60);
+      const chatWired = injected.length === 1 && injected[0] === 'https://client.crisp.chat/l.js';
+      const chatOpened = chatRoot.getAttribute('data-crisp-open') === 'true';
+      const chatExpanded = chatCta.getAttribute('aria-expanded') === 'true';
+      const chatSelector = crisp.cta.indexOf('[data-crisp-open]') >= 0 &&
+                           crisp.launcher === '[data-crisp-open]:not(html):not(body)';
+      chatCta.remove();
       const navs = { home: 'alexandre-tostivint', missions: 'missions', projects: 'open-source-projects', skills: 'skills', contact: 'contact' };
       const details = [];
       let navOk = true;
@@ -48,11 +104,32 @@ window.__TESTS.push(
         } catch (e) {}
       }
       const icoOk = icoAllPng && icoDistinct && icoClean && icoServedCount === icoUrls.length;
-      const ok = langReset && ordered && hasField && navOk && frOk && icoOk;
+      /* The page root carries data-crisp-open as the open flag the guard reads,
+         so it must never act as a trigger itself: a click on anything else adds
+         no chat command, and the single lazy script stays single even after the
+         six navigation clicks above. */
+      const chatOpens = () => (Array.isArray(w().$crisp) ? w().$crisp : [])
+        .filter(cmd => cmd[0] === 'do' && cmd[1] === 'chat:open').length;
+      const opensBefore = chatOpens();
+      d().querySelector('h1').click();
+      await sleep(60);
+      scrub.disconnect();
+      const chatRootIgnored = !chatRoot.matches(crisp.cta) && chatOpens() === opensBefore &&
+                              injected.length === 1;
+      const crispOk = iconPainted && chatIcons && chatWired && chatOpened &&
+                      chatExpanded && chatSelector && chatRootIgnored;
+      const ok = langReset && ordered && hasField && navOk && frOk && icoOk && crispOk;
       return { ok, detail: 'langReset=' + langReset + ', order=' + order.join(',') + ', field=' + hasField +
                           ', nav=' + navOk + ', fr=' + frHash + '/' + frOk +
                           ', ico=' + icoAllPng + '/' + icoDistinct + '/' + icoClean + '/' +
                           icoServedCount + 'of' + icoUrls.length +
+                          ', crisp=' + [iconPainted, chatIcons, chatWired, chatOpened,
+                            chatExpanded, chatSelector, chatRootIgnored].join('/') +
+                          ' [' + chatIconServed + 'of2 ' + injected.length + ' injected' +
+                          ', opens=' + opensBefore + '>' + chatOpens() + ']' +
+                          ', icons=' + [iconXp, iconKde3]
+                            .map(v => v.replace(/^url\(["']?/, '').replace(/["']?\)$/, '').split('/').pop())
+                            .join(',') +
                           ' | ' + details.join(' ') };
     }],
     ['functional_search', async () => {

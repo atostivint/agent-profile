@@ -427,15 +427,45 @@
       const defAttr = w().document.documentElement.getAttribute('data-theme');
       const defScheme = (q('meta[name="color-scheme"]') || {}).content;
       const defaultStoredOk = defAttr === 'xp' && defScheme === 'light';
-      /* KDE 3 is served by CSS only: same neutral shell, its own colours. A
-         live probe reads the title bar back, so an empty rule is caught. The
-         two colours are the stops the KDE 3.5 reference capture shows on its
-         title bar: the light top edge and the dark dip below it. */
+      /* Mandriva KDE 3.5 (data-theme="kde3"): the Plastik title bar is CSS
+         only, and a live probe reads it back so an empty rule is caught. The
+         two colours are the stops measured on the Mandriva Linux KDE 3.5.0
+         reference capture supplied 2026-12-05: the light top edge #67afd2 and
+         the flat foot #5fa6ce of the Plastik gradient. */
       await setTheme('kde3');
       const kdeBar = w().getComputedStyle(q('.bar')).backgroundImage;
       const kdeStyled = kdeBar.indexOf('linear-gradient') >= 0 &&
-                        kdeBar.indexOf('rgb(107, 166, 224)') >= 0 &&
-                        kdeBar.indexOf('rgb(53, 118, 187)') >= 0;
+                        kdeBar.indexOf('rgb(103, 175, 210)') >= 0 &&
+                        kdeBar.indexOf('rgb(95, 166, 206)') >= 0;
+      /* The third menu entry is the Mandriva one in both languages, the
+         desktop background is the sourced Mandriva wallpaper served from
+         this repo, and all three pages expose data-theme="kde3" when the
+         stored theme is kde3. */
+      const kdeOpt = q('#xp-submenu [data-theme-value="kde3"]');
+      const kdeLbl = kdeOpt ? kdeOpt.querySelector('span[data-en]') : null;
+      const mandrivaLabel = !!kdeLbl &&
+                            kdeLbl.getAttribute('data-en') === 'Mandriva KDE 3.5' &&
+                            kdeLbl.getAttribute('data-fr') === 'Mandriva KDE 3.5';
+      const kdeBodyBg = w().getComputedStyle(d().body).backgroundImage;
+      const mandrivaBg = kdeBodyBg.indexOf('img/mandriva-wallpaper.png') >= 0;
+      let mandrivaServed = 0;
+      let mandrivaSize = '';
+      try {
+        const murl = new URL('img/mandriva-wallpaper.png', w().location.href);
+        mandrivaServed = (await fetch(murl, { cache: 'no-store' })).status;
+        const mimg = new (w().Image)();
+        mimg.src = murl.href;
+        for (let i = 0; i < 20 && !mimg.naturalWidth; i++) await sleep(50);
+        mandrivaSize = mimg.naturalWidth + 'x' + mimg.naturalHeight;
+      } catch (e) { mandrivaServed = 0; }
+      const mandrivaOk = mandrivaBg && mandrivaServed === 200 && mandrivaSize === '1920x1200';
+      const kdePages = [];
+      for (const page of ['index.html', 'stats.html', 'projects.html']) {
+        await load(page);
+        kdePages.push(page + ':' + w().document.documentElement.getAttribute('data-theme'));
+      }
+      await load('index.html');
+      const kdePagesOk = kdePages.every(x => x.endsWith(':kde3'));
       const metadata = await metadataChecks();
       const removed = ['.xp-taskbar', '.xp-start-menu', '.xp-menubar', '[data-window="min"]', '[data-window="close"]', '.rail .lang-switch'];
       const remaining = removed.filter(s => q(s));
@@ -609,6 +639,7 @@
       const ok = noPrefTheme === 'xp' && noPrefScheme === 'light' && noPrefOptions.length === 3 &&
                  noPrefOptions.join(',') === 'xp,highcontrast,kde3' && noPrefCheckedOk &&
                  wallpaperOk && hcKept && bogusOk && defaultStoredOk && kdeStyled &&
+                 mandrivaLabel && mandrivaOk && kdePagesOk &&
                  !shownKde.length && dotsKde === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controls === 1 && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok &&
@@ -619,7 +650,10 @@
                           ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', highcontrastKept=' + hcKept +
                           ', bogus=' + bogusTheme + '/' + bogusScheme + '/' + bogusOk +
                           ', defaultStored=' + defaultStoredOk + ' (' + defAttr + '/' + defScheme + ')' +
-                          ', kdeStyled=' + kdeStyled + ', kdeShown=' + shownKde.join(',') +
+                          ', kdeStyled=' + kdeStyled + ', mandriva=' + mandrivaLabel + '/' + mandrivaOk +
+                          ' (' + mandrivaSize + '/' + mandrivaServed + '/' + mandrivaBg + ', pages=' +
+                          kdePages.join('|') + ')' +
+                          ', kdeShown=' + shownKde.join(',') +
                           ', dots=' + dotsKde + '/' + dotsXp +
                           ', xpMissing=' + missingXp.join(',') + ', controls=' + controls +
                           ', quicklinksGone=' + quickGone0.ok + '/' + quickGoneXp.ok + '/' + quickGoneMobile.ok +

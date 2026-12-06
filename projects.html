@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="xp">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -96,6 +96,79 @@
   }
   .status a { color:#0a246a; }
   :focus-visible { outline:1px dotted var(--luna-dark); outline-offset:1px; }
+
+  /* Mandriva KDE 3.5 (data-theme="kde3"): the official Mandriva wallpaper on
+     the desktop and a Plastik window, as on the Mandriva Linux KDE 3.5.0
+     capture supplied 2026-12-05 ~22:10. Wallpaper: img/mandriva-wallpaper.png,
+     sourced in img/MANIFEST.md; the flat Mandriva blue #004e9c only shows
+     while it loads. Everything else is CSS. No task bar, no start menu. */
+  html[data-theme="kde3"] body {
+    background-color:#004e9c;
+    background-image:url("img/mandriva-wallpaper.png");
+    background-position:center center;
+    background-repeat:no-repeat;
+    background-size:cover;
+    background-attachment:fixed;
+    font-family:"DejaVu Sans", Verdana, Tahoma, sans-serif;
+  }
+  html[data-theme="kde3"] .win {
+    background:#e2e2e2; border:1px solid #3c3c3c;
+    border-left:3px solid #5ba2cc; border-right:3px solid #5ba2cc;
+    border-radius:8px 8px 0 0; box-shadow:0 8px 24px rgba(0,0,0,.34);
+  }
+  html[data-theme="kde3"] .bar {
+    background:linear-gradient(180deg, #67afd2 0%, #63abd0 30%, #5fa6ce 100%);
+    border-bottom:1px solid #3c3c3c; border-radius:7px 7px 0 0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  html[data-theme="kde3"] .bar-title {
+    color:#ffffff; text-shadow:1px 1px 0 rgba(0,0,0,.5);
+    font-family:"DejaVu Sans", Verdana, sans-serif;
+  }
+  html[data-theme="kde3"] .bar-btn::before {
+    width:14px; height:14px; border-radius:50%; border:1px solid #3c6a94;
+    background:linear-gradient(180deg, #5f9fd0 0%, #4f92c4 60%, #4788bb 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 1px 1px rgba(0,0,0,.35);
+  }
+  html[data-theme="kde3"] .b-close::before {
+    background:linear-gradient(180deg, #d98a7a 0%, #c05a48 60%, #a8402f 100%);
+  }
+  html[data-theme="kde3"] .frame { background:#fefefc; border-color:#a8a8a8; }
+  html[data-theme="kde3"] .path { background:#e2e2e2; border-color:#b4b4b4; }
+  html[data-theme="kde3"] h1 { color:#000000; font-family:"DejaVu Sans", Verdana, sans-serif; }
+  html[data-theme="kde3"] .tiles { background:#e9e9e9; border-color:#b4b4b4; }
+  html[data-theme="kde3"] .tiles a:hover,
+  html[data-theme="kde3"] .tiles a:focus-visible {
+    background:#21449c; border-color:#21449c; color:#ffffff;
+  }
+  html[data-theme="kde3"] .entry { background:#fefefc; border-color:#b4b4b4; }
+  html[data-theme="kde3"] .entry:target { border-color:#21449c; box-shadow:0 0 0 1px #21449c; }
+  html[data-theme="kde3"] .entry-name { color:#000000; }
+  html[data-theme="kde3"] .entry-fields a,
+  html[data-theme="kde3"] .status a { color:#0000ee; }
+  html[data-theme="kde3"] .note { background:#f2f2f2; border-color:#b4b4b4; }
+  html[data-theme="kde3"] .status { background:#e2e2e2; border-color:#b4b4b4; }
+  html[data-theme="kde3"] :focus-visible { outline:1px dotted #000000; outline-offset:1px; }
+
+  /* XP high contrast, so the stored preference is honoured here too. */
+  html[data-theme="highcontrast"] body { background:#000000; color:#ffffff; }
+  html[data-theme="highcontrast"] .win { background:#000000; border:1px solid #ffffff; border-radius:0; box-shadow:none; }
+  html[data-theme="highcontrast"] .bar { background:#000000; border-bottom:1px solid #ffffff; }
+  html[data-theme="highcontrast"] .bar-title { color:#ffff00; text-shadow:none; }
+  html[data-theme="highcontrast"] .bar-btn::before { background:#000000; border-color:#ffffff; }
+  html[data-theme="highcontrast"] .frame,
+  html[data-theme="highcontrast"] .tiles,
+  html[data-theme="highcontrast"] .path,
+  html[data-theme="highcontrast"] .status { background:#000000; border-color:#ffffff; }
+  html[data-theme="highcontrast"] .entry { background:#000000; border-color:#ffffff; }
+  html[data-theme="highcontrast"] h1,
+  html[data-theme="highcontrast"] .entry-name { color:#ffff00; }
+  html[data-theme="highcontrast"] a { color:#ffff00; }
+  html[data-theme="highcontrast"] .tiles a:hover,
+  html[data-theme="highcontrast"] .tiles a:focus-visible { background:#ffff00; color:#000000; border-color:#ffff00; }
+  html[data-theme="highcontrast"] .note { background:#000000; border-color:#ffffff; color:#ffffff; }
+  html[data-theme="highcontrast"] :focus-visible { outline:1px dotted #ffff00; }
+
   @media (max-width:640px) {
     body { padding:10px 8px 14px; }
     .frame { margin:6px; padding:10px; }
@@ -244,7 +317,13 @@
 <script>
 (function () {
   var root = document.documentElement;
-  /* Same preference key as index.html, so a French reader stays French here. */
+  /* Same preference keys as index.html: the theme this page paints with, and
+     the language. An unknown or retired stored theme falls back to XP, the
+     opening theme, exactly like index.html. */
+  var THEMES = ['xp', 'highcontrast', 'kde3'];
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('profile-theme'); } catch (e) {}
+  root.setAttribute('data-theme', THEMES.indexOf(savedTheme) >= 0 ? savedTheme : 'xp');
   var saved = null;
   try { saved = localStorage.getItem('profile-lang'); } catch (e) {}
   var lang = (saved === 'fr' || saved === 'en') ? saved

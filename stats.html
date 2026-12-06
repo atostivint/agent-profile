@@ -354,32 +354,33 @@
   html[data-theme="highcontrast"] .back-link a { color:#ffff00; }
   html[data-theme="highcontrast"] :focus-visible { outline:1px dotted #ffffff; outline-offset:2px; }
 
-  /* KDE 3: the warm grey of the KDE 3 window manager, on the perimeter of this
-     panel. Same palette as index.html: grey #d6d3ce surfaces, 1px 3D bevels,
-     square corners, a white content well, the KDE blue at #0033cc for the
-     accent and #3366cc for the selection, no blur, no shadow. The light blue
-     title bar of the scheme belongs to the parent panel, which draws the
-     window chrome around this frame. */
+  /* Mandriva KDE 3.5: the grey of the Mandriva desktop panels on the perimeter
+     of this dialog. Same palette as index.html: grey #d6d3ce surfaces with a
+     dark hairline, rounded top corners, a white content well, links #0033cc
+     and the Mandriva selection blue #21449c (selectBackground 33,68,156 in
+     the shipped kdeglobals), no blur, no shadow. The Plastik title bar of the
+     scheme belongs to the parent panel, which draws the window chrome around
+     this frame. */
   html[data-theme="kde3"] {
     color-scheme:light;
-    --bg:#d6d3ce; --win:#ffffff; --card:#ffffff; --ink:#000000; --dim:#4a463f;
-    --line:#a8a29a; --line-strong:#5a564e; --accent:#0033cc;
-    --sel:#d6d3ce; --code:#efede9;
+    --bg:#d6d3ce; --win:#e2e2e2; --card:#ffffff; --ink:#000000; --dim:#4a463f;
+    --line:#a8a29a; --line-strong:#3c3c3c; --accent:#0033cc;
+    --sel:#dcdcdc; --code:#efede9;
     --shadow:0 4px 14px rgba(0,0,0,.22);
     --font:Verdana, Tahoma, "DejaVu Sans", sans-serif;
   }
   html[data-theme="kde3"] body { font-size:12.5px; }
   html[data-theme="kde3"] .app {
-    background:#d6d3ce; border:1px solid; border-color:#ffffff #5a564e #5a564e #ffffff;
-    border-radius:0;
+    background:#e2e2e2; border:1px solid #3c3c3c;
+    border-radius:8px 8px 0 0;
   }
-  html[data-theme="kde3"] .tabs { border-right:1px solid #5a564e; }
+  html[data-theme="kde3"] .tabs { border-right:1px solid #7a7a7a; background:#dcdcdc; }
   html[data-theme="kde3"] .tabs [role="tab"] {
     border:1px solid transparent; border-radius:0; color:#000000; font-size:12.5px;
   }
-  html[data-theme="kde3"] .tabs [role="tab"]:hover { background:#e4e1dc; }
+  html[data-theme="kde3"] .tabs [role="tab"]:hover { background:#c9d6ea; }
   html[data-theme="kde3"] .tabs [role="tab"][aria-selected="true"] {
-    background:#3366cc; border-color:#3366cc; color:#ffffff; font-weight:700;
+    background:#21449c; border-color:#21449c; color:#ffffff; font-weight:700;
   }
   html[data-theme="kde3"] .pane { background:#ffffff; padding:14px 16px 16px; }
   html[data-theme="kde3"] .group-title { color:#003399; }
@@ -793,7 +794,12 @@
   });
 
   window.addEventListener('resize', syncOrientation);
-  setTheme(root.getAttribute('data-theme'));
+  /* Standalone, the stored theme of index.html decides, like on index.html
+     itself; an unknown value keeps the xp default of the html tag. Inside the
+     parent panel, profile-context names the theme and wins anyway. */
+  var storedTheme = null;
+  try { storedTheme = localStorage.getItem('profile-theme'); } catch (err) {}
+  setTheme(THEMES.indexOf(storedTheme) >= 0 ? storedTheme : root.getAttribute('data-theme'));
   setLang(null);
   /* Standalone, the page opens on its overview; inside the parent panel the
      parent names the tab it wants (`system`) and wins a moment later anyway. */

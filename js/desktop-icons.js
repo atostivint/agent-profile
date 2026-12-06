@@ -91,3 +91,100 @@
     el.addEventListener('pointercancel', end);
   });
 })();
+
+(() => {
+  /* AT-TRASH-2: the Recycle Bin easter egg. A click on the desktop bin opens
+     the small window declared with the other windows in index.html, and the
+     window behaves like the rest of the shell: it drags by its title bar
+     through the shared helper of js/window-drag.js, it closes from its caption
+     button, from Escape or from a second click on the bin, and it hands the
+     focus back to the bin when it closes, as a dialog that is not modal
+     should. Escape is only taken while no other in page window is open, so one
+     key press still closes one window.
+     The two buttons are the whole of the joke: "Empty Recycle Bin" hides the
+     four rows and shows the empty state, "Restore" brings them back. The list
+     is markup, never built here, and the count is the only text this module
+     writes: it keeps its data-en/data-fr pair in step with the rows on screen,
+     so the page language script can swap it like any other label. */
+  const win = document.getElementById('trash-win');
+  if (!win) return;
+  const bin = document.getElementById('desk-trash');
+  const bar = document.getElementById('trash-drag');
+  const closeBtn = document.getElementById('trash-close');
+  const list = document.getElementById('trash-list');
+  const emptyMsg = document.getElementById('trash-empty');
+  const emptyBtn = document.getElementById('trash-empty-btn');
+  const restoreBtn = document.getElementById('trash-restore-btn');
+  const count = document.getElementById('trash-count');
+  const rows = list ? [...list.querySelectorAll('.trash-item')] : [];
+  const COUNT = {
+    full: { en: rows.length + ' items', fr: rows.length + ' éléments' },
+    empty: { en: '0 items', fr: '0 éléments' }
+  };
+  let opener = null;
+  /* The count is the one node whose text follows the state, so its pair of
+     labels is rewritten first and the visible text is then read back from the
+     pair: the language script does exactly the same on a language change. */
+  const setCount = emptied => {
+    if (!count) return;
+    const spec = emptied ? COUNT.empty : COUNT.full;
+    count.dataset.en = spec.en;
+    count.dataset.fr = spec.fr;
+    const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+    count.textContent = spec[lang];
+  };
+  const render = emptied => {
+    rows.forEach(row => { row.hidden = emptied; });
+    if (list) list.hidden = emptied;
+    if (emptyMsg) emptyMsg.hidden = !emptied;
+    if (emptyBtn) emptyBtn.disabled = emptied;
+    if (restoreBtn) restoreBtn.disabled = !emptied;
+    setCount(emptied);
+  };
+  const open = from => {
+    opener = from || bin;
+    win.hidden = false;
+    win.classList.remove('is-moved');
+    win.style.left = '';
+    win.style.top = '';
+    if (bin) bin.setAttribute('aria-expanded', 'true');
+    const first = closeBtn || win;
+    first.focus();
+  };
+  const close = () => {
+    if (win.hidden) return;
+    win.hidden = true;
+    if (bin) bin.setAttribute('aria-expanded', 'false');
+    if (opener && opener.getClientRects().length) opener.focus();
+  };
+  if (bin) {
+    bin.addEventListener('click', () => {
+      if (win.hidden) open(bin);
+      else close();
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (emptyBtn) emptyBtn.addEventListener('click', () => {
+    render(true);
+    /* A disabled button cannot keep the focus, so the one action left takes
+       it: the keyboard path empties and restores without leaving the window. */
+    if (restoreBtn) restoreBtn.focus();
+  });
+  if (restoreBtn) restoreBtn.addEventListener('click', () => {
+    render(false);
+    if (closeBtn) closeBtn.focus();
+  });
+  if (window.Profile && window.Profile.drag && bar) {
+    window.Profile.drag.attach(bar, win, { moved: true, pin: true });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || win.hidden) return;
+    const others = ['#proj-win', '#proj-detail', '#props-panel']
+      .map(sel => document.querySelector(sel))
+      .filter(panel => !!panel && !panel.hidden);
+    if (others.length) return;
+    e.preventDefault();
+    close();
+  });
+  render(false);
+})();

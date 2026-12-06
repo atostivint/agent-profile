@@ -340,10 +340,11 @@
   </nav>
   <!-- AT-TRASH-1: the XP Recycle Bin (shell32.dll, RT_GROUP_ICON n 32, frame
      natif 32x32 32bpp, voir img/xp/MANIFEST-additions.md) pinned at the bottom
-     right of the desktop, outside the #desk drag & drop strip. A plain button
-     with a descriptive title/aria-label only: no click behaviour is invented
-     here (the trash easter egg belongs to AT-IDEAS-1). -->
-  <button type="button" class="desk-item desk-trash" id="desk-trash" title="Corbeille" aria-label="Corbeille" data-en="Recycle Bin" data-fr="Corbeille">
+     right of the desktop, outside the #desk drag & drop strip. AT-TRASH-2: the
+     button now opens the Recycle Bin window declared with the other windows
+     further down the page, so it advertises a dialog the way the two other
+     desktop shortcuts do. -->
+  <button type="button" class="desk-item desk-trash" id="desk-trash" title="Corbeille" aria-label="Corbeille" aria-haspopup="dialog" aria-expanded="false" data-en="Recycle Bin" data-fr="Corbeille">
     <span class="desk-ico"><img src="img/xp/xp-trash.png" alt="" width="32" height="32" /></span>
     <span class="desk-lbl" data-en="Recycle Bin" data-fr="Corbeille">Corbeille</span>
   </button>
@@ -1410,6 +1411,60 @@ handshake_agent=machine-signal
      while empty; each mini-bar restores its window on click. Deliberately no
      global taskbar, no Start button. -->
 <div id="min-dock" role="group" aria-label="Minimized windows" data-en="Minimized windows" data-fr="Fenêtres réduites" hidden></div>
+
+<!-- AT-TRASH-2: the Recycle Bin window, opened by a click on #desk-trash. It is
+     the fourth instance of the shared window decorator (AT-WINCHROME-1) and it
+     borrows it instead of restating it: the same .props-bar title bar, the same
+     .props-title, the same .props-btn caption button and the same --wdg- token
+     set as the main window and the two floating windows, so it is declined by
+     whichever theme draws the page (XP Luna, XP dark, Mandriva KDE 3.5 and the
+     neutral decorator) and no style here is written per theme. Only the frame
+     rule of .trash-win lives in css/window-chrome.css, next to the rest of the
+     window chrome.
+     What it holds is a joke and only a joke: four files no architect would
+     defend in a review, each named once per language, with no client, no
+     customer, no project and no claim about anyone's history. "Empty Recycle
+     Bin" clears the list and leaves a clean empty state whose "Restore" button
+     puts the four files back, so the easter egg can be played again. Drag,
+     close, Escape and the focus return are wired in js/desktop-icons.js
+     through the same js/window-drag.js helper as every other window.
+     No data-en/data-fr on this container on purpose: the language script writes
+     textContent onto any labelled element, which would wipe the window. The
+     title, the labels and the two buttons carry the pair instead. -->
+<div class="trash-win" id="trash-win" role="dialog" aria-labelledby="trash-title" hidden>
+  <div class="props-bar" id="trash-drag">
+    <img class="wdg-ico" src="img/xp/xp-trash.png" alt="" width="16" height="16" />
+    <span class="props-title" id="trash-title" data-en="Recycle Bin" data-fr="Corbeille">Recycle Bin</span>
+    <button type="button" class="props-btn" id="trash-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  </div>
+  <div class="trash-body">
+    <p class="trash-hint" data-en="Nothing in here goes to production." data-fr="Rien ici ne part en production.">Nothing in here goes to production.</p>
+    <ul class="trash-list" id="trash-list" role="list" aria-label="Files" data-en="Files" data-fr="Fichiers">
+      <li class="trash-item">
+        <span class="trash-name" data-en="lift-and-shift-without-governance.pptx" data-fr="lift-and-shift-sans-gouvernance.pptx">lift-and-shift-without-governance.pptx</span>
+        <span class="trash-meta" data-en="41 MB, 84 slides, 0 diagram" data-fr="41 Mo, 84 diapositives, 0 schéma">41 MB, 84 slides, 0 diagram</span>
+      </li>
+      <li class="trash-item">
+        <span class="trash-name" data-en="forgotten-nat-gateway.csv" data-fr="nat-gateway-oubliee.csv">forgotten-nat-gateway.csv</span>
+        <span class="trash-meta" data-en="3 KB, one row, no header" data-fr="3 Ko, une ligne, aucun en-tête">3 KB, one row, no header</span>
+      </li>
+      <li class="trash-item">
+        <span class="trash-name" data-en="powerpoint-architecture-slides.ppt" data-fr="slides-architecture-powerpoint.ppt">powerpoint-architecture-slides.ppt</span>
+        <span class="trash-meta" data-en="18 MB, 12 slides, 11 bullets" data-fr="18 Mo, 12 diapositives, 11 puces">18 MB, 12 slides, 11 bullets</span>
+      </li>
+      <li class="trash-item">
+        <span class="trash-name" data-en="post-mortem-without-action-items.pdf" data-fr="post-mortem-sans-action-corrective.pdf">post-mortem-without-action-items.pdf</span>
+        <span class="trash-meta" data-en="212 KB, 6 pages, 0 action" data-fr="212 Ko, 6 pages, 0 action">212 KB, 6 pages, 0 action</span>
+      </li>
+    </ul>
+    <p class="trash-empty" id="trash-empty" hidden data-en="The Recycle Bin is empty. Nothing left to throw away." data-fr="La Corbeille est vide. Plus rien à jeter.">The Recycle Bin is empty. Nothing left to throw away.</p>
+  </div>
+  <div class="trash-foot">
+    <span class="trash-count" id="trash-count" role="status" data-en="4 items" data-fr="4 éléments">4 items</span>
+    <button type="button" class="trash-btn" id="trash-empty-btn" data-en="Empty Recycle Bin" data-fr="Vider la Corbeille">Empty Recycle Bin</button>
+    <button type="button" class="trash-btn" id="trash-restore-btn" data-en="Restore" data-fr="Restaurer" disabled>Restore</button>
+  </div>
+</div>
 <script defer src="js/core.js"></script>
 <script defer src="js/lang.js"></script>
 <script defer src="js/theme.js"></script>

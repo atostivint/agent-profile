@@ -113,3 +113,52 @@
      the pale Mandriva gradient, so the text does not wash out there while the
      Vortec wallpaper reads the same. Fixed, so it scrolls with no content and
      cannot widen the page. */
+
+  /* ---- AT-TRASH-2: the inside of the Recycle Bin window ---------------- */
+  /* The frame, the title bar and the caption button of this window are the
+     shared window decorator (see the .trash-win block in
+     css/window-chrome.css), so what is declared here is only the client area:
+     a one line hint, four rows of a name and its caption, the empty state that
+     replaces them, and a footer that holds the item count and the two buttons.
+     Every surface and every text colour is a decorator token, so the window
+     follows the theme it is drawn in (white client area and beige status strip
+     in XP Luna, the dark well of XP dark, the Plastik grey of KDE 3.5) instead
+     of carrying four rules of its own. */
+  .trash-body {
+    flex: 1 1 auto; min-height: 0; overflow: auto;
+    padding: 12px 14px 10px;
+    background: var(--wdg-client-bg); color: var(--ink);
+    font: 12px/1.45 Tahoma, Verdana, sans-serif;
+  }
+  .trash-hint { margin: 0 0 8px; color: var(--dim); }
+  .trash-list { margin: 0; padding: 0; list-style: none; }
+  .trash-list[hidden], .trash-empty[hidden], .trash-item[hidden] { display: none; }
+  .trash-item { display: flex; align-items: baseline; gap: 10px; padding: 5px 2px; }
+  .trash-item + .trash-item { border-top: 1px solid var(--line); }
+  /* A file name is one long unbreakable token, so it wraps inside the window
+     instead of widening it: the caption keeps its own column on the right. */
+  .trash-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+  .trash-meta { flex: 0 0 auto; color: var(--dim); font-size: 11px; text-align: right; }
+  .trash-empty { margin: 12px 0 4px; color: var(--dim); }
+  .trash-foot {
+    flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center;
+    gap: 6px 8px; padding: 8px 10px;
+    background: var(--wdg-status-bg);
+    border-top: 1px solid var(--wdg-status-rule);
+    color: var(--wdg-status-fg);
+  }
+  .trash-count { flex: 1 1 6rem; min-width: 0; font: 11px/1.2 Tahoma, Verdana, sans-serif; }
+  /* The buttons are dialog buttons of the scheme: the chrome face, the line
+     colour and the accent on hover, the same three tokens in every theme. */
+  .trash-btn {
+    flex: 0 0 auto; min-height: 24px; padding: 3px 10px;
+    border: 1px solid var(--line); border-radius: 3px;
+    background: var(--chrome); color: var(--ink);
+    font: inherit; font-size: 11px; line-height: 1.2; cursor: pointer;
+  }
+  .trash-btn:hover:not([disabled]) { border-color: var(--accent); }
+  .trash-btn:focus-visible { outline: 1px dotted var(--ink); outline-offset: -3px; }
+  /* Emptying the bin disables the button that empties it, and only the
+     restore button brings the four files back: a disabled face is dimmed, not
+     recoloured, so it stays legible in the three themes. */
+  .trash-btn[disabled] { opacity: .55; cursor: default; }

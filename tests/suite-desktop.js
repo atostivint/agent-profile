@@ -406,10 +406,187 @@ window.__TESTS.push(
       const zOk = zWinPos === 'relative' && zWin === 10 && zDesk === 1 &&
                   zTrash === 1 && zIconZ === 2 && zOver &&
                   zWin > zDesk && zWin > zTrash && zWin > zIconZ;
+      /* AT-TRASH-2: the Recycle Bin window. A click on the desktop bin opens a
+         small window that borrows the shared window decorator (AT-WINCHROME-1)
+         instead of restating it, so it is declined by the theme that draws the
+         page: the title bar, the caption button and the frame of this window
+         are compared with the ones of the Projets folder in XP Luna, XP dark,
+         Mandriva KDE 3.5 and the neutral token set, and the same tokens have to
+         paint both. Its four rows are the joke, and the two buttons play it:
+         emptying leaves a clean empty state, restoring puts the four files
+         back. The block drives the desktop width, because the bin is hidden
+         under 600px (the one column layout), and gives the width and the theme
+         back before the rest of the suite reads them. */
+      frame.style.width = '1370px';
+      await sleep(250);
+      await setLang('en');
+      const badPunctT = /[\u2013\u2014\u2026\u2018\u2019\u201C\u201D\u00AB\u00BB]/;
+      const trashClosed0 = !!q('#trash-win') && !!q('#desk-trash') &&
+                           q('#trash-win').hidden && hidden(q('#trash-win')) &&
+                           q('#desk-trash').getAttribute('aria-expanded') === 'false' &&
+                           q('#desk-trash').getAttribute('aria-haspopup') === 'dialog';
+      click('#desk-trash');
+      await sleep(160);
+      const tWin = q('#trash-win');
+      const tOpened = !tWin.hidden && visible(tWin) &&
+                      q('#desk-trash').getAttribute('aria-expanded') === 'true' &&
+                      tWin.getAttribute('role') === 'dialog' &&
+                      tWin.getAttribute('aria-labelledby') === 'trash-title' &&
+                      d().activeElement === q('#trash-close');
+      const tNamesEn = qa('#trash-win .trash-name').map(n => n.textContent.trim()).join('|');
+      const tNamesEnOk = tNamesEn === 'lift-and-shift-without-governance.pptx|forgotten-nat-gateway.csv|' +
+                                    'powerpoint-architecture-slides.ppt|post-mortem-without-action-items.pdf';
+      const tRowsOk = qa('#trash-win .trash-item').length === 4 &&
+                      qa('#trash-win .trash-item').every(visible) &&
+                      qa('#trash-win .trash-meta').every(m => m.textContent.trim().length > 3) &&
+                      (q('#trash-count').textContent || '').trim() === '4 items';
+      const tClean = !badPunctT.test(tWin.textContent);
+      /* One decorator, four windows: every surface of the frame and of the
+         title bar has to be computed from the same token as the Projets folder
+         in the same theme, so a theme cannot paint one and forget the other. */
+      const decoProbe = () => {
+        const barT = w().getComputedStyle(q('#trash-drag'));
+        const barP = w().getComputedStyle(q('#proj-bar'));
+        const winT = w().getComputedStyle(q('#trash-win'));
+        const winP = w().getComputedStyle(q('#proj-win'));
+        const capT = w().getComputedStyle(q('#trash-close'));
+        const capP = w().getComputedStyle(q('#proj-close'));
+        return barT.minHeight === barP.minHeight &&
+               barT.backgroundImage === barP.backgroundImage &&
+               barT.backgroundColor === barP.backgroundColor &&
+               barT.color === barP.color &&
+               barT.textShadow === barP.textShadow &&
+               winT.borderTopColor === winP.borderTopColor &&
+               winT.borderTopWidth === winP.borderTopWidth &&
+               winT.borderTopLeftRadius === winP.borderTopLeftRadius &&
+               capT.width === capP.width && capT.height === capP.height &&
+               capT.borderRadius === capP.borderRadius &&
+               capT.backgroundImage === capP.backgroundImage;
+      };
+      const decoThemes = [];
+      for (const theme of ['xp', 'xp-dark', 'kde3']) {
+        await setTheme(theme);
+        click('#desk-trash');
+        click('#desk-projets');
+        await sleep(200);
+        const bothOpen = visible(q('#trash-win')) && visible(q('#proj-win'));
+        decoThemes.push(theme + ':' + (bothOpen && decoProbe()));
+        click('#trash-close');
+        click('#proj-close');
+        await sleep(120);
+      }
+      /* The fourth theme of the promise is the neutral decorator, the token set
+         every window inherits when the page names no theme of its own: set the
+         attribute by hand for one probe and put the XP theme back below. */
+      d().documentElement.setAttribute('data-theme', 'modern');
+      click('#desk-trash');
+      click('#desk-projets');
+      await sleep(200);
+      const decoNeutral = visible(q('#trash-win')) && decoProbe();
+      click('#trash-close');
+      click('#proj-close');
+      await sleep(120);
+      await setTheme('xp');
+      await setLang('en');
+      /* The two buttons: emptying hides the four rows and shows the empty
+         state, restoring brings the four rows back. */
+      click('#desk-trash');
+      await sleep(150);
+      click('#trash-empty-btn');
+      await sleep(150);
+      const tEmptied = q('#trash-list').hidden && hidden(q('#trash-list')) &&
+                       visible(q('#trash-empty')) &&
+                       qa('#trash-win .trash-item').every(hidden) &&
+                       (q('#trash-count').textContent || '').trim() === '0 items' &&
+                       q('#trash-empty-btn').disabled && !q('#trash-restore-btn').disabled &&
+                       !badPunctT.test(q('#trash-empty').textContent);
+      click('#trash-restore-btn');
+      await sleep(150);
+      const tRestored = !q('#trash-list').hidden && hidden(q('#trash-empty')) &&
+                        qa('#trash-win .trash-item').every(visible) &&
+                        (q('#trash-count').textContent || '').trim() === '4 items' &&
+                        !q('#trash-empty-btn').disabled && q('#trash-restore-btn').disabled;
+      /* Both languages, from the one language toggle: the names, the title and
+         the two buttons follow the page, nothing is left in English in French. */
+      await setLang('fr');
+      await sleep(150);
+      const tFr = qa('#trash-win .trash-name').map(n => n.textContent.trim()).join('|') ===
+                    'lift-and-shift-sans-gouvernance.pptx|nat-gateway-oubliee.csv|' +
+                    'slides-architecture-powerpoint.ppt|post-mortem-sans-action-corrective.pdf' &&
+                  (q('#trash-title').textContent || '').trim() === 'Corbeille' &&
+                  (q('#trash-empty-btn').textContent || '').trim() === 'Vider la Corbeille' &&
+                  (q('#trash-restore-btn').textContent || '').trim() === 'Restaurer' &&
+                  (q('#trash-count').textContent || '').trim() === '4 éléments' &&
+                  !badPunctT.test(q('#trash-win').textContent);
+      await setLang('en');
+      await sleep(120);
+      /* Drag by the title bar, through the same helper as the other windows. */
+      const tBefore = q('#trash-win').getBoundingClientRect();
+      pointerAt(q('#trash-drag'), 'pointerdown', tBefore.left + 40, tBefore.top + 12);
+      pointerAt(d().body, 'pointermove', tBefore.left + 120, tBefore.top + 72);
+      pointerAt(d().body, 'pointerup', tBefore.left + 120, tBefore.top + 72);
+      await sleep(120);
+      const tAfter = q('#trash-win').getBoundingClientRect();
+      const tDragOk = q('#trash-win').classList.contains('is-moved') &&
+                      Math.abs(tAfter.left - (tBefore.left + 80)) <= 3 &&
+                      Math.abs(tAfter.top - (tBefore.top + 60)) <= 3;
+      /* Escape closes one window, and only when no other in page window is
+         open, then the focus comes back to the bin. */
+      d().dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+      await sleep(120);
+      const tEscOk = q('#trash-win').hidden && hidden(q('#trash-win')) &&
+                     q('#desk-trash').getAttribute('aria-expanded') === 'false' &&
+                     d().activeElement === q('#desk-trash');
+      /* The caption button closes it too. */
+      click('#desk-trash');
+      await sleep(140);
+      click('#trash-close');
+      await sleep(120);
+      const tCloseOk = q('#trash-win').hidden && hidden(q('#trash-win')) &&
+                       q('#desk-trash').getAttribute('aria-expanded') === 'false' &&
+                       d().activeElement === q('#desk-trash');
+      /* AT-ZINDEX-1: a window, so it paints over the desktop furniture and
+         stays under the two windows that have to cover it. */
+      click('#desk-trash');
+      await sleep(140);
+      const tZ = (() => {
+        const zOf = sel => {
+          const el = q(sel);
+          const z = el ? w().getComputedStyle(el).zIndex : 'auto';
+          return z === 'auto' || z === '' ? null : parseInt(z, 10);
+        };
+        const box = q('#trash-win').getBoundingClientRect();
+        const hit = d().elementFromPoint(Math.round(box.left + box.width / 2),
+                                         Math.round(box.top + box.height / 2));
+        return zOf('#trash-win') > zOf('#desk-trash') && zOf('#trash-win') > zOf('#desk .desk-item') &&
+               zOf('#trash-win') < zOf('#props-panel') && !!hit && q('#trash-win').contains(hit);
+      })();
+      /* 390px: the window is clamped to the viewport and adds no sideways
+         overflow to the page behind it. The reference is the viewport width,
+         not the client width: a fixed dialog is centred on the viewport, so
+         with the classic desktop scrollbar of this frame its right edge can
+         sit a couple of pixels over the client box without overflowing the
+         document, which is what the scrollWidth check below covers. */
+      frame.style.width = '390px';
+      await sleep(280);
+      const tRoot = d().documentElement;
+      const tView390 = w().innerWidth;
+      const tBox390 = q('#trash-win').getBoundingClientRect();
+      const tMobileOk = tBox390.left >= 0 && tBox390.right <= tView390 + 1 &&
+                        tBox390.width <= tView390 - 20 &&
+                        tRoot.scrollWidth === tRoot.clientWidth;
+      click('#trash-close');
+      await sleep(120);
+      frame.style.width = '';
+      await sleep(200);
+      const trashOk = trashClosed0 && tOpened && tNamesEnOk && tRowsOk && tClean &&
+                      decoThemes.every(x => x.endsWith(':true')) && decoNeutral &&
+                      tEmptied && tRestored && tFr && tDragOk && tEscOk && tCloseOk &&
+                      tZ && tMobileOk;
       const ok = sidebar.every(x => x.endsWith(':true')) && center.every(x => x.endsWith(':0')) &&
                  minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
                  sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack && rzOk &&
-                 scrollXpOk && kdeScrollOk && xdScrollOk && minOk && zOk;
+                 scrollXpOk && kdeScrollOk && xdScrollOk && minOk && zOk && trashOk;
       const shell = { ok, detail: 'sidebarGone=' + sidebar.join(',') + ', centerDelta=' + center.join(',') +
                           ', minos=' + minosSizes.join(',') +
                           ', max=' + maxed + ', restore=' + restored +
@@ -429,7 +606,15 @@ window.__TESTS.push(
                           ', 390=' + mobileOk + '/' + mobileRestore + ')' +
                           ', zindex=' + zOk + ' (desk=' + zDesk + ', icon=' + zIconZ +
                           ', trash=' + zTrash + ', win=' + zWin + '/' + zWinPos +
-                          ', paintsOverTrash=' + zOver + ')' };
+                          ', paintsOverTrash=' + zOver + ')' +
+                          ', trash=' + trashOk + ' (closed=' + trashClosed0 + ', open=' + tOpened +
+                          ', names=' + tNamesEnOk + ', rows=' + tRowsOk + ', punct=' + tClean +
+                          ', decorator=' + decoThemes.join(',') + '/neutral=' + decoNeutral +
+                          ', empty=' + tEmptied + ', restore=' + tRestored + ', fr=' + tFr +
+                          ', drag=' + tDragOk + ' (' + Math.round(tAfter.left - tBefore.left) + 'x' +
+                          Math.round(tAfter.top - tBefore.top) + ')' +
+                          ', esc=' + tEscOk + ', close=' + tCloseOk + ', z=' + tZ +
+                          ', 390=' + tMobileOk + ')' };
       const projects = await window.__PROJECTS_CHECKS();
       return { ok: shell.ok && projects.ok,
                detail: shell.detail + ', projects=' + projects.detail };

@@ -55,3 +55,30 @@ explicite) ; même traitement que les 10 icônes du staging `xp-authentic/`
 | `img/xp/github-mark.png` | `74cf90ac2fe6624ab1056cacea11cf7ed4f8bef54bbb0e869638013bba45bc08` | PNG 32x32, 8 bits, RGBA (colortype 6), non entrelacé, 958 octets | GitHub Mark officiel (invertocat), servi tel quel par le CDN officiel de GitHub : <https://github.githubassets.com/favicons/favicon.png> (le SVG jumeau <https://github.githubassets.com/favicons/favicon.svg>, viewBox 32x32, confirme la marque). Téléchargé le 2026-12-05 sans redimensionnement ni retouche ; SHA-256 identique après copie dans ce worktree. |
 
 Rôle : icône bureau « Projets » (`#desk-projets`) et icône de la barre de titre de la fenêtre Explorateur `#proj-win` dans `index.html`. Aucun asset inventé ni dessiné : le fichier est l'actif officiel de github.githubassets.com, copié octet pour octet. Servi en HTTP 200 depuis la racine de ce dépôt (assertion `markOk` du test `projects_cards` dans `tests.html`, fetch direct sur `img/xp/github-mark.png`). Licence : marque GitHub servie publiquement par son CDN (charte sur <https://github.com/logos>).
+
+## Ajout AT-TRASH-1 (branche vibe/at-trash-1, 2026-12-06)
+
+| fichier | SHA-256 | dimensions | source exacte |
+|---|---|---|---|
+| `img/xp/xp-trash.png` | `66dd6674b93735e59f125ef997b3cdffb2f6ca6dfe1345d416788c62a8c84c8c` | PNG 32x32, 8 bits, RGBA (colortype 6), non entrelacé, 1801 octets | `shell32.dll` Windows XP (PE32, 8 461 312 octets, SHA-256 `7c201e812138e2b9cbc2aa94e41d5573775d893b8104833a997acc79486d9a3a`), ressource **RT_GROUP_ICON n° 32** (Corbeille vide / Recycle Bin empty ; la n° 33 est la corbeille pleine, non utilisée), frame natif **32 px 32 bpp** = **RT_ICON n° 265** (4264 octets bruts, SHA-256 `9fb9498cdbfb5d23138324c9c4aa60b970a92788038ff3ac403696f82ef53e8d`), extrait sans redimensionnement |
+
+Source A (dépôt) : `bartekl1/windows-ui-assets`, fichier
+<https://raw.githubusercontent.com/bartekl1/windows-ui-assets/main/Icons/Windows%20XP/dll/shell32.dll>
+(SHA-256 du DLL vérifié localement : `7c201e812138e2b9cbc2aa94e41d5573775d893b8104833a997acc79486d9a3a`,
+copie de travail `C:/Users/elekt/AppData/Local/Temp/shell32_xp.dll`).
+Extraction : script `pefile` (staging
+`C:/Users/elekt/AppData/Local/Temp/xp-icons/_trash1-work/extract_trash.py`) ; ICO
+intermédiaire reconstruit conservé dans
+`C:/Users/elekt/AppData/Local/Temp/xp-icons/_trash1-work/source/shell32_xp_icon32.ico`
+SHA-256 `2638f1d446008945bf53a9583ecf94118e70482993b7c3c5eeb7d9e1a6df7c19`.
+Identification de la ressource : planche de contact des RT_GROUP_ICON 25 à 45
+(`_trash1-work/sheet-25-45.png`) plus rendu x8 des frames 32 px des n° 31/32/33
+(`_trash1-work/verify-31-33.png`) : n° 31 sans frame 32 bpp, n° 32 = corbeille
+vide (icône de bureau XP par défaut), n° 33 = corbeille pleine.
+
+Rôle : icône fixe en bas à droite du bureau (`#desk-trash`, hors de la grille
+`#desk`, position `fixed`), visible dans tous les thèmes, libellé
+« Corbeille » / « Recycle Bin » ; masquée proprement sous 600 px. Servi en
+HTTP 200 depuis la racine du dépôt (assertions du test `chrome_and_removals`
+dans `tests.html`, fetch direct sur `img/xp/xp-trash.png`). Licence : binaire
+Microsoft, même traitement que les extraits shell32.dll ci-dessus.

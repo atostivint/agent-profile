@@ -530,6 +530,7 @@
         .map(i => Math.round(i.getBoundingClientRect().width) + 'x' +
                   Math.round(i.getBoundingClientRect().height));
       const deskThemes = [];
+      const trashThemes = [];
       for (const theme of ['xp', 'highcontrast', 'kde3']) {
         await setTheme(theme);
         const items = qa('.desk .desk-item');
@@ -539,6 +540,13 @@
                       Math.round(i.getBoundingClientRect().height) === 32);
         deskThemes.push(theme + ':' + (items.length === 8 && content.length === 7 &&
                                       items.every(visible) && sized));
+        /* AT-TRASH-1: the Recycle Bin stays a visible fixed bottom-right
+           icon in every theme, outside the #desk strip. */
+        const trashT = q('#desk-trash');
+        const tBox = trashT ? trashT.getBoundingClientRect() : { right: -1 };
+        trashThemes.push(theme + ':' + (!!trashT && visible(trashT) &&
+          w().getComputedStyle(trashT).position === 'fixed' &&
+          tBox.right >= w().innerWidth - 40 && tBox.right <= w().innerWidth));
       }
       await setTheme('xp');
       const deskServed = [];
@@ -546,6 +554,30 @@
         try { deskServed.push((await fetch(new URL(img.getAttribute('src'), w().location.href), { cache: 'no-store' })).status); }
         catch (e) { deskServed.push(0); }
       }
+      /* AT-TRASH-1: fixed bottom-right Recycle Bin, outside the #desk drag
+         & drop strip, real shell32.dll bitmap (RT_GROUP_ICON 32, frame 32x32
+         32bpp, see img/xp/MANIFEST-additions.md) served HTTP 200, 32 px box,
+         descriptive title/aria-label, FR/EN label, not draggable. */
+      const trash = q('#desk-trash');
+      const trashImg = trash ? trash.querySelector('.desk-ico img') : null;
+      const trashSrc = trashImg ? new URL(trashImg.getAttribute('src'), w().location.href).pathname : '';
+      let trashServed = 0;
+      try { trashServed = (await fetch(new URL(trashImg.getAttribute('src'), w().location.href), { cache: 'no-store' })).status; } catch (e) {}
+      const trashBox = trash ? trash.getBoundingClientRect() : { right: -1, bottom: -1 };
+      const trashLabel = trash ? ((trash.querySelector('.desk-lbl') || {}).textContent || '').trim() : '';
+      const trashFixed = !!trash && w().getComputedStyle(trash).position === 'fixed' &&
+                         trashBox.right >= w().innerWidth - 40 && trashBox.right <= w().innerWidth &&
+                         trashBox.bottom >= w().innerHeight - 40 && trashBox.bottom <= w().innerHeight;
+      const trashOk = !!trash && !!trashImg && trashSrc.endsWith('/img/xp/xp-trash.png') &&
+                      trashServed === 200 && trashImg.naturalWidth === 32 && trashImg.naturalHeight === 32 &&
+                      Math.round(trashImg.getBoundingClientRect().width) === 32 &&
+                      Math.round(trashImg.getBoundingClientRect().height) === 32 &&
+                      visible(trash) && trashFixed &&
+                      !!q('#desk') && !q('#desk').contains(trash) && !trash.classList.contains('is-floating') &&
+                      /^(Corbeille|Recycle Bin)$/.test(trashLabel) &&
+                      /^(Corbeille|Recycle Bin)$/.test(trash.getAttribute('title') || '') &&
+                      /^(Corbeille|Recycle Bin)$/.test(trash.getAttribute('aria-label') || '') &&
+                      trashThemes.every(x => x.endsWith(':true'));
       /* Projets is a button now: it opens the folder window inside this page;
          the repository, the CV, LinkedIn, E-mail and the blog are anchors. */
       const deskLinks = qa('.desk a.desk-item').map(a => a.getAttribute('href')).join(',') ===
@@ -635,7 +667,7 @@
       frame.style.width = '';
       await sleep(150);
       const deskOk = deskXpOk && deskThemes.every(x => x.endsWith(':true')) &&
-                     deskOpened && deskClosed && deskFrame.endsWith('stats.html') && dragOk;
+                     deskOpened && deskClosed && deskFrame.endsWith('stats.html') && dragOk && trashOk;
       const ok = noPrefTheme === 'xp' && noPrefScheme === 'light' && noPrefOptions.length === 3 &&
                  noPrefOptions.join(',') === 'xp,highcontrast,kde3' && noPrefCheckedOk &&
                  wallpaperOk && hcKept && bogusOk && defaultStoredOk && kdeStyled &&
@@ -664,6 +696,8 @@
                            deskServed.join('+') + '/' + deskLabelsOk + '/' + deskThemes.join(',') + '/' +
                            deskLinks + '/' + repoIconOk + '/' + arrowsOk + '/' + dragOk + '/' +
                            deskOpened + '/' + deskClosed + '/' + deskFrame + ')' +
+                           ', trash=' + trashOk + ' (' + trashSrc + '/' + trashServed + '/' + trashFixed + '/' +
+                           !q('#desk').contains(trash) + '/' + trashLabel + '/' + trashThemes.join(',') + ')' +
                            ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' };
     }],
 
@@ -1597,6 +1631,7 @@
       const bubbles = [];
       const widths = [];
       const opens = [];
+      const trashStates = [];
       for (const width of [360, 390, 756, 1370]) {
         frame.style.width = width + 'px';
         await sleep(180);
@@ -1607,6 +1642,10 @@
         bubbles.push(width + ':' + bubbleInside);
         widths.push(width + ':' + Math.round(rect.width));
         opens.push(width + ':' + visible(q('#minos-assistant')));
+        /* AT-TRASH-1: under 600px the fixed Recycle Bin is hidden cleanly,
+           above it stays visible; either way no horizontal overflow. */
+        const trashEl = q('#desk-trash');
+        trashStates.push(width + ':' + (width <= 600 ? hidden(trashEl) : visible(trashEl)));
       }
       /* Mobile mode (<= 600 px): full-width window, 1-row XP toolbar, and
          off-canvas rail drawer with /index.md, util links, and Escape focus restore. */
@@ -1806,11 +1845,13 @@
       const dismissOk = dismissStored && dismissFlagRead && dismissHolds && dismissCleared;
       return { ok: baguetteOff && assistantOpen && opens.every(x => x.endsWith(':true')) &&
                    results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&
+                   trashStates.every(x => x.endsWith(':true')) &&
                    widths.every(x => x.endsWith(':220')) &&
                    escapeClosed && escapeFocus && dismissOk && mobileModeOk && touchOk,
                detail: 'baguetteOff=' + baguetteOff + ', assistantOpen=' + assistantOpen +
                        ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +
                        ', bubble=' + bubbles.join(', ') + ', bubbleWidth=' + widths.join(', ') +
+                       ', trash=' + trashStates.join(', ') +
                        ', escape=' + escapeClosed + '/' + escapeFocus +
                        ', dismiss=' + [dismissOpen, dismissStored, dismissFlagRead, petBack, dismissHolds, dismissCleared].join('/') +
                        ', mobile=' + [winFull, xpToolbarSingleRow, drawerStartsClosed, drawerOpened, drawerClosed].join('/') +

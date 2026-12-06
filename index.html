@@ -573,6 +573,25 @@
   .desk-item { touch-action: none; }
   .desk-item.is-floating { position: absolute; margin: 0; z-index: 6; width: auto; max-width: 100%; }
   .desk-item.is-dragging { opacity: .85; cursor: grabbing; }
+  /* AT-TRASH-1: the Recycle Bin is pinned at the bottom right of the desktop,
+     outside the #desk strip, so it is not part of the drag & drop grid (the
+     drag script only manages .desk-item nodes inside #desk). Like the strip,
+     it paints the wallpaper itself in the themes whose <body> is flat, and
+     stays transparent where <body> already carries a wallpaper (XP Vortec,
+     Mandriva). Under 600px it is hidden cleanly, see the mobile block. */
+  .desk-trash {
+    position: fixed; right: 14px; bottom: 14px; z-index: 120;
+    width: 88px; margin: 0;
+    background-color: #0b1a4a;
+    background-image: url("img/xp/vortec-space.jpg");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    border-radius: 4px;
+  }
+  html[data-theme="xp"] .desk-trash,
+  html[data-theme="kde3"] .desk-trash { background: transparent; }
 
   /* ---- Projets folder, opened in the page (AT-PROJ-1, amendement 2026-12-05)
      The desktop shortcut (the official GitHub Mark) opens an Explorer window
@@ -917,6 +936,10 @@
     /* AT-STATUSBAR-1: the status bar is window chrome; under 600px it is
        hidden cleanly, like the mac dots, so the 390px layout is unchanged. */
     html[data-theme="xp"] .xp-statusbar { display: none; }
+    /* AT-TRASH-1: the fixed bottom-right Recycle Bin is desktop chrome; under
+       600px it is hidden cleanly, so the one column layout keeps no fixed
+       overlay and nothing overlaps while scrolling. */
+    .desk-trash { display: none; }
     .shell { grid-template-columns: minmax(0, 1fr); }
     /* one screen column left: the shortcuts turn into a row under the bar,
        still over the wallpaper strip, each one a third of the width and
@@ -1823,6 +1846,15 @@
       <span class="desk-lbl">English</span>
     </button>
   </nav>
+  <!-- AT-TRASH-1: the XP Recycle Bin (shell32.dll, RT_GROUP_ICON n 32, frame
+     natif 32x32 32bpp, voir img/xp/MANIFEST-additions.md) pinned at the bottom
+     right of the desktop, outside the #desk drag & drop strip. A plain button
+     with a descriptive title/aria-label only: no click behaviour is invented
+     here (the trash easter egg belongs to AT-IDEAS-1). -->
+  <button type="button" class="desk-item desk-trash" id="desk-trash" title="Corbeille" aria-label="Corbeille" data-en="Recycle Bin" data-fr="Corbeille">
+    <span class="desk-ico"><img src="img/xp/xp-trash.png" alt="" width="32" height="32" /></span>
+    <span class="desk-lbl" data-en="Recycle Bin" data-fr="Corbeille">Corbeille</span>
+  </button>
 
   <main id="main-content" tabindex="-1">
     <div class="win">

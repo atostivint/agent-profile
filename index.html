@@ -520,6 +520,33 @@
     content: ""; position: absolute; left: 5px; top: 3px;
     border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid #ffffff;
   }
+  /* AT-NOTICE-1: the Internet Explorer information bar, the yellow strip
+     Internet Explorer 6 shows under the address bar. Luna colours are the
+     measured ones: pale yellow #ffffe1, one hairline #aca899 at the foot,
+     Tahoma 11px black text, and the Windows Security shield of the period
+     (img/xp/xp-shield.png, 16x16 native frame of xpsp2res.dll ICONGROUP
+     6105, see img/MANIFEST.md). The bar is part of the window on every
+     theme: kde3 keeps the yellow and brings its own hairline, high contrast
+     turns it black and white like the rest of that scheme. */
+  .ie-infobar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 4px 8px;
+    background: #ffffe1; color: #000000;
+    border-bottom: 1px solid #aca899;
+    font: 11px/1.45 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+  }
+  .ie-infobar-ico { flex: 0 0 16px; width: 16px; height: 16px; image-rendering: pixelated; }
+  .ie-infobar-msg { min-width: 0; }
+  .ie-infobar a { color: #0000cc; text-decoration: underline; }
+  .ie-infobar a:hover { color: #cc0000; }
+  .ie-infobar a:focus-visible { outline: 1px dotted #000000; outline-offset: 1px; }
+  html[data-theme="kde3"] .ie-infobar { border-bottom-color: #b4b4b4; font-size: 12px; }
+  html[data-theme="highcontrast"] .ie-infobar {
+    background: #000000; color: #ffffff; border-bottom: 1px solid #ffffff; font-size: 12px;
+  }
+  html[data-theme="highcontrast"] .ie-infobar a { color: #ffff00; }
+  html[data-theme="highcontrast"] .ie-infobar a:hover { color: #ffffff; }
+  html[data-theme="highcontrast"] .ie-infobar a:focus-visible { outline: 1px dotted #ffffff; outline-offset: 1px; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -1994,6 +2021,17 @@
           </div>
         </div>
         <button type="button" class="xp-go"><span class="xp-go-ico" aria-hidden="true"></span><span data-en="Go" data-fr="Go">Go</span></button>
+      </div>
+      <!-- AT-NOTICE-1: the strip under the address bar is the Internet
+           Explorer information bar. The shield is the 16x16 Windows Security
+           bitmap of xpsp2res.dll (ICONGROUP 6105, see img/MANIFEST.md); the
+           label and the /index.md link follow the page language through
+           data-en/data-fr, and the link stays a real anchor so the keyboard
+           reaches it on every theme. -->
+      <div class="ie-infobar" id="ie-infobar" role="note">
+        <img class="ie-infobar-ico" src="img/xp/xp-shield.png" alt="" width="16" height="16" />
+        <span class="ie-infobar-msg" id="ie-infobar-msg" data-en="Are you an agent? The machine-readable profile is" data-fr="Vous êtes un agent ? Le profil lisible par machine est">Are you an agent? The machine-readable profile is</span>
+        <a class="ie-infobar-link" id="ie-infobar-link" href="/index.md">/index.md</a>
       </div>
       <div class="lang" lang="en" id="lang-en">
        <div class="body">

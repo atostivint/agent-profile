@@ -61,15 +61,29 @@
        layout keeps no fixed overlay in its top right corner. */
     .desk-version { display: none; }
     .shell { grid-template-columns: minmax(0, 1fr); }
-    /* one screen column left: the shortcuts turn into a row under the bar,
-       still over the wallpaper strip, each one a third of the width and
-       allowed to shrink, so the row never pushes the page sideways */
+    /* AT-PERF-MOBILE-1: one screen column left, and eight shortcuts do not
+       fit in one phone row. In a single row each item was 44 px wide at 390 px
+       and 40 px at 360 px, so the label under the icon broke inside the words
+       ("Propriet / es / du / projet") over three or four clipped lines, and
+       the language flag ended up as the last crumb of a 40 px strip. The
+       shortcuts are a two row grid of four columns instead: every icon and
+       the flag stay on screen with no sideways scrolling, each item clears the
+       44 px touch target, and the label keeps two lines before it ellipsises
+       the way an XP file name does. */
     .desk {
-      position: relative; height: auto; flex-direction: row; align-items: flex-start;
-      gap: 4px; padding: 8px 6px;
+      position: relative; height: auto;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start; gap: 2px 4px; padding: 8px 6px;
       border-bottom: 1px solid rgba(255, 255, 255, .18);
     }
-    .desk-item { flex: 1 1 0; min-width: 0; }
+    .desk-item {
+      width: auto; min-width: 0; min-height: 44px;
+      padding: 4px 2px; gap: 3px;
+    }
+    .desk-item .desk-lbl {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+      max-height: 2.5em; overflow: hidden;
+    }
     /* AT-RAIL-REMOVE-1: the sticky bar and its off-canvas drawer left with
        the sidebar. Nothing sits over the top of the page any more, so the
        anchors no longer need the 68 px clearance the bar used to cost. */

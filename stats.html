@@ -417,6 +417,12 @@
     }
     .brand-name { font-size:22px; }
     html[data-theme="xp"] .pane { padding:10px 11px 12px; margin:0 6px 6px; }
+    /* Eight tabs on a 390px screen: with the 24% basis of the wide XP strip
+       they crowd each other, so they size to their label here and wrap the
+       longer ones on two lines instead of running into the next tab. */
+    html[data-theme="xp"] .tabs [role="tab"] {
+      flex:1 1 auto; min-width:0; margin:0 1px -1px 0; padding:3px 5px; font-size:11px;
+    }
   }
   /* Inside the parent panel the iframe is the window content: the parent already
      draws the border, the title bar and the buttons, so fill the frame and hide
@@ -452,6 +458,7 @@
   <div class="body">
     <div class="tabs" role="tablist" aria-orientation="horizontal" data-en-label="Sections" data-fr-label="Sections">
       <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0" data-tab="overview"><span data-en="Overview" data-fr="Vue d'ensemble">Vue d'ensemble</span></button>
+      <button type="button" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-tab="sources"><span data-en="Session sources" data-fr="Sources de sessions">Sources de sessions</span></button>
       <button type="button" role="tab" id="tab-system" aria-controls="panel-system" aria-selected="false" tabindex="-1" data-tab="system"><span data-en="General" data-fr="Général">Général</span></button>
       <button type="button" role="tab" id="tab-prompts" aria-controls="panel-prompts" aria-selected="false" tabindex="-1" data-tab="prompts"><span data-en="Prompts" data-fr="Prompts">Prompts</span></button>
       <button type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" tabindex="-1" data-tab="models"><span data-en="Models" data-fr="Modèles">Modèles</span></button>
@@ -550,6 +557,42 @@
         </div>
         <p class="note" data-en="Bars are each call count against the largest of the ten, so the ten compare with each other. No total is published, so none is claimed here." data-fr="Les barres rapportent chaque nombre d'appels au plus grand des dix, pour que les dix se comparent entre eux. Aucun total n'est publié, donc aucun n'est avancé ici.">Les barres rapportent chaque nombre d'appels au plus grand des dix, pour que les dix se comparent entre eux. Aucun total n'est publié, donc aucun n'est avancé ici.</p>
         <p class="note" data-en="Repository language breakdown and per-period activity are not published in this snapshot: they are not shown, rather than estimated." data-fr="La répartition des langages du dépôt et l'activité par période ne sont pas publiées dans cet instantané: elles ne sont pas affichées plutôt que d'être estimées.">La répartition des langages du dépôt et l'activité par période ne sont pas publiées dans cet instantané: elles ne sont pas affichées plutôt que d'être estimées.</p>
+      </section>
+
+      <section role="tabpanel" id="panel-sources" aria-labelledby="tab-sources" tabindex="0" hidden>
+        <h2 class="group-title" data-en="Session sources" data-fr="Sources de sessions">Sources de sessions</h2>
+        <p class="lead" data-en="Aggregates only: no conversation content, no title, no prompt and no message is read or displayed. Each count carries its exact source and its exact period, and the three sources are never added together. The frozen snapshot of the Overview tab stays as it is, cut off on 2026-12-04; the recounts below are dated 2026-12-06 and kept apart." data-fr="Agrégats uniquement: aucun contenu de conversation, aucun titre, aucun prompt ni message n'est lu ni affiché. Chaque compte porte sa source exacte et sa période exacte, et les trois sources ne sont jamais additionnées. L'instantané figé de l'onglet Vue d'ensemble reste tel quel, arrêté au 2026-12-04; les recomptes ci-dessous sont datés du 2026-12-06 et restent séparés.">Agrégats uniquement: aucun contenu de conversation, aucun titre, aucun prompt ni message n'est lu ni affiché. Chaque compte porte sa source exacte et sa période exacte, et les trois sources ne sont jamais additionnées. L'instantané figé de l'onglet Vue d'ensemble reste tel quel, arrêté au 2026-12-04; les recomptes ci-dessous sont datés du 2026-12-06 et restent séparés.</p>
+
+        <h2 class="group-title">opencode.db</h2>
+        <div class="card">
+          <div class="row"><span class="k" data-en="File" data-fr="Fichier">Fichier</span><span class="v"><code>~/.local/share/opencode/opencode.db</code></span></div>
+          <div class="row"><span class="k" data-en="Table" data-fr="Table">Table</span><span class="v"><code>session_v2</code></span></div>
+          <div class="row"><span class="k" data-en="Sessions, frozen snapshot" data-fr="Sessions, instantané figé">Sessions, instantané figé</span><span class="v big">126</span></div>
+          <div class="row"><span class="k" data-en="Period, frozen snapshot" data-fr="Période, instantané figé">Période, instantané figé</span><span class="v" data-en="2026-11-16 to 2026-12-03" data-fr="du 2026-11-16 au 2026-12-03">du 2026-11-16 au 2026-12-03</span></div>
+          <div class="row"><span class="k" data-en="Sessions, recounted 2026-12-06" data-fr="Sessions, recomptées le 2026-12-06">Sessions, recomptées le 2026-12-06</span><span class="v big">133</span></div>
+          <div class="row"><span class="k" data-en="Period, recounted 2026-12-06" data-fr="Période, recomptée le 2026-12-06">Période, recomptée le 2026-12-06</span><span class="v" data-en="2026-11-16 to 2026-12-05" data-fr="du 2026-11-16 au 2026-12-05">du 2026-11-16 au 2026-12-05</span></div>
+        </div>
+        <p class="note" data-en="The frozen snapshot is 126 sessions created before 2026-12-04, and the same query still returns 126 today, so the snapshot holds. The recount is the same project in the current database: seven sessions more, the last one created on 2026-12-05." data-fr="L'instantané figé, ce sont 126 sessions créées avant le 2026-12-04, et la même requête redonne 126 aujourd'hui, donc l'instantané tient. Le recompte porte sur le même projet dans la base courante: sept sessions de plus, la dernière créée le 2026-12-05.">L'instantané figé, ce sont 126 sessions créées avant le 2026-12-04, et la même requête redonne 126 aujourd'hui, donc l'instantané tient. Le recompte porte sur le même projet dans la base courante: sept sessions de plus, la dernière créée le 2026-12-05.</p>
+
+        <h2 class="group-title">Antigravity</h2>
+        <div class="card">
+          <div class="row"><span class="k" data-en="Folder" data-fr="Dossier">Dossier</span><span class="v"><code>~/.gemini/antigravity/conversations/</code></span></div>
+          <div class="row"><span class="k" data-en="Conversation files" data-fr="Fichiers de conversation">Fichiers de conversation</span><span class="v big">31</span></div>
+          <div class="row"><span class="k" data-en="Breakdown" data-fr="Répartition">Répartition</span><span class="v">30 .db + 1 .pb</span></div>
+          <div class="row"><span class="k" data-en="Period, file modification dates" data-fr="Période, dates de modification des fichiers">Période, dates de modification des fichiers</span><span class="v" data-en="2026-07-10 to 2026-12-06" data-fr="du 2026-07-10 au 2026-12-06">du 2026-07-10 au 2026-12-06</span></div>
+        </div>
+        <p class="note" data-en="One file per conversation, and the folder also holds two sidecar files (-wal and -shm) that are not counted. Nothing inside a file is read: the count is a directory listing and the period comes from the file timestamps." data-fr="Un fichier par conversation, et le dossier contient aussi deux fichiers annexes (-wal et -shm) qui ne sont pas comptés. Rien n'est lu à l'intérieur d'un fichier: le compte vient d'un listage, la période des dates des fichiers.">Un fichier par conversation, et le dossier contient aussi deux fichiers annexes (-wal et -shm) qui ne sont pas comptés. Rien n'est lu à l'intérieur d'un fichier: le compte vient d'un listage, la période des dates des fichiers.</p>
+
+        <h2 class="group-title">Vibe</h2>
+        <div class="card">
+          <div class="row"><span class="k" data-en="Folder" data-fr="Dossier">Dossier</span><span class="v"><code>~/.vibe/logs/session/unified/</code></span></div>
+          <div class="row"><span class="k" data-en="Session folders" data-fr="Dossiers de session">Dossiers de session</span><span class="v big">158</span></div>
+          <div class="row"><span class="k" data-en="Breakdown" data-fr="Répartition">Répartition</span><span class="v" data-en="140 sessions + 18 child sessions" data-fr="140 sessions + 18 sous-sessions">140 sessions + 18 sous-sessions</span></div>
+          <div class="row"><span class="k" data-en="Period, folder creation dates" data-fr="Période, dates de création des dossiers">Période, dates de création des dossiers</span><span class="v" data-en="2026-11-18 to 2026-12-06" data-fr="du 2026-11-18 au 2026-12-06">du 2026-11-18 au 2026-12-06</span></div>
+        </div>
+        <p class="note" data-en="One folder per session and one per child agent session: both are shown rather than merged into a single number. The period is the creation date of the folders, not the date of the last message." data-fr="Un dossier par session et un par session d'agent enfant: les deux sont affichés plutôt que fusionnés en un seul nombre. La période est la date de création des dossiers, pas celle du dernier message.">Un dossier par session et un par session d'agent enfant: les deux sont affichés plutôt que fusionnés en un seul nombre. La période est la date de création des dossiers, pas celle du dernier message.</p>
+
+        <p class="note" data-en="Fixed snapshot: the Overview figures do not move with the visit. The recounts on this tab were taken once, on 2026-12-06, and stay dated as such." data-fr="Instantané figé: les chiffres de la Vue d'ensemble ne bougent pas avec la visite. Les recomptes de cet onglet ont été relevés une fois, le 2026-12-06, et restent datés comme tels.">Instantané figé: les chiffres de la Vue d'ensemble ne bougent pas avec la visite. Les recomptes de cet onglet ont été relevés une fois, le 2026-12-06, et restent datés comme tels.</p>
       </section>
 
       <section role="tabpanel" id="panel-system" aria-labelledby="tab-system" tabindex="0" hidden>
@@ -655,7 +698,7 @@
 (function () {
   var root = document.documentElement;
   var THEMES = ['xp', 'highcontrast', 'kde3'];
-  var TABS = ['overview', 'system', 'prompts', 'models', 'tools', 'hindsight', 'about'];
+  var TABS = ['overview', 'sources', 'system', 'prompts', 'models', 'tools', 'hindsight', 'about'];
   var tablist = document.querySelector('.tabs');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var actions = document.getElementById('actions');

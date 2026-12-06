@@ -389,35 +389,58 @@
     filter: brightness(1.12); border-color: #ffffff;
     background: radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
   }
-  /* AT-MINIMIZE-1: local mini-bar dock, bottom left of the desktop. It is
-     not a taskbar: no Start button, no clock, no global bar. It exists only
-     while at least one XP window is minimized, and each mini-bar restores
-     its own window. Fixed and wrapped inside the viewport at every width,
-     so it never adds horizontal overflow on mobile. */
+  /* AT-MINIMIZE-1 + AT-MINIMIZE-2: local mini-bar dock, bottom right of the
+     desktop. It is not a taskbar: no Start button, no clock, no global bar. It
+     exists only while at least one XP window is minimized, and each mini-bar
+     restores its own window. The dock is anchored 8px from the right edge and
+     80px above the bottom edge: its bottom line clears the two fixed controls
+     of that corner, the Recycle Bin (#desk-trash, bottom 14px, 58px tall, top
+     at 72px) and the Minos launcher (bottom 8px, 43px tall, top at 51px), so
+     nothing overlaps. Bars stack upward from that line, right aligned, and a
+     fixed dock never widens the page, so it adds no horizontal overflow. */
   #min-dock { display: none; }
-  html[data-theme="xp"] #min-dock:not([hidden]) {
-    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px;
-    position: fixed; left: 8px; bottom: 8px; z-index: 360;
+  html[data-theme="xp"] #min-dock:not([hidden]),
+  html[data-theme="xp-dark"] #min-dock:not([hidden]) {
+    display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 3px;
+    position: fixed; right: 8px; bottom: 80px; z-index: 360;
     max-width: calc(100vw - 16px);
   }
+  /* One mini-bar: the XP Luna taskbar button, kept on the pixel grid. A hard
+     1px #0a246a edge, a 1px inner highlight on the top and the left, a crisp
+     1px shadow under the bar (no blur, the desktop around it is pixel art), a
+     16px icon, and a 12px Tahoma label that ends in a clean ellipsis. The
+     paddings are whole pixels and line-height is 1, so the 12px label sits
+     centered in the 26px content box at an integer y offset instead of the
+     half pixel the browser default line-height produced. */
   .min-bar {
-    display: inline-flex; align-items: center; gap: 6px;
-    width: 160px; height: 28px; padding: 2px 8px;
-    border: 1px solid #0d3cb3; border-radius: 3px;
-    background: linear-gradient(180deg, #4d9bf7 0%, #2f7ce8 48%, #2263d2 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.35);
-    color: #ffffff; font: 12px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a;
-    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box;
+    width: 160px; height: 28px; padding: 0 7px; margin: 0;
+    border: 1px solid #0a246a; border-radius: 3px;
+    background: linear-gradient(180deg, #4f9cf8 0%, #2f7ce8 45%, #1c5cc6 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 1px 0 0 rgba(255,255,255,.35),
+                0 1px 0 rgba(6,26,74,.65);
+    color: #ffffff; font: 12px/1 Tahoma, Verdana, sans-serif; letter-spacing: 0;
+    text-align: left; text-shadow: 1px 1px 1px #0a246a; cursor: pointer;
   }
-  .min-bar:hover { filter: brightness(1.12); }
-  .min-bar:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
-  .min-bar img { flex: 0 0 16px; width: 16px; height: 16px; }
+  /* Explicit hover and pressed gradients: a filter would also brighten the
+     16px icon and rasterize the bar on a half pixel, which is exactly the
+     kind of soft edge a pixel desktop must not show. */
+  .min-bar:hover { background: linear-gradient(180deg, #63aaf9 0%, #3a87ee 45%, #2265cf 100%); }
+  .min-bar:active {
+    background: linear-gradient(180deg, #1c5cc6 0%, #2f7ce8 55%, #4f9cf8 100%);
+    box-shadow: inset 0 1px 3px rgba(6,26,74,.55);
+  }
+  .min-bar:focus-visible { outline: 1px dotted #ffffff; outline-offset: -4px; }
+  .min-bar img { display: block; flex: 0 0 16px; width: 16px; height: 16px; }
   .min-bar .min-bar-lbl {
     flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
-    white-space: nowrap; text-align: left;
+    white-space: nowrap; line-height: 1; text-align: left;
   }
   @media (max-width: 600px) {
-    html[data-theme="xp"] #min-dock:not([hidden]) { left: 6px; bottom: 6px; max-width: calc(100vw - 12px); gap: 3px; }
+    /* the Recycle Bin is hidden under 600px, so only the Minos launcher
+       (top at 51px) has to stay clear below the dock */
+    html[data-theme="xp"] #min-dock:not([hidden]),
+    html[data-theme="xp-dark"] #min-dock:not([hidden]) { right: 8px; bottom: 60px; }
     .min-bar { width: 150px; }
   }
   /* IE6 Toolbar with CSS-drawn icons */
@@ -502,6 +525,34 @@
     content: ""; position: absolute; left: 5px; top: 3px;
     border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid #ffffff;
   }
+  /* AT-NOTICE-1: the Internet Explorer information bar, the yellow strip
+     Internet Explorer 6 shows under the address bar. Luna colours are the
+     measured ones: pale yellow #ffffe1, one hairline #aca899 at the foot,
+     Tahoma 11px black text, and the Windows Security shield of the period
+     (img/xp/xp-shield.png, 16x16 native frame of xpsp2res.dll ICONGROUP
+     6105, see img/MANIFEST.md). The bar is part of the window on every
+     theme: kde3 keeps the yellow and brings its own hairline, XP dark turns
+     it into the dark chrome surface of that theme with the light blue link
+     colour used everywhere else there. */
+  .ie-infobar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 4px 8px;
+    background: #ffffe1; color: #000000;
+    border-bottom: 1px solid #aca899;
+    font: 11px/1.45 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+  }
+  .ie-infobar-ico { flex: 0 0 16px; width: 16px; height: 16px; image-rendering: pixelated; }
+  .ie-infobar-msg { min-width: 0; }
+  .ie-infobar a { color: #0000cc; text-decoration: underline; }
+  .ie-infobar a:hover { color: #cc0000; }
+  .ie-infobar a:focus-visible { outline: 1px dotted #000000; outline-offset: 1px; }
+  html[data-theme="kde3"] .ie-infobar { border-bottom-color: #b4b4b4; font-size: 12px; }
+  html[data-theme="xp-dark"] .ie-infobar {
+    background: #2c2c30; color: #e6e6e6; border-bottom: 1px solid #000000; font-size: 12px;
+  }
+  html[data-theme="xp-dark"] .ie-infobar a { color: #8ab4f8; }
+  html[data-theme="xp-dark"] .ie-infobar a:hover { color: #ffffff; }
+  html[data-theme="xp-dark"] .ie-infobar a:focus-visible { outline: 1px dotted #ffffff; outline-offset: 1px; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -1490,16 +1541,23 @@
   }
   html[data-theme="xp-dark"] .proj-bar .xp-min-btn:hover,
   html[data-theme="xp-dark"] .props-bar .xp-min-btn:hover { filter: brightness(1.25); }
-  html[data-theme="xp-dark"] #min-dock:not([hidden]) {
-    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px;
-    position: fixed; left: 8px; bottom: 8px; z-index: 360;
-    max-width: calc(100vw - 16px);
-  }
+  /* The mini-bar keeps the shared geometry of the XP dock (bottom right,
+     column-reverse) and only swaps the Luna face for the dark one, hover
+     and pressed states included: a filter would blur the pixel grid of
+     the desktop, exactly the reason the XP rules spell them out. */
   html[data-theme="xp-dark"] .min-bar {
     border: 1px solid #000000;
-    background: linear-gradient(180deg, #434343 0%, #2c2c30 48%, #1b1b20 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(0, 0, 0, .7);
+    background: linear-gradient(180deg, #4a4a55 0%, #2c2c30 45%, #1b1b20 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 1px 0 0 rgba(255, 255, 255, .10),
+                0 1px 0 rgba(0, 0, 0, .75);
     color: #ffffff; text-shadow: 1px 1px 1px #000000;
+  }
+  html[data-theme="xp-dark"] .min-bar:hover {
+    background: linear-gradient(180deg, #55555e 0%, #3a3a44 45%, #232327 100%);
+  }
+  html[data-theme="xp-dark"] .min-bar:active {
+    background: linear-gradient(180deg, #1b1b20 0%, #2c2c30 55%, #47474f 100%);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8);
   }
   html[data-theme="xp-dark"] .xp-toolbar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 3px; padding: 3px 6px;
@@ -1785,9 +1843,6 @@
     }
     html[data-theme="xp-dark"].nav-open .rail-drawer {
       background: #2c2c30; border-right: 2px solid #434343;
-    }
-    html[data-theme="xp-dark"] #min-dock:not([hidden]) {
-      left: 6px; bottom: 6px; max-width: calc(100vw - 12px); gap: 3px;
     }
     html[data-theme="xp-dark"] .win { box-shadow: none; }
   }
@@ -2297,6 +2352,17 @@
           </div>
         </div>
         <button type="button" class="xp-go"><span class="xp-go-ico" aria-hidden="true"></span><span data-en="Go" data-fr="Go">Go</span></button>
+      </div>
+      <!-- AT-NOTICE-1: the strip under the address bar is the Internet
+           Explorer information bar. The shield is the 16x16 Windows Security
+           bitmap of xpsp2res.dll (ICONGROUP 6105, see img/MANIFEST.md); the
+           label and the /index.md link follow the page language through
+           data-en/data-fr, and the link stays a real anchor so the keyboard
+           reaches it on every theme. -->
+      <div class="ie-infobar" id="ie-infobar" role="note">
+        <img class="ie-infobar-ico" src="img/xp/xp-shield.png" alt="" width="16" height="16" />
+        <span class="ie-infobar-msg" id="ie-infobar-msg" data-en="Are you an agent? The machine-readable profile is" data-fr="Vous êtes un agent ? Le profil lisible par machine est">Are you an agent? The machine-readable profile is</span>
+        <a class="ie-infobar-link" id="ie-infobar-link" href="/index.md">/index.md</a>
       </div>
       <div class="lang" lang="en" id="lang-en">
        <div class="body">
@@ -3138,9 +3204,10 @@ handshake_agent=machine-signal
   </div>
 </div>
 
-<!-- AT-MINIMIZE-1: local dock for minimized XP windows, bottom left of the
-     desktop. Hidden while empty; each mini-bar restores its window on click.
-     Deliberately no global taskbar, no Start button. -->
+<!-- AT-MINIMIZE-1 + AT-MINIMIZE-2: local dock for minimized XP windows, bottom
+     right of the desktop, above the Recycle Bin and the Minos launcher. Hidden
+     while empty; each mini-bar restores its window on click. Deliberately no
+     global taskbar, no Start button. -->
 <div id="min-dock" role="group" aria-label="Minimized windows" data-en="Minimized windows" data-fr="Fenêtres réduites" hidden></div>
 <script>
 (() => {
@@ -4474,8 +4541,8 @@ handshake_agent=machine-signal
   /* AT-MINIMIZE-1: minimize/restore through local mini-bars, XP themes only.
      The "_" caption button of an XP window (.win, #proj-win, #proj-detail,
      #props-panel) hides the window and leaves a 160x28 mini-bar in #min-dock
-     at the bottom left of the desktop; clicking a mini-bar restores its
-     window and removes the mini-bar. Several minimized windows stack as
+     in the bottom right corner of the desktop; clicking a mini-bar restores
+     its window and removes the mini-bar. Several minimized windows stack as
      several mini-bars in the same dock. Outside the XP and XP dark themes
      the buttons are hidden and this handler is a no-op, so KDE 3 keeps its
      exact behaviour. */
@@ -4683,6 +4750,178 @@ handshake_agent=machine-signal
       tip.textContent = textOf(host);
       stash.set(host, host.getAttribute('title'));
       place();
+    }
+  });
+})();
+</script>
+
+<!-- AT-WEBMCP-1: the profile as three read only WebMCP tools, for the agents
+     that browse with WebMCP support (document.modelContext, Chrome 146 and
+     later, origin trial). The block below is inert everywhere else: no
+     registration, no global, no error. Every value a tool returns is read at
+     call time from what this page already publishes - the Person node of the
+     JSON-LD graph in the head, the machine-signal block, the Contact section
+     and the Projets window cards - so no fact lives twice and nothing can be
+     stated here that the page does not show. The tools take no input, write
+     nothing, and never send anything: contacting Alexandre stays a human
+     action. -->
+<script>
+(() => {
+  const context = document.modelContext;
+  if (!context || typeof context.registerTool !== 'function') return;
+
+  const clean = value => String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+  const text = el => clean(el && el.textContent);
+  const list = value => clean(value).split(',').map(part => part.trim()).filter(Boolean);
+  const hostOf = href => {
+    try { return new URL(href, location.href).hostname; } catch (e) { return ''; }
+  };
+
+  /* The @graph the head already declares. */
+  const graph = () => {
+    const el = document.querySelector('script[type="application/ld+json"]');
+    if (!el) return [];
+    try {
+      const data = JSON.parse(el.textContent);
+      if (data && Array.isArray(data['@graph'])) return data['@graph'];
+      return data ? [data] : [];
+    } catch (e) {
+      return [];
+    }
+  };
+  const node = type => graph().filter(entry => entry && entry['@type'] === type)[0] || null;
+
+  /* The machine-signal block, the same tokens /index.md carries. */
+  const signal = () => {
+    const found = {};
+    const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_COMMENT);
+    let current = walker.nextNode();
+    while (current) {
+      const body = String(current.data || '').trim();
+      if (body.indexOf('machine-signal') === 0) {
+        body.split('\n').forEach(line => {
+          const pair = /^([a-z_]+)=(.*)$/.exec(line.trim());
+          if (pair && !(pair[1] in found)) found[pair[1]] = pair[2].trim();
+        });
+        break;
+      }
+      current = walker.nextNode();
+    }
+    return found;
+  };
+
+  const sectionOf = id => {
+    const heading = document.getElementById(id);
+    return heading && heading.closest ? heading.closest('section') : null;
+  };
+  const paragraphsOf = block => (block ? [...block.querySelectorAll('p')].map(text).join(' ') : '');
+
+  /* Profile facts: JSON-LD first, the machine-signal tokens for the few fields
+     the graph does not model (cloud split, location scope, availability). */
+  const getProfile = () => {
+    const person = node('Person') || {};
+    const tokens = signal();
+    const address = person.address || {};
+    const out = {
+      readOnly: true,
+      name: clean(person.name),
+      role: clean(person.jobTitle),
+      basedIn: clean(address.addressLocality),
+      locations: list(tokens.location),
+      availability: clean(tokens.availability),
+      primaryCloud: clean(tokens.primary_cloud),
+      secondaryClouds: list(tokens.secondary_clouds),
+      languages: Array.isArray(person.knowsLanguage) ? person.knowsLanguage.map(clean) : list(tokens.languages),
+      links: {}
+    };
+    if (person.url) out.links.home = person.url;
+    const md = document.querySelector('a[href$="/index.md"][href^="http"]') ||
+               document.querySelector('a[href$="/index.md"]');
+    if (md) out.links.indexMd = md.href;
+    const note = paragraphsOf(sectionOf('availability'));
+    if (note) out.availabilityNote = note;
+    return out;
+  };
+
+  /* The nine projects, read from the Projets window cards: the page keeps one
+     card per project with the description in both languages, the stack, and
+     the links. Inventory fields the page leaves empty stay absent here, the
+     same convention projects.md uses (unknown, not no). */
+  const listProjects = () => [...document.querySelectorAll('#proj-detail .proj-card')].map(card => {
+    const item = { name: text(card.querySelector('.proj-name')) };
+    const description = card.querySelector('.proj-desc .proj-l[data-lang="en"]');
+    const descriptionFr = card.querySelector('.proj-desc .proj-l[data-lang="fr"]');
+    if (description) item.description = text(description);
+    if (descriptionFr) item.descriptionFr = text(descriptionFr);
+    [...card.querySelectorAll('.proj-f')].forEach(field => {
+      const label = field.querySelector('dt');
+      const value = field.querySelector('dd');
+      if (!label || !value || value.classList.contains('proj-empty')) return;
+      const key = label.getAttribute('data-en');
+      if (key === 'Language / stack') item.stack = text(value);
+      else if (key === 'Maintained') item.maintained = text(value);
+      else if (key === 'Last update') item.lastUpdated = text(value);
+    });
+    [...card.querySelectorAll('.proj-actions a[href]')].forEach(link => {
+      const host = hostOf(link.href);
+      if (host === 'github.com') item.github = link.href;
+      else if (host.indexOf('hermes-agent.') === 0) item.marketplace = link.href;
+    });
+    return item;
+  }).filter(item => item.name);
+
+  /* Contact links, classified by host and scheme rather than by label, so the
+     tool matches whatever the Contact section publishes. The closing
+     paragraph of that section is his rule about contact; it travels verbatim
+     and nothing here acts on it. */
+  const getContact = () => {
+    const out = { readOnly: true, requiresHumanAction: true };
+    const block = sectionOf('contact');
+    if (block) {
+      [...block.querySelectorAll('a[href]')].forEach(link => {
+        const href = String(link.getAttribute('href') || '');
+        if (/^mailto:/i.test(href)) {
+          if (!out.email) out.email = href.replace(/^mailto:/i, '');
+          return;
+        }
+        const host = hostOf(href);
+        if (/(^|\.)linkedin\.com$/.test(host)) { if (!out.linkedin) out.linkedin = link.href; }
+        else if (/(^|\.)github\.com$/.test(host)) { if (!out.github) out.github = link.href; }
+        else if (/(^|\.)hashnode\.com$/.test(host)) { if (!out.blog) out.blog = link.href; }
+        else if (/\.pdf$/i.test(link.pathname || '')) { if (!out.cv) out.cv = link.href; }
+      });
+      const notes = [...block.querySelectorAll('p')].map(text).filter(Boolean);
+      if (notes.length) out.note = notes[notes.length - 1];
+    }
+    return out;
+  };
+
+  const tools = [{
+    name: 'getProfile',
+    description: 'Read only. Returns the profile facts this page publishes: name, role, base city, the locations he is open to, availability wording (never a rate, salary, start date or notice period), primary and secondary clouds, languages, and the canonical links to the page and to its /index.md twin.',
+    annotations: { readOnlyHint: true },
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    execute: getProfile
+  }, {
+    name: 'listProjects',
+    description: 'Read only. Returns the open source projects the page publishes, each with its description (English and French), its stack when the page has one, and its GitHub repository and Marketplace listing where they exist. Empty inventory fields are omitted rather than guessed.',
+    annotations: { readOnlyHint: true },
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    execute: listProjects
+  }, {
+    name: 'getContact',
+    description: 'Read only. Returns the published contact links: email, LinkedIn, GitHub, blog and CV PDF, plus the rule the page states about contact. Nothing is sent and no form is filled: writing to Alexandre stays a human action.',
+    annotations: { readOnlyHint: true },
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    execute: getContact
+  }];
+
+  tools.forEach(tool => {
+    try {
+      const pending = context.registerTool(tool);
+      if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+    } catch (e) {
+      /* A build with a different signature must not break the page. */
     }
   });
 })();

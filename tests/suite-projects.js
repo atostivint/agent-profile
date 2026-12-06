@@ -27,14 +27,17 @@ window.__PROJECTS_CHECKS = async () => {
       const noHeroDetails = !q('#lang-en details.projects-details') && !q('#lang-fr details.projects-details');
       /* desktop icon: the XP folder bitmap (AT-DESK-ICONS-1), a real 32x32 file served 200 */
       const deskImg = q('#desk-projets .desk-ico img:not(.desk-arrow)');
-      let markServed = 0;
+      let markPath = '', markServed = 0;
       if (deskImg) {
+        markPath = new URL(deskImg.getAttribute('src'), w().location.href).pathname;
         try {
           markServed = (await fetch(new URL(deskImg.getAttribute('src'), w().location.href), { cache: 'no-store' })).status;
         } catch (e) {}
       }
-      const markOk = !!deskImg && markServed === 200 && deskImg.naturalWidth === 32 && deskImg.naturalHeight === 32 &&
-                     Math.round(deskImg.getBoundingClientRect().width) === 32;
+      const markOk = !!deskImg && markPath.endsWith('/img/xp/xp-folder.png') && markServed === 200 &&
+                     deskImg.naturalWidth === 32 && deskImg.naturalHeight === 32 &&
+                     Math.round(deskImg.getBoundingClientRect().width) === 32 &&
+                     Math.round(deskImg.getBoundingClientRect().height) === 32;
       click('#desk-projets');
       const winOpen = await waitFor(() => visible(q('#proj-win')), 1200);
       const nav = q('#proj-win .proj-nav');
@@ -45,6 +48,17 @@ window.__PROJECTS_CHECKS = async () => {
       const grouped = items.length === 9 && cats.length === 3 &&
                       catNames.join('|') === 'Hermes Agent|Home Assistant|Standalone' &&
                       catCounts.join(',') === '5,1,3';
+      /* the nine list icons are real 32x32 files, each served 200 */
+      let imgsOk = 0;
+      for (const im of qa('#proj-win .proj-item img')) {
+        try {
+          const r = await fetch(new URL(im.getAttribute('src'), w().location.href), { cache: 'no-store' });
+          if (r.status === 200) imgsOk++;
+        } catch (e) {}
+      }
+      const gridOk = qa('#proj-win .proj-item img').length === 9 &&
+                     qa('#proj-win .proj-item img').every(im => Math.round(im.getBoundingClientRect().width) === 32 &&
+                                                               Math.round(im.getBoundingClientRect().height) === 32);
       /* the preview pane belongs to the folder window: nothing is left outside */
       const pane = q('#proj-detail');
       const paneInWin = !!pane && !!q('#proj-win') && q('#proj-win').contains(pane) &&
@@ -91,6 +105,17 @@ window.__PROJECTS_CHECKS = async () => {
                     barGrad.indexOf('rgb(9, 151, 255)') >= 0 &&
                     barGrad.indexOf('rgb(0, 61, 217)') >= 0 &&
                     barCs.color === 'rgb(255, 255, 255)';
+      const barIco = q('#proj-bar .proj-bar-ico:not(.konq-fm-ico)');
+      const barIcoOk = !!barIco && barIco.naturalWidth > 0 &&
+                       new URL(barIco.getAttribute('src'), w().location.href).pathname.endsWith('/img/xp/github-mark.png');
+      const closeCs = w().getComputedStyle(q('#proj-close'));
+      const closeOk = closeCs.backgroundImage.indexOf('radial-gradient') >= 0 &&
+                      closeCs.backgroundImage.indexOf('rgb(217, 64, 43)') >= 0;
+      const statusEl = q('#proj-status');
+      const winStatusOk = visible(statusEl) &&
+                          w().getComputedStyle(statusEl).backgroundColor === 'rgb(236, 233, 216)' &&
+                          (statusEl.textContent || '').indexOf('9') >= 0 &&
+                          !!statusEl.querySelector('a[href="/projects.md"]');
       const bodyCs = w().getComputedStyle(q('#proj-win .proj-body'));
       const paneCs = w().getComputedStyle(pane);
       const winRect = q('#proj-win').getBoundingClientRect();
@@ -173,15 +198,17 @@ window.__PROJECTS_CHECKS = async () => {
       click('#props-close');
       const propsClosed = await waitFor(() => hidden(q('#props-panel')), 800);
       const ok = dedupEn && dedupFr && noHeroDetails && markOk && winOpen && grouped && paneInWin &&
-                 firstOk && heroOk && frameOk && barOk && panelOk && swapped && selOk && titleOk &&
+                 firstOk && heroOk && imgsOk === 9 && gridOk && frameOk && barOk && barIcoOk && closeOk &&
+                 winStatusOk && panelOk && swapped && selOk && titleOk &&
                  statusOk && btnsOk && fieldsOk && swapped2 && noMk && licNotSpecified &&
                  winClosed && paneClosed && reopened && mobileOk && closed && pStatusOk && propsClosed;
       return { ok, detail: 'dedup=' + dedupEn + '/' + dedupFr + '/' + noHeroDetails +
-                          ', mark=' + markOk + ', win=' + winOpen + '/' + grouped +
+                          ', mark=' + markOk + ' (' + markPath + '/' + markServed + ')' +
+                          ', win=' + winOpen + '/' + grouped + ', imgs=' + imgsOk + '/' + gridOk +
                           ', cats=' + catNames.join('|') + ':' + catCounts.join(',') +
                           ', pane=' + paneInWin + '/' + firstOk + '/' + heroOk +
                           ' (hero=' + heroes.length + '/' + heroesOk + ', icon=' + iconHeroes.length + ')' +
-                          ', xp=' + frameOk + '/' + barOk + '/' + panelOk +
+                          ', xp=' + frameOk + '/' + barOk + '/' + barIcoOk + '/' + closeOk + '/' + winStatusOk + '/' + panelOk +
                           ', pick=' + swapped + '/' + selOk + '/' + titleOk + '/' + statusOk + '/' + btnsOk +
                           ', fields=' + fieldsOk + ', memedl=' + swapped2 + '/' + noMk + '/' + licNotSpecified +
                           ', close=' + winClosed + '/' + paneClosed + '/' + reopened +

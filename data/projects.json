@@ -125,7 +125,7 @@
     },
     {
       "id": "hermes-adaptive-effort",
-      "name": "hermes-adaptive-effort",
+      "name": "Hermes Adaptive Effort",
       "category": "hermes",
       "categoryLabel": {
         "en": "Hermes Agent",
@@ -164,7 +164,7 @@
     },
     {
       "id": "hermes-vitals-light",
-      "name": "hermes-vitals-light",
+      "name": "Hermes Vitals Light",
       "category": "hermes",
       "categoryLabel": {
         "en": "Hermes Agent",
@@ -242,7 +242,7 @@
     },
     {
       "id": "hermes-compute-priority",
-      "name": "hermes-compute-priority",
+      "name": "Hermes Compute Priority",
       "category": "hermes",
       "categoryLabel": {
         "en": "Hermes Agent",
@@ -281,7 +281,7 @@
     },
     {
       "id": "hermes-hindsight-plus",
-      "name": "hermes-hindsight-plus",
+      "name": "Hermes Hindsight Plus",
       "category": "hermes",
       "categoryLabel": {
         "en": "Hermes Agent",

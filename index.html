@@ -1135,6 +1135,13 @@ handshake_agent=machine-signal
   </div>
   <button type="button" role="menuitemradio" class="xp-item" id="xp-baguette" aria-checked="false"><span class="xp-ico xp-ico-baguette" aria-hidden="true"></span><span>mode baguette</span></button>
   <button type="button" role="menuitem" class="xp-item" id="xp-theme-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Theme" data-fr="Thème">Theme</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
+  <!-- AT-A11Y-READ-1: the reading view, a checkbox row of the View menu. It has
+       no bitmap: no XP artwork exists for it in img/xp/, and inventing one is
+       out of scope, so the empty .xp-ico keeps the label on the icon column of
+       the XP menu (the other themes hide the icon column anyway). The state is
+       aria-checked, the class on <html> is data-reading, the rest is
+       css/base.css and js/context-menu.js. -->
+  <button type="button" role="menuitemcheckbox" class="xp-item" id="xp-reading-toggle" aria-checked="false"><span class="xp-ico" aria-hidden="true"></span><span data-en="Reading view" data-fr="Affichage épuré">Reading view</span></button>
   <div class="xp-sep xp-only" role="separator"></div>
   <button type="button" role="menuitem" class="xp-item" data-action="properties"><span class="xp-ico xp-ico-properties" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
 </div>

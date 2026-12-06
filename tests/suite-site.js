@@ -364,13 +364,91 @@ window.__TESTS.push(
       await reloadFrame();
       const dismissCleared = !q('#minos-assistant input[type="checkbox"]').checked;
       const dismissOk = dismissStored && dismissFlagRead && dismissHolds && dismissCleared;
+      /* AT-A11Y-READ-1: the reading view, the checkbox row the context menu
+         carries next to the theme cascade. Turning it on must flatten the
+         desktop (shortcut strip, Recycle Bin, build watermark, caption bar,
+         toolbar, status bar, wallpaper, window frame) without touching a
+         token, and the choice must be kept in localStorage and survive a
+         reload. It ends off and with no preference left, because the harness
+         has to pass twice in a row. */
+      await setTheme('xp');
+      frame.style.width = '1370px';
+      await sleep(220);
+      try { w().localStorage.removeItem('profile-reading'); } catch (e) {}
+      await reloadFrame();
+      const read = () => d().documentElement.getAttribute('data-reading');
+      const readingOff = read() === null && visible(q('.desk')) && visible(q('.win > .bar')) &&
+                         visible(q('#desk-version')) &&
+                         q('#xp-reading-toggle').getAttribute('aria-checked') === 'false' &&
+                         !w().localStorage.getItem('profile-reading');
+      /* The label follows the language of the page, like every other row. */
+      await setLang('en');
+      const readLabelEn = q('#xp-reading-toggle').textContent.trim();
+      await setLang('fr');
+      const readLabelFr = q('#xp-reading-toggle').textContent.trim();
+      await setLang('en');
+      const openCtx = () => d().body.dispatchEvent(new (w().MouseEvent)('contextmenu',
+        { clientX: 120, clientY: 140, bubbles: true, cancelable: true }));
+      openCtx();
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-reading-toggle');
+      await sleep(160);
+      /* The row is a checkbox: the menu stays open and announces the state,
+         so a screen reader user is not dropped on the body with no feedback. */
+      const menuStaysOpen = visible(q('#xp-menu')) &&
+                            q('#xp-reading-toggle').getAttribute('aria-checked') === 'true';
+      const prosePanel = mainPanel();
+      const proseP = prosePanel ? prosePanel.querySelector('.body p') : null;
+      const proseMax = proseP ? parseFloat(w().getComputedStyle(proseP).maxWidth) : 0;
+      const proseW = proseP ? proseP.getBoundingClientRect().width : 0;
+      const css = await stylesText();
+      const readingOn = read() === 'pure' && menuStaysOpen &&
+        hidden(q('.desk')) && hidden(q('#desk-trash')) && hidden(q('#desk-version')) &&
+        hidden(q('.win > .bar')) && hidden(q('.xp-toolbar')) && hidden(q('.xp-statusbar')) &&
+        w().getComputedStyle(d().body).backgroundImage === 'none' &&
+        w().getComputedStyle(q('.win')).borderTopWidth === '0px' &&
+        w().getComputedStyle(q('.win')).boxShadow === 'none' &&
+        /max-width:\s*68ch/.test(css) && proseMax >= 500 && proseMax <= 780 &&
+        proseW <= proseMax + 1 &&
+        w().localStorage.getItem('profile-reading') === 'pure';
+      d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
+      await waitFor(() => hidden(q('#xp-menu')), 600);
+      const readingNoOverflow = d().documentElement.scrollWidth === d().documentElement.clientWidth &&
+                                q('.win').getBoundingClientRect().width >= 600;
+      await reloadFrame();
+      const readingKept = read() === 'pure' && hidden(q('.win > .bar')) && hidden(q('.desk')) &&
+                          q('#xp-reading-toggle').getAttribute('aria-checked') === 'true';
+      /* 390 px: the one column sheet keeps its window and never overflows. */
+      frame.style.width = '390px';
+      await sleep(240);
+      const readingMobile = read() === 'pure' &&
+                            d().documentElement.scrollWidth === d().documentElement.clientWidth &&
+                            q('.win').getBoundingClientRect().width >= 350;
+      openCtx();
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-reading-toggle');
+      await sleep(120);
+      d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
+      await waitFor(() => hidden(q('#xp-menu')), 600);
+      frame.style.width = '';
+      await sleep(180);
+      const readingRestored = read() === null && visible(q('.desk')) && visible(q('.win > .bar')) &&
+                              q('#xp-reading-toggle').getAttribute('aria-checked') === 'false' &&
+                              !w().localStorage.getItem('profile-reading') &&
+                              d().documentElement.scrollWidth === d().documentElement.clientWidth;
+      const readingOk = readingOff && readLabelEn === 'Reading view' &&
+                        readLabelFr === 'Affichage épuré' && readingOn && readingNoOverflow &&
+                        readingKept && readingMobile && readingRestored;
       return { ok: baguetteOff && assistantOpen && opens.every(x => x.endsWith(':true')) &&
                    results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&
                    trashStates.every(x => x.endsWith(':true')) &&
                    widths.every(x => x.endsWith(':220')) &&
-                   escapeClosed && escapeFocus && dismissOk && mobileModeOk && rzMobile && touchOk,
+                   escapeClosed && escapeFocus && dismissOk && mobileModeOk && rzMobile && touchOk &&
+                   readingOk,
                detail: 'baguetteOff=' + baguetteOff + ', assistantOpen=' + assistantOpen +
                        ', launcherAbsent=' + launcherAbsent +
+                       ', reading=' + [readingOff, readLabelEn, readLabelFr, readingOn,
+                         readingNoOverflow, readingKept, readingMobile, readingRestored].join('/') +
                        ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +
                        ', bubble=' + bubbles.join(', ') + ', bubbleWidth=' + widths.join(', ') +
                        ', trash=' + trashStates.join(', ') +

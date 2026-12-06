@@ -18,7 +18,7 @@
   html[data-theme="xp"] {
     --bg:#f4f3ee; --rail:#ece9d8; --panel:#ffffff; --chrome:#ece9d8;
     --line:#b7c0cd; --ink:#1b1b1b; --head:#0a246a; --dim:#465770;
-    --accent:#0a246a; --prompt:#1e6b2f; --subhead:#0a246a; --mark:#6b7280;
+    --accent:#0a246a; --prompt:#1e6b2f; --subhead:#0a246a; --mark:#5f646c;
     --quote:#f5f6f7; --code:#e4e8ee; --shadow:0 8px 24px rgba(10,36,106,.12);
     --rule-dot:#c9d1db; --tint:rgba(10,36,106,.07);
   }
@@ -46,6 +46,35 @@
     --quote:#f2f2f2; --code:#efefef; --shadow:0 8px 24px rgba(0,0,0,.34);
     --rule-dot:#d0d0d0; --tint:rgba(0,0,0,.06);
   }
+  /* ---- measured contrast, AT-A11Y-READ-1 ------------------------------
+     Every text token of every theme was measured against the two surfaces it
+     is actually painted on: --bg (document) and --panel (window, cards). The
+     ratios are WCAG 2.1 relative luminance, AA needs 4.5:1 for body text and
+     3:1 for the checkmarks and the borders that carry state.
+
+       theme     ink   dim   head  accent prompt subhead mark
+       xp        15.50 6.61 12.83 12.83  5.91   12.83   5.36   on --bg
+       xp        17.22 7.35 14.25 14.25  6.56   14.25   5.96   on --panel
+       xp-dark   13.16 7.98 16.43  7.79  9.25   13.16   5.89   on --bg
+       kde3      20.80 11.26 20.80 9.31  7.17   20.80   6.83   on --panel
+       neutral   11.49 6.00 17.82  6.63  5.35   10.35   6.00   on --bg
+
+     One token failed when this pass started: the XP --mark was #6b7280, 4.35
+     on --bg and 3.96 on --chrome, both under 4.5. It is the grey of the "##"
+     prefix and of the entry counters, so it is read as text. #5f646c keeps the
+     same hue and measures 5.36 on --bg, 5.96 on --panel and 5.20 on --chrome.
+     The three other themes already passed and keep their exact colours: the
+     XP Luna and Mandriva KDE 3.5 looks are not touched.
+
+     One pair measured under 4.5 outside this sheet and is reported rather than
+     patched here: the primary call to action of the XP theme takes the
+     linear-gradient(#5aa0ff, #1a5fd0) declared in css/portfolio.css (line 209),
+     with #ffffff text. White measures 2.66 on the light stop and 5.85 on the
+     dark one, so the upper half of the button is under AA for 14px bold text;
+     the same sheet gives xp-dark 8.62 and kde3 8.85, both fine. css/base.css
+     and css/theme-*.css do not own that rule and the human layer of the profile
+     belongs to another lane, so the fix is left to whoever owns it. */
+
   html[data-theme="xp"] body { font-family: Tahoma, Verdana, sans-serif; font-size: 12px; }
   /* Local XP-era wallpaper behind the window, not inside it: .win paints its
      own opaque surface, so the wallpaper only fills the margins around it and
@@ -59,11 +88,17 @@
     font: 400 15.5px/1.68 "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     letter-spacing: -.004em;
   }
+  /* ---- measure ---------------------------------------------------------
+     AT-A11Y-READ-1: one measure for every block of prose of the profile, 68ch
+     at 16px, inside the 65 to 72 characters a reader follows without losing
+     the line. It was 65ch; the extra three characters put the paragraph on one
+     line of the window at 1370px without ever reaching the edge of the sheet.
+     The mono metadata lines keep their own width, they are not prose. */
   .win .body p, .win .body li, .win .body blockquote p {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 16px;
     line-height: 1.62;
-    max-width: 65ch;
+    max-width: 68ch;
     text-align: left;
     overflow-wrap: break-word;
   }
@@ -115,8 +150,21 @@
   a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--dim); }
   a:hover { border-bottom-style: solid; border-bottom-color: var(--accent); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-  .skip { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 10px 14px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
-  .skip:focus { left: 8px; top: 8px; }
+  /* AT-A11Y-READ-1: the skip link is the first tab stop of the page and the
+     first thing a keyboard, switch or screen reader user reaches, so it has to
+     appear wherever the document is scrolled. It is fixed at the top of the
+     viewport when focused, and stacked above the context menu (300) and the
+     tooltips (400), so no overlay can cover it while it holds focus. Parked off
+     screen on the left, it adds no horizontal overflow: a negative offset on a
+     fixed box is not measured by any scroll box. */
+  .skip {
+    position: fixed; left: -9999px; top: 8px; z-index: 500;
+    padding: 10px 14px; border: 1px solid var(--accent); border-radius: 4px;
+    background: var(--panel); color: var(--ink);
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    box-shadow: var(--shadow);
+  }
+  .skip:focus, .skip:focus-visible { left: 8px; top: 8px; outline: 2px solid var(--accent); outline-offset: 2px; }
 
 
   /* AT-RAIL-REMOVE-1: the sidebar is gone. It repeated what the desktop
@@ -184,7 +232,18 @@
      The one column layout, the touch targets and the mobile hide rules
      live in css/mobile.css, loaded after every module sheet, so the
      desktop declarations below cannot override them. */
-  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+  /* AT-A11Y-READ-1: the operating system preference is honoured, not worked
+     around. Anchors jump instead of gliding, no transition runs and no keyframe
+     animation plays: the XP caption and minimize faces, the pet sprite of the
+     Minos easter egg and the notification bar all settle on their final state
+     instead of moving. Nothing is lost but the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      scroll-behavior: auto !important;
+      transition: none !important;
+      animation: none !important;
+    }
+  }
 
   /* ---- hero overview applet ------------------------------------------ */
   /* An old-web widget, the kind of grey panel a Java applet or an IE
@@ -261,3 +320,68 @@
      styling of a trigger the page no longer mounts; they stay so the button
      can be mounted again without writing new CSS. */
   .touch-menu { display: none; }
+
+  /* ---- reading view (AT-A11Y-READ-1) -----------------------------------
+     An opt-in preference, one row of the context menu ("Affichage epure" /
+     "Reading view"), that flattens the desktop into a sheet of text. It hides
+     what is decoration and keeps what is content: the wallpaper, the shortcut
+     strip, the Recycle Bin, the build watermark, the window caption bar, the
+     toolbar, the address bar, the information bar, the status bar, the resize
+     handles and the decorative prefix of h1, h2 and h3. No token is redefined,
+     so the palette and the measured contrast documented at the top of this
+     sheet are exactly what the reader gets; nothing here lowers a ratio.
+
+     The hooks are html[data-theme][data-reading="pure"], never a bare class.
+     This sheet loads first, so a rule that has to win against css/theme-*.css,
+     css/window-chrome.css, css/toolbar.css or css/mobile.css carries one more
+     attribute selector (0,2,1 against 0,1,1) instead of an !important.
+
+     The attribute is written by js/context-menu.js, kept in localStorage under
+     profile-reading, and never set by the page on its own: a visitor who never
+     asks for it keeps the desktop, XP Luna included. The reading view is
+     reversible from the same menu, so the language flag it hides behind it is
+     two keystrokes away (Shift+F10 or the ContextMenu key, then the row). */
+  html[data-theme][data-reading="pure"] .shell { grid-template-columns: minmax(0, 1fr); }
+  html[data-theme][data-reading="pure"] .desk,
+  html[data-theme][data-reading="pure"] .desk-trash,
+  html[data-theme][data-reading="pure"] .desk-version,
+  html[data-theme][data-reading="pure"] .bar,
+  html[data-theme][data-reading="pure"] .konq-menubar,
+  html[data-theme][data-reading="pure"] .konq-toolbar,
+  html[data-theme][data-reading="pure"] .konq-locbar,
+  html[data-theme][data-reading="pure"] .xp-toolbar,
+  html[data-theme][data-reading="pure"] .xp-address,
+  html[data-theme][data-reading="pure"] .ie-infobar,
+  html[data-theme][data-reading="pure"] .xp-statusbar,
+  html[data-theme][data-reading="pure"] .rz { display: none; }
+  /* The window stops being a window: one flat sheet on the document surface,
+     same measure, same padding rhythm, no frame and no shadow. */
+  html[data-theme][data-reading="pure"] .win {
+    max-width: 46rem; margin: 10px auto 24px;
+    border: 0; border-radius: 0; box-shadow: none; background: var(--panel);
+  }
+  @media (min-width: 601px) {
+    html[data-theme][data-reading="pure"] .win {
+      height: calc(100vh - 34px); max-height: calc(100vh - 34px);
+    }
+    html[data-theme][data-reading="pure"] .win.is-maximized {
+      height: calc(100vh - 16px); max-height: calc(100vh - 16px); margin: 8px;
+    }
+  }
+  html[data-theme][data-reading="pure"] .win .body { padding: 26px 30px 34px; }
+  @media (max-width: 600px) {
+    html[data-theme][data-reading="pure"] .win { margin: 6px 0 18px; }
+    html[data-theme][data-reading="pure"] .win .body { padding: 18px 16px 24px; }
+  }
+  /* Paper under the sheet, not wallpaper: the desktop picture is a decoration
+     of the desktop, and on kde3 the blue --bg would otherwise frame the sheet
+     in a colour no text of the document is measured against. */
+  html[data-theme][data-reading="pure"] body {
+    background-color: var(--panel);
+    background-image: none;
+    background-attachment: scroll;
+  }
+  html[data-theme][data-reading="pure"] h1::before,
+  html[data-theme][data-reading="pure"] h2::before,
+  html[data-theme][data-reading="pure"] h3::before { content: none; }
+  html[data-theme][data-reading="pure"] .overview-applet { background-image: none; }

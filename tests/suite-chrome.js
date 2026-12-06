@@ -148,9 +148,9 @@ window.__TESTS.push(
       const dismissLabel = dismissBox ? dismissBox.closest('label') : null;
       const dismissText = dismissLabel ? dismissLabel.textContent.trim() : '';
       const dismissRect = dismissBox ? dismissBox.getBoundingClientRect() : { width: 0, height: 0 };
-      const launcher = q('#minos-launcher');
-      const launcherCs = launcher ? w().getComputedStyle(launcher) : null;
-      const launcherRect = launcher ? launcher.getBoundingClientRect() : null;
+      /* AT-MINOS-4: the pinned launcher left the markup, so mode baguette is
+         the only trigger left for the pet and for this bubble. */
+      const launcherAbsent = q('#minos-launcher') === null;
       const bubbleRect = assistantEl.getBoundingClientRect();
       const assistantLook = assistantShown &&
                             assistantEl.getAttribute('role') === 'dialog' &&
@@ -176,15 +176,8 @@ window.__TESTS.push(
                             parseFloat(xCs.borderTopWidth) === 0 && xCs.color === 'rgb(0, 0, 0)' &&
                             closeRect.width >= 44 && closeRect.height >= 44 &&
                             !!closeBtn.getAttribute('aria-label') &&
-                            !!launcher && launcher.tagName === 'BUTTON' &&
-                            !!launcher.getAttribute('aria-label') &&
-                            launcher.getAttribute('aria-controls') === 'minos-assistant' &&
-                            launcher.getAttribute('aria-expanded') === 'true' &&
-                            !!launcherCs && launcherCs.position === 'fixed' && launcherCs.display !== 'none' &&
-                            launcherCs.backgroundImage.indexOf('spritesheet.png') >= 0 &&
-                            launcherRect.width >= 32 && launcherRect.width <= 40 &&
-                            launcherRect.right <= w().innerWidth + 1 && launcherRect.bottom <= w().innerHeight + 1 &&
-                            launcherRect.left >= w().innerWidth - 80 && launcherRect.top >= w().innerHeight - 80 &&
+                            launcherAbsent &&
+                            !q('[aria-controls="minos-assistant"]') &&
                             !q('#minos-assistant form, #minos-assistant textarea') &&
                             qa('#minos-assistant input').length === 1;
       /* Focus stayed in the field the visitor was typing in: no theft. */
@@ -218,15 +211,19 @@ window.__TESTS.push(
       const enterKeptOneChecked = checkedRadios().length === 1 && checkedRadios()[0] === radios[1];
       const radioKeyboard = radiosStartOnFirst && arrowSelects && arrowNoNav && arrowWraps && endSelects &&
                             arrowWrapsForward && enterNavigates && enterKeptOneChecked;
-      /* The pinned icon toggles the bubble on demand and keeps ARIA in sync. */
-      const toggledClosed = (() => {
-        launcher.click();
-        return hidden(q('#minos-assistant')) && launcher.getAttribute('aria-expanded') === 'false';
-      })();
-      launcher.click();
-      const toggledOpen = await waitFor(() => visible(q('#minos-assistant')) &&
-                                             launcher.getAttribute('aria-expanded') === 'true', 600);
-      const launcherToggle = toggledClosed && toggledOpen;
+      /* AT-MINOS-4: the pinned launcher is gone, so the pet is the only anchor
+         left for the bubble, which hangs just above it instead of a corner.
+         When the pet walks off-screen the bubble clamps at the viewport edge
+         and still counts as anchored, as long as it sits at the clamped
+         anchor position above the pet. */
+      await sleep(80);
+      const petRect = minos.getBoundingClientRect();
+      const anchoredBubble = assistantEl.getBoundingClientRect();
+      const anchoredLeft = Math.max(8, Math.min(petRect.left + petRect.width / 2 - anchoredBubble.width / 2,
+                                                 w().innerWidth - anchoredBubble.width - 8));
+      const petAnchored = launcherAbsent &&
+                          anchoredBubble.bottom <= petRect.top + 1 &&
+                          Math.abs(anchoredBubble.left - anchoredLeft) <= 2;
       /* Closing from inside the bubble hands focus back to the visible pet. */
       closeBtn.focus();
       click('#minos-assistant-close');
@@ -615,7 +612,7 @@ window.__TESTS.push(
                  propsReopened && openOnSystem && propsClosedAgain &&
                  themeFollows && framePalettes && themeHidMinos &&
                  assistantStartsHidden && assistantOutsideXp && assistantShown && assistantLook &&
-                 radioKeyboard && launcherToggle &&
+                 radioKeyboard && petAnchored &&
                  suggestMissions && suggestProjects && suggestContact && assistantClosed && assistantOnce &&
                  focusKept && focusReturned;
       return { ok, detail: 'langReset=' + langReset + ', open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
@@ -645,9 +642,10 @@ window.__TESTS.push(
                           ', bubble=' + Math.round(bubbleRect.width) + 'x' + Math.round(bubbleRect.height) +
                           ', radios=' + radioKeyboard + ' [' + radios.map(r => r.textContent.trim() + ':' +
                             r.getAttribute('aria-checked')).join(',') + ']' +
-                          ', launcher=' + launcherToggle + ' (' +
-                            (launcherRect ? Math.round(launcherRect.left) + ',' + Math.round(launcherRect.top) + ' ' +
-                              Math.round(launcherRect.width) + 'x' + Math.round(launcherRect.height) : 'none') + ')' +
+                          ', anchor=' + petAnchored + ' (' +
+                            Math.round(anchoredBubble.left) + ',' + Math.round(anchoredBubble.top) + ' ' +
+                            Math.round(anchoredBubble.width) + 'x' + Math.round(anchoredBubble.height) +
+                            ' over pet ' + Math.round(petRect.left) + ',' + Math.round(petRect.top) + ')' +
                           ', focus=' + focusKept + '/' + focusReturned +
                           '(' + (returnedTo && (returnedTo.id || returnedTo.tagName)) + ')' +
                           ', options=' + options.join(',') };

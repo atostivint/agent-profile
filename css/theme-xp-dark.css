@@ -123,6 +123,22 @@
     min-height: 32px; width: 146px; border: 1px solid #6a6a76; padding: 4px 6px;
     font: 11.5px Tahoma, sans-serif; background: #16161a; color: #e6e6e6;
   }
+  /* AT-TOOLBAR-FIX-1: Royale Noir keeps its toolbar on one line too, with the
+     same measures as the Luna block in css/toolbar.css: tighter padding and
+     icon gap, 11 px labels, and a find field that grows from a 160 px floor
+     instead of wrapping under the buttons. */
+  @media (min-width: 601px) {
+    html[data-theme="xp-dark"] .xp-toolbar { gap: 2px; padding: 3px 4px; flex-wrap: nowrap; }
+    html[data-theme="xp-dark"] .xp-toolbar button {
+      gap: 3px; min-width: 0; padding: 3px 4px; font-size: 11px;
+    }
+    html[data-theme="xp-dark"] .xp-search {
+      flex: 1 1 160px; width: auto; min-width: 160px; padding: 4px 4px;
+    }
+    html[data-theme="xp-dark"] .xp-search-status {
+      flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    }
+  }
   html[data-theme="xp-dark"] mark[data-search-hit] { background: #316ac5; color: #ffffff; }
   html[data-theme="xp-dark"] .xp-address {
     display: flex; align-items: center; gap: 6px; padding: 3px 6px; position: relative;

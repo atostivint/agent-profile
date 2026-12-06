@@ -276,6 +276,48 @@ window.__TESTS.push(
       /* AT-MINIMIZE-1: the main window caption group is min + max (2 buttons). */
       const controlsOk = controls === 2 && qa('.xp-controls [data-window="min"]').length === 1 &&
                          qa('.xp-controls [data-window="max"]').length === 1;
+      /* AT-TOOLBAR-FIX-1: the IE toolbar is one row of chrome. The six nav
+         buttons and the find field share the same line, the row is no taller
+         than a button plus its padding, and no child of the toolbar sits under
+         that line. Read twice, with the field closed and with the field the
+         Search button reveals, because the second one is where a field that
+         does not fit used to be appended under the buttons as an empty row. */
+      const tbRow = () => {
+        const boxes = qa('.xp-toolbar button').map(b => b.getBoundingClientRect());
+        const tops = boxes.map(r => Math.round(r.top));
+        /* Same row means vertical overlap with the button line, not a shared
+           top edge: the find field is shorter than the 44 px buttons and
+           centered on the row, so its top sits under the buttons' top while
+           it still shares their row. A child only counts as wrapped onto a
+           second row when it starts at (or past) the bottom of the first. */
+        const first = boxes[0];
+        const below = [...q('.xp-toolbar').children]
+          .filter(el => {
+            const r = el.getBoundingClientRect();
+            return r.width > 1 && r.height > 1 && Math.round(r.top) >= Math.round(first.bottom) - 2;
+          })
+          .map(el => el.id || el.className.split(' ')[0]);
+        return { bar: Math.round(q('.xp-toolbar').getBoundingClientRect().height),
+                 sameRow: boxes.length === 6 && new Set(tops).size === 1, below };
+      };
+      const tbIdle = tbRow();
+      q('#xp-search').value = '';
+      click('.xp-toolbar button[data-tool="search"]');
+      await sleep(160);
+      const tbOpen = tbRow();
+      const tbField = q('#xp-search').getBoundingClientRect();
+      const tbFirst = qa('.xp-toolbar button')[0].getBoundingClientRect();
+      const tbFieldInline = tbField.width >= 160 && tbField.height >= 28 &&
+                            Math.abs((tbField.top + tbField.height / 2) -
+                                     (tbFirst.top + tbFirst.height / 2)) <= 6;
+      q('#xp-search').blur();
+      await sleep(160);
+      const tbClosed = tbRow();
+      const toolbarOneRow = [tbIdle, tbOpen, tbClosed].every(t => t.sameRow && t.below.length === 0 && t.bar <= 54) &&
+                            tbFieldInline;
+      const toolbarDetail = [tbIdle, tbOpen, tbClosed].map((t, i) =>
+        ['idle', 'open', 'closed'][i] + '=' + t.sameRow + '/' + t.bar + '/[' + t.below.join(',') + ']').join(' ') +
+        ' field=' + Math.round(tbField.width) + 'x' + Math.round(tbField.height) + '/' + tbFieldInline;
       const quickGoneXp = quicklinksGone();
       const xpMenuIconsShown = menuIconSelectors.every(s => qa(s + ' .xp-ico').some(x => w().getComputedStyle(x).display !== 'none'));
       /* Desktop shortcuts (AT-DESKTOP-2): seven content icons - the Projets
@@ -666,7 +708,7 @@ window.__TESTS.push(
                  mandrivaLabel && mandrivaOk && kdePagesOk &&
                  !shownKde.length && dotsKde === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
-                 controlsOk && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
+                 controlsOk && toolbarOneRow && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
                  macMenuIconsHidden && xpMenuIconsShown &&
                  flagsOk && openwithReady && propertiesMac && deskOk && barOk && closeOk && metadata.ok && webmcp.ok &&
                  watermark.ok;
@@ -681,6 +723,7 @@ window.__TESTS.push(
                           ', kdeShown=' + shownKde.join(',') +
                           ', dots=' + dotsKde + '/' + dotsXp +
                           ', xpMissing=' + missingXp.join(',') + ', controls=' + controls + '/' + controlsOk + '/' + minBtnsOk +
+                          ', toolbar=' + toolbarDetail +
                           ', quicklinksGone=' + quickGone0.ok + '/' + quickGoneXp.ok + '/' + quickGoneMobile.ok +
                           ' (' + quickGone0.hero + quickGone0.rail + quickGone0.mdlink + ')' +
                           ', menuIcons=' + macMenuIconsHidden + '/' + xpMenuIconsShown + ', flags=' + flagsOk + '/' + flagClean +

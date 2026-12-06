@@ -776,6 +776,64 @@
       const cleanOk = w().localStorage.getItem('profile-desk-layout') === null &&
                       !q('#desk-cv').classList.contains('is-floating');
       const dragOk = movedOk && storedOk && storedMatch && restoredOk && cleanOk;
+      /* AT-NOTICE-1: the Internet Explorer information bar, folded into this
+         test so the harness keeps its ten named tests. The strip lives right
+         under the address bar, in the Luna colours, with the sourced 16x16
+         shield served from this repo and the /index.md anchor still there;
+         the other two themes keep the strip and only swap the chrome. */
+      const barInfo = () => {
+        const el = q('#ie-infobar');
+        if (!el) return null;
+        const cs = w().getComputedStyle(el);
+        const ico = el.querySelector('img');
+        const link = el.querySelector('a');
+        const msg = el.querySelector('.ie-infobar-msg');
+        const r = el.getBoundingClientRect();
+        const win = q('.win').getBoundingClientRect();
+        const addr = q('.xp-address');
+        const addrBox = addr ? addr.getBoundingClientRect() : null;
+        link.focus();
+        const focused = d().activeElement === link;
+        let path = '';
+        try { path = new URL(ico.src).pathname; } catch (e) {}
+        return {
+          shown: visible(el), bg: cs.backgroundColor, fg: cs.color,
+          border: cs.borderBottomColor + '/' + cs.borderBottomWidth + '/' + cs.borderBottomStyle,
+          font: cs.fontSize + '/' + cs.fontFamily.split(',')[0].replace(/["']/g, '').trim(),
+          padTop: cs.paddingTop,
+          fullWidth: Math.abs(r.width - win.width) <= 8,
+          underAddress: !addrBox || addrBox.bottom <= r.top + 1,
+          src: path, size: ico.naturalWidth + 'x' + ico.naturalHeight,
+          href: link.getAttribute('href'), label: link.textContent.trim(),
+          linkColor: w().getComputedStyle(link).color,
+          underline: w().getComputedStyle(link).textDecorationLine.indexOf('underline') >= 0,
+          focused, msgEn: msg.getAttribute('data-en'), msgFr: msg.getAttribute('data-fr')
+        };
+      };
+      await setTheme('xp');
+      const barXp = barInfo();
+      let barServed = 0;
+      try { barServed = (await fetch(new URL('img/xp/xp-shield.png', w().location.href), { cache: 'no-store' })).status; } catch (e) { barServed = 0; }
+      const barXpOk = !!barXp && barXp.shown && barXp.bg === 'rgb(255, 255, 225)' &&
+                      barXp.fg === 'rgb(0, 0, 0)' && barXp.border === 'rgb(172, 168, 153)/1px/solid' &&
+                      barXp.font === '11px/Tahoma' && barXp.padTop === '4px' &&
+                      barXp.fullWidth && barXp.underAddress &&
+                      barXp.src.endsWith('/img/xp/xp-shield.png') && barXp.size === '16x16' &&
+                      barServed === 200 && barXp.href === '/index.md' && barXp.label === '/index.md' &&
+                      barXp.linkColor === 'rgb(0, 0, 204)' && barXp.underline && barXp.focused &&
+                      barXp.msgEn === 'Are you an agent? The machine-readable profile is' &&
+                      barXp.msgFr === 'Vous êtes un agent ? Le profil lisible par machine est';
+      await setTheme('highcontrast');
+      const barHc = barInfo();
+      const barHcOk = !!barHc && barHc.shown && barHc.bg === 'rgb(0, 0, 0)' &&
+                      barHc.fg === 'rgb(255, 255, 255)' && barHc.border === 'rgb(255, 255, 255)/1px/solid' &&
+                      barHc.linkColor === 'rgb(255, 255, 0)' && barHc.href === '/index.md' && barHc.focused;
+      await setTheme('kde3');
+      const barKde = barInfo();
+      const barKdeOk = !!barKde && barKde.shown && barKde.bg === 'rgb(255, 255, 225)' &&
+                       barKde.fg === 'rgb(0, 0, 0)' && barKde.border === 'rgb(180, 180, 180)/1px/solid' &&
+                       barKde.href === '/index.md' && barKde.size === '16x16';
+      const barOk = barXpOk && barHcOk && barKdeOk;
       /* quicklinks gone at 390 px too (the one column layout) */
       frame.style.width = '390px';
       await sleep(220);
@@ -792,7 +850,7 @@
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controlsOk && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
                  macMenuIconsHidden && xpMenuIconsShown &&
-                 flagsOk && openwithReady && propertiesMac && deskOk && metadata.ok;
+                 flagsOk && openwithReady && propertiesMac && deskOk && barOk && metadata.ok;
       return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
                           noPrefOptions.join(',') + '/' + noPrefCheckedOk + ', wallpaper=' + wallpaperOk +
                           ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', highcontrastKept=' + hcKept +
@@ -819,6 +877,9 @@
                             tipGoneClick, tipGoneScroll, tip390Ok].join('/') + '))' +
                            ', trash=' + trashOk + ' (' + trashSrc + '/' + trashServed + '/' + trashFixed + '/' +
                            !q('#desk').contains(trash) + '/' + trashLabel + '/' + trashThemes.join(',') + ')' +
+                           ', infobar=' + barOk + ' (' + [barXpOk, barHcOk, barKdeOk].join('/') + '/' +
+                           [barXp ? barXp.bg : 'none', barXp ? barXp.font : '', barXp ? barXp.size : '',
+                            barXp ? barXp.href : '', barServed].join(' ') + ')' +
                            ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' };
     }],
 
@@ -1764,6 +1825,10 @@
                    fr.target === 'en' && fr.label === 'English' &&
                    fr.aria === "Passer à l'anglais" && fr.title === fr.aria;
       const frSized = fr.loaded && fr.box === '32x32' && fr.fit === 'contain';
+      /* AT-NOTICE-1: the information bar carries the same language as the
+         page, so the machine-readable link reads correctly in both. */
+      const barLabel = () => { const el = q('#ie-infobar-msg'); return el ? el.textContent.trim() : ''; };
+      const frBarText = barLabel();
       click('#desk-lang');
       await sleep(120);
       const railEn = q('.rail nav a').textContent.trim();
@@ -1774,6 +1839,7 @@
       const enOk = en.file === 'flag-fr.ico' && en.ico && en.frame === '0px/none/rgba(0, 0, 0, 0)' &&
                    en.target === 'fr' && en.label === 'Français' &&
                    en.aria === 'Switch to French' && en.title === en.aria;
+      const enBarText = barLabel();
       click('#desk-lang');
       await sleep(120);
       const railBackFr = q('.rail nav a').textContent.trim();
@@ -1788,10 +1854,13 @@
       const kept = snap();
       const persisted = keptLang === 'fr' && keptRail === 'À propos' && kept.file === 'flag-us.ico' &&
                         kept.label === 'English';
+      const barLangOk = frBarText === 'Vous êtes un agent ? Le profil lisible par machine est' &&
+                        enBarText === 'Are you an agent? The machine-readable profile is';
       const ok = railSelectorGone && railFr === 'À propos' && urlFr === 'fr' && frOk && frSized &&
                  railEn === 'About me' && urlEn === 'en' && storedEn === 'en' && enOk &&
-                 roundTrip && persisted;
+                 roundTrip && persisted && barLangOk;
       return { ok, detail: 'railGone=' + railSelectorGone + ', fr=' + railFr + '/' + urlFr +
+                          ', barFr=' + frBarText + ', barEn=' + enBarText +
                           ', frFlag=' + fr.file + '/' + fr.label + '/' + fr.aria + '/' + fr.target + '/' + fr.frame +
                           ', frBox=' + fr.box + '/' + fr.fit + '/' + fr.loaded +
                           ', en=' + railEn + '/' + urlEn + '/stored:' + storedEn +

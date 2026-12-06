@@ -1,6 +1,11 @@
 (() => {
-  const context = (typeof navigator !== 'undefined' && navigator.modelContext) || document.modelContext;
-  if (!context || typeof context.registerTool !== 'function') return;
+  /* Either surface may carry the API depending on the build: prefer the one
+     that actually has registerTool, document first so a page-level context
+     wins over the browser default. */
+  const usable = c => (c && typeof c.registerTool === 'function') ? c : null;
+  const context = usable(document.modelContext) ||
+    (typeof navigator !== 'undefined' && usable(navigator.modelContext)) || null;
+  if (!context) return;
 
   const clean = value => String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
   const text = el => clean(el && el.textContent);

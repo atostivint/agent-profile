@@ -82,6 +82,7 @@ aucune conversion, aucune retouche) extraites des archives sources officielles D
 | `cr22-action-view_detailed.png` | 697 | `91b2a5b94e399c28807a42648beeaee405f76e0f0039aeb68927bf1988ffe0b5` | `cr22-action-view_detailed.png` |
 | `cr16-action-editclear.png` | 277 | `4933a558f18d94b5a1a19ca32e8a10f34f0797bfbd0122ae0bb098bc85a9a09b` | `cr16-action-editclear.png` |
 | `cr16-action-info.png` | 936 | `80190fd580ba2d15686065dededfefad0abb4888c5bea72969c7deb9877535b4` | `cr16-action-info.png` |
+| `cr32-action-mail_generic.png` | 1 012 | `b49ce7b8e13197955efd8ed74fd9ef78855e8d9e437606d3ba172e53f51c1703` | `cr32-action-mail_generic.png` |
 
 Note : `cr22-action-history.png` existe aussi dans `kdelibs-3.5.10/kdeprint/pics/`, avec
 la meme somme SHA-256. Le fichier local provient de `pics/crystalsvg/` (chemin du theme
@@ -135,3 +136,34 @@ Crystal), les deux copies etant binairement identiques.
   `2aea376ec71aa933b37e208aac2bb06d6bbcfc42367e95657aa2f67d2c6636cc`), extrait tel quel
   de `kdelibs-3.5.10/pics/LICENSE.crystalsvg`. Auteurs KDE, LGPL 2.1 avec l'add-on
   explicite couvrant l'artwork. Servis en HTTP 200 depuis ce depot.
+
+## img/xp/xp-mail.png, img/xp/xp-folder.png, img/xp/xp-vscode.png (AT-DESK-ICONS-1, bureau XP)
+
+Trois PNG 32x32, 8 bits, RGBA (colortype 6), non entrelaces, servis en HTTP 200
+depuis ce depot et branches tels quels dans `index.html` (aucun redimensionnement,
+aucune retouche, aucun dessin).
+
+| fichier local | taille | SHA-256 | role dans index.html |
+| --- | --- | --- | --- |
+| `img/xp/xp-mail.png` | 2 016 | `034a4c2df83f0b0a2759f261b10e35585e2ff558b375fcfd384257d95f9fe303` | raccourci Email `#desk-mail` (vraie enveloppe, remplace l'ancien mail.ico) |
+| `img/xp/xp-folder.png` | 1 287 | `8db84adcd8a14f0a0280ef95d4d27c0c0c700c7fa7ca97c8f1c9c5cbc039e5b4` | raccourci Projets `#desk-projets` (vrai dossier, remplace github-mark.png : ca ouvre Explorer / Konqueror, pas GitHub) |
+| `img/xp/xp-vscode.png` | 1 078 | `31e7623c20edbcc5e3e2fd03f51a7d57ab2be94dbfa520e2d9711351e9963e3b` | raccourci agent-profile `#desk-repo` (icone Visual Studio Code, remplace le disque reseau) |
+
+- Sources exactes :
+  - `xp-mail.png` et `xp-folder.png` : icones 32 px extraites de
+    <https://raw.githubusercontent.com/bartekl1/windows-ui-assets/main/Icons/Windows%20XP/dll/shell32.dll>
+    (ressources de shell32.dll, Windows XP).
+  - `xp-vscode.png` : <https://code.visualstudio.com/favicon.ico>, l'icone
+    officielle Visual Studio Code, ramenee en 32x32 RGBA.
+- `img/kde3/cr32-action-mail_generic.png` (1 012 octets, SHA-256
+  `b49ce7b8e13197955efd8ed74fd9ef78855e8d9e437606d3ba172e53f51c1703`) est la quatrieme
+  image de cette vague : copie binaire exacte de
+  `kdelibs-3.5.10/pics/crystalsvg/cr32-action-mail_generic.png`, archive
+  <https://archive.debian.org/debian/pool/main/k/kdelibs/kdelibs_3.5.10.dfsg.1.orig.tar.gz>
+  (SHA-256 de l'archive voir section img/kde3/ ci-dessus). Role : raccourci Email
+  en theme `data-theme="kde3"`, echange par CSS dans css/theme-kde3.css.
+- Declinaisons KDE 3.5 (css/theme-kde3.css) : le raccourci Projets garde
+  `cr32-filesys-folder.png` (regle existante) et le raccourci Email recoit
+  `cr32-action-mail_generic.png`. Les themes XP et XP dark gardent les trois PNG
+  ci-dessus. Assertions `tests.html` (`layout_and_window`, `chrome_and_removals`,
+  `projects_cards`) : src, HTTP 200 et swap CSS verifies.

@@ -411,7 +411,9 @@
         profile.availability === 'on request' &&
         /Never state a rate/.test(profile.availabilityNote || '');
 
-      const projects = three ? byName.listProjects.execute() : null;
+      /* listProjects is async since AT-WEBMCP-2 (it reads data/projects.json
+         first), so the call is awaited here. */
+      const projects = three ? await byName.listProjects.execute() : null;
       const marketCards = cards.filter(card => [...card.querySelectorAll('.proj-actions a[href]')]
         .some(a => a.host !== 'github.com')).length;
       projectsOk = Array.isArray(projects) && projects.length === 9 &&
@@ -440,7 +442,7 @@
 
       /* Read only means read only: a second call returns the same data and the
          Contact section and the Projets window are untouched. */
-      const again = three ? JSON.stringify([byName.listProjects.execute(), byName.getContact.execute()]) : '';
+      const again = three ? JSON.stringify([await byName.listProjects.execute(), byName.getContact.execute()]) : '';
       const once = three ? JSON.stringify([projects, contact]) : 'x';
       readOnly = three && again === once && state() === before;
 

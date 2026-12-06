@@ -90,13 +90,26 @@
       const res = await fetch('data/projects.json');
       if (res.ok) {
         const data = await res.json();
+        /* Bilingual fields are {en, fr} objects in the JSON: flatten them with
+           the language the page is showing, and keep the French description
+           alongside the English one the same way the cards do. */
+        const lang = (document.documentElement.lang || 'en').slice(0, 2);
+        const bi = v => {
+          if (v == null) return '';
+          if (typeof v === 'object') return clean(lang === 'fr' ? v.fr : v.en) || clean(v.en) || clean(v.fr);
+          return clean(v);
+        };
         const items = (data && Array.isArray(data.projects) ? data.projects : []).map(p => {
-          const item = { name: clean(p.name), description: clean(p.description) };
-          if (p.language) item.stack = clean(p.language);
-          if (p.license) item.license = clean(p.license);
+          const item = { name: clean(p.name), description: bi(p.description) };
+          if (p.description && typeof p.description === 'object') {
+            const fr = clean(p.description.fr);
+            if (fr && fr !== item.description) item.descriptionFr = fr;
+          }
+          if (p.language) item.stack = bi(p.language);
+          if (p.license) item.license = bi(p.license);
           if (p.github) item.github = p.github;
           if (p.marketplace) item.marketplace = p.marketplace;
-          if (p.maintained && !/confirm/i.test(String(p.maintained))) item.maintained = clean(p.maintained);
+          if (p.maintained) item.maintained = bi(p.maintained);
           if (p.lastUpdate) item.lastUpdated = clean(p.lastUpdate);
           return item;
         }).filter(item => item.name);

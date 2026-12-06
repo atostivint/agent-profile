@@ -323,7 +323,10 @@
         "en": "Prints text, images, QR codes and receipts on a Lidl Tronic pocket printer over Bluetooth LE",
         "fr": "Imprime texte, images, QR codes et tickets sur une imprimante de poche Lidl Tronic en Bluetooth LE"
       },
-      "language": "Rust, Rune, MCP server included",
+      "language": {
+        "en": "Rust, Rune, MCP server included",
+        "fr": "Rust, Rune, serveur MCP inclus"
+      },
       "license": {
         "en": "MIT",
         "fr": "MIT"

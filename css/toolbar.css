@@ -39,6 +39,27 @@
     min-height: 32px; width: 146px; border: 1px solid #7f9db9; font: 11.5px Tahoma, sans-serif; padding: 4px 6px;
     background: #ffffff; color: #1b1b1b;
   }
+  /* AT-TOOLBAR-FIX-1: on a desktop the IE toolbar is one line of chrome and
+     never wraps, in French as well as in English. The six buttons and the find
+     field share the 704 px the window is wide: the labels lose the padding and
+     the icon gap that pushed the field onto a second row, drop to the 11 px
+     Tahoma the IE6 toolbar itself used, and the field keeps a 160 px floor
+     while absorbing whatever width is left over. The status label shrinks and
+     ellipsises instead of forcing anyone off the line. Under 600 px the rules
+     in mobile.css still scroll the row sideways, and css/theme-xp-dark.css
+     carries the same block for Royale Noir. */
+  @media (min-width: 601px) {
+    html[data-theme="xp"] .xp-toolbar { gap: 2px; padding: 3px 4px; flex-wrap: nowrap; }
+    html[data-theme="xp"] .xp-toolbar button {
+      gap: 3px; min-width: 0; padding: 3px 4px; font-size: 11px;
+    }
+    html[data-theme="xp"] .xp-search {
+      flex: 1 1 160px; width: auto; min-width: 160px; padding: 4px 4px;
+    }
+    html[data-theme="xp"] .xp-search-status {
+      flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    }
+  }
   /* IE6 Address bar */
   html[data-theme="xp"] .xp-address {
     display: flex; align-items: center; gap: 6px; padding: 3px 6px; position: relative;

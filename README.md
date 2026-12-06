@@ -8,11 +8,19 @@ authoritative file is [`index.md`](index.md); everything else here is support.
 
 | File | Role |
 | ---- | ---- |
-| `index.md` | Single source of truth — the agent-facing profile. Edit this one. |
+| `index.md` | Single source of truth: the agent-facing profile. Edit this one. |
 | `AGENTS.md` | Local copy of `index.md`. Resynchronise by hand when the source changes. |
 | `index.html` | Static bilingual page for humans. English layer rendered from `index.md`, French layer translated by hand; no build. |
-| `img/` | AWS and Azure logos copied from the CV repository, served locally. |
-| `.nojekyll` | Tells GitHub Pages to serve `index.md` raw as `text/markdown`. |
+| `projects.md` | Open-source projects inventory for agents (source of truth for projects). |
+| `projects.html` | Human rendering of `projects.md`, resynchronised by hand. |
+| `stats.html` | System Properties snapshot (local tooling and session statistics). |
+| `llms.txt` | Routing index for AI agents and automated tools. |
+| `robots.txt` | Crawler rules and sitemap pointer (including explicit AI search bots). |
+| `sitemap.xml` | XML sitemap with per-page `lastmod` dates. |
+| `humans.txt` | Credits and site stack information for human visitors. |
+| `tests.html` | In-browser test harness (run via CDP headless or local server). |
+| `img/` | Local icons, flags, logos, portrait, OG card and spritesheet (no external asset requests). |
+| `.nojekyll` | Tells GitHub Pages to serve `index.md` and `projects.md` raw as `text/markdown`. |
 | `README.md` | This file. |
 
 ## Publish
@@ -22,7 +30,7 @@ and no generated page to keep in sync.
 
 ## Verify by hand
 
-Automatic gates have been removed — drift is a human responsibility again.
+Automatic gates have been removed: drift is a human responsibility again.
 Before and after each edit:
 
 1. Compare the two copies: `git diff --no-index index.md AGENTS.md` (no output

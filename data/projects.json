@@ -1,106 +1,354 @@
 {
   "source": "projects.md",
-  "updated": "2026-12-05",
-  "about": "The nine open-source projects listed in index.md. Every name, description and link is copied from projects.md, which stays the source of truth; nothing here is guessed. A marketplace link exists only where index.md publishes one.",
+  "updated": "2026-12-06",
+  "about": "The nine open-source projects of index.md and projects.md, as the Projets window of index.html shows them (AT-PROJ-3). Every name, description, language, licence, maintenance note, last update, related app and link is copied from projects.md, which stays the source of truth; the French strings are the ones index.html publishes. A Marketplace link exists only where projects.md publishes one. A header image exists only where the repository publishes one (img/projects/MANIFEST.md); the window falls back to the project icon otherwise. Nothing here is guessed.",
+  "window": "index.html#proj-win",
+  "categories": [
+    {
+      "id": "hermes",
+      "label": {
+        "en": "Hermes Agent",
+        "fr": "Hermes Agent"
+      }
+    },
+    {
+      "id": "homeassistant",
+      "label": {
+        "en": "Home Assistant",
+        "fr": "Home Assistant"
+      }
+    },
+    {
+      "id": "standalone",
+      "label": {
+        "en": "Standalone",
+        "fr": "Autonome"
+      }
+    }
+  ],
   "projects": [
     {
+      "id": "bc250-gateway",
       "name": "bc250-gateway",
-      "description": "an OpenAI gateway that wakes a machine on demand and shuts it down when idle (Python, FastAPI, Kubernetes, wake-on-LAN).",
-      "language": "Python",
-      "license": "MIT",
+      "category": "standalone",
+      "categoryLabel": {
+        "en": "Standalone",
+        "fr": "Autonome"
+      },
+      "description": {
+        "en": "An OpenAI gateway that wakes a machine on demand and shuts it down when idle",
+        "fr": "Une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive"
+      },
+      "language": "Python, FastAPI, Kubernetes, wake-on-LAN",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-12-05",
+      "related": {
+        "en": "Standalone (OpenAI-compatible gateway)",
+        "fr": "Autonome (passerelle compatible OpenAI)"
+      },
+      "experimental": false,
       "github": "https://github.com/atostivint/bc250-gateway",
       "marketplace": null,
-      "maintained": "Not archived (to confirm)",
-      "related": "Standalone (OpenAI-compatible gateway)",
-      "lastUpdate": "2026-12-05"
+      "icon": "img/projects/bc250-gateway.svg",
+      "header": null
     },
     {
+      "id": "memedl",
       "name": "memedl",
-      "description": "downloads media from a shared X or Instagram link to a NAS share (Python).",
+      "category": "standalone",
+      "categoryLabel": {
+        "en": "Standalone",
+        "fr": "Autonome"
+      },
+      "description": {
+        "en": "Downloads media from a shared X or Instagram link to a NAS share",
+        "fr": "Télécharge des médias depuis un lien X ou Instagram partagé vers un partage NAS"
+      },
       "language": "Python",
-      "license": "Not specified",
+      "license": {
+        "en": "Not specified",
+        "fr": "Non spécifiée"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-11-28",
+      "related": {
+        "en": "Standalone (X / Instagram to NAS)",
+        "fr": "Autonome (X / Instagram vers NAS)"
+      },
+      "experimental": false,
       "github": "https://github.com/atostivint/memedl",
       "marketplace": null,
-      "maintained": "Not archived (to confirm)",
-      "related": "Standalone (X / Instagram to NAS)",
-      "lastUpdate": "2026-11-28"
+      "icon": "img/projects/memedl.svg",
+      "header": null
     },
     {
+      "id": "ha-carel-pcoweb",
       "name": "ha-carel-pcoweb",
-      "description": "a read-only Home Assistant integration for a Dimplex heat pump on a Carel pCOWeb controller, installable through HACS (Python).",
-      "language": "Python",
-      "license": "MIT",
+      "category": "homeassistant",
+      "categoryLabel": {
+        "en": "Home Assistant",
+        "fr": "Home Assistant"
+      },
+      "description": {
+        "en": "Read-only Home Assistant integration for a Dimplex heat pump on a Carel pCOWeb controller",
+        "fr": "Intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb"
+      },
+      "language": "Python, Home Assistant (HACS)",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-12-05",
+      "related": {
+        "en": "Home Assistant (HACS)",
+        "fr": "Home Assistant (HACS)"
+      },
+      "experimental": false,
       "github": "https://github.com/atostivint/ha-carel-pcoweb",
       "marketplace": null,
-      "maintained": "Not archived (to confirm)",
-      "related": "Home Assistant (HACS)",
-      "lastUpdate": "2026-12-05"
+      "icon": "img/projects/ha-carel-pcoweb.svg",
+      "header": null
     },
     {
+      "id": "hermes-adaptive-effort",
       "name": "Hermes Adaptive Effort",
-      "description": "a separate scorer picks the reasoning effort for each request.",
+      "category": "hermes",
+      "categoryLabel": {
+        "en": "Hermes Agent",
+        "fr": "Hermes Agent"
+      },
+      "description": {
+        "en": "A separate scorer picks the reasoning effort for each request",
+        "fr": "Un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête"
+      },
       "language": "Python",
-      "license": "MIT",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-12-05",
+      "related": {
+        "en": "Hermes Agent",
+        "fr": "Hermes Agent"
+      },
+      "experimental": false,
       "github": "https://github.com/atostivint/hermes-adaptive-effort",
       "marketplace": "https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort",
-      "maintained": "Not archived (to confirm)",
-      "related": "Hermes Agent",
-      "lastUpdate": "2026-12-05"
+      "icon": "img/projects/hermes-adaptive-effort.svg",
+      "header": {
+        "src": "img/projects/headers/hermes-adaptive-effort.webp",
+        "width": 640,
+        "height": 320,
+        "source": "https://raw.githubusercontent.com/atostivint/hermes-adaptive-effort/master/assets/illustrations/plugin-card-2x1@2x.png",
+        "altEn": "Plugin card of Hermes Adaptive Effort",
+        "altFr": "Carte du plugin Hermes Adaptive Effort"
+      }
     },
     {
+      "id": "hermes-vitals-light",
       "name": "Hermes Vitals Light",
-      "description": "server health in the Hermes Desktop status bar.",
+      "category": "hermes",
+      "categoryLabel": {
+        "en": "Hermes Agent",
+        "fr": "Hermes Agent"
+      },
+      "description": {
+        "en": "Server health in the Hermes Desktop status bar",
+        "fr": "L'état du serveur dans la barre d'état de Hermes Desktop"
+      },
       "language": "JavaScript",
-      "license": "MIT",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-11-28",
+      "related": {
+        "en": "Hermes Agent (Desktop and TUI)",
+        "fr": "Hermes Agent (Desktop et TUI)"
+      },
+      "experimental": false,
       "github": "https://github.com/atostivint/hermes-vitals-light",
       "marketplace": "https://hermes-agent.nousresearch.com/marketplace/hermes-vitals-light",
-      "maintained": "Not archived (to confirm)",
-      "related": "Hermes Agent (Desktop and TUI)",
-      "lastUpdate": "2026-11-28"
+      "icon": "img/projects/hermes-vitals-light.svg",
+      "header": {
+        "src": "img/projects/headers/hermes-vitals-light.webp",
+        "width": 640,
+        "height": 360,
+        "source": "https://raw.githubusercontent.com/atostivint/hermes-vitals-light/master/assets/mockups/vitals-light.png",
+        "altEn": "Hermes Vitals Light in the Hermes Desktop status bar",
+        "altFr": "Hermes Vitals Light dans la barre d'état de Hermes Desktop"
+      }
     },
     {
+      "id": "hermes-whoami",
       "name": "whoami",
-      "description": "shows which profile the next session will use.",
+      "category": "hermes",
+      "categoryLabel": {
+        "en": "Hermes Agent",
+        "fr": "Hermes Agent"
+      },
+      "description": {
+        "en": "Shows which profile the next session will use",
+        "fr": "Affiche le profil que la prochaine session utilisera"
+      },
       "language": "JavaScript",
-      "license": "MIT",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-11-28",
+      "related": {
+        "en": "Hermes Agent (Desktop)",
+        "fr": "Hermes Agent (Desktop)"
+      },
+      "experimental": false,
       "github": "https://github.com/atostivint/hermes-whoami",
       "marketplace": "https://hermes-agent.nousresearch.com/marketplace/whoami",
-      "maintained": "Not archived (to confirm)",
-      "related": "Hermes Agent (Desktop)",
-      "lastUpdate": "2026-11-28"
+      "icon": "img/projects/hermes-whoami.png",
+      "header": {
+        "src": "img/projects/headers/hermes-whoami.webp",
+        "width": 640,
+        "height": 360,
+        "source": "https://raw.githubusercontent.com/atostivint/hermes-whoami/master/docs/hero.png",
+        "altEn": "The whoami pill in the Hermes Desktop composer",
+        "altFr": "La pastille whoami dans le composeur de Hermes Desktop"
+      }
     },
     {
+      "id": "hermes-compute-priority",
       "name": "Hermes Compute Priority",
-      "description": "keeps the Desktop connection ahead of isolated turn workers on CPU-constrained hosts.",
+      "category": "hermes",
+      "categoryLabel": {
+        "en": "Hermes Agent",
+        "fr": "Hermes Agent"
+      },
+      "description": {
+        "en": "Keeps the Desktop connection ahead of isolated turn workers on CPU-constrained hosts",
+        "fr": "Priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité"
+      },
       "language": "Python",
-      "license": "MIT",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-11-28",
+      "related": {
+        "en": "Hermes Agent (Desktop)",
+        "fr": "Hermes Agent (Desktop)"
+      },
+      "experimental": false,
       "github": "https://github.com/atostivint/hermes-compute-priority",
       "marketplace": "https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority",
-      "maintained": "Not archived (to confirm)",
-      "related": "Hermes Agent (Desktop)",
-      "lastUpdate": "2026-11-28"
+      "icon": "img/projects/hermes-compute-priority.svg",
+      "header": {
+        "src": "img/projects/headers/hermes-compute-priority.webp",
+        "width": 640,
+        "height": 320,
+        "source": "https://raw.githubusercontent.com/atostivint/hermes-compute-priority/master/docs/images/banner.png",
+        "altEn": "Two panels on one core, with and without the plugin",
+        "altFr": "Deux panneaux sur un coeur, avec et sans le plugin"
+      }
     },
     {
+      "id": "hermes-hindsight-plus",
       "name": "Hermes Hindsight Plus",
-      "description": "experimental, injects Hindsight mental models into the first turn. Not release-ready, no marketplace listing.",
+      "category": "hermes",
+      "categoryLabel": {
+        "en": "Hermes Agent",
+        "fr": "Hermes Agent"
+      },
+      "description": {
+        "en": "Experimental, injects Hindsight mental models into the first turn. Not release-ready, no marketplace listing",
+        "fr": "Expérimental, injecte les modèles mentaux de Hindsight dans le premier tour. Pas prêt pour une version finale, aucune fiche sur le marketplace"
+      },
       "language": "Python",
-      "license": "MIT",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Experimental, not release-ready (not archived)",
+        "fr": "Expérimental, pas prêt pour une version finale (non archivé)"
+      },
+      "lastUpdate": "2026-11-28",
+      "related": {
+        "en": "Hermes Agent, Hindsight",
+        "fr": "Hermes Agent, Hindsight"
+      },
+      "experimental": true,
       "github": "https://github.com/atostivint/hermes-hindsight-plus",
       "marketplace": null,
-      "maintained": "Experimental, not release-ready (not archived)",
-      "related": "Hermes Agent, Hindsight",
-      "lastUpdate": "2026-11-28"
+      "icon": "img/projects/hermes-hindsight-plus.svg",
+      "header": null
     },
     {
+      "id": "tronic-printer-app",
       "name": "tronic-printer-app",
-      "description": "a Windows app that prints text, images, QR codes and receipts on the Lidl Tronic / Silvercrest pocket printer over Bluetooth LE (Rust, Rune, MCP server included).",
-      "language": "Rust",
-      "license": "MIT",
+      "category": "standalone",
+      "categoryLabel": {
+        "en": "Standalone",
+        "fr": "Autonome"
+      },
+      "description": {
+        "en": "Prints text, images, QR codes and receipts on a Lidl Tronic pocket printer over Bluetooth LE",
+        "fr": "Imprime texte, images, QR codes et tickets sur une imprimante de poche Lidl Tronic en Bluetooth LE"
+      },
+      "language": "Rust, Rune, MCP server included",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-11-28",
+      "related": {
+        "en": "Standalone Windows app (MCP server included)",
+        "fr": "Application Windows autonome (serveur MCP inclus)"
+      },
+      "experimental": false,
       "github": "https://github.com/atostivint/tronic-printer-app",
       "marketplace": null,
-      "maintained": "Not archived (to confirm)",
-      "related": "Standalone Windows app (MCP server included)",
-      "lastUpdate": "2026-11-28"
+      "icon": "img/projects/tronic-printer-app.svg",
+      "header": {
+        "src": "img/projects/headers/tronic-printer-app.webp",
+        "width": 640,
+        "height": 510,
+        "source": "https://raw.githubusercontent.com/atostivint/tronic-printer-app/master/docs/img/app-receipt.png",
+        "altEn": "The receipt theme on the paper, in the printer",
+        "altFr": "Le thème ticket sur le papier, dans l'imprimante"
+      }
     }
   ]
 }

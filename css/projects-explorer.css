@@ -1,42 +1,55 @@
 /* css/projects-explorer.css
- * Projets folder window: grid, cards, tabs, status bar.
+ * Projets folder window: categories, preview pane, status bar.
  * Shared by index.html, stats.html and projects.html.
  */
-  /* ---- Projets folder, opened in the page (AT-PROJ-1, amendement 2026-12-05)
-     The desktop shortcut (the official GitHub Mark) opens an Explorer window
-     inside the page: nine 32px icons, one per project published in
-     projects.md, and a click on one of them opens a Properties window beside
-     it. Both are plain windows, draggable by their title bar and closable.
-     The neutral shell is driven by the theme variables; XP Luna, and the two
-     other themes through those variables, follow below. In XP the folder
-     window is a real Explorer window: Luna gradient title bar with icon and
-     red close button, 3px #0054e3 frame, white icon view, #316ac5 selection
-     and a status bar at the bottom; the details window is a Properties sheet
-     with a tab strip and bottom buttons. */
-  .proj-win[hidden], .proj-detail[hidden], .proj-card[hidden] { display: none; }
-  .proj-win, .proj-detail {
+  /* ---- Projets folder, opened in the page (AT-PROJ-1, AT-PROJ-3)
+     The desktop shortcut (the official GitHub Mark) and the discreet link of
+     the open-source section open one Explorer window inside the page. AT-PROJ-3
+     (2026-12-06) merged the Properties sheet into it: the left pane lists the
+     nine projects of projects.md grouped by the app they belong to, the right
+     pane is the preview pane of the same window, with the header image the
+     repository publishes, the name, the description, the tags and the metadata
+     of the project. There is no second window any more.
+     The neutral shell is driven by the theme variables, and the pane keeps the
+     frame tokens of the shared window decorator (css/theme-modern.css) so it
+     reads as a pane of the window instead of a window of its own: its frame is
+     pulled under the frame of the folder window, which leaves a single divider
+     between the two panes in every theme. XP Luna, XP dark and Mandriva KDE 3.5
+     follow below. */
+  .proj-win[hidden], .proj-detail[hidden], .proj-card[hidden], .proj-f[hidden] { display: none; }
+  .proj-win {
     position: fixed; z-index: 340;
     display: flex; flex-direction: column; overflow: hidden;
+    left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(880px, calc(100vw - 24px));
+    max-height: min(600px, calc(100vh - 24px));
     background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
     box-shadow: 0 12px 32px rgba(15, 23, 42, .22);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
-  .proj-win {
-    left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: min(620px, calc(100vw - 24px));
-    max-height: min(560px, calc(100vh - 24px));
-  }
   .proj-detail {
-    width: min(430px, calc(100vw - 24px));
-    max-height: min(440px, calc(100vh - 24px));
+    /* The preview pane keeps the frame tokens of the window decorator but not
+       its geometry: it is a flex child, pulled under the folder window frame on
+       the top, right and bottom edges so only the divider on its left shows. */
+    flex: 1 1 auto; min-width: 0; min-height: 0;
+    display: flex; flex-direction: column; overflow: hidden;
+    margin: calc(-1 * var(--wdg-frame-w, 1px)) calc(-1 * var(--wdg-frame-x, var(--wdg-frame-w, 1px))) calc(-1 * var(--wdg-frame-w, 1px)) 0;
+    background: var(--panel);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
-  .proj-win.is-moved, .proj-detail.is-moved { transform: none; }
+  .proj-win.is-moved { transform: none; }
   .proj-bar {
     display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 8px;
     background: var(--chrome); border-bottom: 1px solid var(--line);
     color: var(--head); font-size: 13px; font-weight: 600;
     user-select: none; cursor: move; touch-action: none;
   }
+  /* The caption strip of the preview pane names the project and carries the
+     icon of its repository; it is not a title bar, so it does not drag and its
+     two caption buttons stay invisible (a pane does neither minimise nor
+     close). */
+  #proj-detail .proj-bar { cursor: default; }
+  #proj-detail-min, #proj-detail-close { display: none; }
   .proj-bar-ico { flex: 0 0 auto; width: 16px; height: 16px; }
   .proj-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .proj-btn {
@@ -46,50 +59,59 @@
     font: inherit; font-size: 14px; line-height: 1; cursor: pointer;
   }
   .proj-btn:hover { border-color: var(--accent); }
-  .proj-body { flex: 1 1 auto; padding: 10px; overflow: auto; }
-  .proj-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-    gap: 2px; margin: 0; padding: 0; list-style: none;
+  .proj-body {
+    flex: 1 1 auto; min-height: 0; padding: 0; overflow: hidden;
+    display: flex; align-items: stretch;
   }
+  /* ---- Left pane: the nine projects, grouped by the app they belong to ---- */
+  .proj-nav {
+    flex: 0 0 236px; min-width: 0; overflow: auto; padding: 6px 6px 10px;
+    background: var(--panel); border-right: 1px solid var(--line);
+    position: relative; z-index: 1;
+  }
+  .proj-cat {
+    display: flex; align-items: baseline; gap: 6px;
+    margin: 8px 6px 3px; font-size: 10.5px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--dim);
+  }
+  .proj-cat:first-child { margin-top: 2px; }
+  .proj-cat-n { margin-left: auto; font-weight: 600; letter-spacing: 0; opacity: .75; }
+  .proj-list { margin: 0 0 2px; padding: 0; list-style: none; }
   .proj-item {
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    width: 100%; min-width: 0; padding: 6px 4px; border: 1px solid transparent;
+    display: flex; flex-direction: row; align-items: center; gap: 8px;
+    width: 100%; min-width: 0; padding: 4px 6px; border: 1px solid transparent;
     border-radius: 3px; background: transparent; font: inherit; color: var(--ink);
-    text-align: center; cursor: pointer;
+    font-size: 11.5px; text-align: left; cursor: pointer;
   }
   .proj-item img { flex: 0 0 auto; width: 32px; height: 32px; }
-  .proj-lbl { max-width: 100%; font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
+  .proj-lbl { min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
   .proj-item:hover, .proj-item:focus-visible,
   .proj-item[aria-expanded="true"] { border-color: var(--accent); background: var(--tint); }
   .proj-item[aria-expanded="true"] .proj-lbl { font-weight: 600; }
-  /* Explorer status bar at the bottom of the folder window */
-  .proj-status {
-    display: flex; gap: 3px; padding: 2px 3px; flex: 0 0 auto;
-    background: var(--panel); border-top: 1px solid var(--line);
-    font-size: 11px; color: var(--dim);
+  /* ---- Right pane: header image, name, description, tags, fields, links ---- */
+  .proj-detail-body { flex: 1 1 auto; min-height: 0; padding: 10px 12px 12px; overflow: auto; }
+  .proj-hero {
+    margin: 0 0 10px; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; border: 1px solid var(--line); background: var(--tint);
   }
-  .proj-st-cell {
-    padding: 1px 8px; border: 1px solid var(--line); border-radius: 2px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  /* The whole header image of the repository is shown, never cropped: the
+     band keeps its own aspect ratio and the mat of the pane fills the rest. */
+  .proj-hero-img { display: block; width: 100%; height: auto; max-height: 180px; object-fit: contain; }
+  /* No header image in the repository: its own icon, large, on the mat of the
+     pane. Nothing is drawn or invented to fill the band. */
+  .proj-hero-icon {
+    min-height: 132px;
+    background: linear-gradient(180deg, var(--tint) 0%, var(--panel) 100%);
   }
-  .proj-st-cell:first-child { flex: 1 1 auto; }
-  .proj-st-cell a { color: inherit; }
-  /* AT-STATUSBAR-1: the IE/XP status bar cells that only the XP theme shows
-     (scroll-position cell, resize grip). Hidden by default so the other
-     themes keep exactly their previous look. */
-  .sb-pos, .sb-grip { display: none; }
-  /* Properties sheet: tab strip, fields, bottom button row */
-  .proj-tabs { display: flex; gap: 2px; padding: 8px 10px 0; flex: 0 0 auto; background: var(--panel); }
-  .proj-tab {
-    padding: 3px 14px; font-size: 11px; border: 1px solid var(--line); border-bottom: 0;
-    border-radius: 3px 3px 0 0; background: var(--tint); color: var(--dim);
+  .proj-hero-icon img { display: block; width: 96px; height: 96px; }
+  .proj-name { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--head); overflow-wrap: anywhere; }
+  .proj-desc { margin: 0 0 8px; font-size: 12px; line-height: 1.45; color: var(--ink); }
+  .proj-badges { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; padding: 0; list-style: none; }
+  .proj-badge {
+    padding: 1px 7px; border: 1px solid var(--line); border-radius: 9px;
+    background: var(--tint); color: var(--dim); font-size: 10.5px; line-height: 1.5;
   }
-  .proj-tab.is-active { background: var(--panel); color: var(--ink); font-weight: 600; position: relative; top: 1px; }
-  .proj-detail-body { flex: 1 1 auto; padding: 10px 12px 12px; overflow: auto; }
-  .proj-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
-  .proj-head img { flex: 0 0 auto; width: 32px; height: 32px; }
-  .proj-name { font-size: 13px; font-weight: 700; color: var(--head); overflow-wrap: anywhere; }
-  .proj-desc { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: var(--ink); }
+  .proj-badge-warn { border-color: var(--accent); color: var(--head); }
   .proj-fields {
     margin: 0 0 12px; display: grid; grid-template-columns: auto minmax(0, 1fr);
     gap: 3px 10px; font-size: 11px;
@@ -114,11 +136,36 @@
      document language, so the pair switches with it. */
   .proj-l[data-lang] { display: none; }
   html[lang="en"] .proj-l[data-lang="en"], html[lang="fr"] .proj-l[data-lang="fr"] { display: inline; }
-  html[data-theme="xp"] .proj-win, html[data-theme="xp"] .proj-detail {
+  /* ---- Status bar at the bottom of the folder window ---- */
+  .proj-status {
+    display: flex; gap: 3px; padding: 2px 3px; flex: 0 0 auto;
+    background: var(--panel); border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--dim);
+  }
+  .proj-st-cell {
+    padding: 1px 8px; border: 1px solid var(--line); border-radius: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .proj-st-cell:first-child { flex: 1 1 auto; }
+  .proj-st-cell a { color: inherit; }
+  /* AT-STATUSBAR-1: the IE/XP status bar cells that only the XP theme shows
+     (scroll-position cell, resize grip). Hidden by default so the other
+     themes keep exactly their previous look. */
+  .sb-pos, .sb-grip { display: none; }
+  /* AT-PROJ-DEDUP-1: the open-source section of the page keeps one discreet
+     line instead of repeating the nine project bullets the window lists. */
+  .proj-link-note { font-size: .95em; }
+  .proj-link-btn {
+    padding: 0; border: 0; background: none; font: inherit; color: inherit;
+    text-decoration: underline; text-underline-offset: .18em; cursor: pointer;
+  }
+  .proj-link-btn:hover, .proj-link-btn:focus-visible { color: var(--mark); }
+  html[data-theme="xp"] .proj-win {
     background: #ece9d8; border: 3px solid #0054e3; border-radius: 8px 8px 0 0;
     box-shadow: 0 12px 30px rgba(10, 36, 106, .38);
     font-family: Tahoma, Verdana, sans-serif;
   }
+  html[data-theme="xp"] .proj-detail { font-family: Tahoma, Verdana, sans-serif; }
   /* Same Luna gradient as .bar of the main window, measured on index.html. */
   html[data-theme="xp"] .proj-bar {
     background: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #0066ff 88%, #003dd9 100%);
@@ -139,11 +186,50 @@
     border-color: #ffffff; filter: brightness(1.12);
     background: radial-gradient(circle at 30% 25%, #ff9d8c 0%, #d9402b 60%, #a8200f 100%);
   }
-  html[data-theme="xp"] .proj-body { background: #ffffff; padding: 8px; }
-  html[data-theme="xp"] .proj-grid {
-    padding: 6px; border: 1px solid #7f9db9;
-    box-shadow: inset 1px 1px 3px rgba(16, 24, 40, .12);
+  html[data-theme="xp"] .proj-body { background: #ffffff; padding: 0; }
+  html[data-theme="xp"] .proj-nav {
+    background: #ffffff; border-right: 1px solid #d4d0c8; padding: 4px 4px 10px;
   }
+  html[data-theme="xp"] .proj-cat {
+    margin: 8px 6px 3px; color: #465770;
+    font: 700 10px Tahoma, Verdana, sans-serif; letter-spacing: .06em;
+  }
+  html[data-theme="xp"] .proj-item { color: #1b1b1b; font: 11px Tahoma, Verdana, sans-serif; }
+  html[data-theme="xp"] .proj-detail { background: #ffffff; }
+  html[data-theme="xp"] .proj-detail-body { background: #ffffff; }
+  html[data-theme="xp"] .proj-hero { border-color: #d4d0c8; background: #f4f3ec; }
+  html[data-theme="xp"] .proj-hero-icon {
+    background: linear-gradient(180deg, #f4f3ec 0%, #ffffff 100%);
+  }
+  html[data-theme="xp"] .proj-name { color: #0a246a; }
+  html[data-theme="xp"] .proj-desc { color: #1b1b1b; }
+  html[data-theme="xp"] .proj-badge {
+    border-color: #aca899; background: #f4f3ec; color: #465770;
+    font: 10.5px Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .proj-f dt { color: #465770; }
+  html[data-theme="xp"] .proj-f dd { color: #1b1b1b; }
+  html[data-theme="xp"] .proj-f dd a { color: #0a246a; }
+  html[data-theme="xp"] .proj-empty { color: #8d8a7d; }
+  html[data-theme="xp"] .proj-actions { border-top: 1px solid #d4d0c8; }
+  /* Bottom buttons: the standard XP push button face. */
+  html[data-theme="xp"] .proj-pbtn {
+    min-width: 73px; min-height: 23px; padding: 2px 12px;
+    border: 1px solid #7f9db9; border-radius: 3px; color: #1b1b1b;
+    background: linear-gradient(#ffffff 0%, #f4f3ec 45%, #e2e1d7 55%, #d4d3c7 100%);
+    box-shadow: inset 0 1px 0 #ffffff; font: 11px Tahoma, Verdana, sans-serif; text-decoration: none;
+  }
+  html[data-theme="xp"] .proj-pbtn:hover {
+    border-color: #245edb; color: #1b1b1b;
+    background: linear-gradient(#ffffff 0%, #eef4fd 45%, #dbe7f8 55%, #c4d6ef 100%);
+  }
+  html[data-theme="xp"] .proj-item:hover, html[data-theme="xp"] .proj-item:focus-visible,
+  html[data-theme="xp"] .proj-item[aria-expanded="true"] {
+    background: #316ac5; border-color: #316ac5; color: #ffffff;
+  }
+  html[data-theme="xp"] .proj-item:hover .proj-lbl,
+  html[data-theme="xp"] .proj-item:focus-visible .proj-lbl,
+  html[data-theme="xp"] .proj-item[aria-expanded="true"] .proj-lbl { color: #ffffff; }
   html[data-theme="xp"] .proj-status { background: #ece9d8; border-top: 1px solid #d4d0c8; color: #1b1b1b; }
   html[data-theme="xp"] .proj-st-cell {
     border: 1px solid; border-color: #aca899 #ffffff #ffffff #aca899; border-radius: 0;
@@ -183,41 +269,36 @@
     background-image: repeating-linear-gradient(135deg, #8f8b78 0, #8f8b78 1px, transparent 1px, transparent 4px);
     cursor: nwse-resize;
   }
-  html[data-theme="xp"] .proj-tabs { background: #ece9d8; padding: 8px 10px 0; gap: 3px; }
-  html[data-theme="xp"] .proj-tab {
-    padding: 4px 14px; border: 1px solid #919b9c; border-bottom: 0; border-radius: 4px 4px 0 0;
-    background: #d4d0c8; color: #1b1b1b; font: 11px Tahoma, Verdana, sans-serif;
-    position: relative; top: 2px;
+  /* XP dark (Royale Noir) and Mandriva KDE 3.5 keep their own faces on the two
+     panes; the frame tokens of the shared decorator already colour the pane. */
+  html[data-theme="xp-dark"] .proj-nav, html[data-theme="xp-dark"] .proj-body { background: #1f1f23; }
+  html[data-theme="xp-dark"] .proj-nav { border-right: 1px solid #45454d; padding: 4px 4px 10px; }
+  html[data-theme="xp-dark"] .proj-cat { color: #b4b4bd; }
+  html[data-theme="xp-dark"] .proj-hero { border-color: #45454d; background: #26262b; }
+  html[data-theme="xp-dark"] .proj-hero-icon { background: linear-gradient(180deg, #26262b 0%, #1f1f23 100%); }
+  html[data-theme="xp-dark"] .proj-badge { border-color: #45454d; background: #26262b; color: #b4b4bd; }
+  html[data-theme="xp-dark"] .proj-badge-warn { border-color: #8ab4f8; color: #e6e6e6; }
+  html[data-theme="kde3"] .proj-nav { background: #fefefc; border-right: 1px solid #b4b4b4; padding: 4px 4px 10px; }
+  html[data-theme="kde3"] .proj-cat { color: #3c3c3c; font-size: 10px; }
+  html[data-theme="kde3"] .proj-item { color: #000000; }
+  html[data-theme="kde3"] .proj-detail-body { background: #fefefc; }
+  html[data-theme="kde3"] .proj-hero { border-color: #b4b4b4; background: #e9e9e9; }
+  html[data-theme="kde3"] .proj-hero-icon { background: linear-gradient(180deg, #e9e9e9 0%, #fefefc 100%); }
+  html[data-theme="kde3"] .proj-badge { border-color: #b4b4b4; background: #e9e9e9; color: #3c3c3c; }
+  html[data-theme="kde3"] .proj-name { color: #000000; }
+  html[data-theme="kde3"] .proj-f dd a, html[data-theme="kde3"] .proj-pbtn { color: #000000; }
+  /* Phones: the two panes stack, the list first with a bounded height, and the
+     pane keeps the full width of the window. */
+  @media (max-width: 620px) {
+    .proj-win { width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
+    .proj-body { flex-direction: column; }
+    .proj-nav {
+      flex: 0 0 auto; max-height: 42%; padding: 4px 6px 8px;
+      border-right: 0; border-bottom: 1px solid var(--line);
+    }
+    html[data-theme] .proj-win .proj-detail { margin: 0; }
+    .proj-hero-img { max-height: 120px; }
   }
-  html[data-theme="xp"] .proj-tab.is-active {
-    background: #ffffff; color: #1b1b1b; font-weight: 700; top: 1px; padding-bottom: 5px;
-  }
-  html[data-theme="xp"] .proj-detail-body { background: #ffffff; }
-  html[data-theme="xp"] .proj-name { color: #0a246a; }
-  html[data-theme="xp"] .proj-desc { color: #1b1b1b; }
-  html[data-theme="xp"] .proj-f dt { color: #465770; }
-  html[data-theme="xp"] .proj-f dd { color: #1b1b1b; }
-  html[data-theme="xp"] .proj-f dd a { color: #0a246a; }
-  html[data-theme="xp"] .proj-empty { color: #8d8a7d; }
-  html[data-theme="xp"] .proj-actions { border-top: 1px solid #d4d0c8; }
-  /* Bottom buttons: the standard XP push button face. */
-  html[data-theme="xp"] .proj-pbtn {
-    min-width: 73px; min-height: 23px; padding: 2px 12px;
-    border: 1px solid #7f9db9; border-radius: 3px; color: #1b1b1b;
-    background: linear-gradient(#ffffff 0%, #f4f3ec 45%, #e2e1d7 55%, #d4d3c7 100%);
-    box-shadow: inset 0 1px 0 #ffffff; font: 11px Tahoma, Verdana, sans-serif; text-decoration: none;
-  }
-  html[data-theme="xp"] .proj-pbtn:hover {
-    border-color: #245edb; color: #1b1b1b;
-    background: linear-gradient(#ffffff 0%, #eef4fd 45%, #dbe7f8 55%, #c4d6ef 100%);
-  }
-  html[data-theme="xp"] .proj-item:hover, html[data-theme="xp"] .proj-item:focus-visible,
-  html[data-theme="xp"] .proj-item[aria-expanded="true"] {
-    background: #316ac5; border-color: #316ac5; color: #ffffff;
-  }
-  html[data-theme="xp"] .proj-item:hover .proj-lbl,
-  html[data-theme="xp"] .proj-item:focus-visible .proj-lbl,
-  html[data-theme="xp"] .proj-item[aria-expanded="true"] .proj-lbl { color: #ffffff; }
 
 /* ---- projects.html page, scoped to html[data-page="projects"] ----
    Projets page: the Explorer folder listing, the body of the projects.html page.

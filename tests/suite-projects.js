@@ -1,27 +1,30 @@
-/* Projects suite: the open source section, the desktop Explorer window and
-   the Properties window it opens beside it. The body is exported instead of
+/* Projects suite: the open-source section of the page, the single Projets
+   Explorer window opened from the desktop icon, and the preview pane it
+   carries instead of a second window. The body is exported instead of
    registered on its own: the harness runs exactly ten named tests, so
    tests/suite-desktop.js calls it at the end of its shell entry, and this
    file is loaded before that one for the export to exist. */
 window.__PROJECTS_CHECKS = async () => {
-      /* AT-DESKTOP-2 + amendement AT-PROJ-1 (2026-12-05): the hero accordion
-         and quicklinks are gone; the nine projects stay in the open-source
-         section (both languages) and in the Explorer window opened from the
-         desktop icon, which is now the official GitHub Mark served from this
-         repo. The window is pixel-perfect XP (Luna gradient bar with icon and
-         red close button, 3px #0054e3 frame, white 32px grid, #316AC5
-         selection, status bar) and a click on a project opens the Properties
-         window (tab, GitHub/Marketplace buttons when projects.md has a link,
-         inventory fields) beside it. */
+      /* AT-PROJ-DEDUP-1: the nine bullet lines of the open-source section are
+         gone, because the window already lists them; the section keeps its
+         heading, an anchor id the menus still target, one discreet button that
+         opens the window and the projects.md link for agents.
+         AT-PROJ-3: the folder window and the Properties sheet are one window
+         now. The left pane groups the nine projects by the app they belong to
+         (projects.md "Related app"), the right pane is the preview pane of the
+         same window: header image of the repository, name, description, tags,
+         real metadata, GitHub and Marketplace buttons. A field without a value
+         is hidden, never printed as an empty word. */
       await setTheme('xp');
       await ensureEnglish();
-      const heroGone = !q('#lang-en details.projects-details') && !q('#lang-fr details.projects-details') &&
-                       qa('#lang-en .quicklinks, #lang-fr .quicklinks').length === 0;
       const secEn = q('#lang-en section[aria-labelledby="open-source-projects"]');
       const secFr = q('#lang-fr section[aria-labelledby="open-source-projects-fr"]');
-      /* nine projects = nine li; some li carry a second (Code) link */
-      const enLinks = secEn ? secEn.querySelectorAll(':scope > ul > li').length : 0;
-      const frLinks = secFr ? secFr.querySelectorAll(':scope > ul > li').length : 0;
+      const slim = sec => !!sec && sec.querySelectorAll('ul, ol, li').length === 0 &&
+                          sec.querySelectorAll('[data-open-projects]').length === 1 &&
+                          !!sec.querySelector('a[href="/projects.md"]');
+      const dedupEn = slim(secEn);
+      const dedupFr = slim(secFr);
+      const noHeroDetails = !q('#lang-en details.projects-details') && !q('#lang-fr details.projects-details');
       /* desktop icon: the XP folder bitmap (AT-DESK-ICONS-1), a real 32x32 file served 200 */
       const deskImg = q('#desk-projets .desk-ico img:not(.desk-arrow)');
       let markPath = '', markServed = 0;
@@ -37,7 +40,15 @@ window.__PROJECTS_CHECKS = async () => {
                      Math.round(deskImg.getBoundingClientRect().height) === 32;
       click('#desk-projets');
       const winOpen = await waitFor(() => visible(q('#proj-win')), 1200);
-      const winItems = qa('#proj-win .proj-item[data-proj]').length;
+      const nav = q('#proj-win .proj-nav');
+      const items = qa('#proj-win .proj-item[data-proj]');
+      const cats = qa('#proj-win .proj-cat');
+      const catNames = cats.map(c => (c.querySelector('.proj-cat-lbl') || {}).textContent || '');
+      const catCounts = cats.map(c => parseInt((c.querySelector('.proj-cat-n') || {}).textContent || '0', 10));
+      const grouped = items.length === 9 && cats.length === 3 &&
+                      catNames.join('|') === 'Hermes Agent|Home Assistant|Standalone' &&
+                      catCounts.join(',') === '5,1,3';
+      /* the nine list icons are real 32x32 files, each served 200 */
       let imgsOk = 0;
       for (const im of qa('#proj-win .proj-item img')) {
         try {
@@ -45,7 +56,46 @@ window.__PROJECTS_CHECKS = async () => {
           if (r.status === 200) imgsOk++;
         } catch (e) {}
       }
-      /* pixel-perfect XP Explorer window */
+      const gridOk = qa('#proj-win .proj-item img').length === 9 &&
+                     qa('#proj-win .proj-item img').every(im => Math.round(im.getBoundingClientRect().width) === 32 &&
+                                                               Math.round(im.getBoundingClientRect().height) === 32);
+      /* the preview pane belongs to the folder window: nothing is left outside */
+      const pane = q('#proj-detail');
+      const paneInWin = !!pane && !!q('#proj-win') && q('#proj-win').contains(pane) &&
+                        qa('#proj-detail').length === 1 && w().getComputedStyle(pane).position !== 'fixed';
+      /* one project is selected as soon as the window opens, and its card is the
+         only visible one */
+      const firstSel = qa('#proj-win .proj-item[aria-expanded="true"]');
+      const openCards = qa('#proj-detail .proj-card:not([hidden])');
+      const firstLbl = firstSel.length ? (firstSel[0].querySelector('.proj-lbl') || {}).textContent.trim() : '';
+      const firstOk = firstSel.length === 1 && openCards.length === 1 &&
+                      openCards[0].dataset.proj === firstSel[0].dataset.proj &&
+                      ((q('#proj-detail-name') || {}).textContent || '').trim() === firstLbl;
+      /* AT-PROJ-3: the header image of the repository sits at the top of the
+         pane. Five repositories publish one (img/projects/MANIFEST.md), the
+         four others fall back to their big icon. */
+      const heroes = qa('#proj-detail .proj-hero-img');
+      const iconHeroes = qa('#proj-detail .proj-hero-icon');
+      let heroesOk = 0;
+      for (const im of heroes) {
+        try {
+          const r = await fetch(new URL(im.getAttribute('src'), w().location.href), { cache: 'no-store' });
+          if (r.status === 200) heroesOk++;
+        } catch (e) {}
+      }
+      const heroFirst = qa('#proj-detail .proj-card .proj-hero').length === 9 &&
+                        qa('#proj-detail .proj-card').every(card => {
+                          const fig = card.querySelector('.proj-hero');
+                          const name = card.querySelector('.proj-name');
+                          return !!fig && !!name &&
+                                 (fig.compareDocumentPosition(name) & 4) !== 0;
+                        });
+      const heroOk = heroes.length === 5 && heroesOk === 5 && iconHeroes.length === 4 &&
+                     iconHeroes.every(f => w().getComputedStyle(f.querySelector('img')).width === '96px') &&
+                     heroFirst;
+      /* XP Luna: 3px #0054e3 frame, Luna gradient bar, white client area, and
+         the pane's frame pulled under the window frame so only its divider
+         shows between the two panes */
       const winCs = w().getComputedStyle(q('#proj-win'));
       const frameOk = winCs.borderTopWidth === '3px' && winCs.borderTopStyle === 'solid' &&
                       winCs.borderTopColor === 'rgb(0, 84, 227)';
@@ -55,72 +105,90 @@ window.__PROJECTS_CHECKS = async () => {
                     barGrad.indexOf('rgb(9, 151, 255)') >= 0 &&
                     barGrad.indexOf('rgb(0, 61, 217)') >= 0 &&
                     barCs.color === 'rgb(255, 255, 255)';
-      const barIco = q('#proj-bar .proj-bar-ico');
+      const barIco = q('#proj-bar .proj-bar-ico:not(.konq-fm-ico)');
       const barIcoOk = !!barIco && barIco.naturalWidth > 0 &&
                        new URL(barIco.getAttribute('src'), w().location.href).pathname.endsWith('/img/xp/github-mark.png');
       const closeCs = w().getComputedStyle(q('#proj-close'));
       const closeOk = closeCs.backgroundImage.indexOf('radial-gradient') >= 0 &&
                       closeCs.backgroundImage.indexOf('rgb(217, 64, 43)') >= 0;
-      const bodyOk = w().getComputedStyle(q('#proj-win .proj-body')).backgroundColor === 'rgb(255, 255, 255)';
-      const gridOk = qa('#proj-win .proj-item img').length === 9 &&
-                     qa('#proj-win .proj-item img').every(im => Math.round(im.getBoundingClientRect().width) === 32 &&
-                                                               Math.round(im.getBoundingClientRect().height) === 32);
       const statusEl = q('#proj-status');
-      const statusOk = visible(statusEl) &&
-                       w().getComputedStyle(statusEl).backgroundColor === 'rgb(236, 233, 216)' &&
-                       (statusEl.textContent || '').indexOf('9') >= 0 &&
-                       !!statusEl.querySelector('a[href="/projects.md"]');
-      /* AT-STATUSBAR-1: the folder window status bar also carries the scroll
-         cell and the XP resize grip. */
-      const winSbPos = q('#proj-status .sb-pos');
-      const winSbGrip = q('#proj-status .sb-grip');
-      const winSbOk = visible(winSbPos) && /^\d+ %$/.test((winSbPos || {}).textContent || '') &&
-                      visible(winSbGrip) &&
-                      w().getComputedStyle(winSbGrip).backgroundImage.indexOf('repeating-linear-gradient') >= 0;
-      /* click a project that has both links: selection #316AC5 + Properties */
+      const winStatusOk = visible(statusEl) &&
+                          w().getComputedStyle(statusEl).backgroundColor === 'rgb(236, 233, 216)' &&
+                          (statusEl.textContent || '').indexOf('9') >= 0 &&
+                          !!statusEl.querySelector('a[href="/projects.md"]');
+      const bodyCs = w().getComputedStyle(q('#proj-win .proj-body'));
+      const paneCs = w().getComputedStyle(pane);
+      const winRect = q('#proj-win').getBoundingClientRect();
+      const paneRect = pane.getBoundingClientRect();
+      const panelOk = bodyCs.backgroundColor === 'rgb(255, 255, 255)' &&
+                      w().getComputedStyle(nav).backgroundColor === 'rgb(255, 255, 255)' &&
+                      w().getComputedStyle(q('#proj-detail-body')).backgroundColor === 'rgb(255, 255, 255)' &&
+                      /* the pane carries the frame tokens of the window, so its
+                         divider is the window's own left border, and its top,
+                         right and bottom edges are pulled under that frame */
+                      paneCs.borderLeftWidth === winCs.borderLeftWidth &&
+                      paneCs.borderLeftColor === winCs.borderLeftColor &&
+                      Math.abs(paneRect.right - winRect.right) <= 1 &&
+                      paneRect.left >= winRect.left + 120 &&
+                      w().getComputedStyle(pane).flexDirection === 'column' &&
+                      paneRect.top < nav.getBoundingClientRect().top &&
+                      Math.abs(nav.getBoundingClientRect().right - paneRect.left) <= 1;
+      /* selection: #316AC5 icon view, caption and status line follow, and the
+         window stays the only window */
       click('#proj-win [data-proj="hermes-whoami"]');
-      const detailOpen = await waitFor(() => visible(q('#proj-detail')) &&
-                                    q('#proj-detail .proj-card[data-proj="hermes-whoami"]') &&
-                                    !q('#proj-detail .proj-card[data-proj="hermes-whoami"]').hidden, 800);
+      const swapped = await waitFor(() => {
+        const card = q('#proj-detail .proj-card[data-proj="hermes-whoami"]');
+        return !!card && !card.hidden && qa('#proj-detail .proj-card:not([hidden])').length === 1;
+      }, 800);
       const selCs = w().getComputedStyle(q('#proj-win [data-proj="hermes-whoami"]'));
       const selOk = selCs.backgroundColor === 'rgb(49, 106, 197)' && selCs.color === 'rgb(255, 255, 255)';
-      const tab = q('#proj-detail .proj-tab.is-active');
-      const tabOk = !!tab && tab.getAttribute('role') === 'tab' && tab.textContent.trim() === 'General';
-      const name = (q('#proj-detail-name') || {}).textContent || '';
       const lblWhoami = ((q('#proj-win [data-proj="hermes-whoami"] .proj-lbl') || {}).textContent || '').trim();
-      const titleOk = name.length > 0 && name === lblWhoami &&
-                      ((q('#proj-detail-title') || {}).textContent || '').indexOf('Properties of') === 0;
-      /* AT-STATUSBAR-1: the Properties window has its own XP status bar, with
-         the project name in the info cell, a scroll cell and the grip. */
-      const dStatus = q('#proj-detail .xp-statusbar');
-      const dStatusOk = visible(dStatus) && visible(dStatus.querySelector('.sb-grip')) &&
-                        ((dStatus.querySelector('.sb-info') || {}).textContent || '').trim() === lblWhoami &&
-                        /^\d+ %$/.test((dStatus.querySelector('.sb-pos') || {}).textContent || '');
+      const titleOk = ((q('#proj-detail-name') || {}).textContent || '').trim() === lblWhoami && lblWhoami === 'whoami';
+      const statusOk = ((q('#proj-detail-status-name') || {}).textContent || '').trim() === 'atostivint/hermes-whoami';
       const card = q('#proj-detail .proj-card[data-proj="hermes-whoami"]');
-      const ghBtn = card ? card.querySelector('.proj-actions .proj-pbtn[href="https://github.com/atostivint/hermes-whoami"]') : null;
-      const mkBtn = card ? card.querySelector('.proj-actions .proj-pbtn[href="https://hermes-agent.nousresearch.com/marketplace/whoami"]') : null;
-      const btnsOk = !!ghBtn && !!mkBtn && !!card.querySelector('.proj-actions [data-close-detail]');
-      const fieldsOk = !!card && qa('#proj-detail .proj-card[data-proj="hermes-whoami"] .proj-f').length === 4 &&
-                       !!card.querySelector('.proj-fields a[href="https://github.com/atostivint/hermes-whoami"]') &&
-                       ((card.querySelector('.proj-desc') || {}).textContent || '').length > 10 &&
-                       card.querySelectorAll('.proj-empty').length === 3;
+      const ghBtn = card ? card.querySelector('.proj-actions a.proj-pbtn[href="https://github.com/atostivint/hermes-whoami"]') : null;
+      const mkBtn = card ? card.querySelector('.proj-actions a.proj-pbtn[href="https://hermes-agent.nousresearch.com/marketplace/whoami"]') : null;
+      const btnsOk = !!ghBtn && !!mkBtn && ((q('#proj-win .proj-item[data-proj="hermes-whoami"]').getAttribute('aria-expanded')) === 'true');
+      /* real metadata, and no placeholder: the pane never prints an empty word */
+      const fieldsOk = !!card && card.querySelectorAll('.proj-f:not([hidden])').length === 6 &&
+                       /\bMIT\b/.test(card.textContent) && /\bJavaScript\b/.test(card.textContent) &&
+                       /2026-11-28/.test(card.textContent) &&
+                       qa('#proj-detail .proj-f').every(f => {
+                         const dd = f.querySelector('dd');
+                         const txt = dd ? dd.textContent.trim() : '';
+                         return f.hidden || (txt.length > 0 && !/^(vide|empty)$/i.test(txt));
+                       }) &&
+                       !/\bvide\b|\bempty\b/i.test(q('#proj-detail').textContent);
       /* a project without a marketplace link has no Marketplace button */
-      click('#proj-detail-close');
-      await waitFor(() => hidden(q('#proj-detail')), 600);
       click('#proj-win [data-proj="memedl"]');
-      const detailOpen2 = await waitFor(() => visible(q('#proj-detail')) &&
-                                     !q('#proj-detail .proj-card[data-proj="memedl"]').hidden, 800);
+      const swapped2 = await waitFor(() => {
+        const c = q('#proj-detail .proj-card[data-proj="memedl"]');
+        return !!c && !c.hidden;
+      }, 800);
       const card2 = q('#proj-detail .proj-card[data-proj="memedl"]');
-      const noMk = card2 ? card2.querySelectorAll('.proj-actions .proj-pbtn[href*="marketplace"]').length === 0 : false;
-      const ghBtn2 = card2 ? !!card2.querySelector('.proj-actions .proj-pbtn[href="https://github.com/atostivint/memedl"]') : false;
-      const dds2 = card2 ? card2.querySelectorAll('.proj-f dd') : [];
-      const stackOk = dds2.length > 0 && (dds2[0].textContent || '') === 'Python';
-      click('#proj-detail [data-close-detail]');
-      const detailClosed = await waitFor(() => hidden(q('#proj-detail')), 600);
+      const noMk = !!card2 && card2.querySelectorAll('.proj-actions a[href*="marketplace"]').length === 0;
+      const licNotSpecified = !!card2 && /Not specified/.test(card2.textContent);
+      /* Escape closes the single window and takes the pane with it */
+      w().document.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+      const winClosed = await waitFor(() => hidden(q('#proj-win')), 700);
+      const paneClosed = q('#proj-detail').hidden;
+      click('#desk-projets');
+      await waitFor(() => visible(q('#proj-win')), 800);
+      const reopened = visible(q('#proj-win')) && qa('#proj-detail .proj-card:not([hidden])').length === 1;
+      /* phones: the two panes stack and the pane keeps the full width */
+      frame.style.width = '390px';
+      frame.style.height = '760px';
+      await sleep(220);
+      const stackCs = w().getComputedStyle(q('#proj-win .proj-body')).flexDirection;
+      const paneMargin = w().getComputedStyle(pane).marginTop;
+      const mobileOk = stackCs === 'column' && paneMargin === '0px' &&
+                       pane.getBoundingClientRect().width >= q('#proj-win').getBoundingClientRect().width - 8;
+      frame.style.width = '1000px';
+      frame.style.height = '700px';
+      await sleep(160);
       click('#proj-close');
-      const winClosed = await waitFor(() => hidden(q('#proj-win')), 600);
-      /* AT-STATUSBAR-1: the System Properties window has the same XP status
-         bar (info cell, scroll cell, grip). */
+      const closed = await waitFor(() => hidden(q('#proj-win')), 600);
+      /* AT-STATUSBAR-1: the System Properties window keeps its XP status bar. */
       click('#desk-props');
       const propsOpen = await waitFor(() => visible(q('#props-panel')), 2000);
       const pStatus = q('#props-panel .xp-statusbar');
@@ -129,17 +197,21 @@ window.__PROJECTS_CHECKS = async () => {
                         /^\d+ %$/.test((pStatus.querySelector('.sb-pos') || {}).textContent || '');
       click('#props-close');
       const propsClosed = await waitFor(() => hidden(q('#props-panel')), 800);
-      const ok = heroGone && enLinks === 9 && frLinks === 9 && markOk && winOpen && winItems === 9 &&
-                 imgsOk === 9 && frameOk && barOk && barIcoOk && closeOk && bodyOk && gridOk && statusOk &&
-                 winSbOk && detailOpen && selOk && tabOk && titleOk && dStatusOk && btnsOk && fieldsOk &&
-                 detailOpen2 && noMk && ghBtn2 && stackOk && detailClosed && winClosed &&
-                 pStatusOk && propsClosed;
-      return { ok, detail: 'heroGone=' + heroGone + ', section=' + enLinks + '/' + frLinks +
+      const ok = dedupEn && dedupFr && noHeroDetails && markOk && winOpen && grouped && paneInWin &&
+                 firstOk && heroOk && imgsOk === 9 && gridOk && frameOk && barOk && barIcoOk && closeOk &&
+                 winStatusOk && panelOk && swapped && selOk && titleOk &&
+                 statusOk && btnsOk && fieldsOk && swapped2 && noMk && licNotSpecified &&
+                 winClosed && paneClosed && reopened && mobileOk && closed && pStatusOk && propsClosed;
+      return { ok, detail: 'dedup=' + dedupEn + '/' + dedupFr + '/' + noHeroDetails +
                           ', mark=' + markOk + ' (' + markPath + '/' + markServed + ')' +
-                          ', win=' + winOpen + '/' + winItems + '/' + winClosed + ', imgs=' + imgsOk +
-                          ', xp=' + frameOk + '/' + barOk + '/' + barIcoOk + '/' + closeOk + '/' + bodyOk + '/' + gridOk + '/' + statusOk +
-                          ', statusbar=' + winSbOk + '/' + dStatusOk + '/' + pStatusOk + '/' + propsClosed +
-                          ', detail=' + detailOpen + '/' + selOk + '/' + tabOk + '/' + titleOk + '/' + btnsOk + '/' + fieldsOk +
-                          ', memedl=' + detailOpen2 + '/' + noMk + '/' + ghBtn2 + '/' + stackOk +
-                          ', closed=' + detailClosed + '/' + winClosed };
+                          ', win=' + winOpen + '/' + grouped + ', imgs=' + imgsOk + '/' + gridOk +
+                          ', cats=' + catNames.join('|') + ':' + catCounts.join(',') +
+                          ', pane=' + paneInWin + '/' + firstOk + '/' + heroOk +
+                          ' (hero=' + heroes.length + '/' + heroesOk + ', icon=' + iconHeroes.length + ')' +
+                          ', xp=' + frameOk + '/' + barOk + '/' + barIcoOk + '/' + closeOk + '/' + winStatusOk + '/' + panelOk +
+                          ', pick=' + swapped + '/' + selOk + '/' + titleOk + '/' + statusOk + '/' + btnsOk +
+                          ', fields=' + fieldsOk + ', memedl=' + swapped2 + '/' + noMk + '/' + licNotSpecified +
+                          ', close=' + winClosed + '/' + paneClosed + '/' + reopened +
+                          ', mobile=' + mobileOk + ' (' + stackCs + '/' + paneMargin + ')' +
+                          ', props=' + pStatusOk + '/' + propsClosed };
 };

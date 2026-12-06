@@ -416,7 +416,3 @@
     }
     html[data-theme="kde3"] .win { box-shadow: none; }
   }
-
-  /* Minos launcher: one frame of the existing spritesheet, pinned to the
-     bottom-right corner, so the assistant can be asked for on demand. The
-     walker keeps its own click (petting). XP only, like the bubble it opens. */

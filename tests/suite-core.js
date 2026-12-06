@@ -622,9 +622,13 @@ window.__TESTS.push(
       /* AT-NOTICE-1 fix: the strip carries a close cross at its right end. It
          is a real button, so it is focusable and Enter or Space activate it
          natively; its name and its title follow the page language; it is
-         styled and visible in all three themes, and clicking it hides the bar
-         for the session, with the next session bringing it back. The stored
-         key is cleared at the end so the harness passes twice in a row. */
+         visible in all three themes, and clicking it hides the bar for the
+         session, with the next session bringing it back. The stored key is
+         cleared at the end so the harness passes twice in a row.
+         AT-NOTICE-1-FIX2: at rest the cross is the bare glyph of the Internet
+         Explorer 6 information bar, an 18x18 hit area with no box and no fill
+         and the glyph in the text colour of the strip. The one pixel box and
+         its pale fill belong to hover and to the keyboard focus ring. */
       const closeBtnInfo = () => {
         const btn = q('#ie-infobar-close');
         const barEl = q('#ie-infobar');
@@ -636,6 +640,15 @@ window.__TESTS.push(
         const title = btn.getAttribute('title') || '';
         const en = btn.getAttribute('data-en');
         const fr = btn.getAttribute('data-fr');
+        /* The computed style object is live, so the rest face is read off it
+           before focus() can light the focus-visible ring: the box and the
+           fill a resting cross must not have. */
+        const rest = {
+          border: cs.borderTopWidth + '/' + cs.borderTopStyle,
+          fill: cs.backgroundColor,
+          text: cs.color,
+          barText: w().getComputedStyle(barEl).color
+        };
         btn.focus();
         return {
           button: btn.tagName === 'BUTTON' && btn.getAttribute('type') === 'button',
@@ -644,9 +657,7 @@ window.__TESTS.push(
           box: Math.round(br.width) + 'x' + Math.round(br.height),
           onRight: br.left > barR.left + barR.width / 2 && Math.abs(br.right - barR.right) <= 10,
           cursor: cs.cursor,
-          border: cs.borderTopWidth + '/' + cs.borderTopStyle,
-          bg: cs.backgroundColor,
-          color: cs.color,
+          rest,
           label, title,
           bilingual: en === 'Dismiss this notice' && fr === 'Masquer cet avis',
           labelIsCurrent: label === en || label === fr
@@ -657,15 +668,15 @@ window.__TESTS.push(
         await setTheme(theme);
         await ensureEnglish();
         const ci = closeBtnInfo();
-        /* AT-KDE3-NOTICE-1: at rest the kde3 cross is bare, no border and no
-           background, only the hover/press tints; the other two themes keep
-           their boxed button. */
-        const restBorder = theme === 'kde3' ? '0px/none' : '1px/solid';
-        const restBg = theme === 'kde3' ? 'rgba(0, 0, 0, 0)' : null;
+        /* AT-NOTICE-1-FIX2: at rest the cross is bare in every theme, kde3
+           included - no border, no fill, the glyph in the text colour of the
+           strip; the box and the pale fill belong to hover and keyboard focus
+           only. (AT-KDE3-NOTICE-1 keeps its own part above: the pale blue
+           strip, the Crystal info icon and the hidden XP shield.) */
         closeThemes.push(theme + ':' + (!!ci && ci.button && ci.focused && ci.shown &&
           ci.box === '18x18' && ci.onRight && ci.cursor === 'pointer' &&
-          ci.border === restBorder && (!restBg || ci.bg === restBg) &&
-          ci.bilingual && ci.labelIsCurrent &&
+          ci.rest.border === '0px/none' && ci.rest.fill === 'rgba(0, 0, 0, 0)' &&
+          ci.rest.text === ci.rest.barText && ci.bilingual && ci.labelIsCurrent &&
           ci.title === ci.label && ci.label === 'Dismiss this notice'));
       }
       await setTheme('xp');

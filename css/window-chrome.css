@@ -35,11 +35,11 @@
      desktop. It is not a taskbar: no Start button, no clock, no global bar. It
      exists only while at least one XP window is minimized, and each mini-bar
      restores its own window. The dock is anchored 8px from the right edge and
-     80px above the bottom edge: its bottom line clears the two fixed controls
-     of that corner, the Recycle Bin (#desk-trash, bottom 14px, 58px tall, top
-     at 72px) and the Minos launcher (bottom 8px, 43px tall, top at 51px), so
-     nothing overlaps. Bars stack upward from that line, right aligned, and a
-     fixed dock never widens the page, so it adds no horizontal overflow. */
+     80px above the bottom edge: its bottom line clears the fixed control of
+     that corner, the Recycle Bin (#desk-trash, bottom 14px, 58px tall, top at
+     72px), so nothing overlaps. Bars stack upward from that line, right
+     aligned, and a fixed dock never widens the page, so it adds no horizontal
+     overflow. */
   #min-dock { display: none; }
   html[data-theme="xp"] #min-dock:not([hidden]),
   html[data-theme="xp-dark"] #min-dock:not([hidden]) {
@@ -79,14 +79,24 @@
     white-space: nowrap; line-height: 1; text-align: left;
   }
   @media (max-width: 600px) {
-    /* the Recycle Bin is hidden under 600px, so only the Minos launcher
-       (top at 51px) has to stay clear below the dock */
+    /* the Recycle Bin is hidden under 600px and nothing else is pinned to that
+       corner, so the dock sits closer to the bottom edge */
     html[data-theme="xp"] #min-dock:not([hidden]),
     html[data-theme="xp-dark"] #min-dock:not([hidden]) { right: 8px; bottom: 60px; }
     .min-bar { width: 150px; }
   }
 
+  /* AT-ZINDEX-1: the main window is a positioned box so that its z-index
+     applies at all (a static box ignores one) and it paints over the desktop
+     furniture: the shortcuts strip, a dragged icon and the Recycle Bin stay
+     at 1 and 2 in css/desktop-icons.css, well under this 10, so a shortcut can
+     never be drawn on a caption bar. It stays under the chrome that has to
+     float above it: the two in-page windows (340, 350), the context menu
+     (300), the mini-bar dock (360) and the tooltips (400). position: relative
+     is also the containing block the resize handles of AT-RESIZE-1 anchor to,
+     which .win.rz-on used to set on its own. */
   .win {
+    position: relative; z-index: 10;
     max-width: 44rem; margin: 26px auto 40px;
     background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
     overflow: hidden; box-shadow: var(--shadow);

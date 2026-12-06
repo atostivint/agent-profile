@@ -349,15 +349,30 @@ window.__TESTS.push(
                       menuNoOverflow && touchClosed && buttonOpens && buttonClosed && buttonFocus &&
                       heldSafe && mouseReposition && ctxClosed;
       frame.style.width = '';
+      /* AT-MINOS-4: the pinned launcher is gone from the markup and mode
+         baguette is the only trigger left, so nothing may advertise an
+         aria-controls pointing at the bubble either. */
+      const launcherAbsent = q('#minos-launcher') === null &&
+                             !q('[aria-controls="minos-assistant"]');
       /* Escape closes the bubble and hands focus back to the pet. */
       q('#minos-assistant-close').focus();
       d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
       const escapeClosed = await waitFor(() => hidden(q('#minos-assistant')), 600);
       const escapeFocus = d().activeElement === q('#minos');
       /* The dismiss box is remembered across sessions: checked once, the tip
-         never comes back on its own, even with a fresh session flag. */
-      click('#minos-launcher');
-      const dismissOpen = await waitFor(() => visible(q('#minos-assistant')), 600);
+         never comes back on its own, even with a fresh session flag. Without a
+         launcher the bubble only comes back through mode baguette, so the test
+         forgets the session flag, reloads, and turns the pet on again. */
+      try { w().sessionStorage.removeItem('profile-minos-assistant'); } catch (e) {}
+      await reloadFrame();
+      q('#minos-assistant').dataset.delay = '60';
+      const dismissReopen = await (async () => {
+        d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 150, clientY: 150, bubbles: true, cancelable: true }));
+        await waitFor(() => visible(q('#xp-menu')));
+        click('#xp-baguette');
+        return await waitFor(() => visible(q('#minos-assistant')), 1200);
+      })();
+      const dismissOpen = launcherAbsent && dismissReopen;
       const dismiss = q('#minos-assistant input[type="checkbox"]');
       dismiss.checked = true;
       dismiss.dispatchEvent(new (w().Event)('change', { bubbles: true }));
@@ -385,6 +400,7 @@ window.__TESTS.push(
                    widths.every(x => x.endsWith(':220')) &&
                    escapeClosed && escapeFocus && dismissOk && mobileModeOk && rzMobile && touchOk,
                detail: 'baguetteOff=' + baguetteOff + ', assistantOpen=' + assistantOpen +
+                       ', launcherAbsent=' + launcherAbsent +
                        ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +
                        ', bubble=' + bubbles.join(', ') + ', bubbleWidth=' + widths.join(', ') +
                        ', trash=' + trashStates.join(', ') +

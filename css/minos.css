@@ -61,21 +61,6 @@
   }
 
 
-  .minos-launcher { display: none; }
-  html[data-theme="xp"] .minos-launcher {
-    display: block;
-    position: fixed; right: 8px; bottom: 8px; z-index: 146;
-    width: 40px; height: calc(40px * 208 / 192);
-    margin: 0; padding: 0; border: 0; border-radius: 0;
-    background-color: transparent;
-    background-image: url('../img/minos/spritesheet.png');
-    background-repeat: no-repeat; background-position: 0 0;
-    background-size: calc(40px * 6) calc(40px * 208 / 192 * 9);
-    cursor: pointer;
-  }
-  html[data-theme="xp"] .minos-launcher:hover { transform: translateY(-2px); }
-  html[data-theme="xp"] .minos-launcher:focus-visible { outline: 2px dotted #ffffff; outline-offset: 2px; }
-  @media print { html[data-theme="xp"] .minos-launcher { display: none; } }
   /* Minos assistant: an XP-only Clippy-style speech bubble above the pet.
      Office 97 palette: pale yellow fill, one black hairline, an 8px rounded
      corner as in the Clippy reference, no shadow, Tahoma at 11px, a plain

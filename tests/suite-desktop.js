@@ -79,13 +79,34 @@ window.__TESTS.push(
       const panelOverflow = !!panelCs && panelCs.overflowY === 'auto';
       const sbWidth = sbPanel ? sbPanel.offsetWidth - sbPanel.clientWidth : 0;
       const panelNoOverflowX = !!sbPanel && sbPanel.scrollWidth <= sbPanel.clientWidth + 1;
-      /* AT-SPLIT-1: the scrollbar rules live in css/scrollbars.css. */
+      /* AT-SPLIT-1 + AT-SCROLL-2: the scrollbar rules live in
+         css/scrollbars.css. Every skin covers the three scroll hosts of the
+         desktop through one :where() host list, so a themed bar can never sit
+         next to a plain one: XP Luna and XP dark at 17px with grip lines and
+         arrow buttons, KDE 3.5 at 16px in its own Plastik relief, and the
+         modern neutral bar at 12px with no arrow buttons. */
       const scrollCss = await stylesText();
-      const xpScrollCss = /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar\s*\{[^}]*width:\s*17px/.test(scrollCss) &&
-                          /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar-thumb\s*\{[^}]*repeating-linear-gradient/.test(scrollCss) &&
-                          /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar-button:single-button:vertical:decrement/.test(scrollCss);
+      const hostList = ':where\\(\\.win \\.lang, \\.proj-body, \\.proj-detail-body\\)';
+      const barRule = (theme, rest) => new RegExp(
+        (theme ? 'html\\[data-theme="' + theme + '"\\] ' : '(?:^|\\n)\\s*') + hostList + rest);
+      const skin = (theme, width, thumb, arrows) =>
+        barRule(theme, '::-webkit-scrollbar\\s*\\{[^}]*width:\\s*' + width + 'px').test(scrollCss) &&
+        barRule(theme, '::-webkit-scrollbar-track\\s*\\{[^}]*background').test(scrollCss) &&
+        barRule(theme, '::-webkit-scrollbar-thumb\\s*\\{[^}]*' + thumb).test(scrollCss) &&
+        (!arrows || (barRule(theme, '::-webkit-scrollbar-button:single-button\\s*\\{[^}]*display:\\s*block').test(scrollCss) &&
+                     barRule(theme, '::-webkit-scrollbar-button:single-button:vertical:decrement').test(scrollCss) &&
+                     barRule(theme, '::-webkit-scrollbar-button:single-button:vertical:increment').test(scrollCss)));
+      const barCss = skin('xp', 17, 'repeating-linear-gradient', true) &&
+                     skin('xp-dark', 17, 'repeating-linear-gradient', true) &&
+                     skin('kde3', 16, 'linear-gradient', true) &&
+                     skin('', 12, 'var\\(--line\\)', false) &&
+                     !barRule('', '::-webkit-scrollbar-button').test(scrollCss) &&
+                     [/html\[data-theme="xp"\] [^\n]*scrollbar-color: #0a5ad4 #f1efe2/,
+                      /html\[data-theme="xp-dark"\] [^\n]*scrollbar-color: #33547d #26262b/,
+                      /html\[data-theme="kde3"\] [^\n]*scrollbar-color: #c9c9c9 #e2e2e2/]
+                       .every(re => re.test(scrollCss));
       const scrollXpOk = winFills && pageStill && panelOverflow && !!sbPanel && sbWidth === 17 &&
-                         panelNoOverflowX && xpScrollCss;
+                         panelNoOverflowX && barCss;
       await setTheme('kde3');
       const sbKdeHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar')) &&
                           hidden(q('#props-panel .xp-statusbar')) && hidden(q('#proj-status .sb-grip')) &&
@@ -332,10 +353,54 @@ window.__TESTS.push(
                     projOpened && projMin && propsMin && projRestored && propsRestored &&
                     closedClean && kdeBtnsHidden && kdeNoEffect && kdeMainNoEffect &&
                     xpDarkMin && xpDarkRestore && mobileOk && mobileRestore;
+      /* AT-ZINDEX-1: the desktop furniture is the bottom layer, so a window
+         always paints over it. The three boxes of that layer are read from
+         their computed z-index, the dragged state of an icon included, and the
+         order is proven by paint rather than by the numbers alone: the main
+         window is pinned over the Recycle Bin for one hit test and released
+         right after, so a shortcut drawn on a caption bar fails here. */
+      const zIndexOf = sel => {
+        const el = q(sel);
+        const z = el ? w().getComputedStyle(el).zIndex : 'auto';
+        return z === 'auto' || z === '' ? null : parseInt(z, 10);
+      };
+      const zWinEl = q('.win');
+      const zIcon = q('#desk .desk-item');
+      const zFloated = !!zIcon && !zIcon.classList.contains('is-floating');
+      if (zFloated) zIcon.classList.add('is-floating');
+      await sleep(60);
+      const zDesk = zIndexOf('#desk');
+      const zIconZ = zIndexOf('#desk .desk-item');
+      const zTrash = zIndexOf('#desk-trash');
+      const zWin = zIndexOf('.win');
+      const zWinPos = w().getComputedStyle(zWinEl).position;
+      if (zFloated) zIcon.classList.remove('is-floating');
+      await sleep(60);
+      const zTrashEl = q('#desk-trash');
+      const zBox = zTrashEl ? zTrashEl.getBoundingClientRect() : null;
+      const zSaved = zWinEl.style.cssText;
+      const zWidth = zWinEl.getBoundingClientRect().width;
+      let zOver = false;
+      if (zBox && visible(zTrashEl)) {
+        zWinEl.style.position = 'fixed';
+        zWinEl.style.margin = '0';
+        zWinEl.style.width = Math.round(zWidth) + 'px';
+        zWinEl.style.left = Math.round(zBox.left + zBox.width / 2 - zWidth) + 'px';
+        zWinEl.style.top = Math.round(zBox.top - zBox.height) + 'px';
+        await sleep(80);
+        const zHit = d().elementFromPoint(Math.round(zBox.left + zBox.width / 4),
+                                         Math.round(zBox.top + zBox.height / 2));
+        zOver = !!zHit && (zHit === zWinEl || zWinEl.contains(zHit));
+        zWinEl.style.cssText = zSaved;
+        await sleep(80);
+      }
+      const zOk = zWinPos === 'relative' && zWin === 10 && zDesk === 1 &&
+                  zTrash === 1 && zIconZ === 2 && zOver &&
+                  zWin > zDesk && zWin > zTrash && zWin > zIconZ;
       const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) &&
                  minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
                  sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack && rzOk &&
-                 scrollXpOk && kdeScrollOk && xdScrollOk && minOk;
+                 scrollXpOk && kdeScrollOk && xdScrollOk && minOk && zOk;
       return { ok, detail: 'rail=' + rail.join(',') + ', centerDelta=' + center.join(',') +
                           ', minos=' + minosSizes.join(',') +
                           ', max=' + maxed + ', restore=' + restored +
@@ -345,13 +410,16 @@ window.__TESTS.push(
                           ', locked=' + rzLocked + ', grew=' + rzGrew + ', floor=' + rzFloor +
                           ', clamp=' + rzClamped + ', flow=' + rzFlow + ', max=' + rzMaxKeeps +
                           ', restored=' + rzRestored + ')' +
-                          ', scrollWin=' + [scrollXpOk, sbWidth, winFills, pageStill, kdeScrollOk, xdScrollOk].join('/') +
+                          ', scrollWin=' + [scrollXpOk, barCss, sbWidth, winFills, pageStill, kdeScrollOk, xdScrollOk].join('/') +
                           ', off-xp=' + sbKdeHidden + '/' + sbXpDarkOk + ', back=' + sbBack +
                           ', minimize=' + minOk + ' (idle=' + dockIdle + ', hide=' + minMainHidden +
                           ', bar=' + oneBar + '/' + barGeom + ', restore=' + mainRestored +
                           ', two=' + projMin + '/' + propsMin + ', restores=' + projRestored + '/' +
                           propsRestored + '/' + closedClean + ', off-xp=' + kdeBtnsHidden + '/' +
                           kdeNoEffect + '/' + kdeMainNoEffect + '/' + xpDarkMin + '/' + xpDarkRestore +
-                          ', 390=' + mobileOk + '/' + mobileRestore + ')' };
+                          ', 390=' + mobileOk + '/' + mobileRestore + ')' +
+                          ', zindex=' + zOk + ' (desk=' + zDesk + ', icon=' + zIconZ +
+                          ', trash=' + zTrash + ', win=' + zWin + '/' + zWinPos +
+                          ', paintsOverTrash=' + zOver + ')' };
     }],
 );

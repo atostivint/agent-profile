@@ -46,3 +46,70 @@
   `img/xp/xp-shield.png`, 16x16 verifie sur `naturalWidth`/`naturalHeight`).
 - Licence : binaire Microsoft, meme traitement que les autres assets XP du depot
   (`img/xp/MANIFEST-additions.md`) : ressource d'epoque citee, jamais un dessin.
+
+## img/kde3/ (icones Crystal SVG KDE 3.5, theme "Mandriva KDE 3.5", data-theme="kde3")
+
+Tous les fichiers ci-dessous sont des copies binaires exactes (aucun redimensionnement,
+aucune conversion, aucune retouche) extraites des archives sources officielles Debian.
+`git ls-files` ne les versionne pas encore : ce sont des ajouts de la vague AT-KDE3-3.
+
+### Archives sources
+
+- `kdelibs_3.5.10.dfsg.1.orig.tar.gz`, 18 639 393 octets,
+  SHA-256 `09119022c615547284beaa262ccc06fc9328f1dc66ebd030ab97d66819eb9f0d`,
+  <http://archive.debian.org/debian/pool/main/k/kdelibs/kdelibs_3.5.10.dfsg.1.orig.tar.gz>
+  (HTTP 200, `Content-Length: 18639393` verifie le 2026-12-06).
+- `kdebase_3.5.9.dfsg.1.orig.tar.gz`, 27 978 023 octets,
+  SHA-256 `4f62df13ac747a4e41ec34ef424611e388068b2b559b1a146308e58e5907d923`,
+  <http://archive.debian.org/debian/pool/main/k/kdebase/kdebase_3.5.9.dfsg.1.orig.tar.gz>
+  (HTTP 200, `Content-Length: 27978023` verifie le 2026-12-06).
+
+### Icones d'action Crystal SVG (kdelibs, prefixe interne `kdelibs-3.5.10/pics/crystalsvg/`)
+
+| fichier local | taille | SHA-256 | chemin interne |
+| --- | --- | --- | --- |
+| `cr22-action-back.png` | 1 348 | `89b377b003528688060d7896a2ee508dfb678af37be1d58e8d99fbe4973732ea` | `cr22-action-back.png` |
+| `cr22-action-forward.png` | 1 311 | `b597594d50c820d04f645b8ce337eb6b051bc127567d7bb8a4d2b01df8ff7f20` | `cr22-action-forward.png` |
+| `cr22-action-reload.png` | 1 420 | `82bd99f203f07cab9078f21f5d989a90eb77ed095edd5d24591d7a9120248fb8` | `cr22-action-reload.png` |
+| `cr22-action-stop.png` | 1 330 | `fc02e8ba1bd7f696605306a787c5944210fa2101eb4cfe367786158dfee77ff5` | `cr22-action-stop.png` |
+| `cr22-action-gohome.png` | 1 340 | `c0ff3ad80798d565810b08a3745244974fc0afe624a8773da20b8aebcbe0a7ec` | `cr22-action-gohome.png` |
+| `cr22-action-goto.png` | 896 | `44f175592fd7240c46e17cb8d341faf392f95da0e8169bcbca9d2ead02636a44` | `cr22-action-goto.png` |
+| `cr22-action-up.png` | 1 320 | `da6d9ce9fbe0ae5bf31168a4579964470c5cdeb706635ef377943a92dd5622d3` | `cr22-action-up.png` |
+| `cr22-action-history.png` | 1 515 | `f5bc726453581404318e03a4944261a6bf3fc509fdaa960c8d13b0765920d2e4` | `cr22-action-history.png` |
+| `cr22-action-bookmark.png` | 996 | `bb8f68f67b952c863c193c7e61ae56976aae0230898daac0545f7825e628a3a2` | `cr22-action-bookmark.png` |
+| `cr22-action-find.png` | 1 278 | `a89b6981860234bc3bd71ff9e2d996b9ea1590b62249f99e9a853c47e4efd47b` | `cr22-action-find.png` |
+| `cr22-action-fileprint.png` | 1 003 | `998caaf3654dd90e370e9a96d3faf2fad786f33ef82e3bb36ac2f011555cc292` | `cr22-action-fileprint.png` |
+| `cr22-action-view_detailed.png` | 697 | `91b2a5b94e399c28807a42648beeaee405f76e0f0039aeb68927bf1988ffe0b5` | `cr22-action-view_detailed.png` |
+| `cr16-action-editclear.png` | 277 | `4933a558f18d94b5a1a19ca32e8a10f34f0797bfbd0122ae0bb098bc85a9a09b` | `cr16-action-editclear.png` |
+
+Note : `cr22-action-history.png` existe aussi dans `kdelibs-3.5.10/kdeprint/pics/`, avec
+la meme somme SHA-256. Le fichier local provient de `pics/crystalsvg/` (chemin du theme
+Crystal), les deux copies etant binairement identiques.
+
+### Dossiers Crystal SVG (kdelibs, prefixe interne `kdelibs-3.5.10/pics/crystalsvg/`)
+
+| fichier local | taille | SHA-256 | chemin interne |
+| --- | --- | --- | --- |
+| `cr16-filesys-folder.png` | 594 | `c5e248aa26d1e5476726e870de0707600d467db378d4942a00a3485dbc29ccbd` | `cr16-filesys-folder.png` |
+| `cr22-filesys-folder.png` | 1 380 | `6f48eaee54341d219c2fed1064edd8214118109a49386c7b9859e912ec8be944` | `cr22-filesys-folder.png` |
+| `cr32-filesys-folder.png` | 2 403 | `07ff10dd28d9183a5fa7dfa5b6bbe5128f7808039d12dbdbec9aa75301f291a5` | `cr32-filesys-folder.png` |
+
+### Icones d'application Konqueror / kfm (kdebase, prefixe interne `kdebase-3.5.9.dfsg.1/konqueror/pics/`)
+
+| fichier local | taille | SHA-256 | chemin interne |
+| --- | --- | --- | --- |
+| `hi16-app-konqueror.png` | 959 | `c6fc5587ad3172165d34168233d02eaa532a5de80d02fa104609fa634461f727` | `hi16-app-konqueror.png` |
+| `hi32-app-konqueror.png` | 2 680 | `2503bb9e245ae2a68d41f376e24019a22bccf426fed02077b3eb4dbf69cf77ed` | `hi32-app-konqueror.png` |
+| `hi16-app-kfm.png` | 995 | `4a06266894df96fcf97200de19222d5ba31bf9e3314636d8d39f0b8708177340` | `hi16-app-kfm.png` |
+
+- Role : theme `data-theme="kde3"` uniquement. `cr22-action-*` remplace les icones de
+  barre d'outils Konqueror (precedent, suivant, recharger, arreter, maison, aller a,
+  remonter, historique, signets, rechercher, imprimer), `cr22-action-view_detailed` la
+  vue detaillee du gestionnaire de fichiers, `cr16-action-editclear` le bouton d'effacement
+  de la barre d'adresse, les `filesys-folder` les dossiers de la fenetre Projets /
+  Explorateur, `hi16/hi32-app-konqueror` le titre de fenetre et l'entree du panneau, et
+  `hi16-app-kfm` la fenetre de gestion de fichiers. Les deux themes XP restent inchanges.
+- Licence : `img/kde3/LICENSE.crystalsvg` (1982 octets, SHA-256
+  `2aea376ec71aa933b37e208aac2bb06d6bbcfc42367e95657aa2f67d2c6636cc`), extrait tel quel
+  de `kdelibs-3.5.10/pics/LICENSE.crystalsvg`. Auteurs KDE, LGPL 2.1 avec l'add-on
+  explicite couvrant l'artwork. Servis en HTTP 200 depuis ce depot.

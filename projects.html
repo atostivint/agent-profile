@@ -125,6 +125,13 @@
     color:#ffffff; text-shadow:1px 1px 0 rgba(0,0,0,.5);
     font-family:"DejaVu Sans", Verdana, sans-serif;
   }
+  /* AT-KDE3-3: this file is a document, but its title bar is chrome: in kde3 it
+     is the Konqueror file manager window that hosts it, so the title bar shows
+     the kfm icon of kdebase 3.5.9 instead of the XP folder, and names the
+     application after the document name, as Konqueror does. The bar is already
+     out of the accessibility tree, so the suffix stays pure decoration. */
+  html[data-theme="kde3"] .bar-ico { content:url("img/kde3/hi16-app-kfm.png"); }
+  html[data-theme="kde3"] .bar-title::after { content:" - Konqueror"; }
   html[data-theme="kde3"] .bar-btn::before {
     width:14px; height:14px; border-radius:50%; border:1px solid #3c6a94;
     background:linear-gradient(180deg, #5f9fd0 0%, #4f92c4 60%, #4788bb 100%);

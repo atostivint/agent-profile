@@ -71,6 +71,53 @@
   .desk-ico { position: relative; display: block; width: 32px; height: 32px; flex: 0 0 auto; }
   .desk-ico img { display: block; }
   .desk-ico .desk-arrow { position: absolute; left: 0; top: 0; pointer-events: none; }
+  /* ---- AT-THEME-XMAS-2: the Christmas edition desktop ------------------
+     In the Noel theme the shortcuts wear Christmas objects instead of the XP
+     shell bitmaps: a pine, a star, a wrapped gift, a Santa, a reindeer, a
+     bell, a candle and a snowman, one per shortcut, in the order the strip
+     declares them (Projets, Proprietes du projet, agent-profile, CV,
+     LinkedIn, Email, Blog, Corbeille). The eight SVGs are real Twemoji
+     14.0.2 graphics copied byte for byte into img/xmas/ (source URL,
+     SHA-256 and licence in img/MANIFEST.md and img/xmas/LICENSE-twemoji-
+     graphics.txt) and served HTTP 200 from this repository: nothing is
+     drawn here. Each label is untouched, so the desktop still says what the
+     icon opens, and the language flag keeps its flag, because it advertises
+     the language the click leads to rather than the page it sits on.
+
+     The swap is `content` on the existing <img>, the technique the Mandriva
+     KDE 3.5 theme already uses (css/theme-kde3.css): the 32 px box, the
+     shortcut arrow, the drag and drop and the DOM stay exactly what the
+     tests measure, only the bitmap painted inside the box changes. The
+     scaling is smooth on purpose: these are vectors at 32 px, not the 1:1
+     bitmaps `image-rendering: pixelated` was written for. */
+  html[data-theme="xmas"] #desk-projets .desk-ico img:not(.desk-arrow) {
+    content: url("../img/xmas/twemoji-1f384-tree.svg");
+  }
+  html[data-theme="xmas"] #desk-props .desk-ico img:not(.desk-arrow) {
+    content: url("../img/xmas/twemoji-2b50-star.svg");
+  }
+  html[data-theme="xmas"] #desk-repo .desk-ico img:not(.desk-arrow) {
+    content: url("../img/xmas/twemoji-1f381-gift.svg");
+  }
+  html[data-theme="xmas"] #desk-cv .desk-ico img:not(.desk-arrow) {
+    content: url("../img/xmas/twemoji-1f385-santa.svg");
+  }
+  html[data-theme="xmas"] #desk-linkedin .desk-ico img:not(.desk-arrow) {
+    content: url("../img/xmas/twemoji-1f98c-reindeer.svg");
+  }
+  html[data-theme="xmas"] #desk-mail .desk-ico img:not(.desk-arrow) {
+    content: url("../img/xmas/twemoji-1f514-bell.svg");
+  }
+  html[data-theme="xmas"] #desk-blog .desk-ico img:not(.desk-arrow) {
+    content: url("../img/xmas/twemoji-1f56f-candle.svg");
+  }
+  html[data-theme="xmas"] #desk-trash .desk-ico img:not(.desk-arrow) {
+    content: url("../img/xmas/twemoji-26c4-snowman.svg");
+  }
+  html[data-theme="xmas"] :is(#desk-projets, #desk-props, #desk-repo, #desk-cv,
+    #desk-linkedin, #desk-mail, #desk-blog, #desk-trash) .desk-ico img:not(.desk-arrow) {
+    image-rendering: auto;
+  }
   /* Dragged icons float absolutely inside the strip, clamped to it; the strip
      is sticky on desktop and relative in the one column layout, so it is
      always the containing block. Positions are kept in localStorage by the

@@ -105,3 +105,96 @@
     content: ""; position: absolute; left: 5px; top: 3px;
     border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid #ffffff;
   }
+  /* AT-CRISP-POLISH-1: the support chat triggers. js/crisp.js delegates every
+     click on a call to action that carries data-crisp-open, plus the Contact
+     button of the toolbar, the desktop mail icon, the Konqueror, menu and in
+     page anchors, to one lazy loader: nothing of client.crisp.chat is asked
+     for before that first click. This block only gives those triggers the icon
+     and the type of their theme, and it draws no launcher of its own in the
+     bottom right corner: the corner stays with the minimized windows, and the
+     floating bubble is hidden by the guard style js/crisp.js injects on the
+     first click. A 16 px box is exactly half of the 32 px XP and Crystal
+     bitmaps, so the icons stay on the pixel grid at every theme. */
+  .crisp-ic {
+    display: inline-block; position: relative; flex: 0 0 16px; width: 16px; height: 16px;
+    background-repeat: no-repeat; background-position: center; background-size: 100% 100%;
+    image-rendering: pixelated;
+  }
+  /* Neutral themes draw the bubble instead of downloading one: a 1 px outline
+     in the text colour, hollow, with the tail of a speech bubble. */
+  .crisp-ic::before {
+    content: ""; position: absolute; left: 0; top: 2px; width: 13px; height: 10px;
+    border: 1px solid currentColor; border-radius: 3px; opacity: .75;
+  }
+  .crisp-ic::after {
+    content: ""; position: absolute; left: 3px; top: 11px; width: 0; height: 0;
+    border-top: 3px solid currentColor; border-right: 3px solid transparent; opacity: .75;
+  }
+  /* XP and Royale Noir: the contact bitmap of the IE6 toolbar, the same file
+     the Contact button uses, so the chat and the toolbar speak one language. */
+  html[data-theme="xp"] .crisp-ic,
+  html[data-theme="xp-dark"] .crisp-ic {
+    background-image: url("../img/xp/xp-tool-contact.png");
+  }
+  /* KDE 3.5: the Crystal SVG mail action of kdelibs 3.5.10, the bitmap the
+     Konqueror toolbars themselves show for mail. */
+  html[data-theme="kde3"] .crisp-ic {
+    background-image: url("../img/kde3/cr32-action-mail_generic.png");
+  }
+  html[data-theme="xp"] .crisp-ic::before, html[data-theme="xp"] .crisp-ic::after,
+  html[data-theme="xp-dark"] .crisp-ic::before, html[data-theme="xp-dark"] .crisp-ic::after,
+  html[data-theme="kde3"] .crisp-ic::before, html[data-theme="kde3"] .crisp-ic::after {
+    content: none;
+  }
+  [data-crisp-open]:not(html):not(body):focus-visible {
+    outline: 2px solid var(--head, #1d1d1f); outline-offset: 2px;
+  }
+  html[data-theme="xp"] [data-crisp-open]:not(html):not(body):focus-visible,
+  html[data-theme="xp-dark"] [data-crisp-open]:not(html):not(body):focus-visible {
+    outline: 1px dotted #0a246a; outline-offset: 2px;
+  }
+  html[data-theme="kde3"] [data-crisp-open]:not(html):not(body):focus-visible {
+    outline: 1px dotted #000000; outline-offset: 2px;
+  }
+  /* Inside the chrome, the trigger borrows the type of the bar it sits in: the
+     11 px Tahoma of the IE6 toolbar and status bar, the 12 px DejaVu Sans of
+     Konqueror. Its label stays on one line and clips with an ellipsis instead
+     of wrapping the row onto a second line, and in the kde3 toolbar it keeps
+     the auto width the 28 px icon buttons of that bar never need. Outside the
+     chrome, the call to action keeps the font of its own sheet. */
+  .xp-toolbar [data-crisp-open], .xp-statusbar [data-crisp-open] {
+    display: inline-flex; align-items: center; gap: 4px; min-width: 0;
+    flex: 0 1 auto; white-space: nowrap; font: 11px Tahoma, Verdana, sans-serif;
+  }
+  .xp-toolbar [data-crisp-open] > span,
+  .xp-statusbar [data-crisp-open] > span {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[data-theme="kde3"] .konq-menubar [data-crisp-open],
+  html[data-theme="kde3"] .konq-toolbar [data-crisp-open],
+  html[data-theme="kde3"] .konq-locbar [data-crisp-open] {
+    display: inline-flex; align-items: center; justify-content: flex-start;
+    flex: 0 0 auto; width: auto; height: 26px; min-width: 0; margin: 0;
+    padding: 0 6px; gap: 4px; white-space: nowrap; border-radius: 3px;
+    font: 12px "DejaVu Sans", Verdana, sans-serif;
+  }
+  html[data-theme="kde3"] .konq-toolbar [data-crisp-open],
+  html[data-theme="kde3"] .konq-locbar [data-crisp-open] { cursor: pointer; }
+  html[data-theme="kde3"] .konq-toolbar [data-crisp-open]:hover,
+  html[data-theme="kde3"] .konq-locbar [data-crisp-open]:hover {
+    background: #c9d6ea; border-color: #7f9fce;
+  }
+  html[data-theme="kde3"] .konq-menubar [data-crisp-open] > span,
+  html[data-theme="kde3"] .konq-toolbar [data-crisp-open] > span,
+  html[data-theme="kde3"] .konq-locbar [data-crisp-open] > span {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* While the chat is open the trigger reads as pressed, in the palette of its
+     theme: the chat window itself is the third party's, drawn by it alone. */
+  html[data-theme="xp"] [data-crisp-open][aria-expanded="true"] .crisp-ic,
+  html[data-theme="xp-dark"] [data-crisp-open][aria-expanded="true"] .crisp-ic {
+    box-shadow: inset 0 0 0 1px #0a246a;
+  }
+  html[data-theme="kde3"] [data-crisp-open][aria-expanded="true"] .crisp-ic {
+    box-shadow: inset 0 0 0 1px #000000;
+  }

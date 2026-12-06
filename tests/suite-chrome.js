@@ -677,7 +677,7 @@ window.__TESTS.push(
                  clickable && petted && unpetted && keyPetted &&
                  menuReopened && openwithOpen && openwithClosed && openwithCascade &&
                  openwithLabels.join('|') === 'GitHub Copilot|Adobe Acrobat Reader' &&
-                 options.length === 3 && options.join(',') === 'xp,xp-dark,kde3' &&
+                 options.length === 4 && options.join(',') === 'xp,xp-dark,kde3,xmas' &&
                  cascadeRight && cascadeAligned && parentKept &&
                  icoAll && icoDistinct && icoServed && icoNoBorder &&
                  propsOpen && frameLoaded && glyphOk && lockedDefault && lockedStayed && unlocked &&

@@ -9,7 +9,10 @@
      script already set from localStorage instead of leaving the first paint to
      the first click. */
   const Profile = window.Profile || (window.Profile = {});
-  const valid = ['xp', 'xp-dark', 'kde3'];
+  /* Every value the Appearance menu offers. A stored value outside this list
+     is not a choice and falls back to XP, so the list is the single source of
+     truth for the attribute, the radio rows and the stored preference. */
+  const valid = ['xp', 'xp-dark', 'kde3', 'xmas'];
   const meta = document.querySelector('meta[name="color-scheme"]');
   const options = [...document.querySelectorAll('#xp-submenu [data-theme-value]')];
   const apply = (theme, persist) => {

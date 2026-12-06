@@ -1,0 +1,325 @@
+/* css/theme-xmas.css
+ * Noel theme: a winter night desktop, CSS snowfall, pine window chrome and a
+ * cream paper document. Driven by the shared tokens of css/base.css and the
+ * window decorator tokens of css/theme-modern.css, so the frame, the title
+ * bars and the caption buttons keep one shape here and in the other themes.
+ * Pure CSS: no image of its own, the wallpaper and the snow are gradients.
+ */
+  /* ---- palette ---------------------------------------------------------
+     Night sky on the desktop, cream paper in the window, pine and brass on
+     the chrome, holly red for the links and the close face. Every pair below
+     was measured against WCAG AA: ink #1c2a20 on panel #fffdf6 is 14.7:1,
+     dim #4e6152 on the same panel 6.5:1, links #9a1c22 on the cream page
+     7.7:1, white on the title bar 8.0:1 at the pale top of the pine gradient
+     and 15.0:1 at its foot. The document stays light on purpose: it is a page
+     of text first, and a dark scheme would have to redraw every table, tag
+     and quote the other themes already share. */
+  html[data-theme="xmas"] {
+    --bg:#fdf7ea; --rail:#f3e7cd; --panel:#fffdf6; --chrome:#f3e7cd;
+    --line:#cbb98f; --ink:#1c2a20; --head:#0f2e1d; --dim:#4e6152;
+    --accent:#9a1c22; --prompt:#14612f; --subhead:#0f2e1d; --mark:#57685a;
+    --quote:#f7efdd; --code:#f1e6cd; --shadow:0 12px 30px rgba(8,26,16,.42);
+    --rule-dot:#d9c9a3; --tint:rgba(15,61,36,.08);
+  }
+  /* Window decorator: a 3 px pine frame, a title bar running from #1c5c37
+     down to #0a2d1a, a 1 px brass rule under it, and the caption faces of the
+     scheme: brass-rimmed pine for reduce and maximize, holly red for close.
+     The white glyphs the decorator draws stay legible on all three. */
+  html[data-theme="xmas"] {
+    --wdg-frame-w:3px; --wdg-frame-c:#12482a;
+    --wdg-frame-x:3px; --wdg-frame-xc:#1c5c37;
+    --wdg-radius:8px 8px 0 0;
+    --wdg-shadow:0 12px 30px rgba(4,18,10,.55);
+    --wdg-bar-h:26px;
+    --wdg-bar-bg:linear-gradient(180deg,#1c5c37 0%,#12482a 45%,#0d3a22 88%,#0a2d1a 100%);
+    --wdg-bar-rule:#c8a13a; --wdg-bar-fg:#ffffff;
+    --wdg-bar-pad:2px 2px 2px 8px; --wdg-bar-radius:5px 5px 0 0;
+    --wdg-bar-font:700 12px/1.3 Tahoma, Verdana, sans-serif;
+    --wdg-bar-glow:1px 1px 2px #04220f;
+    --wdg-bar-inset:inset 0 1px 0 rgba(255,255,255,.22);
+    --wdg-cap:21px; --wdg-cap-radius:3px; --wdg-cap-line:#e7d9a6;
+    --wdg-cap-bg:radial-gradient(circle at 30% 25%, #5fa877 0%, #1f6a41 60%, #0f3f27 100%);
+    --wdg-cap-fg:#ffffff;
+    --wdg-cap-inset:inset 0 1px 0 rgba(255,255,255,.45), 0 1px 1px rgba(4,18,10,.6);
+    --wdg-cap-lift:1.14; --wdg-cap-line-hover:#f4e6b4;
+    --wdg-close-bg:radial-gradient(circle at 30% 25%, #e2604c 0%, #b3261e 60%, #7a140d 100%);
+    --wdg-close-line:#f2c9bd;
+    --wdg-lock-hole:#0d3a22;
+    --wdg-client-bg:#fffdf6;
+    --wdg-status-bg:#f3e7cd; --wdg-status-rule:#cbb98f; --wdg-status-fg:#1c2a20;
+  }
+  /* ---- desktop ---------------------------------------------------------
+     Aurora over a night sky, three soft glows plus a star field that repeats
+     on a small tile. Fixed, like the wallpapers of the other themes, so the
+     crop never moves while the page scrolls. */
+  html[data-theme="xmas"] body {
+    font-family: Tahoma, Verdana, sans-serif; font-size: 12px;
+    color: var(--ink);
+    background-color: #050d1a;
+    background-image:
+      radial-gradient(1.5px 1.5px at 18px 24px, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 132px 96px, rgba(255,255,255,.42) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 196px 168px, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 78px 198px, rgba(255,255,255,.36) 50%, transparent 51%),
+      radial-gradient(1100px 680px at 78% -8%, rgba(120,200,255,.16) 0%, transparent 62%),
+      radial-gradient(880px 520px at 10% 6%, rgba(72,187,138,.16) 0%, transparent 60%),
+      radial-gradient(720px 500px at 90% 92%, rgba(196,58,74,.13) 0%, transparent 62%),
+      linear-gradient(180deg, #050d1a 0%, #0a1b31 52%, #122840 100%);
+    background-repeat: repeat, repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 240px 240px, 240px 240px, 240px 240px, 240px 240px, cover, cover, cover, cover;
+    background-position: center center;
+    background-attachment: fixed;
+  }
+  /* Two snowfall layers. Each one is a tile of six flakes that scrolls down
+     one tile height per cycle, so the loop has no seam: the far layer is
+     small and slow, the near layer is wider and twice as fast, which reads as
+     depth without a canvas and without a single image. Both are fixed,
+     full viewport and pointer-events none, and both sit at z-index 0, under
+     the shortcut strip (1) and the window (10), so the snow never covers text
+     and never catches a click. */
+  html[data-theme="xmas"] body::before,
+  html[data-theme="xmas"] body::after {
+    content: ""; position: fixed; top: -130px; right: 0; bottom: 0; left: 0; z-index: 0;
+    pointer-events: none; background-repeat: repeat;
+  }
+  html[data-theme="xmas"] body::before {
+    background-image:
+      radial-gradient(1.6px 1.6px at 12px 18px, rgba(255,255,255,.78) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 74px 62px, rgba(255,255,255,.62) 50%, transparent 51%),
+      radial-gradient(1.7px 1.7px at 46px 96px, rgba(255,255,255,.7) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 118px 34px, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 96px 118px, rgba(255,255,255,.66) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 28px 126px, rgba(255,255,255,.5) 50%, transparent 51%);
+    background-size: 130px 130px;
+    opacity: .85;
+    animation: xmas-snow-far 34s linear infinite;
+  }
+  html[data-theme="xmas"] body::after {
+    background-image:
+      radial-gradient(2.6px 2.6px at 40px 44px, rgba(255,255,255,.9) 50%, transparent 51%),
+      radial-gradient(2.2px 2.2px at 150px 12px, rgba(255,255,255,.8) 50%, transparent 51%),
+      radial-gradient(2.8px 2.8px at 108px 128px, rgba(255,255,255,.86) 50%, transparent 51%),
+      radial-gradient(2.1px 2.1px at 18px 96px, rgba(255,255,255,.74) 50%, transparent 51%);
+    background-size: 190px 190px;
+    opacity: .7;
+    animation: xmas-snow-near 18s linear infinite;
+  }
+  /* One tile of travel, from a tile above the viewport down to the viewport
+     top, so the pattern lands back on itself at every loop. */
+  @keyframes xmas-snow-far { from { background-position: 0 0; } to { background-position: 0 130px; } }
+  @keyframes xmas-snow-near { from { background-position: 0 0; } to { background-position: 0 190px; } }
+  /* A reader who asked for less motion keeps the sky and the flakes, and the
+     snow stops falling: the two layers are frozen into a still night. */
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="xmas"] body::before,
+    html[data-theme="xmas"] body::after { animation: none; top: 0; }
+  }
+  html[data-theme="xmas"] ::selection { background: #1c5c37; color: #ffffff; }
+  /* The shortcut strip and the Recycle Bin stand on the wallpaper instead of
+     painting their own, so the night sky runs on behind the labels unbroken,
+     the way the XP theme does with the Vortec picture. The labels stay white
+     over the sky (17:1 at the top of the gradient) with the same dark halo
+     the strip uses everywhere. */
+  html[data-theme="xmas"] .desk,
+  html[data-theme="xmas"] .desk-trash { background: transparent; }
+  html[data-theme="xmas"] .desk-item:hover .desk-lbl,
+  html[data-theme="xmas"] .desk-item:focus-visible .desk-lbl { background: #1c5c37; }
+  html[data-theme="xmas"] .desk-item:focus-visible { outline: 1px dotted #e7d9a6; outline-offset: -3px; }
+  /* ---- title bar -------------------------------------------------------
+     Three baubles hung on the pine bar, in the order the markup declares
+     them: holly red, brass, pine, each with a brass cap and a highlight, so
+     the caption row reads as a Christmas window instead of a mac one. */
+  html[data-theme="xmas"] .bar .dot {
+    position: relative; flex: 0 0 auto; width: 11px; height: 11px; border-radius: 50%;
+    border: 1px solid rgba(4,18,10,.55);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 1px rgba(4,18,10,.7);
+  }
+  html[data-theme="xmas"] .bar .dot.r { background: radial-gradient(circle at 32% 28%, #ef8d7c 0%, #b3261e 62%, #7a140d 100%); }
+  html[data-theme="xmas"] .bar .dot.y { background: radial-gradient(circle at 32% 28%, #f6e3a4 0%, #d9b64a 62%, #9a7a1c 100%); }
+  html[data-theme="xmas"] .bar .dot.g { background: radial-gradient(circle at 32% 28%, #8fd7ad 0%, #1f6a41 62%, #0f3f27 100%); }
+  html[data-theme="xmas"] .bar .dot::before {
+    content: ""; position: absolute; left: 50%; top: -3px; transform: translateX(-50%);
+    width: 3px; height: 3px; background: #c8a13a; border-radius: 1px;
+  }
+  html[data-theme="xmas"] .bar .title { color: #ffffff; }
+  /* IE6 chrome of the scheme, in the pine and brass of the theme. */
+  html[data-theme="xmas"] .xp-window-icon { display: inline-flex; }
+  html[data-theme="xmas"] .xp-ie-icon { display: inline-block; }
+  html[data-theme="xmas"] .xp-controls { display: flex; gap: 2px; margin-left: auto; margin-right: 0; }
+  /* Reduce is the one caption button this theme does not offer: the mini-bar
+     dock of the scheme is wired to the two XP themes only, so the button is
+     left out rather than shown dead. */
+  html[data-theme="xmas"] .xp-controls .xp-min { display: none; }
+  html[data-theme="xmas"] .win.is-maximized { max-width: none; margin: 10px 8px; }
+  html[data-theme="xmas"] .xp-controls button:focus-visible {
+    outline: 1px dotted #ffffff; outline-offset: -3px;
+  }
+  /* ---- toolbar and address bar ----------------------------------------
+     The same two rows the XP themes show, so the theme keeps the six section
+     buttons, the in page search and the address history, on parchment with a
+     pine hairline. One line on a desktop, scrolling sideways under 600 px. */
+  html[data-theme="xmas"] .xp-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 3px; padding: 3px 6px;
+    background: linear-gradient(180deg, #fbf4e4, #f3e7cd); border-bottom: 1px solid #cbb98f;
+  }
+  html[data-theme="xmas"] .xp-toolbar button {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 44px; min-width: 44px;
+    padding: 4px 7px; border: 1px solid transparent; border-radius: 3px; background: transparent;
+    font: 12px Tahoma, Verdana, sans-serif; color: #1c2a20; cursor: pointer;
+  }
+  html[data-theme="xmas"] .xp-toolbar button:hover {
+    border-color: #c8a13a; background: linear-gradient(180deg, #fffdf6, #f7efdd);
+    box-shadow: inset 0 1px 0 #ffffff;
+  }
+  html[data-theme="xmas"] .xp-toolbar button:focus-visible {
+    outline: 1px dotted #0f2e1d; outline-offset: 2px;
+  }
+  html[data-theme="xmas"] .xp-search-status {
+    color: #0f2e1d; font: 11px Tahoma, Verdana, sans-serif; white-space: nowrap; padding: 0 2px;
+  }
+  html[data-theme="xmas"] .xp-search {
+    min-height: 32px; width: 146px; padding: 4px 6px;
+    border: 1px solid #a89163; background: #fffdf6; color: #1c2a20;
+    font: 11.5px Tahoma, sans-serif;
+  }
+  html[data-theme="xmas"] .xp-search:focus-visible { outline: 2px solid #9a1c22; outline-offset: 1px; }
+  /* AT-TOOLBAR-FIX-1, transposed: on a desktop the six buttons and the find
+     field share the 704 px the window is wide, on one row, in French as well
+     as in English. Under 600 px the row scrolls sideways instead, the way the
+     two XP themes already do, so the phone layout keeps one strip of chrome. */
+  @media (min-width: 601px) {
+    html[data-theme="xmas"] .xp-toolbar { gap: 2px; padding: 3px 4px; flex-wrap: nowrap; }
+    html[data-theme="xmas"] .xp-toolbar button { gap: 3px; min-width: 0; padding: 3px 4px; font-size: 11px; }
+    html[data-theme="xmas"] .xp-search { flex: 1 1 160px; width: auto; min-width: 160px; padding: 4px 4px; }
+    html[data-theme="xmas"] .xp-search-status {
+      flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    }
+  }
+  @media (max-width: 600px) {
+    html[data-theme="xmas"] .xp-toolbar {
+      flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; gap: 2px;
+    }
+    html[data-theme="xmas"] .xp-toolbar button { flex: 0 0 auto; white-space: nowrap; }
+    html[data-theme="xmas"] .xp-search { flex: 0 0 120px; min-width: 120px; }
+    html[data-theme="xmas"] .xp-search-status { flex: 0 0 auto; }
+    html[data-theme="xmas"] .xp-addr-label { display: none; }
+  }
+  html[data-theme="xmas"] .xp-address {
+    display: flex; align-items: center; gap: 6px; padding: 3px 6px; position: relative;
+    background: #f3e7cd; border-bottom: 1px solid #cbb98f; font: 12px Tahoma, sans-serif;
+  }
+  html[data-theme="xmas"] .xp-addr-label { color: #4e6152; font-size: 11px; }
+  html[data-theme="xmas"] .xp-addr-box {
+    display: flex; align-items: center; flex: 1; min-width: 0; min-height: 30px;
+    background: #fffdf6; border: 1px solid #a89163; padding: 0 0 0 6px; position: relative;
+  }
+  html[data-theme="xmas"] .xp-addr-box input {
+    flex: 1; min-width: 0; min-height: 28px; border: 0; background: transparent;
+    font: 12px Tahoma, sans-serif; color: #1c2a20; padding: 2px 6px; outline: none;
+  }
+  html[data-theme="xmas"] .xp-addr-drop {
+    width: 24px; min-height: 28px; border: 0; border-left: 1px solid #cbb98f;
+    background: linear-gradient(180deg, #fdf8ee, #efe1c4); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  html[data-theme="xmas"] .xp-addr-drop::after {
+    content: ""; border-left: 4px solid transparent; border-right: 4px solid transparent;
+    border-top: 5px solid #0f2e1d;
+  }
+  html[data-theme="xmas"] .xp-addr-hist:not([hidden]) {
+    display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%; z-index: 210;
+    background: #fffdf6; border: 1px solid #a89163; box-shadow: 2px 2px 5px rgba(4,18,10,.35);
+  }
+  html[data-theme="xmas"] .xp-addr-hist button {
+    display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 4px 8px;
+    border: 0; background: transparent; font: 12px Tahoma, sans-serif; color: #1c2a20;
+    text-align: left; cursor: pointer;
+  }
+  html[data-theme="xmas"] .xp-addr-hist button:hover { background: #1c5c37; color: #ffffff; }
+  html[data-theme="xmas"] .xp-go {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 4px 10px;
+    border: 1px solid #a89163; border-radius: 3px; background: linear-gradient(180deg, #fffdf6, #f3e7cd);
+    font: 12px Tahoma, sans-serif; color: #1c2a20; cursor: pointer;
+  }
+  html[data-theme="xmas"] .xp-go:hover { border-color: #9a1c22; }
+  html[data-theme="xmas"] .xp-go-ico {
+    display: inline-block; width: 16px; height: 16px; border-radius: 3px; position: relative;
+    background: radial-gradient(circle at 30% 30%, #8fd7ad, #1f6a41); border: 1px solid #0f3f27;
+  }
+  html[data-theme="xmas"] .xp-go-ico::after {
+    content: ""; position: absolute; left: 5px; top: 3px;
+    border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid #ffffff;
+  }
+  /* ---- information bar -------------------------------------------------
+     The IE6 information bar keeps its shape and its own colours, turned to
+     the warm paper of the theme: a cream gold strip, a brass hairline, dark
+     ink, and the holly red of the links instead of the Windows blue. */
+  html[data-theme="xmas"] .ie-infobar {
+    background: #fff6d8; color: #241a02; border-bottom: 1px solid #d8bf6a;
+    font: 11px/1.45 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+  }
+  html[data-theme="xmas"] .ie-infobar a { color: #8a1119; }
+  html[data-theme="xmas"] .ie-infobar a:hover { color: #5c0a10; }
+  html[data-theme="xmas"] .ie-infobar a:focus-visible { outline: 1px dotted #241a02; outline-offset: 1px; }
+  html[data-theme="xmas"] .ie-infobar-close { color: #241a02; }
+  html[data-theme="xmas"] .ie-infobar-close:hover,
+  html[data-theme="xmas"] .ie-infobar-close:focus-visible {
+    border: 1px solid #b99b45; border-radius: 2px; background: #fdeec2;
+  }
+  html[data-theme="xmas"] .ie-infobar-close:active { background: #f6d97e; }
+  html[data-theme="xmas"] .ie-infobar-close:focus-visible { outline: 1px dotted #241a02; outline-offset: 1px; }
+  /* ---- document --------------------------------------------------------
+     Cream paper, pine headings, a brass hairline under the section titles
+     and a small snowflake in front of the title, in the brass of the theme:
+     decoration only, no word of its own, so it reads the same in FR and EN. */
+  html[data-theme="xmas"] h1::before { content: "\2744\00a0"; color: #9a7a1c; font-weight: 400; }
+  html[data-theme="xmas"] h2 { color: var(--subhead); border-bottom: 1px solid #dcc99a; }
+  html[data-theme="xmas"] h2::before { color: #9a7a1c; }
+  html[data-theme="xmas"] h3::before { color: #9a7a1c; }
+  /* No blanket link rule here: the neutral one in css/base.css already paints
+     the accent from the token, and an html[data-theme] a selector would
+     outrank the faces that set their own colour, the primary action of the
+     hero included. Only the surfaces whose default is the cool grey of the
+     neutral palette name a colour below: the chips of the code, the quotes
+     and the table heads. */
+  html[data-theme="xmas"] code { border: 1px solid #dcc99a; }
+  html[data-theme="xmas"] blockquote { border-left: 3px solid #c8a13a; }
+  html[data-theme="xmas"] th { background: #f3e7cd; color: #0f2e1d; }
+  html[data-theme="xmas"] td { border-color: #e3d6b4; }
+  html[data-theme="xmas"] .quicklinks a,
+  html[data-theme="xmas"] .projects-details summary {
+    background: linear-gradient(180deg, #fffdf6, #f7efdd);
+    border: 1px solid #cbb98f; color: #0f2e1d;
+  }
+  html[data-theme="xmas"] .quicklinks a:hover,
+  html[data-theme="xmas"] .projects-details summary:hover {
+    border-color: #9a1c22; color: #9a1c22;
+  }
+  html[data-theme="xmas"] .win .body .projects a { background: var(--panel); color: var(--ink); }
+  html[data-theme="xmas"] .win .body .projects a:hover { border-color: #9a1c22; }
+  html[data-theme="xmas"] .projects .pname { color: var(--head); }
+  html[data-theme="xmas"] .hero-photo { border: 2px solid #fffdf6; outline: 1px solid #c8a13a; border-radius: 4px; }
+  /* ---- menus, sheet and folder ----------------------------------------
+     The context menu becomes a pine panel with cream text, a brass hairline
+     and a brass fill on the hovered row (8.9:1 with the dark ink it turns
+     to). The System Properties sheet and the Projects folder need nothing of
+     their own: they are token driven and take the frame, the title bar, the
+     caption buttons and the client well set above. */
+  html[data-theme="xmas"] .xp-menu {
+    background: #123a24; border: 1px solid #c8a13a; border-radius: 4px;
+    box-shadow: 2px 2px 8px rgba(4,18,10,.5); color: #f5efe1;
+    font: 12px Tahoma, Verdana, sans-serif;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html[data-theme="xmas"] .xp-item:hover,
+  html[data-theme="xmas"] .xp-item:focus { background: #d9b64a; color: #1c1a08; }
+  html[data-theme="xmas"] .xp-sep { background: #2f5a3d; }
+  html[data-theme="xmas"] #xp-submenu .xp-item[aria-checked="true"]::after { color: #e7d9a6; }
+  html[data-theme="xmas"] .xp-item:hover #xp-submenu .xp-item[aria-checked="true"]::after,
+  html[data-theme="xmas"] .xp-menu .xp-item[aria-checked="true"]:hover::after { color: #1c1a08; }
+  /* ---- print ----------------------------------------------------------- */
+  @media print {
+    html[data-theme="xmas"] body { background: #ffffff; }
+    html[data-theme="xmas"] body::before,
+    html[data-theme="xmas"] body::after { content: none; }
+  }

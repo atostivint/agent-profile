@@ -4,7 +4,7 @@
    runner reports the same sequence as before. */
 window.__TESTS.push(
     ['chrome_and_removals', async () => {
-      /* No stored preference: XP is the opening theme, the three menu options
+      /* No stored preference: XP is the opening theme, the four menu options
          are still offered, and the wallpaper is the local file, served. */
       await reloadWithoutTheme();
       const noPrefTheme = w().document.documentElement.dataset.theme;
@@ -310,6 +310,46 @@ window.__TESTS.push(
       await sleep(140);
       const langBack = w().document.documentElement.lang === langBefore;
       const langOk = langFlipped && langBack;
+      /* Noel (data-theme="xmas"), the fourth menu entry: a pure CSS theme, so
+         the probe reads it back from the live document instead of trusting a
+         rule that could be empty. It is the stored choice, it keeps the light
+         colour scheme of its cream paper, the caption bar carries the pine
+         gradient of the theme from #1c5c37 down to #0a2d1a, the document well
+         is the cream #fffdf6, the shortcut strip paints nothing so the night
+         sky of <body> runs on behind the labels, the first snowfall layer is
+         a pseudo element of <body> with an animation (or none, when the
+         reader asked for reduced motion), the row exists with its two labels,
+         and the sheet of the theme is served from this repo. */
+      await setTheme('xmas');
+      const xmasAttr = w().document.documentElement.getAttribute('data-theme');
+      const xmasScheme = (q('meta[name="color-scheme"]') || {}).content;
+      const xmasBar = w().getComputedStyle(q('.bar')).backgroundImage;
+      const xmasStyled = xmasBar.indexOf('linear-gradient') >= 0 &&
+                         xmasBar.indexOf('rgb(28, 92, 55)') >= 0 &&
+                         xmasBar.indexOf('rgb(10, 45, 26)') >= 0;
+      const xmasInk = w().getComputedStyle(d().body).color;
+      const xmasPaper = w().getComputedStyle(q('.win')).backgroundColor;
+      const xmasDesk = w().getComputedStyle(q('#desk')).backgroundColor;
+      const xmasSnow = w().getComputedStyle(d().body, '::before');
+      const xmasReduced = w().matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const xmasSnowOk = xmasSnow.content !== 'none' &&
+                         xmasSnow.backgroundImage.indexOf('radial-gradient') >= 0 &&
+                         (xmasReduced ? xmasSnow.animationName === 'none' : xmasSnow.animationName !== 'none');
+      const xmasOpt = q('#xp-submenu [data-theme-value="xmas"]');
+      const xmasLbl = xmasOpt ? xmasOpt.querySelector('span[data-en]') : null;
+      const xmasLabel = !!xmasLbl &&
+                        xmasLbl.getAttribute('data-en') === 'Christmas' &&
+                        xmasLbl.getAttribute('data-fr') === 'No\u00ebl' &&
+                        xmasOpt.getAttribute('aria-checked') === 'true';
+      let xmasServed = 0;
+      try {
+        const xurl = new URL('css/theme-xmas.css', w().location.href);
+        xmasServed = (await fetch(xurl, { cache: 'no-store' })).status;
+      } catch (e) { xmasServed = 0; }
+      const xmasOk = xmasAttr === 'xmas' && xmasScheme === 'light' && xmasStyled &&
+                     xmasInk === 'rgb(28, 42, 32)' && xmasPaper === 'rgb(255, 253, 246)' &&
+                     xmasDesk === 'rgba(0, 0, 0, 0)' && xmasSnowOk && xmasLabel &&
+                     xmasServed === 200;
       await setTheme('xp');
       const missingXp = xpBits.filter(s => hidden(q(s)));
       const dotsXp = qa('.bar .dot').filter(visible).length;
@@ -381,7 +421,7 @@ window.__TESTS.push(
                   Math.round(i.getBoundingClientRect().height));
       const deskThemes = [];
       const trashThemes = [];
-      for (const theme of ['xp', 'xp-dark', 'kde3']) {
+      for (const theme of ['xp', 'xp-dark', 'kde3', 'xmas']) {
         await setTheme(theme);
         const items = qa('.desk .desk-item');
         const content = qa('.desk .desk-item:not(.desk-lang)');
@@ -748,7 +788,7 @@ window.__TESTS.push(
         };
       };
       const closeThemes = [];
-      for (const theme of ['xp', 'xp-dark', 'kde3']) {
+      for (const theme of ['xp', 'xp-dark', 'kde3', 'xmas']) {
         await setTheme(theme);
         await ensureEnglish();
         const ci = closeBtnInfo();
@@ -792,10 +832,10 @@ window.__TESTS.push(
       const deskOk = deskXpOk && deskThemes.every(x => x.endsWith(':true')) &&
                      deskOpened && deskClosed && deskFrame.endsWith('stats.html') && dragOk && trashOk && tipOk;
       const watermark = await watermarkChecks();
-      const ok = noPrefTheme === 'xp' && noPrefScheme === 'light' && noPrefOptions.length === 3 &&
-                 noPrefOptions.join(',') === 'xp,xp-dark,kde3' && noPrefCheckedOk &&
+      const ok = noPrefTheme === 'xp' && noPrefScheme === 'light' && noPrefOptions.length === 4 &&
+                 noPrefOptions.join(',') === 'xp,xp-dark,kde3,xmas' && noPrefCheckedOk &&
                  wallpaperOk && xpDarkKept && bogusOk && defaultStoredOk && kdeStyled &&
-                 mandrivaLabel && mandrivaOk && kdePagesOk &&
+                 mandrivaLabel && mandrivaOk && kdePagesOk && xmasOk &&
                  !shownKde.length && dotsKde === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controlsOk && toolbarOneRow && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
@@ -808,7 +848,10 @@ window.__TESTS.push(
                           ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', xpDarkKept=' + xpDarkKept +
                           ', bogus=' + bogusTheme + '/' + bogusScheme + '/' + bogusOk +
                           ', defaultStored=' + defaultStoredOk + ' (' + defAttr + '/' + defScheme + ')' +
-                          ', kdeStyled=' + kdeStyled + ', mandriva=' + mandrivaLabel + '/' + mandrivaOk +
+                          ', kdeStyled=' + kdeStyled + ', xmas=' + xmasOk +
+                          ' (' + [xmasAttr, xmasScheme, xmasStyled, xmasInk,
+                           xmasPaper, xmasDesk, xmasSnowOk, xmasLabel, xmasServed].join('/') +
+                          ')' + ', mandriva=' + mandrivaLabel + '/' + mandrivaOk +
                           ' (' + mandrivaSize + '/' + mandrivaServed + '/' + mandrivaBg + ', pages=' +
                           kdePages.join('|') + ')' +
                           ', kdeShown=' + shownKde.join(',') +

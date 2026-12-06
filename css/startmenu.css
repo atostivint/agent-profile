@@ -8,11 +8,13 @@
  *   Start button, task area, tray with the clock); Mandriva KDE 3.5 gets the
  *   Kicker panel with the K button, the same grey #d2d2d2 to #e6e6e6 gradient
  *   css/theme-kde3.css measured on the Mandriva capture.
- * - the bar is the home of the minimized windows: the #min-dock of
- *   AT-MINIMIZE-1 moves into the task area at load (js/startmenu.js), and the
- *   mini-bars keep their AT-MINIMIZE-3 shape, only shorter, so a minimized
- *   window is restored from the bar the way Windows restores it from the
- *   taskbar. Nothing about the minimize behaviour itself lives here.
+ * - the minimized windows keep their own #min-dock of AT-MINIMIZE-1/3, still
+ *   anchored bottom right of the desktop (js/startmenu.js does not reparent
+ *   it into the bar). Because the fixed bar now occupies the bottom 30px, the
+ *   dock climbs from bottom 80px to 108px and the Recycle Bin from 14px to
+ *   38px, so the stack still clears both; the 160x28 mini-bars keep their
+ *   exact AT-MINIMIZE-3 shape. Nothing about the minimize behaviour itself
+ *   lives here.
  * - layering, as asked: the bar paints above the desktop furniture
  *   (#desk and #desk-trash at 1, a floating icon at 2, the Minos pet at 140
  *   before this task) and under every window (.win at 10, #proj-win at 340,

@@ -4957,8 +4957,20 @@ handshake_agent=machine-signal
 
   const setOpen = open => root.setAttribute('data-crisp-open', open ? 'true' : 'false');
 
+  /* A click while the script is already there, loading or loaded, only replays
+     the open command: closing the chat must not make the next click a no-op. */
+  const reopen = () => {
+    guard();
+    setOpen(true);
+    (window.$crisp = window.$crisp || []).push(['do', 'chat:open']);
+  };
+
   const load = () => {
-    if (state !== 'idle') return state;
+    if (state === 'offline') return state;
+    if (state !== 'idle') {
+      reopen();
+      return state;
+    }
     state = 'loading';
     guard();
     setOpen(true);

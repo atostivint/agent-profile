@@ -546,6 +546,16 @@
     root.setAttribute('data-crisp-open', 'false');
     const bubbleBack = w().getComputedStyle(probe).display === 'none';
     probe.remove();
+
+    /* The chat is now closed, so data-crisp-open is back to false. A second
+       click on the same call to action must reopen it: the script is already
+       injected, so the open command is replayed and no second tag appears. */
+    const openCommands = () => queue().filter(cmd => cmd[0] === 'do' && cmd[1] === 'chat:open').length;
+    const opensBefore = openCommands();
+    d().querySelector('[data-tool="contact"]').click();
+    await sleep(80);
+    const reopenOk = root.getAttribute('data-crisp-open') === 'true' &&
+                     openCommands() === opensBefore + 1 && injected.length === 1;
     scrub.disconnect();
 
     /* Same wiring in French, after a real language switch: the locale helper
@@ -576,11 +586,12 @@
     const bubbleOk = bubbleHidden && bubbleShown && bubbleBack;
     return {
       ok: idle && quiet && wiring && themesOk && once && siteId && localeEn &&
-          hooks && opened && bubbleOk && lazyFr && localeFr,
+          hooks && opened && bubbleOk && reopenOk && lazyFr && localeFr,
       detail: 'idle=' + idle + ', quiet=' + quiet + ', requests=' + requestsOnLoad +
               ', wiring=' + wiring + ', themes=' + themeCounts.join(' ') +
               ', click=' + [once, siteId, localeEn, hooks, opened].join('/') +
               ', bubble=' + [bubbleHidden, bubbleShown, bubbleBack].join('/') +
+              ', reopen=' + [root.getAttribute('data-crisp-open'), openCommands(), injected.length].join('/') +
               ', fr=' + [fr.locale(), localeFr].join('/') + ', lazyFr=' + lazyFr
     };
   };

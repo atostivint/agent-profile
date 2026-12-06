@@ -107,7 +107,9 @@ window.__TESTS.push(
       const found = matchFr || matchEn || assistantFr || assistantEn;
       /* the same nine characters are also forbidden in the published files
          themselves, not only in the rendered text */
-      const files = ['index.html', 'stats.html', 'projects.html', 'tests.html', 'index.md', 'AGENTS.md'];
+      /* css/portfolio.css is the human layer of the profile, so it is held to
+         the same punctuation rule as the files it styles. */
+      const files = ['index.html', 'stats.html', 'projects.html', 'tests.html', 'index.md', 'AGENTS.md', 'css/portfolio.css'];
       const badFiles = [];
       for (const f of files) {
         try {
@@ -117,7 +119,7 @@ window.__TESTS.push(
         } catch (e) { badFiles.push(f + ':fetch-failed'); }
       }
       return { ok: !found && badFiles.length === 0, detail: (found ? 'found U+' + found[0].charCodeAt(0).toString(16) :
-               'page=none (fr, en, assistant)') + ', files=' + (badFiles.length ? badFiles.join(',') : '6 clean') };
+               'page=none (fr, en, assistant)') + ', files=' + (badFiles.length ? badFiles.join(',') : '7 clean') };
     }],
     ['no_horizontal_overflow', async () => {
       /* Independent of the order: forget the once-per-session prompt flag and

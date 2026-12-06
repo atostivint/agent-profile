@@ -1283,11 +1283,51 @@
       await sleep(70);
       const restored = !win.classList.contains('is-maximized') &&
                        q('[data-window="max"]').getAttribute('aria-pressed') === 'false';
+      /* AT-STATUSBAR-1: the XP status bar of the main window: present with an
+         info cell, a scroll cell and the CSS resize grip; 22px Tahoma; the
+         scroll cell follows the page scroll; hidden outside the XP theme. */
+      const sb = q('.win .xp-statusbar');
+      const sbVisible = visible(sb);
+      const sbInfo = ((q('.win .xp-statusbar .sb-info') || {}).textContent || '').trim();
+      const sbPos = q('.win .xp-statusbar .sb-pos');
+      const sbGrip = q('.win .xp-statusbar .sb-grip');
+      const sbGripOk = visible(sbGrip) &&
+                       w().getComputedStyle(sbGrip).backgroundImage.indexOf('repeating-linear-gradient') >= 0;
+      const sbHeight = sb ? Math.round(sb.getBoundingClientRect().height) : 0;
+      const sbFont = sb ? w().getComputedStyle(sb).fontFamily : '';
+      const sbFace = sb ? w().getComputedStyle(sb).backgroundColor : '';
+      w().scrollTo(0, Math.round((d().documentElement.scrollHeight - w().innerHeight) / 2));
+      await sleep(150);
+      const midTxt = (sbPos || {}).textContent || '';
+      const midPct = parseInt(midTxt, 10);
+      w().scrollTo(0, d().documentElement.scrollHeight);
+      await sleep(150);
+      const endPct = parseInt((sbPos || {}).textContent || '', 10);
+      w().scrollTo(0, 0);
+      await sleep(150);
+      const topTxt = (sbPos || {}).textContent || '';
+      const sbScrollOk = /^\d+ %$/.test(midTxt) && midPct >= 40 && midPct <= 60 &&
+                         endPct === 100 && topTxt === '0 %';
+      const sbXpOk = sbVisible && sbInfo.length > 0 && !!sbPos && sbGripOk && sbScrollOk &&
+                     sbHeight >= 20 && sbHeight <= 24 && /Tahoma/.test(sbFont) &&
+                     sbFace === 'rgb(236, 233, 216)';
+      await setTheme('kde3');
+      const sbKdeHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar')) &&
+                          hidden(q('#props-panel .xp-statusbar')) && hidden(q('#proj-status .sb-grip')) &&
+                          hidden(q('#proj-status .sb-pos'));
+      await setTheme('highcontrast');
+      const sbHcHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar'));
+      await setTheme('xp');
+      const sbBack = visible(q('.win .xp-statusbar'));
       const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) &&
-                 minosSizes.every(x => x.endsWith(':true')) && maxed && restored;
+                 minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
+                 sbXpOk && sbKdeHidden && sbHcHidden && sbBack;
       return { ok, detail: 'rail=' + rail.join(',') + ', centerDelta=' + center.join(',') +
                           ', minos=' + minosSizes.join(',') +
-                          ', max=' + maxed + ', restore=' + restored };
+                          ', max=' + maxed + ', restore=' + restored +
+                          ', statusbar=' + sbXpOk + ' (info=' + sbInfo + ', h=' + sbHeight +
+                          ', grip=' + sbGripOk + ', scroll=' + midTxt + '/' + endPct + '/' + topTxt + ')' +
+                          ', off-xp=' + sbKdeHidden + '/' + sbHcHidden + ', back=' + sbBack };
     }],
 
     ['projects_cards', async () => {
@@ -1357,6 +1397,13 @@
                        w().getComputedStyle(statusEl).backgroundColor === 'rgb(236, 233, 216)' &&
                        (statusEl.textContent || '').indexOf('9') >= 0 &&
                        !!statusEl.querySelector('a[href="/projects.md"]');
+      /* AT-STATUSBAR-1: the folder window status bar also carries the scroll
+         cell and the XP resize grip. */
+      const winSbPos = q('#proj-status .sb-pos');
+      const winSbGrip = q('#proj-status .sb-grip');
+      const winSbOk = visible(winSbPos) && /^\d+ %$/.test((winSbPos || {}).textContent || '') &&
+                      visible(winSbGrip) &&
+                      w().getComputedStyle(winSbGrip).backgroundImage.indexOf('repeating-linear-gradient') >= 0;
       /* click a project that has both links: selection #316AC5 + Properties */
       click('#proj-win [data-proj="hermes-whoami"]');
       const detailOpen = await waitFor(() => visible(q('#proj-detail')) &&
@@ -1370,6 +1417,12 @@
       const lblWhoami = ((q('#proj-win [data-proj="hermes-whoami"] .proj-lbl') || {}).textContent || '').trim();
       const titleOk = name.length > 0 && name === lblWhoami &&
                       ((q('#proj-detail-title') || {}).textContent || '').indexOf('Properties of') === 0;
+      /* AT-STATUSBAR-1: the Properties window has its own XP status bar, with
+         the project name in the info cell, a scroll cell and the grip. */
+      const dStatus = q('#proj-detail .xp-statusbar');
+      const dStatusOk = visible(dStatus) && visible(dStatus.querySelector('.sb-grip')) &&
+                        ((dStatus.querySelector('.sb-info') || {}).textContent || '').trim() === lblWhoami &&
+                        /^\d+ %$/.test((dStatus.querySelector('.sb-pos') || {}).textContent || '');
       const card = q('#proj-detail .proj-card[data-proj="hermes-whoami"]');
       const ghBtn = card ? card.querySelector('.proj-actions .proj-pbtn[href="https://github.com/atostivint/hermes-whoami"]') : null;
       const mkBtn = card ? card.querySelector('.proj-actions .proj-pbtn[href="https://hermes-agent.nousresearch.com/marketplace/whoami"]') : null;
@@ -1393,14 +1446,26 @@
       const detailClosed = await waitFor(() => hidden(q('#proj-detail')), 600);
       click('#proj-close');
       const winClosed = await waitFor(() => hidden(q('#proj-win')), 600);
+      /* AT-STATUSBAR-1: the System Properties window has the same XP status
+         bar (info cell, scroll cell, grip). */
+      click('#desk-props');
+      const propsOpen = await waitFor(() => visible(q('#props-panel')), 2000);
+      const pStatus = q('#props-panel .xp-statusbar');
+      const pStatusOk = propsOpen && visible(pStatus) && visible(pStatus.querySelector('.sb-grip')) &&
+                        ((pStatus.querySelector('.sb-info') || {}).textContent || '').trim().length > 0 &&
+                        /^\d+ %$/.test((pStatus.querySelector('.sb-pos') || {}).textContent || '');
+      click('#props-close');
+      const propsClosed = await waitFor(() => hidden(q('#props-panel')), 800);
       const ok = heroGone && enLinks === 9 && frLinks === 9 && markOk && winOpen && winItems === 9 &&
                  imgsOk === 9 && frameOk && barOk && barIcoOk && closeOk && bodyOk && gridOk && statusOk &&
-                 detailOpen && selOk && tabOk && titleOk && btnsOk && fieldsOk &&
-                 detailOpen2 && noMk && ghBtn2 && stackOk && detailClosed && winClosed;
+                 winSbOk && detailOpen && selOk && tabOk && titleOk && dStatusOk && btnsOk && fieldsOk &&
+                 detailOpen2 && noMk && ghBtn2 && stackOk && detailClosed && winClosed &&
+                 pStatusOk && propsClosed;
       return { ok, detail: 'heroGone=' + heroGone + ', section=' + enLinks + '/' + frLinks +
                           ', mark=' + markOk + ' (' + markPath + '/' + markServed + ')' +
                           ', win=' + winOpen + '/' + winItems + '/' + winClosed + ', imgs=' + imgsOk +
                           ', xp=' + frameOk + '/' + barOk + '/' + barIcoOk + '/' + closeOk + '/' + bodyOk + '/' + gridOk + '/' + statusOk +
+                          ', statusbar=' + winSbOk + '/' + dStatusOk + '/' + pStatusOk + '/' + propsClosed +
                           ', detail=' + detailOpen + '/' + selOk + '/' + tabOk + '/' + titleOk + '/' + btnsOk + '/' + fieldsOk +
                           ', memedl=' + detailOpen2 + '/' + noMk + '/' + ghBtn2 + '/' + stackOk +
                           ', closed=' + detailClosed + '/' + winClosed };

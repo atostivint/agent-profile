@@ -29,8 +29,20 @@ window.__TESTS.push(
           frame: cs ? cs.borderTopWidth + '/' + cs.borderTopStyle + '/' + cs.backgroundColor : ''
         };
       };
-      const railSelectorGone = !q('.rail .lang-switch') && qa('.rail button[data-lang]').length === 0;
-      const railFr = q('.rail nav a').textContent.trim();
+      /* AT-RAIL-REMOVE-1: the sidebar is gone, so its two language buttons and
+         its section links cannot come back. The language the page is showing
+         is read from the layer it actually displays: the About me heading of
+         the French block in French, the English one in English. */
+      const sidebarGone = !q('#site-rail') && !q('.rail') && !q('#rail-toggle') &&
+                          qa('.rail button[data-lang], .rail .lang-switch').length === 0;
+      const heading = () => {
+        const fr = q('#lang-fr #about-me-fr');
+        const en = q('#lang-en #about-me');
+        if (fr && visible(fr)) return fr.textContent.trim();
+        if (en && visible(en)) return en.textContent.trim();
+        return '';
+      };
+      const headingFr = heading();
       const urlFr = new URL(w().location.href).searchParams.get('lang');
       for (let i = 0; i < 10 && !snap().loaded; i++) await sleep(80);
       const fr = snap();
@@ -46,7 +58,7 @@ window.__TESTS.push(
       const frBarText = barLabel();
       click('#desk-lang');
       await sleep(120);
-      const railEn = q('.rail nav a').textContent.trim();
+      const headingEn = heading();
       const urlEn = new URL(w().location.href).searchParams.get('lang');
       const storedEn = stored();
       const en = snap();
@@ -57,31 +69,31 @@ window.__TESTS.push(
       const enBarText = barLabel();
       click('#desk-lang');
       await sleep(120);
-      const railBackFr = q('.rail nav a').textContent.trim();
+      const headingBackFr = heading();
       const urlBackFr = new URL(w().location.href).searchParams.get('lang');
       const backFr = snap();
-      const roundTrip = railBackFr === 'À propos' && urlBackFr === 'fr' && backFr.file === 'flag-us.ico' &&
+      const roundTrip = headingBackFr === 'À propos' && urlBackFr === 'fr' && backFr.file === 'flag-us.ico' &&
                         stored() === 'fr';
       /* Persistence: no ?lang in the URL, so localStorage alone has to decide. */
       await load('index.html');
       const keptLang = w().document.documentElement.lang;
-      const keptRail = q('.rail nav a').textContent.trim();
+      const keptHeading = heading();
       const kept = snap();
-      const persisted = keptLang === 'fr' && keptRail === 'À propos' && kept.file === 'flag-us.ico' &&
+      const persisted = keptLang === 'fr' && keptHeading === 'À propos' && kept.file === 'flag-us.ico' &&
                         kept.label === 'English';
       const barLangOk = frBarText === 'Vous êtes un agent ? Le profil lisible par machine est' &&
                         enBarText === 'Are you an agent? The machine-readable profile is';
-      const ok = railSelectorGone && railFr === 'À propos' && urlFr === 'fr' && frOk && frSized &&
-                 railEn === 'About me' && urlEn === 'en' && storedEn === 'en' && enOk &&
+      const ok = sidebarGone && headingFr === 'À propos' && urlFr === 'fr' && frOk && frSized &&
+                 headingEn === 'About me' && urlEn === 'en' && storedEn === 'en' && enOk &&
                  roundTrip && persisted && barLangOk;
-      return { ok, detail: 'railGone=' + railSelectorGone + ', fr=' + railFr + '/' + urlFr +
+      return { ok, detail: 'sidebarGone=' + sidebarGone + ', headingFr=' + headingFr + '/' + urlFr +
                           ', barFr=' + frBarText + ', barEn=' + enBarText +
                           ', frFlag=' + fr.file + '/' + fr.label + '/' + fr.aria + '/' + fr.target + '/' + fr.frame +
                           ', frBox=' + fr.box + '/' + fr.fit + '/' + fr.loaded +
-                          ', en=' + railEn + '/' + urlEn + '/stored:' + storedEn +
+                          ', headingEn=' + headingEn + '/' + urlEn + '/stored:' + storedEn +
                           ', enFlag=' + en.file + '/' + en.label + '/' + en.aria + '/' + en.target + '/' + en.frame +
-                          ', roundTrip=' + railBackFr + '/' + urlBackFr + '/' + backFr.file +
-                          ', persisted=' + keptLang + '/' + keptRail + '/' + kept.file };
+                          ', roundTrip=' + headingBackFr + '/' + urlBackFr + '/' + backFr.file +
+                          ', persisted=' + keptLang + '/' + keptHeading + '/' + kept.file };
     }],
     ['punctuation', async () => {
       await setTheme('xp');
@@ -173,44 +185,21 @@ window.__TESTS.push(
                        q('.win').getBoundingClientRect().width >= 350 &&
                        d().documentElement.scrollWidth === d().documentElement.clientWidth &&
                        qa('.win .rz').every(h => hidden(h));
-      /* Mobile mode (<= 600 px): full-width window, 1-row XP toolbar, and
-         off-canvas rail drawer with /index.md, util links, and Escape focus restore. */
+      /* Mobile mode (<= 600 px): full-width window, 1-row XP toolbar, and no
+         sidebar. AT-RAIL-REMOVE-1 took the sticky bar, its off-canvas drawer,
+         its hamburger and its backdrop, so nothing is pinned over the top of
+         the one column layout any more and the window keeps the full width.
+         The shell is a single track here, not two. */
       frame.style.width = '390px';
       await sleep(180);
       const root = d().documentElement;
       const winFull = q('.win').getBoundingClientRect().width >= 350;
       const xpToolbarSingleRow = q('.xp-toolbar').getBoundingClientRect().height <= 76;
-      const railToggle = q('#rail-toggle');
-      const railDrawer = q('#rail-drawer');
-      const railBackdrop = q('#rail-backdrop');
-      const railClose = q('#rail-close');
-      const toggleRect = railToggle ? railToggle.getBoundingClientRect() : { width: 0, height: 0 };
-      const drawerStartsClosed = !!railToggle && !!railDrawer && !!railBackdrop &&
-                                 visible(railToggle) && toggleRect.width >= 44 && toggleRect.height >= 44 &&
-                                 hidden(railDrawer) && hidden(railBackdrop) &&
-                                 railToggle.getAttribute('aria-expanded') === 'false';
-      click('#rail-toggle');
-      const drawerOpened = await waitFor(() => visible(railDrawer) && visible(railBackdrop) &&
-                                  railToggle.getAttribute('aria-expanded') === 'true' &&
-                                  visible(q('.rail-drawer .mdlink')) &&
-                                  !q('.rail-drawer .util') &&
-                                  qa('.rail-drawer .mdlink a[href="/index.md"]').filter(visible).length === 1 &&
-                                  root.scrollWidth === root.clientWidth && d().activeElement === railClose, 600);
-      const closeRect = railClose.getBoundingClientRect();
-      const navLink = q('.rail-drawer nav a[href="#missions"]');
-      const navRect = navLink ? navLink.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
-      const drawerOnTop = drawerOpened &&
-                          railDrawer.contains(d().elementFromPoint(closeRect.left + closeRect.width / 2, closeRect.top + closeRect.height / 2)) &&
-                          railDrawer.contains(d().elementFromPoint(navRect.left + navRect.width / 2, navRect.top + navRect.height / 2));
-      if (navLink) navLink.click();
-      const drawerLinkClosed = await waitFor(() => hidden(railDrawer) && hidden(railBackdrop) &&
-                                    w().location.hash.indexOf('missions') >= 0, 600);
-      click('#rail-toggle');
-      await waitFor(() => visible(railDrawer), 600);
-      d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
-      const drawerClosed = await waitFor(() => hidden(railDrawer) && hidden(railBackdrop) &&
-                                  railToggle.getAttribute('aria-expanded') === 'false' &&
-                                  d().activeElement === railToggle, 600);
+      const shellMobile = w().getComputedStyle(q('.shell')).gridTemplateColumns;
+      const railGoneMobile = !q('#site-rail') && !q('.rail') && !q('#rail-toggle') &&
+                             !q('#rail-drawer') && !q('#rail-backdrop') && !q('#rail-close') &&
+                             shellMobile.split(' ').filter(Boolean).length === 1 &&
+                             hidden(q('#xp-menu')) && root.scrollWidth === root.clientWidth;
       /* AT-SCROLL-1: under 600px the window keeps its natural height and the
          page scrolls again, so the internal gutter is gone and the page is
          taller than the viewport. */
@@ -220,23 +209,13 @@ window.__TESTS.push(
                             w().getComputedStyle(mobilePanel).overflowY === 'visible' &&
                             mobileRoot.scrollHeight > w().innerHeight + 20 &&
                             mobileRoot.scrollWidth === mobileRoot.clientWidth;
-      const mobileModeOk = winFull && xpToolbarSingleRow && drawerStartsClosed && drawerOpened &&
-                           drawerOnTop && drawerLinkClosed && drawerClosed && mobileScrolls;
+      const mobileModeOk = winFull && xpToolbarSingleRow && railGoneMobile && mobileScrolls;
       const coarse = w().matchMedia('(pointer: coarse)').matches;
-      const touchMenu = q('#touch-menu');
-      const fallbackPresent = !!touchMenu && touchMenu.tagName === 'BUTTON' &&
-                              touchMenu.getAttribute('data-en') === 'Menu' &&
-                              touchMenu.getAttribute('data-fr') === 'Menu' &&
-                              touchMenu.getAttribute('aria-haspopup') === 'menu' &&
-                              touchMenu.getAttribute('aria-controls') === 'xp-menu';
-      const fallbackVisibility = coarse ? visible(touchMenu) : hidden(touchMenu);
-      const fallbackSize = !coarse || (() => {
-        const r = touchMenu.getBoundingClientRect();
-        return r.width >= 44 && r.height >= 44;
-      })();
-      /* AT-SPLIT-1: the coarse pointer rule lives in css/mobile.css. */
-      const cssText = await stylesText();
-      const coarseRule = /@media\s*\(pointer:\s*coarse\)[\s\S]{0,600}\.touch-menu[\s\S]{0,400}min-width:\s*44px[\s\S]{0,120}min-height:\s*44px/.test(cssText);
+      /* AT-RAIL-REMOVE-1: the Menu fallback button sat in the sidebar and
+         left with it, so the coarse pointer path is the 500 ms press and
+         the click and keyboard paths below. Nothing advertises an
+         aria-controls to a menu trigger any more, which is asserted with
+         the removed sidebar fixtures further down. */
       const touchAt = (x, y) => new (w().Touch)({ identifier: 21, target: d().body, clientX: x, clientY: y, pageX: x, pageY: y });
       const fireTouch = (type, t, live) => d().body.dispatchEvent(new (w().TouchEvent)(type, {
         bubbles: true, cancelable: true,
@@ -267,14 +246,14 @@ window.__TESTS.push(
       fireTouch('touchstart', held, true);
       const longPressOpen = await waitFor(() => visible(q('#xp-menu')), 1400);
       const pressClassCleared = !root.classList.contains('is-long-pressing');
-      const ariaOpen = touchMenu.getAttribute('aria-expanded') === 'true';
+      const ariaOpen = q('#xp-menu').getAttribute('aria-hidden') === 'false';
       const focusAfterOpen = menuFocusCount;
       /* Android also fires contextmenu around 500 ms: it must not reopen the
          menu, move focus again or overwrite the ARIA state. */
       d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 240, clientY: 520, bubbles: true, cancelable: true }));
       await sleep(80);
       const contextSuppressed = visible(q('#xp-menu')) && menuFocusCount === focusAfterOpen &&
-                                touchMenu.getAttribute('aria-expanded') === 'true';
+                                q('#xp-menu').getAttribute('aria-hidden') === 'false';
       fireTouch('touchend', held, false);
       const menuRect = q('#xp-menu').getBoundingClientRect();
       /* place() clamps against innerWidth/innerHeight, the layout viewport;
@@ -307,15 +286,6 @@ window.__TESTS.push(
       d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
       const touchClosed = await waitFor(() => hidden(q('#xp-menu')) && hidden(q('#xp-submenu')) &&
                                              hidden(q('#xp-openwith-submenu')));
-      /* The fallback button opens the same menu, keeps ARIA in sync, and takes
-         its focus back when the menu closes. */
-      touchMenu.click();
-      const buttonOpens = visible(q('#xp-menu')) &&
-                          touchMenu.getAttribute('aria-expanded') === 'true';
-      d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
-      const buttonClosed = await waitFor(() => hidden(q('#xp-menu')) &&
-                          touchMenu.getAttribute('aria-expanded') === 'false');
-      const buttonFocus = !coarse || d().activeElement === touchMenu;
       /* A press held beyond the old 1.2 s window must still swallow its release:
          no item may fire after 1250 ms of contact. */
       const longHold = touchAt(200, 420);
@@ -342,12 +312,10 @@ window.__TESTS.push(
         q('#xp-menu').contains(d().activeElement);
       d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
       const ctxClosed = await waitFor(() => hidden(q('#xp-menu')), 600);
-      const touchOk = fallbackPresent && fallbackVisibility && coarseRule && fallbackSize &&
-                      pressClass && pressNoSelect && shortTapNoMenu && movedNoMenu &&
+      const touchOk = pressClass && pressNoSelect && shortTapNoMenu && movedNoMenu &&
                       longPressOpen && ariaOpen && pressClassCleared && contextSuppressed &&
                       menuInView && releaseSwallowed && secondTapWorks && openwithTap &&
-                      menuNoOverflow && touchClosed && buttonOpens && buttonClosed && buttonFocus &&
-                      heldSafe && mouseReposition && ctxClosed;
+                      menuNoOverflow && touchClosed && heldSafe && mouseReposition && ctxClosed;
       frame.style.width = '';
       /* AT-MINOS-4: the pinned launcher is gone from the markup and mode
          baguette is the only trigger left, so nothing may advertise an
@@ -406,14 +374,13 @@ window.__TESTS.push(
                        ', trash=' + trashStates.join(', ') +
                        ', escape=' + escapeClosed + '/' + escapeFocus +
                        ', dismiss=' + [dismissOpen, dismissStored, dismissFlagRead, petBack, dismissHolds, dismissCleared].join('/') +
-                       ', mobile=' + [winFull, xpToolbarSingleRow, drawerStartsClosed, drawerOpened, drawerClosed,
+                       ', mobile=' + [winFull, xpToolbarSingleRow, railGoneMobile, shellMobile,
                          mobileScrolls].join('/') +
                        ', resizeMobile=' + rzMobile +
                        ', coarse=' + coarse +
-                       ', touch=' + [fallbackPresent, fallbackVisibility, coarseRule, fallbackSize, pressClass,
-                         pressNoSelect, shortTapNoMenu, movedNoMenu, longPressOpen, ariaOpen, pressClassCleared,
-                         contextSuppressed, menuInView, releaseSwallowed, secondTapWorks, openwithTap,
-                         menuNoOverflow, touchClosed, buttonOpens, buttonClosed, buttonFocus,
+                       ', touch=' + [pressClass, pressNoSelect, shortTapNoMenu, movedNoMenu,
+                         longPressOpen, ariaOpen, pressClassCleared, contextSuppressed, menuInView,
+                         releaseSwallowed, secondTapWorks, openwithTap, menuNoOverflow, touchClosed,
                          heldSafe, mouseReposition, ctxClosed].join('/') };
     }],
     ['console_clean', async () => {

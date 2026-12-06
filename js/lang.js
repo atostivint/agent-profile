@@ -3,7 +3,10 @@
      flag of the language one click away, and the label, title and aria-label
      all describe that destination in the language currently on screen. A two
      button selector in the rail made the state explicit but cost a row of the
-     rail on every theme; one shortcut carries the same state. */
+     rail on every theme; one shortcut carries the same state. AT-RAIL-REMOVE-1
+     took the sidebar and everything that only served it: the section anchors
+     it rewrote and the scroll spy that marked the current one. The flag was
+     already off the rail, so it is the control this file drives, unchanged. */
   const langToggle = document.getElementById('desk-lang');
   const langToggleImg = langToggle && langToggle.querySelector('img');
   const langToggleLbl = langToggle && langToggle.querySelector('.desk-lbl');
@@ -20,14 +23,7 @@
     langToggle.setAttribute('aria-label', spec.action);
     langToggle.setAttribute('title', spec.action);
   };
-  let refreshSpy = null;
   const labelled = [...document.querySelectorAll('[data-en][data-fr]')];
-  const setNavLang = lang => {
-    document.querySelectorAll('.rail nav a').forEach(a => {
-      const base = a.getAttribute('href').slice(1).replace(/-fr$/, '');
-      a.setAttribute('href', '#' + base + (lang === 'fr' ? '-fr' : ''));
-    });
-  };
   const setLabels = lang => labelled.forEach(el => {
     const value = el.dataset[lang];
     if (value === undefined) return;
@@ -66,10 +62,8 @@
     document.getElementById('lang-en').hidden = next !== 'en';
     document.getElementById('lang-fr').hidden = next !== 'fr';
     document.documentElement.lang = next;
-    setNavLang(next);
     setLabels(next);
     if (updateUrl) syncUrl(next);
-    if (refreshSpy) refreshSpy();
     setLangToggle(next);
     document.dispatchEvent(new CustomEvent('profile-langchange', { detail: { lang: next } }));
   };
@@ -84,32 +78,4 @@
     applyLang(lang, true);
     try { localStorage.setItem('profile-lang', lang); } catch (e) {}
   });
-
-  const links = [...document.querySelectorAll('.rail nav a')];
-  if (!links.length) return;
-  const on = id => links.forEach(a => {
-    const active = a.getAttribute('href') === '#' + id;
-    a.classList.toggle('active', active);
-    if (active) a.setAttribute('aria-current', 'true');
-    else a.removeAttribute('aria-current');
-  });
-  let io = null;
-  const targetsNow = () => links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
-  refreshSpy = () => {
-    if (io) io.disconnect();
-    const targets = targetsNow();
-    if (!targets.length) return;
-    io = new IntersectionObserver(es => {
-      const vis = es.filter(e => e.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (vis.length) on(vis[0].target.id);
-    }, { rootMargin: '-8% 0px -72% 0px', threshold: 0 });
-    targets.forEach(t => io.observe(t));
-    on(targets[0].id);
-    if (window.innerWidth < 900) {
-      const active = links.find(a => a.classList.contains('active'));
-      if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
-  };
-  refreshSpy();
 })();

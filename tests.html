@@ -408,9 +408,9 @@
                            bodyCs.backgroundAttachment === 'fixed' &&
                            bodyCs.backgroundPosition.indexOf('50% 50%') === 0;
       /* A stored choice is honoured, so the fallback never overwrites it; the
-         high contrast scheme also asks the browser chrome for a dark scheme. */
-      await setTheme('highcontrast');
-      const hcKept = w().document.documentElement.dataset.theme === 'highcontrast' &&
+         XP dark theme also asks the browser chrome for a dark scheme. */
+      await setTheme('xp-dark');
+      const xpDarkKept = w().document.documentElement.dataset.theme === 'xp-dark' &&
                      (q('meta[name="color-scheme"]') || {}).content === 'dark';
       /* A stored value the menu never offers is not a choice: it falls back to
          XP, light colour scheme, wallpaper present. */
@@ -542,7 +542,7 @@
                   Math.round(i.getBoundingClientRect().height));
       const deskThemes = [];
       const trashThemes = [];
-      for (const theme of ['xp', 'highcontrast', 'kde3']) {
+      for (const theme of ['xp', 'xp-dark', 'kde3']) {
         await setTheme(theme);
         const items = qa('.desk .desk-item');
         const content = qa('.desk .desk-item:not(.desk-lang)');
@@ -785,8 +785,8 @@
       const deskOk = deskXpOk && deskThemes.every(x => x.endsWith(':true')) &&
                      deskOpened && deskClosed && deskFrame.endsWith('stats.html') && dragOk && trashOk && tipOk;
       const ok = noPrefTheme === 'xp' && noPrefScheme === 'light' && noPrefOptions.length === 3 &&
-                 noPrefOptions.join(',') === 'xp,highcontrast,kde3' && noPrefCheckedOk &&
-                 wallpaperOk && hcKept && bogusOk && defaultStoredOk && kdeStyled &&
+                 noPrefOptions.join(',') === 'xp,xp-dark,kde3' && noPrefCheckedOk &&
+                 wallpaperOk && xpDarkKept && bogusOk && defaultStoredOk && kdeStyled &&
                  mandrivaLabel && mandrivaOk && kdePagesOk &&
                  !shownKde.length && dotsKde === 3 && before && before !== 'none' &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
@@ -795,7 +795,7 @@
                  flagsOk && openwithReady && propertiesMac && deskOk && metadata.ok;
       return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
                           noPrefOptions.join(',') + '/' + noPrefCheckedOk + ', wallpaper=' + wallpaperOk +
-                          ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', highcontrastKept=' + hcKept +
+                          ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', xpDarkKept=' + xpDarkKept +
                           ', bogus=' + bogusTheme + '/' + bogusScheme + '/' + bogusOk +
                           ', defaultStored=' + defaultStoredOk + ' (' + defAttr + '/' + defScheme + ')' +
                           ', kdeStyled=' + kdeStyled + ', mandriva=' + mandrivaLabel + '/' + mandrivaOk +
@@ -1304,19 +1304,19 @@
       const kdePick = await pickTheme('kde3');
       const kdeLook = kdePick.look;
       const aboutAfterThemeKde = aboutIsSelected() && tabOrientation() === 'vertical';
-      const hcPick = await pickTheme('highcontrast');
-      const hcLook = hcPick.look;
+      const xpDarkPick = await pickTheme('xp-dark');
+      const xpDarkLook = xpDarkPick.look;
       const xpPick = await pickTheme('xp');
       const aboutAfterThemeXp = xpPick.frameSettled && aboutIsSelected() && tabOrientation() === 'horizontal';
       const styleDiffers = xpLook.skin !== kdeLook.skin && xpLook.font !== kdeLook.font;
       const themeFollows = xpLook.theme === 'xp' && kdeLook.theme === 'kde3' &&
-                           hcLook.theme === 'highcontrast' && styleDiffers;
+                           xpDarkLook.theme === 'xp-dark' && styleDiffers;
       /* The frame paints its own palette and no longer falls back to a neutral
-         look it alone knew: #ece9d8 under XP, #d6d3ce under KDE 3, pure black
-         under high contrast. */
+         look it alone knew: #ece9d8 under XP, #d6d3ce under KDE 3, #181820
+         under XP dark. */
       const framePalettes = xpLook.frameBg === 'rgb(236, 233, 216)' &&
                             kdeLook.frameBg === 'rgb(214, 211, 206)' &&
-                            hcLook.frameBg === 'rgb(0, 0, 0)';
+                            xpDarkLook.frameBg === 'rgb(24, 24, 32)';
       click('#props-close');
       const propsClosed = await waitFor(() => hidden(propsPanel));
       /* Opening the panel again starts on the first tab and says so in the context. */
@@ -1360,7 +1360,7 @@
                  clickable && petted && unpetted && keyPetted &&
                  menuReopened && openwithOpen && openwithClosed && openwithCascade &&
                  openwithLabels.join('|') === 'GitHub Copilot|Adobe Acrobat Reader' &&
-                 options.length === 3 && options.join(',') === 'xp,highcontrast,kde3' &&
+                 options.length === 3 && options.join(',') === 'xp,xp-dark,kde3' &&
                  cascadeRight && cascadeAligned && parentKept &&
                  icoAll && icoDistinct && icoServed && icoNoBorder &&
                  propsOpen && frameLoaded && glyphOk && lockedDefault && lockedStayed && unlocked &&
@@ -1393,8 +1393,8 @@
                           '/' + aboutAfterThemeKde + '/' + aboutAfterThemeXp +
                           ', reopen=' + propsReopened + '/' + openOnSystem + '/' + propsClosedAgain +
                           ', noTab=' + retransmitNoTab + ', innerLang=' + noInnerLang +
-                          ', theme=' + themeFollows + ' [' + xpLook.theme + '/' + kdeLook.theme + '/' + hcLook.theme + ' ' + styleDiffers + ']' +
-                          ', framePalettes=' + framePalettes + ' [' + [xpLook.frameBg, kdeLook.frameBg, hcLook.frameBg].join('/') + ']' +
+                          ', theme=' + themeFollows + ' [' + xpLook.theme + '/' + kdeLook.theme + '/' + xpDarkLook.theme + ' ' + styleDiffers + ']' +
+                          ', framePalettes=' + framePalettes + ' [' + [xpLook.frameBg, kdeLook.frameBg, xpDarkLook.frameBg].join('/') + ']' +
                           ', themeReset=' + themeHidMinos +
                           ', assistant=' + assistantStartsHidden + '/' + assistantOutsideXp + '/' + assistantShown +
                           '/' + assistantLook + '/' + suggestMissions + '/' + suggestProjects + '/' + suggestContact +
@@ -1470,8 +1470,15 @@
       const sbKdeHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar')) &&
                           hidden(q('#props-panel .xp-statusbar')) && hidden(q('#proj-status .sb-grip')) &&
                           hidden(q('#proj-status .sb-pos'));
-      await setTheme('highcontrast');
-      const sbHcHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar'));
+      await setTheme('xp-dark');
+      /* The status bar is window chrome and XP dark keeps it, in the dark face
+         of the theme (#2c2c30). The two in-page windows are closed here, so
+         their own status bar is read from its computed display rather than
+         from the layout: the theme must style it, not just show it. */
+      const sbXdFace = q('.win .xp-statusbar') ? w().getComputedStyle(q('.win .xp-statusbar')).backgroundColor : '';
+      const sbXpDarkOk = visible(q('.win .xp-statusbar')) &&
+                         w().getComputedStyle(q('#proj-detail .xp-statusbar')).display === 'flex' &&
+                         sbXdFace === 'rgb(44, 44, 48)';
       await setTheme('xp');
       const sbBack = visible(q('.win .xp-statusbar'));
       /* AT-MINIMIZE-1: XP-only minimize through local mini-bars in #min-dock
@@ -1543,10 +1550,21 @@
       await sleep(70);
       const kdeMainNoEffect = !q('.win').classList.contains('is-minimized') && visible(q('.win')) &&
                               qa('#min-dock .min-bar').length === 0;
-      await setTheme('highcontrast');
+      /* XP dark is an XP shell, so its minimize behaves the same: it hides the
+         window, leaves one mini-bar, and the mini-bar restores it. The dock is
+         read again after the reload, the earlier node is detached by then. */
+      await setTheme('xp-dark');
+      const xpDarkDock = q('#min-dock');
       click('.win [data-window="min"]');
       await sleep(70);
-      const hcNoEffect = !q('.win').classList.contains('is-minimized') && qa('#min-dock .min-bar').length === 0;
+      const xpDarkMin = q('.win').classList.contains('is-minimized') &&
+                        qa('#min-dock .min-bar').length === 1 &&
+                        !!xpDarkDock && !xpDarkDock.hidden && visible(xpDarkDock);
+      click('#min-dock .min-bar');
+      await sleep(70);
+      const xpDarkRestore = !q('.win').classList.contains('is-minimized') &&
+                            qa('#min-dock .min-bar').length === 0 &&
+                            !!xpDarkDock && xpDarkDock.hidden && hidden(xpDarkDock);
       await setTheme('xp');
       /* 390px: mini-bar inside the viewport, no horizontal overflow, restore ok */
       frame.style.width = '390px';
@@ -1567,21 +1585,21 @@
       const minOk = dockIdle && minMainHidden && oneBar && barGeom && mainRestored &&
                     projOpened && projMin && propsMin && projRestored && propsRestored &&
                     closedClean && kdeBtnsHidden && kdeNoEffect && kdeMainNoEffect &&
-                    hcNoEffect && mobileOk && mobileRestore;
+                    xpDarkMin && xpDarkRestore && mobileOk && mobileRestore;
       const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) &&
                  minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
-                 sbXpOk && sbKdeHidden && sbHcHidden && sbBack && minOk;
+                 sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack && minOk;
       return { ok, detail: 'rail=' + rail.join(',') + ', centerDelta=' + center.join(',') +
                           ', minos=' + minosSizes.join(',') +
                           ', max=' + maxed + ', restore=' + restored +
                           ', statusbar=' + sbXpOk + ' (info=' + sbInfo + ', h=' + sbHeight +
                           ', grip=' + sbGripOk + ', scroll=' + midTxt + '/' + endPct + '/' + topTxt + ')' +
-                          ', off-xp=' + sbKdeHidden + '/' + sbHcHidden + ', back=' + sbBack +
+                          ', off-xp=' + sbKdeHidden + '/' + sbXpDarkOk + ', back=' + sbBack +
                           ', minimize=' + minOk + ' (idle=' + dockIdle + ', hide=' + minMainHidden +
                           ', bar=' + oneBar + '/' + barGeom + ', restore=' + mainRestored +
                           ', two=' + projMin + '/' + propsMin + ', restores=' + projRestored + '/' +
                           propsRestored + '/' + closedClean + ', off-xp=' + kdeBtnsHidden + '/' +
-                          kdeNoEffect + '/' + kdeMainNoEffect + '/' + hcNoEffect +
+                          kdeNoEffect + '/' + kdeMainNoEffect + '/' + xpDarkMin + '/' + xpDarkRestore +
                           ', 390=' + mobileOk + '/' + mobileRestore + ')' };
     }],
 

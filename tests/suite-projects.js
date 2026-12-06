@@ -1,7 +1,9 @@
 /* Projects suite: the open source section, the desktop Explorer window and
-   the Properties window it opens beside it. */
-window.__TESTS.push(
-    ['projects_cards', async () => {
+   the Properties window it opens beside it. The body is exported instead of
+   registered on its own: the harness runs exactly ten named tests, so
+   tests/suite-desktop.js calls it at the end of its shell entry, and this
+   file is loaded before that one for the export to exist. */
+window.__PROJECTS_CHECKS = async () => {
       /* AT-DESKTOP-2 + amendement AT-PROJ-1 (2026-12-05): the hero accordion
          and quicklinks are gone; the nine projects stay in the open-source
          section (both languages) and in the Explorer window opened from the
@@ -140,5 +142,4 @@ window.__TESTS.push(
                           ', detail=' + detailOpen + '/' + selOk + '/' + tabOk + '/' + titleOk + '/' + btnsOk + '/' + fieldsOk +
                           ', memedl=' + detailOpen2 + '/' + noMk + '/' + ghBtn2 + '/' + stackOk +
                           ', closed=' + detailClosed + '/' + winClosed };
-    }],
-);
+};

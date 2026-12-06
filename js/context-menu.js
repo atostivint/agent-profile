@@ -323,6 +323,7 @@
   const openAbout = from => {
     if (!aboutWin) return;
     armAboutDrag();
+    syncAboutBuild();
     aboutOpener = from || document.getElementById('main-content');
     aboutWin.hidden = false;
     aboutWin.classList.remove('is-moved');
@@ -352,7 +353,11 @@
     e.preventDefault();
     closeAbout();
   });
-  if (aboutBuild && Profile.build && typeof Profile.build.then === 'function') {
+  /* js/watermark.js loads after this defer script, so Profile.build does not
+     exist yet at parse time: the stamp is synced on each open instead, when
+     the promise is published for sure. */
+  const syncAboutBuild = () => {
+    if (!aboutBuild || !window.Profile || !Profile.build || typeof Profile.build.then !== 'function') return;
     Profile.build.then(info => {
       if (!info || !Profile.isBuildHash || !Profile.isBuildHash(info.build)) return;
       aboutBuild.textContent = info.build.trim();
@@ -361,7 +366,7 @@
         aboutDate.setAttribute('title', info.date);
       }
     });
-  }
+  };
 
   const copyUrl = () => { try { navigator.clipboard.writeText(location.href).catch(() => {}); } catch (e) {} };
   const actions = {

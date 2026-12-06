@@ -79,13 +79,34 @@ window.__TESTS.push(
       const panelOverflow = !!panelCs && panelCs.overflowY === 'auto';
       const sbWidth = sbPanel ? sbPanel.offsetWidth - sbPanel.clientWidth : 0;
       const panelNoOverflowX = !!sbPanel && sbPanel.scrollWidth <= sbPanel.clientWidth + 1;
-      /* AT-SPLIT-1: the scrollbar rules live in css/scrollbars.css. */
+      /* AT-SPLIT-1 + AT-SCROLL-2: the scrollbar rules live in
+         css/scrollbars.css. Every skin covers the three scroll hosts of the
+         desktop through one :where() host list, so a themed bar can never sit
+         next to a plain one: XP Luna and XP dark at 17px with grip lines and
+         arrow buttons, KDE 3.5 at 16px in its own Plastik relief, and the
+         modern neutral bar at 12px with no arrow buttons. */
       const scrollCss = await stylesText();
-      const xpScrollCss = /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar\s*\{[^}]*width:\s*17px/.test(scrollCss) &&
-                          /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar-thumb\s*\{[^}]*repeating-linear-gradient/.test(scrollCss) &&
-                          /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar-button:single-button:vertical:decrement/.test(scrollCss);
+      const hostList = ':where\\(\\.win \\.lang, \\.proj-body, \\.proj-detail-body\\)';
+      const barRule = (theme, rest) => new RegExp(
+        (theme ? 'html\\[data-theme="' + theme + '"\\] ' : '(?:^|\\n)\\s*') + hostList + rest);
+      const skin = (theme, width, thumb, arrows) =>
+        barRule(theme, '::-webkit-scrollbar\\s*\\{[^}]*width:\\s*' + width + 'px').test(scrollCss) &&
+        barRule(theme, '::-webkit-scrollbar-track\\s*\\{[^}]*background').test(scrollCss) &&
+        barRule(theme, '::-webkit-scrollbar-thumb\\s*\\{[^}]*' + thumb).test(scrollCss) &&
+        (!arrows || (barRule(theme, '::-webkit-scrollbar-button:single-button\\s*\\{[^}]*display:\\s*block').test(scrollCss) &&
+                     barRule(theme, '::-webkit-scrollbar-button:single-button:vertical:decrement').test(scrollCss) &&
+                     barRule(theme, '::-webkit-scrollbar-button:single-button:vertical:increment').test(scrollCss)));
+      const barCss = skin('xp', 17, 'repeating-linear-gradient', true) &&
+                     skin('xp-dark', 17, 'repeating-linear-gradient', true) &&
+                     skin('kde3', 16, 'linear-gradient', true) &&
+                     skin('', 12, 'var\\(--line\\)', false) &&
+                     !barRule('', '::-webkit-scrollbar-button').test(scrollCss) &&
+                     [/html\[data-theme="xp"\] [^\n]*scrollbar-color: #0a5ad4 #f1efe2/,
+                      /html\[data-theme="xp-dark"\] [^\n]*scrollbar-color: #33547d #26262b/,
+                      /html\[data-theme="kde3"\] [^\n]*scrollbar-color: #c9c9c9 #e2e2e2/]
+                       .every(re => re.test(scrollCss));
       const scrollXpOk = winFills && pageStill && panelOverflow && !!sbPanel && sbWidth === 17 &&
-                         panelNoOverflowX && xpScrollCss;
+                         panelNoOverflowX && barCss;
       await setTheme('kde3');
       const sbKdeHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar')) &&
                           hidden(q('#props-panel .xp-statusbar')) && hidden(q('#proj-status .sb-grip')) &&
@@ -345,7 +366,7 @@ window.__TESTS.push(
                           ', locked=' + rzLocked + ', grew=' + rzGrew + ', floor=' + rzFloor +
                           ', clamp=' + rzClamped + ', flow=' + rzFlow + ', max=' + rzMaxKeeps +
                           ', restored=' + rzRestored + ')' +
-                          ', scrollWin=' + [scrollXpOk, sbWidth, winFills, pageStill, kdeScrollOk, xdScrollOk].join('/') +
+                          ', scrollWin=' + [scrollXpOk, barCss, sbWidth, winFills, pageStill, kdeScrollOk, xdScrollOk].join('/') +
                           ', off-xp=' + sbKdeHidden + '/' + sbXpDarkOk + ', back=' + sbBack +
                           ', minimize=' + minOk + ' (idle=' + dockIdle + ', hide=' + minMainHidden +
                           ', bar=' + oneBar + '/' + barGeom + ', restore=' + mainRestored +

@@ -114,6 +114,31 @@
     min-width:56px; text-align:right; color:var(--dim);
     font-variant-numeric:tabular-nums;
   }
+  .pie-legend.hide-shares .pie-p,
+  .pie-legend.hide-values .pie-v { display:none; }
+  .pie-legend.hide-shares .pie-item { grid-template-columns:12px minmax(0,1fr) auto; }
+  .pie-legend.hide-values .pie-item { grid-template-columns:12px minmax(0,1fr) auto; }
+  .pie-legend.hide-values.hide-shares .pie-item { grid-template-columns:12px minmax(0,1fr); }
+  /* AT-PROPS-DISK-1: the drive header of the properties sheet. One 32px
+     drive glyph, then the two identity lines the XP dialog prints under the
+     name, then a single hairline under the block. */
+  .disk { display:flex; align-items:flex-start; gap:10px; margin:0 0 12px; }
+  .disk-ico { flex:0 0 auto; width:32px; height:32px; image-rendering:pixelated; }
+  .disk-id { min-width:0; }
+  .disk-name { margin:0 0 2px; font-size:13px; font-weight:600; color:var(--ink); overflow-wrap:anywhere; }
+  .disk-line { margin:0; font-size:12.5px; line-height:1.45; color:var(--dim); }
+  /* XP checkboxes under the pie, one group box per dialog. */
+  .props-checks {
+    display:flex; flex-wrap:wrap; gap:6px 18px; margin:0 0 16px;
+    padding:10px 12px; background:var(--card); border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .props-checks .group-title { flex:1 1 100%; margin:0 0 2px; }
+  .xp-check {
+    display:inline-flex; align-items:center; gap:7px; min-height:24px;
+    font-size:13px; color:var(--ink); cursor:pointer;
+  }
+  .xp-check input { width:14px; height:14px; margin:0; accent-color:var(--accent); }
   .chart-card { padding:10px 12px 8px; }
   .chart-row {
     display:grid; grid-template-columns:minmax(0,138px) minmax(0,1fr) 58px;
@@ -260,6 +285,41 @@
   html[data-theme="xp"] .pie-item { padding:1px 0; font:400 12px Tahoma, Verdana, sans-serif; }
   html[data-theme="xp"] .pie-chip { border-color:#0a246a; }
   html[data-theme="xp"] .pie-p { color:#465770; }
+  /* AT-PROPS-DISK-1: the XP Local Disk (C:) Properties layout. Drive glyph and
+     identity lines at the top, the pie in its 3D XP cut, key and value rows
+     separated by one hairline, XP checkboxes at the foot of the tab, and the
+     three standard buttons of the dialog. Measured on the XP dialog: Tahoma
+     12px, ink #1b1b1b, label #465770, hairlines #d6d2c2, field wells
+     #ffffff inside a #7f9db9 border. */
+  html[data-theme="xp"] .disk {
+    gap:12px; margin:0 0 10px; padding:0 0 10px; border-bottom:1px solid #d6d2c2;
+  }
+  html[data-theme="xp"] .disk-name { margin:0 0 3px; font:700 12.5px Tahoma, Verdana, sans-serif; color:#0a246a; }
+  html[data-theme="xp"] .disk-line { font:400 12px/1.45 Tahoma, Verdana, sans-serif; color:#465770; }
+  html[data-theme="xp"] .props-checks {
+    gap:2px 20px; margin:0 0 12px; padding:8px 10px; border-radius:0;
+    background:#fbfaf6; border:1px solid #d6d2c2;
+  }
+  html[data-theme="xp"] .props-checks .group-title { margin:0 0 3px; }
+  html[data-theme="xp"] .xp-check { min-height:22px; font:400 12px Tahoma, Verdana, sans-serif; color:#1b1b1b; }
+  html[data-theme="xp"] .xp-check input {
+    appearance:none; -webkit-appearance:none; position:relative; flex:0 0 13px;
+    width:13px; height:13px; margin:0; border:1px solid #7f9db9; border-radius:0;
+    background:#ffffff; box-shadow:inset 1px 1px 2px rgba(16,24,40,.18); cursor:pointer;
+  }
+  html[data-theme="xp"] .xp-check input:checked::after {
+    content:""; position:absolute; left:3px; top:0; width:5px; height:9px;
+    border:solid #0a246a; border-width:0 2px 2px 0; transform:rotate(40deg);
+  }
+  html[data-theme="xp"] .xp-check input:focus-visible { outline:1px dotted #0a246a; outline-offset:1px; }
+  /* One hairline between the key and value rows, and no gap where the dialog
+     groups two blocks: the field well of the XP sheet. */
+  html[data-theme="xp"] .card.disk-card > .row:first-child { border-top:1px solid #d6d2c2; }
+  html[data-theme="xp"] .tabs [role="tab"] { box-shadow:inset 1px 1px 0 #ffffff; }
+  html[data-theme="xp"] .tabs [role="tab"][aria-selected="true"] {
+    box-shadow:inset 1px 1px 0 #ffffff, 0 1px 0 #ffffff;
+  }
+  html[data-theme="xp"] .tabs [role="tab"]:focus-visible { outline:1px dotted #0a246a; outline-offset:-3px; }
   html[data-theme="xp"] .chart-card { padding:7px 8px 6px; }
   html[data-theme="xp"] .chart-row { margin:0 0 3px; }
   html[data-theme="xp"] .chart-k,
@@ -429,6 +489,29 @@
   html[data-theme="xp-dark"] .pie-item { padding:1px 0; font:400 12px Tahoma, Verdana, sans-serif; }
   html[data-theme="xp-dark"] .pie-chip { border-color:#6a6a76; }
   html[data-theme="xp-dark"] .pie-p { color:#b4b4bd; }
+  /* AT-PROPS-DISK-1, XP dark: the same sheet on the Royale Noir surfaces. */
+  html[data-theme="xp-dark"] .disk {
+    gap:12px; margin:0 0 10px; padding:0 0 10px; border-bottom:1px solid #3a3a44;
+  }
+  html[data-theme="xp-dark"] .disk-name { margin:0 0 3px; font:700 12.5px Tahoma, Verdana, sans-serif; color:#ffffff; }
+  html[data-theme="xp-dark"] .disk-line { font:400 12px/1.45 Tahoma, Verdana, sans-serif; color:#b4b4bd; }
+  html[data-theme="xp-dark"] .props-checks {
+    gap:4px 20px; margin:0 0 12px; padding:8px 10px; border-radius:0;
+    background:#26262b; border:1px solid #45454d;
+  }
+  html[data-theme="xp-dark"] .props-checks .group-title { margin:0 0 3px; }
+  html[data-theme="xp-dark"] .xp-check { min-height:22px; font:400 12px Tahoma, Verdana, sans-serif; color:#e6e6e6; }
+  html[data-theme="xp-dark"] .xp-check input {
+    appearance:none; -webkit-appearance:none; position:relative; flex:0 0 13px;
+    width:13px; height:13px; margin:0; border:1px solid #6a6a76; border-radius:0;
+    background:#16161a; box-shadow:inset 1px 1px 2px rgba(0,0,0,.7); cursor:pointer;
+  }
+  html[data-theme="xp-dark"] .xp-check input:checked::after {
+    content:""; position:absolute; left:3px; top:0; width:5px; height:9px;
+    border:solid #8ab4f8; border-width:0 2px 2px 0; transform:rotate(40deg);
+  }
+  html[data-theme="xp-dark"] .xp-check input:focus-visible { outline:1px dotted #ffffff; outline-offset:1px; }
+  html[data-theme="xp-dark"] .card.disk-card > .row:first-child { border-top:1px solid #3a3a44; }
   html[data-theme="xp-dark"] .chart-card { padding:7px 8px 6px; }
   html[data-theme="xp-dark"] .chart-row { margin:0 0 3px; }
   html[data-theme="xp-dark"] .chart-k,
@@ -536,6 +619,42 @@
   html[data-theme="kde3"] .chart-v,
   html[data-theme="kde3"] .pie-p { color:#4a463f; }
   html[data-theme="kde3"] .pie-chip { border-color:#5a564e; }
+  /* AT-PROPS-DISK-1, KDE 3.5: the same sheet in the Plastik dialog, plus the
+     three buttons at its foot, which this theme used to drop entirely. */
+  html[data-theme="kde3"] .disk {
+    gap:12px; margin:0 0 10px; padding:0 0 10px; border-bottom:1px solid #c4c4c4;
+  }
+  html[data-theme="kde3"] .disk-name { margin:0 0 3px; font:700 12.5px Verdana, Tahoma, sans-serif; color:#000000; }
+  html[data-theme="kde3"] .disk-line { font:400 12px/1.45 Verdana, Tahoma, sans-serif; color:#4a463f; }
+  html[data-theme="kde3"] .props-checks {
+    gap:4px 20px; margin:0 0 12px; padding:8px 10px; border-radius:0;
+    background:#f4f4f4; border:1px solid #8f8a82;
+  }
+  html[data-theme="kde3"] .props-checks .group-title { margin:0 0 3px; }
+  html[data-theme="kde3"] .xp-check { min-height:22px; font:400 12px Verdana, Tahoma, sans-serif; color:#000000; }
+  html[data-theme="kde3"] .xp-check input { accent-color:#21449c; }
+  html[data-theme="kde3"] .actions {
+    display:flex; justify-content:flex-end; gap:6px; flex:0 0 auto;
+    padding:8px 10px 10px; background:#e2e2e2; border-top:1px solid #7a7a7a;
+  }
+  html[data-theme="kde3"] .actions button {
+    min-width:75px; min-height:24px; padding:2px 10px; cursor:pointer;
+    border:1px solid #a8a8a8; border-radius:2px; color:#000000;
+    background:linear-gradient(180deg, #fdfdfd 0%, #f0f0f0 48%, #dedede 100%);
+    font:400 12px Verdana, Tahoma, sans-serif; box-shadow:inset 0 1px 0 #ffffff;
+  }
+  html[data-theme="kde3"] .actions button:hover {
+    border-color:#7f9fce;
+    background:linear-gradient(180deg, #ffffff 0%, #f6f6f6 48%, #e6e6e6 100%);
+  }
+  html[data-theme="kde3"] .actions button:active {
+    background:linear-gradient(180deg, #d8d8d8 0%, #ececec 100%);
+    box-shadow:inset 0 2px 3px rgba(0,0,0,.18);
+  }
+  html[data-theme="kde3"] .actions button[aria-disabled="true"] {
+    color:#8a8a8a; border-color:#c4c4c4; cursor:default;
+    background:linear-gradient(180deg, #f4f4f4 0%, #e2e2e2 100%); box-shadow:none;
+  }
   html[data-theme="kde3"] code {
     background:#efede9; border:1px solid #a8a29a; border-radius:0; padding:0 2px;
     font-family:"Courier New", monospace;
@@ -621,7 +740,15 @@
       <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
         <h2 class="group-title" data-en="Overview" data-fr="Vue d'ensemble">Vue d'ensemble</h2>
         <p class="lead" data-en="Everything below is drawn from the figures already published in this snapshot: no new number, no estimate. The pie splits the token volume, the bars compare one series at a time." data-fr="Tout ce qui suit est tracé à partir des chiffres déjà publiés dans cet instantané: aucun chiffre nouveau, aucune estimation. Le camembert découpe le volume de tokens, les barres comparent une série à la fois.">Tout ce qui suit est tracé à partir des chiffres déjà publiés dans cet instantané: aucun chiffre nouveau, aucune estimation. Le camembert découpe le volume de tokens, les barres comparent une série à la fois.</p>
-        <div class="card">
+        <div class="disk">
+          <img class="disk-ico" src="img/xp/xp-network-drive.png" alt="" width="32" height="32" />
+          <div class="disk-id">
+            <p class="disk-name" data-en="Session (opencode.db)" data-fr="Session (opencode.db)">Session (opencode.db)</p>
+            <p class="disk-line"><span data-en="Type" data-fr="Type">Type</span>: <span data-en="session store, SQLite" data-fr="base de sessions, SQLite">base de sessions, SQLite</span></p>
+            <p class="disk-line"><span data-en="Source" data-fr="Source">Source</span>: opencode.db</p>
+          </div>
+        </div>
+        <div class="card disk-card">
           <div class="row"><span class="k" data-en="Period covered" data-fr="Période couverte">Période couverte</span><span class="v" data-en="2026-11-16 to 2026-12-03" data-fr="du 2026-11-16 au 2026-12-03">du 2026-11-16 au 2026-12-03</span></div>
           <div class="row"><span class="k" data-en="Data cut off" data-fr="Données arrêtées au">Données arrêtées au</span><span class="v">2026-12-04</span></div>
           <div class="row"><span class="k" data-en="Sessions" data-fr="Sessions">Sessions</span><span class="v big">126</span></div>
@@ -631,26 +758,45 @@
         <h2 class="group-title" data-en="Token composition" data-fr="Composition des tokens">Composition des tokens</h2>
         <div class="card pie-card">
           <div class="pie">
-            <svg class="pie-svg" viewBox="0 0 120 120" width="132" height="132" role="img" aria-labelledby="pie-tokens-title">
+            <svg class="pie-svg pie-svg-3d" viewBox="0 0 132 132" width="146" height="146" role="img" aria-labelledby="pie-tokens-title">
               <title id="pie-tokens-title" data-en="Token composition of the snapshot: cache read 1 136 431 086, input 45 741 469, output 1 823 905, reasoning 1 747 773, cache write 261 029" data-fr="Composition des tokens de l'instantané: cache lecture 1 136 431 086, entrée 45 741 469, sortie 1 823 905, raisonnement 1 747 773, écriture 261 029">Composition des tokens de l'instantané: cache lecture 1 136 431 086, entrée 45 741 469, sortie 1 823 905, raisonnement 1 747 773, écriture 261 029</title>
-              <path d="M60.00 8.00 A52.00 52.00 0 1 1 46.50 9.78 L53.25 34.89 A26.00 26.00 0 1 0 60.00 34.00 Z" fill="#0054e3" stroke="#ffffff" stroke-width="0.6"><title data-en="Cache, read: 1 136 431 086 tokens, 95.82% of the published tokens" data-fr="Cache, lecture: 1 136 431 086 tokens, 95,82 % des tokens publiés">Cache, lecture: 1 136 431 086 tokens, 95,82 % des tokens publiés</title></path>
-              <path d="M46.50 9.78 A52.00 52.00 0 0 1 58.94 8.01 L59.47 34.01 A26.00 26.00 0 0 0 53.25 34.89 Z" fill="#d9402b" stroke="#ffffff" stroke-width="0.6"><title data-en="Input tokens: 45 741 469, 3.86% of the published tokens" data-fr="Tokens en entrée: 45 741 469, 3,86 % des tokens publiés">Tokens en entrée: 45 741 469, 3,86 % des tokens publiés</title></path>
-              <path d="M58.94 8.01 A52.00 52.00 0 0 1 59.45 8.00 L59.72 34.00 A26.00 26.00 0 0 0 59.47 34.01 Z" fill="#2f9e41" stroke="#ffffff" stroke-width="0.6"><title data-en="Output tokens: 1 823 905, 0.15% of the published tokens" data-fr="Tokens en sortie: 1 823 905, 0,15 % des tokens publiés">Tokens en sortie: 1 823 905, 0,15 % des tokens publiés</title></path>
-              <path d="M59.45 8.00 A52.00 52.00 0 0 1 59.93 8.00 L59.96 34.00 A26.00 26.00 0 0 0 59.72 34.00 Z" fill="#e5a400" stroke="#ffffff" stroke-width="0.6"><title data-en="Reasoning tokens: 1 747 773, 0.15% of the published tokens" data-fr="Tokens de raisonnement: 1 747 773, 0,15 % des tokens publiés">Tokens de raisonnement: 1 747 773, 0,15 % des tokens publiés</title></path>
-              <path d="M59.93 8.00 A52.00 52.00 0 0 1 60.00 8.00 L60.00 34.00 A26.00 26.00 0 0 0 59.96 34.00 Z" fill="#8a2fbe" stroke="#ffffff" stroke-width="0.6"><title data-en="Cache, write: 261 029, 0.02% of the published tokens" data-fr="Cache, écriture: 261 029, 0,02 % des tokens publiés">Cache, écriture: 261 029, 0,02 % des tokens publiés</title></path>
-              <circle cx="60" cy="60" r="52" fill="none" stroke="#0a246a" stroke-width="1"></circle>
-              <circle cx="60" cy="60" r="26" fill="none" stroke="#0a246a" stroke-width="1"></circle>
+              <!-- AT-PROPS-DISK-1: the XP 3D pie. The lower copy is the
+                   extruded wall of the disc, the upper one its face; both
+                   carry the five published slices, so no angle and no share
+                   is invented, and the blue and magenta pair is the one the
+                   drive dialog uses. -->
+              <g class="pie-side" transform="translate(0,11)" aria-hidden="true">
+                <path d="M66.00 60.00 L66.00 25.00 A52 35 0 1 1 52.50 26.20 Z" fill="#06206b"></path>
+                <path d="M66.00 60.00 L52.50 26.20 A52 35 0 0 1 64.95 25.01 Z" fill="#6a006a"></path>
+                <path d="M66.00 60.00 L64.95 25.01 A52 35 0 0 1 65.44 25.00 Z" fill="#075451"></path>
+                <path d="M66.00 60.00 L65.44 25.00 A52 35 0 0 1 65.93 25.00 Z" fill="#5a4100"></path>
+                <path d="M66.00 60.00 L65.93 25.00 A52 35 0 0 1 66.00 25.00 Z" fill="#38215a"></path>
+              </g>
+              <g class="pie-top">
+                <path d="M66.00 60.00 L66.00 25.00 A52 35 0 1 1 52.50 26.20 Z" fill="#0a3fd0" stroke="#ffffff" stroke-width="0.9"><title data-en="Cache, read: 1 136 431 086 tokens, 95,82 % of the published tokens" data-fr="Cache, lecture: 1 136 431 086 tokens, 95,82 % des tokens publiés">Cache, lecture: 1 136 431 086 tokens, 95,82 % des tokens publiés</title></path>
+                <path d="M66.00 60.00 L52.50 26.20 A52 35 0 0 1 64.95 25.01 Z" fill="#c400c4" stroke="#ffffff" stroke-width="0.9"><title data-en="Input tokens: 45 741 469, 3,86 % of the published tokens" data-fr="Tokens en entrée: 45 741 469, 3,86 % des tokens publiés">Tokens en entrée: 45 741 469, 3,86 % des tokens publiés</title></path>
+                <path d="M66.00 60.00 L64.95 25.01 A52 35 0 0 1 65.44 25.00 Z" fill="#0f8f8c" stroke="#ffffff" stroke-width="0.9"><title data-en="Output tokens: 1 823 905, 0,15 % of the published tokens" data-fr="Tokens en sortie: 1 823 905, 0,15 % des tokens publiés">Tokens en sortie: 1 823 905, 0,15 % des tokens publiés</title></path>
+                <path d="M66.00 60.00 L65.44 25.00 A52 35 0 0 1 65.93 25.00 Z" fill="#a87900" stroke="#ffffff" stroke-width="0.9"><title data-en="Reasoning tokens: 1 747 773, 0,15 % of the published tokens" data-fr="Tokens de raisonnement: 1 747 773, 0,15 % des tokens publiés">Tokens de raisonnement: 1 747 773, 0,15 % des tokens publiés</title></path>
+                <path d="M66.00 60.00 L65.93 25.00 A52 35 0 0 1 66.00 25.00 Z" fill="#6a3fa0" stroke="#ffffff" stroke-width="0.9"><title data-en="Cache, write: 261 029, 0,02 % of the published tokens" data-fr="Cache, écriture: 261 029, 0,02 % des tokens publiés">Cache, écriture: 261 029, 0,02 % des tokens publiés</title></path>
+              </g>
+              <ellipse cx="66" cy="60" rx="52" ry="35" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2"></ellipse>
             </svg>
             <ul class="pie-legend">
-              <li class="pie-item"><span class="pie-chip" style="background:#0054e3" aria-hidden="true"></span><span class="pie-k" data-en="Cache, read" data-fr="Cache, lecture">Cache, lecture</span><span class="pie-v">1 136 431 086</span><span class="pie-p">95,82 %</span></li>
-              <li class="pie-item"><span class="pie-chip" style="background:#d9402b" aria-hidden="true"></span><span class="pie-k" data-en="Input tokens" data-fr="Tokens en entrée">Tokens en entrée</span><span class="pie-v">45 741 469</span><span class="pie-p">3,86 %</span></li>
-              <li class="pie-item"><span class="pie-chip" style="background:#2f9e41" aria-hidden="true"></span><span class="pie-k" data-en="Output tokens" data-fr="Tokens en sortie">Tokens en sortie</span><span class="pie-v">1 823 905</span><span class="pie-p">0,15 %</span></li>
-              <li class="pie-item"><span class="pie-chip" style="background:#e5a400" aria-hidden="true"></span><span class="pie-k" data-en="Reasoning tokens" data-fr="Tokens de raisonnement">Tokens de raisonnement</span><span class="pie-v">1 747 773</span><span class="pie-p">0,15 %</span></li>
-              <li class="pie-item"><span class="pie-chip" style="background:#8a2fbe" aria-hidden="true"></span><span class="pie-k" data-en="Cache, write" data-fr="Cache, écriture">Cache, écriture</span><span class="pie-v">261 029</span><span class="pie-p">0,02 %</span></li>
+              <li class="pie-item"><span class="pie-chip" style="background:#0a3fd0" aria-hidden="true"></span><span class="pie-k" data-en="Cache, read" data-fr="Cache, lecture">Cache, lecture</span><span class="pie-v">1 136 431 086</span><span class="pie-p">95,82 %</span></li>
+              <li class="pie-item"><span class="pie-chip" style="background:#c400c4" aria-hidden="true"></span><span class="pie-k" data-en="Input tokens" data-fr="Tokens en entrée">Tokens en entrée</span><span class="pie-v">45 741 469</span><span class="pie-p">3,86 %</span></li>
+              <li class="pie-item"><span class="pie-chip" style="background:#0f8f8c" aria-hidden="true"></span><span class="pie-k" data-en="Output tokens" data-fr="Tokens en sortie">Tokens en sortie</span><span class="pie-v">1 823 905</span><span class="pie-p">0,15 %</span></li>
+              <li class="pie-item"><span class="pie-chip" style="background:#a87900" aria-hidden="true"></span><span class="pie-k" data-en="Reasoning tokens" data-fr="Tokens de raisonnement">Tokens de raisonnement</span><span class="pie-v">1 747 773</span><span class="pie-p">0,15 %</span></li>
+              <li class="pie-item"><span class="pie-chip" style="background:#6a3fa0" aria-hidden="true"></span><span class="pie-k" data-en="Cache, write" data-fr="Cache, écriture">Cache, écriture</span><span class="pie-v">261 029</span><span class="pie-p">0,02 %</span></li>
             </ul>
           </div>
         </div>
         <p class="note" data-en="Shares are each published value against the sum of the five, and the three smallest are thinner than a pixel: read them in the legend. Cache read is the story." data-fr="Les parts rapportent chaque valeur publiée à la somme des cinq, et les trois plus petites sont plus fines qu'un pixel: elles se lisent dans la légende. La lecture du cache est l'histoire.">Les parts rapportent chaque valeur publiée à la somme des cinq, et les trois plus petites sont plus fines qu'un pixel: elles se lisent dans la légende. La lecture du cache est l'histoire.</p>
+
+        <div class="props-checks" role="group" aria-labelledby="checks-title">
+          <h2 class="group-title" id="checks-title" data-en="Display" data-fr="Affichage">Affichage</h2>
+          <label class="xp-check"><input type="checkbox" id="chk-shares" checked /> <span data-en="Show the shares" data-fr="Afficher les parts">Afficher les parts</span></label>
+          <label class="xp-check"><input type="checkbox" id="chk-values" checked /> <span data-en="Show the token counts" data-fr="Afficher les nombres de tokens">Afficher les nombres de tokens</span></label>
+        </div>
 
         <h2 class="group-title" data-en="Sessions per model" data-fr="Sessions par modèle">Sessions par modèle</h2>
         <div class="card chart-card">
@@ -960,6 +1106,21 @@
   if (ok) ok.addEventListener('click', requestClose);
   if (cancel) cancel.addEventListener('click', requestClose);
   if (apply) apply.setAttribute('aria-disabled', 'true');
+
+  /* AT-PROPS-DISK-1: the two XP checkboxes of the Overview tab drive the two
+     optional columns of the legend. Both open checked, so the default reading
+     of the sheet is exactly the snapshot. */
+  var legend = document.querySelector('.pie-legend');
+  var chkShares = document.getElementById('chk-shares');
+  var chkValues = document.getElementById('chk-values');
+  function syncLegend() {
+    if (!legend) return;
+    legend.classList.toggle('hide-shares', !!chkShares && !chkShares.checked);
+    legend.classList.toggle('hide-values', !!chkValues && !chkValues.checked);
+  }
+  if (chkShares) chkShares.addEventListener('change', syncLegend);
+  if (chkValues) chkValues.addEventListener('change', syncLegend);
+  syncLegend();
 
   window.addEventListener('message', function (event) {
     /* Same origin and the exact parent frame: a sibling frame must not drive this one. */

@@ -310,15 +310,9 @@
     background-attachment: fixed;
   }
   html[data-theme="xp"] .win { border: 3px solid #0054e3; border-radius: 8px 8px 0 0; box-shadow: 0 10px 28px rgba(10,36,106,.26); }
-  html[data-theme="xp"] .bar {
-    background: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #06f 88%, #003dd9 100%);
-    border-bottom: 1px solid #0a246a; border-radius: 5px 5px 0 0; padding: 3px 6px; gap: 6px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
-  }
   html[data-theme="xp"] .bar .dot, html[data-theme="xp"] .bar .title-default { display: none; }
   .bar .title-xp { display: none; }
   html[data-theme="xp"] .bar .title-xp { display: inline; }
-  html[data-theme="xp"] .bar .title { margin-left: 2px; color: #ffffff; font: 700 12px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a; }
   html[data-theme="xp"] h1::before, html[data-theme="xp"] h2::before { content: none; }
   html[data-theme="xp"] h3::before { content: none; }
   html[data-theme="xp"] .quicklinks a,
@@ -969,10 +963,12 @@
     background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
     overflow: hidden; box-shadow: var(--shadow);
   }
-  .bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: var(--chrome); border-bottom: 1px solid var(--line); }
+  /* AT-WINCHROME-1: the title bar itself is painted by the shared window
+     decorator at the end of this sheet, which owns the padding, the surface
+     and the typography for every window. What stays here are the three
+     decorative dots of the non-XP bar. */
   .dot { width: 11px; height: 11px; border-radius: 50%; }
   .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
-  .bar .title { margin-left: 10px; color: var(--dim); font-size: 12px; letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .win .body { padding: 30px 34px 34px; counter-reset: work; }
   .win .body > :first-child { margin-top: 0; }
 
@@ -2204,6 +2200,257 @@
   .minos-assistant .ma-tail::before { border-width: 9px 8px 0 8px; border-top-color: #000000; }
   .minos-assistant .ma-tail::after { left: 1px; border-width: 8px 7px 0 7px; border-top-color: #FFFFE1; }
   html[data-theme="xp"] .minos-assistant:not([hidden]) { display: block; }
+
+  /* ---- AT-WINCHROME-1: one window decorator for every window -----------
+     The document window (.win), the System Properties dialog (#props-panel),
+     the Projects folder (#proj-win) and its Properties sheet (#proj-detail)
+     are five instances of a single window. The frame, the title bar and the
+     caption buttons are therefore declared once, here, at the end of the
+     sheet: each theme only names the tokens below, so the three windows
+     cannot drift apart again and the caption buttons keep one size, one
+     shape and one glyph rule wherever they appear. Nothing here positions a
+     window: geometry, stacking and drag behaviour stay with each window. */
+  :root {
+    --wdg-frame-w: 1px;
+    --wdg-frame-c: var(--line);
+    --wdg-frame-x: var(--wdg-frame-w);
+    --wdg-frame-xc: var(--wdg-frame-c);
+    --wdg-radius: 6px;
+    --wdg-shadow: var(--shadow);
+    --wdg-bar-h: 26px;
+    --wdg-bar-bg: var(--chrome);
+    --wdg-bar-rule: var(--line);
+    --wdg-bar-fg: var(--head);
+    --wdg-bar-pad: 6px 6px 6px 12px;
+    --wdg-bar-radius: 5px 5px 0 0;
+    --wdg-bar-font: 600 12.5px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --wdg-bar-glow: none;
+    --wdg-bar-inset: none;
+    --wdg-cap: 21px;
+    --wdg-cap-bg: var(--tint);
+    --wdg-cap-line: var(--line);
+    --wdg-cap-fg: var(--ink);
+    --wdg-cap-radius: 3px;
+    --wdg-cap-inset: none;
+    --wdg-cap-lift: 1.06;
+    --wdg-cap-line-hover: var(--accent);
+    --wdg-close-bg: #c0392b;
+    --wdg-close-line: #ffffff;
+    --wdg-lock-hole: var(--chrome);
+  }
+  /* XP Luna: the measured bar of the scheme, 21px caption buttons with the
+     blue radial face, the red face for close, a 3px blue frame. */
+  html[data-theme="xp"] {
+    --wdg-frame-w: 3px; --wdg-frame-c: #0054e3;
+    --wdg-radius: 8px 8px 0 0;
+    --wdg-shadow: 0 12px 30px rgba(10,36,106,.34);
+    --wdg-bar-h: 26px;
+    --wdg-bar-bg: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #06f 88%, #003dd9 100%);
+    --wdg-bar-rule: #0a246a; --wdg-bar-fg: #ffffff;
+    --wdg-bar-pad: 2px 2px 2px 8px; --wdg-bar-radius: 5px 5px 0 0;
+    --wdg-bar-font: 700 12px/1.3 Tahoma, Verdana, sans-serif;
+    --wdg-bar-glow: 1px 1px 1px #0a246a;
+    --wdg-bar-inset: inset 0 1px 0 rgba(255,255,255,.45);
+    --wdg-cap: 21px; --wdg-cap-radius: 3px; --wdg-cap-line: #ffffff;
+    --wdg-cap-bg: radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
+    --wdg-cap-fg: #ffffff;
+    --wdg-cap-inset: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 1px rgba(0,0,0,.35);
+    --wdg-cap-lift: 1.12; --wdg-cap-line-hover: #ffffff;
+    --wdg-close-bg: radial-gradient(circle at 30% 25%, #ff9d8c 0%, #d9402b 60%, #a8200f 100%);
+    --wdg-close-line: #ffffff;
+    --wdg-lock-hole: #0a246a;
+  }
+  /* XP dark (Royale Noir): black bar from #000000 to #434343, grey face for
+     the caption buttons, the Royale red for close. */
+  html[data-theme="xp-dark"] {
+    --wdg-frame-w: 3px; --wdg-frame-c: #2c2c30;
+    --wdg-radius: 8px 8px 0 0;
+    --wdg-shadow: 0 12px 30px rgba(0,0,0,.75);
+    --wdg-bar-h: 26px;
+    --wdg-bar-bg: linear-gradient(180deg, #000000 0%, #2c2c30 45%, #434343 88%, #2c2c30 100%);
+    --wdg-bar-rule: #000000; --wdg-bar-fg: #ffffff;
+    --wdg-bar-pad: 2px 2px 2px 8px; --wdg-bar-radius: 5px 5px 0 0;
+    --wdg-bar-font: 700 12px/1.3 Tahoma, Verdana, sans-serif;
+    --wdg-bar-glow: 1px 1px 1px #000000;
+    --wdg-bar-inset: inset 0 1px 0 rgba(255,255,255,.14);
+    --wdg-cap: 21px; --wdg-cap-radius: 3px; --wdg-cap-line: #8a8a96;
+    --wdg-cap-bg: radial-gradient(circle at 30% 25%, #6e6e7a 0%, #3a3a44 60%, #1b1b20 100%);
+    --wdg-cap-fg: #ffffff;
+    --wdg-cap-inset: inset 0 1px 0 rgba(255,255,255,.35), 0 1px 1px rgba(0,0,0,.7);
+    --wdg-cap-lift: 1.15; --wdg-cap-line-hover: #ffffff;
+    --wdg-close-bg: radial-gradient(circle at 30% 25%, #b5584a 0%, #8a2b1c 60%, #4a1208 100%);
+    --wdg-close-line: #c89a92;
+    --wdg-lock-hole: #232329;
+  }
+  /* Mandriva KDE 3.5 (Plastik): blue title bar, 1px dark frame with the blue
+     side edges, round 18px buttons, the same circle for close. */
+  html[data-theme="kde3"] {
+    --wdg-frame-w: 1px; --wdg-frame-c: #3c3c3c;
+    --wdg-frame-x: 3px; --wdg-frame-xc: #5ba2cc;
+    --wdg-radius: 8px 8px 0 0;
+    --wdg-shadow: 0 8px 24px rgba(0,0,0,.34);
+    --wdg-bar-h: 26px;
+    --wdg-bar-bg: linear-gradient(180deg, #67afd2 0%, #63abd0 30%, #5fa6ce 100%);
+    --wdg-bar-rule: #3c3c3c; --wdg-bar-fg: #ffffff;
+    --wdg-bar-pad: 3px 4px 3px 5px; --wdg-bar-radius: 7px 7px 0 0;
+    --wdg-bar-font: 700 12px/1.4 "DejaVu Sans", Verdana, sans-serif;
+    --wdg-bar-glow: 1px 1px 0 rgba(0,0,0,.5);
+    --wdg-bar-inset: inset 0 1px 0 rgba(255,255,255,.35);
+    --wdg-cap: 18px; --wdg-cap-radius: 50%; --wdg-cap-line: #3c6a94;
+    --wdg-cap-bg: linear-gradient(180deg, #5f9fd0 0%, #4f92c4 60%, #4788bb 100%);
+    --wdg-cap-fg: #ffffff;
+    --wdg-cap-inset: inset 0 1px 0 rgba(255,255,255,.4), 0 1px 0 rgba(0,0,0,.25);
+    --wdg-cap-lift: 1.08; --wdg-cap-line-hover: #2a5c86;
+    --wdg-close-bg: linear-gradient(180deg, #5f9fd0 0%, #4f92c4 60%, #4788bb 100%);
+    --wdg-close-line: #3c6a94;
+    --wdg-lock-hole: #3c6a94;
+  }
+  html[data-theme] .win,
+  html[data-theme] .props-panel,
+  html[data-theme] .proj-win,
+  html[data-theme] .proj-detail {
+    border: var(--wdg-frame-w) solid var(--wdg-frame-c);
+    border-left: var(--wdg-frame-x) solid var(--wdg-frame-xc);
+    border-right: var(--wdg-frame-x) solid var(--wdg-frame-xc);
+    border-radius: var(--wdg-radius);
+    box-shadow: var(--wdg-shadow);
+  }
+  html[data-theme] .bar,
+  html[data-theme] .props-bar,
+  html[data-theme] .proj-bar {
+    display: flex; align-items: center; gap: 6px;
+    min-height: var(--wdg-bar-h); margin: 0;
+    padding: var(--wdg-bar-pad);
+    background: var(--wdg-bar-bg);
+    border: 0; border-bottom: 1px solid var(--wdg-bar-rule);
+    border-radius: var(--wdg-bar-radius);
+    box-shadow: var(--wdg-bar-inset);
+    color: var(--wdg-bar-fg);
+    font: var(--wdg-bar-font);
+    text-shadow: var(--wdg-bar-glow);
+    user-select: none; -webkit-user-select: none;
+  }
+  html[data-theme] .bar .title,
+  html[data-theme] .props-title,
+  html[data-theme] .proj-title {
+    flex: 1 1 auto; min-width: 0; margin: 0;
+    color: inherit; font: inherit; text-shadow: inherit;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html[data-theme] .xp-controls button,
+  html[data-theme] .props-btn,
+  html[data-theme] .proj-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: var(--wdg-cap); height: var(--wdg-cap);
+    min-width: var(--wdg-cap); min-height: var(--wdg-cap);
+    position: relative; padding: 0; margin: 0; cursor: pointer;
+    border: 1px solid var(--wdg-cap-line);
+    border-radius: var(--wdg-cap-radius);
+    background: var(--wdg-cap-bg);
+    box-shadow: var(--wdg-cap-inset);
+    color: var(--wdg-cap-fg);
+    font: 700 12px/1 Tahoma, Verdana, sans-serif;
+    text-shadow: none;
+  }
+  /* The face is on the button now, not on a pseudo element, and it is the
+     same face in all three windows. */
+  html[data-theme] .xp-controls button::before { content: none; }
+  html[data-theme] .xp-controls button:hover,
+  html[data-theme] .props-btn:hover,
+  html[data-theme] .proj-btn:hover {
+    border-color: var(--wdg-cap-line-hover);
+    background: var(--wdg-cap-bg);
+    filter: brightness(var(--wdg-cap-lift));
+  }
+  html[data-theme] .props-help { border-radius: var(--wdg-cap-radius); }
+  html[data-theme] .props-help span { display: block; line-height: 1; }
+  /* Close is the red face of the scheme, in every window that carries one. */
+  html[data-theme] #props-close,
+  html[data-theme] #proj-close,
+  html[data-theme] #proj-detail-close {
+    background: var(--wdg-close-bg);
+    border-color: var(--wdg-close-line);
+    color: #ffffff;
+  }
+  html[data-theme] .props-lock-ico { color: var(--wdg-cap-fg); margin-top: 2px; }
+  html[data-theme] .props-lock-ico::after { background: var(--wdg-lock-hole); }
+  /* Glyphs, drawn once for the caption buttons of every window. */
+  html[data-theme] .xp-controls .xp-max::after {
+    content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 11px; height: 9px; box-sizing: border-box;
+    border: 1.5px solid #ffffff; border-top-width: 3px;
+  }
+  html[data-theme] .xp-controls .xp-max[aria-pressed="true"]::after {
+    width: 9px; height: 8px;
+    box-shadow: 3px -3px 0 -1px #ffffff, 3px -3px 0 0 rgba(0,0,0,.45);
+  }
+  html[data-theme] .xp-controls .xp-min::after,
+  html[data-theme] .xp-min-btn::after {
+    content: ""; position: absolute; left: 50%; bottom: 25%; transform: translateX(-50%);
+    width: 9px; height: 2px; background: #ffffff;
+  }
+  /* Title bar icon slot. Every window carries at most one 16px bitmap, at the
+     same place and the same size, so the four title bars line their text up on
+     the same x. The properties sheet is the only window that had none. */
+  :root { --wdg-ico: 16px; }
+  html[data-theme] .wdg-ico,
+  html[data-theme] .bar .xp-window-icon,
+  html[data-theme] .proj-bar-ico {
+    display: inline-block; flex: 0 0 var(--wdg-ico);
+    width: var(--wdg-ico); height: var(--wdg-ico);
+    object-fit: contain; image-rendering: pixelated;
+  }
+  /* KDE 3.5 keeps its iconless decorator, exactly like the main window, whose
+     icon is XP only. */
+  html:not([data-theme="xp"]):not([data-theme="xp-dark"]) .props-bar .wdg-ico { display: none; }
+  /* Client well and status strip: the last two surfaces a window owns. Both
+     are tokens here, so the document window, the properties sheet and the
+     Explorer folder share one well colour and one status face per theme. */
+  :root {
+    --wdg-client-bg: var(--panel);
+    --wdg-status-bg: var(--chrome);
+    --wdg-status-rule: var(--line);
+    --wdg-status-fg: var(--ink);
+  }
+  html[data-theme="xp"] {
+    --wdg-client-bg: #ffffff; --wdg-status-bg: #ece9d8;
+    --wdg-status-rule: #d4d0c8; --wdg-status-fg: #1b1b1b;
+  }
+  html[data-theme="xp-dark"] {
+    --wdg-client-bg: #1f1f23; --wdg-status-bg: #2c2c30;
+    --wdg-status-rule: #000000; --wdg-status-fg: #e6e6e6;
+  }
+  html[data-theme="kde3"] {
+    --wdg-client-bg: #fefefc; --wdg-status-bg: #e2e2e2;
+    --wdg-status-rule: #7a7a7a; --wdg-status-fg: #000000;
+  }
+  html[data-theme] #props-frame,
+  html[data-theme] .proj-body,
+  html[data-theme] .proj-detail-body { background: var(--wdg-client-bg); }
+  html[data-theme] .xp-statusbar,
+  html[data-theme] .proj-status {
+    flex: 0 0 auto;
+    background: var(--wdg-status-bg);
+    border-top: 1px solid var(--wdg-status-rule);
+    color: var(--wdg-status-fg);
+  }
+  /* The caption glyphs of the properties sheet: the bare ? and X of the
+     scheme, centred on the button face instead of sitting on its baseline. */
+  html[data-theme] #props-close > span,
+  html[data-theme] #props-about > span,
+  html[data-theme] #proj-close > span,
+  html[data-theme] #proj-detail-close > span {
+    display: block; line-height: 1; transform: translateY(-1px);
+  }
+  html[data-theme] .props-btn:focus-visible,
+  html[data-theme] .proj-btn:focus-visible,
+  html[data-theme] .xp-controls button:focus-visible {
+    outline: 1px dotted var(--wdg-cap-fg); outline-offset: -3px;
+  }
+  /* Printing drops the window chrome, as it did before this block. */
+  @media print {
+    html[data-theme] .bar { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -2971,6 +3218,7 @@ handshake_agent=machine-signal
 </div>
 <div class="props-panel" id="props-panel" role="dialog" aria-label="System Properties" data-en="System Properties" data-fr="Propriétés du système" hidden>
   <div class="props-bar" id="props-drag">
+    <img class="wdg-ico" src="img/xp/xp-properties.png" alt="" width="16" height="16" />
     <span class="props-title" id="props-title" data-en="System Properties" data-fr="Propriétés du système">System Properties</span>
     <button type="button" class="props-btn" id="props-lock" role="switch" aria-checked="true" aria-label="Unlock window" title="Unlock window" data-en="Unlock window" data-fr="Déverrouiller la fenêtre"><span class="props-lock-ico" aria-hidden="true"></span></button>
     <button type="button" class="props-btn props-help" id="props-about" aria-label="Help" title="Help" data-en="Help" data-fr="Aide"><span aria-hidden="true">?</span></button>

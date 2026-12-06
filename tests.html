@@ -1364,6 +1364,43 @@
                propsFrame.contentDocument && propsFrame.contentDocument.readyState === 'complete' &&
                propsFrame.contentDocument.querySelector('h1');
       }, 2500);
+      /* AT-PROPS-DISK-1: the embedded sheet is the XP Local Disk (C:)
+         Properties layout: one drive glyph with two identity lines, the 3D
+         pie whose two faces carry the five published slices in the XP blue
+         and magenta pair, two XP checkboxes that drive the optional legend
+         columns, key and value rows on one hairline, and the three buttons of
+         the dialog. No figure is read here: the snapshot is asserted
+         elsewhere, this reads the shape of the sheet. */
+      const diskDoc = propsFrame && propsFrame.contentDocument;
+      const diskWin = propsFrame && propsFrame.contentWindow;
+      const diskEl = diskDoc && diskDoc.querySelector('#panel-overview .disk');
+      const diskIco = diskEl && diskEl.querySelector('img.disk-ico');
+      const diskLines = diskEl ? diskEl.querySelectorAll('.disk-line') : [];
+      const pie3d = diskDoc && diskDoc.querySelector('svg.pie-svg-3d');
+      const pieSide = pie3d ? pie3d.querySelectorAll('.pie-side path') : [];
+      const pieTop = pie3d ? pie3d.querySelectorAll('.pie-top path') : [];
+      const pieFills = [...pieTop].map(p => (p.getAttribute('fill') || '').toLowerCase());
+      const pie3dOk = !!pie3d && pieSide.length === 5 && pieTop.length === 5 &&
+                      pieFills[0] === '#0a3fd0' && pieFills[1] === '#c400c4';
+      const diskChecks = diskDoc ? diskDoc.querySelectorAll('.props-checks input[type="checkbox"]') : [];
+      const diskRows = diskDoc ? diskDoc.querySelectorAll('#panel-overview .card .row') : [];
+      const rowHair = diskRows.length && diskWin
+        ? diskWin.getComputedStyle(diskRows[0]).borderTopWidth : '';
+      const diskActions = diskDoc ? diskDoc.querySelectorAll('#actions button') : [];
+      let checkToggles = false;
+      if (diskChecks.length === 2 && diskDoc) {
+        const legend = diskDoc.querySelector('.pie-legend');
+        diskChecks[0].click();
+        checkToggles = !!legend && legend.classList.contains('hide-shares');
+        diskChecks[0].click();
+        checkToggles = checkToggles && !!legend && !legend.classList.contains('hide-shares');
+      }
+      const diskOk = !!diskEl && !!diskIco && diskIco.getAttribute('width') === '32' &&
+                     diskLines.length === 2 && pie3dOk &&
+                     diskChecks.length === 2 && diskChecks[0].checked && diskChecks[1].checked &&
+                     checkToggles && diskRows.length >= 4 && rowHair === '1px' &&
+                     diskActions.length === 3 &&
+                     [...diskActions].map(b => b.id).join(',') === 'btn-ok,btn-cancel,btn-apply';
       const iframeWin = propsFrame && propsFrame.contentWindow;
       const seen = [];
       if (iframeWin) iframeWin.addEventListener('message', e => {
@@ -1503,8 +1540,37 @@
         }, 1500);
         return { look: panelLook(), frameSettled };
       };
+      /* AT-WINCHROME-1: one decorator, four windows. Computed style is read on
+         the document window, the properties sheet, the Projects folder and the
+         project sheet, so the closed windows count too: in every theme the four
+         title bars, frames and caption buttons come from the same tokens. */
+      const chromeParity = () => {
+        const cs = list => list.map(e => e ? w().getComputedStyle(e) : null);
+        const same = (list, prop) => list.length > 0 &&
+          list.every(c => c && list[0] && c[prop] === list[0][prop]);
+        const bars = cs([q('.win .bar'), q('.props-bar'), q('.proj-bar'),
+                         q('#proj-detail .proj-bar')]);
+        const frames = cs([q('.win'), q('#props-panel'), q('#proj-win'), q('#proj-detail')]);
+        const caps = cs([q('.win .xp-controls button'), q('#props-close'),
+                         q('#proj-close'), q('#proj-detail-close')]);
+        return {
+          bars: ['backgroundImage', 'backgroundColor', 'color', 'paddingTop',
+                 'paddingBottom', 'paddingLeft', 'fontFamily', 'fontSize',
+                 'fontWeight', 'borderBottomWidth', 'borderBottomColor']
+            .every(p => same(bars, p)),
+          frames: ['borderTopWidth', 'borderRightWidth', 'borderBottomWidth',
+                   'borderLeftWidth', 'borderTopColor', 'borderLeftColor',
+                   'borderTopLeftRadius', 'borderTopRightRadius', 'boxShadow']
+            .every(p => same(frames, p)),
+          caps: ['width', 'height', 'borderTopWidth', 'borderTopLeftRadius',
+                 'fontSize', 'lineHeight']
+            .every(p => same(caps, p))
+        };
+      };
+      const xpChrome = chromeParity();
       const xpLook = panelLook();
       const kdePick = await pickTheme('kde3');
+      const kdeChrome = chromeParity();
       const kdeLook = kdePick.look;
       const aboutAfterThemeKde = aboutIsSelected() && tabOrientation() === 'vertical';
       const xpDarkPick = await pickTheme('xp-dark');

@@ -1,5 +1,5 @@
 (() => {
-  const context = document.modelContext;
+  const context = (typeof navigator !== 'undefined' && navigator.modelContext) || document.modelContext;
   if (!context || typeof context.registerTool !== 'function') return;
 
   const clean = value => String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
@@ -75,11 +75,30 @@
     return out;
   };
 
-  /* The nine projects, read from the Projets window cards: the page keeps one
-     card per project with the description in both languages, the stack, and
-     the links. Inventory fields the page leaves empty stay absent here, the
-     same convention projects.md uses (unknown, not no). */
-  const listProjects = () => [...document.querySelectorAll('#proj-detail .proj-card')].map(card => {
+  /* The nine projects, read from data/projects.json first so the tool stays in
+     sync with the published inventory whatever the Projets window DOM looks
+     like; the cards remain the fallback when the fetch cannot run (file://).
+     Inventory fields the page leaves empty stay absent here, the same
+     convention projects.md uses (unknown, not no). */
+  const listProjects = async () => {
+    try {
+      const res = await fetch('data/projects.json');
+      if (res.ok) {
+        const data = await res.json();
+        const items = (data && Array.isArray(data.projects) ? data.projects : []).map(p => {
+          const item = { name: clean(p.name), description: clean(p.description) };
+          if (p.language) item.stack = clean(p.language);
+          if (p.license) item.license = clean(p.license);
+          if (p.github) item.github = p.github;
+          if (p.marketplace) item.marketplace = p.marketplace;
+          if (p.maintained && !/confirm/i.test(String(p.maintained))) item.maintained = clean(p.maintained);
+          if (p.lastUpdate) item.lastUpdated = clean(p.lastUpdate);
+          return item;
+        }).filter(item => item.name);
+        if (items.length) return items;
+      }
+    } catch (e) { /* file:// or offline: fall through to the DOM cards. */ }
+    return [...document.querySelectorAll('.proj-card')].map(card => {
     const item = { name: text(card.querySelector('.proj-name')) };
     const description = card.querySelector('.proj-desc .proj-l[data-lang="en"]');
     const descriptionFr = card.querySelector('.proj-desc .proj-l[data-lang="fr"]');
@@ -101,6 +120,7 @@
     });
     return item;
   }).filter(item => item.name);
+  };
 
   /* Contact links, classified by host and scheme rather than by label, so the
      tool matches whatever the Contact section publishes. The closing

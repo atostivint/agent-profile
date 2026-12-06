@@ -48,6 +48,13 @@
   const d = () => frame.contentWindow.document;
   const q = sel => d().querySelector(sel);
   const qa = sel => [...d().querySelectorAll(sel)];
+  /* AT-SCROLL-1: above 600px the main window scrolls its visible language
+     panel, under 600px the page scrolls. */
+  const mainPanel = () => d().querySelector('.win .lang:not([hidden])');
+  const panelScroller = () => {
+    const p = mainPanel();
+    return p && p.scrollHeight - p.clientHeight > 1 ? p : null;
+  };
   const spriteLoaded = async () => {
     const el = q('#minos');
     if (!el) return false;
@@ -1718,14 +1725,22 @@
       const sbHeight = sb ? Math.round(sb.getBoundingClientRect().height) : 0;
       const sbFont = sb ? w().getComputedStyle(sb).fontFamily : '';
       const sbFace = sb ? w().getComputedStyle(sb).backgroundColor : '';
-      w().scrollTo(0, Math.round((d().documentElement.scrollHeight - w().innerHeight) / 2));
+      /* AT-SCROLL-1: the desktop window scrolls its own panel, the page
+         scrolls under 600px */
+      const sbPanel = panelScroller();
+      const scrollToPanel = y => {
+        if (sbPanel) sbPanel.scrollTop = y;
+        else w().scrollTo(0, y);
+      };
+      scrollToPanel(sbPanel ? Math.round((sbPanel.scrollHeight - sbPanel.clientHeight) / 2)
+                            : Math.round((d().documentElement.scrollHeight - w().innerHeight) / 2));
       await sleep(150);
       const midTxt = (sbPos || {}).textContent || '';
       const midPct = parseInt(midTxt, 10);
-      w().scrollTo(0, d().documentElement.scrollHeight);
+      scrollToPanel(sbPanel ? sbPanel.scrollHeight : d().documentElement.scrollHeight);
       await sleep(150);
       const endPct = parseInt((sbPos || {}).textContent || '', 10);
-      w().scrollTo(0, 0);
+      scrollToPanel(0);
       await sleep(150);
       const topTxt = (sbPos || {}).textContent || '';
       const sbScrollOk = /^\d+ %$/.test(midTxt) && midPct >= 40 && midPct <= 60 &&
@@ -1733,10 +1748,38 @@
       const sbXpOk = sbVisible && sbInfo.length > 0 && !!sbPos && sbGripOk && sbScrollOk &&
                      sbHeight >= 20 && sbHeight <= 24 && /Tahoma/.test(sbFont) &&
                      sbFace === 'rgb(236, 233, 216)';
+      /* AT-SCROLL-1: above 600px the window fills the viewport height, the
+         page itself does not scroll, and the visible language panel is the
+         scroll host: 17px XP scrollbar with grip lines and arrow buttons,
+         and no sideways overflow inside the window. */
+      const winRect = win.getBoundingClientRect();
+      const viewH = w().innerHeight;
+      const rootEl = d().documentElement;
+      const winFills = winRect.height >= viewH - 90 && winRect.top >= -1 &&
+                       winRect.bottom <= viewH + 1;
+      const pageStill = rootEl.scrollHeight - rootEl.clientHeight <= 1;
+      const panelCs = sbPanel ? w().getComputedStyle(sbPanel) : null;
+      const panelOverflow = !!panelCs && panelCs.overflowY === 'auto';
+      const sbWidth = sbPanel ? sbPanel.offsetWidth - sbPanel.clientWidth : 0;
+      const panelNoOverflowX = !!sbPanel && sbPanel.scrollWidth <= sbPanel.clientWidth + 1;
+      const scrollCss = [...d().querySelectorAll('style')].map(s => s.textContent).join('\n');
+      const xpScrollCss = /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar\s*\{[^}]*width:\s*17px/.test(scrollCss) &&
+                          /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar-thumb\s*\{[^}]*repeating-linear-gradient/.test(scrollCss) &&
+                          /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar-button:single-button:vertical:decrement/.test(scrollCss);
+      const scrollXpOk = winFills && pageStill && panelOverflow && !!sbPanel && sbWidth === 17 &&
+                         panelNoOverflowX && xpScrollCss;
       await setTheme('kde3');
       const sbKdeHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar')) &&
                           hidden(q('#props-panel .xp-statusbar')) && hidden(q('#proj-status .sb-grip')) &&
                           hidden(q('#proj-status .sb-pos'));
+      /* AT-SCROLL-1: KDE 3.5 keeps the internal scroll but with its own 16px
+         Plastik gutter, and the page still does not scroll. */
+      await sleep(140);
+      const kdePanel = panelScroller();
+      const kdeSbWidth = kdePanel ? kdePanel.offsetWidth - kdePanel.clientWidth : 0;
+      const kdePageStill = d().documentElement.scrollHeight - d().documentElement.clientHeight <= 1;
+      const kdeScrollOk = !!kdePanel && kdeSbWidth === 16 && kdePageStill &&
+                          w().getComputedStyle(kdePanel).overflowY === 'auto';
       await setTheme('xp-dark');
       /* The status bar is window chrome and XP dark keeps it, in the dark face
          of the theme (#2c2c30). The two in-page windows are closed here, so
@@ -1746,6 +1789,12 @@
       const sbXpDarkOk = visible(q('.win .xp-statusbar')) &&
                          w().getComputedStyle(q('#proj-detail .xp-statusbar')).display === 'flex' &&
                          sbXdFace === 'rgb(44, 44, 48)';
+      /* AT-SCROLL-1: XP dark keeps the same 17px geometry in its dark face. */
+      await sleep(140);
+      const xdPanel = panelScroller();
+      const xdSbWidth = xdPanel ? xdPanel.offsetWidth - xdPanel.clientWidth : 0;
+      const xdScrollOk = !!xdPanel && xdSbWidth === 17 &&
+                         d().documentElement.scrollHeight - d().documentElement.clientHeight <= 1;
       await setTheme('xp');
       const sbBack = visible(q('.win .xp-statusbar'));
       /* AT-MINIMIZE-1 + AT-MINIMIZE-2: XP-only minimize through local mini-bars
@@ -1882,12 +1931,14 @@
                     xpDarkMin && xpDarkRestore && mobileOk && mobileRestore;
       const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) &&
                  minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
-                 sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack && minOk;
+                 sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack &&
+                 scrollXpOk && kdeScrollOk && xdScrollOk && minOk;
       return { ok, detail: 'rail=' + rail.join(',') + ', centerDelta=' + center.join(',') +
                           ', minos=' + minosSizes.join(',') +
                           ', max=' + maxed + ', restore=' + restored +
                           ', statusbar=' + sbXpOk + ' (info=' + sbInfo + ', h=' + sbHeight +
                           ', grip=' + sbGripOk + ', scroll=' + midTxt + '/' + endPct + '/' + topTxt + ')' +
+                          ', scrollWin=' + [scrollXpOk, sbWidth, winFills, pageStill, kdeScrollOk, xdScrollOk].join('/') +
                           ', off-xp=' + sbKdeHidden + '/' + sbXpDarkOk + ', back=' + sbBack +
                           ', minimize=' + minOk + ' (idle=' + dockIdle + ', hide=' + minMainHidden +
                           ', bar=' + oneBar + '/' + barGeom + ', restore=' + mainRestored +
@@ -2226,8 +2277,17 @@
       const drawerClosed = await waitFor(() => hidden(railDrawer) && hidden(railBackdrop) &&
                                   railToggle.getAttribute('aria-expanded') === 'false' &&
                                   d().activeElement === railToggle, 600);
+      /* AT-SCROLL-1: under 600px the window keeps its natural height and the
+         page scrolls again, so the internal gutter is gone and the page is
+         taller than the viewport. */
+      const mobilePanel = mainPanel();
+      const mobileRoot = d().documentElement;
+      const mobileScrolls = !!mobilePanel &&
+                            w().getComputedStyle(mobilePanel).overflowY === 'visible' &&
+                            mobileRoot.scrollHeight > w().innerHeight + 20 &&
+                            mobileRoot.scrollWidth === mobileRoot.clientWidth;
       const mobileModeOk = winFull && xpToolbarSingleRow && drawerStartsClosed && drawerOpened &&
-                           drawerOnTop && drawerLinkClosed && drawerClosed;
+                           drawerOnTop && drawerLinkClosed && drawerClosed && mobileScrolls;
       const coarse = w().matchMedia('(pointer: coarse)').matches;
       const touchMenu = q('#touch-menu');
       const fallbackPresent = !!touchMenu && touchMenu.tagName === 'BUTTON' &&
@@ -2395,7 +2455,8 @@
                        ', trash=' + trashStates.join(', ') +
                        ', escape=' + escapeClosed + '/' + escapeFocus +
                        ', dismiss=' + [dismissOpen, dismissStored, dismissFlagRead, petBack, dismissHolds, dismissCleared].join('/') +
-                       ', mobile=' + [winFull, xpToolbarSingleRow, drawerStartsClosed, drawerOpened, drawerClosed].join('/') +
+                       ', mobile=' + [winFull, xpToolbarSingleRow, drawerStartsClosed, drawerOpened, drawerClosed,
+                         mobileScrolls].join('/') +
                        ', coarse=' + coarse +
                        ', touch=' + [fallbackPresent, fallbackVisibility, coarseRule, fallbackSize, pressClass,
                          pressNoSelect, shortTapNoMenu, movedNoMenu, longPressOpen, ariaOpen, pressClassCleared,

@@ -47,3 +47,11 @@ explicite) ; même traitement que les 10 icônes du staging `xp-authentic/`
 - SHA-256 recalculés après copie dans ce worktree (valeurs ci-dessus).
 - HTTP 200 pour chaque fichier served depuis la racine du dépôt
   (serveur de branche `python3 -m http.server 8766`, port dédié, 8765 reste sur main).
+
+## Ajout amendement AT-PROJ-1 (branche vibe/at-proj-1-xp, 2026-12-05)
+
+| fichier | SHA-256 | dimensions | source exacte |
+|---|---|---|---|
+| `img/xp/github-mark.png` | `74cf90ac2fe6624ab1056cacea11cf7ed4f8bef54bbb0e869638013bba45bc08` | PNG 32x32, 8 bits, RGBA (colortype 6), non entrelacé, 958 octets | GitHub Mark officiel (invertocat), servi tel quel par le CDN officiel de GitHub : <https://github.githubassets.com/favicons/favicon.png> (le SVG jumeau <https://github.githubassets.com/favicons/favicon.svg>, viewBox 32x32, confirme la marque). Téléchargé le 2026-12-05 sans redimensionnement ni retouche ; SHA-256 identique après copie dans ce worktree. |
+
+Rôle : icône bureau « Projets » (`#desk-projets`) et icône de la barre de titre de la fenêtre Explorateur `#proj-win` dans `index.html`. Aucun asset inventé ni dessiné : le fichier est l'actif officiel de github.githubassets.com, copié octet pour octet. Servi en HTTP 200 depuis la racine de ce dépôt (assertion `markOk` du test `projects_cards` dans `tests.html`, fetch direct sur `img/xp/github-mark.png`). Licence : marque GitHub servie publiquement par son CDN (charte sur <https://github.com/logos>).

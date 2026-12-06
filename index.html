@@ -574,13 +574,17 @@
   .desk-item.is-floating { position: absolute; margin: 0; z-index: 6; width: auto; max-width: 100%; }
   .desk-item.is-dragging { opacity: .85; cursor: grabbing; }
 
-  /* ---- Projets folder, opened in the page (AT-PROJ-1) --------------------
-     The desktop shortcut opens a second window instead of leaving the page:
-     nine icons, one per project published in projects.md, and a click on one
-     of them opens the small details window beside it. Both are plain windows,
-     draggable by their title bar and closable, like the Properties one. The
-     neutral shell is driven by the theme variables; XP Luna, and the two
-     other themes through those variables, follow below. */
+  /* ---- Projets folder, opened in the page (AT-PROJ-1, amendement 2026-12-05)
+     The desktop shortcut (the official GitHub Mark) opens an Explorer window
+     inside the page: nine 32px icons, one per project published in
+     projects.md, and a click on one of them opens a Properties window beside
+     it. Both are plain windows, draggable by their title bar and closable.
+     The neutral shell is driven by the theme variables; XP Luna, and the two
+     other themes through those variables, follow below. In XP the folder
+     window is a real Explorer window: Luna gradient title bar with icon and
+     red close button, 3px #0054e3 frame, white icon view, #316ac5 selection
+     and a status bar at the bottom; the details window is a Properties sheet
+     with a tab strip and bottom buttons. */
   .proj-win[hidden], .proj-detail[hidden], .proj-card[hidden] { display: none; }
   .proj-win, .proj-detail {
     position: fixed; z-index: 340;
@@ -595,8 +599,8 @@
     max-height: min(560px, calc(100vh - 24px));
   }
   .proj-detail {
-    width: min(330px, calc(100vw - 24px));
-    max-height: min(360px, calc(100vh - 24px));
+    width: min(430px, calc(100vw - 24px));
+    max-height: min(440px, calc(100vh - 24px));
   }
   .proj-win.is-moved, .proj-detail.is-moved { transform: none; }
   .proj-bar {
@@ -614,7 +618,7 @@
     font: inherit; font-size: 14px; line-height: 1; cursor: pointer;
   }
   .proj-btn:hover { border-color: var(--accent); }
-  .proj-body { padding: 10px; overflow: auto; }
+  .proj-body { flex: 1 1 auto; padding: 10px; overflow: auto; }
   .proj-grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
     gap: 2px; margin: 0; padding: 0; list-style: none;
@@ -630,12 +634,50 @@
   .proj-item:hover, .proj-item:focus-visible,
   .proj-item[aria-expanded="true"] { border-color: var(--accent); background: var(--tint); }
   .proj-item[aria-expanded="true"] .proj-lbl { font-weight: 600; }
-  .proj-foot { margin: 8px 2px 0; font-size: 11px; line-height: 1.5; color: var(--dim); }
-  .proj-detail-body { padding: 10px 12px 12px; overflow: auto; }
+  /* Explorer status bar at the bottom of the folder window */
+  .proj-status {
+    display: flex; gap: 3px; padding: 2px 3px; flex: 0 0 auto;
+    background: var(--panel); border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--dim);
+  }
+  .proj-st-cell {
+    padding: 1px 8px; border: 1px solid var(--line); border-radius: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .proj-st-cell:first-child { flex: 1 1 auto; }
+  .proj-st-cell a { color: inherit; }
+  /* Properties sheet: tab strip, fields, bottom button row */
+  .proj-tabs { display: flex; gap: 2px; padding: 8px 10px 0; flex: 0 0 auto; background: var(--panel); }
+  .proj-tab {
+    padding: 3px 14px; font-size: 11px; border: 1px solid var(--line); border-bottom: 0;
+    border-radius: 3px 3px 0 0; background: var(--tint); color: var(--dim);
+  }
+  .proj-tab.is-active { background: var(--panel); color: var(--ink); font-weight: 600; position: relative; top: 1px; }
+  .proj-detail-body { flex: 1 1 auto; padding: 10px 12px 12px; overflow: auto; }
+  .proj-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+  .proj-head img { flex: 0 0 auto; width: 32px; height: 32px; }
+  .proj-name { font-size: 13px; font-weight: 700; color: var(--head); overflow-wrap: anywhere; }
   .proj-desc { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: var(--ink); }
-  .proj-meta { margin: 0 0 6px; font-size: 11px; line-height: 1.4; color: var(--dim); }
-  .proj-k { margin-right: 4px; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; color: var(--dim); }
-  .proj-meta a { overflow-wrap: anywhere; }
+  .proj-fields {
+    margin: 0 0 12px; display: grid; grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px 10px; font-size: 11px;
+  }
+  .proj-f { display: contents; }
+  .proj-f dt { color: var(--dim); }
+  .proj-f dd { margin: 0; min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
+  .proj-f dd a { color: var(--accent); }
+  .proj-empty { color: var(--dim); font-style: italic; }
+  .proj-actions {
+    display: flex; justify-content: flex-end; gap: 6px; padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .proj-pbtn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 73px; min-height: 23px; padding: 2px 12px;
+    border: 1px solid var(--line); border-radius: 3px; background: var(--tint);
+    color: var(--ink); font: inherit; font-size: 11px; text-decoration: none; cursor: pointer;
+  }
+  .proj-pbtn:hover { border-color: var(--accent); }
   /* Each description is published in both languages; the page already sets the
      document language, so the pair switches with it. */
   .proj-l[data-lang] { display: none; }
@@ -645,23 +687,65 @@
     box-shadow: 0 12px 30px rgba(10, 36, 106, .38);
     font-family: Tahoma, Verdana, sans-serif;
   }
+  /* Same Luna gradient as .bar of the main window, measured on index.html. */
   html[data-theme="xp"] .proj-bar {
-    background: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #06f 88%, #003dd9 100%);
-    border-bottom: 1px solid #0a246a; color: #ffffff; padding: 3px 5px 3px 8px;
+    background: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #0066ff 88%, #003dd9 100%);
+    border-bottom: 1px solid #0a246a; border-radius: 5px 5px 0 0; color: #ffffff; padding: 3px 5px 3px 8px;
     font: 700 12px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
   }
+  /* Caption close button: the XP red gradient, same recipe as the caption
+     buttons of the main window (.xp-controls). */
   html[data-theme="xp"] .proj-btn {
-    color: #0a246a; border: 1px solid #7f9db9; border-radius: 3px;
-    background: linear-gradient(#ffffff 0%, #f4f3ec 45%, #e2e1d7 55%, #d4d3c7 100%);
-    box-shadow: inset 0 1px 0 #ffffff;
+    width: 21px; height: 21px; min-width: 21px; min-height: 21px; padding: 0;
+    border: 1px solid #ffffff; border-radius: 3px; color: #ffffff;
+    font-size: 13px; line-height: 1; text-shadow: none;
+    background: radial-gradient(circle at 30% 25%, #ff9d8c 0%, #d9402b 60%, #a8200f 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 1px 1px rgba(0, 0, 0, .35);
   }
   html[data-theme="xp"] .proj-btn:hover {
-    border-color: #245edb;
+    border-color: #ffffff; filter: brightness(1.12);
+    background: radial-gradient(circle at 30% 25%, #ff9d8c 0%, #d9402b 60%, #a8200f 100%);
+  }
+  html[data-theme="xp"] .proj-body { background: #ffffff; padding: 8px; }
+  html[data-theme="xp"] .proj-grid {
+    padding: 6px; border: 1px solid #7f9db9;
+    box-shadow: inset 1px 1px 3px rgba(16, 24, 40, .12);
+  }
+  html[data-theme="xp"] .proj-status { background: #ece9d8; border-top: 1px solid #d4d0c8; color: #1b1b1b; }
+  html[data-theme="xp"] .proj-st-cell {
+    border: 1px solid; border-color: #aca899 #ffffff #ffffff #aca899; border-radius: 0;
+    background: #ece9d8; box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .08);
+  }
+  html[data-theme="xp"] .proj-st-cell a { color: #0a246a; }
+  html[data-theme="xp"] .proj-tabs { background: #ece9d8; padding: 8px 10px 0; gap: 3px; }
+  html[data-theme="xp"] .proj-tab {
+    padding: 4px 14px; border: 1px solid #919b9c; border-bottom: 0; border-radius: 4px 4px 0 0;
+    background: #d4d0c8; color: #1b1b1b; font: 11px Tahoma, Verdana, sans-serif;
+    position: relative; top: 2px;
+  }
+  html[data-theme="xp"] .proj-tab.is-active {
+    background: #ffffff; color: #1b1b1b; font-weight: 700; top: 1px; padding-bottom: 5px;
+  }
+  html[data-theme="xp"] .proj-detail-body { background: #ffffff; }
+  html[data-theme="xp"] .proj-name { color: #0a246a; }
+  html[data-theme="xp"] .proj-desc { color: #1b1b1b; }
+  html[data-theme="xp"] .proj-f dt { color: #465770; }
+  html[data-theme="xp"] .proj-f dd { color: #1b1b1b; }
+  html[data-theme="xp"] .proj-f dd a { color: #0a246a; }
+  html[data-theme="xp"] .proj-empty { color: #8d8a7d; }
+  html[data-theme="xp"] .proj-actions { border-top: 1px solid #d4d0c8; }
+  /* Bottom buttons: the standard XP push button face. */
+  html[data-theme="xp"] .proj-pbtn {
+    min-width: 73px; min-height: 23px; padding: 2px 12px;
+    border: 1px solid #7f9db9; border-radius: 3px; color: #1b1b1b;
+    background: linear-gradient(#ffffff 0%, #f4f3ec 45%, #e2e1d7 55%, #d4d3c7 100%);
+    box-shadow: inset 0 1px 0 #ffffff; font: 11px Tahoma, Verdana, sans-serif; text-decoration: none;
+  }
+  html[data-theme="xp"] .proj-pbtn:hover {
+    border-color: #245edb; color: #1b1b1b;
     background: linear-gradient(#ffffff 0%, #eef4fd 45%, #dbe7f8 55%, #c4d6ef 100%);
   }
-  html[data-theme="xp"] .proj-body, html[data-theme="xp"] .proj-detail-body { background: #ffffff; }
-  html[data-theme="xp"] .proj-desc { color: #1b1b1b; }
   html[data-theme="xp"] .proj-item:hover, html[data-theme="xp"] .proj-item:focus-visible,
   html[data-theme="xp"] .proj-item[aria-expanded="true"] {
     background: #316ac5; border-color: #316ac5; color: #ffffff;
@@ -1661,7 +1745,7 @@
        localStorage (see the drag script at the end of the page). -->
   <nav class="desk" id="desk" aria-label="Desktop shortcuts" data-en="Desktop shortcuts" data-fr="Raccourcis du bureau">
     <button type="button" class="desk-item" id="desk-projets" data-desk="projets" aria-haspopup="dialog" aria-expanded="false" title="Projets" data-en="Open-source projects" data-fr="Projets open source">
-      <span class="desk-ico"><img src="img/xp/xp-open-folder.png" alt="" width="32" height="32" /></span>
+      <span class="desk-ico"><img src="img/xp/github-mark.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl" data-en="Projects" data-fr="Projets">Projets</span>
     </button>
     <button type="button" class="desk-item" id="desk-props" data-desk="props" aria-haspopup="dialog" title="Propriétés du projet" data-en="Project properties" data-fr="Propriétés du projet">
@@ -2341,14 +2425,18 @@ handshake_agent=machine-signal
   <iframe id="props-frame" data-src="stats.html" title="System Properties" data-en="System Properties" data-fr="Propriétés du système"></iframe>
 </div>
 
-<!-- Projets folder, opened inside the page by the desktop shortcut. The nine
-     icons are the nine projects published in projects.md, same order, same
-     links; clicking one opens the small window below with its description and
-     the links projects.md publishes for it. No value is added here: both
-     languages are copied from the text this page already publishes. -->
+<!-- Projets folder, opened inside the page by the desktop shortcut (the
+     official GitHub Mark). The window is an Explorer window: the nine icons
+     are the nine projects published in projects.md, same order, same links,
+     with a status bar at the bottom. Clicking one opens the Properties window
+     below: description, language/stack, maintained, last update and the repo
+     link projects.md publishes for it, plus GitHub and Marketplace buttons
+     where projects.md has a link. No value is added here: both languages are
+     copied from the text this page already publishes, and the empty inventory
+     fields stay empty (unknown, not no). -->
 <div class="proj-win" id="proj-win" role="dialog" aria-label="Open-source projects" data-en="Open-source projects" data-fr="Projets open source" hidden>
   <div class="proj-bar" id="proj-bar">
-    <img class="proj-bar-ico" src="img/xp/xp-open-folder.png" alt="" width="16" height="16" />
+    <img class="proj-bar-ico" src="img/xp/github-mark.png" alt="" width="16" height="16" />
     <span class="proj-title"><span data-en="Open-source projects" data-fr="Projets open source">Projets open source</span></span>
     <button type="button" class="proj-btn" id="proj-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
   </div>
@@ -2364,55 +2452,180 @@ handshake_agent=machine-signal
       <li><button type="button" class="proj-item" data-proj="hermes-hindsight-plus" aria-haspopup="dialog" aria-expanded="false"><img src="img/projects/hermes-hindsight-plus.svg" alt="" width="32" height="32" /><span class="proj-lbl">hermes-hindsight-plus</span></button></li>
       <li><button type="button" class="proj-item" data-proj="tronic-printer-app" aria-haspopup="dialog" aria-expanded="false"><img src="img/projects/tronic-printer-app.svg" alt="" width="32" height="32" /><span class="proj-lbl">tronic-printer-app</span></button></li>
     </ul>
-    <p class="proj-foot"><span data-en="Inventory for agents" data-fr="Inventaire pour les agents">Inventaire pour les agents</span> <a href="/projects.md">/projects.md</a> <span data-en="and the rendered page" data-fr="et la page rendue">et la page rendue</span> <a href="projects.html">projects.html</a></p>
+  </div>
+  <div class="proj-status" id="proj-status">
+    <span class="proj-st-cell"><span data-en="9 objects" data-fr="9 objets">9 objets</span></span>
+    <span class="proj-st-cell"><span data-en="Inventory for agents" data-fr="Inventaire pour les agents">Inventaire pour les agents</span>&nbsp;<a href="/projects.md">/projects.md</a></span>
+    <span class="proj-st-cell"><a href="projects.html">projects.html</a></span>
   </div>
 </div>
 
-<div class="proj-detail" id="proj-detail" role="dialog" aria-label="Project details" data-en="Project details" data-fr="Détails du projet" hidden>
+<div class="proj-detail" id="proj-detail" role="dialog" aria-label="Project properties" data-en="Project properties" data-fr="Propriétés du projet" hidden>
   <div class="proj-bar" id="proj-detail-bar">
-    <span class="proj-title" id="proj-detail-title">bc250-gateway</span>
+    <img class="proj-bar-ico" id="proj-detail-ico" src="img/xp/xp-properties.png" alt="" width="16" height="16" />
+    <span class="proj-title" id="proj-detail-title"><span id="proj-detail-prefix" data-en="Properties of" data-fr="Propriétés de">Propriétés de</span> <span id="proj-detail-name">bc250-gateway</span></span>
     <button type="button" class="proj-btn" id="proj-detail-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
   </div>
-  <div class="proj-detail-body">
+  <div class="proj-tabs" role="tablist">
+    <span class="proj-tab is-active" id="proj-tab-general" role="tab" aria-selected="true" data-en="General" data-fr="Général">Général</span>
+  </div>
+  <div class="proj-detail-body" role="tabpanel" aria-labelledby="proj-tab-general">
       <div class="proj-card" data-proj="bc250-gateway" hidden>
+        <div class="proj-head">
+          <img src="img/projects/bc250-gateway.svg" alt="" width="32" height="32" />
+          <span class="proj-name">bc250-gateway</span>
+        </div>
         <p class="proj-desc"><span class="proj-l" data-lang="en">An OpenAI gateway that wakes a machine on demand and shuts it down when idle</span><span class="proj-l" data-lang="fr">Une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive</span></p>
-        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/bc250-gateway">atostivint/bc250-gateway</a></p>
+        <dl class="proj-fields">
+          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="Python, FastAPI, Kubernetes, wake-on-LAN" data-fr="Python, FastAPI, Kubernetes, wake-on-LAN">Python, FastAPI, Kubernetes, wake-on-LAN</dd></div>
+          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/bc250-gateway">atostivint/bc250-gateway</a></dd></div>
+        </dl>
+        <div class="proj-actions">
+          <a class="proj-pbtn" href="https://github.com/atostivint/bc250-gateway">GitHub</a>
+          <button type="button" class="proj-pbtn" data-close-detail data-en="Close" data-fr="Fermer">Fermer</button>
+        </div>
       </div>
       <div class="proj-card" data-proj="memedl" hidden>
+        <div class="proj-head">
+          <img src="img/projects/memedl.svg" alt="" width="32" height="32" />
+          <span class="proj-name">memedl</span>
+        </div>
         <p class="proj-desc"><span class="proj-l" data-lang="en">Downloads media from a shared X or Instagram link to a NAS share</span><span class="proj-l" data-lang="fr">Télécharge des médias depuis un lien X ou Instagram partagé vers un partage NAS</span></p>
-        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/memedl">atostivint/memedl</a></p>
+        <dl class="proj-fields">
+          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="Python" data-fr="Python">Python</dd></div>
+          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/memedl">atostivint/memedl</a></dd></div>
+        </dl>
+        <div class="proj-actions">
+          <a class="proj-pbtn" href="https://github.com/atostivint/memedl">GitHub</a>
+          <button type="button" class="proj-pbtn" data-close-detail data-en="Close" data-fr="Fermer">Fermer</button>
+        </div>
       </div>
       <div class="proj-card" data-proj="ha-carel-pcoweb" hidden>
+        <div class="proj-head">
+          <img src="img/projects/ha-carel-pcoweb.svg" alt="" width="32" height="32" />
+          <span class="proj-name">ha-carel-pcoweb</span>
+        </div>
         <p class="proj-desc"><span class="proj-l" data-lang="en">Read-only Home Assistant integration for a Dimplex heat pump on a Carel pCOWeb controller</span><span class="proj-l" data-lang="fr">Intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb</span></p>
-        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/ha-carel-pcoweb">atostivint/ha-carel-pcoweb</a></p>
+        <dl class="proj-fields">
+          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="Python" data-fr="Python">Python</dd></div>
+          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/ha-carel-pcoweb">atostivint/ha-carel-pcoweb</a></dd></div>
+        </dl>
+        <div class="proj-actions">
+          <a class="proj-pbtn" href="https://github.com/atostivint/ha-carel-pcoweb">GitHub</a>
+          <button type="button" class="proj-pbtn" data-close-detail data-en="Close" data-fr="Fermer">Fermer</button>
+        </div>
       </div>
       <div class="proj-card" data-proj="hermes-adaptive-effort" hidden>
+        <div class="proj-head">
+          <img src="img/projects/hermes-adaptive-effort.svg" alt="" width="32" height="32" />
+          <span class="proj-name">Hermes Adaptive Effort</span>
+        </div>
         <p class="proj-desc"><span class="proj-l" data-lang="en">A separate scorer picks the reasoning effort for each request</span><span class="proj-l" data-lang="fr">Un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête</span></p>
-        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/hermes-adaptive-effort">atostivint/hermes-adaptive-effort</a></p>
-        <p class="proj-meta"><span class="proj-k" data-en="Marketplace" data-fr="Marketplace">Marketplace</span> <a href="https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort">hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort</a></p>
+        <dl class="proj-fields">
+          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/hermes-adaptive-effort">atostivint/hermes-adaptive-effort</a></dd></div>
+        </dl>
+        <div class="proj-actions">
+          <a class="proj-pbtn" href="https://github.com/atostivint/hermes-adaptive-effort">GitHub</a>
+          <a class="proj-pbtn" href="https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort">Marketplace</a>
+          <button type="button" class="proj-pbtn" data-close-detail data-en="Close" data-fr="Fermer">Fermer</button>
+        </div>
       </div>
       <div class="proj-card" data-proj="hermes-vitals-light" hidden>
+        <div class="proj-head">
+          <img src="img/projects/hermes-vitals-light.svg" alt="" width="32" height="32" />
+          <span class="proj-name">Hermes Vitals Light</span>
+        </div>
         <p class="proj-desc"><span class="proj-l" data-lang="en">Server health in the Hermes Desktop status bar</span><span class="proj-l" data-lang="fr">L'état du serveur dans la barre d'état de Hermes Desktop</span></p>
-        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/hermes-vitals-light">atostivint/hermes-vitals-light</a></p>
-        <p class="proj-meta"><span class="proj-k" data-en="Marketplace" data-fr="Marketplace">Marketplace</span> <a href="https://hermes-agent.nousresearch.com/marketplace/hermes-vitals-light">hermes-agent.nousresearch.com/marketplace/hermes-vitals-light</a></p>
+        <dl class="proj-fields">
+          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/hermes-vitals-light">atostivint/hermes-vitals-light</a></dd></div>
+        </dl>
+        <div class="proj-actions">
+          <a class="proj-pbtn" href="https://github.com/atostivint/hermes-vitals-light">GitHub</a>
+          <a class="proj-pbtn" href="https://hermes-agent.nousresearch.com/marketplace/hermes-vitals-light">Marketplace</a>
+          <button type="button" class="proj-pbtn" data-close-detail data-en="Close" data-fr="Fermer">Fermer</button>
+        </div>
       </div>
       <div class="proj-card" data-proj="hermes-whoami" hidden>
+        <div class="proj-head">
+          <img src="img/projects/hermes-whoami.png" alt="" width="32" height="32" />
+          <span class="proj-name">whoami</span>
+        </div>
         <p class="proj-desc"><span class="proj-l" data-lang="en">Shows which profile the next session will use</span><span class="proj-l" data-lang="fr">Affiche le profil que la prochaine session utilisera</span></p>
-        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/hermes-whoami">atostivint/hermes-whoami</a></p>
-        <p class="proj-meta"><span class="proj-k" data-en="Marketplace" data-fr="Marketplace">Marketplace</span> <a href="https://hermes-agent.nousresearch.com/marketplace/whoami">hermes-agent.nousresearch.com/marketplace/whoami</a></p>
+        <dl class="proj-fields">
+          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/hermes-whoami">atostivint/hermes-whoami</a></dd></div>
+        </dl>
+        <div class="proj-actions">
+          <a class="proj-pbtn" href="https://github.com/atostivint/hermes-whoami">GitHub</a>
+          <a class="proj-pbtn" href="https://hermes-agent.nousresearch.com/marketplace/whoami">Marketplace</a>
+          <button type="button" class="proj-pbtn" data-close-detail data-en="Close" data-fr="Fermer">Fermer</button>
+        </div>
       </div>
       <div class="proj-card" data-proj="hermes-compute-priority" hidden>
+        <div class="proj-head">
+          <img src="img/projects/hermes-compute-priority.svg" alt="" width="32" height="32" />
+          <span class="proj-name">Hermes Compute Priority</span>
+        </div>
         <p class="proj-desc"><span class="proj-l" data-lang="en">Keeps the Desktop connection ahead of isolated turn workers on CPU-constrained hosts</span><span class="proj-l" data-lang="fr">Priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité</span></p>
-        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/hermes-compute-priority">atostivint/hermes-compute-priority</a></p>
-        <p class="proj-meta"><span class="proj-k" data-en="Marketplace" data-fr="Marketplace">Marketplace</span> <a href="https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority">hermes-agent.nousresearch.com/marketplace/hermes-compute-priority</a></p>
+        <dl class="proj-fields">
+          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/hermes-compute-priority">atostivint/hermes-compute-priority</a></dd></div>
+        </dl>
+        <div class="proj-actions">
+          <a class="proj-pbtn" href="https://github.com/atostivint/hermes-compute-priority">GitHub</a>
+          <a class="proj-pbtn" href="https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority">Marketplace</a>
+          <button type="button" class="proj-pbtn" data-close-detail data-en="Close" data-fr="Fermer">Fermer</button>
+        </div>
       </div>
       <div class="proj-card" data-proj="hermes-hindsight-plus" hidden>
-        <p class="proj-desc"><span class="proj-l" data-lang="en">Experimental, injects Hindsight mental models into the first turn</span><span class="proj-l" data-lang="fr">Expérimental, injecte les modèles mentaux de Hindsight dans le premier tour</span></p>
-        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/hermes-hindsight-plus">atostivint/hermes-hindsight-plus</a></p>
+        <div class="proj-head">
+          <img src="img/projects/hermes-hindsight-plus.svg" alt="" width="32" height="32" />
+          <span class="proj-name">Hermes Hindsight Plus</span>
+        </div>
+        <p class="proj-desc"><span class="proj-l" data-lang="en">Experimental, injects Hindsight mental models into the first turn. Not release-ready, no marketplace listing</span><span class="proj-l" data-lang="fr">Expérimental, injecte les modèles mentaux de Hindsight dans le premier tour. Pas prêt pour une version finale, aucune fiche sur le marketplace</span></p>
+        <dl class="proj-fields">
+          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/hermes-hindsight-plus">atostivint/hermes-hindsight-plus</a></dd></div>
+        </dl>
+        <div class="proj-actions">
+          <a class="proj-pbtn" href="https://github.com/atostivint/hermes-hindsight-plus">GitHub</a>
+          <button type="button" class="proj-pbtn" data-close-detail data-en="Close" data-fr="Fermer">Fermer</button>
+        </div>
       </div>
       <div class="proj-card" data-proj="tronic-printer-app" hidden>
+        <div class="proj-head">
+          <img src="img/projects/tronic-printer-app.svg" alt="" width="32" height="32" />
+          <span class="proj-name">tronic-printer-app</span>
+        </div>
         <p class="proj-desc"><span class="proj-l" data-lang="en">Prints text, images, QR codes and receipts on a Lidl Tronic pocket printer over Bluetooth LE</span><span class="proj-l" data-lang="fr">Imprime texte, images, QR codes et tickets sur une imprimante de poche Lidl Tronic en Bluetooth LE</span></p>
-        <p class="proj-meta"><span class="proj-k" data-en="GitHub" data-fr="GitHub">GitHub</span> <a href="https://github.com/atostivint/tronic-printer-app">atostivint/tronic-printer-app</a></p>
+        <dl class="proj-fields">
+          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="Rust, Rune, MCP server included" data-fr="Rust, Rune, serveur MCP inclus">Rust, Rune, MCP server included</dd></div>
+          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd class="proj-empty" data-en="empty" data-fr="vide">vide</dd></div>
+          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/tronic-printer-app">atostivint/tronic-printer-app</a></dd></div>
+        </dl>
+        <div class="proj-actions">
+          <a class="proj-pbtn" href="https://github.com/atostivint/tronic-printer-app">GitHub</a>
+          <button type="button" class="proj-pbtn" data-close-detail data-en="Close" data-fr="Fermer">Fermer</button>
+        </div>
       </div>
   </div>
 </div>
@@ -3455,10 +3668,12 @@ handshake_agent=machine-signal
 
 <script>
 (() => {
-  /* Projets folder: a window inside the page, not a page. The nine projects,
-     their descriptions in both languages and their links are already in the
-     markup, so this script opens, closes, drags and swaps the visible card. It
-     adds no content of its own. */
+  /* Projets folder: an Explorer window inside the page, not a page. The nine
+     projects, their descriptions in both languages and their links are
+     already in the markup, so this script opens, closes, drags and swaps the
+     visible card. It adds no content of its own. The details window is a
+     Properties sheet: the title bar carries the project icon and the
+     "Propriétés de" prefix is localized by the page language script. */
   const win = document.getElementById('proj-win');
   if (!win) return;
   const deskBtn = document.getElementById('desk-projets');
@@ -3467,7 +3682,8 @@ handshake_agent=machine-signal
   const detail = document.getElementById('proj-detail');
   const detailBar = document.getElementById('proj-detail-bar');
   const detailClose = document.getElementById('proj-detail-close');
-  const detailTitle = document.getElementById('proj-detail-title');
+  const detailName = document.getElementById('proj-detail-name');
+  const detailIco = document.getElementById('proj-detail-ico');
   const items = [...win.querySelectorAll('[data-proj]')];
   const cards = [...detail.querySelectorAll('.proj-card')];
   let opener = null;
@@ -3489,7 +3705,9 @@ handshake_agent=machine-signal
     const slug = item.dataset.proj;
     cards.forEach(card => { card.hidden = card.dataset.proj !== slug; });
     const label = item.querySelector('.proj-lbl');
-    detailTitle.textContent = label ? label.textContent.trim() : slug;
+    if (detailName) detailName.textContent = label ? label.textContent.trim() : slug;
+    const ico = item.querySelector('img');
+    if (detailIco && ico) detailIco.setAttribute('src', ico.getAttribute('src'));
     items.forEach(i => i.setAttribute('aria-expanded', String(i === item)));
     detail.hidden = false;
     /* Beside the folder window when there is room, under it otherwise, and
@@ -3567,6 +3785,7 @@ handshake_agent=machine-signal
   });
   if (winClose) winClose.addEventListener('click', closeWin);
   if (detailClose) detailClose.addEventListener('click', () => closeDetail(true));
+  detail.querySelectorAll('[data-close-detail]').forEach(btn => btn.addEventListener('click', () => closeDetail(true)));
   items.forEach(item => item.addEventListener('click', () => openDetail(item)));
   dragify(win, winBar);
   dragify(detail, detailBar);

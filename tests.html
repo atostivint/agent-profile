@@ -1474,12 +1474,19 @@
       const sbHcHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar'));
       await setTheme('xp');
       const sbBack = visible(q('.win .xp-statusbar'));
-      /* AT-MINIMIZE-1: XP-only minimize through local mini-bars in #min-dock
-         (bottom left). Minimizing .win hides the window and shows one
-         160x28 mini-bar; clicking the mini-bar restores the window. Two
-         minimized windows give two mini-bars, each restores its own window.
-         Outside XP the minimize buttons are hidden and a no-op. At 390px
-         the dock stays inside the viewport with no horizontal overflow. */
+      /* AT-MINIMIZE-1 + AT-MINIMIZE-2: XP-only minimize through local mini-bars
+         in #min-dock, in the bottom right corner of the desktop. Minimizing
+         .win hides the window and shows one 160x28 mini-bar; clicking the
+         mini-bar restores the window. Two minimized windows give two mini-bars,
+         each restores its own window. The dock sits in the right half of the
+         viewport, flush with the right gutter, and above the two fixed controls
+         of that corner (the Recycle Bin and the Minos launcher), so no bar
+         covers them. Outside XP the minimize buttons are hidden and a no-op.
+         At 390px the dock stays right aligned inside the viewport with no
+         horizontal overflow. */
+      const overlap = (a, b) => !!a && !!b &&
+        a.left < b.right - 1 && b.left < a.right - 1 &&
+        a.top < b.bottom - 1 && b.top < a.bottom - 1;
       const dock = q('#min-dock');
       const dockIdle = !!dock && dock.hidden && hidden(dock) && qa('#min-dock .min-bar').length === 0;
       click('.win [data-window="min"]');
@@ -1490,9 +1497,14 @@
       const bars1 = qa('#min-dock .min-bar');
       const oneBar = bars1.length === 1 && !dock.hidden && visible(dock) &&
                      bars1[0].getAttribute('data-win') === 'main';
-      const bb = oneBar ? bars1[0].getBoundingClientRect() : { left: -1, bottom: -1, width: 0, height: 0, right: -1 };
-      const barGeom = oneBar && bb.left >= 0 && bb.left <= 24 &&
-                      Math.abs(bb.bottom - w().innerHeight) <= 24 &&
+      const bb = oneBar ? bars1[0].getBoundingClientRect() : { left: -1, bottom: -1, width: 0, height: 0, right: -1, top: -1 };
+      const vpW = d().documentElement.clientWidth;
+      const vpH = w().innerHeight;
+      const trashBox = visible(q('#desk-trash')) ? q('#desk-trash').getBoundingClientRect() : null;
+      const launcherBox = visible(q('#minos-launcher')) ? q('#minos-launcher').getBoundingClientRect() : null;
+      const cornerFree = !overlap(bb, trashBox) && !overlap(bb, launcherBox);
+      const barGeom = oneBar && bb.right <= vpW + 1 && vpW - bb.right <= 24 &&
+                      bb.left > vpW / 2 && bb.top >= 0 && bb.bottom <= vpH - 40 && cornerFree &&
                       bb.width >= 150 && bb.width <= 170 && bb.height >= 26 && bb.height <= 30 &&
                       (qa('#min-dock .min-bar .min-bar-lbl')[0].textContent || '').length > 3;
       click('#min-dock .min-bar');
@@ -1511,8 +1523,19 @@
       await sleep(150);
       click('#props-min');
       await sleep(70);
+      /* the two mini-bars stack cleanly: same width, same right edge, no
+         overlap, and both clear of the Recycle Bin and the Minos launcher */
+      const stacked = qa('#min-dock .min-bar').map(b => b.getBoundingClientRect());
+      const stackClean = stacked.length === 2 &&
+                         Math.abs(stacked[0].right - stacked[1].right) <= 1 &&
+                         Math.abs(stacked[0].width - stacked[1].width) <= 1 &&
+                         !overlap(stacked[0], stacked[1]) &&
+                         !overlap(stacked[0], trashBox) && !overlap(stacked[1], trashBox) &&
+                         !overlap(stacked[0], launcherBox) && !overlap(stacked[1], launcherBox) &&
+                         stacked.every(r => r.bottom <= vpH - 40 && r.right <= vpW + 1);
       const propsMin = q('#props-panel').hidden && q('#props-panel').getAttribute('data-minimized') === 'true' &&
-                       qa('#min-dock .min-bar').length === 2 && !dock.hidden && visible(dock);
+                       qa('#min-dock .min-bar').length === 2 && !dock.hidden && visible(dock) &&
+                       stackClean;
       click('#min-dock .min-bar[data-win="proj-win"]');
       await sleep(70);
       const projRestored = !q('#proj-win').hidden && visible(q('#proj-win')) &&
@@ -1548,15 +1571,19 @@
       await sleep(70);
       const hcNoEffect = !q('.win').classList.contains('is-minimized') && qa('#min-dock .min-bar').length === 0;
       await setTheme('xp');
-      /* 390px: mini-bar inside the viewport, no horizontal overflow, restore ok */
+      /* 390px: mini-bar right aligned inside the viewport, clear of the Minos
+         launcher, no horizontal overflow, restore ok */
       frame.style.width = '390px';
       await sleep(250);
       click('.win [data-window="min"]');
       await sleep(70);
       const root390 = d().documentElement;
       const bar390 = qa('#min-dock .min-bar')[0] ? qa('#min-dock .min-bar')[0].getBoundingClientRect() : null;
+      const pet390 = visible(q('#minos-launcher')) ? q('#minos-launcher').getBoundingClientRect() : null;
       const mobileOk = !!bar390 && bar390.left >= 0 && bar390.right <= root390.clientWidth + 1 &&
-                       bar390.bottom <= w().innerHeight + 1 &&
+                       root390.clientWidth - bar390.right <= 24 &&
+                       bar390.bottom <= w().innerHeight - 40 &&
+                       !overlap(bar390, pet390) &&
                        root390.scrollWidth === root390.clientWidth;
       click('#min-dock .min-bar');
       await sleep(70);

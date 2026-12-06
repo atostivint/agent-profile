@@ -7,25 +7,34 @@
      is accepted only when it looks like a commit hash, which is the shape the
      watermark test reads, and the .dv-line sentence is never touched because
      the tests read it verbatim. data/build-info.json is written by
-     .orchestrator/update-build-info.sh (AT-BUILDINFO-HOOK-1). */
-  const note = document.getElementById('desk-version');
-  if (!note) return;
-  const build = note.querySelector('.dv-build');
-  if (!build) return;
+     .orchestrator/update-build-info.sh (AT-BUILDINFO-HOOK-1).
+     AT-ABOUT-2: the same record feeds the About box of the Help menu, so the
+     fetch lives here once and the resolved promise is published as
+     Profile.build. The about module awaits it instead of asking the server for
+     the same file twice, and a visitor who never opens the box costs one
+     request, the one this watermark always made. */
+  const Profile = window.Profile || (window.Profile = {});
   const hash = /^[0-9a-f]{7,40}$/;
-  const apply = info => {
+  const load = () => {
+    try {
+      return fetch('data/build-info.json', { credentials: 'omit', cache: 'no-store' })
+        .then(response => (response.ok ? response.json() : null))
+        .catch(() => null);
+    } catch (e) {
+      /* A browser without fetch keeps the fallback hash. */
+      return Promise.resolve(null);
+    }
+  };
+  Profile.build = load();
+  Profile.isBuildHash = value => typeof value === 'string' && hash.test(value.trim());
+  const note = document.getElementById('desk-version');
+  const build = note && note.querySelector('.dv-build');
+  if (!build) return;
+  Profile.build.then(info => {
     if (!info || typeof info.build !== 'string') return;
     const value = info.build.trim();
     if (!hash.test(value)) return;
     if (build.textContent.trim() !== value) build.textContent = value;
     if (typeof info.date === 'string' && info.date) note.setAttribute('title', info.date);
-  };
-  try {
-    fetch('data/build-info.json', { credentials: 'omit', cache: 'no-store' })
-      .then(response => (response.ok ? response.json() : null))
-      .then(apply)
-      .catch(() => {});
-  } catch (e) {
-    /* A browser without fetch keeps the fallback hash. */
-  }
+  });
 })();

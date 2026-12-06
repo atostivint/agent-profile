@@ -195,3 +195,152 @@
      scrolls and the scrollbar sits on the window edge like a document
      window. Under 600px the window keeps its natural height and the page
      scrolls, so the mobile layout is untouched. */
+
+  /* ---- AT-ABOUT-2: the About box of the Help menu ---------------------- */
+  /* The fifth window of the shared decorator, so it borrows it whole: the
+     .props-bar of the two floating windows is its title bar, .props-title its
+     title, .props-btn its caption button, and the frame reads the same
+     --wdg- token set. Only the geometry, the stacking order and the client
+     area are declared here, and no rule names a theme to paint the frame.
+     Stacking: a window, so above the desktop furniture (shortcuts at 1, a
+     dragged icon at 2) and above the context menu (300), which is where it is
+     opened from. It sits just over the Recycle Bin (335), because the Help
+     entry is the newer window when both are open, and under the Projects
+     folder (340), the project sheet (340) and the System Properties panel
+     (350), so opening one of those covers it instead of the other way round.
+     A fixed centred box, clamped to the viewport, so it adds no horizontal
+     overflow at 390px. */
+  .about-win[hidden] { display: none; }
+  .about-win {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    z-index: 336;
+    display: flex; flex-direction: column; overflow: hidden;
+    width: min(460px, calc(100vw - 24px));
+    max-height: min(560px, calc(100vh - 24px));
+    border: var(--wdg-frame-w) solid var(--wdg-frame-c);
+    border-left: var(--wdg-frame-x) solid var(--wdg-frame-xc);
+    border-right: var(--wdg-frame-x) solid var(--wdg-frame-xc);
+    border-radius: var(--wdg-radius);
+    box-shadow: var(--wdg-shadow);
+    background: var(--panel);
+  }
+  .about-win.is-moved { transform: none; }
+  /* The title bar is the decorator bar, so it only adds what the decorator
+     leaves to each window: a move cursor and the touch action js/window-drag.js
+     needs. Close is the red face of the scheme, glyph centred on the face. */
+  .about-win .props-bar { cursor: move; touch-action: none; }
+  html[data-theme] .about-win #about-close {
+    background: var(--wdg-close-bg);
+    border-color: var(--wdg-close-line);
+    color: #ffffff;
+  }
+  html[data-theme] .about-win #about-close > span {
+    display: block; line-height: 1; transform: translateY(-1px);
+  }
+  .about-body {
+    flex: 1 1 auto; min-height: 0; overflow: auto;
+    padding: 14px 16px 12px;
+    background: var(--wdg-client-bg); color: var(--ink);
+    font: 12px/1.45 Tahoma, Verdana, sans-serif;
+  }
+  /* One header per theme, all four in the markup: css picks the one the theme
+     draws instead of a script rewriting text on every theme change, so a
+     language switch keeps working on the block that is on screen. */
+  .about-v { display: none; }
+  .about-v-name { margin: 0; font: 700 14px/1.25 Tahoma, Verdana, sans-serif; }
+  .about-v-line { margin: 2px 0 0; color: var(--dim); }
+  .about-logo { display: block; flex: 0 0 auto; }
+  .about-meta { margin: 12px 0 0; padding: 0; }
+  .about-row { display: flex; gap: 10px; padding: 5px 0; }
+  .about-row + .about-row { border-top: 1px solid var(--line); }
+  .about-row dt { flex: 0 0 6.5rem; margin: 0; color: var(--dim); }
+  .about-row dd { flex: 1 1 auto; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  /* The build hash is read from data/build-info.json, so it is set in the
+     monospace face the record itself is written in. */
+  .about-build { font-family: Consolas, "Courier New", monospace; font-weight: 700; }
+  .about-date { color: var(--dim); }
+  .about-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 0; }
+  .about-links a { color: var(--accent); }
+  .about-foot {
+    flex: 0 0 auto; display: flex; justify-content: flex-end; gap: 8px;
+    padding: 8px 10px;
+    background: var(--wdg-status-bg);
+    border-top: 1px solid var(--wdg-status-rule);
+    color: var(--wdg-status-fg);
+  }
+  .about-btn {
+    min-height: 24px; padding: 3px 18px;
+    border: 1px solid var(--line); border-radius: 3px;
+    background: var(--chrome); color: var(--ink);
+    font: inherit; font-size: 11px; line-height: 1.2; cursor: pointer;
+  }
+  .about-btn:hover { border-color: var(--accent); }
+  .about-btn:focus-visible { outline: 1px dotted var(--ink); outline-offset: -3px; }
+  /* The neutral token set, and any theme that is not one of the four named
+     below: a plain heading, a portrait, the same rows. */
+  .about-v-sober { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "logo name" "logo line"; column-gap: 12px; align-items: center; }
+  .about-v-sober .about-logo { grid-area: logo; border-radius: 6px; }
+  .about-v-sober .about-v-name { grid-area: name; }
+  .about-v-sober .about-v-line { grid-area: line; }
+  html[data-theme="xp"] .about-win .about-v-sober,
+  html[data-theme="xp-dark"] .about-win .about-v-sober,
+  html[data-theme="kde3"] .about-win .about-v-sober,
+  html[data-theme="xmas"] .about-win .about-v-sober { display: none; }
+  /* XP Luna and XP dark: the winver.exe layout, an XP mark on the left of a
+     banner and the product line on its right, over the pale banner of the
+     scheme in Luna and the black one in Royale Noir. */
+  html[data-theme="xp"] .about-win .about-v-xp,
+  html[data-theme="xp-dark"] .about-win .about-v-xp {
+    display: grid; grid-template-columns: auto 1fr;
+    grid-template-areas: "logo name" "logo line";
+    column-gap: 12px; align-items: center;
+    margin: -14px -16px 10px; padding: 10px 16px;
+  }
+  html[data-theme="xp"] .about-win .about-v-xp {
+    background: linear-gradient(180deg, #ffffff 0%, #e2eaf8 55%, #c9d9f4 100%);
+    border-bottom: 1px solid #a9b4c2;
+  }
+  html[data-theme="xp-dark"] .about-win .about-v-xp {
+    background: linear-gradient(180deg, #1b1b20 0%, #26262d 100%);
+    border-bottom: 1px solid #000000;
+  }
+  html[data-theme="xp"] .about-win .about-v-xp .about-logo,
+  html[data-theme="xp-dark"] .about-win .about-v-xp .about-logo { grid-area: logo; }
+  html[data-theme="xp"] .about-win .about-v-xp .about-v-name,
+  html[data-theme="xp-dark"] .about-win .about-v-xp .about-v-name { grid-area: name; font-size: 15px; }
+  html[data-theme="xp"] .about-win .about-v-xp .about-v-line,
+  html[data-theme="xp-dark"] .about-win .about-v-xp .about-v-line { grid-area: line; }
+  html[data-theme="xp-dark"] .about-win .about-v-xp .about-v-line { color: #b6b6c2; }
+  /* Mandriva KDE 3.5: the About Konqueror block, the window icon beside the
+     name on the Plastik grey, with the hairline the dialog draws under it. */
+  html[data-theme="kde3"] .about-win .about-v-kde3 {
+    display: grid; grid-template-columns: auto 1fr;
+    grid-template-areas: "logo name" "logo line";
+    column-gap: 12px; align-items: center;
+    padding: 0 0 10px; margin: 0 0 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  html[data-theme="kde3"] .about-win .about-v-kde3 .about-logo { grid-area: logo; }
+  html[data-theme="kde3"] .about-win .about-v-kde3 .about-v-name {
+    grid-area: name; font: 700 14px/1.25 "DejaVu Sans", Verdana, sans-serif;
+  }
+  html[data-theme="kde3"] .about-win .about-v-kde3 .about-v-line { grid-area: line; }
+  /* Christmas: the festive heading, a snowflake in the left gutter of the
+     block and the two colours of the theme on the name. Pure CSS, no asset,
+     and none of the decoration carries text a screen reader would read. */
+  html[data-theme="xmas"] .about-win .about-v-xmas {
+    display: block; position: relative; padding-left: 34px;
+    padding-bottom: 10px; margin-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  html[data-theme="xmas"] .about-win .about-v-xmas::before {
+    content: "\2744"; position: absolute; left: 2px; top: -2px;
+    font-size: 24px; line-height: 1; color: #1d6b32;
+  }
+  html[data-theme="xmas"] .about-win .about-v-xmas .about-v-name { color: #a51c1c; font-size: 15px; }
+  @media (max-width: 480px) {
+    /* a 6.5rem label column would squeeze the text at 390px, so the rows
+       stack instead of shrinking */
+    .about-row { flex-direction: column; gap: 2px; }
+    .about-row dt { flex: 0 0 auto; }
+  }

@@ -1146,10 +1146,20 @@ handshake_agent=machine-signal
   <button type="button" role="menuitemcheckbox" class="xp-item" id="xp-reading-toggle" aria-checked="false"><span class="xp-ico" aria-hidden="true"></span><span data-en="Reading view" data-fr="Affichage épuré">Reading view</span></button>
   <div class="xp-sep xp-only" role="separator"></div>
   <button type="button" role="menuitem" class="xp-item" data-action="properties"><span class="xp-ico xp-ico-properties" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
+  <div class="xp-sep" role="separator"></div>
+  <!-- AT-ABOUT-2: the Help cascade, the third submenu of this menu and the
+       only way into the About box. No bitmap: img/xp/ ships no help artwork,
+       and drawing one is out of scope, so the empty .xp-ico keeps the label on
+       the icon column of the XP menu, exactly like the reading view row
+       above. -->
+  <button type="button" role="menuitem" class="xp-item" id="xp-help-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico" aria-hidden="true"></span><span data-en="Help" data-fr="Aide">Aide</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
 </div>
 <div class="xp-menu" id="xp-openwith-submenu" role="menu" aria-label="Open with" data-en="Open with" data-fr="Ouvrir avec" aria-hidden="true" hidden>
   <button type="button" role="menuitem" class="xp-item" data-open-target="https://github.com/atostivint/agent-profile"><span class="xp-ico xp-ico-github-copilot" aria-hidden="true"></span><span>GitHub Copilot</span></button>
   <button type="button" role="menuitem" class="xp-item" data-open-target="https://cv.alexandre.tostivint.bzh/resume.pdf"><span class="xp-ico xp-ico-adobe-reader" aria-hidden="true"></span><span>Adobe Acrobat Reader</span></button>
+</div>
+<div class="xp-menu" id="xp-help-submenu" role="menu" aria-label="Help" data-en="Help" data-fr="Aide" aria-hidden="true" hidden>
+  <button type="button" role="menuitem" class="xp-item" id="xp-about" aria-haspopup="dialog"><span class="xp-ico" aria-hidden="true"></span><span data-en="About" data-fr="À propos">À propos</span></button>
 </div>
 <div class="xp-menu" id="xp-submenu" role="menu" aria-label="Theme" data-en="Theme" data-fr="Thème" aria-hidden="true" hidden>
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="true" data-theme-value="xp"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="XP Luna" data-fr="XP Luna">XP Luna</span></button>
@@ -1472,6 +1482,72 @@ handshake_agent=machine-signal
     <span class="trash-count" id="trash-count" role="status" data-en="4 items" data-fr="4 éléments">4 items</span>
     <button type="button" class="trash-btn" id="trash-empty-btn" data-en="Empty Recycle Bin" data-fr="Vider la Corbeille">Empty Recycle Bin</button>
     <button type="button" class="trash-btn" id="trash-restore-btn" data-en="Restore" data-fr="Restaurer" disabled>Restore</button>
+  </div>
+</div>
+<!-- AT-ABOUT-2: the About box of the Help menu, the fifth window of the
+     shared decorator. It is opened, closed and dragged by
+     js/context-menu.js, which owns the menu entry that reaches it; the frame,
+     the title bar and the close button are the .props-bar, .props-title and
+     .props-btn of every other window, so each theme declines it with the same
+     tokens. What it says is the site and nothing else: the name, the build
+     hash and date of data/build-info.json (the record js/watermark.js already
+     reads), the static stack, the credits and the three public links of the
+     Contact section. No client, no customer, no rate.
+     Four headers share one body: the winver banner of XP, the About Konqueror
+     block of KDE 3.5, the festive line of the Christmas theme and the plain
+     heading of the neutral token set. css/window-chrome.css shows one of them
+     per theme, so this file carries the four and no script picks between them.
+     No data-en/data-fr on this container on purpose: the language script
+     writes textContent onto any labelled element, which would wipe the box.
+     The title, the rows and the buttons carry the pair instead. -->
+<div class="about-win" id="about-win" role="dialog" aria-labelledby="about-title" hidden>
+  <div class="props-bar" id="about-drag">
+    <img class="wdg-ico" src="img/xp/xp-properties.png" alt="" width="16" height="16" />
+    <span class="props-title" id="about-title" data-en="About" data-fr="À propos">À propos</span>
+    <button type="button" class="props-btn" id="about-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  </div>
+  <div class="about-body">
+    <div class="about-v about-v-xp">
+      <img class="about-logo" src="img/xp/windows-xp-logo.svg" alt="" width="72" height="48" />
+      <p class="about-v-name">Alexandre Tostivint</p>
+      <p class="about-v-line" data-en="Senior Cloud Architect profile" data-fr="Profil d'architecte cloud senior">Senior Cloud Architect profile</p>
+    </div>
+    <div class="about-v about-v-kde3">
+      <img class="about-logo" src="img/kde3/hi32-app-konqueror.png" alt="" width="48" height="48" />
+      <p class="about-v-name">Alexandre Tostivint</p>
+      <p class="about-v-line" data-en="Mandriva KDE 3.5 theme" data-fr="Thème Mandriva KDE 3.5">Mandriva KDE 3.5 theme</p>
+    </div>
+    <div class="about-v about-v-xmas">
+      <p class="about-v-name">Alexandre Tostivint</p>
+      <p class="about-v-line" data-en="Happy holidays" data-fr="Joyeuses fêtes">Happy holidays</p>
+    </div>
+    <div class="about-v about-v-sober">
+      <img class="about-logo" src="img/profile.jpg" alt="" width="56" height="56" />
+      <p class="about-v-name">Alexandre Tostivint</p>
+      <p class="about-v-line" data-en="Senior Cloud Architect" data-fr="Architecte cloud senior">Senior Cloud Architect</p>
+    </div>
+    <dl class="about-meta">
+      <div class="about-row">
+        <dt data-en="Build" data-fr="Build">Build</dt>
+        <dd><span class="about-build" id="about-build">01171e8</span> <span class="about-date" id="about-date">2026-12-06</span></dd>
+      </div>
+      <div class="about-row">
+        <dt data-en="Stack" data-fr="Stack">Stack</dt>
+        <dd data-en="Static HTML, CSS and JavaScript. No build step. Served by GitHub Pages." data-fr="HTML, CSS et JavaScript statiques. Aucune étape de build. Servi par GitHub Pages.">HTML, CSS et JavaScript statiques. Aucune étape de build. Servi par GitHub Pages.</dd>
+      </div>
+      <div class="about-row">
+        <dt data-en="Credits" data-fr="Crédits">Crédits</dt>
+        <dd data-en="Content, design and code: Alexandre Tostivint. Theme icons from KDE 3.5 crystalsvg, XP artwork kept in img/." data-fr="Contenu, design et code : Alexandre Tostivint. Icônes de thème KDE 3.5 crystalsvg, visuels XP conservés dans img/.">Contenu, design et code : Alexandre Tostivint. Icônes de thème KDE 3.5 crystalsvg, visuels XP conservés dans img/.</dd>
+      </div>
+    </dl>
+    <p class="about-links">
+      <a href="https://alexandre.tostivint.bzh/">alexandre.tostivint.bzh</a>
+      <a href="https://github.com/atostivint/agent-profile">github.com/atostivint/agent-profile</a>
+      <a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV</a>
+    </p>
+  </div>
+  <div class="about-foot">
+    <button type="button" class="about-btn" id="about-ok" data-en="OK" data-fr="OK">OK</button>
   </div>
 </div>
 <script defer src="js/core.js"></script>

@@ -12,6 +12,11 @@
   const openwithMenu = document.getElementById('xp-openwith-submenu');
   const openwithParent = document.getElementById('xp-openwith-parent');
   const openwithOptions = [...openwithMenu.querySelectorAll('[data-open-target]')];
+  /* AT-ABOUT-2: the Help cascade, the third one, holds the About row. */
+  const helpMenu = document.getElementById('xp-help-submenu');
+  const helpParent = document.getElementById('xp-help-parent');
+  const helpOptions = [...helpMenu.querySelectorAll('[role="menuitem"]')];
+  const aboutItem = document.getElementById('xp-about');
   const touchMenuBtn = document.getElementById('touch-menu');
   const items = [...menu.querySelectorAll('.xp-item')];
   const options = [...submenu.querySelectorAll('[data-theme-value]')];
@@ -70,13 +75,14 @@
   const closeAll = () => {
     const active = document.activeElement;
     const inside = !!active && (menu.contains(active) || submenu.contains(active) ||
-                                openwithMenu.contains(active));
+                                openwithMenu.contains(active) || helpMenu.contains(active));
     const host = menuFocusHost;
     menu.hidden = true;
     menu.setAttribute('aria-hidden', 'true');
     if (touchMenuBtn) touchMenuBtn.setAttribute('aria-expanded', 'false');
     closeSubmenu();
     closeOpenwith();
+    closeHelp();
     menuFocusHost = null;
     if (host && inside) host.focus({ preventScroll: true });
   };
@@ -122,6 +128,11 @@
     if (e.key === 'ArrowRight' && document.activeElement === openwithParent) {
       e.preventDefault();
       openOpenwith(true);
+      return;
+    }
+    if (e.key === 'ArrowRight' && document.activeElement === helpParent) {
+      e.preventDefault();
+      openHelp(true);
       return;
     }
     cycle(items, e);
@@ -235,6 +246,123 @@
     if (!win) window.location.href = b.dataset.openTarget;
   }));
 
+  /* AT-ABOUT-2: the Help cascade, opened exactly like the two others, so a
+     pointer hover, a click and ArrowRight from the parent row all reach the
+     About row, and the row keeps its parent readable while it is open. */
+  let helpTimer = null;
+  let helpReturning = false;
+  const closeHelp = () => {
+    clearTimeout(helpTimer);
+    helpMenu.hidden = true;
+    helpMenu.setAttribute('aria-hidden', 'true');
+    helpParent.setAttribute('aria-expanded', 'false');
+  };
+  const openHelp = moveFocus => {
+    placeCascade(helpMenu, helpParent.getBoundingClientRect());
+    helpParent.setAttribute('aria-expanded', 'true');
+    if (moveFocus && helpOptions[0]) helpOptions[0].focus();
+  };
+  helpMenu.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'Escape') {
+      e.preventDefault();
+      closeHelp();
+      helpReturning = true;
+      helpParent.focus();
+      helpReturning = false;
+      return;
+    }
+    cycle(helpOptions, e);
+  });
+  const maybeOpenHelp = moveFocus => { if (!helpReturning && !keyboardFocus) openHelp(moveFocus); };
+  helpParent.addEventListener('mouseenter', () => maybeOpenHelp(false));
+  helpParent.addEventListener('click', () => maybeOpenHelp(true));
+  menu.addEventListener('focusin', e => { if (e.target === helpParent) maybeOpenHelp(false); });
+  helpParent.addEventListener('mouseleave', () => {
+    clearTimeout(helpTimer);
+    helpTimer = setTimeout(() => { if (!helpMenu.matches(':hover')) closeHelp(); }, 120);
+  });
+  helpMenu.addEventListener('mouseenter', () => clearTimeout(helpTimer));
+
+  /* ---- AT-ABOUT-2: the About box ---------------------------------------- */
+  /* Opened by the About row of the Help cascade, closed by its OK button, by
+     the X of its title bar and by Escape, and moved by the shared drag helper
+     of js/window-drag.js by its title bar. It is a window, not a modal: the
+     page behind stays reachable, the way the Recycle Bin and the two Projects
+     windows behave, so nothing here traps the Tab key. Closing gives the focus
+     back to the control that opened the menu, or to the main landmark when the
+     menu came from a right click and has no host, so a keyboard or switch user
+     is never dropped on the body. The build hash and its date are the record
+     js/watermark.js already fetched, read here through Profile.build: the
+     markup carries the values of the last stamp, so the box reads correctly on
+     file:// and in a test that never waits for the request. */
+  const aboutWin = document.getElementById('about-win');
+  const aboutBar = document.getElementById('about-drag');
+  const aboutClose = document.getElementById('about-close');
+  const aboutOk = document.getElementById('about-ok');
+  const aboutBuild = document.getElementById('about-build');
+  const aboutDate = document.getElementById('about-date');
+  let aboutOpener = null;
+  const aboutIsOpen = () => !!aboutWin && !aboutWin.hidden;
+  /* The drag helper is published by js/window-drag.js, which loads after this
+     defer script, so the window arms its move on the first open instead of at
+     parse time: a helper that is not there yet is not an error. */
+  let aboutDrag = null;
+  const armAboutDrag = () => {
+    if (aboutDrag || !aboutBar || !aboutWin) return;
+    if (!window.Profile || !window.Profile.drag) return;
+    aboutDrag = window.Profile.drag.attach(aboutBar, aboutWin, { moved: true, pin: true });
+  };
+  const closeAbout = () => {
+    if (!aboutWin || aboutWin.hidden) return;
+    aboutWin.hidden = true;
+    if (aboutDrag) aboutDrag.cancel();
+    const target = aboutOpener;
+    aboutOpener = null;
+    if (target && target.getClientRects().length) target.focus({ preventScroll: true });
+  };
+  const openAbout = from => {
+    if (!aboutWin) return;
+    armAboutDrag();
+    aboutOpener = from || document.getElementById('main-content');
+    aboutWin.hidden = false;
+    aboutWin.classList.remove('is-moved');
+    aboutWin.style.left = '';
+    aboutWin.style.top = '';
+    const first = aboutOk || aboutClose;
+    if (first) first.focus({ preventScroll: true });
+  };
+  if (aboutClose) aboutClose.addEventListener('click', closeAbout);
+  if (aboutOk) aboutOk.addEventListener('click', closeAbout);
+  if (aboutItem) aboutItem.addEventListener('click', e => {
+    e.stopPropagation();
+    /* The menu button that opened the menu is the focus host, and closeAll
+       drops it, so it is read before the menu closes. */
+    const host = menuFocusHost;
+    closeAll();
+    openAbout(host);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !aboutIsOpen()) return;
+    /* One key press closes one window: while another in page window is open,
+       Escape belongs to that one, exactly like the Recycle Bin. */
+    const others = ['#proj-win', '#proj-detail', '#props-panel', '#trash-win']
+      .map(sel => document.querySelector(sel))
+      .filter(panel => !!panel && !panel.hidden);
+    if (others.length) return;
+    e.preventDefault();
+    closeAbout();
+  });
+  if (aboutBuild && Profile.build && typeof Profile.build.then === 'function') {
+    Profile.build.then(info => {
+      if (!info || !Profile.isBuildHash || !Profile.isBuildHash(info.build)) return;
+      aboutBuild.textContent = info.build.trim();
+      if (aboutDate && typeof info.date === 'string' && info.date) {
+        aboutDate.textContent = info.date;
+        aboutDate.setAttribute('title', info.date);
+      }
+    });
+  }
+
   const copyUrl = () => { try { navigator.clipboard.writeText(location.href).catch(() => {}); } catch (e) {} };
   const actions = {
     open: () => { location.href = '/index.md'; },
@@ -339,6 +467,6 @@
      closing the menu it belongs to. */
   Profile.ui.register('menu', {
     close: closeAll,
-    outside: '#xp-menu, #xp-submenu, #xp-openwith-submenu'
+    outside: '#xp-menu, #xp-submenu, #xp-openwith-submenu, #xp-help-submenu'
   });
 })();

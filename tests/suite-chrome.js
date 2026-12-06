@@ -672,6 +672,122 @@ window.__TESTS.push(
       await sleep(400);
       const assistantOnce = hidden(q('#minos-assistant')) &&
                             q('#xp-baguette').getAttribute('aria-checked') === 'true';
+      /* AT-ABOUT-2: the Help cascade and the About box it opens. One cascade,
+         one row, one window: the row is the third submenu of the menu and
+         cascades to the right of its parent item, the box that follows is a
+         dialog of the shared decorator with the build of data/build-info.json,
+         the static stack, the credits and the three public links, one header
+         per theme, and it closes on Escape and on its own X while giving the
+         focus back to the page. */
+      const aboutPunct = /[\u2014\u2013\u2026\u201C\u201D\u2018\u2019\u00AB\u00BB]/;
+      const aboutLang = d().documentElement.lang === 'fr' ? 'fr' : 'en';
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 200, clientY: 200, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      const helpRow = q('#xp-help-parent');
+      const helpReached = !!helpRow && visible(helpRow) &&
+                          helpRow.getAttribute('aria-haspopup') === 'menu' &&
+                          helpRow.getAttribute('aria-expanded') === 'false';
+      click('#xp-help-parent');
+      const helpOpen = await waitFor(() => visible(q('#xp-help-submenu')));
+      const helpAnchor = helpRow.getBoundingClientRect();
+      const helpBox = q('#xp-help-submenu').getBoundingClientRect();
+      const helpCascade = helpOpen && helpBox.left >= helpAnchor.right - 3 &&
+                          Math.abs(helpBox.top - helpAnchor.top) <= 4;
+      const aboutWin = q('#about-win');
+      click('#xp-about');
+      const aboutShown = await waitFor(() => visible(aboutWin), 900);
+      const aboutMenuGone = hidden(q('#xp-menu')) && hidden(q('#xp-help-submenu'));
+      const aboutBuildInfo = await (await w().fetch('data/build-info.json', { cache: 'no-store' })).json();
+      const aboutText = aboutWin.textContent.replace(/\s+/g, ' ');
+      const aboutRows = qa('#about-win .about-row');
+      const aboutRowOf = key => {
+        const row = aboutRows.find(r => {
+          const dt = r.querySelector('dt');
+          return !!dt && (dt.dataset[aboutLang] || '').toLowerCase().indexOf(key) >= 0;
+        });
+        return row ? row.querySelector('dd').textContent.replace(/\s+/g, ' ').trim() : '';
+      };
+      const aboutStack = aboutRowOf('stack');
+      const aboutCredits = aboutRowOf(aboutLang === 'fr' ? 'crédits' : 'credits');
+      const aboutAria = aboutWin.getAttribute('role') === 'dialog' &&
+                        aboutWin.getAttribute('aria-labelledby') === 'about-title' &&
+                        /^(À propos|About)$/.test(q('#about-title').textContent.trim()) &&
+                        (q('#about-win .about-v-name') || {}).textContent.trim() === 'Alexandre Tostivint';
+      const aboutBuildOk = q('#about-build').textContent.trim() === String(aboutBuildInfo.build).trim() &&
+                           q('#about-date').textContent.trim() === String(aboutBuildInfo.date).trim();
+      const aboutStackOk = /GitHub Pages/.test(aboutStack) && /build/.test(aboutStack) &&
+                           /HTML, CSS/.test(aboutStack);
+      const aboutCreditsOk = /Alexandre Tostivint/.test(aboutCredits);
+      const aboutLinks = qa('#about-win .about-links a').map(a => {
+        const u = new URL(a.href, w().location.href);
+        return u.origin + u.pathname;
+      });
+      const aboutLinksOk = aboutLinks.join(',') === 'https://alexandre.tostivint.bzh/,' +
+        'https://github.com/atostivint/agent-profile,https://cv.alexandre.tostivint.bzh/resume.pdf';
+      const aboutPunctOk = !aboutPunct.test(aboutText) &&
+                           !aboutPunct.test(q('#xp-help-submenu').textContent) &&
+                           !aboutPunct.test(q('#xp-help-parent').textContent);
+      /* One header per theme: css shows the one the theme draws, so the box is
+         a winver banner in the two XP themes, the About Konqueror block in
+         KDE 3.5 and the festive heading under the Christmas theme. */
+      const aboutVariants = () => qa('#about-win .about-v')
+        .filter(el => visible(el))
+        .map(el => el.className.replace('about-v ', ''));
+      const aboutSeen = {};
+      for (const t of ['xp', 'xp-dark', 'kde3', 'xmas']) {
+        w().Profile.theme.apply(t);
+        await sleep(80);
+        aboutSeen[t] = aboutVariants().join(',');
+      }
+      w().Profile.theme.apply('xp');
+      await sleep(80);
+      const aboutThemes = aboutSeen.xp === 'about-v-xp' && aboutSeen['xp-dark'] === 'about-v-xp' &&
+                          aboutSeen.kde3 === 'about-v-kde3' && aboutSeen.xmas === 'about-v-xmas' &&
+                          aboutVariants().join(',') === 'about-v-xp';
+      /* Same decorator as the other windows: same bar, same caption colours,
+         same frame, read on the closed System Properties panel. */
+      const aboutBarCs = w().getComputedStyle(q('#about-drag'));
+      const aboutPropsCs = w().getComputedStyle(q('#props-panel .props-bar'));
+      const aboutFrameCs = w().getComputedStyle(aboutWin);
+      const aboutPropsFrameCs = w().getComputedStyle(q('#props-panel'));
+      const aboutDecor = aboutBarCs.backgroundImage === aboutPropsCs.backgroundImage &&
+                         aboutBarCs.color === aboutPropsCs.color &&
+                         aboutFrameCs.borderTopColor === aboutPropsFrameCs.borderTopColor;
+      const zAbout = parseInt(w().getComputedStyle(aboutWin).zIndex, 10);
+      const zMenuBox = parseInt(w().getComputedStyle(q('#xp-menu')).zIndex, 10);
+      const zProjects = parseInt(w().getComputedStyle(q('#proj-win')).zIndex, 10);
+      const zPropsBox = parseInt(w().getComputedStyle(q('#props-panel')).zIndex, 10);
+      const aboutStackOrder = zAbout > zMenuBox && zAbout < zProjects && zAbout < zPropsBox;
+      const aboutBefore = aboutWin.getBoundingClientRect();
+      const aboutDragBar = q('#about-drag');
+      const aboutPointer = (type, x, y) => aboutDragBar.dispatchEvent(new (w().PointerEvent)(type, {
+        bubbles: true, cancelable: true, pointerId: 1, pointerType: 'mouse', isPrimary: true,
+        clientX: x, clientY: y
+      }));
+      aboutPointer('pointerdown', aboutBefore.left + 60, aboutBefore.top + 12);
+      aboutPointer('pointermove', aboutBefore.left + 100, aboutBefore.top + 42);
+      aboutPointer('pointerup', aboutBefore.left + 100, aboutBefore.top + 42);
+      const aboutAfter = aboutWin.getBoundingClientRect();
+      const aboutDragged = Math.round(aboutAfter.left - aboutBefore.left) === 40 &&
+                           Math.round(aboutAfter.top - aboutBefore.top) === 30;
+      const aboutFocusIn = aboutWin.contains(d().activeElement);
+      d().dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      const aboutEscClosed = await waitFor(() => hidden(aboutWin), 900);
+      const aboutReturned = d().activeElement;
+      const aboutFocusBack = !!aboutReturned && !aboutWin.contains(aboutReturned) && visible(aboutReturned);
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 210, clientY: 210, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-help-parent');
+      await waitFor(() => visible(q('#xp-help-submenu')));
+      click('#xp-about');
+      const aboutReopened = await waitFor(() => visible(aboutWin), 900);
+      click('#about-close');
+      const aboutXClosed = await waitFor(() => hidden(aboutWin), 900);
+      const aboutBoxOk = helpReached && helpOpen && helpCascade && aboutShown && aboutMenuGone &&
+                         aboutAria && aboutBuildOk && aboutStackOk && aboutCreditsOk &&
+                         aboutLinksOk && aboutPunctOk && aboutThemes && aboutDecor &&
+                         aboutStackOrder && aboutDragged && aboutFocusIn && aboutEscClosed &&
+                         aboutFocusBack && aboutReopened && aboutXClosed;
       const ok = langReset && menuOpen && inMenu && shown && hiddenAgain && subOpen && subClosed && menuClosed &&
                  sameLabel && startsHidden && sprite && framesExact && keyboardReached &&
                  clickable && petted && unpetted && keyPetted &&
@@ -691,7 +807,7 @@ window.__TESTS.push(
                  assistantStartsHidden && assistantOutsideXp && assistantShown && assistantLook &&
                  radioKeyboard && petAnchored &&
                  suggestMissions && suggestProjects && suggestContact && assistantClosed && assistantOnce &&
-                 focusKept && focusReturned;
+                 focusKept && focusReturned && aboutBoxOk;
       return { ok, detail: 'langReset=' + langReset + ', open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
                           menuClosed + ', baguette=' + inMenu + '/' + shown + '/' + hiddenAgain +
                           ', pet=' + clickable + '/' + petted + '/' + unpetted + '/' + keyPetted +
@@ -723,6 +839,13 @@ window.__TESTS.push(
                             Math.round(anchoredBubble.left) + ',' + Math.round(anchoredBubble.top) + ' ' +
                             Math.round(anchoredBubble.width) + 'x' + Math.round(anchoredBubble.height) +
                             ' over pet ' + Math.round(petRect.left) + ',' + Math.round(petRect.top) + ')' +
+                          ', aboutBox=' + aboutBoxOk + ' [' + aboutShown + '/' + aboutThemes + '/' +
+                            aboutDecor + '/' + aboutStackOrder + '/' + aboutDragged + '/' +
+                            aboutEscClosed + '/' + aboutXClosed + '/' + aboutBuildOk + '/' +
+                            aboutStackOk + '/' + aboutCreditsOk + '/' + aboutLinksOk + '/' +
+                            aboutPunctOk + '/' + aboutMenuGone + '/' + aboutFocusBack + ' ' +
+                            aboutSeen.xp + '|' + aboutSeen['xp-dark'] + '|' + aboutSeen.kde3 + '|' +
+                            aboutSeen.xmas + ' z=' + zAbout + ']' +
                           ', focus=' + focusKept + '/' + focusReturned +
                           '(' + (returnedTo && (returnedTo.id || returnedTo.tagName)) + ')' +
                           ', options=' + options.join(',') };

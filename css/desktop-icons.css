@@ -13,8 +13,17 @@
      other two themes leave it to paint the same file itself, otherwise the
      white labels would sit on a flat page. The image is fixed, so the crop in
      the strip lines up with the one on <body>. */
+  /* AT-ZINDEX-1: the desktop furniture is the bottom layer of the page, and
+     every window paints over it. Three boxes carry that layer: the shortcuts
+     strip (#desk, sticky, so z-index applies) at 1, a dragged icon inside it
+     at 2, and the Recycle Bin at 1. All of them stay under the main window
+     (.win, 10 in css/window-chrome.css) and far under the floating windows of
+     the XP shell (the Projets folder and its Properties sheet at 340, the
+     System Properties panel at 350). The values are the whole scale on
+     purpose: an icon is wallpaper, so it never climbs to reach a window, and
+     a shortcut drawn over a caption bar is a bug, not a feature. */
   .desk {
-    position: sticky; top: 0; align-self: start; height: 100vh;
+    position: sticky; top: 0; z-index: 1; align-self: start; height: 100vh;
     display: flex; flex-direction: column; gap: 10px;
     padding: 14px 6px; overflow: hidden;
     background-color: #0b1a4a;
@@ -67,16 +76,18 @@
      always the containing block. Positions are kept in localStorage by the
      drag script at the end of the page. */
   .desk-item { touch-action: none; }
-  .desk-item.is-floating { position: absolute; margin: 0; z-index: 6; width: auto; max-width: 100%; }
+  .desk-item.is-floating { position: absolute; margin: 0; z-index: 2; width: auto; max-width: 100%; }
   .desk-item.is-dragging { opacity: .85; cursor: grabbing; }
   /* AT-TRASH-1: the Recycle Bin is pinned at the bottom right of the desktop,
      outside the #desk strip, so it is not part of the drag & drop grid (the
      drag script only manages .desk-item nodes inside #desk). Like the strip,
      it paints the wallpaper itself in the themes whose <body> is flat, and
      stays transparent where <body> already carries a wallpaper (XP Vortec,
-     Mandriva). Under 600px it is hidden cleanly, see the mobile block. */
+     Mandriva). Under 600px it is hidden cleanly, see the mobile block.
+     AT-ZINDEX-1: it is desktop furniture, so it sits on the desktop layer at
+     z-index 1 (120 before this task) and a window always covers it. */
   .desk-trash {
-    position: fixed; right: 14px; bottom: 14px; z-index: 120;
+    position: fixed; right: 14px; bottom: 14px; z-index: 1;
     width: 88px; margin: 0;
     background-color: #0b1a4a;
     background-image: url("../img/xp/vortec-space.jpg");

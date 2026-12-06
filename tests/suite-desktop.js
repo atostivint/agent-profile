@@ -353,10 +353,54 @@ window.__TESTS.push(
                     projOpened && projMin && propsMin && projRestored && propsRestored &&
                     closedClean && kdeBtnsHidden && kdeNoEffect && kdeMainNoEffect &&
                     xpDarkMin && xpDarkRestore && mobileOk && mobileRestore;
+      /* AT-ZINDEX-1: the desktop furniture is the bottom layer, so a window
+         always paints over it. The three boxes of that layer are read from
+         their computed z-index, the dragged state of an icon included, and the
+         order is proven by paint rather than by the numbers alone: the main
+         window is pinned over the Recycle Bin for one hit test and released
+         right after, so a shortcut drawn on a caption bar fails here. */
+      const zIndexOf = sel => {
+        const el = q(sel);
+        const z = el ? w().getComputedStyle(el).zIndex : 'auto';
+        return z === 'auto' || z === '' ? null : parseInt(z, 10);
+      };
+      const zWinEl = q('.win');
+      const zIcon = q('#desk .desk-item');
+      const zFloated = !!zIcon && !zIcon.classList.contains('is-floating');
+      if (zFloated) zIcon.classList.add('is-floating');
+      await sleep(60);
+      const zDesk = zIndexOf('#desk');
+      const zIconZ = zIndexOf('#desk .desk-item');
+      const zTrash = zIndexOf('#desk-trash');
+      const zWin = zIndexOf('.win');
+      const zWinPos = w().getComputedStyle(zWinEl).position;
+      if (zFloated) zIcon.classList.remove('is-floating');
+      await sleep(60);
+      const zTrashEl = q('#desk-trash');
+      const zBox = zTrashEl ? zTrashEl.getBoundingClientRect() : null;
+      const zSaved = zWinEl.style.cssText;
+      const zWidth = zWinEl.getBoundingClientRect().width;
+      let zOver = false;
+      if (zBox && visible(zTrashEl)) {
+        zWinEl.style.position = 'fixed';
+        zWinEl.style.margin = '0';
+        zWinEl.style.width = Math.round(zWidth) + 'px';
+        zWinEl.style.left = Math.round(zBox.left + zBox.width / 2 - zWidth) + 'px';
+        zWinEl.style.top = Math.round(zBox.top - zBox.height) + 'px';
+        await sleep(80);
+        const zHit = d().elementFromPoint(Math.round(zBox.left + zBox.width / 4),
+                                         Math.round(zBox.top + zBox.height / 2));
+        zOver = !!zHit && (zHit === zWinEl || zWinEl.contains(zHit));
+        zWinEl.style.cssText = zSaved;
+        await sleep(80);
+      }
+      const zOk = zWinPos === 'relative' && zWin === 10 && zDesk === 1 &&
+                  zTrash === 1 && zIconZ === 2 && zOver &&
+                  zWin > zDesk && zWin > zTrash && zWin > zIconZ;
       const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) &&
                  minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
                  sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack && rzOk &&
-                 scrollXpOk && kdeScrollOk && xdScrollOk && minOk;
+                 scrollXpOk && kdeScrollOk && xdScrollOk && minOk && zOk;
       return { ok, detail: 'rail=' + rail.join(',') + ', centerDelta=' + center.join(',') +
                           ', minos=' + minosSizes.join(',') +
                           ', max=' + maxed + ', restore=' + restored +
@@ -373,6 +417,9 @@ window.__TESTS.push(
                           ', two=' + projMin + '/' + propsMin + ', restores=' + projRestored + '/' +
                           propsRestored + '/' + closedClean + ', off-xp=' + kdeBtnsHidden + '/' +
                           kdeNoEffect + '/' + kdeMainNoEffect + '/' + xpDarkMin + '/' + xpDarkRestore +
-                          ', 390=' + mobileOk + '/' + mobileRestore + ')' };
+                          ', 390=' + mobileOk + '/' + mobileRestore + ')' +
+                          ', zindex=' + zOk + ' (desk=' + zDesk + ', icon=' + zIconZ +
+                          ', trash=' + zTrash + ', win=' + zWin + '/' + zWinPos +
+                          ', paintsOverTrash=' + zOver + ')' };
     }],
 );

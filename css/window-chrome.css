@@ -35,11 +35,11 @@
      desktop. It is not a taskbar: no Start button, no clock, no global bar. It
      exists only while at least one XP window is minimized, and each mini-bar
      restores its own window. The dock is anchored 8px from the right edge and
-     80px above the bottom edge: its bottom line clears the two fixed controls
-     of that corner, the Recycle Bin (#desk-trash, bottom 14px, 58px tall, top
-     at 72px) and the Minos launcher (bottom 8px, 43px tall, top at 51px), so
-     nothing overlaps. Bars stack upward from that line, right aligned, and a
-     fixed dock never widens the page, so it adds no horizontal overflow. */
+     80px above the bottom edge: its bottom line clears the fixed control of
+     that corner, the Recycle Bin (#desk-trash, bottom 14px, 58px tall, top at
+     72px), so nothing overlaps. Bars stack upward from that line, right
+     aligned, and a fixed dock never widens the page, so it adds no horizontal
+     overflow. */
   #min-dock { display: none; }
   html[data-theme="xp"] #min-dock:not([hidden]),
   html[data-theme="xp-dark"] #min-dock:not([hidden]) {
@@ -79,8 +79,8 @@
     white-space: nowrap; line-height: 1; text-align: left;
   }
   @media (max-width: 600px) {
-    /* the Recycle Bin is hidden under 600px, so only the Minos launcher
-       (top at 51px) has to stay clear below the dock */
+    /* the Recycle Bin is hidden under 600px and nothing else is pinned to that
+       corner, so the dock sits closer to the bottom edge */
     html[data-theme="xp"] #min-dock:not([hidden]),
     html[data-theme="xp-dark"] #min-dock:not([hidden]) { right: 8px; bottom: 60px; }
     .min-bar { width: 150px; }

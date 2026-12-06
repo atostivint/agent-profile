@@ -58,13 +58,12 @@
     setBaguette(baguette.getAttribute('aria-checked') !== 'true');
     Profile.ui.close('menu');
   });
-  /* Minos assistant: an XP-only Clippy-style bubble, once per session, plus a
-     pinned launcher that opens and closes it on demand. */
+  /* Minos assistant: an XP-only Clippy-style bubble, once per session, opened
+     by mode baguette, the only way in since the launcher was removed. */
   const menu = document.getElementById('xp-menu');
   const assistant = document.getElementById('minos-assistant');
   const assistantClose = document.getElementById('minos-assistant-close');
   const assistantTail = assistant ? assistant.querySelector('.ma-tail') : null;
-  const assistantLauncher = document.getElementById('minos-launcher');
   const assistantDismissBox = document.getElementById('minos-assistant-dismiss');
   const assistantGroup = assistant ? assistant.querySelector('[role="radiogroup"]') : null;
   const assistantOptions = assistant ? [...assistant.querySelectorAll('[role="radio"]')] : [];
@@ -125,17 +124,15 @@
     stopAssistantTracking();
     const handBack = assistantHandBack();
     assistant.hidden = true;
-    syncLauncher();
     if (!handBack) return;
     const target = assistantFallbackFocus();
     if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
   }
   /* The bubble follows the pet horizontally, clamped to the viewport, with the
-     tail underneath pointing at it. The launcher is the anchor when the pet is
-     off, so the bubble never flies to a corner with nothing to point at. */
+     tail underneath pointing at it. The pet is the only anchor: mode baguette
+     shows it before the bubble can be scheduled. */
   const assistantAnchor = () => {
     if (minos && !minos.hidden && minos.getClientRects().length) return minos.getBoundingClientRect();
-    if (assistantLauncher && assistantLauncher.getClientRects().length) return assistantLauncher.getBoundingClientRect();
     return null;
   };
   const placeAssistant = () => {
@@ -173,11 +170,6 @@
     if (assistantTrackFrame) cancelAnimationFrame(assistantTrackFrame);
     assistantTrackFrame = 0;
   };
-  const syncLauncher = () => {
-    if (assistantLauncher && assistant) {
-      assistantLauncher.setAttribute('aria-expanded', String(!assistant.hidden));
-    }
-  };
   const openAssistant = () => {
     assistantTimer = null;
     if (!assistant || assistantSeen || assistantDismissed) return;
@@ -185,7 +177,6 @@
     rememberAssistant();
     assistant.hidden = false;
     syncDismissBox();
-    syncLauncher();
     /* Minos stops to speak, and the bubble is placed just above it. */
     minos.classList.add('is-paused');
     placeAssistant();
@@ -213,23 +204,6 @@
     if (minos && !minos.hidden) minos.classList.remove('is-paused');
     rememberAssistant();
   };
-  /* The pinned icon is an explicit request, so it still opens a bubble the
-     visitor dismissed earlier; dismissing only silences the unsolicited tip. */
-  const toggleAssistant = () => {
-    if (!assistant) return;
-    if (!assistant.hidden) { closeAssistant(); return; }
-    if (!assistantIsXp()) return;
-    rememberAssistant();
-    assistant.hidden = false;
-    syncDismissBox();
-    syncLauncher();
-    if (minos && !minos.hidden) minos.classList.add('is-paused');
-    placeAssistant();
-    startAssistantTracking();
-    const first = assistantOptions.find(o => o.getAttribute('aria-checked') === 'true') || assistantOptions[0];
-    if (first) first.focus({ preventScroll: true });
-  };
-  if (assistantLauncher) assistantLauncher.addEventListener('click', toggleAssistant);
   /* One option checked at a time, roving tabindex: the group is one tab stop
      and the arrows move the selection, as a native radio group does. */
   const selectAssistantOption = (option, moveFocus) => {

@@ -542,6 +542,53 @@
   }
   html[data-theme="kde3"] .back-link a { color:#0033cc; }
   html[data-theme="kde3"] :focus-visible { outline:1px dotted #000000; outline-offset:1px; }
+  /* AT-KDE3-3: the Mandriva KDE 3.5 window of the panel. The two XP skins draw
+     the Internet Explorer title bar of Windows, so kde3 draws the Plastik one:
+     the same gradient as index.html, the round Plastik buttons, and, in place
+     of the Windows flag, the Konqueror icon of the window that hosts this
+     dialog. The title names the application after the dialog, as Konqueror
+     does, and the embedded view still hides the whole bar, because there the
+     parent panel draws the chrome. */
+  html[data-theme="kde3"] .titlebar {
+    display:flex; align-items:center; gap:6px; flex:0 0 auto;
+    padding:3px 2px 3px 6px; color:#ffffff; font:400 12px/1.5 Verdana, Tahoma, sans-serif;
+    border-bottom:1px solid #3c3c3c; border-radius:7px 7px 0 0;
+    background:linear-gradient(180deg, #67afd2 0%, #63abd0 30%, #5fa6ce 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  html[data-theme="kde3"] .tb-ico { display:inline-flex; }
+  html[data-theme="kde3"] .tb-ico img {
+    display:block; width:16px; height:16px; content:url("img/kde3/hi16-app-konqueror.png");
+  }
+  html[data-theme="kde3"] .tb-title {
+    flex:1 1 auto; min-width:0; margin-left:2px; line-height:normal; color:#ffffff;
+    font:700 12px Verdana, Tahoma, sans-serif; text-shadow:1px 1px 0 rgba(0,0,0,.5);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  html[data-theme="kde3"] .tb-title::after { content:" - Konqueror"; }
+  html[data-theme="kde3"] .tb-btns { display:flex; gap:2px; margin-left:auto; }
+  html[data-theme="kde3"] .tb-btn {
+    position:relative; display:flex; align-items:center; justify-content:center;
+    width:22px; height:22px; padding:0; border:0; background:transparent;
+  }
+  html[data-theme="kde3"] .tb-btn::before {
+    content:""; position:static; width:14px; height:14px; border-radius:50%;
+    border:1px solid #3c6a94; box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 1px 0 rgba(0,0,0,.25);
+    background:linear-gradient(180deg, #5f9fd0 0%, #4f92c4 60%, #4788bb 100%);
+  }
+  html[data-theme="kde3"] .tb-btn::after {
+    content:""; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    box-shadow:1px 1px 0 #33648c;
+  }
+  html[data-theme="kde3"] .tb-min::after { width:6px; height:2px; background:#ffffff; }
+  html[data-theme="kde3"] .tb-max::after { width:7px; height:6px; border:1px solid #ffffff; }
+  html[data-theme="kde3"] .tb-x::before { border-color:#8c4034; background:linear-gradient(180deg, #d98a7a 0%, #c05a48 60%, #a8402f 100%); }
+  html[data-theme="kde3"] .tb-x::after {
+    width:8px; height:8px; border:0;
+    background:
+      linear-gradient(45deg, transparent 38%, #ffffff 38%, #ffffff 62%, transparent 62%),
+      linear-gradient(-45deg, transparent 38%, #ffffff 38%, #ffffff 62%, transparent 62%);
+  }
 
   @media (max-width:640px) {
     body { padding:12px 10px 18px; }

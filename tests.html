@@ -599,13 +599,139 @@
         mandrivaSize = mimg.naturalWidth + 'x' + mimg.naturalHeight;
       } catch (e) { mandrivaServed = 0; }
       const mandrivaOk = mandrivaBg && mandrivaServed === 200 && mandrivaSize === '1920x1200';
+      /* AT-KDE3-3: in kde3 the Internet Explorer chrome gives way to the
+         Konqueror one, and the Projets folder to the Konqueror file manager.
+         Three rows replace the menu, the toolbar and the address bar, the title
+         bar and the window icon name Konqueror, the location bar follows the
+         section the page is on, its history menu opens and closes, Enter and
+         the Go action both send what the field holds, EraseLocation empties it,
+         and the file manager shows the kfm title icon of kdebase 3.5.9 and the
+         Crystal folder of its status bar. Every bitmap below is a file of
+         img/kde3/, fetched from this repo, so nothing here is drawn. */
+      const konqRows = ['.konq-menubar', '.konq-toolbar', '.konq-locbar'];
+      const konqShown = konqRows.every(s => visible(q(s)));
+      const konqTitle = (q('.title-kde3') || {}).textContent || '';
+      const konqWinIco = q('.konq-win-icon img');
+      const konqIcoOk = !!konqWinIco &&
+        new URL(konqWinIco.getAttribute('src'), w().location.href).pathname.endsWith('/img/kde3/hi16-app-konqueror.png') &&
+        Math.round(konqWinIco.getBoundingClientRect().width) === 16 &&
+        konqWinIco.naturalWidth === 16;
+      const konqFiles = ['cr16-action-editclear.png', 'cr16-filesys-folder.png',
+        'cr22-action-back.png', 'cr22-action-bookmark.png', 'cr22-action-fileprint.png',
+        'cr22-action-find.png', 'cr22-action-forward.png', 'cr22-action-gohome.png',
+        'cr22-action-goto.png', 'cr22-action-history.png', 'cr22-action-reload.png',
+        'cr22-action-stop.png', 'cr22-action-up.png', 'cr22-action-view_detailed.png',
+        'cr22-filesys-folder.png', 'cr32-filesys-folder.png',
+        'hi16-app-kfm.png', 'hi16-app-konqueror.png', 'hi32-app-konqueror.png'];
+      const konqServed = [];
+      for (const file of konqFiles) {
+        try { konqServed.push((await fetch(new URL('img/kde3/' + file, w().location.href), { cache: 'no-store' })).status); }
+        catch (e) { konqServed.push(0); }
+      }
+      const konqAssetsOk = konqServed.length === konqFiles.length && konqServed.every(s => s === 200);
+      const konqFr = w().document.documentElement.lang === 'fr';
+      const konqHash = konqFr ? '#about-me-fr' : '#about-me';
+      const konqInput = q('#konq-url-input');
+      const konqHist = q('#konq-hist');
+      const konqHistBtn = q('#konq-hist-btn');
+      /* one writer feeds both bars, so the location field and the address field
+         must agree whatever section the page sits on */
+      const konqTrackOk = !!konqInput && !!q('#xp-address-input') &&
+                          konqInput.value === q('#xp-address-input').value;
+      let konqHistOk = false;
+      if (konqHistBtn && konqHist && konqInput) {
+        konqHistBtn.click();
+        const opened = !konqHist.hidden && konqHistBtn.getAttribute('aria-expanded') === 'true' &&
+                       visible(konqHist);
+        konqHistBtn.click();
+        const closed = konqHist.hidden && konqHistBtn.getAttribute('aria-expanded') === 'false';
+        const about = q('#konq-hist [data-nav="about"]');
+        if (about) about.click();
+        konqHistOk = opened && closed && !!about && w().location.hash === konqHash &&
+                     konqHist.hidden && konqInput.value === 'https://alexandre.tostivint.bzh/' + konqHash;
+      }
+      let konqField = [false, false, false];
+      if (konqInput) {
+        const sentHash = konqFr ? '#contact-fr' : '#contact';
+        konqInput.value = 'https://alexandre.tostivint.bzh/' + sentHash;
+        const clearBtn = q('#konq-clear');
+        if (clearBtn) clearBtn.click();
+        const cleared = konqInput.value === '' && d().activeElement === konqInput;
+        konqInput.value = 'https://alexandre.tostivint.bzh/' + sentHash;
+        konqInput.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+        const sent = w().location.hash === sentHash &&
+                     konqInput.value === 'https://alexandre.tostivint.bzh/' + sentHash;
+        konqInput.value = 'https://alexandre.tostivint.bzh/';
+        const goBtn = q('#konq-go');
+        if (goBtn) goBtn.click();
+        const home = konqInput.value === 'https://alexandre.tostivint.bzh/';
+        konqField = [cleared, sent, home];
+      }
+      const konqFieldOk = konqField.every(Boolean);
+      /* the Projets window is the Konqueror file manager in kde3 */
+      click('#desk-projets');
+      const projKdeOpen = await waitFor(() => visible(q('#proj-win')), 1500);
+      const kfmIco = q('#proj-bar .konq-fm-ico');
+      const kfmXpIco = q('#proj-bar .proj-bar-ico:not(.konq-fm-ico)');
+      const konqObj = q('#proj-status .konq-obj-ico img');
+      const konqFmOk = projKdeOpen && !!kfmIco && visible(kfmIco) && hidden(kfmXpIco) &&
+        Math.round(kfmIco.getBoundingClientRect().width) === 16 && kfmIco.naturalWidth === 16 &&
+        !!konqObj && visible(konqObj) && konqObj.naturalWidth === 16 &&
+        new URL(konqObj.getAttribute('src'), w().location.href).pathname.endsWith('/img/kde3/cr16-filesys-folder.png');
+      click('#proj-close');
+      const projKdeClosed = await waitFor(() => hidden(q('#proj-win')), 1000);
+      const konqOk = konqShown && konqTitle.indexOf('Konqueror') >= 0 && konqIcoOk &&
+                     konqAssetsOk && konqTrackOk && konqHistOk && konqFieldOk &&
+                     konqFmOk && projKdeClosed;
       const kdePages = [];
+      const kdePagesApp = [];
       for (const page of ['index.html', 'stats.html', 'projects.html']) {
         await load(page);
         kdePages.push(page + ':' + w().document.documentElement.getAttribute('data-theme'));
+        /* AT-KDE3-3: all three pages name Konqueror in kde3, so the Mandriva
+           mode never falls back to the Internet Explorer wording. index.html
+           carries the name in the title bar, the two documents carry it in the
+           decoration of a bar that is out of the accessibility tree.
+           projects.html hosts the file manager, so its bar icon is the kfm one
+           of kdebase 3.5.9; stats.html hosts the dialog, so its icon is the
+           Konqueror one. */
+        let namesKonq = false;
+        let appIco = '';
+        if (page === 'index.html') {
+          namesKonq = ((q('.title-kde3') || {}).textContent || '').indexOf('Konqueror') >= 0;
+          appIco = (q('.konq-win-icon img') || {}).getAttribute
+            ? q('.konq-win-icon img').getAttribute('src') : '';
+        } else if (page === 'stats.html') {
+          namesKonq = (w().getComputedStyle(q('.tb-title'), '::after').content || '').indexOf('Konqueror') >= 0;
+          appIco = w().getComputedStyle(q('.tb-ico img')).content || '';
+        } else {
+          namesKonq = (w().getComputedStyle(q('.bar-title'), '::after').content || '').indexOf('Konqueror') >= 0;
+          appIco = w().getComputedStyle(q('.bar-ico')).content || '';
+        }
+        kdePagesApp.push(page + ':' + namesKonq + '/' + appIco);
+        if (page === 'stats.html') {
+          /* the harness iframe makes the page embedded, so the parent panel
+             owns the chrome there: the probe lifts that flag for the length of
+             one read, then puts it back. */
+          const root = d().documentElement;
+          const held = root.getAttribute('data-embedded');
+          root.removeAttribute('data-embedded');
+          const bar = q('.titlebar');
+          const grad = bar ? w().getComputedStyle(bar).backgroundImage : '';
+          kdePagesApp.push('stats-bar:' + (visible(bar) &&
+            grad.indexOf('rgb(103, 175, 210)') >= 0 && grad.indexOf('rgb(95, 166, 206)') >= 0));
+          if (held) root.setAttribute('data-embedded', held);
+        }
       }
       await load('index.html');
-      const kdePagesOk = kdePages.every(x => x.endsWith(':kde3'));
+      const kdePagesOk = kdePages.every(x => x.endsWith(':kde3')) &&
+                         kdePagesApp.every(x => x.indexOf(':true') > 0) &&
+                         kdePagesApp.filter(x => x.indexOf('projects.html:') === 0)
+                           .every(x => x.indexOf('hi16-app-kfm.png') > 0) &&
+                         kdePagesApp.filter(x => x.indexOf('stats.html:') === 0)
+                           .every(x => x.indexOf('hi16-app-konqueror.png') > 0) &&
+                         kdePagesApp.filter(x => x.indexOf('index.html:') === 0)
+                           .every(x => x.indexOf('hi16-app-konqueror.png') > 0);
       const metadata = await metadataChecks();
       const webmcp = await webmcpChecks();
       /* AT-MINIMIZE-1 brings [data-window="min"] back on purpose, so it left

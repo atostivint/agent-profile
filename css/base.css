@@ -66,14 +66,11 @@
      The three other themes already passed and keep their exact colours: the
      XP Luna and Mandriva KDE 3.5 looks are not touched.
 
-     One pair measured under 4.5 outside this sheet and is reported rather than
-     patched here: the primary call to action of the XP theme takes the
-     linear-gradient(#5aa0ff, #1a5fd0) declared in css/portfolio.css (line 209),
-     with #ffffff text. White measures 2.66 on the light stop and 5.85 on the
-     dark one, so the upper half of the button is under AA for 14px bold text;
-     the same sheet gives xp-dark 8.62 and kde3 8.85, both fine. css/base.css
-     and css/theme-*.css do not own that rule and the human layer of the profile
-     belongs to another lane, so the fix is left to whoever owns it. */
+     One pair measured under 4.5 outside this sheet was patched in its owner
+     sheet: the primary call to action of the XP theme now takes the
+     linear-gradient(#2f6fe0, #1a5fd0) declared in css/portfolio.css, with
+     #ffffff text, measuring 4.70 on the light stop and 5.85 on the dark one,
+     so the whole button is AA for 14px bold text. */
 
   html[data-theme="xp"] body { font-family: Tahoma, Verdana, sans-serif; font-size: 12px; }
   /* Local XP-era wallpaper behind the window, not inside it: .win paints its

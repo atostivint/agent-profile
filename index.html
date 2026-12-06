@@ -48,6 +48,13 @@
     document.documentElement.setAttribute('data-theme', 'xp');
     document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
   }
+  /* AT-NOTICE-1 fix: a bar dismissed earlier in this session stays dismissed
+     from the first paint, so it never flashes back on a reload. */
+  try {
+    if (sessionStorage.getItem('profile-ie-infobar-dismissed') === '1') {
+      document.documentElement.classList.add('is-notice-dismissed');
+    }
+  } catch (e) {}
 })();
 </script>
 <script type="application/ld+json">
@@ -310,15 +317,9 @@
     background-attachment: fixed;
   }
   html[data-theme="xp"] .win { border: 3px solid #0054e3; border-radius: 8px 8px 0 0; box-shadow: 0 10px 28px rgba(10,36,106,.26); }
-  html[data-theme="xp"] .bar {
-    background: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #06f 88%, #003dd9 100%);
-    border-bottom: 1px solid #0a246a; border-radius: 5px 5px 0 0; padding: 3px 6px; gap: 6px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
-  }
   html[data-theme="xp"] .bar .dot, html[data-theme="xp"] .bar .title-default { display: none; }
   .bar .title-xp { display: none; }
   html[data-theme="xp"] .bar .title-xp { display: inline; }
-  html[data-theme="xp"] .bar .title { margin-left: 2px; color: #ffffff; font: 700 12px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a; }
   html[data-theme="xp"] h1::before, html[data-theme="xp"] h2::before { content: none; }
   html[data-theme="xp"] h3::before { content: none; }
   html[data-theme="xp"] .quicklinks a,
@@ -546,13 +547,36 @@
   .ie-infobar a { color: #0000cc; text-decoration: underline; }
   .ie-infobar a:hover { color: #cc0000; }
   .ie-infobar a:focus-visible { outline: 1px dotted #000000; outline-offset: 1px; }
+  /* AT-NOTICE-1 fix: the cross at the right end of the strip. A real button,
+     so Enter and Space activate it and the keyboard reaches it; the glyph is
+     hidden from the accessibility tree and the name comes from aria-label,
+     which the language script keeps in the page language. */
+  .ie-infobar-close {
+    flex: 0 0 auto; margin-left: auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; padding: 0;
+    border: 1px solid #aca899; border-radius: 2px;
+    background: #fffbe6; color: #000000;
+    font: 11px/1 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    cursor: pointer;
+  }
+  .ie-infobar-close:hover { background: #fff3a8; border-color: #8d8a78; }
+  .ie-infobar-close:active { background: #ffe873; }
+  .ie-infobar-close:focus-visible { outline: 1px dotted #000000; outline-offset: 1px; }
+  html.is-notice-dismissed #ie-infobar { display: none; }
   html[data-theme="kde3"] .ie-infobar { border-bottom-color: #b4b4b4; font-size: 12px; }
+  html[data-theme="kde3"] .ie-infobar-close { border-color: #b4b4b4; border-radius: 1px; font-size: 12px; }
   html[data-theme="xp-dark"] .ie-infobar {
     background: #2c2c30; color: #e6e6e6; border-bottom: 1px solid #000000; font-size: 12px;
   }
   html[data-theme="xp-dark"] .ie-infobar a { color: #8ab4f8; }
   html[data-theme="xp-dark"] .ie-infobar a:hover { color: #ffffff; }
   html[data-theme="xp-dark"] .ie-infobar a:focus-visible { outline: 1px dotted #ffffff; outline-offset: 1px; }
+  html[data-theme="xp-dark"] .ie-infobar-close {
+    background: #43434d; border-color: #6a6a76; color: #e6e6e6;
+  }
+  html[data-theme="xp-dark"] .ie-infobar-close:hover { background: #55555f; color: #ffffff; }
+  html[data-theme="xp-dark"] .ie-infobar-close:focus-visible { outline: 1px dotted #ffffff; outline-offset: 1px; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -1002,12 +1026,147 @@
   .props-panel.is-sized, .proj-win.is-sized { transform: none; }
   .is-resizing, .is-resizing * { user-select: none; }
   .props-panel.is-resizing #props-frame { pointer-events: none; }
-  .bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: var(--chrome); border-bottom: 1px solid var(--line); }
+  /* AT-WINCHROME-1: the title bar itself is painted by the shared window
+     decorator at the end of this sheet, which owns the padding, the surface
+     and the typography for every window. What stays here are the three
+     decorative dots of the non-XP bar. */
   .dot { width: 11px; height: 11px; border-radius: 50%; }
   .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
-  .bar .title { margin-left: 10px; color: var(--dim); font-size: 12px; letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .win .body { padding: 30px 34px 34px; counter-reset: work; }
   .win .body > :first-child { margin-top: 0; }
+
+  /* AT-SCROLL-1: above 600px the window fills the viewport height and its
+     visible language panel is the scroll host, so the desktop page never
+     scrolls and the scrollbar sits on the window edge like a document
+     window. Under 600px the window keeps its natural height and the page
+     scrolls, so the mobile layout is untouched. */
+  @media (min-width: 601px) {
+    .win { display: flex; flex-direction: column; height: calc(100vh - 66px); max-height: calc(100vh - 66px); }
+    .win.is-maximized { height: calc(100vh - 20px); max-height: calc(100vh - 20px); }
+    .win > .bar, .win > .xp-toolbar, .win > .xp-address, .win > .ie-infobar,
+    .win > .xp-statusbar { flex: 0 0 auto; }
+    .win .lang {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+      overscroll-behavior: contain;
+    }
+    /* base theme: a thin neutral gutter, replaced per theme below */
+    .win .lang::-webkit-scrollbar { width: 15px; height: 15px; }
+    .win .lang::-webkit-scrollbar-track { background: var(--chrome); box-shadow: inset 1px 0 0 var(--line); }
+    .win .lang::-webkit-scrollbar-thumb { background: var(--line); border-radius: 7px; }
+    .win .lang::-webkit-scrollbar-thumb:hover { background: var(--mark); }
+    .win .lang::-webkit-scrollbar-corner { background: var(--chrome); }
+
+    /* XP Luna: 17px beige gutter, sunken track, bevelled slider with the
+       three grip lines at its centre, arrow buttons in the same face. */
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar { width: 17px; height: 17px; }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-track {
+      background: #f1efe2; box-shadow: inset 1px 0 0 #d4d0c8;
+    }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-thumb {
+      background-color: #ece9d8;
+      background-image:
+        repeating-linear-gradient(180deg, #7f7c6d 0 1px, transparent 1px 4px),
+        linear-gradient(90deg, #ffffff 0%, #f1efe2 30%, #dcd8c8 70%, #b7b2a0 100%);
+      background-size: 7px 9px, 100% 100%;
+      background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+      border: 1px solid #c3bead; border-radius: 2px;
+      box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #a9a494;
+    }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-button:single-button {
+      display: block; width: 17px; height: 17px; background-color: #ece9d8;
+      background-image: linear-gradient(90deg, #ffffff 0%, #f1efe2 35%, #dcd8c8 75%, #b7b2a0 100%);
+      background-position: 0 0; background-repeat: no-repeat;
+      box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #a9a494;
+    }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-button:single-button:vertical:decrement {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M3.5 0 7 4H0z' fill='%231b1b1b'/%3E%3C/svg%3E"), linear-gradient(90deg, #ffffff 0%, #f1efe2 35%, #dcd8c8 75%, #b7b2a0 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-button:single-button:vertical:increment {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7L3.5 4z' fill='%231b1b1b'/%3E%3C/svg%3E"), linear-gradient(90deg, #ffffff 0%, #f1efe2 35%, #dcd8c8 75%, #b7b2a0 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="xp"] .win .lang::-webkit-scrollbar-corner { background: #ece9d8; }
+
+    /* XP dark: the same geometry in the dark chrome (#26262b track, steel
+       slider with a light hairline, pale arrows). */
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar { width: 17px; height: 17px; }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-track {
+      background: #26262b; box-shadow: inset 1px 0 0 #000000;
+    }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-thumb {
+      background-color: #3a3a42;
+      background-image:
+        repeating-linear-gradient(180deg, #a9a9b4 0 1px, transparent 1px 4px),
+        linear-gradient(90deg, #7a7a86 0%, #56565f 45%, #33333a 100%);
+      background-size: 7px 9px, 100% 100%;
+      background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+      border: 1px solid #8a8a96; border-radius: 2px;
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .18), inset -1px -1px 0 #000000;
+    }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-button:single-button {
+      display: block; width: 17px; height: 17px; background-color: #3a3a42;
+      background-image: linear-gradient(90deg, #6e6e7a 0%, #4a4a54 45%, #26262b 100%);
+      background-position: 0 0; background-repeat: no-repeat;
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .18), inset -1px -1px 0 #000000;
+    }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-button:single-button:vertical:decrement {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M3.5 0 7 4H0z' fill='%23dcdce2'/%3E%3C/svg%3E"), linear-gradient(90deg, #6e6e7a 0%, #4a4a54 45%, #26262b 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-button:single-button:vertical:increment {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7L3.5 4z' fill='%23dcdce2'/%3E%3C/svg%3E"), linear-gradient(90deg, #6e6e7a 0%, #4a4a54 45%, #26262b 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="xp-dark"] .win .lang::-webkit-scrollbar-corner { background: #26262b; }
+
+    /* KDE 3.5 Plastik: 16px grey gutter, flat bevelled slider, no grip. */
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar { width: 16px; height: 16px; }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-track {
+      background: #e2e2e2; box-shadow: inset 1px 0 0 #b4b4b4;
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #fefefe 0%, #e6e6e6 45%, #c9c9c9 100%);
+      border: 1px solid #9a9a9a; border-radius: 0;
+      box-shadow: inset 1px 1px 0 #ffffff;
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(90deg, #ffffff 0%, #ededed 45%, #d5d5d5 100%);
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-button:single-button {
+      display: block; width: 16px; height: 16px; background-color: #e2e2e2;
+      background-image: linear-gradient(90deg, #fefefe 0%, #e6e6e6 45%, #c9c9c9 100%);
+      background-position: 0 0; background-repeat: no-repeat;
+      box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #b4b4b4;
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-button:single-button:vertical:decrement {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M3.5 0 7 4H0z' fill='%233a3a3a'/%3E%3C/svg%3E"), linear-gradient(90deg, #fefefe 0%, #e6e6e6 45%, #c9c9c9 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-button:single-button:vertical:increment {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7L3.5 4z' fill='%233a3a3a'/%3E%3C/svg%3E"), linear-gradient(90deg, #fefefe 0%, #e6e6e6 45%, #c9c9c9 100%);
+      background-size: 7px 4px, 100% 100%; background-position: center center, 0 0;
+      background-repeat: no-repeat, no-repeat;
+    }
+    html[data-theme="kde3"] .win .lang::-webkit-scrollbar-corner { background: #e2e2e2; }
+
+    /* Firefox has no ::-webkit-scrollbar: it gets the standard properties at
+       the theme colours instead. Chromium ignores them, so the pseudo rules
+       above stay in charge there. */
+    @supports not selector(::-webkit-scrollbar) {
+      .win .lang { scrollbar-width: thin; scrollbar-color: var(--line) var(--chrome); }
+      html[data-theme="xp"] .win .lang { scrollbar-color: #cdcac1 #f1efe2; }
+      html[data-theme="xp-dark"] .win .lang { scrollbar-color: #56565f #26262b; }
+      html[data-theme="kde3"] .win .lang { scrollbar-color: #c9c9c9 #e2e2e2; }
+    }
+  }
 
   /* ---- document -------------------------------------------------------- */
   h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 .5rem; color: var(--head); letter-spacing: -.015em; }
@@ -2237,6 +2396,257 @@
   .minos-assistant .ma-tail::before { border-width: 9px 8px 0 8px; border-top-color: #000000; }
   .minos-assistant .ma-tail::after { left: 1px; border-width: 8px 7px 0 7px; border-top-color: #FFFFE1; }
   html[data-theme="xp"] .minos-assistant:not([hidden]) { display: block; }
+
+  /* ---- AT-WINCHROME-1: one window decorator for every window -----------
+     The document window (.win), the System Properties dialog (#props-panel),
+     the Projects folder (#proj-win) and its Properties sheet (#proj-detail)
+     are five instances of a single window. The frame, the title bar and the
+     caption buttons are therefore declared once, here, at the end of the
+     sheet: each theme only names the tokens below, so the three windows
+     cannot drift apart again and the caption buttons keep one size, one
+     shape and one glyph rule wherever they appear. Nothing here positions a
+     window: geometry, stacking and drag behaviour stay with each window. */
+  :root {
+    --wdg-frame-w: 1px;
+    --wdg-frame-c: var(--line);
+    --wdg-frame-x: var(--wdg-frame-w);
+    --wdg-frame-xc: var(--wdg-frame-c);
+    --wdg-radius: 6px;
+    --wdg-shadow: var(--shadow);
+    --wdg-bar-h: 26px;
+    --wdg-bar-bg: var(--chrome);
+    --wdg-bar-rule: var(--line);
+    --wdg-bar-fg: var(--head);
+    --wdg-bar-pad: 6px 6px 6px 12px;
+    --wdg-bar-radius: 5px 5px 0 0;
+    --wdg-bar-font: 600 12.5px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --wdg-bar-glow: none;
+    --wdg-bar-inset: none;
+    --wdg-cap: 21px;
+    --wdg-cap-bg: var(--tint);
+    --wdg-cap-line: var(--line);
+    --wdg-cap-fg: var(--ink);
+    --wdg-cap-radius: 3px;
+    --wdg-cap-inset: none;
+    --wdg-cap-lift: 1.06;
+    --wdg-cap-line-hover: var(--accent);
+    --wdg-close-bg: #c0392b;
+    --wdg-close-line: #ffffff;
+    --wdg-lock-hole: var(--chrome);
+  }
+  /* XP Luna: the measured bar of the scheme, 21px caption buttons with the
+     blue radial face, the red face for close, a 3px blue frame. */
+  html[data-theme="xp"] {
+    --wdg-frame-w: 3px; --wdg-frame-c: #0054e3;
+    --wdg-radius: 8px 8px 0 0;
+    --wdg-shadow: 0 12px 30px rgba(10,36,106,.34);
+    --wdg-bar-h: 26px;
+    --wdg-bar-bg: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #06f 88%, #003dd9 100%);
+    --wdg-bar-rule: #0a246a; --wdg-bar-fg: #ffffff;
+    --wdg-bar-pad: 2px 2px 2px 8px; --wdg-bar-radius: 5px 5px 0 0;
+    --wdg-bar-font: 700 12px/1.3 Tahoma, Verdana, sans-serif;
+    --wdg-bar-glow: 1px 1px 1px #0a246a;
+    --wdg-bar-inset: inset 0 1px 0 rgba(255,255,255,.45);
+    --wdg-cap: 21px; --wdg-cap-radius: 3px; --wdg-cap-line: #ffffff;
+    --wdg-cap-bg: radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
+    --wdg-cap-fg: #ffffff;
+    --wdg-cap-inset: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 1px rgba(0,0,0,.35);
+    --wdg-cap-lift: 1.12; --wdg-cap-line-hover: #ffffff;
+    --wdg-close-bg: radial-gradient(circle at 30% 25%, #ff9d8c 0%, #d9402b 60%, #a8200f 100%);
+    --wdg-close-line: #ffffff;
+    --wdg-lock-hole: #0a246a;
+  }
+  /* XP dark (Royale Noir): black bar from #000000 to #434343, grey face for
+     the caption buttons, the Royale red for close. */
+  html[data-theme="xp-dark"] {
+    --wdg-frame-w: 3px; --wdg-frame-c: #2c2c30;
+    --wdg-radius: 8px 8px 0 0;
+    --wdg-shadow: 0 12px 30px rgba(0,0,0,.75);
+    --wdg-bar-h: 26px;
+    --wdg-bar-bg: linear-gradient(180deg, #000000 0%, #2c2c30 45%, #434343 88%, #2c2c30 100%);
+    --wdg-bar-rule: #000000; --wdg-bar-fg: #ffffff;
+    --wdg-bar-pad: 2px 2px 2px 8px; --wdg-bar-radius: 5px 5px 0 0;
+    --wdg-bar-font: 700 12px/1.3 Tahoma, Verdana, sans-serif;
+    --wdg-bar-glow: 1px 1px 1px #000000;
+    --wdg-bar-inset: inset 0 1px 0 rgba(255,255,255,.14);
+    --wdg-cap: 21px; --wdg-cap-radius: 3px; --wdg-cap-line: #8a8a96;
+    --wdg-cap-bg: radial-gradient(circle at 30% 25%, #6e6e7a 0%, #3a3a44 60%, #1b1b20 100%);
+    --wdg-cap-fg: #ffffff;
+    --wdg-cap-inset: inset 0 1px 0 rgba(255,255,255,.35), 0 1px 1px rgba(0,0,0,.7);
+    --wdg-cap-lift: 1.15; --wdg-cap-line-hover: #ffffff;
+    --wdg-close-bg: radial-gradient(circle at 30% 25%, #b5584a 0%, #8a2b1c 60%, #4a1208 100%);
+    --wdg-close-line: #c89a92;
+    --wdg-lock-hole: #232329;
+  }
+  /* Mandriva KDE 3.5 (Plastik): blue title bar, 1px dark frame with the blue
+     side edges, round 18px buttons, the same circle for close. */
+  html[data-theme="kde3"] {
+    --wdg-frame-w: 1px; --wdg-frame-c: #3c3c3c;
+    --wdg-frame-x: 3px; --wdg-frame-xc: #5ba2cc;
+    --wdg-radius: 8px 8px 0 0;
+    --wdg-shadow: 0 8px 24px rgba(0,0,0,.34);
+    --wdg-bar-h: 26px;
+    --wdg-bar-bg: linear-gradient(180deg, #67afd2 0%, #63abd0 30%, #5fa6ce 100%);
+    --wdg-bar-rule: #3c3c3c; --wdg-bar-fg: #ffffff;
+    --wdg-bar-pad: 3px 4px 3px 5px; --wdg-bar-radius: 7px 7px 0 0;
+    --wdg-bar-font: 700 12px/1.4 "DejaVu Sans", Verdana, sans-serif;
+    --wdg-bar-glow: 1px 1px 0 rgba(0,0,0,.5);
+    --wdg-bar-inset: inset 0 1px 0 rgba(255,255,255,.35);
+    --wdg-cap: 18px; --wdg-cap-radius: 50%; --wdg-cap-line: #3c6a94;
+    --wdg-cap-bg: linear-gradient(180deg, #5f9fd0 0%, #4f92c4 60%, #4788bb 100%);
+    --wdg-cap-fg: #ffffff;
+    --wdg-cap-inset: inset 0 1px 0 rgba(255,255,255,.4), 0 1px 0 rgba(0,0,0,.25);
+    --wdg-cap-lift: 1.08; --wdg-cap-line-hover: #2a5c86;
+    --wdg-close-bg: linear-gradient(180deg, #5f9fd0 0%, #4f92c4 60%, #4788bb 100%);
+    --wdg-close-line: #3c6a94;
+    --wdg-lock-hole: #3c6a94;
+  }
+  html[data-theme] .win,
+  html[data-theme] .props-panel,
+  html[data-theme] .proj-win,
+  html[data-theme] .proj-detail {
+    border: var(--wdg-frame-w) solid var(--wdg-frame-c);
+    border-left: var(--wdg-frame-x) solid var(--wdg-frame-xc);
+    border-right: var(--wdg-frame-x) solid var(--wdg-frame-xc);
+    border-radius: var(--wdg-radius);
+    box-shadow: var(--wdg-shadow);
+  }
+  html[data-theme] .bar,
+  html[data-theme] .props-bar,
+  html[data-theme] .proj-bar {
+    display: flex; align-items: center; gap: 6px;
+    min-height: var(--wdg-bar-h); margin: 0;
+    padding: var(--wdg-bar-pad);
+    background: var(--wdg-bar-bg);
+    border: 0; border-bottom: 1px solid var(--wdg-bar-rule);
+    border-radius: var(--wdg-bar-radius);
+    box-shadow: var(--wdg-bar-inset);
+    color: var(--wdg-bar-fg);
+    font: var(--wdg-bar-font);
+    text-shadow: var(--wdg-bar-glow);
+    user-select: none; -webkit-user-select: none;
+  }
+  html[data-theme] .bar .title,
+  html[data-theme] .props-title,
+  html[data-theme] .proj-title {
+    flex: 1 1 auto; min-width: 0; margin: 0;
+    color: inherit; font: inherit; text-shadow: inherit;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html[data-theme] .xp-controls button,
+  html[data-theme] .props-btn,
+  html[data-theme] .proj-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: var(--wdg-cap); height: var(--wdg-cap);
+    min-width: var(--wdg-cap); min-height: var(--wdg-cap);
+    position: relative; padding: 0; margin: 0; cursor: pointer;
+    border: 1px solid var(--wdg-cap-line);
+    border-radius: var(--wdg-cap-radius);
+    background: var(--wdg-cap-bg);
+    box-shadow: var(--wdg-cap-inset);
+    color: var(--wdg-cap-fg);
+    font: 700 12px/1 Tahoma, Verdana, sans-serif;
+    text-shadow: none;
+  }
+  /* The face is on the button now, not on a pseudo element, and it is the
+     same face in all three windows. */
+  html[data-theme] .xp-controls button::before { content: none; }
+  html[data-theme] .xp-controls button:hover,
+  html[data-theme] .props-btn:hover,
+  html[data-theme] .proj-btn:hover {
+    border-color: var(--wdg-cap-line-hover);
+    background: var(--wdg-cap-bg);
+    filter: brightness(var(--wdg-cap-lift));
+  }
+  html[data-theme] .props-help { border-radius: var(--wdg-cap-radius); }
+  html[data-theme] .props-help span { display: block; line-height: 1; }
+  /* Close is the red face of the scheme, in every window that carries one. */
+  html[data-theme] #props-close,
+  html[data-theme] #proj-close,
+  html[data-theme] #proj-detail-close {
+    background: var(--wdg-close-bg);
+    border-color: var(--wdg-close-line);
+    color: #ffffff;
+  }
+  html[data-theme] .props-lock-ico { color: var(--wdg-cap-fg); margin-top: 2px; }
+  html[data-theme] .props-lock-ico::after { background: var(--wdg-lock-hole); }
+  /* Glyphs, drawn once for the caption buttons of every window. */
+  html[data-theme] .xp-controls .xp-max::after {
+    content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 11px; height: 9px; box-sizing: border-box;
+    border: 1.5px solid #ffffff; border-top-width: 3px;
+  }
+  html[data-theme] .xp-controls .xp-max[aria-pressed="true"]::after {
+    width: 9px; height: 8px;
+    box-shadow: 3px -3px 0 -1px #ffffff, 3px -3px 0 0 rgba(0,0,0,.45);
+  }
+  html[data-theme] .xp-controls .xp-min::after,
+  html[data-theme] .xp-min-btn::after {
+    content: ""; position: absolute; left: 50%; bottom: 25%; transform: translateX(-50%);
+    width: 9px; height: 2px; background: #ffffff;
+  }
+  /* Title bar icon slot. Every window carries at most one 16px bitmap, at the
+     same place and the same size, so the four title bars line their text up on
+     the same x. The properties sheet is the only window that had none. */
+  :root { --wdg-ico: 16px; }
+  html[data-theme] .wdg-ico,
+  html[data-theme] .bar .xp-window-icon,
+  html[data-theme] .proj-bar-ico {
+    display: inline-block; flex: 0 0 var(--wdg-ico);
+    width: var(--wdg-ico); height: var(--wdg-ico);
+    object-fit: contain; image-rendering: pixelated;
+  }
+  /* KDE 3.5 keeps its iconless decorator, exactly like the main window, whose
+     icon is XP only. */
+  html:not([data-theme="xp"]):not([data-theme="xp-dark"]) .props-bar .wdg-ico { display: none; }
+  /* Client well and status strip: the last two surfaces a window owns. Both
+     are tokens here, so the document window, the properties sheet and the
+     Explorer folder share one well colour and one status face per theme. */
+  :root {
+    --wdg-client-bg: var(--panel);
+    --wdg-status-bg: var(--chrome);
+    --wdg-status-rule: var(--line);
+    --wdg-status-fg: var(--ink);
+  }
+  html[data-theme="xp"] {
+    --wdg-client-bg: #ffffff; --wdg-status-bg: #ece9d8;
+    --wdg-status-rule: #d4d0c8; --wdg-status-fg: #1b1b1b;
+  }
+  html[data-theme="xp-dark"] {
+    --wdg-client-bg: #1f1f23; --wdg-status-bg: #2c2c30;
+    --wdg-status-rule: #000000; --wdg-status-fg: #e6e6e6;
+  }
+  html[data-theme="kde3"] {
+    --wdg-client-bg: #fefefc; --wdg-status-bg: #e2e2e2;
+    --wdg-status-rule: #7a7a7a; --wdg-status-fg: #000000;
+  }
+  html[data-theme] #props-frame,
+  html[data-theme] .proj-body,
+  html[data-theme] .proj-detail-body { background: var(--wdg-client-bg); }
+  html[data-theme] .xp-statusbar,
+  html[data-theme] .proj-status {
+    flex: 0 0 auto;
+    background: var(--wdg-status-bg);
+    border-top: 1px solid var(--wdg-status-rule);
+    color: var(--wdg-status-fg);
+  }
+  /* The caption glyphs of the properties sheet: the bare ? and X of the
+     scheme, centred on the button face instead of sitting on its baseline. */
+  html[data-theme] #props-close > span,
+  html[data-theme] #props-about > span,
+  html[data-theme] #proj-close > span,
+  html[data-theme] #proj-detail-close > span {
+    display: block; line-height: 1; transform: translateY(-1px);
+  }
+  html[data-theme] .props-btn:focus-visible,
+  html[data-theme] .proj-btn:focus-visible,
+  html[data-theme] .xp-controls button:focus-visible {
+    outline: 1px dotted var(--wdg-cap-fg); outline-offset: -3px;
+  }
+  /* Printing drops the window chrome, as it did before this block. */
+  @media print {
+    html[data-theme] .bar { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -2391,11 +2801,13 @@
            bitmap of xpsp2res.dll (ICONGROUP 6105, see img/MANIFEST.md); the
            label and the /index.md link follow the page language through
            data-en/data-fr, and the link stays a real anchor so the keyboard
-           reaches it on every theme. -->
+           reaches it on every theme. The cross on the right dismisses the
+           bar for the session (AT-NOTICE-1 fix). -->
       <div class="ie-infobar" id="ie-infobar" role="note">
         <img class="ie-infobar-ico" src="img/xp/xp-shield.png" alt="" width="16" height="16" />
         <span class="ie-infobar-msg" id="ie-infobar-msg" data-en="Are you an agent? The machine-readable profile is" data-fr="Vous êtes un agent ? Le profil lisible par machine est">Are you an agent? The machine-readable profile is</span>
         <a class="ie-infobar-link" id="ie-infobar-link" href="/index.md">/index.md</a>
+        <button type="button" class="ie-infobar-close" id="ie-infobar-close" aria-label="Dismiss this notice" title="Dismiss this notice" data-en="Dismiss this notice" data-fr="Masquer cet avis"><span aria-hidden="true">&#215;</span></button>
       </div>
       <div class="lang" lang="en" id="lang-en">
        <div class="body">
@@ -3004,6 +3416,7 @@ handshake_agent=machine-signal
 </div>
 <div class="props-panel" id="props-panel" role="dialog" aria-label="System Properties" data-en="System Properties" data-fr="Propriétés du système" hidden>
   <div class="props-bar" id="props-drag">
+    <img class="wdg-ico" src="img/xp/xp-properties.png" alt="" width="16" height="16" />
     <span class="props-title" id="props-title" data-en="System Properties" data-fr="Propriétés du système">System Properties</span>
     <button type="button" class="props-btn" id="props-lock" role="switch" aria-checked="true" aria-label="Unlock window" title="Unlock window" data-en="Unlock window" data-fr="Déverrouiller la fenêtre"><span class="props-lock-ico" aria-hidden="true"></span></button>
     <button type="button" class="props-btn props-help" id="props-about" aria-label="Help" title="Help" data-en="Help" data-fr="Aide"><span aria-hidden="true">?</span></button>
@@ -4532,9 +4945,10 @@ handshake_agent=machine-signal
 <script>
 (() => {
   /* AT-STATUSBAR-1: every status bar scroll cell (data-sb-pos) shows the
-     scroll position of its window: the page for the main window (no
-     data-sb-target), the window body for the in-page dialogs, the embedded
-     document for the Properties panel. Updated on scroll and resize. */
+     scroll position of its window: the visible language panel above 600px
+     and the page under it for the main window (no data-sb-target), the
+     window body for the in-page dialogs, the embedded document for the
+     Properties panel. Updated on scroll and resize. */
   const cells = [...document.querySelectorAll('[data-sb-pos]')];
   const targetOf = cell => {
     const sel = cell.getAttribute('data-sb-target');
@@ -4549,6 +4963,14 @@ handshake_agent=machine-signal
     if (target.tagName === 'IFRAME') return target.contentWindow || null;
     return target;
   };
+  /* AT-SCROLL-1: above 600px the main window scrolls its own visible
+     language panel, under 600px the page scrolls. Resolved on every read so
+     a language switch moves the cell to the panel now on screen. */
+  const mainPanel = () => {
+    const panel = document.querySelector('.win .lang:not([hidden])');
+    if (!panel) return null;
+    return panel.scrollHeight - panel.clientHeight > 1 ? panel : null;
+  };
   const pctOf = cell => {
     const target = targetOf(cell);
     if (target && target.tagName === 'IFRAME') {
@@ -4560,6 +4982,11 @@ handshake_agent=machine-signal
     if (target) {
       const max = target.scrollHeight - target.clientHeight;
       return max > 0 ? Math.round(target.scrollTop / max * 100) : 0;
+    }
+    const panel = mainPanel();
+    if (panel) {
+      const panelMax = panel.scrollHeight - panel.clientHeight;
+      return panelMax > 0 ? Math.round(panel.scrollTop / panelMax * 100) : 0;
     }
     const el = document.documentElement;
     const max = el.scrollHeight - window.innerHeight;
@@ -4573,7 +5000,9 @@ handshake_agent=machine-signal
     const host = hostOf(cell);
     if (host && host !== cell._sbHost && host.addEventListener) {
       cell._sbHost = host;
-      host.addEventListener('scroll', cell._sbFn, { passive: true });
+      /* capture: the main window scrolls an inner panel, and scroll does not
+         bubble, but it still reaches window on the way down */
+      host.addEventListener('scroll', cell._sbFn, { passive: true, capture: true });
     }
     update(cell);
   };
@@ -4800,6 +5229,23 @@ handshake_agent=machine-signal
       stash.set(host, host.getAttribute('title'));
       place();
     }
+  });
+})();
+</script>
+
+<script>
+(() => {
+  /* AT-NOTICE-1 fix: the cross on the right end of the information bar hides
+     the strip. The dismissal is kept in sessionStorage, so the bar stays gone
+     for the rest of the session and comes back on the next one - which is what
+     an Internet Explorer information bar does - and the head script reads the
+     same key before the first paint so it never flashes back on a reload. */
+  const KEY = 'profile-ie-infobar-dismissed';
+  const close = document.getElementById('ie-infobar-close');
+  if (!close) return;
+  close.addEventListener('click', () => {
+    document.documentElement.classList.add('is-notice-dismissed');
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
   });
 })();
 </script>
@@ -5156,6 +5602,95 @@ handshake_agent=machine-signal
   };
   window.addEventListener('resize', onViewport, { passive: true });
   onViewport();
+})();
+</script>
+<script>
+/* Crisp support chat, on demand. The widget is a third party script, so this
+   page never asks for it on arrival: a cold load, and tests.html with it,
+   stays free of client.crisp.chat. One click on a contact call to action, in
+   any of the three themes, pulls the script in, syncs the French or English
+   locale, and opens the chat. The default floating bubble stays hidden while
+   the chat is closed so it never covers the minimized windows docked at the
+   bottom right; closing the chat leaves the corner empty again. */
+(() => {
+  const WEBSITE_ID = '-K4rlGkym4Yw7OXHl99n';
+  const SRC = 'https://client.crisp.chat/l.js';
+  const CTA = 'a[href^="mailto:"], a[href="#contact"], a[href="#contact-fr"], ' +
+              '[data-nav="contact"], [data-ma-nav="contact"], [data-tool="contact"], #desk-mail';
+  const GUARD = 'html:not([data-crisp-open="true"]) #crisp-chatbox{display:none !important;}';
+  const root = document.documentElement;
+  let state = 'idle';
+
+  const locale = () => (root.getAttribute('lang') === 'fr' ? 'fr' : 'en');
+
+  const guard = () => {
+    let style = document.getElementById('crisp-bubble-guard');
+    if (style) return style;
+    style = document.createElement('style');
+    style.id = 'crisp-bubble-guard';
+    style.textContent = GUARD;
+    document.head.appendChild(style);
+    return style;
+  };
+
+  const setOpen = open => root.setAttribute('data-crisp-open', open ? 'true' : 'false');
+
+  /* A click while the script is already there, loading or loaded, only replays
+     the open command: closing the chat must not make the next click a no-op. */
+  const reopen = () => {
+    guard();
+    setOpen(true);
+    (window.$crisp = window.$crisp || []).push(['do', 'chat:open']);
+  };
+
+  const load = () => {
+    if (state === 'offline') return state;
+    if (state !== 'idle') {
+      reopen();
+      return state;
+    }
+    state = 'loading';
+    guard();
+    setOpen(true);
+    const crisp = (window.$crisp = window.$crisp || []);
+    crisp.push(['safe', true]);
+    crisp.push(['config', 'locale', [locale()]]);
+    crisp.push(['on', 'chat:opened', () => setOpen(true)]);
+    crisp.push(['on', 'chat:closed', () => setOpen(false)]);
+    window.CRISP_WEBSITE_ID = WEBSITE_ID;
+    new MutationObserver(() => {
+      if (state === 'ready') crisp.push(['config', 'locale', [locale()]]);
+    }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    const script = document.createElement('script');
+    script.id = 'crisp-lazy';
+    script.async = true;
+    script.src = SRC;
+    script.addEventListener('load', () => {
+      state = 'ready';
+      crisp.push(['do', 'chat:open']);
+    });
+    script.addEventListener('error', () => {
+      state = 'offline';
+      setOpen(false);
+    });
+    document.head.appendChild(script);
+    return state;
+  };
+
+  document.addEventListener('click', event => {
+    const node = event.target;
+    if (node && typeof node.closest === 'function' && node.closest(CTA)) load();
+  }, true);
+
+  window.profileCrisp = {
+    get state() { return state; },
+    get src() { return SRC; },
+    get websiteId() { return WEBSITE_ID; },
+    get cta() { return CTA; },
+    get guard() { return GUARD; },
+    locale,
+    load
+  };
 })();
 </script>
 </body>

@@ -48,6 +48,13 @@
   const d = () => frame.contentWindow.document;
   const q = sel => d().querySelector(sel);
   const qa = sel => [...d().querySelectorAll(sel)];
+  /* AT-SCROLL-1: above 600px the main window scrolls its visible language
+     panel, under 600px the page scrolls. */
+  const mainPanel = () => d().querySelector('.win .lang:not([hidden])');
+  const panelScroller = () => {
+    const p = mainPanel();
+    return p && p.scrollHeight - p.clientHeight > 1 ? p : null;
+  };
   const spriteLoaded = async () => {
     const el = q('#minos');
     if (!el) return false;
@@ -462,6 +469,138 @@
     } finally {
       unshadow();
     }
+  };
+
+  /* The Crisp support chat is a third party widget loaded on demand, so a cold
+     load must request nothing from client.crisp.chat and must not even define
+     the runtime. The click path is played against a MutationObserver that
+     pulls the injected script back out before it can execute, so the harness
+     never talks to the third party and stays offline: it checks the wiring,
+     not the network. Folded into console_clean so the harness keeps its ten
+     named tests. */
+  const crispChecks = async () => {
+    await ensureEnglish();
+    await reloadFrame();
+    const api = w().profileCrisp;
+    if (!api) return { ok: false, detail: 'profileCrisp=missing' };
+    const root = w().document.documentElement;
+    const crispRequests = () => w().performance.getEntriesByType('resource')
+      .map(entry => entry.name).filter(name => /client\.crisp\.chat/.test(name));
+    const crispScripts = () => [...d().querySelectorAll('script[src]')]
+      .map(script => script.src).filter(src => /client\.crisp\.chat/.test(src));
+
+    /* Arrival: no script tag, no runtime, no network entry. */
+    const requestsOnLoad = crispRequests().length;
+    const idle = api.state === 'idle';
+    const quiet = crispScripts().length === 0 && !w().$crisp && requestsOnLoad === 0;
+    const wiring = api.websiteId === '-K4rlGkym4Yw7OXHl99n' &&
+                   api.src === 'https://client.crisp.chat/l.js' &&
+                   /#crisp-chatbox/.test(api.guard) &&
+                   /display:\s*none\s*!important/.test(api.guard);
+
+    /* Each theme reaches a contact call to action through the same selector:
+       the desktop mail icon, the XP toolbar button, the KDE3 and macOS menu
+       entries, and the in page Contact anchors. */
+    const ctas = ['#desk-mail', '[data-tool="contact"]', '[data-nav="contact"]',
+                  '[data-ma-nav="contact"]', 'a[href="#contact"]'];
+    const themeCounts = [];
+    for (const theme of ['xp', 'xp-dark', 'kde3']) {
+      root.dataset.theme = theme;
+      await sleep(30);
+      const reach = ctas.filter(sel => {
+        const el = d().querySelector(sel);
+        return !!el && el.matches(api.cta);
+      });
+      themeCounts.push(theme + ':' + reach.length + '/' + ctas.length);
+    }
+    const themesOk = themeCounts.every(entry => entry.endsWith(':' + ctas.length + '/' + ctas.length));
+
+    /* One click on the XP toolbar Contact button: a single script, the site id
+       set, the English locale pushed, the chat opened and the locale helper
+       reading the page language. */
+    root.dataset.theme = 'xp';
+    const injected = [];
+    const scrub = new (w().MutationObserver)(records => {
+      records.forEach(record => [...record.addedNodes].forEach(node => {
+        if (node && node.tagName === 'SCRIPT' && /client\.crisp\.chat/.test(node.src || '')) {
+          injected.push(node.src);
+          node.remove();
+        }
+      }));
+    });
+    scrub.observe(d().head, { childList: true });
+    const queue = () => (Array.isArray(w().$crisp) ? w().$crisp : []);
+    d().querySelector('[data-tool="contact"]').click();
+    await waitFor(() => injected.length > 0, 800);
+    await sleep(60);
+    const once = injected.length === 1 && injected[0] === 'https://client.crisp.chat/l.js';
+    const siteId = w().CRISP_WEBSITE_ID === '-K4rlGkym4Yw7OXHl99n';
+    const localeEn = queue().some(cmd => cmd[0] === 'config' && cmd[1] === 'locale' && cmd[2] && cmd[2][0] === 'en');
+    const hooks = queue().some(cmd => cmd[0] === 'on' && cmd[1] === 'chat:opened') &&
+                  queue().some(cmd => cmd[0] === 'on' && cmd[1] === 'chat:closed');
+    const guardStyle = !!d().getElementById('crisp-bubble-guard');
+    const opened = guardStyle && root.getAttribute('data-crisp-open') === 'true';
+
+    /* The guard hides the default bubble while the chat is closed and only
+       lifts while the chat is open, so #min-dock keeps the bottom right. */
+    const probe = d().createElement('div');
+    probe.id = 'crisp-chatbox';
+    d().body.appendChild(probe);
+    root.setAttribute('data-crisp-open', 'false');
+    const bubbleHidden = w().getComputedStyle(probe).display === 'none';
+    root.setAttribute('data-crisp-open', 'true');
+    const bubbleShown = w().getComputedStyle(probe).display !== 'none';
+    root.setAttribute('data-crisp-open', 'false');
+    const bubbleBack = w().getComputedStyle(probe).display === 'none';
+    probe.remove();
+
+    /* The chat is now closed, so data-crisp-open is back to false. A second
+       click on the same call to action must reopen it: the script is already
+       injected, so the open command is replayed and no second tag appears. */
+    const openCommands = () => queue().filter(cmd => cmd[0] === 'do' && cmd[1] === 'chat:open').length;
+    const opensBefore = openCommands();
+    d().querySelector('[data-tool="contact"]').click();
+    await sleep(80);
+    const reopenOk = root.getAttribute('data-crisp-open') === 'true' &&
+                     openCommands() === opensBefore + 1 && injected.length === 1;
+    scrub.disconnect();
+
+    /* Same wiring in French, after a real language switch: the locale helper
+       and the pushed config follow the page. */
+    await reloadFrame();
+    await setLang('fr');
+    const fr = w().profileCrisp;
+    const injectedFr = [];
+    const scrubFr = new (w().MutationObserver)(records => {
+      records.forEach(record => [...record.addedNodes].forEach(node => {
+        if (node && node.tagName === 'SCRIPT' && /client\.crisp\.chat/.test(node.src || '')) {
+          injectedFr.push(node.src);
+          node.remove();
+        }
+      }));
+    });
+    scrubFr.observe(d().head, { childList: true });
+    d().querySelector('[data-ma-nav="contact"]').click();
+    await waitFor(() => injectedFr.length > 0, 800);
+    const localeFr = fr.locale() === 'fr' &&
+      (Array.isArray(w().$crisp) ? w().$crisp : [])
+        .some(cmd => cmd[0] === 'config' && cmd[1] === 'locale' && cmd[2] && cmd[2][0] === 'fr');
+    const lazyFr = injectedFr.length === 1;
+    scrubFr.disconnect();
+    await reloadFrame();
+    await ensureEnglish();
+
+    const bubbleOk = bubbleHidden && bubbleShown && bubbleBack;
+    return {
+      ok: idle && quiet && wiring && themesOk && once && siteId && localeEn &&
+          hooks && opened && bubbleOk && reopenOk && lazyFr && localeFr,
+      detail: 'idle=' + idle + ', quiet=' + quiet + ', requests=' + requestsOnLoad +
+              ', wiring=' + wiring + ', themes=' + themeCounts.join(' ') +
+              ', click=' + [once, siteId, localeEn, hooks, opened].join('/') +
+              ', bubble=' + [bubbleHidden, bubbleShown, bubbleBack].join('/') +
+              ', reopen=' + [root.getAttribute('data-crisp-open'), openCommands(), injected.length].join('/') +
+              ', fr=' + [fr.locale(), localeFr].join('/') + ', lazyFr=' + lazyFr
+    };
   };
 
   function watch(win) {
@@ -975,6 +1114,68 @@
                        barKde.fg === 'rgb(0, 0, 0)' && barKde.border === 'rgb(180, 180, 180)/1px/solid' &&
                        barKde.href === '/index.md' && barKde.size === '16x16';
       const barOk = barXpOk && barXdOk && barKdeOk;
+      /* AT-NOTICE-1 fix: the strip carries a close cross at its right end. It
+         is a real button, so it is focusable and Enter or Space activate it
+         natively; its name and its title follow the page language; it is
+         styled and visible in all three themes, and clicking it hides the bar
+         for the session, with the next session bringing it back. The stored
+         key is cleared at the end so the harness passes twice in a row. */
+      const closeBtnInfo = () => {
+        const btn = q('#ie-infobar-close');
+        const barEl = q('#ie-infobar');
+        if (!btn || !barEl) return null;
+        const cs = w().getComputedStyle(btn);
+        const br = btn.getBoundingClientRect();
+        const barR = barEl.getBoundingClientRect();
+        const label = btn.getAttribute('aria-label') || '';
+        const title = btn.getAttribute('title') || '';
+        const en = btn.getAttribute('data-en');
+        const fr = btn.getAttribute('data-fr');
+        btn.focus();
+        return {
+          button: btn.tagName === 'BUTTON' && btn.getAttribute('type') === 'button',
+          focused: d().activeElement === btn,
+          shown: visible(btn),
+          box: Math.round(br.width) + 'x' + Math.round(br.height),
+          onRight: br.left > barR.left + barR.width / 2 && Math.abs(br.right - barR.right) <= 10,
+          cursor: cs.cursor,
+          border: cs.borderTopWidth + '/' + cs.borderTopStyle,
+          color: cs.color,
+          label, title,
+          bilingual: en === 'Dismiss this notice' && fr === 'Masquer cet avis',
+          labelIsCurrent: label === en || label === fr
+        };
+      };
+      const closeThemes = [];
+      for (const theme of ['xp', 'xp-dark', 'kde3']) {
+        await setTheme(theme);
+        await ensureEnglish();
+        const ci = closeBtnInfo();
+        closeThemes.push(theme + ':' + (!!ci && ci.button && ci.focused && ci.shown &&
+          ci.box === '18x18' && ci.onRight && ci.cursor === 'pointer' &&
+          ci.border === '1px/solid' && ci.bilingual && ci.labelIsCurrent &&
+          ci.title === ci.label && ci.label === 'Dismiss this notice'));
+      }
+      await setTheme('xp');
+      await ensureEnglish();
+      const closeBtn = q('#ie-infobar-close');
+      /* a real button needs no key handling of its own: Enter and Space fire
+         its click, which is what makes it keyboard accessible */
+      const closeKeyboard = !!closeBtn && closeBtn.tagName === 'BUTTON' &&
+                            closeBtn.getAttribute('type') === 'button' &&
+                            qa('#ie-infobar button').length === 1;
+      click('#ie-infobar-close');
+      const closeHidden = await waitFor(() => hidden(q('#ie-infobar')), 600);
+      let closeStored = false;
+      try { closeStored = w().sessionStorage.getItem('profile-ie-infobar-dismissed') === '1'; }
+      catch (e) { closeStored = false; }
+      await reloadFrame();
+      const closeSticky = !visible(q('#ie-infobar')) && !!q('#ie-infobar-close');
+      try { w().sessionStorage.removeItem('profile-ie-infobar-dismissed'); } catch (e) {}
+      await reloadFrame();
+      const closeBack = visible(q('#ie-infobar')) && visible(q('#ie-infobar-close'));
+      const closeOk = closeThemes.every(x => x.endsWith(':true')) &&
+                      closeKeyboard && closeHidden && closeStored && closeSticky && closeBack;
       /* quicklinks gone at 390 px too (the one column layout) */
       frame.style.width = '390px';
       await sleep(220);
@@ -991,7 +1192,7 @@
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controlsOk && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
                  macMenuIconsHidden && xpMenuIconsShown &&
-                 flagsOk && openwithReady && propertiesMac && deskOk && barOk && metadata.ok && webmcp.ok;
+                 flagsOk && openwithReady && propertiesMac && deskOk && barOk && closeOk && metadata.ok && webmcp.ok;
       return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
                           noPrefOptions.join(',') + '/' + noPrefCheckedOk + ', wallpaper=' + wallpaperOk +
                           ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', xpDarkKept=' + xpDarkKept +
@@ -1021,6 +1222,8 @@
                            ', infobar=' + barOk + ' (' + [barXpOk, barXdOk, barKdeOk].join('/') + '/' +
                            [barXp ? barXp.bg : 'none', barXp ? barXp.font : '', barXp ? barXp.size : '',
                             barXp ? barXp.href : '', barServed].join(' ') + ')' +
+                           ', noticeClose=' + closeOk + ' (' + closeThemes.join(',') + '/' +
+                           [closeKeyboard, closeHidden, closeStored, closeSticky, closeBack].join('/') + ')' +
                            ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' +
                            ', webmcp=' + webmcp.ok + ' [' + webmcp.detail + ']' };
     }],
@@ -1364,6 +1567,43 @@
                propsFrame.contentDocument && propsFrame.contentDocument.readyState === 'complete' &&
                propsFrame.contentDocument.querySelector('h1');
       }, 2500);
+      /* AT-PROPS-DISK-1: the embedded sheet is the XP Local Disk (C:)
+         Properties layout: one drive glyph with two identity lines, the 3D
+         pie whose two faces carry the five published slices in the XP blue
+         and magenta pair, two XP checkboxes that drive the optional legend
+         columns, key and value rows on one hairline, and the three buttons of
+         the dialog. No figure is read here: the snapshot is asserted
+         elsewhere, this reads the shape of the sheet. */
+      const diskDoc = propsFrame && propsFrame.contentDocument;
+      const diskWin = propsFrame && propsFrame.contentWindow;
+      const diskEl = diskDoc && diskDoc.querySelector('#panel-overview .disk');
+      const diskIco = diskEl && diskEl.querySelector('img.disk-ico');
+      const diskLines = diskEl ? diskEl.querySelectorAll('.disk-line') : [];
+      const pie3d = diskDoc && diskDoc.querySelector('svg.pie-svg-3d');
+      const pieSide = pie3d ? pie3d.querySelectorAll('.pie-side path') : [];
+      const pieTop = pie3d ? pie3d.querySelectorAll('.pie-top path') : [];
+      const pieFills = [...pieTop].map(p => (p.getAttribute('fill') || '').toLowerCase());
+      const pie3dOk = !!pie3d && pieSide.length === 5 && pieTop.length === 5 &&
+                      pieFills[0] === '#0a3fd0' && pieFills[1] === '#c400c4';
+      const diskChecks = diskDoc ? diskDoc.querySelectorAll('.props-checks input[type="checkbox"]') : [];
+      const diskRows = diskDoc ? diskDoc.querySelectorAll('#panel-overview .card .row') : [];
+      const rowHair = diskRows.length && diskWin
+        ? diskWin.getComputedStyle(diskRows[0]).borderTopWidth : '';
+      const diskActions = diskDoc ? diskDoc.querySelectorAll('#actions button') : [];
+      let checkToggles = false;
+      if (diskChecks.length === 2 && diskDoc) {
+        const legend = diskDoc.querySelector('.pie-legend');
+        diskChecks[0].click();
+        checkToggles = !!legend && legend.classList.contains('hide-shares');
+        diskChecks[0].click();
+        checkToggles = checkToggles && !!legend && !legend.classList.contains('hide-shares');
+      }
+      const diskOk = !!diskEl && !!diskIco && diskIco.getAttribute('width') === '32' &&
+                     diskLines.length === 2 && pie3dOk &&
+                     diskChecks.length === 2 && diskChecks[0].checked && diskChecks[1].checked &&
+                     checkToggles && diskRows.length >= 4 && rowHair === '1px' &&
+                     diskActions.length === 3 &&
+                     [...diskActions].map(b => b.id).join(',') === 'btn-ok,btn-cancel,btn-apply';
       const iframeWin = propsFrame && propsFrame.contentWindow;
       const seen = [];
       if (iframeWin) iframeWin.addEventListener('message', e => {
@@ -1503,8 +1743,37 @@
         }, 1500);
         return { look: panelLook(), frameSettled };
       };
+      /* AT-WINCHROME-1: one decorator, four windows. Computed style is read on
+         the document window, the properties sheet, the Projects folder and the
+         project sheet, so the closed windows count too: in every theme the four
+         title bars, frames and caption buttons come from the same tokens. */
+      const chromeParity = () => {
+        const cs = list => list.map(e => e ? w().getComputedStyle(e) : null);
+        const same = (list, prop) => list.length > 0 &&
+          list.every(c => c && list[0] && c[prop] === list[0][prop]);
+        const bars = cs([q('.win .bar'), q('.props-bar'), q('.proj-bar'),
+                         q('#proj-detail .proj-bar')]);
+        const frames = cs([q('.win'), q('#props-panel'), q('#proj-win'), q('#proj-detail')]);
+        const caps = cs([q('.win .xp-controls button'), q('#props-close'),
+                         q('#proj-close'), q('#proj-detail-close')]);
+        return {
+          bars: ['backgroundImage', 'backgroundColor', 'color', 'paddingTop',
+                 'paddingBottom', 'paddingLeft', 'fontFamily', 'fontSize',
+                 'fontWeight', 'borderBottomWidth', 'borderBottomColor']
+            .every(p => same(bars, p)),
+          frames: ['borderTopWidth', 'borderRightWidth', 'borderBottomWidth',
+                   'borderLeftWidth', 'borderTopColor', 'borderLeftColor',
+                   'borderTopLeftRadius', 'borderTopRightRadius', 'boxShadow']
+            .every(p => same(frames, p)),
+          caps: ['width', 'height', 'borderTopWidth', 'borderTopLeftRadius',
+                 'fontSize', 'lineHeight']
+            .every(p => same(caps, p))
+        };
+      };
+      const xpChrome = chromeParity();
       const xpLook = panelLook();
       const kdePick = await pickTheme('kde3');
+      const kdeChrome = chromeParity();
       const kdeLook = kdePick.look;
       const aboutAfterThemeKde = aboutIsSelected() && tabOrientation() === 'vertical';
       const xpDarkPick = await pickTheme('xp-dark');
@@ -1654,14 +1923,22 @@
       const sbHeight = sb ? Math.round(sb.getBoundingClientRect().height) : 0;
       const sbFont = sb ? w().getComputedStyle(sb).fontFamily : '';
       const sbFace = sb ? w().getComputedStyle(sb).backgroundColor : '';
-      w().scrollTo(0, Math.round((d().documentElement.scrollHeight - w().innerHeight) / 2));
+      /* AT-SCROLL-1: the desktop window scrolls its own panel, the page
+         scrolls under 600px */
+      const sbPanel = panelScroller();
+      const scrollToPanel = y => {
+        if (sbPanel) sbPanel.scrollTop = y;
+        else w().scrollTo(0, y);
+      };
+      scrollToPanel(sbPanel ? Math.round((sbPanel.scrollHeight - sbPanel.clientHeight) / 2)
+                            : Math.round((d().documentElement.scrollHeight - w().innerHeight) / 2));
       await sleep(150);
       const midTxt = (sbPos || {}).textContent || '';
       const midPct = parseInt(midTxt, 10);
-      w().scrollTo(0, d().documentElement.scrollHeight);
+      scrollToPanel(sbPanel ? sbPanel.scrollHeight : d().documentElement.scrollHeight);
       await sleep(150);
       const endPct = parseInt((sbPos || {}).textContent || '', 10);
-      w().scrollTo(0, 0);
+      scrollToPanel(0);
       await sleep(150);
       const topTxt = (sbPos || {}).textContent || '';
       const sbScrollOk = /^\d+ %$/.test(midTxt) && midPct >= 40 && midPct <= 60 &&
@@ -1669,10 +1946,38 @@
       const sbXpOk = sbVisible && sbInfo.length > 0 && !!sbPos && sbGripOk && sbScrollOk &&
                      sbHeight >= 20 && sbHeight <= 24 && /Tahoma/.test(sbFont) &&
                      sbFace === 'rgb(236, 233, 216)';
+      /* AT-SCROLL-1: above 600px the window fills the viewport height, the
+         page itself does not scroll, and the visible language panel is the
+         scroll host: 17px XP scrollbar with grip lines and arrow buttons,
+         and no sideways overflow inside the window. */
+      const winRect = win.getBoundingClientRect();
+      const viewH = w().innerHeight;
+      const rootEl = d().documentElement;
+      const winFills = winRect.height >= viewH - 90 && winRect.top >= -1 &&
+                       winRect.bottom <= viewH + 1;
+      const pageStill = rootEl.scrollHeight - rootEl.clientHeight <= 1;
+      const panelCs = sbPanel ? w().getComputedStyle(sbPanel) : null;
+      const panelOverflow = !!panelCs && panelCs.overflowY === 'auto';
+      const sbWidth = sbPanel ? sbPanel.offsetWidth - sbPanel.clientWidth : 0;
+      const panelNoOverflowX = !!sbPanel && sbPanel.scrollWidth <= sbPanel.clientWidth + 1;
+      const scrollCss = [...d().querySelectorAll('style')].map(s => s.textContent).join('\n');
+      const xpScrollCss = /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar\s*\{[^}]*width:\s*17px/.test(scrollCss) &&
+                          /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar-thumb\s*\{[^}]*repeating-linear-gradient/.test(scrollCss) &&
+                          /html\[data-theme="xp"\] \.win \.lang::-webkit-scrollbar-button:single-button:vertical:decrement/.test(scrollCss);
+      const scrollXpOk = winFills && pageStill && panelOverflow && !!sbPanel && sbWidth === 17 &&
+                         panelNoOverflowX && xpScrollCss;
       await setTheme('kde3');
       const sbKdeHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar')) &&
                           hidden(q('#props-panel .xp-statusbar')) && hidden(q('#proj-status .sb-grip')) &&
                           hidden(q('#proj-status .sb-pos'));
+      /* AT-SCROLL-1: KDE 3.5 keeps the internal scroll but with its own 16px
+         Plastik gutter, and the page still does not scroll. */
+      await sleep(140);
+      const kdePanel = panelScroller();
+      const kdeSbWidth = kdePanel ? kdePanel.offsetWidth - kdePanel.clientWidth : 0;
+      const kdePageStill = d().documentElement.scrollHeight - d().documentElement.clientHeight <= 1;
+      const kdeScrollOk = !!kdePanel && kdeSbWidth === 16 && kdePageStill &&
+                          w().getComputedStyle(kdePanel).overflowY === 'auto';
       await setTheme('xp-dark');
       /* The status bar is window chrome and XP dark keeps it, in the dark face
          of the theme (#2c2c30). The two in-page windows are closed here, so
@@ -1682,6 +1987,12 @@
       const sbXpDarkOk = visible(q('.win .xp-statusbar')) &&
                          w().getComputedStyle(q('#proj-detail .xp-statusbar')).display === 'flex' &&
                          sbXdFace === 'rgb(44, 44, 48)';
+      /* AT-SCROLL-1: XP dark keeps the same 17px geometry in its dark face. */
+      await sleep(140);
+      const xdPanel = panelScroller();
+      const xdSbWidth = xdPanel ? xdPanel.offsetWidth - xdPanel.clientWidth : 0;
+      const xdScrollOk = !!xdPanel && xdSbWidth === 17 &&
+                         d().documentElement.scrollHeight - d().documentElement.clientHeight <= 1;
       await setTheme('xp');
       const sbBack = visible(q('.win .xp-statusbar'));
       /* AT-RESIZE-1: the three windows in the page expose the eight hit zones
@@ -1903,7 +2214,8 @@
                     xpDarkMin && xpDarkRestore && mobileOk && mobileRestore;
       const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) &&
                  minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
-                 sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack && rzOk && minOk;
+                 sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack && rzOk &&
+                 scrollXpOk && kdeScrollOk && xdScrollOk && minOk;
       return { ok, detail: 'rail=' + rail.join(',') + ', centerDelta=' + center.join(',') +
                           ', minos=' + minosSizes.join(',') +
                           ', max=' + maxed + ', restore=' + restored +
@@ -1913,6 +2225,7 @@
                           ', locked=' + rzLocked + ', grew=' + rzGrew + ', floor=' + rzFloor +
                           ', clamp=' + rzClamped + ', flow=' + rzFlow + ', max=' + rzMaxKeeps +
                           ', restored=' + rzRestored + ')' +
+                          ', scrollWin=' + [scrollXpOk, sbWidth, winFills, pageStill, kdeScrollOk, xdScrollOk].join('/') +
                           ', off-xp=' + sbKdeHidden + '/' + sbXpDarkOk + ', back=' + sbBack +
                           ', minimize=' + minOk + ' (idle=' + dockIdle + ', hide=' + minMainHidden +
                           ', bar=' + oneBar + '/' + barGeom + ', restore=' + mainRestored +
@@ -2274,8 +2587,17 @@
       const drawerClosed = await waitFor(() => hidden(railDrawer) && hidden(railBackdrop) &&
                                   railToggle.getAttribute('aria-expanded') === 'false' &&
                                   d().activeElement === railToggle, 600);
+      /* AT-SCROLL-1: under 600px the window keeps its natural height and the
+         page scrolls again, so the internal gutter is gone and the page is
+         taller than the viewport. */
+      const mobilePanel = mainPanel();
+      const mobileRoot = d().documentElement;
+      const mobileScrolls = !!mobilePanel &&
+                            w().getComputedStyle(mobilePanel).overflowY === 'visible' &&
+                            mobileRoot.scrollHeight > w().innerHeight + 20 &&
+                            mobileRoot.scrollWidth === mobileRoot.clientWidth;
       const mobileModeOk = winFull && xpToolbarSingleRow && drawerStartsClosed && drawerOpened &&
-                           drawerOnTop && drawerLinkClosed && drawerClosed;
+                           drawerOnTop && drawerLinkClosed && drawerClosed && mobileScrolls;
       const coarse = w().matchMedia('(pointer: coarse)').matches;
       const touchMenu = q('#touch-menu');
       const fallbackPresent = !!touchMenu && touchMenu.tagName === 'BUTTON' &&
@@ -2443,7 +2765,8 @@
                        ', trash=' + trashStates.join(', ') +
                        ', escape=' + escapeClosed + '/' + escapeFocus +
                        ', dismiss=' + [dismissOpen, dismissStored, dismissFlagRead, petBack, dismissHolds, dismissCleared].join('/') +
-                       ', mobile=' + [winFull, xpToolbarSingleRow, drawerStartsClosed, drawerOpened, drawerClosed].join('/') +
+                       ', mobile=' + [winFull, xpToolbarSingleRow, drawerStartsClosed, drawerOpened, drawerClosed,
+                         mobileScrolls].join('/') +
                        ', resizeMobile=' + rzMobile +
                        ', coarse=' + coarse +
                        ', touch=' + [fallbackPresent, fallbackVisibility, coarseRule, fallbackSize, pressClass,
@@ -2454,8 +2777,13 @@
     }],
 
     ['console_clean', async () => {
+      const crisp = await crispChecks();
       await sleep(50);
-      return { ok: errors.length === 0, detail: errors.length ? errors.slice(0, 3).join(' | ') : 'none' };
+      const clean = errors.length === 0;
+      return {
+        ok: clean && crisp.ok,
+        detail: (errors.length ? errors.slice(0, 3).join(' | ') : 'none') + ' ; ' + crisp.detail
+      };
     }]
   ];
 

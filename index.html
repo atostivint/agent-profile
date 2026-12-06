@@ -39,7 +39,7 @@
     /* No stored preference, or a value the menu does not offer (including the
        retired light, dark and high contrast themes), falls back to the XP
        theme. */
-    var next = (t === 'xp' || t === 'xp-dark' || t === 'kde3') ? t : 'xp';
+    var next = (t === 'xp' || t === 'xp-dark' || t === 'kde3' || t === 'xmas') ? t : 'xp';
     document.documentElement.setAttribute('data-theme', next);
     document.querySelector('meta[name="color-scheme"]').setAttribute('content', next === 'xp-dark' ? 'dark' : 'light');
   } catch (e) {

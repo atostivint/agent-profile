@@ -646,6 +646,10 @@
   }
   .proj-st-cell:first-child { flex: 1 1 auto; }
   .proj-st-cell a { color: inherit; }
+  /* AT-STATUSBAR-1: the IE/XP status bar cells that only the XP theme shows
+     (scroll-position cell, resize grip). Hidden by default so the other
+     themes keep exactly their previous look. */
+  .sb-pos, .sb-grip { display: none; }
   /* Properties sheet: tab strip, fields, bottom button row */
   .proj-tabs { display: flex; gap: 2px; padding: 8px 10px 0; flex: 0 0 auto; background: var(--panel); }
   .proj-tab {
@@ -718,6 +722,39 @@
     background: #ece9d8; box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .08);
   }
   html[data-theme="xp"] .proj-st-cell a { color: #0a246a; }
+  /* AT-STATUSBAR-1: IE6/Explorer status bar, XP theme only. #ece9d8 face,
+     sunken (inset) cells, Tahoma 11px, 22px tall, and the classic diagonal
+     dotted resize grip in the bottom-right corner, drawn in pure CSS. The
+     main window is not resizable, so the grip stays visual, as on a
+     fixed-size XP window. */
+  .xp-statusbar { display: none; }
+  html[data-theme="xp"] .xp-statusbar {
+    display: flex; align-items: stretch; gap: 3px; height: 22px; padding: 2px 3px; flex: 0 0 auto;
+    background: #ece9d8; border-top: 1px solid #d4d0c8;
+    font: 11px/1 Tahoma, Verdana, sans-serif; color: #1b1b1b;
+  }
+  html[data-theme="xp"] .xp-statusbar .sb-cell {
+    display: flex; align-items: center; min-width: 0; padding: 0 8px;
+    border: 1px solid; border-color: #aca899 #ffffff #ffffff #aca899;
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .08);
+    background: #ece9d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[data-theme="xp"] .sb-info { flex: 1 1 auto; }
+  html[data-theme="xp"] .sb-pos { display: flex; flex: 0 0 auto; min-width: 42px; justify-content: flex-end; }
+  html[data-theme="xp"] .sb-grip {
+    display: block; flex: 0 0 auto; width: 15px; margin: -2px -3px -2px 0;
+    background-image: repeating-linear-gradient(135deg, #8f8b78 0, #8f8b78 1px, transparent 1px, transparent 4px);
+    cursor: nwse-resize;
+  }
+  html[data-theme="xp"] .proj-status { height: 22px; }
+  html[data-theme="xp"] .proj-status .sb-pos {
+    display: flex; align-items: center; flex: 0 0 auto; min-width: 42px; justify-content: flex-end;
+  }
+  html[data-theme="xp"] .proj-status .sb-grip {
+    display: block; flex: 0 0 auto; width: 15px; margin: -2px -3px -2px 0;
+    background-image: repeating-linear-gradient(135deg, #8f8b78 0, #8f8b78 1px, transparent 1px, transparent 4px);
+    cursor: nwse-resize;
+  }
   html[data-theme="xp"] .proj-tabs { background: #ece9d8; padding: 8px 10px 0; gap: 3px; }
   html[data-theme="xp"] .proj-tab {
     padding: 4px 14px; border: 1px solid #919b9c; border-bottom: 0; border-radius: 4px 4px 0 0;
@@ -877,6 +914,9 @@
     #lang-fr td:nth-child(2)::before { content: "Rôle \00b7\00a0"; }
     #lang-fr td:nth-child(3)::before { content: "Organisation \00b7\00a0"; }
     .bar { display: none; }
+    /* AT-STATUSBAR-1: the status bar is window chrome; under 600px it is
+       hidden cleanly, like the mac dots, so the 390px layout is unchanged. */
+    html[data-theme="xp"] .xp-statusbar { display: none; }
     .shell { grid-template-columns: minmax(0, 1fr); }
     /* one screen column left: the shortcuts turn into a row under the bar,
        still over the wallpaper strip, each one a third of the width and
@@ -2370,6 +2410,16 @@ handshake_agent=machine-signal
          <footer class="page">Dernière mise à jour 2026-11-28 &#183; commit b0d9091 &#183; <a href="https://github.com/atostivint/agent-profile">atostivint/agent-profile</a> &#183; <a href="stats.html">Propriétés du système / System Properties</a></footer>
       </div>
       </div>
+      <!-- AT-STATUSBAR-1: IE6 status bar at the bottom of the window, XP
+           theme only (hidden in the other themes and under 600px). Info
+           cell, scroll-position cell updated on scroll, and the XP resize
+           grip in the bottom-right corner (visual: the window is not
+           resizable). -->
+      <div class="xp-statusbar" id="xp-statusbar">
+        <span class="sb-cell sb-info">index.html</span>
+        <span class="sb-cell sb-pos" data-sb-pos>0 %</span>
+        <span class="sb-grip" aria-hidden="true"></span>
+      </div>
     </div>
   </main>
 </div>
@@ -2423,6 +2473,13 @@ handshake_agent=machine-signal
     <button type="button" class="props-btn" id="props-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
   </div>
   <iframe id="props-frame" data-src="stats.html" title="System Properties" data-en="System Properties" data-fr="Propriétés du système"></iframe>
+  <!-- AT-STATUSBAR-1: status bar of the System Properties window, XP theme
+       only; the scroll cell follows the embedded stats.html document. -->
+  <div class="xp-statusbar" id="props-status">
+    <span class="sb-cell sb-info">stats.html</span>
+    <span class="sb-cell sb-pos" data-sb-pos data-sb-target="#props-frame">0 %</span>
+    <span class="sb-grip" aria-hidden="true"></span>
+  </div>
 </div>
 
 <!-- Projets folder, opened inside the page by the desktop shortcut (the
@@ -2457,6 +2514,10 @@ handshake_agent=machine-signal
     <span class="proj-st-cell"><span data-en="9 objects" data-fr="9 objets">9 objets</span></span>
     <span class="proj-st-cell"><span data-en="Inventory for agents" data-fr="Inventaire pour les agents">Inventaire pour les agents</span>&nbsp;<a href="/projects.md">/projects.md</a></span>
     <span class="proj-st-cell"><a href="projects.html">projects.html</a></span>
+    <!-- AT-STATUSBAR-1: scroll position of the window body and the XP resize
+         grip, shown in the XP theme only. -->
+    <span class="proj-st-cell sb-pos" data-sb-pos data-sb-target="#proj-win .proj-body">0 %</span>
+    <span class="sb-grip" aria-hidden="true"></span>
   </div>
 </div>
 
@@ -2627,6 +2688,12 @@ handshake_agent=machine-signal
           <button type="button" class="proj-pbtn" data-close-detail data-en="Close" data-fr="Fermer">Fermer</button>
         </div>
       </div>
+  </div>
+  <!-- AT-STATUSBAR-1: status bar of the Properties window, XP theme only. -->
+  <div class="xp-statusbar" id="proj-detail-status">
+    <span class="sb-cell sb-info" id="proj-detail-status-name">bc250-gateway</span>
+    <span class="sb-cell sb-pos" data-sb-pos data-sb-target="#proj-detail .proj-detail-body">0 %</span>
+    <span class="sb-grip" aria-hidden="true"></span>
   </div>
 </div>
 <script>
@@ -3683,6 +3750,7 @@ handshake_agent=machine-signal
   const detailBar = document.getElementById('proj-detail-bar');
   const detailClose = document.getElementById('proj-detail-close');
   const detailName = document.getElementById('proj-detail-name');
+  const detailStatusName = document.getElementById('proj-detail-status-name');
   const detailIco = document.getElementById('proj-detail-ico');
   const items = [...win.querySelectorAll('[data-proj]')];
   const cards = [...detail.querySelectorAll('.proj-card')];
@@ -3706,6 +3774,8 @@ handshake_agent=machine-signal
     cards.forEach(card => { card.hidden = card.dataset.proj !== slug; });
     const label = item.querySelector('.proj-lbl');
     if (detailName) detailName.textContent = label ? label.textContent.trim() : slug;
+    /* AT-STATUSBAR-1: the Properties window status bar names the project. */
+    if (detailStatusName) detailStatusName.textContent = detailName ? detailName.textContent : slug;
     const ico = item.querySelector('img');
     if (detailIco && ico) detailIco.setAttribute('src', ico.getAttribute('src'));
     items.forEach(i => i.setAttribute('aria-expanded', String(i === item)));
@@ -3895,6 +3965,61 @@ handshake_agent=machine-signal
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', end);
   });
+})();
+</script>
+<script>
+(() => {
+  /* AT-STATUSBAR-1: every status bar scroll cell (data-sb-pos) shows the
+     scroll position of its window: the page for the main window (no
+     data-sb-target), the window body for the in-page dialogs, the embedded
+     document for the Properties panel. Updated on scroll and resize. */
+  const cells = [...document.querySelectorAll('[data-sb-pos]')];
+  const targetOf = cell => {
+    const sel = cell.getAttribute('data-sb-target');
+    return sel ? document.querySelector(sel) : null;
+  };
+  /* the scroll host: the page for the main window, the element itself for
+     the in-page dialog bodies, the embedded window for the iframe (null
+     until stats.html is loaded) */
+  const hostOf = cell => {
+    const target = targetOf(cell);
+    if (!target) return window;
+    if (target.tagName === 'IFRAME') return target.contentWindow || null;
+    return target;
+  };
+  const pctOf = cell => {
+    const target = targetOf(cell);
+    if (target && target.tagName === 'IFRAME') {
+      const doc = target.contentDocument;
+      const el = doc && doc.documentElement;
+      const max = el ? el.scrollHeight - target.clientHeight : 0;
+      return max > 0 ? Math.round((el.scrollTop || 0) / max * 100) : 0;
+    }
+    if (target) {
+      const max = target.scrollHeight - target.clientHeight;
+      return max > 0 ? Math.round(target.scrollTop / max * 100) : 0;
+    }
+    const el = document.documentElement;
+    const max = el.scrollHeight - window.innerHeight;
+    return max > 0 ? Math.round((window.scrollY || el.scrollTop || 0) / max * 100) : 0;
+  };
+  const update = cell => {
+    const txt = pctOf(cell) + ' %';
+    if (cell.textContent !== txt) cell.textContent = txt;
+  };
+  const bind = cell => {
+    const host = hostOf(cell);
+    if (host && host !== cell._sbHost && host.addEventListener) {
+      cell._sbHost = host;
+      host.addEventListener('scroll', cell._sbFn, { passive: true });
+    }
+    update(cell);
+  };
+  cells.forEach(cell => { cell._sbFn = () => update(cell); bind(cell); });
+  window.addEventListener('resize', () => cells.forEach(update), { passive: true });
+  /* the embedded stats.html loads lazily: rebind and refresh once it is in */
+  const propsFrame = document.getElementById('props-frame');
+  if (propsFrame) propsFrame.addEventListener('load', () => cells.forEach(bind));
 })();
 </script>
 </body>

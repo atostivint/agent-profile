@@ -279,6 +279,7 @@
 <link rel="stylesheet" href="css/theme-xmas.css" />
 <link rel="stylesheet" href="css/mobile.css" />
 <link rel="stylesheet" href="css/portfolio.css" />
+<link rel="stylesheet" href="css/startmenu.css" />
 </head>
 <body>
 <a class="skip" href="#main-content" data-en="Skip to content" data-fr="Aller au contenu">Skip to content</a>
@@ -1567,6 +1568,162 @@ handshake_agent=machine-signal
     <button type="button" class="about-btn" id="about-ok" data-en="OK" data-fr="OK">OK</button>
   </div>
 </div>
+<!-- AT-STARTMENU-1: the taskbar of the four desktop themes, and the two menus
+     it opens. index.html only ships this markup, css/startmenu.css paints it
+     per theme and js/startmenu.js drives it.
+     The bar does what the desktop already needed: one line at the bottom with
+     the Start button, the task area and the tray (clock and one discreet Crisp
+     launcher). The minimized windows keep the #min-dock of AT-MINIMIZE-1 to
+     AT-MINIMIZE-3, whose mini-bars stay right aligned at the bottom of the
+     desktop exactly as promised; css/startmenu.css lifts that dock one bar
+     height above this bar, so the stack and the bar never overlap.
+     Every row of the two menus reaches something real: a section of this page,
+     one of the three in page windows, the CV, /index.md, the Crisp chat or the
+     theme writer of js/theme.js. No Run box, no invented link.
+     Layering, as asked: the bar sits above the desktop furniture (z-index 5,
+     over #desk at 1 and a dragged icon at 2) and under every window (.win at
+     10), so a window is never covered by it; the two menus are transient
+     chrome and open above the windows, below the tooltips.
+     Under 600px the bar, the Start menu and the K menu are display:none. -->
+<div class="tb-bar" id="tb" role="region" aria-label="Taskbar" data-en="Taskbar" data-fr="Barre des tâches">
+  <button type="button" class="tb-start" id="tb-start" aria-haspopup="menu" aria-expanded="false" aria-controls="tb-menu">
+    <span class="tb-start-flag" aria-hidden="true"></span>
+    <span class="tb-start-lbl" data-en="start" data-fr="Démarrer">Démarrer</span>
+  </button>
+  <button type="button" class="tb-k" id="tb-k" aria-haspopup="menu" aria-expanded="false" aria-controls="tb-kmenu" aria-label="K menu" data-en="K menu" data-fr="Menu K">
+    <img src="img/kde3/cr32-app-kmenu.png" alt="" width="22" height="22" />
+  </button>
+  <div class="tb-tasks" id="tb-tasks"></div>
+  <div class="tb-tray">
+    <button type="button" class="tb-tray-btn" id="tb-crisp" data-crisp-open>
+      <img src="img/xp/xp-tool-contact.png" alt="" width="16" height="16" />
+      <span class="tb-sr" data-en="Contact me" data-fr="Me contacter">Me contacter</span>
+    </button>
+    <span class="tb-clock" id="tb-clock" role="timer">--:--</span>
+  </div>
+</div>
+<div class="tb-menu" id="tb-menu" role="menu" aria-label="Start menu" data-en="Start menu" data-fr="Menu Démarrer" hidden>
+  <div class="tb-menu-head">
+    <img class="tb-menu-avatar" src="img/profile.jpg" alt="" width="40" height="40" />
+    <span class="tb-menu-user">Alexandre Tostivint</span>
+  </div>
+  <div class="tb-menu-cols">
+    <div class="tb-menu-col tb-menu-main">
+      <a class="tb-mi tb-link-profile" href="#alexandre-tostivint" role="menuitem">
+        <img src="img/xp/xp-tool-home.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="Profile" data-fr="Profil">Profil</span>
+      </a>
+      <button type="button" class="tb-mi" role="menuitem" data-tb-action="projects">
+        <img src="img/xp/xp-folder.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="Projects" data-fr="Projets">Projets</span>
+      </button>
+      <button type="button" class="tb-mi" role="menuitem" data-tb-action="props">
+        <img src="img/xp/xp-properties.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="System Properties" data-fr="Propriétés du système">Propriétés du système</span>
+      </button>
+      <button type="button" class="tb-mi" role="menuitem" data-tb-action="trash">
+        <img src="img/xp/xp-trash.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="Recycle Bin" data-fr="Corbeille">Corbeille</span>
+      </button>
+    </div>
+    <div class="tb-menu-col tb-menu-side">
+      <a class="tb-mi" href="https://cv.alexandre.tostivint.bzh/resume.pdf" role="menuitem">
+        <img src="img/xp/xp-file-pdf.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="CV (PDF)" data-fr="CV (PDF)">CV (PDF)</span>
+      </a>
+      <a class="tb-mi" href="/index.md" role="menuitem">
+        <span class="tb-doc" aria-hidden="true"></span>
+        <span class="tb-mi-lbl">/index.md</span>
+      </a>
+      <button type="button" class="tb-mi" role="menuitem" data-crisp-open>
+        <img src="img/xp/xp-tool-contact.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="Contact me" data-fr="Me contacter">Me contacter</span>
+      </button>
+      <button type="button" class="tb-mi" role="menuitem" data-tb-action="themes" aria-expanded="false" aria-controls="tb-themes">
+        <img src="img/xp/xp-theme.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="Change theme" data-fr="Changer de thème">Changer de thème</span>
+      </button>
+    </div>
+  </div>
+  <div class="tb-themes" id="tb-themes" role="group" aria-label="Theme" data-en="Theme" data-fr="Thème" hidden>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="true" data-theme-value="xp">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="XP Luna" data-fr="XP Luna">XP Luna</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="xp-dark">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Dark XP" data-fr="XP sombre">XP sombre</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="kde3">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Mandriva KDE 3.5" data-fr="Mandriva KDE 3.5">Mandriva KDE 3.5</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="xmas">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Christmas" data-fr="Noël">Noël</span>
+    </button>
+  </div>
+</div>
+<div class="tb-kmenu" id="tb-kmenu" role="menu" aria-label="K menu" data-en="K menu" data-fr="Menu K" hidden>
+  <div class="tb-kmenu-head">
+    <img src="img/kde3/cr32-app-kmenu.png" alt="" width="22" height="22" />
+    <span>Alexandre Tostivint</span>
+  </div>
+  <div class="tb-kmenu-list">
+    <a class="tb-mi tb-link-profile" href="#alexandre-tostivint" role="menuitem">
+      <img src="img/kde3/cr22-action-gohome.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="Profile" data-fr="Profil">Profil</span>
+    </a>
+    <button type="button" class="tb-mi" role="menuitem" data-tb-action="projects">
+      <img src="img/kde3/cr22-filesys-folder.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="Projects" data-fr="Projets">Projets</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitem" data-tb-action="props">
+      <img src="img/kde3/cr16-action-info.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="System Properties" data-fr="Propriétés du système">Propriétés du système</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitem" data-tb-action="trash">
+      <img src="img/kde3/cr16-action-editclear.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="Recycle Bin" data-fr="Corbeille">Corbeille</span>
+    </button>
+    <div class="tb-mi-sep" aria-hidden="true"></div>
+    <a class="tb-mi" href="https://cv.alexandre.tostivint.bzh/resume.pdf" role="menuitem">
+      <img src="img/kde3/cr22-action-fileprint.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="CV (PDF)" data-fr="CV (PDF)">CV (PDF)</span>
+    </a>
+    <a class="tb-mi" href="/index.md" role="menuitem">
+      <img src="img/kde3/cr22-action-view_detailed.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl">/index.md</span>
+    </a>
+    <button type="button" class="tb-mi" role="menuitem" data-crisp-open>
+      <img src="img/kde3/cr32-action-mail_generic.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="Contact me" data-fr="Me contacter">Me contacter</span>
+    </button>
+    <div class="tb-mi-sep" aria-hidden="true"></div>
+    <button type="button" class="tb-mi" role="menuitem" data-tb-action="themes" aria-expanded="false" aria-controls="tb-kthemes">
+      <img src="img/kde3/cr22-action-reload.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="Change theme" data-fr="Changer de thème">Changer de thème</span>
+    </button>
+  </div>
+  <div class="tb-themes" id="tb-kthemes" role="group" aria-label="Theme" data-en="Theme" data-fr="Thème" hidden>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="true" data-theme-value="xp">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="XP Luna" data-fr="XP Luna">XP Luna</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="xp-dark">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Dark XP" data-fr="XP sombre">XP sombre</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="kde3">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Mandriva KDE 3.5" data-fr="Mandriva KDE 3.5">Mandriva KDE 3.5</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="xmas">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Christmas" data-fr="Noël">Noël</span>
+    </button>
+  </div>
+</div>
 <script defer src="js/core.js"></script>
 <script defer src="js/lang.js"></script>
 <script defer src="js/theme.js"></script>
@@ -1584,6 +1741,7 @@ handshake_agent=machine-signal
 <script defer src="js/watermark.js"></script>
 <script defer src="js/webmcp.js"></script>
 <script defer src="js/crisp.js"></script>
+<script defer src="js/startmenu.js"></script>
 <script>
 /* The case study block and its button reuse the Projects window as it is: the
    desktop shortcut still owns the open and close behaviour, and this only

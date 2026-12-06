@@ -39,7 +39,13 @@
      that corner, the Recycle Bin (#desk-trash, bottom 14px, 58px tall, top at
      72px), so nothing overlaps. Bars stack upward from that line, right
      aligned, and a fixed dock never widens the page, so it adds no horizontal
-     overflow. */
+     overflow.
+     AT-STARTMENU-1 adds the real taskbar (30px, fixed, bottom) on the desktop
+     themes and lifts the corner controls so nothing is covered: css/startmenu.css
+     moves #desk-trash to bottom 38px and this dock to bottom 108px on
+     xp/xp-dark/xmas/kde3. The 160x28 mini-bar shape, the right alignment and
+     the stacking order are unchanged; the 80px/14px values above stay the
+     no-taskbar baseline. */
   #min-dock { display: none; }
   html[data-theme="xp"] #min-dock:not([hidden]),
   html[data-theme="xp-dark"] #min-dock:not([hidden]) {

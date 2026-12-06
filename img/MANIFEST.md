@@ -216,3 +216,21 @@ URL de base des huit fichiers :
   contributeurs, <https://github.com/twitter/twemoji>), code sous MIT.
 - Le reste du theme Noel ne depend d'aucune image : fond, neige et cadres sont
   des gradients de `css/theme-xmas.css`.
+## img/kde3/cr32-app-kmenu.png (icone du bouton K, AT-STARTMENU-1)
+
+- Fichier : `img/kde3/cr32-app-kmenu.png`, PNG 32x32, RGBA (colortype 6), 3 044 octets,
+  non entrelace, copie binaire exacte (aucun redimensionnement, aucune conversion,
+  aucune retouche).
+- SHA-256 : `88a4ce1506c07711e1981e9d772a04634c2135e5e194ae5207f2c3d5471f1d65`
+- Source exacte : `kdelibs_3.5.10.dfsg.1.orig.tar.gz`, archive officielle Debian
+  <http://archive.debian.org/debian/pool/main/k/kdelibs/kdelibs_3.5.10.dfsg.1.orig.tar.gz>
+  (HTTP 200, `Content-Length: 18639393` verifie le 2026-12-06, SHA-256 de l'archive
+  `09119022c615547284beaa262ccc06fc9328f1dc66ebd030ab97d66819eb9f0d`),
+  chemin interne `kdelibs-3.5.10/pics/crystalsvg/cr32-app-kmenu.png`.
+- Role : icone du bouton K de la barre Kicker en theme `data-theme="kde3"`
+  (`#tb-k` dans index.html, dessinee par css/startmenu.css) et du bandeau du menu K
+  (`#tb-kmenu`). C'est l'icone `kmenu` du theme Crystal SVG de KDE 3.5, celle que
+  Kicker affiche sur son bouton de menu. Servie en HTTP 200 depuis ce depot
+  (garde `geometry_guards` de tests/suite-geo.js sur la barre et son menu).
+- Licence : `img/kde3/LICENSE.crystalsvg`, comme les autres icones Crystal de ce
+  dossier (auteurs KDE, LGPL 2.1 avec l'add-on explicite couvrant l'artwork).

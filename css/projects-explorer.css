@@ -318,7 +318,7 @@ html[data-page="projects"] *{ box-sizing: border-box; }
    while it loads. Everything else is CSS. No task bar, no start menu. */
   html[data-page="projects"][data-theme="kde3"] body{
   background-color:#004e9c;
-  background-image:url("img/mandriva-wallpaper.png");
+  background-image:url("../img/mandriva-wallpaper.png");
   background-position:center center;
   background-repeat:no-repeat;
   background-size:cover;
@@ -344,7 +344,7 @@ html[data-page="projects"] *{ box-sizing: border-box; }
    the kfm icon of kdebase 3.5.9 instead of the XP folder, and names the
    application after the document name, as Konqueror does. The bar is already
    out of the accessibility tree, so the suffix stays pure decoration. */
-  html[data-page="projects"][data-theme="kde3"] .bar-ico{ content:url("img/kde3/hi16-app-kfm.png"); }
+  html[data-page="projects"][data-theme="kde3"] .bar-ico{ content:url("../img/kde3/hi16-app-kfm.png"); }
   html[data-page="projects"][data-theme="kde3"] .bar-title::after{ content:" - Konqueror"; }
   html[data-page="projects"][data-theme="kde3"] .bar-btn::before{
   width:14px; height:14px; border-radius:50%; border:1px solid #3c6a94;
@@ -377,7 +377,7 @@ html[data-page="projects"] *{ box-sizing: border-box; }
    desktop behind the window. */
   html[data-page="projects"][data-theme="xp-dark"] body{
   background-color:#0b1a4a;
-  background-image:url("img/xp/vortec-space.jpg");
+  background-image:url("../img/xp/vortec-space.jpg");
   background-position:center center;
   background-repeat:no-repeat;
   background-size:cover;

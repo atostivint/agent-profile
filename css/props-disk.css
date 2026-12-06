@@ -756,7 +756,7 @@ html[data-page="stats"] *{ box-sizing:border-box; }
 }
   html[data-page="stats"][data-theme="kde3"] .tb-ico{ display:inline-flex; }
   html[data-page="stats"][data-theme="kde3"] .tb-ico img{
-  display:block; width:16px; height:16px; content:url("img/kde3/hi16-app-konqueror.png");
+  display:block; width:16px; height:16px; content:url("../img/kde3/hi16-app-konqueror.png");
 }
   html[data-page="stats"][data-theme="kde3"] .tb-title{
   flex:1 1 auto; min-width:0; margin-left:2px; line-height:normal; color:#ffffff;

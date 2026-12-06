@@ -81,10 +81,31 @@ aucune conversion, aucune retouche) extraites des archives sources officielles D
 | `cr22-action-fileprint.png` | 1 003 | `998caaf3654dd90e370e9a96d3faf2fad786f33ef82e3bb36ac2f011555cc292` | `cr22-action-fileprint.png` |
 | `cr22-action-view_detailed.png` | 697 | `91b2a5b94e399c28807a42648beeaee405f76e0f0039aeb68927bf1988ffe0b5` | `cr22-action-view_detailed.png` |
 | `cr16-action-editclear.png` | 277 | `4933a558f18d94b5a1a19ca32e8a10f34f0797bfbd0122ae0bb098bc85a9a09b` | `cr16-action-editclear.png` |
+| `cr16-action-info.png` | 936 | `80190fd580ba2d15686065dededfefad0abb4888c5bea72969c7deb9877535b4` | `cr16-action-info.png` |
 
 Note : `cr22-action-history.png` existe aussi dans `kdelibs-3.5.10/kdeprint/pics/`, avec
 la meme somme SHA-256. Le fichier local provient de `pics/crystalsvg/` (chemin du theme
 Crystal), les deux copies etant binairement identiques.
+
+### Icone d'information Crystal SVG (AT-KDE3-NOTICE-1)
+
+- Fichier : `img/kde3/cr16-action-info.png`, PNG 16x16, RGBA (colortype 6),
+  936 octets, non entrelace, commentaire interne `Created with The GIMP`.
+- SHA-256 : `80190fd580ba2d15686065dededfefad0abb4888c5bea72969c7deb9877535b4`
+- Source exacte : `kdelibs_3.5.10.dfsg.1.orig.tar.gz`, archive officielle Debian
+  <http://archive.debian.org/debian/pool/main/k/kdelibs/kdelibs_3.5.10.dfsg.1.orig.tar.gz>
+  (SHA-256 de l'archive ci-dessus : `09119022c615547284beaa262ccc06fc9328f1dc66ebd030ab97d66819eb9f0d`),
+  chemin interne `kdelibs-3.5.10/pics/crystalsvg/cr16-action-info.png`.
+- Copie binaire exacte : aucun redimensionnement, aucune conversion, aucune retouche.
+  La variante 32x32 `cr32-action-messagebox_info.png` de la meme archive (2 362 octets,
+  SHA-256 `bb26008426310e35d5901002788d00f6ebc7fad3c67d32cd7e6ab3b9dd622333`)
+  n'est pas retenue : reduite a 16 px elle delave le globe et laisse un halo clair,
+  alors que la version 16 px native est nette a la taille exacte du slot.
+- Role : icone de `#ie-infobar` en theme `data-theme="kde3"` uniquement, a la place
+  du bouclier Windows de `img/xp/xp-shield.png` (globe Crystal bleu et `i` blanc,
+  l'icone d'information de Konqueror 3.5). Servi en HTTP 200 depuis ce depot
+  (assertion `barKdeIcoOk` du test `chrome_and_removals` dans `tests.html`).
+- Licence : `img/kde3/LICENSE.crystalsvg`, comme les autres icones Crystal ci-dessus.
 
 ### Dossiers Crystal SVG (kdelibs, prefixe interne `kdelibs-3.5.10/pics/crystalsvg/`)
 
@@ -106,7 +127,8 @@ Crystal), les deux copies etant binairement identiques.
   barre d'outils Konqueror (precedent, suivant, recharger, arreter, maison, aller a,
   remonter, historique, signets, rechercher, imprimer), `cr22-action-view_detailed` la
   vue detaillee du gestionnaire de fichiers, `cr16-action-editclear` le bouton d'effacement
-  de la barre d'adresse, les `filesys-folder` les dossiers de la fenetre Projets /
+  de la barre d'adresse, `cr16-action-info` l'icone d'information de la barre `#ie-infobar`,
+  les `filesys-folder` les dossiers de la fenetre Projets /
   Explorateur, `hi16/hi32-app-konqueror` le titre de fenetre et l'entree du panneau, et
   `hi16-app-kfm` la fenetre de gestion de fichiers. Les deux themes XP restent inchanges.
 - Licence : `img/kde3/LICENSE.crystalsvg` (1982 octets, SHA-256

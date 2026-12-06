@@ -536,11 +536,30 @@ window.__TESTS.push(
          under the address bar, in the Luna colours, with the sourced 16x16
          shield served from this repo and the /index.md anchor still there;
          the other two themes keep the strip and only swap the chrome. */
+      /* AT-KDE3-NOTICE-1: the strip carries two icons, the Windows shield and
+         the Crystal information icon, and the CSS shows one of them per theme.
+         Both nodes are described here, and the visible one is the icon the
+         src/size fields report, so the src check names what the eye sees. */
+      const barIcoSels = ['img.ie-infobar-ico-xp', 'img.ie-infobar-ico-kde3'];
       const barInfo = () => {
         const el = q('#ie-infobar');
         if (!el) return null;
         const cs = w().getComputedStyle(el);
-        const ico = el.querySelector('img');
+        const icoNodes = barIcoSels.map(sel => el.querySelector(sel));
+        const icoState = barIcoSels.map((sel, i) => {
+          const node = icoNodes[i];
+          if (!node) return { present: false, shown: false, path: '', natural: '', box: '' };
+          let p = '';
+          try { p = new URL(node.src).pathname; } catch (e) {}
+          const b = node.getBoundingClientRect();
+          return {
+            present: true, shown: visible(node), path: p,
+            natural: node.naturalWidth + 'x' + node.naturalHeight,
+            box: Math.round(b.width) + 'x' + Math.round(b.height)
+          };
+        });
+        const seen = icoState.findIndex(x => x.shown);
+        const ico = icoNodes[seen >= 0 ? seen : 0];
         const link = el.querySelector('a');
         const msg = el.querySelector('.ie-infobar-msg');
         const r = el.getBoundingClientRect();
@@ -559,6 +578,7 @@ window.__TESTS.push(
           fullWidth: Math.abs(r.width - win.width) <= 8,
           underAddress: !addrBox || addrBox.bottom <= r.top + 1,
           src: path, size: ico.naturalWidth + 'x' + ico.naturalHeight,
+          icoXp: icoState[0], icoKde: icoState[1],
           href: link.getAttribute('href'), label: link.textContent.trim(),
           linkColor: w().getComputedStyle(link).color,
           underline: w().getComputedStyle(link).textDecorationLine.indexOf('underline') >= 0,
@@ -574,6 +594,8 @@ window.__TESTS.push(
                       barXp.font === '11px/Tahoma' && barXp.padTop === '4px' &&
                       barXp.fullWidth && barXp.underAddress &&
                       barXp.src.endsWith('/img/xp/xp-shield.png') && barXp.size === '16x16' &&
+                      barXp.icoXp.present && barXp.icoXp.shown && barXp.icoXp.box === '16x16' &&
+                      barXp.icoXp.path.endsWith('/img/xp/xp-shield.png') && !barXp.icoKde.shown &&
                       barServed === 200 && barXp.href === '/index.md' && barXp.label === '/index.md' &&
                       barXp.linkColor === 'rgb(0, 0, 204)' && barXp.underline && barXp.focused &&
                       barXp.msgEn === 'Are you an agent? The machine-readable profile is' &&
@@ -585,9 +607,17 @@ window.__TESTS.push(
                       barXd.linkColor === 'rgb(138, 180, 248)' && barXd.href === '/index.md' && barXd.focused;
       await setTheme('kde3');
       const barKde = barInfo();
-      const barKdeOk = !!barKde && barKde.shown && barKde.bg === 'rgb(255, 255, 225)' &&
-                       barKde.fg === 'rgb(0, 0, 0)' && barKde.border === 'rgb(180, 180, 180)/1px/solid' &&
-                       barKde.href === '/index.md' && barKde.size === '16x16';
+      /* AT-KDE3-NOTICE-1: kde3 swaps the Luna paper for the pale Plastik blue
+         strip (#eaf3fb) with its own hairline (#a9c4dd), shows the Crystal
+         info icon (img/kde3/cr16-action-info.png) while the XP shield stays
+         hidden, and uses the KDE link blue. */
+      const barKdeOk = !!barKde && barKde.shown && barKde.bg === 'rgb(234, 243, 251)' &&
+                       barKde.fg === 'rgb(0, 0, 0)' && barKde.border === 'rgb(169, 196, 221)/1px/solid' &&
+                       barKde.font === '12px/Tahoma' &&
+                       barKde.src.endsWith('/img/kde3/cr16-action-info.png') && barKde.size === '16x16' &&
+                       barKde.icoKde.present && barKde.icoKde.shown && barKde.icoKde.box === '16x16' &&
+                       barKde.icoKde.path.endsWith('/img/kde3/cr16-action-info.png') && !barKde.icoXp.shown &&
+                       barKde.href === '/index.md' && barKde.linkColor === 'rgb(0, 0, 238)' && barKde.focused;
       const barOk = barXpOk && barXdOk && barKdeOk;
       /* AT-NOTICE-1 fix: the strip carries a close cross at its right end. It
          is a real button, so it is focusable and Enter or Space activate it
@@ -615,6 +645,7 @@ window.__TESTS.push(
           onRight: br.left > barR.left + barR.width / 2 && Math.abs(br.right - barR.right) <= 10,
           cursor: cs.cursor,
           border: cs.borderTopWidth + '/' + cs.borderTopStyle,
+          bg: cs.backgroundColor,
           color: cs.color,
           label, title,
           bilingual: en === 'Dismiss this notice' && fr === 'Masquer cet avis',
@@ -626,9 +657,15 @@ window.__TESTS.push(
         await setTheme(theme);
         await ensureEnglish();
         const ci = closeBtnInfo();
+        /* AT-KDE3-NOTICE-1: at rest the kde3 cross is bare, no border and no
+           background, only the hover/press tints; the other two themes keep
+           their boxed button. */
+        const restBorder = theme === 'kde3' ? '0px/none' : '1px/solid';
+        const restBg = theme === 'kde3' ? 'rgba(0, 0, 0, 0)' : null;
         closeThemes.push(theme + ':' + (!!ci && ci.button && ci.focused && ci.shown &&
           ci.box === '18x18' && ci.onRight && ci.cursor === 'pointer' &&
-          ci.border === '1px/solid' && ci.bilingual && ci.labelIsCurrent &&
+          ci.border === restBorder && (!restBg || ci.bg === restBg) &&
+          ci.bilingual && ci.labelIsCurrent &&
           ci.title === ci.label && ci.label === 'Dismiss this notice'));
       }
       await setTheme('xp');

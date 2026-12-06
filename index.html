@@ -492,9 +492,14 @@
            label and the /index.md link follow the page language through
            data-en/data-fr, and the link stays a real anchor so the keyboard
            reaches it on every theme. The cross on the right dismisses the
-           bar for the session (AT-NOTICE-1 fix). -->
+           bar for the session (AT-NOTICE-1 fix). AT-KDE3-NOTICE-1 adds the
+           second icon: in kde3 only, the CSS hides the Windows shield and
+           shows the Crystal SVG information icon of Konqueror 3.5
+           (img/kde3/cr16-action-info.png), copied untouched from
+           kdelibs 3.5.10. -->
       <div class="ie-infobar" id="ie-infobar" role="note">
-        <img class="ie-infobar-ico" src="img/xp/xp-shield.png" alt="" width="16" height="16" />
+        <img class="ie-infobar-ico ie-infobar-ico-xp" src="img/xp/xp-shield.png" alt="" width="16" height="16" />
+        <img class="ie-infobar-ico ie-infobar-ico-kde3" src="img/kde3/cr16-action-info.png" alt="" width="16" height="16" />
         <span class="ie-infobar-msg" id="ie-infobar-msg" data-en="Are you an agent? The machine-readable profile is" data-fr="Vous êtes un agent ? Le profil lisible par machine est">Are you an agent? The machine-readable profile is</span>
         <a class="ie-infobar-link" id="ie-infobar-link" href="/index.md">/index.md</a>
         <button type="button" class="ie-infobar-close" id="ie-infobar-close" aria-label="Dismiss this notice" title="Dismiss this notice" data-en="Dismiss this notice" data-fr="Masquer cet avis"><span aria-hidden="true">&#215;</span></button>

@@ -19,6 +19,11 @@
     font: 11px/1.45 Tahoma, "MS Sans Serif", Verdana, sans-serif;
   }
   .ie-infobar-ico { flex: 0 0 16px; width: 16px; height: 16px; image-rendering: pixelated; }
+  /* AT-KDE3-NOTICE-1: two icons, one strip. XP and XP dark show the Windows
+     Security shield; kde3 shows the Crystal SVG information icon of
+     Konqueror 3.5 instead. The choice is pure CSS, so the markup stays the
+     same on every theme and the icon still loads from the repo. */
+  .ie-infobar-ico-kde3 { display: none; }
   .ie-infobar-msg { min-width: 0; }
   .ie-infobar a { color: #0000cc; text-decoration: underline; }
   .ie-infobar a:hover { color: #cc0000; }
@@ -40,8 +45,25 @@
   .ie-infobar-close:active { background: #ffe873; }
   .ie-infobar-close:focus-visible { outline: 1px dotted #000000; outline-offset: 1px; }
   html.is-notice-dismissed #ie-infobar { display: none; }
-  html[data-theme="kde3"] .ie-infobar { border-bottom-color: #b4b4b4; font-size: 12px; }
-  html[data-theme="kde3"] .ie-infobar-close { border-color: #b4b4b4; border-radius: 1px; font-size: 12px; }
+  /* AT-KDE3-NOTICE-1: kde3 drops the Luna yellow for a pale KDE blue strip,
+     a tint of the Plastik widget palette, cooler than the XP paper, with its
+     own hairline, the Crystal information icon in place of the Windows
+     shield, KDE link colours, and a bare cross: no rest border, no rest
+     background, only a light blue hover and press. */
+  html[data-theme="kde3"] .ie-infobar {
+    background: #eaf3fb; color: #000000;
+    border-bottom: 1px solid #a9c4dd; font-size: 12px;
+  }
+  html[data-theme="kde3"] .ie-infobar-ico-xp { display: none; }
+  html[data-theme="kde3"] .ie-infobar-ico-kde3 { display: inline-block; }
+  html[data-theme="kde3"] .ie-infobar a { color: #0000ee; }
+  html[data-theme="kde3"] .ie-infobar a:hover { color: #0000aa; }
+  html[data-theme="kde3"] .ie-infobar-close {
+    background: transparent; border: 0; border-radius: 0;
+    color: #000000; font-size: 12px;
+  }
+  html[data-theme="kde3"] .ie-infobar-close:hover { background: #cfe2f4; color: #000000; }
+  html[data-theme="kde3"] .ie-infobar-close:active { background: #b6cfe9; }
   html[data-theme="xp-dark"] .ie-infobar {
     background: #2c2c30; color: #e6e6e6; border-bottom: 1px solid #000000; font-size: 12px;
   }

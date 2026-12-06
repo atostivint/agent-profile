@@ -48,6 +48,13 @@
     document.documentElement.setAttribute('data-theme', 'xp');
     document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
   }
+  /* AT-NOTICE-1 fix: a bar dismissed earlier in this session stays dismissed
+     from the first paint, so it never flashes back on a reload. */
+  try {
+    if (sessionStorage.getItem('profile-ie-infobar-dismissed') === '1') {
+      document.documentElement.classList.add('is-notice-dismissed');
+    }
+  } catch (e) {}
 })();
 </script>
 <script type="application/ld+json">
@@ -546,13 +553,36 @@
   .ie-infobar a { color: #0000cc; text-decoration: underline; }
   .ie-infobar a:hover { color: #cc0000; }
   .ie-infobar a:focus-visible { outline: 1px dotted #000000; outline-offset: 1px; }
+  /* AT-NOTICE-1 fix: the cross at the right end of the strip. A real button,
+     so Enter and Space activate it and the keyboard reaches it; the glyph is
+     hidden from the accessibility tree and the name comes from aria-label,
+     which the language script keeps in the page language. */
+  .ie-infobar-close {
+    flex: 0 0 auto; margin-left: auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; padding: 0;
+    border: 1px solid #aca899; border-radius: 2px;
+    background: #fffbe6; color: #000000;
+    font: 11px/1 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    cursor: pointer;
+  }
+  .ie-infobar-close:hover { background: #fff3a8; border-color: #8d8a78; }
+  .ie-infobar-close:active { background: #ffe873; }
+  .ie-infobar-close:focus-visible { outline: 1px dotted #000000; outline-offset: 1px; }
+  html.is-notice-dismissed #ie-infobar { display: none; }
   html[data-theme="kde3"] .ie-infobar { border-bottom-color: #b4b4b4; font-size: 12px; }
+  html[data-theme="kde3"] .ie-infobar-close { border-color: #b4b4b4; border-radius: 1px; font-size: 12px; }
   html[data-theme="xp-dark"] .ie-infobar {
     background: #2c2c30; color: #e6e6e6; border-bottom: 1px solid #000000; font-size: 12px;
   }
   html[data-theme="xp-dark"] .ie-infobar a { color: #8ab4f8; }
   html[data-theme="xp-dark"] .ie-infobar a:hover { color: #ffffff; }
   html[data-theme="xp-dark"] .ie-infobar a:focus-visible { outline: 1px dotted #ffffff; outline-offset: 1px; }
+  html[data-theme="xp-dark"] .ie-infobar-close {
+    background: #43434d; border-color: #6a6a76; color: #e6e6e6;
+  }
+  html[data-theme="xp-dark"] .ie-infobar-close:hover { background: #55555f; color: #ffffff; }
+  html[data-theme="xp-dark"] .ie-infobar-close:focus-visible { outline: 1px dotted #ffffff; outline-offset: 1px; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -2358,11 +2388,13 @@
            bitmap of xpsp2res.dll (ICONGROUP 6105, see img/MANIFEST.md); the
            label and the /index.md link follow the page language through
            data-en/data-fr, and the link stays a real anchor so the keyboard
-           reaches it on every theme. -->
+           reaches it on every theme. The cross on the right dismisses the
+           bar for the session (AT-NOTICE-1 fix). -->
       <div class="ie-infobar" id="ie-infobar" role="note">
         <img class="ie-infobar-ico" src="img/xp/xp-shield.png" alt="" width="16" height="16" />
         <span class="ie-infobar-msg" id="ie-infobar-msg" data-en="Are you an agent? The machine-readable profile is" data-fr="Vous êtes un agent ? Le profil lisible par machine est">Are you an agent? The machine-readable profile is</span>
         <a class="ie-infobar-link" id="ie-infobar-link" href="/index.md">/index.md</a>
+        <button type="button" class="ie-infobar-close" id="ie-infobar-close" aria-label="Dismiss this notice" title="Dismiss this notice" data-en="Dismiss this notice" data-fr="Masquer cet avis"><span aria-hidden="true">&#215;</span></button>
       </div>
       <div class="lang" lang="en" id="lang-en">
        <div class="body">
@@ -4751,6 +4783,23 @@ handshake_agent=machine-signal
       stash.set(host, host.getAttribute('title'));
       place();
     }
+  });
+})();
+</script>
+
+<script>
+(() => {
+  /* AT-NOTICE-1 fix: the cross on the right end of the information bar hides
+     the strip. The dismissal is kept in sessionStorage, so the bar stays gone
+     for the rest of the session and comes back on the next one - which is what
+     an Internet Explorer information bar does - and the head script reads the
+     same key before the first paint so it never flashes back on a reload. */
+  const KEY = 'profile-ie-infobar-dismissed';
+  const close = document.getElementById('ie-infobar-close');
+  if (!close) return;
+  close.addEventListener('click', () => {
+    document.documentElement.classList.add('is-notice-dismissed');
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
   });
 })();
 </script>

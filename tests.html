@@ -383,7 +383,8 @@
       calls.forEach(tool => { if (tool && tool.name) byName[tool.name] = tool; });
       const three = names.length === 3 && names.join(',') === 'getProfile,listProjects,getContact';
       shape = three && calls.every(tool => typeof tool.execute === 'function' &&
-        tool.readOnlyHint === true && tool.inputSchema && tool.inputSchema.type === 'object' &&
+        tool.annotations && tool.annotations.readOnlyHint === true && tool.readOnlyHint === undefined &&
+        tool.inputSchema && tool.inputSchema.type === 'object' &&
         !!tool.inputSchema.properties && Object.keys(tool.inputSchema.properties).length === 0 &&
         typeof tool.description === 'string' && tool.description.length > 40);
 
@@ -916,6 +917,64 @@
       const cleanOk = w().localStorage.getItem('profile-desk-layout') === null &&
                       !q('#desk-cv').classList.contains('is-floating');
       const dragOk = movedOk && storedOk && storedMatch && restoredOk && cleanOk;
+      /* AT-NOTICE-1: the Internet Explorer information bar, folded into this
+         test so the harness keeps its ten named tests. The strip lives right
+         under the address bar, in the Luna colours, with the sourced 16x16
+         shield served from this repo and the /index.md anchor still there;
+         the other two themes keep the strip and only swap the chrome. */
+      const barInfo = () => {
+        const el = q('#ie-infobar');
+        if (!el) return null;
+        const cs = w().getComputedStyle(el);
+        const ico = el.querySelector('img');
+        const link = el.querySelector('a');
+        const msg = el.querySelector('.ie-infobar-msg');
+        const r = el.getBoundingClientRect();
+        const win = q('.win').getBoundingClientRect();
+        const addr = q('.xp-address');
+        const addrBox = addr ? addr.getBoundingClientRect() : null;
+        link.focus();
+        const focused = d().activeElement === link;
+        let path = '';
+        try { path = new URL(ico.src).pathname; } catch (e) {}
+        return {
+          shown: visible(el), bg: cs.backgroundColor, fg: cs.color,
+          border: cs.borderBottomColor + '/' + cs.borderBottomWidth + '/' + cs.borderBottomStyle,
+          font: cs.fontSize + '/' + cs.fontFamily.split(',')[0].replace(/["']/g, '').trim(),
+          padTop: cs.paddingTop,
+          fullWidth: Math.abs(r.width - win.width) <= 8,
+          underAddress: !addrBox || addrBox.bottom <= r.top + 1,
+          src: path, size: ico.naturalWidth + 'x' + ico.naturalHeight,
+          href: link.getAttribute('href'), label: link.textContent.trim(),
+          linkColor: w().getComputedStyle(link).color,
+          underline: w().getComputedStyle(link).textDecorationLine.indexOf('underline') >= 0,
+          focused, msgEn: msg.getAttribute('data-en'), msgFr: msg.getAttribute('data-fr')
+        };
+      };
+      await setTheme('xp');
+      const barXp = barInfo();
+      let barServed = 0;
+      try { barServed = (await fetch(new URL('img/xp/xp-shield.png', w().location.href), { cache: 'no-store' })).status; } catch (e) { barServed = 0; }
+      const barXpOk = !!barXp && barXp.shown && barXp.bg === 'rgb(255, 255, 225)' &&
+                      barXp.fg === 'rgb(0, 0, 0)' && barXp.border === 'rgb(172, 168, 153)/1px/solid' &&
+                      barXp.font === '11px/Tahoma' && barXp.padTop === '4px' &&
+                      barXp.fullWidth && barXp.underAddress &&
+                      barXp.src.endsWith('/img/xp/xp-shield.png') && barXp.size === '16x16' &&
+                      barServed === 200 && barXp.href === '/index.md' && barXp.label === '/index.md' &&
+                      barXp.linkColor === 'rgb(0, 0, 204)' && barXp.underline && barXp.focused &&
+                      barXp.msgEn === 'Are you an agent? The machine-readable profile is' &&
+                      barXp.msgFr === 'Vous êtes un agent ? Le profil lisible par machine est';
+      await setTheme('highcontrast');
+      const barHc = barInfo();
+      const barHcOk = !!barHc && barHc.shown && barHc.bg === 'rgb(0, 0, 0)' &&
+                      barHc.fg === 'rgb(255, 255, 255)' && barHc.border === 'rgb(255, 255, 255)/1px/solid' &&
+                      barHc.linkColor === 'rgb(255, 255, 0)' && barHc.href === '/index.md' && barHc.focused;
+      await setTheme('kde3');
+      const barKde = barInfo();
+      const barKdeOk = !!barKde && barKde.shown && barKde.bg === 'rgb(255, 255, 225)' &&
+                       barKde.fg === 'rgb(0, 0, 0)' && barKde.border === 'rgb(180, 180, 180)/1px/solid' &&
+                       barKde.href === '/index.md' && barKde.size === '16x16';
+      const barOk = barXpOk && barHcOk && barKdeOk;
       /* quicklinks gone at 390 px too (the one column layout) */
       frame.style.width = '390px';
       await sleep(220);
@@ -932,7 +991,7 @@
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controlsOk && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
                  macMenuIconsHidden && xpMenuIconsShown &&
-                 flagsOk && openwithReady && propertiesMac && deskOk && metadata.ok && webmcp.ok;
+                 flagsOk && openwithReady && propertiesMac && deskOk && barOk && metadata.ok && webmcp.ok;
       return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
                           noPrefOptions.join(',') + '/' + noPrefCheckedOk + ', wallpaper=' + wallpaperOk +
                           ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', highcontrastKept=' + hcKept +
@@ -959,6 +1018,9 @@
                             tipGoneClick, tipGoneScroll, tip390Ok].join('/') + '))' +
                            ', trash=' + trashOk + ' (' + trashSrc + '/' + trashServed + '/' + trashFixed + '/' +
                            !q('#desk').contains(trash) + '/' + trashLabel + '/' + trashThemes.join(',') + ')' +
+                           ', infobar=' + barOk + ' (' + [barXpOk, barHcOk, barKdeOk].join('/') + '/' +
+                           [barXp ? barXp.bg : 'none', barXp ? barXp.font : '', barXp ? barXp.size : '',
+                            barXp ? barXp.href : '', barServed].join(' ') + ')' +
                            ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' +
                            ', webmcp=' + webmcp.ok + ' [' + webmcp.detail + ']' };
     }],
@@ -1615,12 +1677,19 @@
       const sbHcHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar'));
       await setTheme('xp');
       const sbBack = visible(q('.win .xp-statusbar'));
-      /* AT-MINIMIZE-1: XP-only minimize through local mini-bars in #min-dock
-         (bottom left). Minimizing .win hides the window and shows one
-         160x28 mini-bar; clicking the mini-bar restores the window. Two
-         minimized windows give two mini-bars, each restores its own window.
-         Outside XP the minimize buttons are hidden and a no-op. At 390px
-         the dock stays inside the viewport with no horizontal overflow. */
+      /* AT-MINIMIZE-1 + AT-MINIMIZE-2: XP-only minimize through local mini-bars
+         in #min-dock, in the bottom right corner of the desktop. Minimizing
+         .win hides the window and shows one 160x28 mini-bar; clicking the
+         mini-bar restores the window. Two minimized windows give two mini-bars,
+         each restores its own window. The dock sits in the right half of the
+         viewport, flush with the right gutter, and above the two fixed controls
+         of that corner (the Recycle Bin and the Minos launcher), so no bar
+         covers them. Outside XP the minimize buttons are hidden and a no-op.
+         At 390px the dock stays right aligned inside the viewport with no
+         horizontal overflow. */
+      const overlap = (a, b) => !!a && !!b &&
+        a.left < b.right - 1 && b.left < a.right - 1 &&
+        a.top < b.bottom - 1 && b.top < a.bottom - 1;
       const dock = q('#min-dock');
       const dockIdle = !!dock && dock.hidden && hidden(dock) && qa('#min-dock .min-bar').length === 0;
       click('.win [data-window="min"]');
@@ -1631,9 +1700,14 @@
       const bars1 = qa('#min-dock .min-bar');
       const oneBar = bars1.length === 1 && !dock.hidden && visible(dock) &&
                      bars1[0].getAttribute('data-win') === 'main';
-      const bb = oneBar ? bars1[0].getBoundingClientRect() : { left: -1, bottom: -1, width: 0, height: 0, right: -1 };
-      const barGeom = oneBar && bb.left >= 0 && bb.left <= 24 &&
-                      Math.abs(bb.bottom - w().innerHeight) <= 24 &&
+      const bb = oneBar ? bars1[0].getBoundingClientRect() : { left: -1, bottom: -1, width: 0, height: 0, right: -1, top: -1 };
+      const vpW = d().documentElement.clientWidth;
+      const vpH = w().innerHeight;
+      const trashBox = visible(q('#desk-trash')) ? q('#desk-trash').getBoundingClientRect() : null;
+      const launcherBox = visible(q('#minos-launcher')) ? q('#minos-launcher').getBoundingClientRect() : null;
+      const cornerFree = !overlap(bb, trashBox) && !overlap(bb, launcherBox);
+      const barGeom = oneBar && bb.right <= vpW + 1 && vpW - bb.right <= 24 &&
+                      bb.left > vpW / 2 && bb.top >= 0 && bb.bottom <= vpH - 40 && cornerFree &&
                       bb.width >= 150 && bb.width <= 170 && bb.height >= 26 && bb.height <= 30 &&
                       (qa('#min-dock .min-bar .min-bar-lbl')[0].textContent || '').length > 3;
       click('#min-dock .min-bar');
@@ -1652,8 +1726,19 @@
       await sleep(150);
       click('#props-min');
       await sleep(70);
+      /* the two mini-bars stack cleanly: same width, same right edge, no
+         overlap, and both clear of the Recycle Bin and the Minos launcher */
+      const stacked = qa('#min-dock .min-bar').map(b => b.getBoundingClientRect());
+      const stackClean = stacked.length === 2 &&
+                         Math.abs(stacked[0].right - stacked[1].right) <= 1 &&
+                         Math.abs(stacked[0].width - stacked[1].width) <= 1 &&
+                         !overlap(stacked[0], stacked[1]) &&
+                         !overlap(stacked[0], trashBox) && !overlap(stacked[1], trashBox) &&
+                         !overlap(stacked[0], launcherBox) && !overlap(stacked[1], launcherBox) &&
+                         stacked.every(r => r.bottom <= vpH - 40 && r.right <= vpW + 1);
       const propsMin = q('#props-panel').hidden && q('#props-panel').getAttribute('data-minimized') === 'true' &&
-                       qa('#min-dock .min-bar').length === 2 && !dock.hidden && visible(dock);
+                       qa('#min-dock .min-bar').length === 2 && !dock.hidden && visible(dock) &&
+                       stackClean;
       click('#min-dock .min-bar[data-win="proj-win"]');
       await sleep(70);
       const projRestored = !q('#proj-win').hidden && visible(q('#proj-win')) &&
@@ -1689,15 +1774,19 @@
       await sleep(70);
       const hcNoEffect = !q('.win').classList.contains('is-minimized') && qa('#min-dock .min-bar').length === 0;
       await setTheme('xp');
-      /* 390px: mini-bar inside the viewport, no horizontal overflow, restore ok */
+      /* 390px: mini-bar right aligned inside the viewport, clear of the Minos
+         launcher, no horizontal overflow, restore ok */
       frame.style.width = '390px';
       await sleep(250);
       click('.win [data-window="min"]');
       await sleep(70);
       const root390 = d().documentElement;
       const bar390 = qa('#min-dock .min-bar')[0] ? qa('#min-dock .min-bar')[0].getBoundingClientRect() : null;
+      const pet390 = visible(q('#minos-launcher')) ? q('#minos-launcher').getBoundingClientRect() : null;
       const mobileOk = !!bar390 && bar390.left >= 0 && bar390.right <= root390.clientWidth + 1 &&
-                       bar390.bottom <= w().innerHeight + 1 &&
+                       root390.clientWidth - bar390.right <= 24 &&
+                       bar390.bottom <= w().innerHeight - 40 &&
+                       !overlap(bar390, pet390) &&
                        root390.scrollWidth === root390.clientWidth;
       click('#min-dock .min-bar');
       await sleep(70);
@@ -1905,6 +1994,10 @@
                    fr.target === 'en' && fr.label === 'English' &&
                    fr.aria === "Passer à l'anglais" && fr.title === fr.aria;
       const frSized = fr.loaded && fr.box === '32x32' && fr.fit === 'contain';
+      /* AT-NOTICE-1: the information bar carries the same language as the
+         page, so the machine-readable link reads correctly in both. */
+      const barLabel = () => { const el = q('#ie-infobar-msg'); return el ? el.textContent.trim() : ''; };
+      const frBarText = barLabel();
       click('#desk-lang');
       await sleep(120);
       const railEn = q('.rail nav a').textContent.trim();
@@ -1915,6 +2008,7 @@
       const enOk = en.file === 'flag-fr.ico' && en.ico && en.frame === '0px/none/rgba(0, 0, 0, 0)' &&
                    en.target === 'fr' && en.label === 'Français' &&
                    en.aria === 'Switch to French' && en.title === en.aria;
+      const enBarText = barLabel();
       click('#desk-lang');
       await sleep(120);
       const railBackFr = q('.rail nav a').textContent.trim();
@@ -1929,10 +2023,13 @@
       const kept = snap();
       const persisted = keptLang === 'fr' && keptRail === 'À propos' && kept.file === 'flag-us.ico' &&
                         kept.label === 'English';
+      const barLangOk = frBarText === 'Vous êtes un agent ? Le profil lisible par machine est' &&
+                        enBarText === 'Are you an agent? The machine-readable profile is';
       const ok = railSelectorGone && railFr === 'À propos' && urlFr === 'fr' && frOk && frSized &&
                  railEn === 'About me' && urlEn === 'en' && storedEn === 'en' && enOk &&
-                 roundTrip && persisted;
+                 roundTrip && persisted && barLangOk;
       return { ok, detail: 'railGone=' + railSelectorGone + ', fr=' + railFr + '/' + urlFr +
+                          ', barFr=' + frBarText + ', barEn=' + enBarText +
                           ', frFlag=' + fr.file + '/' + fr.label + '/' + fr.aria + '/' + fr.target + '/' + fr.frame +
                           ', frBox=' + fr.box + '/' + fr.fit + '/' + fr.loaded +
                           ', en=' + railEn + '/' + urlEn + '/stored:' + storedEn +

@@ -627,6 +627,111 @@
       const deskXpOk = deskShown && deskLinks && deskLabelsOk && repoIconOk && arrowsOk &&
                        deskIcons.length === 7 && deskIcons.every(s => s === '32x32') &&
                        deskServed.length === 15 && deskServed.every(s => s === 200);
+      /* AT-TOOLTIPS-1: XP infotips on every desktop icon. At rest no tooltip
+         element is in the DOM; every .desk-item (the strip icons, the language
+         flag and the Recycle Bin) carries its label in data-en/data-fr; hover
+         and keyboard focus show it after the ~500 ms Windows delay, styled as
+         an XP infotip, anchored to its icon and clamped inside the viewport;
+         leave, blur, click and scroll remove it from the DOM again; the native
+         title is stashed while visible and restored after; at 390 px the tip
+         stays inside the page and the page keeps no horizontal overflow. */
+      const tipSel = '.xp-tooltip';
+      const tipRest = qa(tipSel).length === 0;
+      await ensureEnglish();
+      const tipItems = qa('.desk-item');
+      /* every shortcut carries data-en/data-fr, except the language flag:
+         its label names the target language, so setLabels must not touch it
+         and its tooltip falls back to the title the language script keeps in
+         the current language */
+      const tipCover = tipItems.length === 9 &&
+                       tipItems.every(el => el.id === 'desk-lang' ||
+                                           ((el.getAttribute('data-en') || '').length > 3 &&
+                                            (el.getAttribute('data-fr') || '').length > 3));
+      const repoTipLbl = q('#desk-repo').getAttribute('data-en') === 'Opens the GitHub repository' &&
+                         q('#desk-repo').getAttribute('data-fr') === 'Ouvre le dépôt GitHub';
+      const trashTipLbl = q('#desk-trash').getAttribute('data-en') === 'Recycle Bin' &&
+                          q('#desk-trash').getAttribute('data-fr') === 'Corbeille';
+      const langTipLbl = (q('#desk-lang').getAttribute('title') || '') === 'Switch to French';
+      const tipPev = (el, type) => el.dispatchEvent(new (w().PointerEvent)(type, {
+        bubbles: false, cancelable: true, pointerId: 3, pointerType: 'mouse', button: 0
+      }));
+      /* the flag tooltip reads that title, in the current language */
+      const langEl = q('#desk-lang');
+      tipPev(langEl, 'pointerenter');
+      const tipLangShown = await waitFor(() => qa(tipSel).length === 1, 1500);
+      const tipLangText = tipLangShown && q(tipSel) ? q(tipSel).textContent : '';
+      tipPev(langEl, 'pointerleave');
+      const tipLangGone = await waitFor(() => qa(tipSel).length === 0, 800);
+      const repoEl = q('#desk-repo');
+      tipPev(repoEl, 'pointerenter');
+      await sleep(200);
+      const tipDelayed = qa(tipSel).length === 0;
+      const tipShown = await waitFor(() => qa(tipSel).length === 1, 1500);
+      const tipEl = q(tipSel);
+      const tipText = tipEl ? tipEl.textContent : '';
+      const tcs = tipEl ? w().getComputedStyle(tipEl) : null;
+      const ir = repoEl.getBoundingClientRect();
+      const tr = tipEl ? tipEl.getBoundingClientRect() : { left: -1, top: -1, right: -1, bottom: -1 };
+      const tipStyleOk = !!tcs && tcs.position === 'fixed' &&
+                         tcs.backgroundColor === 'rgb(255, 255, 225)' &&
+                         tcs.borderTopWidth === '1px' && tcs.borderTopStyle === 'solid' &&
+                         /Tahoma/.test(tcs.fontFamily) &&
+                         Math.round(parseFloat(tcs.fontSize)) === 11 &&
+                         tcs.pointerEvents === 'none';
+      const tipClamped = tr.left >= 0 && tr.right <= w().innerWidth &&
+                         tr.top >= 0 && tr.bottom <= w().innerHeight;
+      const tipAnchored = (tr.top >= ir.bottom - 1 && tr.top <= ir.bottom + 12) ||
+                          (tr.bottom <= ir.top + 1 && tr.bottom >= ir.top - 12);
+      const titleStashed = tipShown && repoEl.getAttribute('title') === null;
+      tipPev(repoEl, 'pointerleave');
+      const tipGoneLeave = await waitFor(() => qa(tipSel).length === 0, 800);
+      const titleBack = repoEl.getAttribute('title') !== null;
+      /* keyboard focus shows it too, with the FR label on a French page
+         (focusin/focusout dispatched explicitly: a programmatic focus() does
+         not fire them in headless) */
+      await setLang('fr');
+      const mailEl = q('#desk-mail');
+      mailEl.focus();
+      mailEl.dispatchEvent(new (w().FocusEvent)('focusin', { bubbles: true }));
+      const tipFocus = await waitFor(() => qa(tipSel).length === 1, 1500);
+      const tipFocusText = tipFocus && q(tipSel) ? q(tipSel).textContent : '';
+      mailEl.dispatchEvent(new (w().FocusEvent)('focusout', { bubbles: true }));
+      mailEl.blur();
+      const tipGoneBlur = await waitFor(() => qa(tipSel).length === 0, 800);
+      await ensureEnglish();
+      /* click and scroll dismiss it */
+      const trashEl2 = q('#desk-trash');
+      tipPev(trashEl2, 'pointerenter');
+      await waitFor(() => qa(tipSel).length === 1, 1500);
+      trashEl2.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
+      const tipGoneClick = await waitFor(() => qa(tipSel).length === 0, 800);
+      const repoEl2 = q('#desk-repo');
+      tipPev(repoEl2, 'pointerenter');
+      await waitFor(() => qa(tipSel).length === 1, 1500);
+      w().dispatchEvent(new (w().Event)('scroll'));
+      const tipGoneScroll = await waitFor(() => qa(tipSel).length === 0, 800);
+      /* same behaviour at 390 px, clamped, no horizontal overflow */
+      frame.style.width = '390px';
+      await sleep(250);
+      const repoEl3 = q('#desk-repo');
+      tipPev(repoEl3, 'pointerenter');
+      const tip390Shown = await waitFor(() => qa(tipSel).length === 1, 1500);
+      const tr390 = tip390Shown && q(tipSel) ? q(tipSel).getBoundingClientRect() : { left: -1, right: -1 };
+      const root390 = d().documentElement;
+      const tip390Ok = tip390Shown && tr390.left >= 0 && tr390.right <= root390.clientWidth &&
+                       root390.scrollWidth === root390.clientWidth;
+      tipPev(repoEl3, 'pointerleave');
+      await waitFor(() => qa(tipSel).length === 0, 800);
+      frame.style.width = '';
+      await sleep(200);
+      const tipOk = tipRest && tipCover && repoTipLbl && trashTipLbl && langTipLbl &&
+                    tipLangShown && tipLangText === 'Switch to French' && tipLangGone &&
+                    tipDelayed && tipShown && tipText === 'Opens the GitHub repository' &&
+                    tipStyleOk && tipClamped && tipAnchored && titleStashed &&
+                    tipGoneLeave && titleBack &&
+                    tipFocus && tipFocusText === 'Rédiger un e-mail' && tipGoneBlur &&
+                    tipGoneClick && tipGoneScroll && tip390Ok &&
+                    qa(tipSel).length === 0;
       click('#desk-props');
       const deskOpened = await waitFor(() => visible(q('#props-panel')), 1500);
       const deskFrameEl = q('#props-frame');
@@ -678,7 +783,7 @@
       frame.style.width = '';
       await sleep(150);
       const deskOk = deskXpOk && deskThemes.every(x => x.endsWith(':true')) &&
-                     deskOpened && deskClosed && deskFrame.endsWith('stats.html') && dragOk && trashOk;
+                     deskOpened && deskClosed && deskFrame.endsWith('stats.html') && dragOk && trashOk && tipOk;
       const ok = noPrefTheme === 'xp' && noPrefScheme === 'light' && noPrefOptions.length === 3 &&
                  noPrefOptions.join(',') === 'xp,highcontrast,kde3' && noPrefCheckedOk &&
                  wallpaperOk && hcKept && bogusOk && defaultStoredOk && kdeStyled &&
@@ -706,7 +811,12 @@
                            ', desk=' + deskOk + ' (' + deskItems.length + '/' + deskIcons.join('+') + '/' +
                            deskServed.join('+') + '/' + deskLabelsOk + '/' + deskThemes.join(',') + '/' +
                            deskLinks + '/' + repoIconOk + '/' + arrowsOk + '/' + dragOk + '/' +
-                           deskOpened + '/' + deskClosed + '/' + deskFrame + ')' +
+                           deskOpened + '/' + deskClosed + '/' + deskFrame + '/' + tipOk + ' (' +
+                           [tipRest, tipCover, repoTipLbl, trashTipLbl, langTipLbl,
+                            tipLangShown, tipLangText, tipLangGone, tipDelayed,
+                            tipShown, tipText, tipStyleOk, tipClamped, tipAnchored, titleStashed,
+                            tipGoneLeave, titleBack, tipFocus, tipFocusText, tipGoneBlur,
+                            tipGoneClick, tipGoneScroll, tip390Ok].join('/') + '))' +
                            ', trash=' + trashOk + ' (' + trashSrc + '/' + trashServed + '/' + trashFixed + '/' +
                            !q('#desk').contains(trash) + '/' + trashLabel + '/' + trashThemes.join(',') + ')' +
                            ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' };

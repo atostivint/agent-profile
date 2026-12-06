@@ -652,6 +652,22 @@
   }
   html[data-theme="xp"] .desk-trash,
   html[data-theme="kde3"] .desk-trash { background: transparent; }
+  /* AT-TOOLTIPS-1: one shared XP infotip element, created only while it is
+     visible and removed from the DOM as soon as it hides, so nothing tooltip
+     related is in the DOM at rest. Pixel-perfect Windows XP infotip: pale
+     yellow #FFFFE1 fill, 1 px solid black border, Tahoma 11 px, no shadow,
+     no arrow. position: fixed plus a max-width tied to the viewport keeps it
+     inside the window at 390 px too, and a fixed box never widens the page,
+     so it cannot create horizontal overflow. */
+  .xp-tooltip {
+    position: fixed; z-index: 400; margin: 0; padding: 3px 6px;
+    max-width: min(280px, calc(100vw - 8px)); box-sizing: border-box;
+    background: #FFFFE1; color: #000000;
+    border: 1px solid #000000; border-radius: 0; box-shadow: none;
+    font: 11px/1.35 Tahoma, Verdana, sans-serif; text-align: left;
+    white-space: normal; overflow-wrap: anywhere;
+    pointer-events: none;
+  }
 
   /* ---- Projets folder, opened in the page (AT-PROJ-1, amendement 2026-12-05)
      The desktop shortcut (the official GitHub Mark) opens an Explorer window
@@ -1867,31 +1883,34 @@
        all icons can be dragged around the strip, positions kept in
        localStorage (see the drag script at the end of the page). -->
   <nav class="desk" id="desk" aria-label="Desktop shortcuts" data-en="Desktop shortcuts" data-fr="Raccourcis du bureau">
-    <button type="button" class="desk-item" id="desk-projets" data-desk="projets" aria-haspopup="dialog" aria-expanded="false" title="Projets" data-en="Open-source projects" data-fr="Projets open source">
+    <!-- AT-TOOLTIPS-1: data-en/data-fr on each shortcut now carry the tooltip
+         text (the same attributes feed the title at rest, so the native bubble
+         and the custom XP infotip never say different things). -->
+    <button type="button" class="desk-item" id="desk-projets" data-desk="projets" aria-haspopup="dialog" aria-expanded="false" title="Projets" data-en="Opens the projects folder" data-fr="Ouvre le dossier des projets">
       <span class="desk-ico"><img src="img/xp/github-mark.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl" data-en="Projects" data-fr="Projets">Projets</span>
     </button>
-    <button type="button" class="desk-item" id="desk-props" data-desk="props" aria-haspopup="dialog" title="Propriétés du projet" data-en="Project properties" data-fr="Propriétés du projet">
+    <button type="button" class="desk-item" id="desk-props" data-desk="props" aria-haspopup="dialog" title="Propriétés du projet" data-en="Opens the project properties" data-fr="Ouvre les propriétés du projet">
       <span class="desk-ico"><img src="img/xp/xp-properties.png" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl" data-en="Project properties" data-fr="Propriétés du projet">Propriétés du projet</span>
     </button>
-    <a class="desk-item" id="desk-repo" data-desk="repo" href="https://github.com/atostivint/agent-profile" title="agent-profile (GitHub)" data-en="agent-profile (GitHub) repository" data-fr="Dépôt agent-profile (GitHub)">
+    <a class="desk-item" id="desk-repo" data-desk="repo" href="https://github.com/atostivint/agent-profile" title="agent-profile (GitHub)" data-en="Opens the GitHub repository" data-fr="Ouvre le dépôt GitHub">
       <span class="desk-ico"><img src="img/xp/xp-network-drive.png" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl">agent-profile (GitHub)</span>
     </a>
-    <a class="desk-item" id="desk-cv" data-desk="cv" href="https://cv.alexandre.tostivint.bzh/resume.pdf" title="Alexandre.Tostivint.pdf">
+    <a class="desk-item" id="desk-cv" data-desk="cv" href="https://cv.alexandre.tostivint.bzh/resume.pdf" title="Alexandre.Tostivint.pdf" data-en="Opens the resume (PDF)" data-fr="Ouvre le CV (PDF)">
       <span class="desk-ico"><img src="img/xp/xp-file-pdf.png" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl">Alexandre.Tostivint.pdf</span>
     </a>
-    <a class="desk-item" id="desk-linkedin" data-desk="linkedin" href="https://www.linkedin.com/in/alexandretostivint/" title="LinkedIn" data-en="LinkedIn" data-fr="LinkedIn">
+    <a class="desk-item" id="desk-linkedin" data-desk="linkedin" href="https://www.linkedin.com/in/alexandretostivint/" title="LinkedIn" data-en="Opens the LinkedIn profile" data-fr="Ouvre le profil LinkedIn">
       <span class="desk-ico"><img src="img/icons/xp/linkedin.ico" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl" data-en="LinkedIn" data-fr="LinkedIn">LinkedIn</span>
     </a>
-    <a class="desk-item" id="desk-mail" data-desk="mail" href="mailto:alexandre@tostivint.bzh" title="E-mail" data-en="Email" data-fr="E-mail">
+    <a class="desk-item" id="desk-mail" data-desk="mail" href="mailto:alexandre@tostivint.bzh" title="E-mail" data-en="Compose an email" data-fr="Rédiger un e-mail">
       <span class="desk-ico"><img src="img/icons/xp/mail.ico" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl" data-en="Email" data-fr="E-mail">Email</span>
     </a>
-    <a class="desk-item" id="desk-blog" data-desk="blog" href="https://hashnode.com/@atostivint" title="Blog" data-en="Blog" data-fr="Blog">
+    <a class="desk-item" id="desk-blog" data-desk="blog" href="https://hashnode.com/@atostivint" title="Blog" data-en="Opens the blog" data-fr="Ouvre le blog">
       <span class="desk-ico"><img src="img/icons/xp/blog.ico" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl" data-en="Blog" data-fr="Blog">Blog</span>
     </a>
@@ -1900,7 +1919,9 @@
          the label names it, so the shortcut reads as a destination in either
          language. The script fills src, title, aria-label and label on every
          language change, so no data-en/data-fr here: the label is the target
-         language, not the current one. -->
+         language, not the current one. AT-TOOLTIPS-1 reads the tooltip text of
+         this shortcut from its title, which the script keeps in the current
+         language (see the tooltip script at the end of the page). -->
     <button type="button" class="desk-item desk-lang" id="desk-lang" data-desk="lang" data-lang="en">
       <span class="desk-ico"><img class="desk-flag" src="img/icons/xp/flag-us.ico" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl">English</span>
@@ -4222,6 +4243,120 @@ handshake_agent=machine-signal
   });
   windows.forEach(cfg => {
     if (cfg.key !== 'main') mo.observe(cfg.el, { attributes: true, attributeFilter: ['hidden'] });
+  });
+})();
+</script>
+
+<script>
+(() => {
+  /* AT-TOOLTIPS-1: native-style Windows XP tooltips on the desktop icons.
+     Every .desk-item (the strip icons, the language flag and the Recycle
+     Bin) carries its label in data-en/data-fr, the same attributes the rest
+     of the site localizes; the tooltip reads the one of the current language.
+     The language flag carries no data-en/data-fr (its label names the target
+     language, not the current one, and setLabels would wipe the button), so
+     for it the tooltip falls back to the title, which the language script
+     keeps in the current language. On hover (pointerenter) and on keyboard
+     focus (focusin) the infotip appears after the Windows delay of about
+     500 ms; it hides on leave, focus loss, click, pointerdown (a drag never
+     keeps a tooltip), scroll and Escape. While visible, the native title
+     bubble is stashed away so the two never overlap, and restored on hide.
+     The single tooltip element is created on show and removed from the DOM
+     on hide: nothing tooltip related sits in the DOM at rest. It is
+     position: fixed, anchored to its icon, flipped above the icon when there
+     is no room below (the Recycle Bin sits at the bottom) and clamped inside
+     the viewport on both axes, so it is never cut and never widens the page,
+     at 390 px included. */
+  const DELAY = 500;
+  const GAP = 6;
+  const MARGIN = 4;
+  const items = [...document.querySelectorAll('.desk-item')];
+  if (!items.length) return;
+  let tip = null;
+  let host = null;
+  let timer = null;
+  let pressed = false;
+  const stash = new WeakMap();
+  const lang = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
+  const textOf = el => el.getAttribute('data-' + lang()) || el.getAttribute('title') || el.getAttribute('data-en') || '';
+  const clearTimer = () => { if (timer) { clearTimeout(timer); timer = null; } };
+  const restoreTitle = el => {
+    if (!el) return;
+    const t = stash.get(el);
+    if (t !== undefined && t !== null) el.setAttribute('title', t);
+    stash.delete(el);
+    el.removeAttribute('aria-describedby');
+  };
+  const hide = () => {
+    clearTimer();
+    if (host) restoreTitle(host);
+    host = null;
+    if (tip) { tip.remove(); tip = null; }
+  };
+  const place = () => {
+    if (!tip || !host) return;
+    const r = host.getBoundingClientRect();
+    const vw = window.innerWidth || document.documentElement.clientWidth;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    let left = Math.round(r.left + r.width / 2 - tw / 2);
+    left = Math.max(MARGIN, Math.min(left, Math.max(MARGIN, vw - tw - MARGIN)));
+    let top = Math.round(r.bottom + GAP);
+    if (top + th > vh - MARGIN) top = Math.round(r.top - th - GAP);
+    if (top < MARGIN) top = MARGIN;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  };
+  const show = el => {
+    const text = textOf(el);
+    if (!text) return;
+    if (!stash.has(el)) stash.set(el, el.getAttribute('title'));
+    el.removeAttribute('title');
+    el.setAttribute('aria-describedby', 'xp-tooltip');
+    tip = document.createElement('div');
+    tip.className = 'xp-tooltip';
+    tip.id = 'xp-tooltip';
+    tip.setAttribute('role', 'tooltip');
+    tip.setAttribute('data-en', el.getAttribute('data-en') || el.getAttribute('title') || '');
+    tip.setAttribute('data-fr', el.getAttribute('data-fr') || el.getAttribute('title') || '');
+    tip.textContent = text;
+    document.body.appendChild(tip);
+    place();
+  };
+  const enter = el => {
+    if (pressed) return;
+    if (host === el && (timer || tip)) return;
+    hide();
+    host = el;
+    clearTimer();
+    timer = setTimeout(() => { timer = null; if (host === el && !pressed) show(el); }, DELAY);
+  };
+  const leave = el => {
+    if (host !== el) return;
+    hide();
+  };
+  items.forEach(el => {
+    el.addEventListener('pointerenter', () => enter(el));
+    el.addEventListener('pointerleave', () => leave(el));
+    el.addEventListener('focusin', () => enter(el));
+    el.addEventListener('focusout', () => leave(el));
+    el.addEventListener('pointerdown', () => { pressed = true; hide(); });
+    el.addEventListener('click', hide);
+  });
+  window.addEventListener('pointerup', () => { pressed = false; }, { passive: true });
+  window.addEventListener('pointercancel', () => { pressed = false; }, { passive: true });
+  window.addEventListener('scroll', hide, { capture: true, passive: true });
+  window.addEventListener('resize', () => { if (tip) place(); }, { passive: true });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  document.addEventListener('profile-langchange', () => {
+    if (tip && host) {
+      tip.setAttribute('data-en', host.getAttribute('data-en') || host.getAttribute('title') || '');
+      tip.setAttribute('data-fr', host.getAttribute('data-fr') || host.getAttribute('title') || '');
+      tip.textContent = textOf(host);
+      stash.set(host, host.getAttribute('title'));
+      place();
+    }
   });
 })();
 </script>

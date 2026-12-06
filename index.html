@@ -255,9 +255,10 @@
 <style>
   /* ---- palettes ---------------------------------------------------------
      Three themes, all driven by the same variables: XP Luna (the default),
-     the XP high contrast black scheme, and KDE 3 (grey 3D bevels, closer to
-     Windows 98 than to XP, and assumed). `:root` keeps the neutral light
-     palette as the last-resort fallback, never used once a theme is set.    */
+     the XP high contrast black scheme, and Mandriva KDE 3.5 (Plastik
+     decoration on the official Mandriva wallpaper). `:root` keeps the
+     neutral light palette as the last-resort fallback, never used once a
+     theme is set.                                                           */
   :root {
     --bg:#ffffff; --rail:#f7f8fa; --panel:#ffffff; --chrome:#f3f5f8;
     --line:#e6e8eb; --ink:#333a43; --head:#14181d; --dim:#5b6470;
@@ -282,12 +283,13 @@
     --quote:#000000; --code:#000000; --shadow:none;
     --rule-dot:#ffffff; --tint:rgba(255,255,255,.16);
   }
-  /* KDE 3.5 (Plastik decoration, Keramik widget palette), measured on the
-     reference captures listed in the theme block further down: neutral grey
-     widgets #efefef, an off-white document view #fefefc, the blue KDE
-     selection and a blue gradient title bar framed by a dark navy line. */
+  /* Mandriva KDE 3.5: Plastik decoration on the Mandriva Linux desktop,
+     measured on the Mandriva Linux KDE 3.5.0 capture supplied 2026-12-05:
+     the official blue Mandriva wallpaper on the desktop, kicker-style grey
+     panels, an off-white document view #fefefc and the Mandriva selection
+     blue #21449c (selectBackground 33,68,156 in the shipped kdeglobals). */
   html[data-theme="kde3"] {
-    --bg:#0d3a8e; --rail:#efefef; --panel:#fefefc; --chrome:#efefef;
+    --bg:#004e9c; --rail:#e2e2e2; --panel:#fefefc; --chrome:#e2e2e2;
     --line:#b4b4b4; --ink:#000000; --head:#000000; --dim:#3a3a3a;
     --accent:#0000ee; --prompt:#006600; --subhead:#000000; --mark:#5a5a5a;
     --quote:#f2f2f2; --code:#efefef; --shadow:0 8px 24px rgba(0,0,0,.34);
@@ -1243,95 +1245,99 @@
   }
   html[data-theme="highcontrast"] #props-frame { background: #000000; }
 
-  /* ---- KDE 3.5 ----------------------------------------------------------
-     Source of the look: "File:KDE_3.5.png" on Wikimedia Commons (GPL), a KDE
-     3.5 desktop with the default Plastik window decoration. The palette below
-     was read off that capture pixel by pixel, not remembered:
-     - desk blue #0d398c to #0d3a8e, flat across the wallpaper centre
-     - window frame: one navy hairline #20476e, then a light blue #66a4e2 ring
-       and a 3px blue edge #418edc down both sides
-     - title bar: #66a4e2 on the top edge, #4892dd, a dip to #397ec3, then up
-       to #408ddb, closing on the #3b81c8 bevel; white bold title with a 1px
-       #20476e shadow. The gradient here runs about 8% darker than the
-       capture: white on the reference bar measures 4.25:1, under AA, and the
-       19px title text has no room to grow
-     - title bar buttons: 19x19, 3px radius, fill #5b94cd to #62a1e2, border
-       #2f6ba6, white glyph over a #406890 shadow
-     - widgets #efefef (menu bar, tool bar, side panel), separators #b4b4b4
+  /* ---- Mandriva KDE 3.5 -------------------------------------------------
+     Source of the look: the Mandriva Linux KDE 3.5.0 desktop capture the
+     user supplied on 2026-12-05 ~22:10. Measured on that capture:
+     - desktop: the official Mandriva wallpaper (blue, star and "Mandriva
+       Linux" wordmark), served from img/mandriva-wallpaper.png, sourced in
+       img/MANIFEST.md; the flat Mandriva blue #004e9c only shows while the
+       image loads
+     - title bar: the Plastik gradient #67afd2 on the top edge down to
+       #5fa6ce, one dark 1px line #3c3c3c under the bar, white bold title,
+       rounded top corners; the buttons are round, slightly darker than the
+       bar, white glyphs
+     - window frame: blue side edges #5ba2cc under a dark hairline #3c3c3c
+     - kicker-style panel: grey gradient #d2d2d2 to #e6e6e6
+     - selection: Mandriva selectBackground #21449c (33,68,156), white text
      - document view #fefefc, links #0000ee underlined
-     - selection #3366cc with white text
-     CSS only: no image, no font file. No task bar and no start menu either,
-     which this site removed on purpose. */
+     The wallpaper is the only image; everything else is CSS. No task bar and
+     no start menu either, which this site removed on purpose. */
   html[data-theme="kde3"] body {
     font-family: "DejaVu Sans", Verdana, Tahoma, sans-serif;
     font-size: 15px;
     color: #000000;
-    background-color: #0d3a8e;
-    background-image: radial-gradient(130% 100% at 50% 0%, #1b56ad 0%, #0d3a8e 42%, #0a2e73 100%);
+    background-color: #004e9c;
+    background-image: url("img/mandriva-wallpaper.png");
+    background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
   }
-  html[data-theme="kde3"] ::selection { background: #3366cc; color: #ffffff; }
-  /* The window: navy hairline, light blue ring, blue side edges, square feet. */
+  /* The desktop icon strip lets the Mandriva wallpaper of <body> run behind
+     the icons, exactly like the XP theme does with its own wallpaper. */
+  html[data-theme="kde3"] .desk { background: transparent; }
+  html[data-theme="kde3"] ::selection { background: #21449c; color: #ffffff; }
+  /* The Plastik window: dark hairline, blue side edges, rounded top corners. */
   html[data-theme="kde3"] .win {
     background: #fefefc;
-    border: 1px solid #20476e;
-    border-left: 4px solid #418edc;
-    border-right: 4px solid #418edc;
-    border-radius: 3px 3px 0 0;
+    border: 1px solid #3c3c3c;
+    border-left: 3px solid #5ba2cc;
+    border-right: 3px solid #5ba2cc;
+    border-radius: 8px 8px 0 0;
     box-shadow: 0 8px 24px rgba(0,0,0,.34);
   }
   html[data-theme="kde3"] .bar {
     gap: 3px; padding: 3px 4px 3px 5px; min-height: 26px;
-    background-color: #418edc;
-    background-image: linear-gradient(180deg, #6ba6e0 0%, #4a8bcc 6%, #3576bb 18%, #3374b8 70%, #3779bd 100%);
-    border-bottom: 1px solid #3b81c8;
-    border-radius: 2px 2px 0 0;
-    box-shadow: inset 0 -1px 0 #3472b0;
+    background-color: #5fa6ce;
+    background-image: linear-gradient(180deg, #67afd2 0%, #63abd0 30%, #5fa6ce 100%);
+    border-bottom: 1px solid #3c3c3c;
+    border-radius: 7px 7px 0 0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
   }
   /* the window menu icon every KDE 3.5 title bar carries, drawn in CSS */
   html[data-theme="kde3"] .bar::before {
     content: ""; flex: 0 0 auto; width: 14px; height: 14px; margin-right: 5px;
-    background-image: linear-gradient(180deg, #418edc 0 4px, #f6f6f6 4px 100%);
-    border: 1px solid #20476e; border-radius: 2px;
+    background-image: linear-gradient(180deg, #5ba2cc 0 4px, #f6f6f6 4px 100%);
+    border: 1px solid #3c6a94; border-radius: 2px;
     box-shadow: 0 1px 0 rgba(255,255,255,.35);
   }
   html[data-theme="kde3"] .bar .title {
     flex: 1 1 auto; min-width: 0; margin-left: 0; color: #ffffff;
     font: 700 12px/1.4 "DejaVu Sans", Verdana, sans-serif;
-    text-shadow: 1px 1px 0 #20476e;
+    text-shadow: 1px 1px 0 rgba(0,0,0,.5);
   }
-  /* The three dots become the three Plastik buttons, minimise then maximise
-     then close from the left, on the right of the bar. */
+  /* The three dots become the three round Plastik buttons, minimise then
+     maximise then close from the left, on the right of the bar. */
   html[data-theme="kde3"] .bar .dot {
     position: relative; display: flex; align-items: center; justify-content: center;
-    flex: 0 0 auto; width: 19px; height: 19px; border-radius: 3px;
-    background-color: #5e9ad6;
-    background-image: linear-gradient(180deg, #5b94cd 0%, #5e9ad6 55%, #62a1e2 100%);
-    border: 1px solid #2f6ba6;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 1px 0 #3472b0;
+    flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%;
+    background-color: #4f92c4;
+    background-image: linear-gradient(180deg, #5f9fd0 0%, #4f92c4 60%, #4788bb 100%);
+    border: 1px solid #3c6a94;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 1px 0 rgba(0,0,0,.25);
   }
   html[data-theme="kde3"] .bar .dot.g { order: 1; margin-left: auto; }
   html[data-theme="kde3"] .bar .dot.y { order: 2; }
   html[data-theme="kde3"] .bar .dot.r { order: 3; }
   html[data-theme="kde3"] .bar .dot.g::after {
-    content: ""; width: 7px; height: 2px; background: #ffffff; box-shadow: 1px 1px 0 #406890;
+    content: ""; width: 7px; height: 2px; background: #ffffff; box-shadow: 1px 1px 0 #33648c;
   }
   html[data-theme="kde3"] .bar .dot.y::after {
-    content: ""; width: 8px; height: 7px; border: 2px solid #ffffff; box-shadow: 1px 1px 0 #406890;
+    content: ""; width: 8px; height: 7px; border: 2px solid #ffffff; box-shadow: 1px 1px 0 #33648c;
   }
   html[data-theme="kde3"] .bar .dot.r::after {
     content: ""; width: 9px; height: 9px;
     background-image: linear-gradient(45deg, transparent 38%, #ffffff 38%, #ffffff 62%, transparent 62%),
                       linear-gradient(-45deg, transparent 38%, #ffffff 38%, #ffffff 62%, transparent 62%);
-    filter: drop-shadow(1px 1px 0 #406890);
+    filter: drop-shadow(1px 1px 0 #33648c);
   }
-  /* Side panel: the grey KDE 3.5 dock, with the blue selection on the current
-     entry and the light blue tint on hover. */
+  /* Side panel: the kicker-style grey of the Mandriva desktop, with the
+     Mandriva selection blue on the current entry and a tint on hover. */
   html[data-theme="kde3"] .rail {
-    background: #efefef; border-right: 1px solid #9a9a9a;
-    box-shadow: inset -1px 0 0 #ffffff;
+    background-color: #dcdcdc;
+    background-image: linear-gradient(180deg, #d2d2d2 0%, #e6e6e6 100%);
+    border-right: 1px solid #7a7a7a;
+    box-shadow: inset -1px 0 0 rgba(255,255,255,.5);
   }
   html[data-theme="kde3"] .rail .nm { color: #000000; font-weight: 700; }
   html[data-theme="kde3"] .rail .rl { color: #3a3a3a; letter-spacing: .06em; }
@@ -1339,11 +1345,11 @@
     color: #000000; font-size: 12.5px; border-left: 2px solid transparent; border-radius: 0;
     text-decoration: none;
   }
-  html[data-theme="kde3"] .rail nav a:hover { background: #dfe6f0; color: #000000; }
+  html[data-theme="kde3"] .rail nav a:hover { background: #c9d6ea; color: #000000; }
   html[data-theme="kde3"] .rail nav a.active {
-    background-color: #3366cc;
-    background-image: linear-gradient(180deg, #4576c0 0%, #2f66c4 100%);
-    color: #ffffff; border-left-color: #1c4f9c; font-weight: 700;
+    background-color: #21449c;
+    background-image: linear-gradient(180deg, #2a4fae 0%, #1d3f8c 100%);
+    color: #ffffff; border-left-color: #10265c; font-weight: 700;
   }
   html[data-theme="kde3"] .rail .util { border-top: 1px solid #b4b4b4; }
   html[data-theme="kde3"] .rail .util a { color: #000000; text-decoration: none; }
@@ -1365,8 +1371,8 @@
   html[data-theme="kde3"] h1::before {
     content: ""; display: inline-block; width: 13px; height: 16px; margin-right: .45em;
     vertical-align: -2px;
-    background-image: linear-gradient(180deg, #418edc 0 4px, #ffffff 4px 100%);
-    border: 1px solid #20476e; border-radius: 1px;
+    background-image: linear-gradient(180deg, #5ba2cc 0 4px, #ffffff 4px 100%);
+    border: 1px solid #3c6a94; border-radius: 1px;
   }
   html[data-theme="kde3"] h2 {
     font-size: 12px; font-weight: 700; text-transform: none; letter-spacing: .01em; color: #000000;
@@ -1427,7 +1433,7 @@
     background: #fefefc; border: 1px solid #b4b4b4; border-radius: 2px;
     box-shadow: inset 0 1px 0 #ffffff; text-decoration: none;
   }
-  html[data-theme="kde3"] .win .body .projects a:hover { border-color: #3366cc; }
+  html[data-theme="kde3"] .win .body .projects a:hover { border-color: #21449c; }
   html[data-theme="kde3"] .projects .pname {
     font-family: "DejaVu Sans Mono", ui-monospace, monospace; color: #000000;
   }
@@ -1446,25 +1452,27 @@
   html[data-theme="kde3"] .xp-item { border-radius: 0; color: #000000; }
   html[data-theme="kde3"] .xp-item:hover,
   html[data-theme="kde3"] .xp-item:focus {
-    background-color: #3366cc;
-    background-image: linear-gradient(180deg, #4576c0 0%, #2f66c4 100%);
+    background-color: #21449c;
+    background-image: linear-gradient(180deg, #2a4fae 0%, #1d3f8c 100%);
     color: #ffffff;
   }
   html[data-theme="kde3"] #xp-submenu .xp-item[aria-checked="true"]::after { color: inherit; }
   html[data-theme="kde3"] .xp-sep { background: #c4c4c4; height: 1px; }
-  /* Properties window: same decoration as the page window, grey dialog body. */
+  /* Properties window: same Plastik decoration as the page window, grey
+     dialog body. */
   html[data-theme="kde3"] .props-panel {
-    background: #efefef; border: 1px solid #20476e; border-radius: 3px 3px 0 0;
-    box-shadow: inset 0 0 0 1px #66a4e2, 0 10px 26px rgba(0,0,0,.36);
+    background: #e2e2e2; border: 1px solid #3c3c3c; border-radius: 8px 8px 0 0;
+    box-shadow: inset 0 0 0 1px #5ba2cc, 0 10px 26px rgba(0,0,0,.36);
     font-family: "DejaVu Sans", Verdana, sans-serif;
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
   html[data-theme="kde3"] .props-bar {
-    background-color: #418edc;
-    background-image: linear-gradient(180deg, #6ba6e0 0%, #4a8bcc 6%, #3576bb 18%, #3374b8 70%, #3779bd 100%);
-    border-bottom: 1px solid #3b81c8; color: #ffffff; font-size: 12px; font-weight: 700;
+    background-color: #5fa6ce;
+    background-image: linear-gradient(180deg, #67afd2 0%, #63abd0 30%, #5fa6ce 100%);
+    border-bottom: 1px solid #3c3c3c; border-radius: 7px 7px 0 0;
+    color: #ffffff; font-size: 12px; font-weight: 700;
   }
-  html[data-theme="kde3"] .props-title { text-shadow: 1px 1px 0 #20476e; }
+  html[data-theme="kde3"] .props-title { text-shadow: 1px 1px 0 rgba(0,0,0,.5); }
   html[data-theme="kde3"] .props-btn {
     background-color: #eeeeee;
     background-image: linear-gradient(180deg, #fdfdfd 0%, #f0f0f0 48%, #dedede 100%);
@@ -1482,8 +1490,12 @@
   @media (max-width: 600px) {
     html[data-theme="kde3"] .bar { display: flex; }
     html[data-theme="kde3"] .bar .title { font-size: 11px; }
-    html[data-theme="kde3"] .rail { background: #efefef; border-right: 0; border-bottom: 1px solid #9a9a9a; }
-    html[data-theme="kde3"] .win { border-radius: 0; box-shadow: none; }
+    html[data-theme="kde3"] .rail {
+      background-color: #dcdcdc;
+      background-image: linear-gradient(180deg, #d2d2d2 0%, #e6e6e6 100%);
+      border-right: 0; border-bottom: 1px solid #7a7a7a;
+    }
+    html[data-theme="kde3"] .win { box-shadow: none; }
   }
 
   /* Minos launcher: one frame of the existing spritesheet, pinned to the
@@ -2301,7 +2313,7 @@ handshake_agent=machine-signal
 <div class="xp-menu" id="xp-submenu" role="menu" aria-label="Theme" data-en="Theme" data-fr="Thème" aria-hidden="true" hidden>
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="true" data-theme-value="xp"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="XP Luna" data-fr="XP Luna">XP Luna</span></button>
   <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="highcontrast"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="High Contrast" data-fr="Contraste élevé">High Contrast</span></button>
-  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="kde3"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="KDE 3" data-fr="KDE 3">KDE 3</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="kde3"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Mandriva KDE 3.5" data-fr="Mandriva KDE 3.5">Mandriva KDE 3.5</span></button>
 </div>
 <div class="minos" id="minos" role="button" tabindex="0" aria-label="Pet Minos" data-en="Pet Minos" data-fr="Caresser Minos" hidden></div>
 <button type="button" class="minos-launcher" id="minos-launcher" aria-label="Minos assistant" title="Minos assistant" aria-controls="minos-assistant" aria-expanded="false" data-en="Minos assistant" data-fr="Assistant Minos"></button>

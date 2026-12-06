@@ -1995,6 +1995,91 @@
                          d().documentElement.scrollHeight - d().documentElement.clientHeight <= 1;
       await setTheme('xp');
       const sbBack = visible(q('.win .xp-statusbar'));
+      /* AT-RESIZE-1: the three windows in the page expose the eight hit zones
+         of a Windows frame (four edges, four corners) and their status bar grip
+         is the bottom right one. A corner drag resizes the box, stops at the
+         minimum size of the window, never leaves the viewport, and the locked
+         Properties panel ignores it. Maximize keeps owning the width and
+         restore brings the manual size back. */
+      const rzDirs = 'e,n,ne,nw,s,se,sw,w';
+      const rzHandles = ['.win', '#props-panel', '#proj-win'].every(sel =>
+        [...q(sel).querySelectorAll('.rz')].map(h => h.dataset.rz).sort().join(',') === rzDirs);
+      const rzGrips = ['.win .sb-grip', '#props-status .sb-grip', '#proj-status .sb-grip']
+        .every(sel => !!q(sel) && w().getComputedStyle(q(sel)).cursor === 'nwse-resize');
+      const pointerAt = (el, type, x, y) => el.dispatchEvent(new (w().PointerEvent)(type, {
+        bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 7,
+        pointerType: 'mouse', button: 0, buttons: type === 'pointerup' ? 0 : 1, isPrimary: true
+      }));
+      const dragSe = (el, dx, dy) => {
+        const r = el.getBoundingClientRect();
+        const grip = el.querySelector('.rz-se');
+        pointerAt(grip, 'pointerdown', r.right - 4, r.bottom - 4);
+        pointerAt(d().body, 'pointermove', r.right - 4 + dx, r.bottom - 4 + dy);
+        pointerAt(d().body, 'pointerup', r.right - 4 + dx, r.bottom - 4 + dy);
+      };
+      click('#desk-props');
+      await sleep(250);
+      const rzProps = q('#props-panel');
+      const rp0 = rzProps.getBoundingClientRect();
+      dragSe(rzProps, 120, 90);
+      await sleep(90);
+      const rp1 = rzProps.getBoundingClientRect();
+      const rzLocked = Math.abs(rp1.width - rp0.width) < 2 && Math.abs(rp1.height - rp0.height) < 2 &&
+                       !rzProps.classList.contains('is-sized');
+      click('#props-lock');
+      await sleep(90);
+      const rp2 = rzProps.getBoundingClientRect();
+      dragSe(rzProps, 90, 60);
+      await sleep(90);
+      const rp3 = rzProps.getBoundingClientRect();
+      const rzGrew = rzProps.classList.contains('is-sized') &&
+                     rp3.width > rp2.width + 40 && rp3.height > rp2.height + 20;
+      dragSe(rzProps, -3000, -3000);
+      await sleep(90);
+      const rp4 = rzProps.getBoundingClientRect();
+      const rzFloor = rp4.width >= 410 && rp4.width <= 432 && rp4.height >= 330 && rp4.height <= 352;
+      dragSe(rzProps, 4000, 4000);
+      await sleep(90);
+      const rp5 = rzProps.getBoundingClientRect();
+      const rzRoot = d().documentElement;
+      const rzClamped = rp5.width <= rzRoot.clientWidth - 15 && rp5.height <= w().innerHeight - 15 &&
+                        rp5.right <= rzRoot.clientWidth + 1 && rp5.bottom <= w().innerHeight + 1 &&
+                        rzRoot.scrollWidth === rzRoot.clientWidth;
+      frame.style.width = '1370px';
+      await sleep(250);
+      const rzWin = q('.win');
+      const rw0 = rzWin.getBoundingClientRect();
+      dragSe(rzWin, 40, 40);
+      await sleep(90);
+      const rw1 = rzWin.getBoundingClientRect();
+      const rzMain = q('main');
+      const rzMainCs = w().getComputedStyle(rzMain);
+      const rzMainRight = rzMain.getBoundingClientRect().right - parseFloat(rzMainCs.paddingRight);
+      const rzFlow = rw1.width > rw0.width + 20 && rw1.right <= rzMainRight + 1 &&
+                     w().getComputedStyle(rzWin).maxWidth === 'none' &&
+                     d().documentElement.scrollWidth === d().documentElement.clientWidth;
+      const rzManual = Math.round(rw1.width);
+      click('[data-window="max"]');
+      await sleep(140);
+      const rzMaxed = Math.round(rzWin.getBoundingClientRect().width);
+      click('[data-window="max"]');
+      await sleep(140);
+      const rzBack = Math.round(rzWin.getBoundingClientRect().width);
+      const rzMaxKeeps = rzMaxed > rzManual + 30 && Math.abs(rzBack - rzManual) <= 2 &&
+                         !rzWin.classList.contains('is-maximized');
+      rzWin.classList.remove('is-sized');
+      rzWin.style.width = '';
+      rzWin.style.height = '';
+      rzWin.style.marginLeft = '';
+      rzWin.style.marginTop = '';
+      await sleep(120);
+      const rzRestored = Math.abs(rzWin.getBoundingClientRect().width - rw0.width) < 2;
+      frame.style.width = '';
+      await sleep(150);
+      click('#props-close');
+      await sleep(150);
+      const rzOk = rzHandles && rzGrips && rzLocked && rzGrew && rzFloor && rzClamped &&
+                   rzFlow && rzMaxKeeps && rzRestored;
       /* AT-MINIMIZE-1 + AT-MINIMIZE-2: XP-only minimize through local mini-bars
          in #min-dock, in the bottom right corner of the desktop. Minimizing
          .win hides the window and shows one 160x28 mini-bar; clicking the
@@ -2129,13 +2214,17 @@
                     xpDarkMin && xpDarkRestore && mobileOk && mobileRestore;
       const ok = rail.every(x => x.endsWith(':0')) && center.every(x => x.endsWith(':0')) &&
                  minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
-                 sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack &&
+                 sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack && rzOk &&
                  scrollXpOk && kdeScrollOk && xdScrollOk && minOk;
       return { ok, detail: 'rail=' + rail.join(',') + ', centerDelta=' + center.join(',') +
                           ', minos=' + minosSizes.join(',') +
                           ', max=' + maxed + ', restore=' + restored +
                           ', statusbar=' + sbXpOk + ' (info=' + sbInfo + ', h=' + sbHeight +
                           ', grip=' + sbGripOk + ', scroll=' + midTxt + '/' + endPct + '/' + topTxt + ')' +
+                          ', resize=' + rzOk + ' (handles=' + rzHandles + ', grips=' + rzGrips +
+                          ', locked=' + rzLocked + ', grew=' + rzGrew + ', floor=' + rzFloor +
+                          ', clamp=' + rzClamped + ', flow=' + rzFlow + ', max=' + rzMaxKeeps +
+                          ', restored=' + rzRestored + ')' +
                           ', scrollWin=' + [scrollXpOk, sbWidth, winFills, pageStill, kdeScrollOk, xdScrollOk].join('/') +
                           ', off-xp=' + sbKdeHidden + '/' + sbXpDarkOk + ', back=' + sbBack +
                           ', minimize=' + minOk + ' (idle=' + dockIdle + ', hide=' + minMainHidden +
@@ -2437,6 +2526,29 @@
         const trashEl = q('#desk-trash');
         trashStates.push(width + ':' + (width <= 600 ? hidden(trashEl) : visible(trashEl)));
       }
+      /* AT-RESIZE-1: a size dragged on the desktop is dropped under 601px, so
+         the mobile layout keeps its full width window, hidden resize handles
+         and no horizontal overflow. */
+      frame.style.width = '1000px';
+      await sleep(220);
+      const rzEl = q('.win');
+      const rzBefore = rzEl.getBoundingClientRect();
+      const rzSend = (el, type, x, y) => el.dispatchEvent(new (w().PointerEvent)(type, {
+        bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 9,
+        pointerType: 'mouse', button: 0, buttons: type === 'pointerup' ? 0 : 1, isPrimary: true
+      }));
+      rzSend(rzEl.querySelector('.rz-se'), 'pointerdown', rzBefore.right - 4, rzBefore.bottom - 4);
+      rzSend(d().body, 'pointermove', rzBefore.right - 240, rzBefore.bottom - 240);
+      rzSend(d().body, 'pointerup', rzBefore.right - 240, rzBefore.bottom - 240);
+      await sleep(120);
+      const rzSized = rzEl.classList.contains('is-sized') &&
+                      rzEl.getBoundingClientRect().width < rzBefore.width - 20;
+      frame.style.width = '390px';
+      await sleep(250);
+      const rzMobile = rzSized && !rzEl.classList.contains('is-sized') && !rzEl.style.width &&
+                       q('.win').getBoundingClientRect().width >= 350 &&
+                       d().documentElement.scrollWidth === d().documentElement.clientWidth &&
+                       qa('.win .rz').every(h => hidden(h));
       /* Mobile mode (<= 600 px): full-width window, 1-row XP toolbar, and
          off-canvas rail drawer with /index.md, util links, and Escape focus restore. */
       frame.style.width = '390px';
@@ -2646,7 +2758,7 @@
                    results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&
                    trashStates.every(x => x.endsWith(':true')) &&
                    widths.every(x => x.endsWith(':220')) &&
-                   escapeClosed && escapeFocus && dismissOk && mobileModeOk && touchOk,
+                   escapeClosed && escapeFocus && dismissOk && mobileModeOk && rzMobile && touchOk,
                detail: 'baguetteOff=' + baguetteOff + ', assistantOpen=' + assistantOpen +
                        ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +
                        ', bubble=' + bubbles.join(', ') + ', bubbleWidth=' + widths.join(', ') +
@@ -2655,6 +2767,7 @@
                        ', dismiss=' + [dismissOpen, dismissStored, dismissFlagRead, petBack, dismissHolds, dismissCleared].join('/') +
                        ', mobile=' + [winFull, xpToolbarSingleRow, drawerStartsClosed, drawerOpened, drawerClosed,
                          mobileScrolls].join('/') +
+                       ', resizeMobile=' + rzMobile +
                        ', coarse=' + coarse +
                        ', touch=' + [fallbackPresent, fallbackVisibility, coarseRule, fallbackSize, pressClass,
                          pressNoSelect, shortTapNoMenu, movedNoMenu, longPressOpen, ariaOpen, pressClassCleared,

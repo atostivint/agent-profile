@@ -20,7 +20,7 @@ window.__TESTS.push(
       /* nine projects = nine li; some li carry a second (Code) link */
       const enLinks = secEn ? secEn.querySelectorAll(':scope > ul > li').length : 0;
       const frLinks = secFr ? secFr.querySelectorAll(':scope > ul > li').length : 0;
-      /* desktop icon: the official GitHub Mark, a real 32x32 file served 200 */
+      /* desktop icon: the XP folder bitmap (AT-DESK-ICONS-1), a real 32x32 file served 200 */
       const deskImg = q('#desk-projets .desk-ico img:not(.desk-arrow)');
       let markPath = '', markServed = 0;
       if (deskImg) {
@@ -29,7 +29,7 @@ window.__TESTS.push(
           markServed = (await fetch(new URL(deskImg.getAttribute('src'), w().location.href), { cache: 'no-store' })).status;
         } catch (e) {}
       }
-      const markOk = !!deskImg && markPath.endsWith('/img/xp/github-mark.png') && markServed === 200 &&
+      const markOk = !!deskImg && markPath.endsWith('/img/xp/xp-folder.png') && markServed === 200 &&
                      deskImg.naturalWidth === 32 && deskImg.naturalHeight === 32 &&
                      Math.round(deskImg.getBoundingClientRect().width) === 32 &&
                      Math.round(deskImg.getBoundingClientRect().height) === 32;

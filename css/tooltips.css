@@ -1,0 +1,14 @@
+/* css/tooltips.css
+ * Single shared XP infotip element.
+ * Shared by index.html, stats.html and projects.html.
+ */
+  .xp-tooltip {
+    position: fixed; z-index: 400; margin: 0; padding: 3px 6px;
+    max-width: min(280px, calc(100vw - 8px)); box-sizing: border-box;
+    background: #FFFFE1; color: #000000;
+    border: 1px solid #000000; border-radius: 0; box-shadow: none;
+    font: 11px/1.35 Tahoma, Verdana, sans-serif; text-align: left;
+    white-space: normal; overflow-wrap: anywhere;
+    pointer-events: none;
+  }
+

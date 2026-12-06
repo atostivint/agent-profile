@@ -1,0 +1,655 @@
+/* Chrome suite: the toolbar, the search box and the XP context menu, which
+   all drive the same window shell. */
+window.__TESTS.push(
+    ['toolbar_navigation', async () => {
+      await setTheme('xp');
+      const langReset = await ensureEnglish();
+      const order = qa('.xp-toolbar button').map(b => b.getAttribute('data-tool'));
+      const expected = ['home', 'missions', 'projects', 'skills', 'contact', 'search'];
+      const ordered = order.join(',') === expected.join(',');
+      const hasField = !!q('#xp-search');
+      const navs = { home: 'alexandre-tostivint', missions: 'missions', projects: 'open-source-projects', skills: 'skills', contact: 'contact' };
+      const details = [];
+      let navOk = true;
+      for (const key of Object.keys(navs)) {
+        click('.xp-toolbar button[data-tool="' + key + '"]');
+        await sleep(70);
+        const h = w().location.hash;
+        const good = h.indexOf(navs[key]) >= 0;
+        navOk = navOk && good;
+        details.push(key + '=' + h);
+      }
+      await setLang('fr');
+      click('.xp-toolbar button[data-tool="skills"]');
+      await sleep(70);
+      const frHash = w().location.hash;
+      await setLang('en');
+      const frOk = frHash.indexOf('skills-fr') >= 0;
+      /* Real XP bitmaps: one class per button, six distinct files under img/xp/,
+         no border or drawn pseudo-element left from the placeholders, all served. */
+      const icoSpans = qa('.xp-toolbar button .xp-ic');
+      const icoCss = icoSpans.map(sp => w().getComputedStyle(sp));
+      const icoUrls = icoCss.map(cs => cs.backgroundImage);
+      const icoAllPng = icoUrls.length === 6 && icoUrls.every(v => /\/img\/xp\/xp-tool-[a-z]+\.png/.test(v));
+      const icoDistinct = new Set(icoUrls).size === icoUrls.length;
+      const icoClean = icoSpans.every(sp => {
+        const cs = w().getComputedStyle(sp);
+        const before = w().getComputedStyle(sp, '::before').content;
+        const after = w().getComputedStyle(sp, '::after').content;
+        return cs.borderTopWidth === '0px' && cs.width === '32px' && cs.height === '32px' &&
+               (before === 'none' || before === 'normal') && (after === 'none' || after === 'normal');
+      });
+      let icoServedCount = 0;
+      for (const v of icoUrls) {
+        const url = v.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+        try {
+          const res = await fetch(new URL(url, w().location.href).href, { cache: 'no-store' });
+          if (res.status === 200) icoServedCount += 1;
+        } catch (e) {}
+      }
+      const icoOk = icoAllPng && icoDistinct && icoClean && icoServedCount === icoUrls.length;
+      const ok = langReset && ordered && hasField && navOk && frOk && icoOk;
+      return { ok, detail: 'langReset=' + langReset + ', order=' + order.join(',') + ', field=' + hasField +
+                          ', nav=' + navOk + ', fr=' + frHash + '/' + frOk +
+                          ', ico=' + icoAllPng + '/' + icoDistinct + '/' + icoClean + '/' +
+                          icoServedCount + 'of' + icoUrls.length +
+                          ' | ' + details.join(' ') };
+    }],
+    ['functional_search', async () => {
+      await setTheme('xp');
+      const input = q('#xp-search');
+      const status = q('#xp-search-status');
+      if (!input || !status) return { ok: false, detail: 'missing search control' };
+      const lang = w().document.documentElement.lang;
+      const query = lang === 'fr' ? 'Kubernetes' : 'Kubernetes';
+      input.value = query;
+      input.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      await sleep(90);
+      const marks = qa('mark[data-search-hit]').length;
+      const statusText = status.textContent;
+      const statusShown = visible(status);
+      input.value = '';
+      input.dispatchEvent(new (w().Event)('input', { bubbles: true }));
+      await sleep(60);
+      const cleared = qa('mark[data-search-hit]').length === 0 && hidden(status);
+      const ok = marks > 0 && statusShown && /[0-9]/.test(statusText) && cleared;
+      return { ok, detail: 'lang=' + lang + ', query=' + query + ', marks=' + marks + ', status=' +
+                          statusText + ', shown=' + statusShown + ', cleared=' + cleared };
+    }],
+    ['xp_context_menu', async () => {
+      /* Replayable: forget the once-per-session prompt flag shared with the iframe
+         and the cross-session dismissal, then reload so a second consecutive pass
+         in the same tab still sees the tip. */
+      try { sessionStorage.removeItem('profile-minos-assistant'); } catch (e) {}
+      try { w().localStorage.removeItem('profile-minos-assistant-dismissed'); } catch (e) {}
+      await setTheme('xp');
+      const langReset = await ensureEnglish();
+      const assistantStartsHidden = !!q('#minos-assistant') && hidden(q('#minos-assistant'));
+      /* The prompt never appears outside the XP theme, even with mode baguette on. */
+      await setTheme('kde3');
+      q('#minos-assistant').dataset.delay = '60';
+      click('#xp-baguette');
+      await sleep(350);
+      const assistantOutsideXp = hidden(q('#minos-assistant'));
+      click('#xp-baguette');
+      await setTheme('xp');
+      q('#minos-assistant').dataset.delay = '60';
+      const sprite = await spriteLoaded();
+      const m = q('#minos');
+      const mcs = w().getComputedStyle(m);
+      const mw = parseFloat(mcs.width);
+      const mh = parseFloat(mcs.height);
+      const bs = mcs.backgroundSize.split(' ').map(parseFloat);
+      const frameW = Math.round((bs[0] / 6) * 1000) / 1000;
+      const framesExact = Math.abs(mw - frameW) < 0.1 &&
+                          Math.abs(bs[1] - mh * 9) < 1 &&
+                          Math.abs(mh - mw * 208 / 192) < 1;
+      const baguette = q('#xp-baguette');
+      const minos = q('#minos');
+      const sameLabel = baguette && baguette.textContent.trim() === 'mode baguette';
+      const startsHidden = !baguette || baguette.getAttribute('aria-checked') === 'false' && hidden(minos);
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 150, clientY: 150, bubbles: true, cancelable: true }));
+      const menuOpen = await waitFor(() => visible(q('#xp-menu')));
+      const inMenu = menuOpen && visible(baguette);
+      let keyboardReached = false;
+      for (let i = 0; i < qa('#xp-menu .xp-item').length + 2 && !keyboardReached; i++) {
+        d().activeElement.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowDown', bubbles: true }));
+        keyboardReached = d().activeElement.id === 'xp-baguette';
+      }
+      click('#xp-baguette');
+      /* The visitor is typing in the toolbar field when the bubble appears:
+         it has to speak without taking that focus away. */
+      q('#xp-search').focus();
+      const shown = await waitFor(() => baguette.getAttribute('aria-checked') === 'true' && visible(minos));
+      const clickable = shown && w().getComputedStyle(minos).pointerEvents !== 'none' &&
+                        minos.getAttribute('role') === 'button' && minos.getAttribute('tabindex') === '0' &&
+                        !minos.hasAttribute('aria-hidden') && !!minos.getAttribute('aria-label');
+      /* Minos assistant: a Clippy-style speech bubble, automatic, XP-only and
+         shown once per session, with a radio list of destinations and a
+         cross-session "do not show me this tip again" checkbox. */
+      const assistantEl = q('#minos-assistant');
+      const assistantShown = await waitFor(() => visible(assistantEl), 1200);
+      const acs = w().getComputedStyle(assistantEl);
+      const closeBtn = q('#minos-assistant-close');
+      const closeRect = closeBtn.getBoundingClientRect();
+      const tail = assistantEl.querySelector('.ma-tail');
+      const tailBlack = tail ? w().getComputedStyle(tail, '::before').borderTopColor : '';
+      const tailFill = tail ? w().getComputedStyle(tail, '::after').borderTopColor : '';
+      const xGlyph = closeBtn.querySelector('.ma-x');
+      const xCs = xGlyph ? w().getComputedStyle(xGlyph) : null;
+      const radioGroup = q('#minos-assistant [role="radiogroup"]');
+      const radios = qa('#minos-assistant [role="radio"]');
+      const checkedRadios = () => radios.filter(r => r.getAttribute('aria-checked') === 'true');
+      const rovingOk = checkedRadios().length === 1 && radios.filter(r => r.tabIndex === 0).length === 1 &&
+                       checkedRadios()[0].tabIndex === 0;
+      const optionCs = radios.length ? w().getComputedStyle(radios[0]) : null;
+      const ringCs = radios.length ? w().getComputedStyle(radios[0], '::before') : null;
+      const dismissBox = q('#minos-assistant input[type="checkbox"]');
+      const dismissLabel = dismissBox ? dismissBox.closest('label') : null;
+      const dismissText = dismissLabel ? dismissLabel.textContent.trim() : '';
+      const dismissRect = dismissBox ? dismissBox.getBoundingClientRect() : { width: 0, height: 0 };
+      const launcher = q('#minos-launcher');
+      const launcherCs = launcher ? w().getComputedStyle(launcher) : null;
+      const launcherRect = launcher ? launcher.getBoundingClientRect() : null;
+      const bubbleRect = assistantEl.getBoundingClientRect();
+      const assistantLook = assistantShown &&
+                            assistantEl.getAttribute('role') === 'dialog' &&
+                            ['Minos assistant', 'Assistant Minos'].indexOf(assistantEl.getAttribute('aria-label')) >= 0 &&
+                            acs.backgroundColor === 'rgb(255, 255, 225)' &&
+                            acs.borderTopWidth === '1px' && acs.borderTopColor === 'rgb(0, 0, 0)' &&
+                            acs.borderTopLeftRadius === '8px' && acs.borderBottomRightRadius === '8px' &&
+                            acs.boxShadow === 'none' && /Tahoma/.test(acs.fontFamily) &&
+                            Math.round(bubbleRect.width) === 220 &&
+                            bubbleRect.height >= 150 &&
+                            bubbleRect.height > 144 &&
+                            !!tail && tailBlack === 'rgb(0, 0, 0)' && tailFill === 'rgb(255, 255, 225)' &&
+                            !!radioGroup && radioGroup.getAttribute('role') === 'radiogroup' &&
+                            radios.length === 3 && rovingOk &&
+                            radios.map(r => r.textContent.trim()).join('|') === 'Missions|Projects|Contact' &&
+                            !!optionCs && optionCs.backgroundColor === 'rgba(0, 0, 0, 0)' &&
+                            parseFloat(optionCs.borderTopWidth) === 0 &&
+                            !!ringCs && ringCs.borderTopLeftRadius === '50%' &&
+                            ringCs.borderTopColor === 'rgb(0, 0, 0)' && parseFloat(ringCs.borderTopWidth) === 1 &&
+                            !!dismissBox && dismissBox.type === 'checkbox' && !dismissBox.checked &&
+                            /tip again/.test(dismissText) && dismissRect.width >= 13 && dismissRect.height >= 13 &&
+                            !!xCs && xCs.backgroundColor === 'rgba(0, 0, 0, 0)' &&
+                            parseFloat(xCs.borderTopWidth) === 0 && xCs.color === 'rgb(0, 0, 0)' &&
+                            closeRect.width >= 44 && closeRect.height >= 44 &&
+                            !!closeBtn.getAttribute('aria-label') &&
+                            !!launcher && launcher.tagName === 'BUTTON' &&
+                            !!launcher.getAttribute('aria-label') &&
+                            launcher.getAttribute('aria-controls') === 'minos-assistant' &&
+                            launcher.getAttribute('aria-expanded') === 'true' &&
+                            !!launcherCs && launcherCs.position === 'fixed' && launcherCs.display !== 'none' &&
+                            launcherCs.backgroundImage.indexOf('spritesheet.png') >= 0 &&
+                            launcherRect.width >= 32 && launcherRect.width <= 40 &&
+                            launcherRect.right <= w().innerWidth + 1 && launcherRect.bottom <= w().innerHeight + 1 &&
+                            launcherRect.left >= w().innerWidth - 80 && launcherRect.top >= w().innerHeight - 80 &&
+                            !q('#minos-assistant form, #minos-assistant textarea') &&
+                            qa('#minos-assistant input').length === 1;
+      /* Focus stayed in the field the visitor was typing in: no theft. */
+      const focusKept = d().activeElement === q('#xp-search');
+      /* The options start on the first one, before any click moves them. */
+      const radiosStartOnFirst = checkedRadios().length === 1 && checkedRadios()[0] === radios[0];
+      click('#minos-assistant [data-ma-nav="missions"]');
+      const suggestMissions = await waitFor(() => w().location.hash.indexOf('missions') >= 0, 800);
+      click('#minos-assistant [data-ma-nav="projects"]');
+      const suggestProjects = await waitFor(() => w().location.hash.indexOf('open-source-projects') >= 0, 800);
+      click('#minos-assistant [data-ma-nav="contact"]');
+      const suggestContact = await waitFor(() => w().location.hash.indexOf('contact') >= 0, 800);
+      /* Arrows move the selection inside the group without navigating, Enter
+         activates the checked option, and only one option stays checked. */
+      radios[0].focus();
+      const arrowDown = new (w().KeyboardEvent)('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true });
+      radios[0].dispatchEvent(arrowDown);
+      const arrowSelects = checkedRadios().length === 1 && checkedRadios()[0] === radios[1] &&
+                           d().activeElement === radios[1] && radios[1].tabIndex === 0 && radios[0].tabIndex === -1;
+      const arrowNoNav = w().location.hash.indexOf('contact') >= 0;
+      const arrowUp = new (w().KeyboardEvent)('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true });
+      radios[1].dispatchEvent(arrowUp);
+      const arrowWraps = checkedRadios()[0] === radios[0];
+      radios[0].dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'End', bubbles: true, cancelable: true }));
+      const endSelects = checkedRadios()[0] === radios[2];
+      radios[2].dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+      const arrowWrapsForward = checkedRadios()[0] === radios[0];
+      radios[0].dispatchEvent(arrowDown);
+      radios[1].dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      const enterNavigates = await waitFor(() => w().location.hash.indexOf('open-source-projects') >= 0, 800);
+      const enterKeptOneChecked = checkedRadios().length === 1 && checkedRadios()[0] === radios[1];
+      const radioKeyboard = radiosStartOnFirst && arrowSelects && arrowNoNav && arrowWraps && endSelects &&
+                            arrowWrapsForward && enterNavigates && enterKeptOneChecked;
+      /* The pinned icon toggles the bubble on demand and keeps ARIA in sync. */
+      const toggledClosed = (() => {
+        launcher.click();
+        return hidden(q('#minos-assistant')) && launcher.getAttribute('aria-expanded') === 'false';
+      })();
+      launcher.click();
+      const toggledOpen = await waitFor(() => visible(q('#minos-assistant')) &&
+                                             launcher.getAttribute('aria-expanded') === 'true', 600);
+      const launcherToggle = toggledClosed && toggledOpen;
+      /* Closing from inside the bubble hands focus back to the visible pet. */
+      closeBtn.focus();
+      click('#minos-assistant-close');
+      const assistantClosed = await waitFor(() => hidden(q('#minos-assistant')), 600);
+      const returnedTo = d().activeElement;
+      const focusReturned = !!returnedTo && returnedTo === q('#minos') && visible(returnedTo);
+      click('#minos');
+      const petted = await waitFor(() => minos.classList.contains('is-petted') &&
+                     cssPseudo('#minos', '::after', 'content').indexOf('\u2665') >= 0 &&
+                     w().getComputedStyle(minos).animationPlayState.indexOf('paused') === 0);
+      /* The pet stays petted for 2000 ms; a tab in the background throttles
+         timers past 2500 ms, so the wait gets the same 4000 ms headroom as the
+         other recovery budgets. */
+      const unpetted = await waitFor(() => !minos.classList.contains('is-petted'), 4000);
+      minos.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      const keyPetted = await waitFor(() => minos.classList.contains('is-petted') &&
+                        cssPseudo('#minos', '::after', 'content').indexOf('\u2665') >= 0);
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-baguette');
+      const hiddenAgain = await waitFor(() => baguette.getAttribute('aria-checked') === 'false' && hidden(minos));
+      /* Turning mode baguette off closes the menu, so it is opened again here:
+         the submenu checks below measure a menu a visitor can actually see. */
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
+      const menuReopened = await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-openwith-parent');
+      const openwithOpen = await waitFor(() => visible(q('#xp-openwith-submenu')));
+      const openwithLabels = qa('#xp-openwith-submenu [data-open-target]').map(b => b.textContent.trim());
+      /* Both submenus cascade to the right of their parent item and leave the
+         parent menu readable, the Windows behaviour this menu imitates. */
+      const menuBoxOpenwith = q('#xp-menu').getBoundingClientRect();
+      const openwithItem = q('#xp-openwith-parent').getBoundingClientRect();
+      const openwithBox = q('#xp-openwith-submenu').getBoundingClientRect();
+      const openwithCascade = openwithBox.left >= menuBoxOpenwith.right - 3 &&
+                              openwithBox.left >= openwithItem.right - 3 &&
+                              Math.abs(openwithBox.top - openwithItem.top) <= 4;
+      q('#xp-openwith-parent').dispatchEvent(new (w().MouseEvent)('mouseleave', { bubbles: false }));
+      q('#xp-openwith-submenu').dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowLeft', bubbles: true }));
+      const openwithClosed = await waitFor(() => hidden(q('#xp-openwith-submenu')));
+      click('#xp-theme-parent');
+      const subOpen = await waitFor(() => visible(q('#xp-submenu')));
+      const options = qa('#xp-submenu [data-theme-value]').map(b => b.getAttribute('data-theme-value'));
+      const menuBox = q('#xp-menu').getBoundingClientRect();
+      const themeItem = q('#xp-theme-parent').getBoundingClientRect();
+      const subBox = q('#xp-submenu').getBoundingClientRect();
+      const cascadeRight = subBox.left >= menuBox.right - 3 && subBox.left >= themeItem.right - 3;
+      const cascadeAligned = Math.abs(subBox.top - themeItem.top) <= 4;
+      const parentKept = visible(q('#xp-menu')) && menuBox.left >= 0 &&
+                         menuBox.right <= w().innerWidth + 1 && subBox.right <= w().innerWidth + 1;
+      /* One bitmap per item, from img/xp/, every file served by the site, and no
+         border left over from the placeholder squares. */
+      const icoOf = sel => {
+        const el = q(sel);
+        const span = el ? el.querySelector('.xp-ico') : null;
+        return span ? w().getComputedStyle(span).backgroundImage : '';
+      };
+      const icoMap = {
+        open: '#xp-menu [data-action="open"]',
+        openwith: '#xp-openwith-parent',
+        quick: '#xp-menu [data-action="quick"]',
+        copy: '#xp-menu [data-action="copy"]',
+        refresh: '#xp-menu [data-action="refresh"]',
+        baguette: '#xp-baguette',
+        theme: '#xp-theme-parent',
+        properties: '#xp-menu [data-action="properties"]',
+        copilot: '#xp-openwith-submenu [data-open-target$="atostivint/agent-profile"]',
+        adobe: '#xp-openwith-submenu [data-open-target$="resume.pdf"]'
+      };
+      const icoFiles = Object.keys(icoMap).map(k => icoOf(icoMap[k]));
+      const icoAll = icoFiles.every(v => /\/img\/xp\/xp-[a-z-]+\.png/.test(v));
+      const icoDistinct = new Set(icoFiles).size === icoFiles.length;
+      let icoServedCount = 0;
+      for (const v of icoFiles) {
+        const url = v.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+        try {
+          const res = await fetch(new URL(url, w().location.href).href, { cache: 'no-store' });
+          if (res.status === 200) icoServedCount += 1;
+        } catch (e) {}
+      }
+      const icoServed = icoServedCount === icoFiles.length;
+      const icoNoBorder = qa('#xp-menu .xp-ico, #xp-submenu .xp-ico, #xp-openwith-submenu .xp-ico')
+        .every(x => {
+          const cs = w().getComputedStyle(x);
+          return cs.borderTopWidth === '0px' && cs.width === '20px' && cs.height === '20px';
+        });
+      q('#xp-theme-parent').dispatchEvent(new (w().MouseEvent)('mouseleave', { bubbles: false }));
+      q('#xp-submenu').dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowLeft', bubbles: true }));
+      const subClosed = await waitFor(() => hidden(q('#xp-submenu')));
+      d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+      const menuClosed = await waitFor(() => hidden(q('#xp-menu')));
+      /* Properties inline panel: open without window.open, load local stats.html, lock/unlock/drag/close */
+      let popupCalled = false;
+      const origOpen = w().open;
+      w().open = () => { popupCalled = true; return null; };
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 170, clientY: 170, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-menu [data-action="properties"]');
+      w().open = origOpen;
+      const propsPanel = q('#props-panel');
+      const propsFrame = q('#props-frame');
+      const propsLock = q('#props-lock');
+      const propsDrag = q('#props-drag');
+      const propsClose = q('#props-close');
+      const propsOpen = !popupCalled && await waitFor(() => visible(propsPanel));
+      const frameLoaded = await waitFor(() => {
+        if (!propsFrame || !propsFrame.getAttribute('src')) return false;
+        const u = new URL(propsFrame.src, w().location.href);
+        return u.origin === w().location.origin && u.pathname.endsWith('stats.html') &&
+               propsFrame.contentDocument && propsFrame.contentDocument.readyState === 'complete' &&
+               propsFrame.contentDocument.querySelector('h1');
+      }, 2500);
+      /* AT-PROPS-DISK-1: the embedded sheet is the XP Local Disk (C:)
+         Properties layout: one drive glyph with two identity lines, the 3D
+         pie whose two faces carry the five published slices in the XP blue
+         and magenta pair, two XP checkboxes that drive the optional legend
+         columns, key and value rows on one hairline, and the three buttons of
+         the dialog. No figure is read here: the snapshot is asserted
+         elsewhere, this reads the shape of the sheet. */
+      const diskDoc = propsFrame && propsFrame.contentDocument;
+      const diskWin = propsFrame && propsFrame.contentWindow;
+      const diskEl = diskDoc && diskDoc.querySelector('#panel-overview .disk');
+      const diskIco = diskEl && diskEl.querySelector('img.disk-ico');
+      const diskLines = diskEl ? diskEl.querySelectorAll('.disk-line') : [];
+      const pie3d = diskDoc && diskDoc.querySelector('svg.pie-svg-3d');
+      const pieSide = pie3d ? pie3d.querySelectorAll('.pie-side path') : [];
+      const pieTop = pie3d ? pie3d.querySelectorAll('.pie-top path') : [];
+      const pieFills = [...pieTop].map(p => (p.getAttribute('fill') || '').toLowerCase());
+      const pie3dOk = !!pie3d && pieSide.length === 5 && pieTop.length === 5 &&
+                      pieFills[0] === '#0a3fd0' && pieFills[1] === '#c400c4';
+      const diskChecks = diskDoc ? diskDoc.querySelectorAll('.props-checks input[type="checkbox"]') : [];
+      const diskRows = diskDoc ? diskDoc.querySelectorAll('#panel-overview .card .row') : [];
+      const rowHair = diskRows.length && diskWin
+        ? diskWin.getComputedStyle(diskRows[0]).borderTopWidth : '';
+      const diskActions = diskDoc ? diskDoc.querySelectorAll('#actions button') : [];
+      let checkToggles = false;
+      if (diskChecks.length === 2 && diskDoc) {
+        const legend = diskDoc.querySelector('.pie-legend');
+        diskChecks[0].click();
+        checkToggles = !!legend && legend.classList.contains('hide-shares');
+        diskChecks[0].click();
+        checkToggles = checkToggles && !!legend && !legend.classList.contains('hide-shares');
+      }
+      const diskOk = !!diskEl && !!diskIco && diskIco.getAttribute('width') === '32' &&
+                     diskLines.length === 2 && pie3dOk &&
+                     diskChecks.length === 2 && diskChecks[0].checked && diskChecks[1].checked &&
+                     checkToggles && diskRows.length >= 4 && rowHair === '1px' &&
+                     diskActions.length === 3 &&
+                     [...diskActions].map(b => b.id).join(',') === 'btn-ok,btn-cancel,btn-apply';
+      const iframeWin = propsFrame && propsFrame.contentWindow;
+      const seen = [];
+      if (iframeWin) iframeWin.addEventListener('message', e => {
+        if (e.origin !== w().location.origin) return;
+        if (!e.data || typeof e.data !== 'object') return;
+        if (e.data.type === 'profile-context' || e.data.type === 'profile-tab') {
+          seen.push({ type: e.data.type, theme: e.data.theme, lang: e.data.lang, tab: e.data.tab, embedded: e.data.embedded });
+        }
+      });
+      const parentTitle = () => (q('#props-title') || {}).textContent.trim();
+      const iframeLangIs = value => !!(propsFrame.contentDocument &&
+        propsFrame.contentDocument.documentElement.lang === value);
+      const aboutIsSelected = () => {
+        const fdoc = propsFrame.contentDocument;
+        if (!fdoc) return false;
+        const tab = fdoc.getElementById('tab-about');
+        const panel = fdoc.getElementById('panel-about');
+        return !!tab && tab.getAttribute('aria-selected') === 'true' && !!panel && !panel.hidden;
+      };
+      const tabOrientation = () => {
+        const strip = propsFrame.contentDocument && propsFrame.contentDocument.querySelector('.tabs');
+        return strip ? strip.getAttribute('aria-orientation') : null;
+      };
+      const closeGlyph = () => {
+        const span = propsClose && propsClose.querySelector('[aria-hidden="true"]');
+        return span ? span.textContent.trim() : '';
+      };
+      const titleEn = parentTitle();
+      const glyphEn = closeGlyph();
+      const labelEn = propsClose && propsClose.getAttribute('aria-label');
+      await setLang('fr');
+      const langFrUpdated = await waitFor(() => iframeLangIs('fr') &&
+        (propsFrame.contentDocument.querySelector('#tab-system span') || {}).textContent === 'Général');
+      const titleFr = parentTitle();
+      const glyphFr = closeGlyph();
+      const labelFr = propsClose && propsClose.getAttribute('aria-label');
+      await setLang('en');
+      const langEnUpdated = await waitFor(() => iframeLangIs('en') &&
+        (propsFrame.contentDocument.querySelector('#tab-system span') || {}).textContent === 'General');
+      const contextSeen = seen.some(c => c.type === 'profile-context' && c.theme === 'xp' &&
+                                         c.lang === 'fr' && c.embedded === true) &&
+                          seen.some(c => c.type === 'profile-context' && c.theme === 'xp' &&
+                                         c.lang === 'en' && c.embedded === true);
+      /* A language or theme change retransmits the context without tab: nothing to reset. */
+      const retransmitNoTab = seen.filter(c => c.type === 'profile-context').every(c => c.tab === undefined);
+      const titleLocalized = titleEn === 'System Properties' && titleFr === 'Propriétés du système';
+      const glyphOk = glyphEn === '×' && glyphFr === '×' && labelEn === 'Close' && labelFr === 'Fermer' &&
+                      propsClose.textContent.trim() === '×';
+      const lockedDefault = propsLock && propsLock.getAttribute('aria-checked') === 'true' &&
+                            !propsPanel.classList.contains('is-unlocked');
+      const beforeLocked = propsPanel.getBoundingClientRect();
+      propsDrag.dispatchEvent(new (w().PointerEvent)('pointerdown', { clientX: beforeLocked.left + 40, clientY: beforeLocked.top + 12, pointerId: 1, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointermove', { clientX: beforeLocked.left + 90, clientY: beforeLocked.top + 52, pointerId: 1, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointerup', { clientX: beforeLocked.left + 90, clientY: beforeLocked.top + 52, pointerId: 1, bubbles: true }));
+      const afterLocked = propsPanel.getBoundingClientRect();
+      const lockedStayed = Math.round(afterLocked.left) === Math.round(beforeLocked.left) &&
+                           Math.round(afterLocked.top) === Math.round(beforeLocked.top);
+      click('#props-lock');
+      const unlocked = propsLock.getAttribute('aria-checked') === 'false' &&
+                       propsPanel.classList.contains('is-unlocked') &&
+                       w().getComputedStyle(propsPanel).transform === 'none';
+      const beforeDrag = propsPanel.getBoundingClientRect();
+      propsDrag.dispatchEvent(new (w().PointerEvent)('pointerdown', { clientX: beforeDrag.left + 40, clientY: beforeDrag.top + 12, pointerId: 2, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointermove', { clientX: beforeDrag.left + 80, clientY: beforeDrag.top + 32, pointerId: 2, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointerup', { clientX: beforeDrag.left + 80, clientY: beforeDrag.top + 32, pointerId: 2, bubbles: true }));
+      const afterDrag = propsPanel.getBoundingClientRect();
+      const dragged = Math.round(afterDrag.left - beforeDrag.left) === 40 &&
+                      Math.round(afterDrag.top - beforeDrag.top) === 20;
+      const viewW = w().document.documentElement.clientWidth;
+      const viewH = w().document.documentElement.clientHeight;
+      propsDrag.dispatchEvent(new (w().PointerEvent)('pointerdown', { clientX: afterDrag.left + 40, clientY: afterDrag.top + 12, pointerId: 3, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointermove', { clientX: viewW + 500, clientY: viewH + 500, pointerId: 3, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointerup', { clientX: viewW + 500, clientY: viewH + 500, pointerId: 3, bubbles: true }));
+      const clamped = propsPanel.getBoundingClientRect().right <= viewW + 1 &&
+                      propsPanel.getBoundingClientRect().bottom <= viewH + 1;
+      click('#props-lock');
+      const relocked = propsLock.getAttribute('aria-checked') === 'true' &&
+                       w().getComputedStyle(propsDrag).cursor !== 'move';
+      const iframeDoc = propsFrame.contentDocument;
+      const innerFocus = iframeDoc && iframeDoc.querySelector('button, a');
+      if (innerFocus) innerFocus.focus();
+      if (iframeDoc) iframeDoc.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+      const escapeClosed = await waitFor(() => hidden(propsPanel));
+      const focusRestored = !!(d().activeElement && !d().activeElement.closest('[hidden]') &&
+                               d().activeElement.getClientRects().length > 0);
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 170, clientY: 170, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-menu [data-action="properties"]');
+      await waitFor(() => visible(propsPanel));
+      /* One title bar only: the parent panel owns it, the embedded frame hides its own. */
+      const iframeTitleHidden = await waitFor(() => {
+        const fdoc = propsFrame.contentDocument;
+        const bar = fdoc && fdoc.querySelector('.titlebar');
+        return !!bar && iframeWin.getComputedStyle(bar).display === 'none';
+      });
+      const singleTitle = qa('.props-title').filter(visible).length === 1 && iframeTitleHidden;
+      const noInnerLang = !!propsFrame.contentDocument &&
+        !propsFrame.contentDocument.querySelector('.lang-switch, [data-lang], #lang-en, #lang-fr');
+      click('#props-about');
+      const aboutSelected = await waitFor(() => aboutIsSelected() &&
+               seen.some(c => c.type === 'profile-tab' && c.tab === 'about'));
+      /* The context retransmitted on a language or theme change carries no tab:
+         the About tab opened with ? must stay selected. */
+      await setLang('fr');
+      const aboutAfterLangFr = await waitFor(() => aboutIsSelected() && iframeLangIs('fr'));
+      await setLang('en');
+      const aboutAfterLangEn = await waitFor(() => aboutIsSelected() && iframeLangIs('en'));
+      /* Properties window and content follow the theme */
+      const panelLook = () => {
+        const bar = q('.props-bar');
+        const cs = w().getComputedStyle(bar);
+        const fdoc = propsFrame && propsFrame.contentDocument;
+        const fwin = fdoc && fdoc.defaultView;
+        return {
+          bg: cs.backgroundColor,
+          skin: cs.backgroundImage,
+          font: cs.fontFamily,
+          theme: fdoc && fdoc.documentElement ? fdoc.documentElement.getAttribute('data-theme') : null,
+          frameBg: fdoc && fdoc.body && fwin ? fwin.getComputedStyle(fdoc.body).backgroundColor : null
+        };
+      };
+      const pickTheme = async (value, frameTheme) => {
+        const expected = frameTheme || value;
+        d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 170, clientY: 170, bubbles: true, cancelable: true }));
+        await waitFor(() => visible(q('#xp-menu')));
+        click('#xp-theme-parent');
+        await waitFor(() => visible(q('#xp-submenu')));
+        click('#xp-submenu [data-theme-value="' + value + '"]');
+        await waitFor(() => w().document.documentElement.getAttribute('data-theme') === value);
+        /* stats.html knows the same three themes as the parent, so every one of
+           them reaches the frame as itself and paints its own palette. The tab
+           orientation follows the theme the frame landed on. */
+        const frameSettled = await waitFor(() => {
+          const fdoc = propsFrame && propsFrame.contentDocument;
+          const t = fdoc && fdoc.documentElement ? fdoc.documentElement.getAttribute('data-theme') : null;
+          return t === expected;
+        }, 1500);
+        return { look: panelLook(), frameSettled };
+      };
+      /* AT-WINCHROME-1: one decorator, four windows. Computed style is read on
+         the document window, the properties sheet, the Projects folder and the
+         project sheet, so the closed windows count too: in every theme the four
+         title bars, frames and caption buttons come from the same tokens. */
+      const chromeParity = () => {
+        const cs = list => list.map(e => e ? w().getComputedStyle(e) : null);
+        const same = (list, prop) => list.length > 0 &&
+          list.every(c => c && list[0] && c[prop] === list[0][prop]);
+        const bars = cs([q('.win .bar'), q('.props-bar'), q('.proj-bar'),
+                         q('#proj-detail .proj-bar')]);
+        const frames = cs([q('.win'), q('#props-panel'), q('#proj-win'), q('#proj-detail')]);
+        const caps = cs([q('.win .xp-controls button'), q('#props-close'),
+                         q('#proj-close'), q('#proj-detail-close')]);
+        return {
+          bars: ['backgroundImage', 'backgroundColor', 'color', 'paddingTop',
+                 'paddingBottom', 'paddingLeft', 'fontFamily', 'fontSize',
+                 'fontWeight', 'borderBottomWidth', 'borderBottomColor']
+            .every(p => same(bars, p)),
+          frames: ['borderTopWidth', 'borderRightWidth', 'borderBottomWidth',
+                   'borderLeftWidth', 'borderTopColor', 'borderLeftColor',
+                   'borderTopLeftRadius', 'borderTopRightRadius', 'boxShadow']
+            .every(p => same(frames, p)),
+          caps: ['width', 'height', 'borderTopWidth', 'borderTopLeftRadius',
+                 'fontSize', 'lineHeight']
+            .every(p => same(caps, p))
+        };
+      };
+      const xpChrome = chromeParity();
+      const xpLook = panelLook();
+      const kdePick = await pickTheme('kde3');
+      const kdeChrome = chromeParity();
+      const kdeLook = kdePick.look;
+      const aboutAfterThemeKde = aboutIsSelected() && tabOrientation() === 'vertical';
+      const xpDarkPick = await pickTheme('xp-dark');
+      const xpDarkLook = xpDarkPick.look;
+      const xpPick = await pickTheme('xp');
+      const aboutAfterThemeXp = xpPick.frameSettled && aboutIsSelected() && tabOrientation() === 'horizontal';
+      const styleDiffers = xpLook.skin !== kdeLook.skin && xpLook.font !== kdeLook.font;
+      const themeFollows = xpLook.theme === 'xp' && kdeLook.theme === 'kde3' &&
+                           xpDarkLook.theme === 'xp-dark' && styleDiffers;
+      /* The frame paints its own palette and no longer falls back to a neutral
+         look it alone knew: #ece9d8 under XP, #d6d3ce under KDE 3, #181820
+         under XP dark. */
+      const framePalettes = xpLook.frameBg === 'rgb(236, 233, 216)' &&
+                            kdeLook.frameBg === 'rgb(214, 211, 206)' &&
+                            xpDarkLook.frameBg === 'rgb(24, 24, 32)';
+      click('#props-close');
+      const propsClosed = await waitFor(() => hidden(propsPanel));
+      /* Opening the panel again starts on the first tab and says so in the context. */
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 170, clientY: 170, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-menu [data-action="properties"]');
+      const propsReopened = await waitFor(() => visible(propsPanel));
+      const openOnSystem = await waitFor(() => {
+        const fdoc = propsFrame.contentDocument;
+        const tab = fdoc && fdoc.getElementById('tab-system');
+        const panel = fdoc && fdoc.getElementById('panel-system');
+        return !!tab && tab.getAttribute('aria-selected') === 'true' && !!panel && !panel.hidden &&
+               seen.some(c => c.type === 'profile-context' && c.tab === 'system' && c.embedded === true);
+      });
+      click('#props-close');
+      const propsClosedAgain = await waitFor(() => hidden(propsPanel));
+      /* Theme change resets Minos / mode baguette */
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-baguette');
+      await waitFor(() => visible(minos) && baguette.getAttribute('aria-checked') === 'true');
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-theme-parent');
+      await waitFor(() => visible(q('#xp-submenu')));
+      click('#xp-submenu [data-theme-value="kde3"]');
+      const themeHidMinos = await waitFor(() => hidden(minos) && baguette.getAttribute('aria-checked') === 'false' &&
+                                                !minos.classList.contains('is-petted') && !minos.classList.contains('is-sitting'));
+      d().body.dispatchEvent(new (w().MouseEvent)('contextmenu', { clientX: 160, clientY: 160, bubbles: true, cancelable: true }));
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-theme-parent');
+      await waitFor(() => visible(q('#xp-submenu')));
+      click('#xp-submenu [data-theme-value="xp"]');
+      /* Once per session: reopening mode baguette does not bring the prompt back. */
+      click('#xp-baguette');
+      await sleep(400);
+      const assistantOnce = hidden(q('#minos-assistant')) &&
+                            q('#xp-baguette').getAttribute('aria-checked') === 'true';
+      const ok = langReset && menuOpen && inMenu && shown && hiddenAgain && subOpen && subClosed && menuClosed &&
+                 sameLabel && startsHidden && sprite && framesExact && keyboardReached &&
+                 clickable && petted && unpetted && keyPetted &&
+                 menuReopened && openwithOpen && openwithClosed && openwithCascade &&
+                 openwithLabels.join('|') === 'GitHub Copilot|Adobe Acrobat Reader' &&
+                 options.length === 3 && options.join(',') === 'xp,xp-dark,kde3' &&
+                 cascadeRight && cascadeAligned && parentKept &&
+                 icoAll && icoDistinct && icoServed && icoNoBorder &&
+                 propsOpen && frameLoaded && glyphOk && lockedDefault && lockedStayed && unlocked &&
+                 dragged && clamped && relocked && escapeClosed && focusRestored && propsClosed &&
+                 singleTitle && titleLocalized && langFrUpdated && langEnUpdated && contextSeen &&
+                 retransmitNoTab && aboutSelected && noInnerLang &&
+                 aboutAfterLangFr && aboutAfterLangEn &&
+                 aboutAfterThemeKde && kdePick.frameSettled && aboutAfterThemeXp &&
+                 propsReopened && openOnSystem && propsClosedAgain &&
+                 themeFollows && framePalettes && themeHidMinos &&
+                 assistantStartsHidden && assistantOutsideXp && assistantShown && assistantLook &&
+                 radioKeyboard && launcherToggle &&
+                 suggestMissions && suggestProjects && suggestContact && assistantClosed && assistantOnce &&
+                 focusKept && focusReturned;
+      return { ok, detail: 'langReset=' + langReset + ', open=' + menuOpen + '/' + subOpen + ', closed=' + subClosed + '/' +
+                          menuClosed + ', baguette=' + inMenu + '/' + shown + '/' + hiddenAgain +
+                          ', pet=' + clickable + '/' + petted + '/' + unpetted + '/' + keyPetted +
+                          ', sprite=' + sprite + ', frames=' + framesExact + ' (' + Math.round(mw) + 'px)' +
+                          ', keyboard=' + keyboardReached + ', openwith=' + openwithOpen + '/' + openwithClosed +
+                          ', cascade=' + [openwithCascade, cascadeRight, cascadeAligned, parentKept].join('/') +
+                          ', box=' + [menuBoxOpenwith.left, menuBoxOpenwith.right, openwithItem.top, openwithBox.left,
+                            openwithBox.top, openwithBox.right, menuBox.left, menuBox.right, themeItem.top,
+                            subBox.left, subBox.top, subBox.right, w().innerWidth, w().innerHeight].map(Math.round).join(',') +
+                          ', ico=' + [icoAll, icoDistinct, icoServedCount, icoNoBorder].join('/') +
+                          ', props=' + propsOpen + '/' + frameLoaded + '/' + glyphOk + '/' + lockedDefault + '/' + lockedStayed + '/' + unlocked + '/' + dragged +
+                          '/' + clamped + '/' + relocked + '/' + escapeClosed + '/' + focusRestored + '/' + propsClosed +
+                          ', chrome=' + singleTitle + '/' + titleEn + '>' + titleFr +
+                          ', langctx=' + langFrUpdated + '/' + langEnUpdated + '/' + contextSeen +
+                          ', about=' + aboutSelected + '/' + aboutAfterLangFr + '/' + aboutAfterLangEn +
+                          '/' + aboutAfterThemeKde + '/' + aboutAfterThemeXp +
+                          ', reopen=' + propsReopened + '/' + openOnSystem + '/' + propsClosedAgain +
+                          ', noTab=' + retransmitNoTab + ', innerLang=' + noInnerLang +
+                          ', theme=' + themeFollows + ' [' + xpLook.theme + '/' + kdeLook.theme + '/' + xpDarkLook.theme + ' ' + styleDiffers + ']' +
+                          ', framePalettes=' + framePalettes + ' [' + [xpLook.frameBg, kdeLook.frameBg, xpDarkLook.frameBg].join('/') + ']' +
+                          ', themeReset=' + themeHidMinos +
+                          ', assistant=' + assistantStartsHidden + '/' + assistantOutsideXp + '/' + assistantShown +
+                          '/' + assistantLook + '/' + suggestMissions + '/' + suggestProjects + '/' + suggestContact +
+                          '/' + assistantClosed + '/' + assistantOnce +
+                          ', bubble=' + Math.round(bubbleRect.width) + 'x' + Math.round(bubbleRect.height) +
+                          ', radios=' + radioKeyboard + ' [' + radios.map(r => r.textContent.trim() + ':' +
+                            r.getAttribute('aria-checked')).join(',') + ']' +
+                          ', launcher=' + launcherToggle + ' (' +
+                            (launcherRect ? Math.round(launcherRect.left) + ',' + Math.round(launcherRect.top) + ' ' +
+                              Math.round(launcherRect.width) + 'x' + Math.round(launcherRect.height) : 'none') + ')' +
+                          ', focus=' + focusKept + '/' + focusReturned +
+                          '(' + (returnedTo && (returnedTo.id || returnedTo.tagName)) + ')' +
+                          ', options=' + options.join(',') };
+    }],
+);

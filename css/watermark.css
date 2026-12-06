@@ -1,0 +1,23 @@
+/* css/watermark.css
+ * Evaluation copy build watermark in the top right corner.
+ * Shared by index.html, stats.html and projects.html.
+ */
+  .desk-version {
+    position: fixed; top: 0; right: 12px; z-index: 121;
+    display: block; margin: 0; padding: 0;
+    font: 11px/1.1 Tahoma, Verdana, sans-serif;
+    color: #ffffff; text-align: right; white-space: nowrap;
+    text-shadow: 0 0 2px rgba(0, 0, 0, .95), 1px 1px 3px rgba(0, 0, 0, .9);
+    opacity: 1;
+    pointer-events: none;
+    -webkit-user-select: none; user-select: none;
+  }
+  .desk-version .dv-line { display: block; }
+  .desk-version .dv-build { font-variant-numeric: tabular-nums; }
+  /* AT-TOOLTIPS-1: one shared XP infotip element, created only while it is
+     visible and removed from the DOM as soon as it hides, so nothing tooltip
+     related is in the DOM at rest. Pixel-perfect Windows XP infotip: pale
+     yellow #FFFFE1 fill, 1 px solid black border, Tahoma 11 px, no shadow,
+     no arrow. position: fixed plus a max-width tied to the viewport keeps it
+     inside the window at 390 px too, and a fixed box never widens the page,
+     so it cannot create horizontal overflow. */

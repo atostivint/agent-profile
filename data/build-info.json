@@ -1,0 +1,6 @@
+{
+  "build": "46c47e9",
+  "ref": "main",
+  "date": "2026-12-06",
+  "note": "Commit hash and date of the published snapshot, read by js/watermark.js for the Evaluation copy stamp."
+}

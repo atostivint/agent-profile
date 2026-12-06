@@ -1,0 +1,140 @@
+/* css/window-chrome.css
+ * Window frame, caption buttons, mini-bar dock and maximize state.
+ * Shared by index.html, stats.html and projects.html.
+ */
+  /* AT-MINIMIZE-1: the "_" caption button of the main window, same Luna
+     recipe as the other caption buttons, with the white underscore glyph
+     at the bottom of the button. */
+  html[data-theme="xp"] .xp-controls .xp-min::after {
+    content: ""; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 2px; background: #ffffff;
+  }
+  html[data-theme="xp"] .win.is-minimized { display: none; }
+  /* AT-MINIMIZE-1: minimize buttons of the in-page windows. Hidden outside
+     the two XP themes so kde3 keeps exactly its previous look; in XP and XP
+     dark they are the caption button of the theme. */
+  html:not([data-theme="xp"]):not([data-theme="xp-dark"]) .xp-min-btn { display: none; }
+  html[data-theme="xp"] .proj-bar .xp-min-btn, html[data-theme="xp"] .props-bar .xp-min-btn {
+    border: 1px solid #ffffff; border-radius: 3px; color: #ffffff; text-shadow: none;
+    background: radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 1px rgba(0,0,0,.35);
+    position: relative; font-size: 13px; line-height: 1;
+  }
+  html[data-theme="xp"] .proj-bar .xp-min-btn {
+    width: 21px; height: 21px; min-width: 21px; min-height: 21px; padding: 0;
+  }
+  html[data-theme="xp"] .xp-min-btn::after {
+    content: ""; position: absolute; bottom: 25%; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 2px; background: #ffffff;
+  }
+  html[data-theme="xp"] .proj-bar .xp-min-btn:hover, html[data-theme="xp"] .props-bar .xp-min-btn:hover {
+    filter: brightness(1.12); border-color: #ffffff;
+    background: radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
+  }
+  /* AT-MINIMIZE-1 + AT-MINIMIZE-2: local mini-bar dock, bottom right of the
+     desktop. It is not a taskbar: no Start button, no clock, no global bar. It
+     exists only while at least one XP window is minimized, and each mini-bar
+     restores its own window. The dock is anchored 8px from the right edge and
+     80px above the bottom edge: its bottom line clears the two fixed controls
+     of that corner, the Recycle Bin (#desk-trash, bottom 14px, 58px tall, top
+     at 72px) and the Minos launcher (bottom 8px, 43px tall, top at 51px), so
+     nothing overlaps. Bars stack upward from that line, right aligned, and a
+     fixed dock never widens the page, so it adds no horizontal overflow. */
+  #min-dock { display: none; }
+  html[data-theme="xp"] #min-dock:not([hidden]),
+  html[data-theme="xp-dark"] #min-dock:not([hidden]) {
+    display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 3px;
+    position: fixed; right: 8px; bottom: 80px; z-index: 360;
+    max-width: calc(100vw - 16px);
+  }
+  /* One mini-bar: the XP Luna taskbar button, kept on the pixel grid. A hard
+     1px #0a246a edge, a 1px inner highlight on the top and the left, a crisp
+     1px shadow under the bar (no blur, the desktop around it is pixel art), a
+     16px icon, and a 12px Tahoma label that ends in a clean ellipsis. The
+     paddings are whole pixels and line-height is 1, so the 12px label sits
+     centered in the 26px content box at an integer y offset instead of the
+     half pixel the browser default line-height produced. */
+  .min-bar {
+    display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box;
+    width: 160px; height: 28px; padding: 0 7px; margin: 0;
+    border: 1px solid #0a246a; border-radius: 3px;
+    background: linear-gradient(180deg, #4f9cf8 0%, #2f7ce8 45%, #1c5cc6 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 1px 0 0 rgba(255,255,255,.35),
+                0 1px 0 rgba(6,26,74,.65);
+    color: #ffffff; font: 12px/1 Tahoma, Verdana, sans-serif; letter-spacing: 0;
+    text-align: left; text-shadow: 1px 1px 1px #0a246a; cursor: pointer;
+  }
+  /* Explicit hover and pressed gradients: a filter would also brighten the
+     16px icon and rasterize the bar on a half pixel, which is exactly the
+     kind of soft edge a pixel desktop must not show. */
+  .min-bar:hover { background: linear-gradient(180deg, #63aaf9 0%, #3a87ee 45%, #2265cf 100%); }
+  .min-bar:active {
+    background: linear-gradient(180deg, #1c5cc6 0%, #2f7ce8 55%, #4f9cf8 100%);
+    box-shadow: inset 0 1px 3px rgba(6,26,74,.55);
+  }
+  .min-bar:focus-visible { outline: 1px dotted #ffffff; outline-offset: -4px; }
+  .min-bar img { display: block; flex: 0 0 16px; width: 16px; height: 16px; }
+  .min-bar .min-bar-lbl {
+    flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; line-height: 1; text-align: left;
+  }
+  @media (max-width: 600px) {
+    /* the Recycle Bin is hidden under 600px, so only the Minos launcher
+       (top at 51px) has to stay clear below the dock */
+    html[data-theme="xp"] #min-dock:not([hidden]),
+    html[data-theme="xp-dark"] #min-dock:not([hidden]) { right: 8px; bottom: 60px; }
+    .min-bar { width: 150px; }
+  }
+
+  .win {
+    max-width: 44rem; margin: 26px auto 40px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  /* AT-RESIZE-1: manual resizing. Desktop only: the main window, the System
+     Properties panel and the Projects folder each draw the eight invisible
+     hit zones of a Windows frame (four edges, four corners), and the status
+     bar grip of each window is the bottom right one. A drag pins the geometry
+     to whole pixels first, so the box stops recentring and only the dragged
+     edge follows the pointer; every frame is clamped to the minimum size of
+     the window and to the viewport. Under 601px the handles are hidden and a
+     pinned size is dropped, so the mobile layout keeps its full width window
+     and no horizontal overflow. */
+  .rz { position: absolute; z-index: 6; display: none; touch-action: none; }
+  .rz-n, .rz-s { left: 10px; right: 10px; height: 7px; }
+  .rz-e, .rz-w { top: 10px; bottom: 10px; width: 7px; }
+  .rz-ne, .rz-nw, .rz-se, .rz-sw { width: 14px; height: 14px; }
+  .rz-n { top: 0; cursor: ns-resize; }
+  .rz-s { bottom: 0; cursor: ns-resize; }
+  .rz-e { right: 0; cursor: ew-resize; }
+  .rz-w { left: 0; cursor: ew-resize; }
+  .rz-ne { top: 0; right: 0; cursor: nesw-resize; }
+  .rz-nw { top: 0; left: 0; cursor: nwse-resize; }
+  .rz-se { bottom: 0; right: 0; cursor: nwse-resize; }
+  .rz-sw { bottom: 0; left: 0; cursor: nesw-resize; }
+  @media (min-width: 601px) { .rz { display: block; } }
+  .win.rz-on { position: relative; }
+  .win.is-maximized .rz, .win.is-minimized .rz,
+  .props-panel[hidden] .rz, .proj-win[hidden] .rz,
+  .props-panel:has(#props-lock[aria-checked="true"]) .rz { display: none; }
+  /* A pinned geometry replaces the auto centring of the three windows: the
+     window in the document flow keeps its margins, the two floating windows
+     their viewport position, so only the dragged edge moves. */
+  .win.is-sized { max-width: none; margin-left: 0; margin-right: 0; }
+  .props-panel.is-sized, .proj-win.is-sized { transform: none; }
+  .is-resizing, .is-resizing * { user-select: none; }
+  .props-panel.is-resizing #props-frame { pointer-events: none; }
+  /* AT-WINCHROME-1: the title bar itself is painted by the shared window
+     decorator at the end of this sheet, which owns the padding, the surface
+     and the typography for every window. What stays here are the three
+     decorative dots of the non-XP bar. */
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+  .win .body { padding: 30px 34px 34px; counter-reset: work; }
+  .win .body > :first-child { margin-top: 0; }
+
+  /* AT-SCROLL-1: above 600px the window fills the viewport height and its
+     visible language panel is the scroll host, so the desktop page never
+     scrolls and the scrollbar sits on the window edge like a document
+     window. Under 600px the window keeps its natural height and the page
+     scrolls, so the mobile layout is untouched. */

@@ -1,0 +1,104 @@
+/* css/desktop-icons.css
+ * Desktop shortcut strip, icon labels and the Recycle Bin.
+ * Shared by index.html, stats.html and projects.html.
+ */
+  /* ---- shell: rail + desktop icons + terminal window ------------------- */
+  .shell { display: grid; grid-template-columns: 16.5rem 8.25rem minmax(0, 1fr); max-width: none; margin: 0; }
+
+  /* Desktop shortcuts, XP style: a 32 px bitmap, a white label under it, one
+     below the other, pinned to the top left of the screen over the wallpaper.
+     Shown in all three themes, so the strip has to stand on its own: the XP
+     theme already paints the Vortec picture on <body>, so here it stays
+     transparent and the wallpaper runs on unbroken behind the labels; the
+     other two themes leave it to paint the same file itself, otherwise the
+     white labels would sit on a flat page. The image is fixed, so the crop in
+     the strip lines up with the one on <body>. */
+  .desk {
+    position: sticky; top: 0; align-self: start; height: 100vh;
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 14px 6px; overflow: hidden;
+    background-color: #0b1a4a;
+    background-image: url("../img/xp/vortec-space.jpg");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  html[data-theme="xp"] .desk { background: transparent; }
+  .desk-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    width: 100%; min-width: 0; padding: 4px 2px;
+    border: 0; border-radius: 3px; background: transparent;
+    font: inherit; color: #ffffff; text-align: center; text-decoration: none;
+    cursor: pointer;
+  }
+  .desk-item img { width: 32px; height: 32px; image-rendering: pixelated; flex: 0 0 auto; }
+  /* Language shortcut: the flag of the language the click leads to, so the
+     icon advertises the destination instead of the current page. Once the
+     language toggle left the rail, this is the only control that flips it,
+     and it stays on the strip in the one column layout. It keeps the 32 px
+     box of every other desktop icon, now filled by a real multi-frame .ico
+     (img/icons/xp/flag-*.ico, see img/icons/xp/MANIFEST-additions.md) with no
+     card, border or background behind the flag: the letterboxed white panels
+     on a white card used to read as a white frame around the button. */
+  .desk-item .desk-flag {
+    width: 32px; height: 32px; object-fit: contain;
+    background: transparent; border: 0;
+  }
+  .desk-item .desk-lbl {
+    font: 11px/1.25 Tahoma, Verdana, sans-serif; color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, .9);
+    /* a long file name wraps inside the strip instead of being clipped by it */
+    min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+  }
+  .desk-item:hover, .desk-item:focus-visible { background: rgba(49, 106, 197, .45); outline: 0; }
+  .desk-item:hover .desk-lbl, .desk-item:focus-visible .desk-lbl { background: #316ac5; }
+  .desk-item:focus-visible { outline: 1px dotted #ffffff; outline-offset: -3px; }
+  a.desk-item, a.desk-item:hover, a.desk-item:focus-visible { border-bottom: 0; color: #ffffff; }
+  /* AT-DESKTOP-2: the 32 px icon box is the anchor for the shortcut arrow,
+     the real XP overlay bitmap (shell32.dll, see MANIFEST-additions.md),
+     drawn exactly over the icon so its graphic lands on the lower-left
+     corner of the icon, as on a real Windows desktop. */
+  .desk-ico { position: relative; display: block; width: 32px; height: 32px; flex: 0 0 auto; }
+  .desk-ico img { display: block; }
+  .desk-ico .desk-arrow { position: absolute; left: 0; top: 0; pointer-events: none; }
+  /* Dragged icons float absolutely inside the strip, clamped to it; the strip
+     is sticky on desktop and relative in the one column layout, so it is
+     always the containing block. Positions are kept in localStorage by the
+     drag script at the end of the page. */
+  .desk-item { touch-action: none; }
+  .desk-item.is-floating { position: absolute; margin: 0; z-index: 6; width: auto; max-width: 100%; }
+  .desk-item.is-dragging { opacity: .85; cursor: grabbing; }
+  /* AT-TRASH-1: the Recycle Bin is pinned at the bottom right of the desktop,
+     outside the #desk strip, so it is not part of the drag & drop grid (the
+     drag script only manages .desk-item nodes inside #desk). Like the strip,
+     it paints the wallpaper itself in the themes whose <body> is flat, and
+     stays transparent where <body> already carries a wallpaper (XP Vortec,
+     Mandriva). Under 600px it is hidden cleanly, see the mobile block. */
+  .desk-trash {
+    position: fixed; right: 14px; bottom: 14px; z-index: 120;
+    width: 88px; margin: 0;
+    background-color: #0b1a4a;
+    background-image: url("../img/xp/vortec-space.jpg");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    border-radius: 4px;
+  }
+  html[data-theme="xp"] .desk-trash,
+  html[data-theme="kde3"] .desk-trash { background: transparent; }
+  /* AT-WATERMARK-1: the build watermark, top right of the desktop, the way
+     Windows marks an evaluation build: two right aligned lines of small white
+     text with a dark halo, so the same rule stays readable on the three
+     wallpapers (Vortec space in XP and XP dark, the Mandriva gradient in
+     KDE 3). It is a label, not a control: pointer-events is none, so a click
+     falls through to whatever sits under it, and the text cannot be selected.
+     The two lines are 24 px tall, so the box lives in the bare 26 px band
+     above the main window and never covers its caption bar, in all three
+     themes: the band is kept down to 600 px, and under that width the window
+     stops filling the screen and the watermark is removed, see the mobile
+     blocks. Full white at opacity 1: the halo alone carries the contrast on
+     the pale Mandriva gradient, so the text does not wash out there while the
+     Vortec wallpaper reads the same. Fixed, so it scrolls with no content and
+     cannot widen the page. */

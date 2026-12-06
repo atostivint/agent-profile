@@ -975,6 +975,68 @@
                        barKde.fg === 'rgb(0, 0, 0)' && barKde.border === 'rgb(180, 180, 180)/1px/solid' &&
                        barKde.href === '/index.md' && barKde.size === '16x16';
       const barOk = barXpOk && barXdOk && barKdeOk;
+      /* AT-NOTICE-1 fix: the strip carries a close cross at its right end. It
+         is a real button, so it is focusable and Enter or Space activate it
+         natively; its name and its title follow the page language; it is
+         styled and visible in all three themes, and clicking it hides the bar
+         for the session, with the next session bringing it back. The stored
+         key is cleared at the end so the harness passes twice in a row. */
+      const closeBtnInfo = () => {
+        const btn = q('#ie-infobar-close');
+        const barEl = q('#ie-infobar');
+        if (!btn || !barEl) return null;
+        const cs = w().getComputedStyle(btn);
+        const br = btn.getBoundingClientRect();
+        const barR = barEl.getBoundingClientRect();
+        const label = btn.getAttribute('aria-label') || '';
+        const title = btn.getAttribute('title') || '';
+        const en = btn.getAttribute('data-en');
+        const fr = btn.getAttribute('data-fr');
+        btn.focus();
+        return {
+          button: btn.tagName === 'BUTTON' && btn.getAttribute('type') === 'button',
+          focused: d().activeElement === btn,
+          shown: visible(btn),
+          box: Math.round(br.width) + 'x' + Math.round(br.height),
+          onRight: br.left > barR.left + barR.width / 2 && Math.abs(br.right - barR.right) <= 10,
+          cursor: cs.cursor,
+          border: cs.borderTopWidth + '/' + cs.borderTopStyle,
+          color: cs.color,
+          label, title,
+          bilingual: en === 'Dismiss this notice' && fr === 'Masquer cet avis',
+          labelIsCurrent: label === en || label === fr
+        };
+      };
+      const closeThemes = [];
+      for (const theme of ['xp', 'xp-dark', 'kde3']) {
+        await setTheme(theme);
+        await ensureEnglish();
+        const ci = closeBtnInfo();
+        closeThemes.push(theme + ':' + (!!ci && ci.button && ci.focused && ci.shown &&
+          ci.box === '18x18' && ci.onRight && ci.cursor === 'pointer' &&
+          ci.border === '1px/solid' && ci.bilingual && ci.labelIsCurrent &&
+          ci.title === ci.label && ci.label === 'Dismiss this notice'));
+      }
+      await setTheme('xp');
+      await ensureEnglish();
+      const closeBtn = q('#ie-infobar-close');
+      /* a real button needs no key handling of its own: Enter and Space fire
+         its click, which is what makes it keyboard accessible */
+      const closeKeyboard = !!closeBtn && closeBtn.tagName === 'BUTTON' &&
+                            closeBtn.getAttribute('type') === 'button' &&
+                            qa('#ie-infobar button').length === 1;
+      click('#ie-infobar-close');
+      const closeHidden = await waitFor(() => hidden(q('#ie-infobar')), 600);
+      let closeStored = false;
+      try { closeStored = w().sessionStorage.getItem('profile-ie-infobar-dismissed') === '1'; }
+      catch (e) { closeStored = false; }
+      await reloadFrame();
+      const closeSticky = !visible(q('#ie-infobar')) && !!q('#ie-infobar-close');
+      try { w().sessionStorage.removeItem('profile-ie-infobar-dismissed'); } catch (e) {}
+      await reloadFrame();
+      const closeBack = visible(q('#ie-infobar')) && visible(q('#ie-infobar-close'));
+      const closeOk = closeThemes.every(x => x.endsWith(':true')) &&
+                      closeKeyboard && closeHidden && closeStored && closeSticky && closeBack;
       /* quicklinks gone at 390 px too (the one column layout) */
       frame.style.width = '390px';
       await sleep(220);
@@ -991,7 +1053,7 @@
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controlsOk && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
                  macMenuIconsHidden && xpMenuIconsShown &&
-                 flagsOk && openwithReady && propertiesMac && deskOk && barOk && metadata.ok && webmcp.ok;
+                 flagsOk && openwithReady && propertiesMac && deskOk && barOk && closeOk && metadata.ok && webmcp.ok;
       return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
                           noPrefOptions.join(',') + '/' + noPrefCheckedOk + ', wallpaper=' + wallpaperOk +
                           ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', xpDarkKept=' + xpDarkKept +
@@ -1021,6 +1083,8 @@
                            ', infobar=' + barOk + ' (' + [barXpOk, barXdOk, barKdeOk].join('/') + '/' +
                            [barXp ? barXp.bg : 'none', barXp ? barXp.font : '', barXp ? barXp.size : '',
                             barXp ? barXp.href : '', barServed].join(' ') + ')' +
+                           ', noticeClose=' + closeOk + ' (' + closeThemes.join(',') + '/' +
+                           [closeKeyboard, closeHidden, closeStored, closeSticky, closeBack].join('/') + ')' +
                            ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' +
                            ', webmcp=' + webmcp.ok + ' [' + webmcp.detail + ']' };
     }],

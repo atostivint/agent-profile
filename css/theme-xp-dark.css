@@ -273,7 +273,6 @@
     border-color: #8ab4f8; color: #ffffff;
     background: linear-gradient(180deg, #4d4d58 0%, #43434d 45%, #33333b 55%, #2a2a30 100%);
   }
-  html[data-theme="xp-dark"] .props-lock-ico::after { background: #33333b; }
   html[data-theme="xp-dark"] .props-help {
     border-radius: 50%; border-color: #8a8a96; color: #ffffff; text-shadow: none;
     background: radial-gradient(circle at 30% 25%, #6e6e7a 0%, #3a3a44 60%, #1b1b20 100%);

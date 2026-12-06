@@ -178,8 +178,7 @@
   @media (min-width: 601px) { .rz { display: block; } }
   .win.rz-on { position: relative; }
   .win.is-maximized .rz, .win.is-minimized .rz,
-  .props-panel[hidden] .rz, .proj-win[hidden] .rz,
-  .props-panel:has(#props-lock[aria-checked="true"]) .rz { display: none; }
+  .props-panel[hidden] .rz, .proj-win[hidden] .rz { display: none; }
   /* A pinned geometry replaces the auto centring of the three windows: the
      window in the document flow keeps its margins, the two floating windows
      their viewport position, so only the dragged edge moves. */

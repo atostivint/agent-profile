@@ -391,7 +391,7 @@ window.__TESTS.push(
       const subClosed = await waitFor(() => hidden(q('#xp-submenu')));
       d().body.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
       const menuClosed = await waitFor(() => hidden(q('#xp-menu')));
-      /* Properties inline panel: open without window.open, load local stats.html, lock/unlock/drag/close */
+      /* Properties inline panel: open without window.open, load local stats.html, drag/close */
       let popupCalled = false;
       const origOpen = w().open;
       w().open = () => { popupCalled = true; return null; };
@@ -401,7 +401,6 @@ window.__TESTS.push(
       w().open = origOpen;
       const propsPanel = q('#props-panel');
       const propsFrame = q('#props-frame');
-      const propsLock = q('#props-lock');
       const propsDrag = q('#props-drag');
       const propsClose = q('#props-close');
       const propsOpen = !popupCalled && await waitFor(() => visible(propsPanel));
@@ -497,26 +496,23 @@ window.__TESTS.push(
       const titleLocalized = titleEn === 'System Properties' && titleFr === 'Propriétés du système';
       const glyphOk = glyphEn === '×' && glyphFr === '×' && labelEn === 'Close' && labelFr === 'Fermer' &&
                       propsClose.textContent.trim() === '×';
-      const lockedDefault = propsLock && propsLock.getAttribute('aria-checked') === 'true' &&
-                            !propsPanel.classList.contains('is-unlocked');
-      const beforeLocked = propsPanel.getBoundingClientRect();
-      propsDrag.dispatchEvent(new (w().PointerEvent)('pointerdown', { clientX: beforeLocked.left + 40, clientY: beforeLocked.top + 12, pointerId: 1, bubbles: true }));
-      w().dispatchEvent(new (w().PointerEvent)('pointermove', { clientX: beforeLocked.left + 90, clientY: beforeLocked.top + 52, pointerId: 1, bubbles: true }));
-      w().dispatchEvent(new (w().PointerEvent)('pointerup', { clientX: beforeLocked.left + 90, clientY: beforeLocked.top + 52, pointerId: 1, bubbles: true }));
-      const afterLocked = propsPanel.getBoundingClientRect();
-      const lockedStayed = Math.round(afterLocked.left) === Math.round(beforeLocked.left) &&
-                           Math.round(afterLocked.top) === Math.round(beforeLocked.top);
-      click('#props-lock');
-      const unlocked = propsLock.getAttribute('aria-checked') === 'false' &&
-                       propsPanel.classList.contains('is-unlocked') &&
-                       w().getComputedStyle(propsPanel).transform === 'none';
+      /* AT-UNLOCK-1: the sheet carries no lock control any more. No element
+         whose id ends in -lock, no data-locked attribute, no state class, and
+         the title bar advertises the move cursor from the start, so the first
+         drag moves the sheet with no click on a control before it. */
+      const noLock = !q('#props-lock') && !q('[data-locked]') && !q('.is-locked') &&
+                     !q('.props-lock-ico') &&
+                     qa('[id$="-lock"], [aria-checked][id*="lock"]').length === 0 &&
+                     !propsPanel.classList.contains('is-unlocked') &&
+                     w().getComputedStyle(propsDrag).cursor === 'move';
       const beforeDrag = propsPanel.getBoundingClientRect();
       propsDrag.dispatchEvent(new (w().PointerEvent)('pointerdown', { clientX: beforeDrag.left + 40, clientY: beforeDrag.top + 12, pointerId: 2, bubbles: true }));
       w().dispatchEvent(new (w().PointerEvent)('pointermove', { clientX: beforeDrag.left + 80, clientY: beforeDrag.top + 32, pointerId: 2, bubbles: true }));
       w().dispatchEvent(new (w().PointerEvent)('pointerup', { clientX: beforeDrag.left + 80, clientY: beforeDrag.top + 32, pointerId: 2, bubbles: true }));
       const afterDrag = propsPanel.getBoundingClientRect();
-      const dragged = Math.round(afterDrag.left - beforeDrag.left) === 40 &&
-                      Math.round(afterDrag.top - beforeDrag.top) === 20;
+      const dragged = propsPanel.classList.contains('is-moved') &&
+                      Math.round(afterDrag.left) - Math.round(beforeDrag.left) === 40 &&
+                      Math.round(afterDrag.top) - Math.round(beforeDrag.top) === 20;
       const viewW = w().document.documentElement.clientWidth;
       const viewH = w().document.documentElement.clientHeight;
       propsDrag.dispatchEvent(new (w().PointerEvent)('pointerdown', { clientX: afterDrag.left + 40, clientY: afterDrag.top + 12, pointerId: 3, bubbles: true }));
@@ -524,9 +520,14 @@ window.__TESTS.push(
       w().dispatchEvent(new (w().PointerEvent)('pointerup', { clientX: viewW + 500, clientY: viewH + 500, pointerId: 3, bubbles: true }));
       const clamped = propsPanel.getBoundingClientRect().right <= viewW + 1 &&
                       propsPanel.getBoundingClientRect().bottom <= viewH + 1;
-      click('#props-lock');
-      const relocked = propsLock.getAttribute('aria-checked') === 'true' &&
-                       w().getComputedStyle(propsDrag).cursor !== 'move';
+      /* Still movable, and still without any control to click first. */
+      const beforeAgain = propsPanel.getBoundingClientRect();
+      propsDrag.dispatchEvent(new (w().PointerEvent)('pointerdown', { clientX: beforeAgain.left + 40, clientY: beforeAgain.top + 12, pointerId: 4, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointermove', { clientX: beforeAgain.left + 10, clientY: beforeAgain.top + 12, pointerId: 4, bubbles: true }));
+      w().dispatchEvent(new (w().PointerEvent)('pointerup', { clientX: beforeAgain.left + 10, clientY: beforeAgain.top + 12, pointerId: 4, bubbles: true }));
+      const afterAgain = propsPanel.getBoundingClientRect();
+      const dragAgain = Math.round(afterAgain.left) - Math.round(beforeAgain.left) === -30 &&
+                        Math.round(afterAgain.top) - Math.round(beforeAgain.top) === 0;
       const iframeDoc = propsFrame.contentDocument;
       const innerFocus = iframeDoc && iframeDoc.querySelector('button, a');
       if (innerFocus) innerFocus.focus();
@@ -796,8 +797,8 @@ window.__TESTS.push(
                  options.length === 4 && options.join(',') === 'xp,xp-dark,kde3,xmas' &&
                  cascadeRight && cascadeAligned && parentKept &&
                  icoAll && icoDistinct && icoServed && icoNoBorder &&
-                 propsOpen && frameLoaded && glyphOk && lockedDefault && lockedStayed && unlocked &&
-                 dragged && clamped && relocked && escapeClosed && focusRestored && propsClosed &&
+                 propsOpen && frameLoaded && glyphOk && noLock && dragged &&
+                 clamped && dragAgain && escapeClosed && focusRestored && propsClosed &&
                  singleTitle && titleLocalized && langFrUpdated && langEnUpdated && contextSeen &&
                  retransmitNoTab && aboutSelected && noInnerLang &&
                  aboutAfterLangFr && aboutAfterLangEn &&
@@ -818,8 +819,8 @@ window.__TESTS.push(
                             openwithBox.top, openwithBox.right, menuBox.left, menuBox.right, themeItem.top,
                             subBox.left, subBox.top, subBox.right, w().innerWidth, w().innerHeight].map(Math.round).join(',') +
                           ', ico=' + [icoAll, icoDistinct, icoServedCount, icoNoBorder].join('/') +
-                          ', props=' + propsOpen + '/' + frameLoaded + '/' + glyphOk + '/' + lockedDefault + '/' + lockedStayed + '/' + unlocked + '/' + dragged +
-                          '/' + clamped + '/' + relocked + '/' + escapeClosed + '/' + focusRestored + '/' + propsClosed +
+                          ', props=' + propsOpen + '/' + frameLoaded + '/' + glyphOk + '/' + noLock + '/' + dragged +
+                          '/' + clamped + '/' + dragAgain + '/' + escapeClosed + '/' + focusRestored + '/' + propsClosed +
                           ', chrome=' + singleTitle + '/' + titleEn + '>' + titleFr +
                           ', langctx=' + langFrUpdated + '/' + langEnUpdated + '/' + contextSeen +
                           ', about=' + aboutSelected + '/' + aboutAfterLangFr + '/' + aboutAfterLangEn +

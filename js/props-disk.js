@@ -8,7 +8,6 @@
   const Profile = window.Profile || (window.Profile = {});
   const propsPanel = document.getElementById('props-panel');
   const propsDrag = document.getElementById('props-drag');
-  const propsLock = document.getElementById('props-lock');
   const propsAbout = document.getElementById('props-about');
   const propsClose = document.getElementById('props-close');
   const propsFrame = document.getElementById('props-frame');
@@ -87,26 +86,11 @@
     else if (data.type === 'profile-ready') postPropsContext();
   });
   if (propsClose) propsClose.addEventListener('click', closeProps);
-  if (propsLock) {
-    propsLock.addEventListener('click', () => {
-      const wasLocked = propsLock.getAttribute('aria-checked') === 'true';
-      if (wasLocked) {
-        const r = propsPanel.getBoundingClientRect();
-        propsPanel.classList.add('is-unlocked');
-        propsPanel.style.left = Math.round(r.left) + 'px';
-        propsPanel.style.top = Math.round(r.top) + 'px';
-        propsLock.setAttribute('aria-checked', 'false');
-      } else {
-        propsLock.setAttribute('aria-checked', 'true');
-        if (propsDragCtl) propsDragCtl.cancel();
-      }
-    });
-  }
-  /* The title bar drags the sheet through the shared helper, which refuses to
-     move it while the lock is on and holds the frame to the viewport. */
-  propsDragCtl = Profile.drag.attach(propsDrag, propsPanel, {
-    blocked: () => !propsLock || propsLock.getAttribute('aria-checked') === 'true'
-  });
+  /* The title bar drags the sheet through the shared helper, with the same
+     options as the other floating windows: the drag pins the geometry on press
+     so the box stops recentring, and the helper holds the frame to the
+     viewport. No control gates the move: the sheet is draggable as it opens. */
+  propsDragCtl = Profile.drag.attach(propsDrag, propsPanel, { moved: true, pin: true });
 
   /* The sheet is a popup for the shared Escape handler only: a click outside
      it leaves it open, as the single block did, so a visitor can read the

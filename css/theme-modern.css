@@ -37,7 +37,6 @@
     --wdg-cap-line-hover: var(--accent);
     --wdg-close-bg: #c0392b;
     --wdg-close-line: #ffffff;
-    --wdg-lock-hole: var(--chrome);
   }
   /* XP Luna: the measured bar of the scheme, 21px caption buttons with the
      blue radial face, the red face for close, a 3px blue frame. */
@@ -59,7 +58,6 @@
     --wdg-cap-lift: 1.12; --wdg-cap-line-hover: #ffffff;
     --wdg-close-bg: radial-gradient(circle at 30% 25%, #ff9d8c 0%, #d9402b 60%, #a8200f 100%);
     --wdg-close-line: #ffffff;
-    --wdg-lock-hole: #0a246a;
   }
   /* XP dark (Royale Noir): black bar from #000000 to #434343, grey face for
      the caption buttons, the Royale red for close. */
@@ -81,7 +79,6 @@
     --wdg-cap-lift: 1.15; --wdg-cap-line-hover: #ffffff;
     --wdg-close-bg: radial-gradient(circle at 30% 25%, #b5584a 0%, #8a2b1c 60%, #4a1208 100%);
     --wdg-close-line: #c89a92;
-    --wdg-lock-hole: #232329;
   }
   /* Mandriva KDE 3.5 (Plastik): blue title bar, 1px dark frame with the blue
      side edges, round 18px buttons, the same circle for close. */
@@ -104,7 +101,6 @@
     --wdg-cap-lift: 1.08; --wdg-cap-line-hover: #2a5c86;
     --wdg-close-bg: linear-gradient(180deg, #5f9fd0 0%, #4f92c4 60%, #4788bb 100%);
     --wdg-close-line: #3c6a94;
-    --wdg-lock-hole: #3c6a94;
   }
   html[data-theme] .win,
   html[data-theme] .props-panel,
@@ -173,8 +169,6 @@
     border-color: var(--wdg-close-line);
     color: #ffffff;
   }
-  html[data-theme] .props-lock-ico { color: var(--wdg-cap-fg); margin-top: 2px; }
-  html[data-theme] .props-lock-ico::after { background: var(--wdg-lock-hole); }
   /* Glyphs, drawn once for the caption buttons of every window. */
   html[data-theme] .xp-controls .xp-max::after {
     content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);

@@ -240,7 +240,6 @@
     background-image: linear-gradient(180deg, #ffffff 0%, #f6f6f6 48%, #e6e6e6 100%);
     border-color: #7f9fce; color: #000000;
   }
-  html[data-theme="kde3"] .props-lock-ico::after { background: #efefef; }
   html[data-theme="kde3"] #props-frame { background: #fefefc; }
   /* ---- Konqueror chrome (AT-KDE3-3) -----------------------------------
      The Mandriva KDE 3.5 theme replaces the Internet Explorer chrome with

@@ -148,9 +148,11 @@ window.__TESTS.push(
       /* AT-RESIZE-1: the three windows in the page expose the eight hit zones
          of a Windows frame (four edges, four corners) and their status bar grip
          is the bottom right one. A corner drag resizes the box, stops at the
-         minimum size of the window, never leaves the viewport, and the locked
-         Properties panel ignores it. Maximize keeps owning the width and
-         restore brings the manual size back. */
+         minimum size of the window, never leaves the viewport. Maximize keeps
+         owning the width and restore brings the manual size back. AT-UNLOCK-1:
+         the Properties sheet carries no lock control any more, so it moves by
+         its title bar and resizes by its corner as soon as it opens, with no
+         click on a control first. */
       const rzDirs = 'e,n,ne,nw,s,se,sw,w';
       const rzHandles = ['.win', '#props-panel', '#proj-win'].every(sel =>
         [...q(sel).querySelectorAll('.rz')].map(h => h.dataset.rz).sort().join(',') === rzDirs);
@@ -170,20 +172,26 @@ window.__TESTS.push(
       click('#desk-props');
       await sleep(250);
       const rzProps = q('#props-panel');
+      /* A title bar drag moves the sheet straight away: no control to click
+         first, and the bar advertises the move cursor from the start. The move
+         goes up and left, so the corner drag below still has room to grow. */
+      const rpBar = q('#props-drag');
+      const rpMove = w().getComputedStyle(rpBar).cursor === 'move';
       const rp0 = rzProps.getBoundingClientRect();
-      dragSe(rzProps, 120, 90);
-      await sleep(90);
+      pointerAt(rpBar, 'pointerdown', rp0.left + 40, rp0.top + 12);
+      pointerAt(d().body, 'pointermove', rp0.left - 20, rp0.top - 18);
+      pointerAt(d().body, 'pointerup', rp0.left - 20, rp0.top - 18);
+      await sleep(120);
       const rp1 = rzProps.getBoundingClientRect();
-      const rzLocked = Math.abs(rp1.width - rp0.width) < 2 && Math.abs(rp1.height - rp0.height) < 2 &&
-                       !rzProps.classList.contains('is-sized');
-      click('#props-lock');
-      await sleep(90);
+      const rzDragDirect = rpMove && rzProps.classList.contains('is-moved') &&
+                           rp1.left <= rp0.left - 20 && rp1.top <= rp0.top - 10;
+      /* Then a corner drag grows it straight away, again with no unlock. */
       const rp2 = rzProps.getBoundingClientRect();
-      dragSe(rzProps, 90, 60);
+      dragSe(rzProps, 80, 50);
       await sleep(90);
       const rp3 = rzProps.getBoundingClientRect();
-      const rzGrew = rzProps.classList.contains('is-sized') &&
-                     rp3.width > rp2.width + 40 && rp3.height > rp2.height + 20;
+      const rzDirect = rzProps.classList.contains('is-sized') &&
+                       rp3.width > rp2.width + 40 && rp3.height > rp2.height + 20;
       dragSe(rzProps, -3000, -3000);
       await sleep(90);
       const rp4 = rzProps.getBoundingClientRect();
@@ -228,7 +236,7 @@ window.__TESTS.push(
       await sleep(150);
       click('#props-close');
       await sleep(150);
-      const rzOk = rzHandles && rzGrips && rzLocked && rzGrew && rzFloor && rzClamped &&
+      const rzOk = rzHandles && rzGrips && rzDragDirect && rzDirect && rzFloor && rzClamped &&
                    rzFlow && rzMaxKeeps && rzRestored;
       /* AT-MINIMIZE-1 + AT-MINIMIZE-2: XP-only minimize through local mini-bars
          in #min-dock, in the bottom right corner of the desktop. Minimizing
@@ -593,7 +601,7 @@ window.__TESTS.push(
                           ', statusbar=' + sbXpOk + ' (info=' + sbInfo + ', h=' + sbHeight +
                           ', grip=' + sbGripOk + ', scroll=' + midTxt + '/' + endPct + '/' + topTxt + ')' +
                           ', resize=' + rzOk + ' (handles=' + rzHandles + ', grips=' + rzGrips +
-                          ', locked=' + rzLocked + ', grew=' + rzGrew + ', floor=' + rzFloor +
+                          ', direct=' + rzDragDirect + '/' + rzDirect + ', floor=' + rzFloor +
                           ', clamp=' + rzClamped + ', flow=' + rzFlow + ', max=' + rzMaxKeeps +
                           ', restored=' + rzRestored + ')' +
                           ', scrollWin=' + [scrollXpOk, barCss, sbWidth, winFills, pageStill, kdeScrollOk, xdScrollOk].join('/') +

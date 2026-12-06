@@ -1,5 +1,5 @@
 /* css/props-disk.css
- * Properties sheet: tab strip, fields, lock and button row.
+ * Properties sheet: tab strip, fields and button row.
  * Shared by index.html, stats.html and projects.html.
  */
   .props-panel[hidden] { display: none; }
@@ -15,7 +15,9 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   }
-  .props-panel.is-unlocked { transform: none; }
+  /* A drag pins the geometry, so the box stops recentring and only the pointer
+     offset follows: the sheet is draggable as it opens, no control gates it. */
+  .props-panel.is-moved { transform: none; }
   @supports not ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
     .props-panel { background: #fbfbfd; }
   }
@@ -24,7 +26,10 @@
     background: rgba(255,255,255,.62); border-bottom: 1px solid rgba(0,0,0,.10);
     color: var(--head); font-size: 13px; font-weight: 600; user-select: none;
   }
-  .props-panel:has(#props-lock[aria-checked="false"]) .props-bar { cursor: move; }
+  /* The title bar is the drag handle of the sheet, so it carries the move
+     cursor and the touch action the shared drag helper needs, exactly like the
+     title bars of the other floating windows. */
+  .props-panel .props-bar { cursor: move; touch-action: none; }
   .props-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .props-btn {
     display: inline-flex; align-items: center; justify-content: center;
@@ -34,21 +39,6 @@
   }
   .props-btn:hover { background: var(--tint); border-color: var(--line); color: var(--head); }
   .props-help { font-weight: 700; }
-  .props-lock-ico {
-    position: relative; display: inline-block; width: 14px; height: 11px; margin-top: 5px;
-    border: 1.5px solid currentColor; border-radius: 2px; background: currentColor;
-  }
-  .props-lock-ico::before {
-    content: ""; position: absolute; left: 2px; top: -8px; width: 7px; height: 7px;
-    border: 1.5px solid currentColor; border-bottom: 0; border-radius: 5px 5px 0 0;
-  }
-  .props-lock-ico::after {
-    content: ""; position: absolute; left: 5px; top: 3px; width: 2px; height: 4px;
-    background: var(--chrome); border-radius: 1px;
-  }
-  #props-lock[aria-checked="false"] .props-lock-ico::before {
-    transform: translate(3px, -1px) rotate(22deg); transform-origin: right bottom;
-  }
   #props-frame { flex: 1; width: 100%; height: 100%; border: 0; background: var(--bg); }
   html[data-theme="xp"] .props-panel {
     background: #ece9d8; border: 3px solid #0054e3; border-radius: 8px 8px 0 0;
@@ -71,7 +61,6 @@
     background: linear-gradient(#ffffff 0%, #eef4fd 45%, #dbe7f8 55%, #c4d6ef 100%);
     border-color: #245edb; color: #0a246a;
   }
-  html[data-theme="xp"] .props-lock-ico::after { background: #e8e7dd; }
   html[data-theme="xp"] .props-help {
     border-radius: 50%; border-color: #0a3ea8; color: #ffffff;
     background: linear-gradient(#5aa7ff, #1a5fe0 55%, #0b45c4);

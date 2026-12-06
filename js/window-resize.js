@@ -49,7 +49,6 @@
     const start = (e, dir) => {
       if (!el.getClientRects().length) return;
       if (e.button !== undefined && e.button !== 0) return;
-      if (cfg.blocked && cfg.blocked()) return;
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height) return;
       e.preventDefault();
@@ -159,15 +158,11 @@
       }
     };
   };
-  const lock = document.getElementById('props-lock');
   const wins = [
     resizable(document.querySelector('.win'), { flow: true, minW: 360, minH: 320,
       grip: document.querySelector('#xp-statusbar .sb-grip') }),
     resizable(document.getElementById('props-panel'), { minW: 420, minH: 340,
-      grip: document.querySelector('#props-status .sb-grip'),
-      /* The Properties panel only moves when it is unlocked, so it only resizes
-         when it is unlocked too. */
-      blocked: () => !lock || lock.getAttribute('aria-checked') === 'true' }),
+      grip: document.querySelector('#props-status .sb-grip') }),
     resizable(document.getElementById('proj-win'), { minW: 340, minH: 260,
       grip: document.querySelector('#proj-status .sb-grip') })
   ].filter(Boolean);

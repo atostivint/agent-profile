@@ -57,7 +57,6 @@
     --wdg-cap-lift:1.08; --wdg-cap-line-hover:#f4e6b4;
     --wdg-close-bg:linear-gradient(180deg, #b83a26 0%, #a52a19 52%, #6d0f09 100%);
     --wdg-close-line:#f2c9bd;
-    --wdg-lock-hole:#0d3a22;
     --wdg-client-bg:#fffdf6;
     --wdg-status-bg:#f3e7cd; --wdg-status-rule:#cbb98f; --wdg-status-fg:#1c2a20;
   }

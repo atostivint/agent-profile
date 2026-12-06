@@ -1,10 +1,11 @@
 (() => {
   /* The Projects folder, its details sheet and the Properties sheet all move
      by their title bar, so the pointer logic lives in one place. The options
-     carry the differences the windows have: the Projects windows pin their
-     geometry on press and mark themselves as moved, and the Properties sheet
-     only moves while its lock is unlocked, so it is the one that needs the
-     returned cancel handle when it is closed or locked mid drag. */
+     carry the differences the windows have: every floating window pins its
+     geometry on press and marks itself as moved, so the box stops recentring
+     and only the pointer offset follows. The returned cancel handle drops an
+     armed drag, which the close handler of a window calls so the next pointer
+     move does not write a position onto a hidden panel. */
   const Profile = window.Profile || (window.Profile = {});
   const viewport = () => ({
     w: document.documentElement.clientWidth,
@@ -16,7 +17,6 @@
     const opts = options || {};
     const noop = { cancel: () => {} };
     if (!handle || !panel) return noop;
-    const blocked = typeof opts.blocked === 'function' ? opts.blocked : () => false;
     let state = null;
     const put = (x, y) => {
       const v = viewport();
@@ -25,7 +25,6 @@
       panel.style.top = Math.round(Math.max(0, Math.min(y, v.h - panel.offsetHeight))) + 'px';
     };
     handle.addEventListener('pointerdown', e => {
-      if (blocked()) return;
       if (e.target.closest('button')) return;
       e.preventDefault();
       const r = panel.getBoundingClientRect();
@@ -39,7 +38,6 @@
     });
     const move = e => {
       if (!state || (e.pointerId !== undefined && e.pointerId !== state.id)) return;
-      if (blocked()) return;
       put(state.left + (e.clientX - state.x), state.top + (e.clientY - state.y));
     };
     const end = e => {
@@ -53,8 +51,8 @@
     handle.addEventListener('pointercancel', end);
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', end);
-    /* Closing a window or locking it mid drag drops the armed state, so the
-       next pointer move does not write a position onto a hidden panel. */
+    /* Closing a window mid drag drops the armed state, so the next pointer
+       move does not write a position onto a hidden panel. */
     return { cancel: () => { state = null; } };
   };
   Profile.drag = { attach };

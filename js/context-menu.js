@@ -148,6 +148,66 @@
   submenu.addEventListener('mouseenter', () => clearTimeout(submenuTimer));
   options.forEach(b => b.addEventListener('click', () => Profile.theme.apply(b.dataset.themeValue, true)));
 
+  /* AT-A11Y-READ-1: the reading view, the one row of the View menu that changes
+     how the document is displayed without changing a single colour. It writes
+     data-reading="pure" on <html>, which is the only hook css/base.css reads:
+     the wallpaper, the shortcut strip, the Recycle Bin, the build watermark,
+     the caption bar, the toolbar, the address bar, the information bar, the
+     status bar and the heading prefixes leave, and the window becomes a flat
+     sheet of text at the same measured contrasts.
+
+     The choice is kept in localStorage (profile-reading, value pure) and it is
+     the only place it is written: nothing turns the reading view on before the
+     visitor asks for it, so a first visit always gets the XP Luna desktop. The
+     preference is read here rather than in the early head script, which owns
+     the theme and belongs to another lane; this file is deferred, so it runs
+     after the parse and before the first paint, and the desktop never flashes
+     back on a reload.
+
+     The row is a menuitemcheckbox, so the menu stays open while it is toggled
+     and aria-checked carries the state to a screen reader: closing the menu
+     would hide the only feedback the choice has. Shift+F10 or the ContextMenu
+     key opens this menu from the keyboard, which is how a keyboard user turns
+     the reading view on and off again once the shortcut strip is gone. */
+  const readingRow = document.getElementById('xp-reading-toggle');
+  const READING_KEY = 'profile-reading';
+  const readingOn = () => document.documentElement.getAttribute('data-reading') === 'pure';
+  const paintReading = () => {
+    if (readingRow) readingRow.setAttribute('aria-checked', readingOn() ? 'true' : 'false');
+  };
+  const applyReading = on => {
+    if (on) {
+      /* Focus must never stay inside something the reading view hides: a
+         shortcut of the strip, or a caption button of the bar, would be
+         unfocusable and invisible at the same time. The main landmark takes it
+         back, without scrolling, and the skip link is its tab stop. */
+      const active = document.activeElement;
+      if (active && active.closest &&
+          active.closest('.desk, .desk-trash, .bar, .xp-toolbar, .xp-address, .xp-statusbar, .konq-toolbar, .konq-menubar, .ie-infobar')) {
+        const main = document.getElementById('main-content');
+        if (main) main.focus({ preventScroll: true });
+      }
+      document.documentElement.setAttribute('data-reading', 'pure');
+    } else {
+      document.documentElement.removeAttribute('data-reading');
+    }
+    try {
+      if (on) localStorage.setItem(READING_KEY, 'pure');
+      else localStorage.removeItem(READING_KEY);
+    } catch (e) {}
+    paintReading();
+  };
+  if (readingRow) {
+    try { if (localStorage.getItem(READING_KEY) === 'pure') {
+      document.documentElement.setAttribute('data-reading', 'pure');
+    } } catch (e) {}
+    paintReading();
+    /* A button fires click for Enter, for Space and for a tap, so one listener
+       is the whole keyboard and pointer surface of the row. */
+    readingRow.addEventListener('click', () => applyReading(!readingOn()));
+  }
+  Profile.reading = { on: readingOn, apply: applyReading, toggle: () => applyReading(!readingOn()) };
+
   openwithMenu.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'Escape') {
       e.preventDefault();

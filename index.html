@@ -539,12 +539,13 @@
      icon advertises the destination instead of the current page. Once the
      language toggle left the rail, this is the only control that flips it,
      and it stays on the strip in the one column layout. It keeps the 32 px
-     box of every other desktop icon, with the flag letterboxed inside on a
-     white card so the white and red panels stay readable on the wallpaper. */
+     box of every other desktop icon, now filled by a real multi-frame .ico
+     (img/icons/xp/flag-*.ico, see img/icons/xp/MANIFEST-additions.md) with no
+     card, border or background behind the flag: the letterboxed white panels
+     on a white card used to read as a white frame around the button. */
   .desk-item .desk-flag {
     width: 32px; height: 32px; object-fit: contain;
-    background: #ffffff; border: 1px solid rgba(255, 255, 255, .75);
-    border-radius: 2px;
+    background: transparent; border: 0;
   }
   .desk-item .desk-lbl {
     font: 11px/1.25 Tahoma, Verdana, sans-serif; color: #ffffff;
@@ -1682,7 +1683,7 @@
          language change, so no data-en/data-fr here: the label is the target
          language, not the current one. -->
     <button type="button" class="desk-item desk-lang" id="desk-lang" data-desk="lang" data-lang="en">
-      <span class="desk-ico"><img class="desk-flag" src="img/flags/us.svg" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-ico"><img class="desk-flag" src="img/icons/xp/flag-us.ico" alt="" width="32" height="32" /><img class="desk-arrow" src="img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
       <span class="desk-lbl">English</span>
     </button>
   </nav>
@@ -2414,8 +2415,8 @@ handshake_agent=machine-signal
   const langToggleImg = langToggle && langToggle.querySelector('img');
   const langToggleLbl = langToggle && langToggle.querySelector('.desk-lbl');
   const LANG_TOGGLE = {
-    fr: { target: 'en', flag: 'img/flags/us.svg', action: "Passer à l'anglais", label: 'English' },
-    en: { target: 'fr', flag: 'img/flags/fr.svg', action: 'Switch to French', label: 'Français' }
+    fr: { target: 'en', flag: 'img/icons/xp/flag-us.ico', action: "Passer à l'anglais", label: 'English' },
+    en: { target: 'fr', flag: 'img/icons/xp/flag-fr.ico', action: 'Switch to French', label: 'Français' }
   };
   const setLangToggle = lang => {
     if (!langToggle) return;

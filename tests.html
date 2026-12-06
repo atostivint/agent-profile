@@ -451,19 +451,30 @@
                             qa('#xp-openwith-submenu [data-open-target]').map(b => b.dataset.openTarget).join(',') ===
                             'https://github.com/atostivint/agent-profile,https://cv.alexandre.tostivint.bzh/resume.pdf';
       const propertiesMac = !!q('#xp-menu [data-action="properties"]') && !q('#xp-menu [data-action="properties"]').classList.contains('xp-only');
-      /* AT-LANG-1: the two rail flags are gone, replaced by one desktop
-         shortcut. The shortcut always advertises the other language, so the
+      /* AT-LANG-1 fix: the two rail flags are gone, replaced by one desktop
+         shortcut whose icon is a real multi-frame .ico (not an SVG on a white
+         card). The shortcut always advertises the other language, so the
          expected file is derived from the language the page is on rather than
          assumed: this test runs before the ones that force English. */
       const flag = q('#desk-lang img.desk-flag');
       const flagLang = w().document.documentElement.lang === 'fr' ? 'fr' : 'en';
       const flagBox = flag ? flag.getBoundingClientRect() : { width: 0, height: 0 };
+      const flagCs = flag ? w().getComputedStyle(flag) : null;
+      const langBtnCs = q('#desk-lang') ? w().getComputedStyle(q('#desk-lang')) : null;
+      /* the reported glitch was a white frame around the flag button: the img
+         must carry no border and no background, and neither must the button */
+      const flagClean = !!flagCs && !!langBtnCs &&
+                      flagCs.borderTopStyle === 'none' && flagCs.borderTopWidth === '0px' &&
+                      (flagCs.backgroundColor === 'rgba(0, 0, 0, 0)' ||
+                       flagCs.backgroundColor === 'transparent') &&
+                      langBtnCs.borderTopStyle === 'none' && langBtnCs.borderTopWidth === '0px';
       const flagsOk = !!flag && !!q('#desk') && q('#desk').contains(q('#desk-lang')) &&
-                      new URL(flag.src).pathname.endsWith('/img/flags/' +
-                        (flagLang === 'fr' ? 'us.svg' : 'fr.svg')) &&
+                      new URL(flag.src).pathname.endsWith('/img/icons/xp/' +
+                        (flagLang === 'fr' ? 'flag-us.ico' : 'flag-fr.ico')) &&
+                      flag.src.endsWith('.ico') &&
                       Math.round(flagBox.width) === 32 && Math.round(flagBox.height) === 32 &&
                       flag.naturalWidth > 0 && w().getComputedStyle(flag).objectFit === 'contain' &&
-                      new URL(flag.src).origin === w().location.origin;
+                      new URL(flag.src).origin === w().location.origin && flagClean;
       await setTheme('xp');
       const missingXp = xpBits.filter(s => hidden(q(s)));
       const dotsXp = qa('.bar .dot').filter(visible).length;
@@ -613,7 +624,7 @@
                           ', xpMissing=' + missingXp.join(',') + ', controls=' + controls +
                           ', quicklinksGone=' + quickGone0.ok + '/' + quickGoneXp.ok + '/' + quickGoneMobile.ok +
                           ' (' + quickGone0.hero + quickGone0.rail + quickGone0.mdlink + ')' +
-                          ', menuIcons=' + macMenuIconsHidden + '/' + xpMenuIconsShown + ', flags=' + flagsOk +
+                          ', menuIcons=' + macMenuIconsHidden + '/' + xpMenuIconsShown + ', flags=' + flagsOk + '/' + flagClean +
                            ', openwith=' + openwithReady + ', properties=' + propertiesMac +
                            ', desk=' + deskOk + ' (' + deskItems.length + '/' + deskIcons.join('+') + '/' +
                            deskServed.join('+') + '/' + deskLabelsOk + '/' + deskThemes.join(',') + '/' +
@@ -1286,12 +1297,13 @@
     }],
 
     ['language_switch', async () => {
-      /* AT-LANG-1: one flag on the desktop strip replaces the two rail
-         buttons. There is no pressed state left to read, since the control
-         advertises the language one click away, so the test checks that
-         destination, the label in the current language, the URL the click
-         produces, and a reload of the bare URL to prove localStorage still
-         drives the first paint. */
+      /* AT-LANG-1 fix: one flag on the desktop strip replaces the two rail
+         buttons, and the flag is now a real .ico bitmap with no white frame.
+         There is no pressed state left to read, since the control advertises
+         the language one click away, so the test checks that destination, the
+         label in the current language, the URL the click produces, and a
+         reload of the bare URL to prove localStorage still drives the first
+         paint. */
       await load('index.html?lang=fr');
       const stored = () => { try { return w().localStorage.getItem('profile-lang'); } catch (e) { return null; } };
       const snap = () => {
@@ -1301,11 +1313,14 @@
         const r = img ? img.getBoundingClientRect() : { width: 0, height: 0 };
         let path = '';
         try { path = img ? new URL(img.src).pathname : ''; } catch (e) {}
+        const cs = img ? w().getComputedStyle(img) : null;
         return {
           target: t ? t.dataset.lang : '', label: lbl ? lbl.textContent.trim() : '',
           aria: t ? t.getAttribute('aria-label') : '', title: t ? t.getAttribute('title') : '',
           file: path.split('/').pop(), box: Math.round(r.width) + 'x' + Math.round(r.height),
-          fit: img ? w().getComputedStyle(img).objectFit : '', loaded: !!img && img.naturalWidth > 0
+          fit: cs ? cs.objectFit : '', loaded: !!img && img.naturalWidth > 0,
+          ico: /\.ico$/.test(path),
+          frame: cs ? cs.borderTopWidth + '/' + cs.borderTopStyle + '/' + cs.backgroundColor : ''
         };
       };
       const railSelectorGone = !q('.rail .lang-switch') && qa('.rail button[data-lang]').length === 0;
@@ -1313,8 +1328,10 @@
       const urlFr = new URL(w().location.href).searchParams.get('lang');
       for (let i = 0; i < 10 && !snap().loaded; i++) await sleep(80);
       const fr = snap();
-      /* A French page points at English, and says so in French. */
-      const frOk = fr.file === 'us.svg' && fr.target === 'en' && fr.label === 'English' &&
+      /* A French page points at English, and says so in French. The flag is
+         the US .ico, with no border and no background behind it. */
+      const frOk = fr.file === 'flag-us.ico' && fr.ico && fr.frame === '0px/none/rgba(0, 0, 0, 0)' &&
+                   fr.target === 'en' && fr.label === 'English' &&
                    fr.aria === "Passer à l'anglais" && fr.title === fr.aria;
       const frSized = fr.loaded && fr.box === '32x32' && fr.fit === 'contain';
       click('#desk-lang');
@@ -1324,30 +1341,31 @@
       const storedEn = stored();
       const en = snap();
       /* Now an English page points at French, and says so in English. */
-      const enOk = en.file === 'fr.svg' && en.target === 'fr' && en.label === 'Français' &&
+      const enOk = en.file === 'flag-fr.ico' && en.ico && en.frame === '0px/none/rgba(0, 0, 0, 0)' &&
+                   en.target === 'fr' && en.label === 'Français' &&
                    en.aria === 'Switch to French' && en.title === en.aria;
       click('#desk-lang');
       await sleep(120);
       const railBackFr = q('.rail nav a').textContent.trim();
       const urlBackFr = new URL(w().location.href).searchParams.get('lang');
       const backFr = snap();
-      const roundTrip = railBackFr === 'À propos' && urlBackFr === 'fr' && backFr.file === 'us.svg' &&
+      const roundTrip = railBackFr === 'À propos' && urlBackFr === 'fr' && backFr.file === 'flag-us.ico' &&
                         stored() === 'fr';
       /* Persistence: no ?lang in the URL, so localStorage alone has to decide. */
       await load('index.html');
       const keptLang = w().document.documentElement.lang;
       const keptRail = q('.rail nav a').textContent.trim();
       const kept = snap();
-      const persisted = keptLang === 'fr' && keptRail === 'À propos' && kept.file === 'us.svg' &&
+      const persisted = keptLang === 'fr' && keptRail === 'À propos' && kept.file === 'flag-us.ico' &&
                         kept.label === 'English';
       const ok = railSelectorGone && railFr === 'À propos' && urlFr === 'fr' && frOk && frSized &&
                  railEn === 'About me' && urlEn === 'en' && storedEn === 'en' && enOk &&
                  roundTrip && persisted;
       return { ok, detail: 'railGone=' + railSelectorGone + ', fr=' + railFr + '/' + urlFr +
-                          ', frFlag=' + fr.file + '/' + fr.label + '/' + fr.aria + '/' + fr.target +
+                          ', frFlag=' + fr.file + '/' + fr.label + '/' + fr.aria + '/' + fr.target + '/' + fr.frame +
                           ', frBox=' + fr.box + '/' + fr.fit + '/' + fr.loaded +
                           ', en=' + railEn + '/' + urlEn + '/stored:' + storedEn +
-                          ', enFlag=' + en.file + '/' + en.label + '/' + en.aria + '/' + en.target +
+                          ', enFlag=' + en.file + '/' + en.label + '/' + en.aria + '/' + en.target + '/' + en.frame +
                           ', roundTrip=' + railBackFr + '/' + urlBackFr + '/' + backFr.file +
                           ', persisted=' + keptLang + '/' + keptRail + '/' + kept.file };
     }],

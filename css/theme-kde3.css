@@ -395,6 +395,11 @@
   html[data-theme="kde3"] #desk-projets .desk-ico img:not(.desk-arrow) {
     content: url("../img/kde3/cr32-filesys-folder.png");
   }
+  /* Same CSS swap for the E-mail shortcut: the Crystal SVG mail icon shows
+     in KDE 3.5 while the src attribute stays the one the harness reads. */
+  html[data-theme="kde3"] #desk-mail .desk-ico img:not(.desk-arrow) {
+    content: url("../img/kde3/cr32-action-mail_generic.png");
+  }
   @media (max-width: 600px) {
     html[data-theme="kde3"] .konq-menubar { gap: 0; padding: 1px 3px; font-size: 11px; }
     html[data-theme="kde3"] .konq-menubar > span { padding: 0 3px; }

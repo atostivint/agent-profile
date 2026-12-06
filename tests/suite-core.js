@@ -322,7 +322,7 @@ window.__TESTS.push(
       const xpMenuIconsShown = menuIconSelectors.every(s => qa(s + ' .xp-ico').some(x => w().getComputedStyle(x).display !== 'none'));
       /* Desktop shortcuts (AT-DESKTOP-2): seven content icons - the Projets
          folder, the properties sheet, agent-profile (GitHub) drawn as the XP
-         network drive, the CV PDF, LinkedIn, E-mail and Blog - plus the
+         VS Code icon, the CV PDF, LinkedIn, E-mail and Blog - plus the
          AT-LANG-1 flag, so eight .desk-item nodes. Every bitmap is a real
          file served from the repo in a 32 px box, in each of the three themes.
          Every icon except the Projets folder carries the real XP shortcut
@@ -399,10 +399,10 @@ window.__TESTS.push(
                            /^(Email|E-mail)$/.test(deskLabels[5] || '') &&
                            deskLabels[6] === 'Blog' &&
                            /^(English|Français)$/.test(deskLabels[7] || '');
-      /* the agent-profile icon is the XP network drive bitmap, not a folder */
+      /* the agent-profile icon is the VS Code bitmap (AT-DESK-ICONS-1), not a folder */
       const repoImg = q('#desk-repo .desk-ico img:not(.desk-arrow)');
       const repoIconOk = !!repoImg &&
-                         new URL(repoImg.getAttribute('src'), w().location.href).pathname.endsWith('/img/xp/xp-network-drive.png') &&
+                         new URL(repoImg.getAttribute('src'), w().location.href).pathname.endsWith('/img/xp/xp-vscode.png') &&
                          repoImg.naturalWidth === 32 && repoImg.naturalHeight === 32;
       /* shortcut arrows: exactly one per non-folder icon, none on Projets,
          each exactly over its 32 px icon box */

@@ -471,6 +471,100 @@
     }
   };
 
+  /* AT-WATERMARK-1: the desktop carries a build watermark in its top right
+     corner, the way a Windows preview release marks an evaluation build.
+     Folded into chrome_and_removals, like the metadata checks, so the harness
+     keeps its ten named tests. The box, the text of both languages and the
+     build stamp are read back from the rendered page, not from the source: the
+     stamp has to be a commit hash, the text has to follow the language toggle,
+     and the corner the box takes has to be the bare band above the main
+     window, so the window top stays below the bottom of the watermark in the
+     three themes. The mobile rule removes it from 600 px down, where the page
+     drops to one column. The frame is put back on the theme, the language and
+     the width it was found on, so the rest of the test reads the state it
+     expects. */
+  const watermarkChecks = async () => {
+    const root0 = d().documentElement;
+    const theme0 = root0.getAttribute('data-theme') || 'xp';
+    const lang0 = root0.lang === 'fr' ? 'fr' : 'en';
+    const probe = () => {
+      const el = q('#desk-version');
+      if (!el) return null;
+      const cs = w().getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return {
+        el: el, cs: cs, r: r,
+        gapRight: Math.round(d().documentElement.clientWidth - r.right),
+        winTop: q('.win') ? q('.win').getBoundingClientRect().top : 0,
+        noSelect: (cs.userSelect || 'none') === 'none'
+      };
+    };
+    const spaced = el => el.textContent.replace(/\s+/g, ' ').trim();
+    const first = probe();
+    if (!first) return { ok: false, detail: 'no #desk-version in the page' };
+    const build = ((q('#desk-version .dv-build') || {}).textContent || '').trim();
+    const lines = qa('#desk-version .dv-line').length;
+    const shapeOk = lines === 2 && first.el.getAttribute('role') === 'note' &&
+                    first.cs.position === 'fixed' && first.cs.pointerEvents === 'none' &&
+                    first.noSelect && first.cs.textAlign === 'right' &&
+                    first.gapRight >= 0 && first.gapRight <= 24 &&
+                    Math.round(first.r.top) <= 4 &&
+                    Math.ceil(first.r.bottom) <= Math.round(first.winTop) &&
+                    parseFloat(first.cs.opacity) >= 0.5 &&
+                    /^[0-9a-f]{7,40}$/.test(build);
+    /* legible on the wallpapers: white text over a dark halo, so the same rule
+       reads on the Vortec space picture and on the lighter Mandriva gradient */
+    const legibleOk = first.cs.color === 'rgb(255, 255, 255)' &&
+                      first.cs.textShadow !== 'none' &&
+                      first.cs.textShadow.indexOf('rgba(0, 0, 0') >= 0;
+    await setLang('en');
+    const enText = spaced(q('#desk-version'));
+    const enOk = enText === 'agent-profile Insider Preview Evaluation copy. Build ' + build;
+    await setLang('fr');
+    const frText = spaced(q('#desk-version'));
+    const frOk = frText === "agent-profile Insider Preview Version d'évaluation. Build " + build;
+    const themes = [];
+    for (const theme of ['xp', 'xp-dark', 'kde3']) {
+      await setTheme(theme);
+      /* the box is fixed to the viewport, the window is not: a scroll left
+         behind by an earlier test would carry .win up under the watermark, so
+         the comparison is made from the top of the page. */
+      w().scrollTo(0, 0);
+      const t = probe();
+      themes.push(theme + ':' + (!!t && visible(t.el) && t.cs.color === 'rgb(255, 255, 255)' &&
+        t.cs.textShadow !== 'none' && t.gapRight >= 0 && t.gapRight <= 24 &&
+        Math.ceil(t.r.bottom) <= Math.round(t.winTop)));
+    }
+    /* the window keeps its 26 px top band down to 601 px, so the watermark
+       holds its corner there; at 600 px the page drops to the one column
+       mobile layout and the rule hides the box, like the status bar and the
+       Recycle Bin. The frame draws a border around the page, so it is sized
+       that much wider for the page itself to measure the width under test. */
+    const frameChrome = frame.offsetWidth - w().innerWidth;
+    const widths = [];
+    for (const width of [1370, 901, 900, 601, 600, 390]) {
+      frame.style.width = (width + frameChrome) + 'px';
+      await sleep(220);
+      const t = probe();
+      const shown = !!t && visible(t.el);
+      widths.push(width + ':' + shown);
+    }
+    frame.style.width = '';
+    await sleep(150);
+    await setTheme(theme0);
+    await setLang(lang0);
+    const widthsOk = widths.join(',') === '1370:true,901:true,900:true,601:true,600:false,390:false';
+    const ok = shapeOk && legibleOk && enOk && frOk && first.noSelect &&
+               widthsOk && themes.every(x => x.endsWith(':true'));
+    return { ok: ok,
+             detail: 'box=' + [shapeOk, legibleOk, 'r' + first.gapRight + 'px',
+                       'top' + Math.round(first.r.top) + 'px',
+                       'bottom' + Math.ceil(first.r.bottom) + '<=' + Math.round(first.winTop),
+                       'lines' + lines, 'opacity' + first.cs.opacity].join('/') +
+                     ', build=' + (build || 'none') + ', text=' + enOk + '/' + frOk +
+                     ', themes=' + themes.join(',') + ', widths=' + widths.join(',') };
+  };
+
   /* The Crisp support chat is a third party widget loaded on demand, so a cold
      load must request nothing from client.crisp.chat and must not even define
      the runtime. The click path is played against a MutationObserver that
@@ -1310,6 +1404,7 @@
       await sleep(150);
       const deskOk = deskXpOk && deskThemes.every(x => x.endsWith(':true')) &&
                      deskOpened && deskClosed && deskFrame.endsWith('stats.html') && dragOk && trashOk && tipOk;
+      const watermark = await watermarkChecks();
       const ok = noPrefTheme === 'xp' && noPrefScheme === 'light' && noPrefOptions.length === 3 &&
                  noPrefOptions.join(',') === 'xp,xp-dark,kde3' && noPrefCheckedOk &&
                  wallpaperOk && xpDarkKept && bogusOk && defaultStoredOk && kdeStyled &&
@@ -1318,7 +1413,8 @@
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controlsOk && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
                  macMenuIconsHidden && xpMenuIconsShown &&
-                 flagsOk && openwithReady && propertiesMac && deskOk && barOk && closeOk && metadata.ok && webmcp.ok;
+                 flagsOk && openwithReady && propertiesMac && deskOk && barOk && closeOk && metadata.ok && webmcp.ok &&
+                 watermark.ok;
       return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
                           noPrefOptions.join(',') + '/' + noPrefCheckedOk + ', wallpaper=' + wallpaperOk +
                           ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', xpDarkKept=' + xpDarkKept +
@@ -1351,7 +1447,8 @@
                            ', noticeClose=' + closeOk + ' (' + closeThemes.join(',') + '/' +
                            [closeKeyboard, closeHidden, closeStored, closeSticky, closeBack].join('/') + ')' +
                            ', metadata=' + metadata.ok + ' [' + metadata.detail + ']' +
-                           ', webmcp=' + webmcp.ok + ' [' + webmcp.detail + ']' };
+                           ', webmcp=' + webmcp.ok + ' [' + webmcp.detail + ']' +
+                           ', watermark=' + watermark.ok + ' [' + watermark.detail + ']' };
     }],
 
     ['toolbar_navigation', async () => {

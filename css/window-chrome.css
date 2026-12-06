@@ -101,6 +101,53 @@
     background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
     overflow: hidden; box-shadow: var(--shadow);
   }
+  /* AT-TRASH-2: the Recycle Bin window, opened by the desktop bin. It is the
+     fourth instance of the shared window decorator declared in
+     css/theme-modern.css, and it borrows that decorator instead of restating
+     it: the title bar is the .props-bar of the two floating windows, the title
+     is .props-title, the caption button is .props-btn, and the frame below
+     reads the same --wdg- token set the decorator paints every window with. So
+     XP Luna, XP dark, Mandriva KDE 3.5 and the neutral token set each decline
+     this window the way they decline the other four, and no rule here names a
+     theme. Two things stay local: the geometry (a small centred dialog, dragged
+     by its title bar through js/window-drag.js) and the stack order.
+     AT-ZINDEX-1: it is a window, so it paints well over the desktop furniture
+     (the shortcut strip, a dragged icon and the Recycle Bin icon at 1 and 2 in
+     css/desktop-icons.css), and it sits above the context menu (300) and under
+     the two Projets windows (340, the details sheet and the System Properties
+     panel at 350), so opening one of those covers the bin instead of the other
+     way round. A fixed window inside the viewport adds no horizontal overflow
+     at 390px, where its width is clamped to the viewport less 24px. */
+  .trash-win[hidden] { display: none; }
+  .trash-win {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    z-index: 335;
+    display: flex; flex-direction: column; overflow: hidden;
+    width: min(430px, calc(100vw - 24px));
+    max-height: min(460px, calc(100vh - 24px));
+    border: var(--wdg-frame-w) solid var(--wdg-frame-c);
+    border-left: var(--wdg-frame-x) solid var(--wdg-frame-xc);
+    border-right: var(--wdg-frame-x) solid var(--wdg-frame-xc);
+    border-radius: var(--wdg-radius);
+    box-shadow: var(--wdg-shadow);
+    background: var(--panel);
+  }
+  .trash-win.is-moved { transform: none; }
+  /* The title bar is the decorator bar of the two floating windows, so it only
+     adds what the decorator leaves to each window: a move cursor and the touch
+     action the shared drag helper needs. */
+  .trash-win .props-bar { cursor: move; touch-action: none; }
+  /* Close is the red face of the scheme, like the close button of every other
+     window, and the glyph is centred on the button face the same way. */
+  html[data-theme] .trash-win #trash-close {
+    background: var(--wdg-close-bg);
+    border-color: var(--wdg-close-line);
+    color: #ffffff;
+  }
+  html[data-theme] .trash-win #trash-close > span {
+    display: block; line-height: 1; transform: translateY(-1px);
+  }
+
   /* AT-RESIZE-1: manual resizing. Desktop only: the main window, the System
      Properties panel and the Projects folder each draw the eight invisible
      hit zones of a Windows frame (four edges, four corners), and the status

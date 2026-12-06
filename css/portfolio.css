@@ -207,7 +207,7 @@
     font-family: Tahoma, Verdana, sans-serif;
   }
   html[data-theme="xp"] .cta-primary {
-    background: linear-gradient(#5aa0ff, #1a5fd0); color: #ffffff;
+    background: linear-gradient(#2f6fe0, #1a5fd0); color: #ffffff;
     border-color: #0a246a; text-shadow: 1px 1px 0 #0a246a;
   }
   html[data-theme="xp"] .cta-primary:hover { color: #ffffff; }

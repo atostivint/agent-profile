@@ -386,35 +386,56 @@
     filter: brightness(1.12); border-color: #ffffff;
     background: radial-gradient(circle at 30% 25%, #66aaff 0%, #1e65ec 60%, #0d3cb3 100%);
   }
-  /* AT-MINIMIZE-1: local mini-bar dock, bottom left of the desktop. It is
-     not a taskbar: no Start button, no clock, no global bar. It exists only
-     while at least one XP window is minimized, and each mini-bar restores
-     its own window. Fixed and wrapped inside the viewport at every width,
-     so it never adds horizontal overflow on mobile. */
+  /* AT-MINIMIZE-1 + AT-MINIMIZE-2: local mini-bar dock, bottom right of the
+     desktop. It is not a taskbar: no Start button, no clock, no global bar. It
+     exists only while at least one XP window is minimized, and each mini-bar
+     restores its own window. The dock is anchored 8px from the right edge and
+     80px above the bottom edge: its bottom line clears the two fixed controls
+     of that corner, the Recycle Bin (#desk-trash, bottom 14px, 58px tall, top
+     at 72px) and the Minos launcher (bottom 8px, 43px tall, top at 51px), so
+     nothing overlaps. Bars stack upward from that line, right aligned, and a
+     fixed dock never widens the page, so it adds no horizontal overflow. */
   #min-dock { display: none; }
   html[data-theme="xp"] #min-dock:not([hidden]) {
-    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px;
-    position: fixed; left: 8px; bottom: 8px; z-index: 360;
+    display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 3px;
+    position: fixed; right: 8px; bottom: 80px; z-index: 360;
     max-width: calc(100vw - 16px);
   }
+  /* One mini-bar: the XP Luna taskbar button, kept on the pixel grid. A hard
+     1px #0a246a edge, a 1px inner highlight on the top and the left, a crisp
+     1px shadow under the bar (no blur, the desktop around it is pixel art), a
+     16px icon, and a 12px Tahoma label that ends in a clean ellipsis. The
+     paddings are whole pixels and line-height is 1, so the 12px label sits
+     centered in the 26px content box at an integer y offset instead of the
+     half pixel the browser default line-height produced. */
   .min-bar {
-    display: inline-flex; align-items: center; gap: 6px;
-    width: 160px; height: 28px; padding: 2px 8px;
-    border: 1px solid #0d3cb3; border-radius: 3px;
-    background: linear-gradient(180deg, #4d9bf7 0%, #2f7ce8 48%, #2263d2 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.35);
-    color: #ffffff; font: 12px Tahoma, Verdana, sans-serif; text-shadow: 1px 1px 1px #0a246a;
-    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box;
+    width: 160px; height: 28px; padding: 0 7px; margin: 0;
+    border: 1px solid #0a246a; border-radius: 3px;
+    background: linear-gradient(180deg, #4f9cf8 0%, #2f7ce8 45%, #1c5cc6 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 1px 0 0 rgba(255,255,255,.35),
+                0 1px 0 rgba(6,26,74,.65);
+    color: #ffffff; font: 12px/1 Tahoma, Verdana, sans-serif; letter-spacing: 0;
+    text-align: left; text-shadow: 1px 1px 1px #0a246a; cursor: pointer;
   }
-  .min-bar:hover { filter: brightness(1.12); }
-  .min-bar:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
-  .min-bar img { flex: 0 0 16px; width: 16px; height: 16px; }
+  /* Explicit hover and pressed gradients: a filter would also brighten the
+     16px icon and rasterize the bar on a half pixel, which is exactly the
+     kind of soft edge a pixel desktop must not show. */
+  .min-bar:hover { background: linear-gradient(180deg, #63aaf9 0%, #3a87ee 45%, #2265cf 100%); }
+  .min-bar:active {
+    background: linear-gradient(180deg, #1c5cc6 0%, #2f7ce8 55%, #4f9cf8 100%);
+    box-shadow: inset 0 1px 3px rgba(6,26,74,.55);
+  }
+  .min-bar:focus-visible { outline: 1px dotted #ffffff; outline-offset: -4px; }
+  .min-bar img { display: block; flex: 0 0 16px; width: 16px; height: 16px; }
   .min-bar .min-bar-lbl {
     flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
-    white-space: nowrap; text-align: left;
+    white-space: nowrap; line-height: 1; text-align: left;
   }
   @media (max-width: 600px) {
-    html[data-theme="xp"] #min-dock:not([hidden]) { left: 6px; bottom: 6px; max-width: calc(100vw - 12px); gap: 3px; }
+    /* the Recycle Bin is hidden under 600px, so only the Minos launcher
+       (top at 51px) has to stay clear below the dock */
+    html[data-theme="xp"] #min-dock:not([hidden]) { right: 8px; bottom: 60px; }
     .min-bar { width: 150px; }
   }
   /* IE6 Toolbar with CSS-drawn icons */
@@ -2814,9 +2835,10 @@ handshake_agent=machine-signal
   </div>
 </div>
 
-<!-- AT-MINIMIZE-1: local dock for minimized XP windows, bottom left of the
-     desktop. Hidden while empty; each mini-bar restores its window on click.
-     Deliberately no global taskbar, no Start button. -->
+<!-- AT-MINIMIZE-1 + AT-MINIMIZE-2: local dock for minimized XP windows, bottom
+     right of the desktop, above the Recycle Bin and the Minos launcher. Hidden
+     while empty; each mini-bar restores its window on click. Deliberately no
+     global taskbar, no Start button. -->
 <div id="min-dock" role="group" aria-label="Minimized windows" data-en="Minimized windows" data-fr="Fenêtres réduites" hidden></div>
 <script>
 (() => {
@@ -4150,8 +4172,8 @@ handshake_agent=machine-signal
   /* AT-MINIMIZE-1: minimize/restore through local mini-bars, XP theme only.
      The "_" caption button of an XP window (.win, #proj-win, #proj-detail,
      #props-panel) hides the window and leaves a 160x28 mini-bar in #min-dock
-     at the bottom left of the desktop; clicking a mini-bar restores its
-     window and removes the mini-bar. Several minimized windows stack as
+     in the bottom right corner of the desktop; clicking a mini-bar restores
+     its window and removes the mini-bar. Several minimized windows stack as
      several mini-bars in the same dock. Outside the XP theme the buttons
      are hidden and this handler is a no-op, so the other themes keep their
      exact behaviour. */

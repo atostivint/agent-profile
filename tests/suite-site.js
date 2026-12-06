@@ -29,8 +29,17 @@ window.__TESTS.push(
           frame: cs ? cs.borderTopWidth + '/' + cs.borderTopStyle + '/' + cs.backgroundColor : ''
         };
       };
+      /* The language switch is proven on the content itself, not on the rail:
+         the visible layer, its heading, the URL the click writes and the
+         stored preference. A lane can therefore retire the rail without this
+         test losing its subject. */
+      const layerTitle = () => {
+        const layer = d().querySelector('.lang:not([hidden])');
+        const heading = layer && layer.querySelector('h2');
+        return heading ? heading.textContent.trim() : '';
+      };
       const railSelectorGone = !q('.rail .lang-switch') && qa('.rail button[data-lang]').length === 0;
-      const railFr = q('.rail nav a').textContent.trim();
+      const aboutFr = layerTitle();
       const urlFr = new URL(w().location.href).searchParams.get('lang');
       for (let i = 0; i < 10 && !snap().loaded; i++) await sleep(80);
       const fr = snap();
@@ -46,7 +55,7 @@ window.__TESTS.push(
       const frBarText = barLabel();
       click('#desk-lang');
       await sleep(120);
-      const railEn = q('.rail nav a').textContent.trim();
+      const aboutEn = layerTitle();
       const urlEn = new URL(w().location.href).searchParams.get('lang');
       const storedEn = stored();
       const en = snap();
@@ -57,31 +66,31 @@ window.__TESTS.push(
       const enBarText = barLabel();
       click('#desk-lang');
       await sleep(120);
-      const railBackFr = q('.rail nav a').textContent.trim();
+      const aboutBackFr = layerTitle();
       const urlBackFr = new URL(w().location.href).searchParams.get('lang');
       const backFr = snap();
-      const roundTrip = railBackFr === 'À propos' && urlBackFr === 'fr' && backFr.file === 'flag-us.ico' &&
+      const roundTrip = aboutBackFr === 'À propos' && urlBackFr === 'fr' && backFr.file === 'flag-us.ico' &&
                         stored() === 'fr';
       /* Persistence: no ?lang in the URL, so localStorage alone has to decide. */
       await load('index.html');
       const keptLang = w().document.documentElement.lang;
-      const keptRail = q('.rail nav a').textContent.trim();
+      const keptAbout = layerTitle();
       const kept = snap();
-      const persisted = keptLang === 'fr' && keptRail === 'À propos' && kept.file === 'flag-us.ico' &&
+      const persisted = keptLang === 'fr' && keptAbout === 'À propos' && kept.file === 'flag-us.ico' &&
                         kept.label === 'English';
       const barLangOk = frBarText === 'Vous êtes un agent ? Le profil lisible par machine est' &&
                         enBarText === 'Are you an agent? The machine-readable profile is';
-      const ok = railSelectorGone && railFr === 'À propos' && urlFr === 'fr' && frOk && frSized &&
-                 railEn === 'About me' && urlEn === 'en' && storedEn === 'en' && enOk &&
+      const ok = railSelectorGone && aboutFr === 'À propos' && urlFr === 'fr' && frOk && frSized &&
+                 aboutEn === 'About me' && urlEn === 'en' && storedEn === 'en' && enOk &&
                  roundTrip && persisted && barLangOk;
-      return { ok, detail: 'railGone=' + railSelectorGone + ', fr=' + railFr + '/' + urlFr +
+      return { ok, detail: 'railGone=' + railSelectorGone + ', fr=' + aboutFr + '/' + urlFr +
                           ', barFr=' + frBarText + ', barEn=' + enBarText +
                           ', frFlag=' + fr.file + '/' + fr.label + '/' + fr.aria + '/' + fr.target + '/' + fr.frame +
                           ', frBox=' + fr.box + '/' + fr.fit + '/' + fr.loaded +
-                          ', en=' + railEn + '/' + urlEn + '/stored:' + storedEn +
+                          ', en=' + aboutEn + '/' + urlEn + '/stored:' + storedEn +
                           ', enFlag=' + en.file + '/' + en.label + '/' + en.aria + '/' + en.target + '/' + en.frame +
-                          ', roundTrip=' + railBackFr + '/' + urlBackFr + '/' + backFr.file +
-                          ', persisted=' + keptLang + '/' + keptRail + '/' + kept.file };
+                          ', roundTrip=' + aboutBackFr + '/' + urlBackFr + '/' + backFr.file +
+                          ', persisted=' + keptLang + '/' + keptAbout + '/' + kept.file };
     }],
     ['punctuation', async () => {
       await setTheme('xp');
@@ -95,7 +104,9 @@ window.__TESTS.push(
       const found = matchFr || matchEn || assistantFr || assistantEn;
       /* the same nine characters are also forbidden in the published files
          themselves, not only in the rendered text */
-      const files = ['index.html', 'stats.html', 'projects.html', 'tests.html', 'index.md', 'AGENTS.md'];
+      /* css/portfolio.css is the human layer of the profile, so it is held to
+         the same punctuation rule as the files it styles. */
+      const files = ['index.html', 'stats.html', 'projects.html', 'tests.html', 'index.md', 'AGENTS.md', 'css/portfolio.css'];
       const badFiles = [];
       for (const f of files) {
         try {
@@ -105,7 +116,7 @@ window.__TESTS.push(
         } catch (e) { badFiles.push(f + ':fetch-failed'); }
       }
       return { ok: !found && badFiles.length === 0, detail: (found ? 'found U+' + found[0].charCodeAt(0).toString(16) :
-               'page=none (fr, en, assistant)') + ', files=' + (badFiles.length ? badFiles.join(',') : '6 clean') };
+               'page=none (fr, en, assistant)') + ', files=' + (badFiles.length ? badFiles.join(',') : '7 clean') };
     }],
     ['no_horizontal_overflow', async () => {
       /* Independent of the order: forget the once-per-session prompt flag and

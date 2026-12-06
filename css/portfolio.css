@@ -1,0 +1,279 @@
+/* css/portfolio.css
+ * The human layer of the profile: hero, mission cards, case studies, the fit
+ * check in three columns, and a compact reassurance block at the bottom.
+ * Loaded after css/mobile.css, on top of css/base.css, and themed through the
+ * shared tokens (--panel, --line, --ink, --head, --dim, --accent, --prompt,
+ * --mark, --quote, --chrome). The four themes are declined at the end of the
+ * sheet (xp, xp-dark, kde3, and the neutral default).
+ */
+
+  /* ---- hero: value proposition, three dated facts, two calls to action -- */
+  .proof-list,
+  .win .body ul.proof-list {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; max-width: none;
+  }
+  .win .body .proof-list > li.proof {
+    display: flex; flex-direction: column; gap: 1px; min-width: 0;
+    margin: 0; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  }
+  .proof-num {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 23px; line-height: 1.05; font-weight: 700;
+    color: var(--head); font-variant-numeric: tabular-nums;
+  }
+  .proof-text { font-size: 13px; line-height: 1.35; color: var(--ink); overflow-wrap: break-word; }
+  .proof-date {
+    margin-top: 2px;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; line-height: 1.3; color: var(--dim); letter-spacing: .02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--line); border-radius: 999px;
+    color: var(--ink); background: var(--panel);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px; font-weight: 600; line-height: 1.2; text-decoration: none;
+  }
+  .cta:hover { border-color: var(--accent); color: var(--accent); border-bottom-color: var(--accent); }
+  .cta-primary { border-color: var(--accent); background: var(--accent); color: #ffffff; }
+  .cta-primary:hover { color: #ffffff; filter: brightness(1.08); }
+  html[data-theme="xp-dark"] .cta-primary { color: #10161f; }
+  html[data-theme="xp-dark"] .cta-primary:hover { color: #10161f; }
+
+  .agent-link {
+    margin: 0 0 1rem;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; line-height: 1.5; color: var(--dim);
+  }
+  .agent-link a { border-bottom-style: solid; }
+
+  /* ---- missions: five scannable cards, one action link each ------------ */
+  .section-lede { margin: 0 0 12px; color: var(--dim); font-size: 15px; }
+  ul.mission-grid,
+  .win .body ul.mission-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px; margin: 0 0 1rem; padding: 0; list-style: none; max-width: none;
+  }
+  .win .body .mission-grid > li.mission-card {
+    display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 12px 14px 13px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  }
+  @media (min-width: 901px) {
+    .mission-card:last-child { grid-column: 1 / -1; }
+  }
+  .mission-kicker {
+    margin: 0 0 3px;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--mark);
+  }
+  .mission-card h3.mission-title {
+    counter-increment: none;
+    margin: 0 0 7px; padding: 0; border-top: 0;
+    font-size: 15.5px; line-height: 1.35; font-weight: 700; color: var(--head);
+    letter-spacing: -.005em;
+  }
+  .mission-card h3.mission-title::before { content: none; }
+  .win .body .mission-card p { margin: 0 0 10px; max-width: none; font-size: 14.5px; line-height: 1.55; }
+  .card-cta {
+    display: inline-flex; align-items: center; align-self: flex-start;
+    margin-top: auto; min-height: 32px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 999px;
+    color: var(--accent); background: transparent;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none;
+  }
+  .card-cta:hover { border-color: var(--accent); background: var(--tint); }
+  .card-cta::after { content: "\2192"; margin-left: 6px; font-weight: 400; }
+
+  /* ---- selected work: context, what I did, result ---------------------- */
+  .case-meta { margin: -.25rem 0 .85rem; }
+  .case-steps { display: grid; gap: 6px; margin: 0 0 .8rem; padding: 0; }
+  .case-step {
+    display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 10px;
+    margin: 0; align-items: baseline;
+  }
+  .case-step dt {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; line-height: 1.5; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--mark);
+  }
+  .case-step dd {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px; line-height: 1.6; color: var(--ink); overflow-wrap: break-word;
+  }
+  .case-ask { margin: .2rem 0 0; }
+
+  /* the self-directed platform, kept short, with a way into the window */
+  .lab-note {
+    margin: 1.4rem 0 0; padding: 12px 14px;
+    border: 1px solid var(--line); border-left: 3px solid var(--prompt);
+    border-radius: 8px; background: var(--quote);
+  }
+  .lab-title {
+    margin: 0 0 6px;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--dim);
+  }
+  .win .body .lab-note p { margin: 0 0 10px; font-size: 14.5px; }
+  .win .body .lab-note p:last-child { margin-bottom: 0; }
+  .lab-cta {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px;
+    border: 1px solid var(--line); border-radius: 999px;
+    color: var(--accent); background: var(--panel); cursor: pointer;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px; font-weight: 600; line-height: 1.2;
+  }
+  .lab-cta::before { content: "\1F4C1"; font-size: 13px; }
+  .lab-cta:hover { border-color: var(--accent); background: var(--tint); }
+
+  /* ---- fit check: three columns --------------------------------------- */
+  .fit-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px; margin: 0 0 1rem;
+  }
+  .fit-col {
+    min-width: 0; padding: 9px 11px 11px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  }
+  .fit-head {
+    margin: 0 0 7px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 11.5px; line-height: 1.3; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .04em; color: var(--head);
+  }
+  .fit-col ul, .win .body .fit-col ul { margin: 0; padding-left: 0; list-style: none; max-width: none; }
+  .win .body .fit-col li {
+    position: relative; margin: 0 0 6px; padding-left: .95rem;
+    font-size: 13.5px; line-height: 1.45; max-width: none;
+  }
+  .win .body .fit-col li::before {
+    content: "\2022"; position: absolute; left: .05rem; top: 0; color: var(--mark);
+  }
+  .win .body .fit-col li:last-child { margin-bottom: 0; }
+  .fit-strong { border-top: 3px solid var(--prompt); }
+  .fit-open { border-top: 3px solid var(--mark); }
+  .fit-out { border-top: 3px solid var(--line); }
+  .fit-strong .fit-head { color: var(--prompt); }
+
+  /* ---- reassurance block: certifications, career, education ------------- */
+  .reassure {
+    margin: 1rem 0 0; padding: 12px 14px 4px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--quote);
+  }
+  .reassure h2 { margin-top: .6rem; }
+  .reassure h2:first-of-type { margin-top: 0; }
+  .win .body .reassure p.reassure-lede { margin: 0 0 8px; font-size: 13.5px; color: var(--dim); }
+  .win .body ul.cert-list {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 18px; margin: 0 0 1rem; padding: 0; list-style: none; max-width: none;
+  }
+  .win .body .cert-list li {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px;
+    margin: 0; font-size: 13.5px; line-height: 1.45; max-width: none;
+  }
+  .cert-date {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px; color: var(--dim); white-space: nowrap;
+  }
+  .career-table { margin: .2rem 0 1rem; font-size: .84rem; }
+  .career-table th { font-size: .74rem; padding: 4px 10px 4px 0; }
+  .career-table td { padding: 4px 10px 4px 0; }
+  .win .body .reassure ul { margin-bottom: 1rem; }
+  .win .body .reassure li { font-size: 14px; line-height: 1.5; }
+
+  /* ---- the agent hand-off, out of the human flow ----------------------- */
+  .agent-pointer {
+    margin: 2rem 0 0; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--quote);
+    color: var(--dim); font-size: 13px; line-height: 1.55; max-width: 65ch;
+  }
+  .agent-pointer a { border-bottom-style: solid; }
+
+  /* ---- themes --------------------------------------------------------- */
+  /* XP Luna: raised faces, Tahoma, a blue gradient on the primary action. */
+  html[data-theme="xp"] .cta {
+    border-radius: 3px; border-color: #245edb;
+    background: linear-gradient(#ffffff, #ece9d8); color: #0a246a;
+    box-shadow: inset 0 1px #ffffff;
+    font-family: Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .cta-primary {
+    background: linear-gradient(#5aa0ff, #1a5fd0); color: #ffffff;
+    border-color: #0a246a; text-shadow: 1px 1px 0 #0a246a;
+  }
+  html[data-theme="xp"] .cta-primary:hover { color: #ffffff; }
+  html[data-theme="xp"] .proof,
+  html[data-theme="xp"] .mission-card,
+  html[data-theme="xp"] .fit-col,
+  html[data-theme="xp"] .lab-note,
+  html[data-theme="xp"] .reassure,
+  html[data-theme="xp"] .agent-pointer { border-radius: 0; }
+  html[data-theme="xp"] .proof-num { color: #0a246a; }
+  html[data-theme="xp"] .mission-card h3.mission-title { font-family: Tahoma, Verdana, sans-serif; }
+  html[data-theme="xp"] .card-cta,
+  html[data-theme="xp"] .lab-cta {
+    border-radius: 3px; border-color: #7f9db9;
+    background: linear-gradient(#ffffff, #ece9d8); color: #0a246a;
+    box-shadow: inset 0 1px #ffffff;
+  }
+  html[data-theme="xp"] .fit-head { font-family: Tahoma, Verdana, sans-serif; }
+  html[data-theme="xp"] .lab-note { border-left-color: #1e6b2f; }
+  /* XP dark: the light blue accent, no white faces. */
+  html[data-theme="xp-dark"] .cta { background: #26262b; border-color: #4a4a52; color: #e6e6e6; }
+  html[data-theme="xp-dark"] .cta-primary { background: #8ab4f8; border-color: #8ab4f8; color: #10161f; }
+  html[data-theme="xp-dark"] .proof,
+  html[data-theme="xp-dark"] .mission-card,
+  html[data-theme="xp-dark"] .fit-col { background: #26262b; }
+  html[data-theme="xp-dark"] .lab-note,
+  html[data-theme="xp-dark"] .reassure,
+  html[data-theme="xp-dark"] .agent-pointer { background: #26262b; border-color: #4a4a52; }
+  html[data-theme="xp-dark"] .lab-cta { background: #2c2c30; }
+  /* Mandriva KDE 3.5: Plastik, square corners, the Mandriva selection blue. */
+  html[data-theme="kde3"] .cta {
+    border-radius: 3px; border-color: #b4b4b4; background: #e2e2e2; color: #000000;
+  }
+  html[data-theme="kde3"] .cta-primary {
+    border-color: #21449c; background: #21449c; color: #ffffff;
+  }
+  html[data-theme="kde3"] .cta-primary:hover { color: #ffffff; }
+  html[data-theme="kde3"] .proof,
+  html[data-theme="kde3"] .mission-card,
+  html[data-theme="kde3"] .fit-col,
+  html[data-theme="kde3"] .lab-note,
+  html[data-theme="kde3"] .reassure,
+  html[data-theme="kde3"] .agent-pointer { border-radius: 2px; }
+  html[data-theme="kde3"] .card-cta,
+  html[data-theme="kde3"] .lab-cta {
+    border-radius: 2px; border-color: #b4b4b4; background: #e2e2e2; color: #0000ee;
+  }
+  html[data-theme="kde3"] .fit-strong { border-top-color: #006600; }
+
+  /* ---- responsive ----------------------------------------------------- */
+  @media (max-width: 900px) {
+    .proof-list, .win .body ul.proof-list { grid-template-columns: minmax(0, 1fr); }
+    ul.mission-grid, .win .body ul.mission-grid { grid-template-columns: minmax(0, 1fr); }
+    .fit-grid { grid-template-columns: minmax(0, 1fr); }
+    .case-step { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+    .case-step dt { font-size: 10.5px; }
+    .win .body ul.cert-list { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .hero-actions .cta { flex: 1 1 100%; }
+    .proof { padding: 9px 11px; }
+    .proof-num { font-size: 20px; }
+    .mission-card { padding: 11px 12px 12px; }
+    .case-step dd { font-size: 14.5px; }
+  }
+  @media print {
+    .proof, .mission-card, .fit-col, .lab-note, .reassure { break-inside: avoid; }
+    .hero-actions, .lab-cta { display: none; }
+  }

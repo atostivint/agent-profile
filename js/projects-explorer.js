@@ -1,10 +1,13 @@
 (() => {
-  /* Projets folder: an Explorer window inside the page, not a page. The nine
-     projects, their descriptions in both languages and their links are
-     already in the markup, so this script opens, closes, drags and swaps the
-     visible card. It adds no content of its own. The details window is a
-     Properties sheet: the title bar carries the project icon and the
-     "Propriétés de" prefix is localized by the page language script. */
+  /* Projets folder: one Explorer window inside the page, not two. AT-PROJ-3
+     (2026-12-06) merged the Properties sheet into the folder window: the left
+     pane lists the nine projects of projects.md grouped by the app they belong
+     to, and the right pane is the preview pane of that same window. This file
+     opens and closes the window, swaps the visible card on a click, keeps the
+     caption strip and the status line of the pane in step, and hides a field
+     the page has no value for instead of printing an empty word. It adds no
+     content of its own: names, descriptions, links and metadata are in the
+     markup, copied from projects.md, in both languages. */
   const Profile = window.Profile || (window.Profile = {});
   const win = document.getElementById('proj-win');
   if (!win) return;
@@ -12,62 +15,53 @@
   const winBar = document.getElementById('proj-bar');
   const winClose = document.getElementById('proj-close');
   const detail = document.getElementById('proj-detail');
-  const detailBar = document.getElementById('proj-detail-bar');
-  const detailClose = document.getElementById('proj-detail-close');
+  const detailBody = document.getElementById('proj-detail-body');
   const detailName = document.getElementById('proj-detail-name');
-  const detailStatusName = document.getElementById('proj-detail-status-name');
   const detailIco = document.getElementById('proj-detail-ico');
-  const items = [...win.querySelectorAll('[data-proj]')];
-  const cards = [...detail.querySelectorAll('.proj-card')];
+  const detailStatus = document.getElementById('proj-detail-status-name');
+  const items = [...win.querySelectorAll('.proj-item[data-proj]')];
+  const cards = detail ? [...detail.querySelectorAll('.proj-card')] : [];
+  const cardOf = slug => cards.filter(card => card.dataset.proj === slug)[0] || null;
   let opener = null;
-  let detailOpener = null;
-  const viewport = () => ({
-    w: document.documentElement.clientWidth,
-    h: document.documentElement.clientHeight
-  });
-  /* Every move lands on a whole pixel and stays inside the viewport, so a
-     dragged window never adds a scrollbar to the page behind it. */
-  const put = (el, x, y) => {
-    const v = viewport();
-    el.classList.add('is-moved');
-    el.style.left = Math.round(Math.max(0, Math.min(x, v.w - el.offsetWidth))) + 'px';
-    el.style.top = Math.round(Math.max(0, Math.min(y, v.h - el.offsetHeight))) + 'px';
+  let current = null;
+  /* A field the page has no value for never renders: the row is hidden, so
+     neither language can show an empty placeholder. Runs once, on the served
+     markup, before the window is ever opened. */
+  const hideEmptyFields = () => {
+    detail.querySelectorAll('.proj-f').forEach(field => {
+      const value = field.querySelector('dd');
+      const text = value ? value.textContent.trim() : '';
+      const empty = !value || text === '' || value.classList.contains('proj-empty');
+      field.hidden = empty;
+    });
+    detail.querySelectorAll('.proj-empty').forEach(node => { node.hidden = true; });
   };
-  const openDetail = item => {
-    detailOpener = item;
+  /* The header image alt text follows the page language, like every other
+     string of the pane. */
+  const syncAlts = lang => {
+    detail.querySelectorAll('.proj-hero-img[data-alt-en]').forEach(img => {
+      const alt = lang === 'fr' ? img.dataset.altFr : img.dataset.altEn;
+      if (alt) img.setAttribute('alt', alt);
+    });
+  };
+  const select = item => {
+    if (!item) return;
     const slug = item.dataset.proj;
-    cards.forEach(card => { card.hidden = card.dataset.proj !== slug; });
+    const card = cardOf(slug);
+    if (!card) return;
+    current = item;
+    cards.forEach(c => { c.hidden = c !== card; });
+    items.forEach(i => i.setAttribute('aria-expanded', String(i === item)));
     const label = item.querySelector('.proj-lbl');
-    if (detailName) detailName.textContent = label ? label.textContent.trim() : slug;
-    /* AT-STATUSBAR-1: the Properties window status bar names the project. */
-    if (detailStatusName) detailStatusName.textContent = detailName ? detailName.textContent : slug;
+    const name = label ? label.textContent.trim() : slug;
+    if (detailName) detailName.textContent = name;
+    /* AT-STATUSBAR-1: the pane status line names the repository of the
+       project, the way an XP status bar names the selected item. */
+    const repo = card.querySelector('.proj-f dd a');
+    if (detailStatus) detailStatus.textContent = repo ? repo.textContent.trim() : name;
     const ico = item.querySelector('img');
     if (detailIco && ico) detailIco.setAttribute('src', ico.getAttribute('src'));
-    items.forEach(i => i.setAttribute('aria-expanded', String(i === item)));
-    detail.hidden = false;
-    /* Beside the folder window when there is room, under it otherwise, and
-       above it as a last resort. */
-    const r = win.getBoundingClientRect();
-    const v = viewport();
-    let x = r.right + 10;
-    let y = r.top + 8;
-    if (x + detail.offsetWidth > v.w) {
-      x = r.left;
-      y = r.bottom + 10;
-      if (y + detail.offsetHeight > v.h) y = r.top - detail.offsetHeight - 10;
-    }
-    put(detail, x, y);
-    if (detailClose) detailClose.focus();
-  };
-  const closeDetail = restore => {
-    if (detail.hidden) return;
-    detail.hidden = true;
-    items.forEach(i => i.setAttribute('aria-expanded', 'false'));
-    if (!restore) return;
-    /* The icon that opened the details takes the focus back, as a dialog that
-       is not modal should. */
-    const back = detailOpener && detailOpener.getClientRects().length ? detailOpener : items[0];
-    if (back) back.focus();
+    if (detailBody) detailBody.scrollTop = 0;
   };
   const openWin = from => {
     opener = from || null;
@@ -75,13 +69,21 @@
     win.classList.remove('is-moved');
     win.style.left = '';
     win.style.top = '';
+    if (detail) detail.hidden = false;
     if (deskBtn) deskBtn.setAttribute('aria-expanded', 'true');
-    if (items[0]) items[0].focus();
+    /* A project is always selected when the window opens: the one that was
+       picked last, or the first one of the list. */
+    const back = current && current.getClientRects().length ? current : items[0];
+    select(back);
+    if (back) back.focus();
   };
   const closeWin = () => {
     if (win.hidden) return;
-    closeDetail(false);
     win.hidden = true;
+    /* The pane is hidden with its window, so the Escape key of the other
+       in page windows keeps belonging to them (js/context-menu.js,
+       js/desktop-icons.js read this flag). */
+    if (detail) detail.hidden = true;
     if (deskBtn) deskBtn.setAttribute('aria-expanded', 'false');
     if (opener && opener.getClientRects().length) opener.focus();
   };
@@ -90,21 +92,38 @@
     else closeWin();
   });
   if (winClose) winClose.addEventListener('click', closeWin);
-  if (detailClose) detailClose.addEventListener('click', () => closeDetail(true));
-  detail.querySelectorAll('[data-close-detail]').forEach(btn => btn.addEventListener('click', () => closeDetail(true)));
-  items.forEach(item => item.addEventListener('click', () => openDetail(item)));
-  /* Both windows drag by their title bar through the shared helper, which
-     pins the geometry on press and clamps every move to the viewport. */
-  Profile.drag.attach(winBar, win, { moved: true, pin: true });
-  Profile.drag.attach(detailBar, detail, { moved: true, pin: true });
-  document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if (!detail.hidden) {
+  items.forEach(item => item.addEventListener('click', () => select(item)));
+  /* The list behaves like an Explorer icon view: the arrow keys move the
+     selection, Home and End jump to its ends. */
+  const move = delta => {
+    if (!items.length) return;
+    const at = items.indexOf(document.activeElement);
+    const next = at < 0 ? 0 : Math.min(items.length - 1, Math.max(0, at + delta));
+    items[next].focus();
+    select(items[next]);
+  };
+  items.forEach(item => item.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); select(items[0]); }
+    else if (e.key === 'End') {
       e.preventDefault();
-      closeDetail(true);
-    } else if (!win.hidden) {
-      e.preventDefault();
-      closeWin();
+      items[items.length - 1].focus();
+      select(items[items.length - 1]);
     }
+  }));
+  /* The window drags by its own title bar through the shared helper. The pane
+     is not a window any more, so it does not drag and has no geometry. */
+  if (winBar && Profile.drag) Profile.drag.attach(winBar, win, { moved: true, pin: true });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || win.hidden) return;
+    e.preventDefault();
+    closeWin();
   });
+  document.addEventListener('profile-langchange', e => {
+    syncAlts(e && e.detail && e.detail.lang === 'fr' ? 'fr' : 'en');
+  });
+  hideEmptyFields();
+  syncAlts(document.documentElement.lang === 'fr' ? 'fr' : 'en');
+  if (detail) detail.hidden = true;
 })();

@@ -706,6 +706,29 @@
   }
   html[data-theme="xp"] .desk-trash,
   html[data-theme="kde3"] .desk-trash { background: transparent; }
+  /* AT-WATERMARK-1: the build watermark, top right of the desktop, the way
+     Windows marks an evaluation build: two right aligned lines of small white
+     text with a dark halo, so the same rule stays readable on the three
+     wallpapers (Vortec space in XP and XP dark, the Mandriva gradient in
+     KDE 3). It is a label, not a control: pointer-events is none, so a click
+     falls through to whatever sits under it, and the text cannot be selected.
+     The two lines are 24 px tall, so the box lives in the bare 26 px band
+     above the main window and never covers its caption bar; below 901 px the
+     window moves up into that band, so the watermark is removed there, see
+     the mobile blocks. Fixed, so it scrolls with no content and cannot widen
+     the page. */
+  .desk-version {
+    position: fixed; top: 0; right: 12px; z-index: 121;
+    display: block; margin: 0; padding: 0;
+    font: 11px/1.1 Tahoma, Verdana, sans-serif;
+    color: #ffffff; text-align: right; white-space: nowrap;
+    text-shadow: 0 0 2px rgba(0, 0, 0, .95), 1px 1px 3px rgba(0, 0, 0, .9);
+    opacity: .85;
+    pointer-events: none;
+    -webkit-user-select: none; user-select: none;
+  }
+  .desk-version .dv-line { display: block; }
+  .desk-version .dv-build { font-variant-numeric: tabular-nums; }
   /* AT-TOOLTIPS-1: one shared XP infotip element, created only while it is
      visible and removed from the DOM as soon as it hides, so nothing tooltip
      related is in the DOM at rest. Pixel-perfect Windows XP infotip: pale
@@ -1037,6 +1060,12 @@
     .rail .util a:not(:first-child) { display: none; }
     main { padding: 0 14px; }
     .win { margin: 14px auto 24px; }
+    /* AT-WATERMARK-1: the window caption bar now starts 14 px from the top of
+       the screen, inside the band the watermark needs, and the column left of
+       it is too narrow to hold the text; the watermark leaves the corner
+       cleanly, which also keeps the one column layout under 600 px free of it
+       and out of the way of the fixed Recycle Bin rules above. */
+    .desk-version { display: none; }
     .win .body { padding: 18px 16px; }
     h1 { font-size: 1.4rem; }
     body { font-size: 16px; }
@@ -2315,6 +2344,17 @@
     <span class="desk-ico"><img src="img/xp/xp-trash.png" alt="" width="32" height="32" /></span>
     <span class="desk-lbl" data-en="Recycle Bin" data-fr="Corbeille">Corbeille</span>
   </button>
+  <!-- AT-WATERMARK-1: the desktop reads as an evaluation build, the way a
+       Windows preview release marks its desktop: the edition line on top, the
+       evaluation notice and the build under it, right aligned in the top
+       right corner of the wallpaper. The build is the short hash of the
+       commit this page was generated from (git rev-parse --short HEAD), so it
+       is bumped by the release commit that changes the page. Decorative
+       label only: no link, no control, no tab stop, pointer-events none. -->
+  <div class="desk-version" id="desk-version" role="note">
+    <span class="dv-line">agent-profile Insider Preview</span>
+    <span class="dv-line"><span data-en="Evaluation copy. Build" data-fr="Version d'évaluation. Build">Evaluation copy. Build</span> <span class="dv-build">c631cb1</span></span>
+  </div>
 
   <main id="main-content" tabindex="-1">
     <div class="win">

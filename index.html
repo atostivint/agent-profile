@@ -86,8 +86,8 @@
         "Containers and Kubernetes",
         "Serverless and eventing",
         "Observability",
-        "CI/CD",
-        "GitOps and AI agents",
+        "GitOps & CI/CD",
+        "AI & Agents",
         "Scripting and operations",
         "Kubernetes",
         "Terraform",
@@ -95,6 +95,7 @@
         "Well-Architected",
         "MCP",
         "RAG",
+        "LLMOps",
         "IAM",
         "Docker",
         "GitHub Actions",
@@ -472,7 +473,7 @@
 <div class="retro-page">
 <header class="retro-header">
 <div class="retro-id">
-<img class="retro-photo" src="img/profile.jpg" width="52" height="52" alt="Alexandre Tostivint" />
+<img class="retro-photo" src="img/profile.jpg" width="88" height="88" alt="Alexandre Tostivint" />
 <div class="retro-id-text">
 <h1 id="alexandre-tostivint">Alexandre Tostivint</h1>
 <p class="retro-sub">Senior Cloud Architect (AWS, Azure, GCP) - Rennes / Paris / Remote EU</p>
@@ -480,7 +481,7 @@
 </div>
 <div class="retro-header-actions">
 <button type="button" class="retro-btn-primary" data-tab="contact">Get in touch</button>
-<button type="button" class="retro-btn-secondary" data-open-projects aria-haspopup="dialog" aria-controls="proj-win">Projects (Explorer)</button>
+<button type="button" class="retro-btn-secondary" data-open-projects aria-haspopup="dialog" aria-controls="proj-win">Projects</button>
 </div>
 </header>
 <!-- machine-signal
@@ -498,21 +499,29 @@ handshake_agent=machine-signal
 <button type="button" class="retro-tab retro-tab-active" id="tab-accueil" role="tab" aria-selected="true" aria-controls="view-accueil" data-tab="accueil" data-status-en="Ready - Home" data-status-fr="Prêt - Accueil">Home</button>
 <button type="button" class="retro-tab" id="tab-parcours" role="tab" aria-selected="false" aria-controls="view-parcours" data-tab="parcours" data-status-en="Ready - Work and career" data-status-fr="Prêt - Réalisations et parcours" tabindex="-1">Work and career</button>
 <button type="button" class="retro-tab" id="tab-competences" role="tab" aria-selected="false" aria-controls="view-competences" data-tab="competences" data-status-en="Ready - Skills" data-status-fr="Prêt - Compétences" tabindex="-1">Skills</button>
-<button type="button" class="retro-tab" id="tab-contact" role="tab" aria-selected="false" aria-controls="view-contact" data-tab="contact" data-status-en="Ready - Working together" data-status-fr="Prêt - Travailler ensemble" tabindex="-1">Working together</button>
+<button type="button" class="retro-tab" id="tab-contact" role="tab" aria-selected="false" aria-controls="view-contact" data-tab="contact" data-status-en="Ready - Work together?" data-status-fr="Prêt - Travaillons ensemble ?" tabindex="-1">Work together?</button>
 </nav>
 <div class="retro-scroll">
 <section class="retro-view" id="view-accueil" role="tabpanel" aria-labelledby="tab-accueil" data-tab-view="accueil">
+<!-- AT-V2-COHESION-1 (revue C N10, BLUF): the three figures open the tab,
+     before the lede, because they are the sentence a reader needs first. Each
+     figure is its own element (.retro-kpi) so the number takes the accent,
+     800 and tabular figures at 24px, while the caption stays one calm line of
+     two at most under it. -->
+<ul class="retro-box retro-facts">
+<li class="retro-fact"><strong class="retro-kpi">300+</strong>
+<span class="retro-kpi-cap">customer environments at DoiT International, 2020-2025</span></li>
+<li class="retro-fact"><strong class="retro-kpi">10+</strong>
+<span class="retro-kpi-cap">Well-Architected reviews across EMEA</span></li>
+<li class="retro-fact"><strong class="retro-kpi">6</strong>
+<span class="retro-kpi-cap">current certifications, AWS and Azure</span></li>
+</ul>
 <div class="retro-intro" id="about-me">
 <div class="retro-intro-copy">
 <p class="retro-lede">My goal is to align business needs and constraints with the right technology so teams can innovate without friction.</p>
 <p>10+ years in IT, 8+ years of them in cloud: AWS first, Azure and GCP where they earn their place. Before cloud I integrated networks (Cisco, HP, Aerohive, Meraki) and I still read packet captures. Open to <strong>senior architect</strong> and <strong>tech lead</strong> roles, and to <strong>consulting engagements</strong>.</p>
 </div>
 </div>
-<ul class="retro-box retro-facts">
-<li class="retro-fact"><strong>300+ customer environments</strong><br /><span>advised at DoiT International, 2020 to 2025</span></li>
-<li class="retro-fact"><strong>10+ Well-Architected</strong><br /><span>reviews and remediations across EMEA</span></li>
-<li class="retro-fact"><strong>6 current certifications</strong><br /><span>AWS Pro/Assoc and Azure Expert/Security</span></li>
-</ul>
 
 <h2 class="retro-section-title" id="missions">What I work on</h2>
 <table class="retro-table">
@@ -537,6 +546,14 @@ handshake_agent=machine-signal
 <th scope="row">Kubernetes, GitOps and agent platforms</th>
 <td>k3s, Flux CD and MCP servers on the self-directed platform described in the next tab, and, before it, the Kubernetes and CI/CD work delivered to clients at Cloudreach.</td>
 </tr>
+<!-- AT-V2-COHESION-1: the AI half of the same work, split from the platform
+     half of the row above so the two are not one vague line. Every item is
+     the skill line of the profile: agentic systems (MCP, RAG), AI-assisted
+     development, LLMOps, Azure OpenAI and Bedrock. -->
+<tr>
+<th scope="row">AI and agent platforms</th>
+<td>Model selection and integration, agent harnesses on MCP servers, RAG and memory, AI security and AI governance, and LLMOps with the cost side of running models. This is the agentic systems and AI-assisted development work of the profile, on the self-directed platform and with Azure OpenAI and Bedrock.</td>
+</tr>
 </tbody>
 </table>
 <p class="retro-quick">
@@ -555,17 +572,14 @@ handshake_agent=machine-signal
 <h3 id="case-lab">Self-hosted k3s platform and AI tooling</h3>
 <span class="retro-meta">Independent - May 2025 to present</span>
 </div>
-<p>Multi-node k3s cluster with Helm, GitOps through Flux, PostgreSQL and MCP servers for AI agents, monitored with Grafana and Grafana Alloy, managed as code with Ansible, Terraform (DNS, AWS SES, Proxmox) and GitHub Actions. It hosts mail and other personal services, nine open-source projects come out of it, and it backs my CKA preparation, with the Azure DevOps and Security certifications renewed.</p>
-<p class="retro-case-actions">
-<button type="button" class="retro-btn-secondary" data-open-projects aria-haspopup="dialog" aria-controls="proj-win">Open the Projects window</button>
-</p>
+<p>Multi-node k3s cluster with Helm, GitOps through Flux, PostgreSQL and MCP servers for AI agents, monitored with Grafana and Grafana Alloy, managed as code with Ansible, Terraform (DNS, AWS SES, Proxmox) and GitHub Actions. It hosts mail and other personal services, eighteen open-source projects come out of it, and it backs my CKA preparation, with the Azure DevOps and Security certifications renewed.</p>
 </article>
 <article class="retro-box retro-case" aria-labelledby="case-doit">
 <div class="retro-case-head">
 <h3 id="case-doit">Reseller platform, governance and AWS migrations</h3>
 <span class="retro-meta">DoiT International - Nov 2020 to May 2025</span>
 </div>
-<p>Onboarding of 2K+ customer accounts, with 70+ customers led alongside Sales and Product, in Python CDK, Terraform, Pulumi and GitHub Actions. 10+ AWS Well-Architected Reviews across EMEA, AWS MAP subject matter expert for France and EMEA, and datacentre to AWS migrations sequenced before the first workload landed.</p>
+<p>Onboarding of 2K+ customer accounts, with 70+ customers led alongside Sales and Product, in Python CDK, Terraform, Pulumi and GitHub Actions. 10+ AWS Well-Architected Reviews across EMEA, AWS MAP subject matter expert for France and EMEA, and datacentre to AWS migrations.</p>
 </article>
 <article class="retro-box retro-case" aria-labelledby="case-cloudreach">
 <div class="retro-case-head">
@@ -578,36 +592,60 @@ handshake_agent=machine-signal
 <h2 class="retro-section-title" id="certifications">Current certifications (6)</h2>
 <p class="retro-note">All six are current. Verify them with the issuer.</p>
 <ul class="retro-cert-grid">
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="aws">
 <img class="retro-cert-logo" src="img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/21Y63B62CN4EQ2WE">AWS Certified Solutions Architect - Professional</a><span class="retro-cert-date">Mar 2022 - Feb 2028</span></div>
 </li>
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="aws">
 <img class="retro-cert-logo" src="img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/0QCVWRNLFM141Z5D">AWS Certified DevOps Engineer - Professional</a><span class="retro-cert-date">May 2022 - Mar 2028</span></div>
 </li>
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="aws">
 <img class="retro-cert-logo" src="img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/C1KCZ8T2KBRQ1H97">AWS Certified Developer - Associate</a><span class="retro-cert-date">Jan 2025 - Mar 2028</span></div>
 </li>
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="aws">
 <img class="retro-cert-logo" src="img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/9f99ed898f704784b63ffdaff54bc3ab">AWS Certified AI - Practitioner</a><span class="retro-cert-date">Sep 2024 - Sep 2027</span></div>
 </li>
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="azure">
 <img class="retro-cert-logo" src="img/azure_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://learn.microsoft.com/fr-fr/users/atostivint/credentials/aa018fbfbd69c281">Microsoft Certified: Azure DevOps Engineer Expert</a><span class="retro-cert-date">Feb 2020 - Feb 2027</span></div>
 </li>
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="azure">
 <img class="retro-cert-logo" src="img/azure_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://learn.microsoft.com/api/credentials/share/fr-fr/atostivint/AE1E15066B027E25?sharingId=AA1D7245678CBBD5">Microsoft Certified: Azure Security Engineer Associate</a><span class="retro-cert-date">Mar 2020 - Mar 2027</span></div>
 </li>
 </ul>
 <h2 class="retro-section-title" id="career">Career and education</h2>
-<p class="retro-career">2014-2017: integration engineer (apprentice), Exaprobe-Econocom, Rennes. Engineering degree, <strong>ENSSAT</strong> (2014-2017). DUT in networks and telecommunications, IUT Saint-Malo (2012-2014).</p>
+<!-- AT-V2-COHESION-1 (EARS 6): the one-line career sentence becomes two
+     columns, Career and Education, each a list of dated rows with the role
+     or the degree, then the organisation. Dates, titles and organisations are
+     the ones the profile states, the two role titles it spells out
+     ("Cloud Architect, then Senior Cloud Architect (from 2022)" and "Cloud
+     Systems Developer") included. Div elements, not sections: the sheet keeps
+     its seven labelled sections. -->
+<div class="retro-cols retro-cv">
+<div class="retro-box retro-col">
+<h3 class="retro-cv-head">Career</h3>
+<ul class="retro-cv-list">
+<li class="retro-cv-row"><span class="retro-cv-years">2025 - present</span><span class="retro-cv-role">Career break: platform engineering, k3s, Flux CD, AI agents</span><span class="retro-cv-org">Independent</span></li>
+<li class="retro-cv-row"><span class="retro-cv-years">Nov 2020 - May 2025</span><span class="retro-cv-role">Cloud Architect, then Senior Cloud Architect (from 2022)</span><span class="retro-cv-org">DoiT International, France (remote)</span></li>
+<li class="retro-cv-row"><span class="retro-cv-years">Oct 2017 - Nov 2020</span><span class="retro-cv-role">Cloud Systems Developer</span><span class="retro-cv-org">Cloudreach, Paris (hybrid)</span></li>
+<li class="retro-cv-row"><span class="retro-cv-years">2014 - 2017</span><span class="retro-cv-role">Integration Engineer (apprentice)</span><span class="retro-cv-org">Exaprobe-Econocom, Rennes</span></li>
+</ul>
+</div>
+<div class="retro-box retro-col">
+<h3 class="retro-cv-head">Education</h3>
+<ul class="retro-cv-list">
+<li class="retro-cv-row"><span class="retro-cv-years">2014 - 2017</span><span class="retro-cv-role">Engineering degree (work-study), multimedia and network computing</span><span class="retro-cv-org">National School of Applied Science and Technology (ENSSAT)</span></li>
+<li class="retro-cv-row"><span class="retro-cv-years">2012 - 2014</span><span class="retro-cv-role">University diploma in technology (DUT), networks and telecommunications</span><span class="retro-cv-org">Institut Universitaire Technologique de Saint-Malo</span></li>
+</ul>
+</div>
+</div>
 </section>
 <section class="retro-view hidden" id="view-competences" role="tabpanel" aria-labelledby="tab-competences" data-tab-view="competences" hidden>
-<h2 class="retro-section-title" id="skills">Skills</h2>
+<h2 class="retro-section-title retro-sr-only" id="skills">Skills</h2>
 <div class="skills-finder retro-box">
 <label class="skills-finder-lbl" for="skill-q" data-en="What do you need?" data-fr="De quoi avez-vous besoin ?">What do you need?</label>
 <input class="skills-q" id="skill-q" type="search" autocomplete="off" spellcheck="false" aria-describedby="skills-hint" data-en="e.g. IAM, Terraform, FinOps, k3s" data-fr="ex : IAM, Terraform, FinOps, k3s" />
@@ -619,15 +657,15 @@ handshake_agent=machine-signal
 <li><strong class="skill-cat" data-tip-en="Azure is my second cloud, working knowledge rather than daily practice: AWS stays the primary one." data-tip-fr="Azure est mon second cloud, une connaissance de travail plutôt qu'une pratique quotidienne : AWS reste le cloud principal.">Azure</strong><span class="skill-tags"><span class="stag">Entra ID</span><span class="stag">App Service</span><span class="stag">Cosmos DB</span><span class="stag">Static Web Apps</span><span class="stag">Azure SQL</span><span class="stag">Key Vault</span><span class="stag">Azure AI</span></span></li>
 <li><strong class="skill-cat" data-tip-en="GCP, from Cloud IAM to GKE: the Jenkins CI/CD platform on GKE I designed and delivered at Cloudreach, October 2017 to November 2020." data-tip-fr="GCP, de Cloud IAM à GKE : la plateforme CI/CD Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, d'octobre 2017 à novembre 2020.">GCP</strong><span class="skill-tags"><span class="stag">Cloud IAM</span><span class="stag">Compute Engine</span><span class="stag">Cloud Storage</span><span class="stag">Cloud SQL</span><span class="stag">Cloud Run</span><span class="stag" data-tip-en="GKE hosted the Jenkins CI/CD platform I designed and delivered at Cloudreach, 2017 to 2020." data-tip-fr="GKE a hébergé la plateforme CI/CD Jenkins que j'ai conçue et livrée chez Cloudreach, de 2017 à 2020.">GKE</span><span class="stag">Cloud Functions</span></span></li>
 <li><strong class="skill-cat" data-tip-en="Architecture: multi-cloud, landing zones, datalakes and Well-Architected reviews, with TCO and migration strategy under FinOps and advisory." data-tip-fr="Architecture : multi-cloud, landing zones, datalakes et revues Well-Architected, avec le TCO et la stratégie de migration côté FinOps et conseil.">Architecture</strong><span class="skill-tags"><span class="stag">multi-cloud</span><span class="stag" data-tip-en="Multi-account AWS landing zones at DoiT International, 2020 to 2025, and inside a 4-person team for a multinational client at Cloudreach." data-tip-fr="Landing zones AWS multi-comptes chez DoiT International, de 2020 à 2025, et au sein d'une équipe de 4 personnes pour un client multinational chez Cloudreach.">landing zones</span><span class="stag">datalakes</span><span class="stag">scalability</span><span class="stag">high availability</span><span class="stag">disaster recovery</span><span class="stag" data-tip-en="FinOps: TCO modelling, cost optimisation, technical workshops and customer enablement at DoiT International." data-tip-fr="FinOps : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients chez DoiT International.">FinOps</span><span class="stag" data-tip-en="10+ AWS Well-Architected Reviews across EMEA at DoiT International, with findings turned into remediation plans." data-tip-fr="10+ revues AWS Well-Architected dans la zone EMEA chez DoiT International, avec des constats transformés en plans de remédiation.">Well-Architected</span></span></li>
-<li><strong class="skill-cat" data-tip-en="Security and governance: Security Hub, Inspector and IAM Access Analyzer as the starting controls of multi-account AWS landing zones at DoiT International." data-tip-fr="Sécurité et gouvernance : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ des landing zones AWS multi-comptes chez DoiT International.">Security and governance</strong><span class="skill-tags"><span class="stag" data-tip-en="IAM in multi-account AWS landing zones: Security Hub, Inspector and IAM Access Analyzer as the starting controls, at DoiT International 2020 to 2025." data-tip-fr="IAM dans les landing zones AWS multi-comptes : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, chez DoiT International de 2020 à 2025.">IAM</span><span class="stag">hardening</span><span class="stag">secrets management</span><span class="stag">encryption</span><span class="stag">CSPM</span><span class="stag">audit</span><span class="stag">incident response</span><span class="stag">disaster recovery</span></span></li>
-<li><strong class="skill-cat" data-tip-en="FinOps and advisory at DoiT International: TCO modelling, cost optimisation, technical workshops and customer enablement." data-tip-fr="FinOps et conseil chez DoiT International : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients.">FinOps and advisory</strong><span class="skill-tags"><span class="stag" data-tip-en="TCO modelling in the FinOps and cost advisory work at DoiT International." data-tip-fr="La modélisation TCO dans le travail FinOps et conseil chez DoiT International.">TCO modelling</span><span class="stag" data-tip-en="Cost optimisation in the FinOps advisory work and in Well-Architected remediation at DoiT International." data-tip-fr="L'optimisation des coûts dans le conseil FinOps et dans la remédiation Well-Architected chez DoiT International.">cost optimisation</span><span class="stag" data-tip-en="10+ AWS Well-Architected Reviews across EMEA at DoiT International, with findings turned into remediation plans." data-tip-fr="10+ revues AWS Well-Architected dans la zone EMEA chez DoiT International, avec des constats transformés en plans de remédiation.">Well-Architected</span><span class="stag" data-tip-en="Migration strategy: sequencing decided before the first workload lands, on moves out of customer datacentres." data-tip-fr="Stratégie de migration : le séquencement décidé avant que la première charge de travail n'arrive, sur des sorties de datacenters clients.">migration strategy</span><span class="stag">POCs</span><span class="stag" data-tip-en="Technical workshops run with Sales at DoiT International." data-tip-fr="Ateliers techniques animés avec les équipes commerciales chez DoiT International.">technical workshops</span><span class="stag">customer enablement</span></span></li>
-<li><strong class="skill-cat" data-tip-en="Networking: VPC/VNet design and routing from the landing zones, after network integration work with Cisco, HP, Aerohive and Meraki." data-tip-fr="Réseau : conception VPC/VNet et routage issus des landing zones, après un travail d'intégration réseau Cisco, HP, Aerohive et Meraki.">Networking</strong><span class="skill-tags"><span class="stag">VPC/VNet design</span><span class="stag">routing</span><span class="stag">firewalls</span><span class="stag">VPN</span><span class="stag">Direct Connect</span><span class="stag">Transit Gateway</span><span class="stag">NAT</span><span class="stag">Route 53</span></span></li>
+<li><strong class="skill-cat" data-tip-en="Security and governance: Security Hub, Inspector and IAM Access Analyzer as the starting controls of multi-account AWS landing zones at DoiT International." data-tip-fr="Sécurité et gouvernance : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ des landing zones AWS multi-comptes chez DoiT International.">Security and governance</strong><span class="skill-tags"><span class="stag">IAM</span><span class="stag">hardening</span><span class="stag">secrets management</span><span class="stag">encryption</span><span class="stag">CSPM</span><span class="stag">audit</span><span class="stag">incident response</span><span class="stag">disaster recovery</span></span></li>
+<li><strong class="skill-cat" data-tip-en="FinOps and advisory at DoiT International: TCO modelling, cost optimisation, technical workshops and customer enablement." data-tip-fr="FinOps et conseil chez DoiT International : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients.">FinOps and advisory</strong><span class="skill-tags"><span class="stag" data-tip-en="TCO modelling in the FinOps and cost advisory work at DoiT International." data-tip-fr="La modélisation TCO dans le travail FinOps et conseil chez DoiT International.">TCO modelling</span><span class="stag" data-tip-en="Cost optimisation in the FinOps advisory work and in Well-Architected remediation at DoiT International." data-tip-fr="L'optimisation des coûts dans le conseil FinOps et dans la remédiation Well-Architected chez DoiT International.">cost optimisation</span><span class="stag">Well-Architected</span><span class="stag" data-tip-en="Migration strategy: sequencing decided before the first workload lands, on moves out of customer datacentres." data-tip-fr="Stratégie de migration : le séquencement décidé avant que la première charge de travail n'arrive, sur des sorties de datacenters clients.">migration strategy</span><span class="stag">POCs</span><span class="stag" data-tip-en="Technical workshops run with Sales at DoiT International." data-tip-fr="Ateliers techniques animés avec les équipes commerciales chez DoiT International.">technical workshops</span><span class="stag">customer enablement</span></span></li>
+<li><strong class="skill-cat" data-tip-en="Networking: VPC/VNet design and routing from the landing zones, after network integration work with Cisco, HP, Aerohive and Meraki." data-tip-fr="Réseau : conception VPC/VNet et routage issus des landing zones, après un travail d'intégration réseau Cisco, HP, Aerohive et Meraki.">Networking</strong><span class="skill-tags"><span class="stag">VPC/VNet design</span><span class="stag">routing</span><span class="stag">firewalls</span><span class="stag">VPN</span><span class="stag">Direct Connect</span><span class="stag" data-tip-en="Transit Gateway: multi-VPC enterprise networking, in the AWS Landing Zone work delivered at Cloudreach and across the DoiT International customer environments, 2020 to 2025." data-tip-fr="Transit Gateway : le réseau multi-VPC d'entreprise, dans le travail de landing zone AWS livré chez Cloudreach et sur les environnements clients de DoiT International, de 2020 à 2025.">Transit Gateway</span><span class="stag">NAT</span><span class="stag">Route 53</span></span></li>
 <li><strong class="skill-cat" data-tip-en="Infrastructure as code: Ansible, Terraform and GitHub Actions on my own platform, and Python CDK, Terraform and Pulumi in the DoiT CI/CD." data-tip-fr="Infrastructure as code : Ansible, Terraform et GitHub Actions sur ma propre plateforme, et Python CDK, Terraform et Pulumi dans la CI/CD chez DoiT.">IaC</strong><span class="skill-tags"><span class="stag" data-tip-en="Terraform for DNS, AWS SES and Proxmox on my own platform, and Terraform-managed autoscaling on the GKE pipeline at Cloudreach." data-tip-fr="Terraform pour le DNS, AWS SES et Proxmox sur ma propre plateforme, et l'autoscaling géré par Terraform sur le pipeline GKE chez Cloudreach.">Terraform</span><span class="stag">CloudFormation</span><span class="stag" data-tip-en="Python CDK in the CI/CD work at DoiT International, with Terraform, Pulumi and GitHub Actions." data-tip-fr="Python CDK dans le travail CI/CD chez DoiT International, avec Terraform, Pulumi et GitHub Actions.">CDK</span><span class="stag" data-tip-en="Ansible manages my k3s cluster as code, with Terraform and GitHub Actions, since May 2025." data-tip-fr="Ansible gère mon cluster k3s comme code, avec Terraform et GitHub Actions, depuis mai 2025.">Ansible</span><span class="stag">Azure ARM</span></span></li>
 <li><strong class="skill-cat" data-tip-en="Kubernetes: the Jenkins CI/CD platform on GKE at Cloudreach, and the multi-node k3s cluster with Helm I have run since May 2025." data-tip-fr="Kubernetes : la plateforme CI/CD Jenkins sur GKE chez Cloudreach, et le cluster k3s multi-noeuds avec Helm que je fais tourner depuis mai 2025.">Containers and Kubernetes</strong><span class="skill-tags"><span class="stag" data-tip-en="Kubernetes on GKE for the CI/CD platform at Cloudreach, and on k3s with Helm on my own cluster since May 2025." data-tip-fr="Kubernetes sur GKE pour la plateforme CI/CD chez Cloudreach, et sur k3s avec Helm sur mon propre cluster depuis mai 2025.">Kubernetes (EKS, GKE)</span><span class="stag" data-tip-en="Docker images built and delivered to Google Cloud Repository from the GKE pipeline at Cloudreach." data-tip-fr="Images Docker construites et livrées vers Google Cloud Repository depuis le pipeline GKE chez Cloudreach.">Docker</span><span class="stag">Helm</span><span class="stag" data-tip-en="A multi-node k3s cluster with Helm, Flux, PostgreSQL and MCP servers, run since May 2025 and monitored with Grafana." data-tip-fr="Un cluster k3s multi-noeuds avec Helm, Flux, PostgreSQL et des serveurs MCP, depuis mai 2025, supervisé avec Grafana.">k3s</span><span class="stag">cluster troubleshooting</span></span></li>
-<li><strong class="skill-cat" data-tip-en="Serverless and eventing: governance automation in Lambda, Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach." data-tip-fr="Serverless et événementiel : automatisation de la gouvernance en Lambda, Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.">Serverless and eventing</strong><span class="skill-tags"><span class="stag" data-tip-en="Lambda: governance automation with Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach." data-tip-fr="Lambda : automatisation de la gouvernance avec Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.">Lambda</span><span class="stag">SNS/SQS</span><span class="stag" data-tip-en="Step Functions: governance automation with Lambda, Systems Manager and Okta on an AWS landing zone at Cloudreach." data-tip-fr="Step Functions : automatisation de la gouvernance avec Lambda, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.">Step Functions</span><span class="stag">EventBridge</span><span class="stag">Cloud Functions</span><span class="stag">event-driven platforms</span></span></li>
-<li><strong class="skill-cat" data-tip-en="Observability: Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025; the other tags are my observability skill list." data-tip-fr="Observabilité : Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025 ; les autres tags sont ma liste de compétences d'observabilité.">Observability</strong><span class="skill-tags"><span class="stag">CloudWatch</span><span class="stag">X-Ray</span><span class="stag">Datadog</span><span class="stag" data-tip-en="Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025." data-tip-fr="Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025.">Grafana</span><span class="stag">alerting</span><span class="stag">on-call</span><span class="stag">RCA</span><span class="stag">runbooks</span></span></li>
-<li><strong class="skill-cat" data-tip-en="CI/CD: the Jenkins platform on GKE at Cloudreach and the pipelines at DoiT, with the tags listed here as my CI/CD skill set." data-tip-fr="CI/CD : la plateforme Jenkins sur GKE chez Cloudreach et les pipelines chez DoiT, avec les tags listés ici comme jeu de compétences CI/CD.">CI/CD</strong><span class="skill-tags"><span class="stag" data-tip-en="GitHub Actions runs the pipeline for my own platform with Ansible and Terraform, and was part of the CI/CD at DoiT." data-tip-fr="GitHub Actions fait tourner le pipeline de ma propre plateforme avec Ansible et Terraform, et faisait partie de la CI/CD chez DoiT.">GitHub Actions</span><span class="stag" data-tip-en="Azure DevOps Engineer Expert certification, February 2020 to February 2027, and the CI/CD work it backs." data-tip-fr="Certification Azure DevOps Engineer Expert, de février 2020 à février 2027, et le travail CI/CD qu'elle adosse.">Azure DevOps</span><span class="stag" data-tip-en="The Jenkins-based CI/CD platform on GKE I designed and delivered at Cloudreach, with SAML authentication for pipeline access." data-tip-fr="La plateforme CI/CD basée sur Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, avec authentification SAML pour l'accès aux pipelines.">Jenkins</span><span class="stag">CodePipeline</span><span class="stag">CodeBuild</span></span></li>
-<li><strong class="skill-cat" data-tip-en="GitOps and AI agents: Flux CD, MCP servers and k3s on the platform I have run since May 2025, with agent orchestration and LLMOps from that work." data-tip-fr="GitOps et agents IA : Flux CD, serveurs MCP et k3s sur la plateforme que je fais tourner depuis mai 2025, avec l'orchestration d'agents et le LLMOps issus de ce travail.">GitOps and AI agents</strong><span class="skill-tags"><span class="stag" data-tip-en="GitOps through Flux on the k3s cluster I have run since May 2025." data-tip-fr="GitOps via Flux sur le cluster k3s que je fais tourner depuis mai 2025.">Flux CD</span><span class="stag" data-tip-en="A multi-node k3s cluster with Helm, Flux, PostgreSQL and MCP servers, run since May 2025 and monitored with Grafana." data-tip-fr="Un cluster k3s multi-noeuds avec Helm, Flux, PostgreSQL et des serveurs MCP, depuis mai 2025, supervisé avec Grafana.">k3s</span><span class="stag" data-tip-en="MCP servers for AI agents on my k3s cluster, and the MCP server shipped with tronic-printer-app." data-tip-fr="Des serveurs MCP pour agents IA sur mon cluster k3s, et le serveur MCP livré avec tronic-printer-app.">MCP servers</span><span class="stag">agent orchestration</span><span class="stag">LLMOps</span><span class="stag">Azure OpenAI</span><span class="stag">RAG</span></span></li>
+<li><strong class="skill-cat" data-tip-en="Serverless and eventing: governance automation in Lambda, Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach." data-tip-fr="Serverless et événementiel : automatisation de la gouvernance en Lambda, Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.">Serverless and eventing</strong><span class="skill-tags"><span class="stag">Lambda</span><span class="stag">SNS/SQS</span><span class="stag" data-tip-en="Step Functions: governance automation with Lambda, Systems Manager and Okta on an AWS landing zone at Cloudreach." data-tip-fr="Step Functions : automatisation de la gouvernance avec Lambda, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.">Step Functions</span><span class="stag">EventBridge</span><span class="stag">Cloud Functions</span><span class="stag">event-driven platforms</span></span></li>
+<li><strong class="skill-cat" data-tip-en="Observability: Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025; the other tags are my observability skill list." data-tip-fr="Observabilité : Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025 ; les autres tags sont ma liste de compétences d'observabilité.">Observability</strong><span class="skill-tags"><span class="stag">CloudWatch</span><span class="stag">X-Ray</span><span class="stag">Datadog</span><span class="stag" data-tip-en="Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025." data-tip-fr="Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025.">Grafana</span><span class="stag">alerting</span><span class="stag">on-call</span><span class="stag" data-tip-en="RCA: root cause analysis on production incidents in the customer environments I worked across at DoiT International, 2020 to 2025." data-tip-fr="RCA : l'analyse de cause racine sur les incidents de production des environnements clients que j'ai suivis chez DoiT International, de 2020 à 2025.">RCA</span><span class="stag">runbooks</span></span></li>
+<li><strong class="skill-cat" data-tip-en="GitOps and CI/CD: Flux CD on the k3s cluster I have run since May 2025, the Jenkins platform on GKE at Cloudreach and the pipelines at DoiT International, with the tags listed here as my GitOps and CI/CD skill set." data-tip-fr="GitOps et CI/CD : Flux CD sur le cluster k3s que je fais tourner depuis mai 2025, la plateforme Jenkins sur GKE chez Cloudreach et les pipelines chez DoiT International, avec les tags listés ici comme jeu de compétences GitOps et CI/CD.">GitOps &amp; CI/CD</strong><span class="skill-tags"><span class="stag" data-tip-en="GitOps through Flux on the k3s cluster I have run since May 2025." data-tip-fr="GitOps via Flux sur le cluster k3s que je fais tourner depuis mai 2025.">Flux CD</span><span class="stag" data-tip-en="GitHub Actions runs the pipeline for my own platform with Ansible and Terraform, and was part of the CI/CD at DoiT." data-tip-fr="GitHub Actions fait tourner le pipeline de ma propre plateforme avec Ansible et Terraform, et faisait partie de la CI/CD chez DoiT.">GitHub Actions</span><span class="stag" data-tip-en="Azure DevOps Engineer Expert certification, February 2020 to February 2027, and the CI/CD work it backs." data-tip-fr="Certification Azure DevOps Engineer Expert, de février 2020 à février 2027, et le travail CI/CD qu'elle adosse.">Azure DevOps</span><span class="stag" data-tip-en="The Jenkins-based CI/CD platform on GKE I designed and delivered at Cloudreach, with SAML authentication for pipeline access." data-tip-fr="La plateforme CI/CD basée sur Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, avec authentification SAML pour l'accès aux pipelines.">Jenkins</span><span class="stag">CodePipeline</span><span class="stag">CodeBuild</span></span></li>
+<li><strong class="skill-cat" data-tip-en="AI and agents: MCP servers, RAG and LLMOps on the platform I have run since May 2025, with Azure OpenAI and Bedrock from the cloud skill set. The profile states agentic systems (MCP, RAG) and AI-assisted development as expertise I already have." data-tip-fr="IA et agents : serveurs MCP, RAG et LLMOps sur la plateforme que je fais tourner depuis mai 2025, avec Azure OpenAI et Bedrock du jeu de compétences cloud. Le profil cite les systèmes agentiques (MCP, RAG) et le développement assisté par IA comme une expertise déjà acquise.">AI &amp; Agents</strong><span class="skill-tags"><span class="stag" data-tip-en="MCP servers for AI agents on my k3s cluster, and the MCP server shipped with tronic-printer-app." data-tip-fr="Des serveurs MCP pour agents IA sur mon cluster k3s, et le serveur MCP livré avec tronic-printer-app.">MCP servers</span><span class="stag">agent harnesses</span><span class="stag">LLMOps</span><span class="stag">RAG</span><span class="stag">AI governance &amp; cost</span><span class="stag">Azure OpenAI</span><span class="stag">Bedrock</span></span></li>
 <li><strong class="skill-cat" data-tip-en="Scripting and operations: Python, Bash, PowerShell, Rust, Linux, Windows and Active Directory, between the platform work and the customer environments." data-tip-fr="Scripting et opérations : Python, Bash, PowerShell, Rust, Linux, Windows et Active Directory, entre la plateforme et les environnements clients.">Scripting and operations</strong><span class="skill-tags"><span class="stag" data-tip-en="Python in the CDK CI/CD at DoiT International, and in bc250-gateway, memedl and ha-carel-pcoweb." data-tip-fr="Python dans la CI/CD en CDK chez DoiT International, et dans bc250-gateway, memedl et ha-carel-pcoweb.">Python</span><span class="stag">Bash</span><span class="stag">PowerShell</span><span class="stag">Rust</span><span class="stag">Linux</span><span class="stag">Windows</span><span class="stag" data-tip-en="Active Directory and Windows Server on AWS Workspaces, on the landing zone delivered at Cloudreach." data-tip-fr="Active Directory et Windows Server sur AWS Workspaces, sur la landing zone livrée chez Cloudreach.">Active Directory</span></span></li>
 </ul>
 </section>
@@ -644,7 +682,7 @@ handshake_agent=machine-signal
 </div>
 <div class="retro-box retro-fit retro-fit-out">
 <p class="retro-fit-head">Not a fit</p>
-<p>Relocation outside France, people management as the entire job from day one, marketing, CDP or MarTech architecture.</p>
+<p>Relocation outside France and outside remote-EU work. People management as the entire job from day one. Roles requiring a language I do not speak: I speak French and English only. Marketing, CDP or MarTech architecture: no production experience.</p>
 </div>
 </div>
 <div class="retro-cols">
@@ -653,7 +691,7 @@ handshake_agent=machine-signal
 <p class="retro-note">Please include, in the first message:</p>
 <ol>
 <li>The role, the scope, and whether it is direct or through an agency.</li>
-<li>Remote policy and location. I decline relocation outside France.</li>
+<li>Remote policy and location: Rennes, Paris, or fully remote in the EU.</li>
 <li>The salary range. I do not discuss a move without it.</li>
 <li>The name of the end client, if there is one.</li>
 </ol>
@@ -682,7 +720,7 @@ handshake_agent=machine-signal
 </section>
 </section>
 </div>
-        <footer class="page">Last updated 2026-11-28 &#183; commit b0d9091 &#183; <a href="https://github.com/atostivint/agent-profile">atostivint/agent-profile</a> &#183; <a href="stats.html">Propriétés du système / System Properties</a></footer>
+        <footer class="page">Last updated 2026-11-28 &#183; commit b0d9091 &#183; <a href="https://github.com/atostivint/agent-profile">atostivint/agent-profile</a> &#183; <a href="stats.html" data-en="System Properties" data-fr="Propriétés du système">System Properties</a></footer>
 </div>
        </div>
       </div>
@@ -691,7 +729,7 @@ handshake_agent=machine-signal
 <div class="retro-page">
 <header class="retro-header">
 <div class="retro-id">
-<img class="retro-photo" src="img/profile.jpg" width="52" height="52" alt="Alexandre Tostivint" />
+<img class="retro-photo" src="img/profile.jpg" width="88" height="88" alt="Alexandre Tostivint" />
 <div class="retro-id-text">
 <h1 id="alexandre-tostivint-fr">Alexandre Tostivint</h1>
 <p class="retro-sub">Architecte cloud senior (AWS, Azure, GCP) - Rennes / Paris / Télétravail UE</p>
@@ -699,28 +737,35 @@ handshake_agent=machine-signal
 </div>
 <div class="retro-header-actions">
 <button type="button" class="retro-btn-primary" data-tab="contact">Me contacter</button>
-<button type="button" class="retro-btn-secondary" data-open-projects aria-haspopup="dialog" aria-controls="proj-win">Projets (Explorer)</button>
+<button type="button" class="retro-btn-secondary" data-open-projects aria-haspopup="dialog" aria-controls="proj-win">Projets</button>
 </div>
 </header>
 <nav class="retro-nav" role="tablist" aria-label="Sections">
 <button type="button" class="retro-tab retro-tab-active" id="tab-accueil-fr" role="tab" aria-selected="true" aria-controls="view-accueil-fr" data-tab="accueil" data-status-en="Ready - Home" data-status-fr="Prêt - Accueil">Accueil</button>
 <button type="button" class="retro-tab" id="tab-parcours-fr" role="tab" aria-selected="false" aria-controls="view-parcours-fr" data-tab="parcours" data-status-en="Ready - Work and career" data-status-fr="Prêt - Réalisations et parcours" tabindex="-1">Réalisations et parcours</button>
 <button type="button" class="retro-tab" id="tab-competences-fr" role="tab" aria-selected="false" aria-controls="view-competences-fr" data-tab="competences" data-status-en="Ready - Skills" data-status-fr="Prêt - Compétences" tabindex="-1">Compétences</button>
-<button type="button" class="retro-tab" id="tab-contact-fr" role="tab" aria-selected="false" aria-controls="view-contact-fr" data-tab="contact" data-status-en="Ready - Working together" data-status-fr="Prêt - Travailler ensemble" tabindex="-1">Travailler ensemble</button>
+<button type="button" class="retro-tab" id="tab-contact-fr" role="tab" aria-selected="false" aria-controls="view-contact-fr" data-tab="contact" data-status-en="Ready - Work together?" data-status-fr="Prêt - Travaillons ensemble ?" tabindex="-1">Travaillons ensemble ?</button>
 </nav>
 <div class="retro-scroll">
 <section class="retro-view" id="view-accueil-fr" role="tabpanel" aria-labelledby="tab-accueil-fr" data-tab-view="accueil">
+<!-- AT-V2-COHESION-1 (revue C N10, BLUF) : les trois chiffres ouvrent l'onglet,
+     avant le chapeau. Chaque chiffre a son propre element (.retro-kpi) pour
+     prendre l'accent, la graisse 800 et les chiffres tabulaires a 24px, la
+     legende restant sous lui, sur deux lignes au plus. -->
+<ul class="retro-box retro-facts">
+<li class="retro-fact"><strong class="retro-kpi">300+</strong>
+<span class="retro-kpi-cap">environnements clients chez DoiT International, 2020-2025</span></li>
+<li class="retro-fact"><strong class="retro-kpi">10+</strong>
+<span class="retro-kpi-cap">revues Well-Architected en EMEA</span></li>
+<li class="retro-fact"><strong class="retro-kpi">6</strong>
+<span class="retro-kpi-cap">certifications à jour, AWS et Azure</span></li>
+</ul>
 <div class="retro-intro" id="about-me-fr">
 <div class="retro-intro-copy">
 <p class="retro-lede">Mon objectif est d'aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction.</p>
 <p>Plus de 10 ans dans l'IT, dont 8+ ans dans le cloud : AWS d'abord, Azure et GCP là où ils apportent quelque chose. Avant le cloud, j'intégrais des réseaux (Cisco, HP, Aerohive, Meraki) et je lis toujours des captures de paquets. Ouvert aux postes d'<strong>architecte senior</strong> et de <strong>tech lead</strong>, et aux <strong>missions de conseil</strong>.</p>
 </div>
 </div>
-<ul class="retro-box retro-facts">
-<li class="retro-fact"><strong>300+ environnements clients</strong><br /><span>conseillés chez DoiT International, de 2020 à 2025</span></li>
-<li class="retro-fact"><strong>10+ Well-Architected</strong><br /><span>revues et remédiations en EMEA</span></li>
-<li class="retro-fact"><strong>6 certifications à jour</strong><br /><span>AWS Pro/Assoc et Azure Expert/Security</span></li>
-</ul>
 
 <h2 class="retro-section-title" id="missions-fr">Ce sur quoi j'interviens</h2>
 <table class="retro-table">
@@ -745,6 +790,15 @@ handshake_agent=machine-signal
 <th scope="row">Kubernetes, GitOps et plateformes d'agents</th>
 <td>k3s, Flux CD et serveurs MCP sur la plateforme personnelle décrite dans l'onglet suivant, et, avant elle, le travail Kubernetes et CI/CD livré à des clients chez Cloudreach.</td>
 </tr>
+<!-- AT-V2-COHESION-1 : la moitié IA du même travail, séparée de la moitié
+     plateforme de la ligne ci-dessus pour que les deux ne fassent pas une
+     seule ligne vague. Chaque élément vient de la ligne de compétences du
+     profil : systèmes agentiques (MCP, RAG), développement assisté par IA,
+     LLMOps, Azure OpenAI et Bedrock. -->
+<tr>
+<th scope="row">Plateformes IA et agents</th>
+<td>Sélection et intégration de modèles, orchestration d'agents (agent harnesses) sur serveurs MCP, RAG et mémoire, sécurité et gouvernance de l'IA, et LLMOps avec le versant coûts de l'exploitation des modèles. C'est le travail sur les systèmes agentiques et le développement assisté par IA du profil, sur la plateforme personnelle et avec Azure OpenAI et Bedrock.</td>
+</tr>
 </tbody>
 </table>
 <p class="retro-quick">
@@ -763,17 +817,14 @@ handshake_agent=machine-signal
 <h3 id="case-lab-fr">Plateforme k3s auto-hébergée et outillage IA</h3>
 <span class="retro-meta">Indépendant - mai 2025 à aujourd'hui</span>
 </div>
-<p>Cluster k3s multi-nœuds avec Helm, GitOps via Flux, PostgreSQL et des serveurs MCP pour agents IA, supervisé avec Grafana et Grafana Alloy, géré comme code avec Ansible, Terraform (DNS, AWS SES, Proxmox) et GitHub Actions. Il héberge la messagerie et d'autres services personnels, neuf projets open source en sortent, et il adosse ma préparation du CKA, certifications Azure DevOps et Security renouvelées.</p>
-<p class="retro-case-actions">
-<button type="button" class="retro-btn-secondary" data-open-projects aria-haspopup="dialog" aria-controls="proj-win">Ouvrir la fenêtre Projets</button>
-</p>
+<p>Cluster k3s multi-nœuds avec Helm, GitOps via Flux, PostgreSQL et des serveurs MCP pour agents IA, supervisé avec Grafana et Grafana Alloy, géré comme code avec Ansible, Terraform (DNS, AWS SES, Proxmox) et GitHub Actions. Il héberge la messagerie et d'autres services personnels, dix-huit projets open source en sortent, et il adosse ma préparation du CKA, certifications Azure DevOps et Security renouvelées.</p>
 </article>
 <article class="retro-box retro-case" aria-labelledby="case-doit-fr">
 <div class="retro-case-head">
 <h3 id="case-doit-fr">Plateforme de revente, gouvernance et migrations AWS</h3>
 <span class="retro-meta">DoiT International - nov. 2020 à mai 2025</span>
 </div>
-<p>Intégration de 2 000+ comptes clients, dont 70+ clients pilotés avec les équipes commerciales et Produit, en Python CDK, Terraform, Pulumi et GitHub Actions. Plus de 10 AWS Well-Architected Reviews en EMEA, expert référent AWS MAP pour la France et l'EMEA, et des migrations de datacenters vers AWS séquencées avant l'arrivée de la première charge.</p>
+<p>Intégration de 2 000+ comptes clients, dont 70+ clients pilotés avec les équipes commerciales et Produit, en Python CDK, Terraform, Pulumi et GitHub Actions. Plus de 10 AWS Well-Architected Reviews en EMEA, expert référent AWS MAP pour la France et l'EMEA, et des migrations de datacenters vers AWS.</p>
 </article>
 <article class="retro-box retro-case" aria-labelledby="case-cloudreach-fr">
 <div class="retro-case-head">
@@ -786,36 +837,60 @@ handshake_agent=machine-signal
 <h2 class="retro-section-title" id="certifications-fr">Certifications actives (6)</h2>
 <p class="retro-note">Les six sont à jour. Vérifiez-les auprès de l'émetteur.</p>
 <ul class="retro-cert-grid">
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="aws">
 <img class="retro-cert-logo" src="img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/21Y63B62CN4EQ2WE">AWS Certified Solutions Architect - Professional</a><span class="retro-cert-date">mars 2022 - févr. 2028</span></div>
 </li>
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="aws">
 <img class="retro-cert-logo" src="img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/0QCVWRNLFM141Z5D">AWS Certified DevOps Engineer - Professional</a><span class="retro-cert-date">mai 2022 - mars 2028</span></div>
 </li>
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="aws">
 <img class="retro-cert-logo" src="img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/C1KCZ8T2KBRQ1H97">AWS Certified Developer - Associate</a><span class="retro-cert-date">janv. 2025 - mars 2028</span></div>
 </li>
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="aws">
 <img class="retro-cert-logo" src="img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/9f99ed898f704784b63ffdaff54bc3ab">AWS Certified AI - Practitioner</a><span class="retro-cert-date">sept. 2024 - sept. 2027</span></div>
 </li>
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="azure">
 <img class="retro-cert-logo" src="img/azure_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://learn.microsoft.com/fr-fr/users/atostivint/credentials/aa018fbfbd69c281">Microsoft Certified: Azure DevOps Engineer Expert</a><span class="retro-cert-date">févr. 2020 - févr. 2027</span></div>
 </li>
-<li class="retro-box retro-cert">
+<li class="retro-box retro-cert" data-vendor="azure">
 <img class="retro-cert-logo" src="img/azure_logo.png" alt="" aria-hidden="true" width="44" height="26" />
 <div><a href="https://learn.microsoft.com/api/credentials/share/fr-fr/atostivint/AE1E15066B027E25?sharingId=AA1D7245678CBBD5">Microsoft Certified: Azure Security Engineer Associate</a><span class="retro-cert-date">mars 2020 - mars 2027</span></div>
 </li>
 </ul>
 <h2 class="retro-section-title" id="career-fr">Parcours et formation</h2>
-<p class="retro-career">2014-2017 : ingénieur intégration (apprenti), Exaprobe-Econocom, Rennes. Diplôme d'ingénieur <strong>ENSSAT</strong> (2014-2017). DUT réseaux et télécommunications, IUT Saint-Malo (2012-2014).</p>
+<!-- AT-V2-COHESION-1 (EARS 6) : la phrase de parcours devient deux colonnes,
+     Parcours et Formation, chacune une liste de lignes datées avec l'intitulé
+     du poste ou du diplôme, puis l'organisation. Les dates, les intitulés et
+     les organisations sont ceux que le profil énonce, y compris les deux
+     intitulés qu'il détaille : "Cloud Architect, then Senior Cloud Architect
+     (from 2022)" et "Cloud Systems Developer". Des éléments div, pas des
+     sections : la feuille garde ses sept sections nommées. -->
+<div class="retro-cols retro-cv">
+<div class="retro-box retro-col">
+<h3 class="retro-cv-head">Parcours</h3>
+<ul class="retro-cv-list">
+<li class="retro-cv-row"><span class="retro-cv-years">2025 - aujourd'hui</span><span class="retro-cv-role">Pause carrière : plateforme, k3s, Flux CD, agents IA</span><span class="retro-cv-org">Indépendant</span></li>
+<li class="retro-cv-row"><span class="retro-cv-years">nov. 2020 - mai 2025</span><span class="retro-cv-role">Cloud Architect, puis Senior Cloud Architect (à partir de 2022)</span><span class="retro-cv-org">DoiT International, France (télétravail)</span></li>
+<li class="retro-cv-row"><span class="retro-cv-years">oct. 2017 - nov. 2020</span><span class="retro-cv-role">Cloud Systems Developer</span><span class="retro-cv-org">Cloudreach, Paris (hybride)</span></li>
+<li class="retro-cv-row"><span class="retro-cv-years">2014 - 2017</span><span class="retro-cv-role">Ingénieur intégration (apprenti)</span><span class="retro-cv-org">Exaprobe-Econocom, Rennes</span></li>
+</ul>
+</div>
+<div class="retro-box retro-col">
+<h3 class="retro-cv-head">Formation</h3>
+<ul class="retro-cv-list">
+<li class="retro-cv-row"><span class="retro-cv-years">2014 - 2017</span><span class="retro-cv-role">Diplôme d'ingénieur (apprentissage), informatique multimédia et réseau</span><span class="retro-cv-org">École nationale supérieure des sciences appliquées et de technologie (ENSSAT)</span></li>
+<li class="retro-cv-row"><span class="retro-cv-years">2012 - 2014</span><span class="retro-cv-role">DUT réseaux et télécommunications</span><span class="retro-cv-org">Institut universitaire de technologie de Saint-Malo</span></li>
+</ul>
+</div>
+</div>
 </section>
 <section class="retro-view hidden" id="view-competences-fr" role="tabpanel" aria-labelledby="tab-competences-fr" data-tab-view="competences" hidden>
-<h2 class="retro-section-title" id="skills-fr">Compétences</h2>
+<h2 class="retro-section-title retro-sr-only" id="skills-fr">Compétences</h2>
 <div class="skills-finder retro-box">
 <label class="skills-finder-lbl" for="skill-q-fr" data-en="What do you need?" data-fr="De quoi avez-vous besoin ?">De quoi avez-vous besoin ?</label>
 <input class="skills-q" id="skill-q-fr" type="search" autocomplete="off" spellcheck="false" aria-describedby="skills-hint-fr" data-en="e.g. IAM, Terraform, FinOps, k3s" data-fr="ex : IAM, Terraform, FinOps, k3s" />
@@ -827,15 +902,15 @@ handshake_agent=machine-signal
 <li><strong class="skill-cat" data-tip-en="Azure is my second cloud, working knowledge rather than daily practice: AWS stays the primary one." data-tip-fr="Azure est mon second cloud, une connaissance de travail plutôt qu'une pratique quotidienne : AWS reste le cloud principal.">Azure</strong><span class="skill-tags"><span class="stag">Entra ID</span><span class="stag">App Service</span><span class="stag">Cosmos DB</span><span class="stag">Static Web Apps</span><span class="stag">Azure SQL</span><span class="stag">Key Vault</span><span class="stag">Azure AI</span></span></li>
 <li><strong class="skill-cat" data-tip-en="GCP, from Cloud IAM to GKE: the Jenkins CI/CD platform on GKE I designed and delivered at Cloudreach, October 2017 to November 2020." data-tip-fr="GCP, de Cloud IAM à GKE : la plateforme CI/CD Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, d'octobre 2017 à novembre 2020.">GCP</strong><span class="skill-tags"><span class="stag">Cloud IAM</span><span class="stag">Compute Engine</span><span class="stag">Cloud Storage</span><span class="stag">Cloud SQL</span><span class="stag">Cloud Run</span><span class="stag" data-tip-en="GKE hosted the Jenkins CI/CD platform I designed and delivered at Cloudreach, 2017 to 2020." data-tip-fr="GKE a hébergé la plateforme CI/CD Jenkins que j'ai conçue et livrée chez Cloudreach, de 2017 à 2020.">GKE</span><span class="stag">Cloud Functions</span></span></li>
 <li><strong class="skill-cat" data-tip-en="Architecture: multi-cloud, landing zones, datalakes and Well-Architected reviews, with TCO and migration strategy under FinOps and advisory." data-tip-fr="Architecture : multi-cloud, landing zones, datalakes et revues Well-Architected, avec le TCO et la stratégie de migration côté FinOps et conseil.">Architecture</strong><span class="skill-tags"><span class="stag">multi-cloud</span><span class="stag" data-tip-en="Multi-account AWS landing zones at DoiT International, 2020 to 2025, and inside a 4-person team for a multinational client at Cloudreach." data-tip-fr="Landing zones AWS multi-comptes chez DoiT International, de 2020 à 2025, et au sein d'une équipe de 4 personnes pour un client multinational chez Cloudreach.">landing zones</span><span class="stag">datalakes</span><span class="stag">scalabilité</span><span class="stag">haute disponibilité</span><span class="stag">reprise après sinistre</span><span class="stag" data-tip-en="FinOps: TCO modelling, cost optimisation, technical workshops and customer enablement at DoiT International." data-tip-fr="FinOps : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients chez DoiT International.">FinOps</span><span class="stag" data-tip-en="10+ AWS Well-Architected Reviews across EMEA at DoiT International, with findings turned into remediation plans." data-tip-fr="10+ revues AWS Well-Architected dans la zone EMEA chez DoiT International, avec des constats transformés en plans de remédiation.">Well-Architected</span></span></li>
-<li><strong class="skill-cat" data-tip-en="Security and governance: Security Hub, Inspector and IAM Access Analyzer as the starting controls of multi-account AWS landing zones at DoiT International." data-tip-fr="Sécurité et gouvernance : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ des landing zones AWS multi-comptes chez DoiT International.">Sécurité et gouvernance</strong><span class="skill-tags"><span class="stag" data-tip-en="IAM in multi-account AWS landing zones: Security Hub, Inspector and IAM Access Analyzer as the starting controls, at DoiT International 2020 to 2025." data-tip-fr="IAM dans les landing zones AWS multi-comptes : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, chez DoiT International de 2020 à 2025.">IAM</span><span class="stag">durcissement</span><span class="stag">gestion des secrets</span><span class="stag">chiffrement</span><span class="stag">CSPM</span><span class="stag">audit</span><span class="stag">réponse à incident</span><span class="stag">reprise après sinistre</span></span></li>
-<li><strong class="skill-cat" data-tip-en="FinOps and advisory at DoiT International: TCO modelling, cost optimisation, technical workshops and customer enablement." data-tip-fr="FinOps et conseil chez DoiT International : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients.">FinOps et conseil</strong><span class="skill-tags"><span class="stag" data-tip-en="TCO modelling in the FinOps and cost advisory work at DoiT International." data-tip-fr="La modélisation TCO dans le travail FinOps et conseil chez DoiT International.">modélisation TCO</span><span class="stag" data-tip-en="Cost optimisation in the FinOps advisory work and in Well-Architected remediation at DoiT International." data-tip-fr="L'optimisation des coûts dans le conseil FinOps et dans la remédiation Well-Architected chez DoiT International.">optimisation des coûts</span><span class="stag" data-tip-en="10+ AWS Well-Architected Reviews across EMEA at DoiT International, with findings turned into remediation plans." data-tip-fr="10+ revues AWS Well-Architected dans la zone EMEA chez DoiT International, avec des constats transformés en plans de remédiation.">Well-Architected</span><span class="stag" data-tip-en="Migration strategy: sequencing decided before the first workload lands, on moves out of customer datacentres." data-tip-fr="Stratégie de migration : le séquencement décidé avant que la première charge de travail n'arrive, sur des sorties de datacenters clients.">stratégie de migration</span><span class="stag">POC</span><span class="stag" data-tip-en="Technical workshops run with Sales at DoiT International." data-tip-fr="Ateliers techniques animés avec les équipes commerciales chez DoiT International.">ateliers techniques</span><span class="stag">accompagnement des clients</span></span></li>
-<li><strong class="skill-cat" data-tip-en="Networking: VPC/VNet design and routing from the landing zones, after network integration work with Cisco, HP, Aerohive and Meraki." data-tip-fr="Réseau : conception VPC/VNet et routage issus des landing zones, après un travail d'intégration réseau Cisco, HP, Aerohive et Meraki.">Réseau</strong><span class="skill-tags"><span class="stag">conception VPC/VNet</span><span class="stag">routage</span><span class="stag">pare-feu</span><span class="stag">VPN</span><span class="stag">Direct Connect</span><span class="stag">Transit Gateway</span><span class="stag">NAT</span><span class="stag">Route 53</span></span></li>
+<li><strong class="skill-cat" data-tip-en="Security and governance: Security Hub, Inspector and IAM Access Analyzer as the starting controls of multi-account AWS landing zones at DoiT International." data-tip-fr="Sécurité et gouvernance : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ des landing zones AWS multi-comptes chez DoiT International.">Sécurité et gouvernance</strong><span class="skill-tags"><span class="stag">IAM</span><span class="stag">durcissement</span><span class="stag">gestion des secrets</span><span class="stag">chiffrement</span><span class="stag">CSPM</span><span class="stag">audit</span><span class="stag">réponse à incident</span><span class="stag">reprise après sinistre</span></span></li>
+<li><strong class="skill-cat" data-tip-en="FinOps and advisory at DoiT International: TCO modelling, cost optimisation, technical workshops and customer enablement." data-tip-fr="FinOps et conseil chez DoiT International : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients.">FinOps et conseil</strong><span class="skill-tags"><span class="stag" data-tip-en="TCO modelling in the FinOps and cost advisory work at DoiT International." data-tip-fr="La modélisation TCO dans le travail FinOps et conseil chez DoiT International.">modélisation TCO</span><span class="stag" data-tip-en="Cost optimisation in the FinOps advisory work and in Well-Architected remediation at DoiT International." data-tip-fr="L'optimisation des coûts dans le conseil FinOps et dans la remédiation Well-Architected chez DoiT International.">optimisation des coûts</span><span class="stag">Well-Architected</span><span class="stag" data-tip-en="Migration strategy: sequencing decided before the first workload lands, on moves out of customer datacentres." data-tip-fr="Stratégie de migration : le séquencement décidé avant que la première charge de travail n'arrive, sur des sorties de datacenters clients.">stratégie de migration</span><span class="stag">POC</span><span class="stag" data-tip-en="Technical workshops run with Sales at DoiT International." data-tip-fr="Ateliers techniques animés avec les équipes commerciales chez DoiT International.">ateliers techniques</span><span class="stag">accompagnement des clients</span></span></li>
+<li><strong class="skill-cat" data-tip-en="Networking: VPC/VNet design and routing from the landing zones, after network integration work with Cisco, HP, Aerohive and Meraki." data-tip-fr="Réseau : conception VPC/VNet et routage issus des landing zones, après un travail d'intégration réseau Cisco, HP, Aerohive et Meraki.">Réseau</strong><span class="skill-tags"><span class="stag">conception VPC/VNet</span><span class="stag">routage</span><span class="stag">pare-feu</span><span class="stag">VPN</span><span class="stag">Direct Connect</span><span class="stag" data-tip-en="Transit Gateway: multi-VPC enterprise networking, in the AWS Landing Zone work delivered at Cloudreach and across the DoiT International customer environments, 2020 to 2025." data-tip-fr="Transit Gateway : le réseau multi-VPC d'entreprise, dans le travail de landing zone AWS livré chez Cloudreach et sur les environnements clients de DoiT International, de 2020 à 2025.">Transit Gateway</span><span class="stag">NAT</span><span class="stag">Route 53</span></span></li>
 <li><strong class="skill-cat" data-tip-en="Infrastructure as code: Ansible, Terraform and GitHub Actions on my own platform, and Python CDK, Terraform and Pulumi in the DoiT CI/CD." data-tip-fr="Infrastructure as code : Ansible, Terraform et GitHub Actions sur ma propre plateforme, et Python CDK, Terraform et Pulumi dans la CI/CD chez DoiT.">IaC</strong><span class="skill-tags"><span class="stag" data-tip-en="Terraform for DNS, AWS SES and Proxmox on my own platform, and Terraform-managed autoscaling on the GKE pipeline at Cloudreach." data-tip-fr="Terraform pour le DNS, AWS SES et Proxmox sur ma propre plateforme, et l'autoscaling géré par Terraform sur le pipeline GKE chez Cloudreach.">Terraform</span><span class="stag">CloudFormation</span><span class="stag" data-tip-en="Python CDK in the CI/CD work at DoiT International, with Terraform, Pulumi and GitHub Actions." data-tip-fr="Python CDK dans le travail CI/CD chez DoiT International, avec Terraform, Pulumi et GitHub Actions.">CDK</span><span class="stag" data-tip-en="Ansible manages my k3s cluster as code, with Terraform and GitHub Actions, since May 2025." data-tip-fr="Ansible gère mon cluster k3s comme code, avec Terraform et GitHub Actions, depuis mai 2025.">Ansible</span><span class="stag">Azure ARM</span></span></li>
 <li><strong class="skill-cat" data-tip-en="Kubernetes: the Jenkins CI/CD platform on GKE at Cloudreach, and the multi-node k3s cluster with Helm I have run since May 2025." data-tip-fr="Kubernetes : la plateforme CI/CD Jenkins sur GKE chez Cloudreach, et le cluster k3s multi-noeuds avec Helm que je fais tourner depuis mai 2025.">Conteneurs et Kubernetes</strong><span class="skill-tags"><span class="stag" data-tip-en="Kubernetes on GKE for the CI/CD platform at Cloudreach, and on k3s with Helm on my own cluster since May 2025." data-tip-fr="Kubernetes sur GKE pour la plateforme CI/CD chez Cloudreach, et sur k3s avec Helm sur mon propre cluster depuis mai 2025.">Kubernetes (EKS, GKE)</span><span class="stag" data-tip-en="Docker images built and delivered to Google Cloud Repository from the GKE pipeline at Cloudreach." data-tip-fr="Images Docker construites et livrées vers Google Cloud Repository depuis le pipeline GKE chez Cloudreach.">Docker</span><span class="stag">Helm</span><span class="stag" data-tip-en="A multi-node k3s cluster with Helm, Flux, PostgreSQL and MCP servers, run since May 2025 and monitored with Grafana." data-tip-fr="Un cluster k3s multi-noeuds avec Helm, Flux, PostgreSQL et des serveurs MCP, depuis mai 2025, supervisé avec Grafana.">k3s</span><span class="stag">dépannage de clusters</span></span></li>
-<li><strong class="skill-cat" data-tip-en="Serverless and eventing: governance automation in Lambda, Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach." data-tip-fr="Serverless et événementiel : automatisation de la gouvernance en Lambda, Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.">Serverless et événementiel</strong><span class="skill-tags"><span class="stag" data-tip-en="Lambda: governance automation with Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach." data-tip-fr="Lambda : automatisation de la gouvernance avec Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.">Lambda</span><span class="stag">SNS/SQS</span><span class="stag" data-tip-en="Step Functions: governance automation with Lambda, Systems Manager and Okta on an AWS landing zone at Cloudreach." data-tip-fr="Step Functions : automatisation de la gouvernance avec Lambda, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.">Step Functions</span><span class="stag">EventBridge</span><span class="stag">Cloud Functions</span><span class="stag">plateformes événementielles</span></span></li>
-<li><strong class="skill-cat" data-tip-en="Observability: Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025; the other tags are my observability skill list." data-tip-fr="Observabilité : Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025 ; les autres tags sont ma liste de compétences d'observabilité.">Observabilité</strong><span class="skill-tags"><span class="stag">CloudWatch</span><span class="stag">X-Ray</span><span class="stag">Datadog</span><span class="stag" data-tip-en="Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025." data-tip-fr="Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025.">Grafana</span><span class="stag">alerting</span><span class="stag">astreinte</span><span class="stag">RCA</span><span class="stag">runbooks</span></span></li>
-<li><strong class="skill-cat" data-tip-en="CI/CD: the Jenkins platform on GKE at Cloudreach and the pipelines at DoiT, with the tags listed here as my CI/CD skill set." data-tip-fr="CI/CD : la plateforme Jenkins sur GKE chez Cloudreach et les pipelines chez DoiT, avec les tags listés ici comme jeu de compétences CI/CD.">CI/CD</strong><span class="skill-tags"><span class="stag" data-tip-en="GitHub Actions runs the pipeline for my own platform with Ansible and Terraform, and was part of the CI/CD at DoiT." data-tip-fr="GitHub Actions fait tourner le pipeline de ma propre plateforme avec Ansible et Terraform, et faisait partie de la CI/CD chez DoiT.">GitHub Actions</span><span class="stag" data-tip-en="Azure DevOps Engineer Expert certification, February 2020 to February 2027, and the CI/CD work it backs." data-tip-fr="Certification Azure DevOps Engineer Expert, de février 2020 à février 2027, et le travail CI/CD qu'elle adosse.">Azure DevOps</span><span class="stag" data-tip-en="The Jenkins-based CI/CD platform on GKE I designed and delivered at Cloudreach, with SAML authentication for pipeline access." data-tip-fr="La plateforme CI/CD basée sur Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, avec authentification SAML pour l'accès aux pipelines.">Jenkins</span><span class="stag">CodePipeline</span><span class="stag">CodeBuild</span></span></li>
-<li><strong class="skill-cat" data-tip-en="GitOps and AI agents: Flux CD, MCP servers and k3s on the platform I have run since May 2025, with agent orchestration and LLMOps from that work." data-tip-fr="GitOps et agents IA : Flux CD, serveurs MCP et k3s sur la plateforme que je fais tourner depuis mai 2025, avec l'orchestration d'agents et le LLMOps issus de ce travail.">GitOps et agents IA</strong><span class="skill-tags"><span class="stag" data-tip-en="GitOps through Flux on the k3s cluster I have run since May 2025." data-tip-fr="GitOps via Flux sur le cluster k3s que je fais tourner depuis mai 2025.">Flux CD</span><span class="stag" data-tip-en="A multi-node k3s cluster with Helm, Flux, PostgreSQL and MCP servers, run since May 2025 and monitored with Grafana." data-tip-fr="Un cluster k3s multi-noeuds avec Helm, Flux, PostgreSQL et des serveurs MCP, depuis mai 2025, supervisé avec Grafana.">k3s</span><span class="stag" data-tip-en="MCP servers for AI agents on my k3s cluster, and the MCP server shipped with tronic-printer-app." data-tip-fr="Des serveurs MCP pour agents IA sur mon cluster k3s, et le serveur MCP livré avec tronic-printer-app.">serveurs MCP</span><span class="stag">orchestration d'agents</span><span class="stag">LLMOps</span><span class="stag">Azure OpenAI</span><span class="stag">RAG</span></span></li>
+<li><strong class="skill-cat" data-tip-en="Serverless and eventing: governance automation in Lambda, Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach." data-tip-fr="Serverless et événementiel : automatisation de la gouvernance en Lambda, Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.">Serverless et événementiel</strong><span class="skill-tags"><span class="stag">Lambda</span><span class="stag">SNS/SQS</span><span class="stag" data-tip-en="Step Functions: governance automation with Lambda, Systems Manager and Okta on an AWS landing zone at Cloudreach." data-tip-fr="Step Functions : automatisation de la gouvernance avec Lambda, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.">Step Functions</span><span class="stag">EventBridge</span><span class="stag">Cloud Functions</span><span class="stag">plateformes événementielles</span></span></li>
+<li><strong class="skill-cat" data-tip-en="Observability: Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025; the other tags are my observability skill list." data-tip-fr="Observabilité : Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025 ; les autres tags sont ma liste de compétences d'observabilité.">Observabilité</strong><span class="skill-tags"><span class="stag">CloudWatch</span><span class="stag">X-Ray</span><span class="stag">Datadog</span><span class="stag" data-tip-en="Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025." data-tip-fr="Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025.">Grafana</span><span class="stag">alerting</span><span class="stag">astreinte</span><span class="stag" data-tip-en="RCA: root cause analysis on production incidents in the customer environments I worked across at DoiT International, 2020 to 2025." data-tip-fr="RCA : l'analyse de cause racine sur les incidents de production des environnements clients que j'ai suivis chez DoiT International, de 2020 à 2025.">RCA</span><span class="stag">runbooks</span></span></li>
+<li><strong class="skill-cat" data-tip-en="GitOps and CI/CD: Flux CD on the k3s cluster I have run since May 2025, the Jenkins platform on GKE at Cloudreach and the pipelines at DoiT International, with the tags listed here as my GitOps and CI/CD skill set." data-tip-fr="GitOps et CI/CD : Flux CD sur le cluster k3s que je fais tourner depuis mai 2025, la plateforme Jenkins sur GKE chez Cloudreach et les pipelines chez DoiT International, avec les tags listés ici comme jeu de compétences GitOps et CI/CD.">GitOps &amp; CI/CD</strong><span class="skill-tags"><span class="stag" data-tip-en="GitOps through Flux on the k3s cluster I have run since May 2025." data-tip-fr="GitOps via Flux sur le cluster k3s que je fais tourner depuis mai 2025.">Flux CD</span><span class="stag" data-tip-en="GitHub Actions runs the pipeline for my own platform with Ansible and Terraform, and was part of the CI/CD at DoiT." data-tip-fr="GitHub Actions fait tourner le pipeline de ma propre plateforme avec Ansible et Terraform, et faisait partie de la CI/CD chez DoiT.">GitHub Actions</span><span class="stag" data-tip-en="Azure DevOps Engineer Expert certification, February 2020 to February 2027, and the CI/CD work it backs." data-tip-fr="Certification Azure DevOps Engineer Expert, de février 2020 à février 2027, et le travail CI/CD qu'elle adosse.">Azure DevOps</span><span class="stag" data-tip-en="The Jenkins-based CI/CD platform on GKE I designed and delivered at Cloudreach, with SAML authentication for pipeline access." data-tip-fr="La plateforme CI/CD basée sur Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, avec authentification SAML pour l'accès aux pipelines.">Jenkins</span><span class="stag">CodePipeline</span><span class="stag">CodeBuild</span></span></li>
+<li><strong class="skill-cat" data-tip-en="AI and agents: MCP servers, RAG and LLMOps on the platform I have run since May 2025, with Azure OpenAI and Bedrock from the cloud skill set. The profile states agentic systems (MCP, RAG) and AI-assisted development as expertise I already have." data-tip-fr="IA et agents : serveurs MCP, RAG et LLMOps sur la plateforme que je fais tourner depuis mai 2025, avec Azure OpenAI et Bedrock du jeu de compétences cloud. Le profil cite les systèmes agentiques (MCP, RAG) et le développement assisté par IA comme une expertise déjà acquise.">IA &amp; Agents</strong><span class="skill-tags"><span class="stag" data-tip-en="MCP servers for AI agents on my k3s cluster, and the MCP server shipped with tronic-printer-app." data-tip-fr="Des serveurs MCP pour agents IA sur mon cluster k3s, et le serveur MCP livré avec tronic-printer-app.">serveurs MCP</span><span class="stag">harnais d'agents</span><span class="stag">LLMOps</span><span class="stag">RAG</span><span class="stag">gouvernance et coûts de l'IA</span><span class="stag">Azure OpenAI</span><span class="stag">Bedrock</span></span></li>
 <li><strong class="skill-cat" data-tip-en="Scripting and operations: Python, Bash, PowerShell, Rust, Linux, Windows and Active Directory, between the platform work and the customer environments." data-tip-fr="Scripting et opérations : Python, Bash, PowerShell, Rust, Linux, Windows et Active Directory, entre la plateforme et les environnements clients.">Scripting et opérations</strong><span class="skill-tags"><span class="stag" data-tip-en="Python in the CDK CI/CD at DoiT International, and in bc250-gateway, memedl and ha-carel-pcoweb." data-tip-fr="Python dans la CI/CD en CDK chez DoiT International, et dans bc250-gateway, memedl et ha-carel-pcoweb.">Python</span><span class="stag">Bash</span><span class="stag">PowerShell</span><span class="stag">Rust</span><span class="stag">Linux</span><span class="stag">Windows</span><span class="stag" data-tip-en="Active Directory and Windows Server on AWS Workspaces, on the landing zone delivered at Cloudreach." data-tip-fr="Active Directory et Windows Server sur AWS Workspaces, sur la landing zone livrée chez Cloudreach.">Active Directory</span></span></li>
 </ul>
 </section>
@@ -852,7 +927,7 @@ handshake_agent=machine-signal
 </div>
 <div class="retro-box retro-fit retro-fit-out">
 <p class="retro-fit-head">Hors scope</p>
-<p>Une relocalisation hors de France, le management de personnes comme unique métier dès le premier jour, l'architecture marketing, CDP ou MarTech.</p>
+<p>Une relocalisation hors de France et hors télétravail dans l'UE. Le management de personnes comme unique métier dès le premier jour. Les postes exigeant une langue que je ne parle pas : je parle français et anglais uniquement. L'architecture marketing, CDP ou MarTech : aucune expérience en production.</p>
 </div>
 </div>
 <div class="retro-cols">
@@ -861,7 +936,7 @@ handshake_agent=machine-signal
 <p class="retro-note">Merci d'indiquer, dans le premier message :</p>
 <ol>
 <li>Le poste, le périmètre, et s'il est direct ou via un cabinet.</li>
-<li>La politique de télétravail et la localisation. Je décline toute relocalisation hors de France.</li>
+<li>La politique de télétravail et la localisation : Rennes, Paris, ou télétravail complet dans l'UE.</li>
 <li>La fourchette de salaire. Je ne discute pas d'un changement sans elle.</li>
 <li>Le nom du client final, s'il y en a un.</li>
 </ol>
@@ -890,7 +965,7 @@ handshake_agent=machine-signal
 </section>
 </section>
 </div>
-         <footer class="page">Dernière mise à jour 2026-11-28 &#183; commit b0d9091 &#183; <a href="https://github.com/atostivint/agent-profile">atostivint/agent-profile</a> &#183; <a href="stats.html">Propriétés du système / System Properties</a></footer>
+         <footer class="page">Dernière mise à jour 2026-11-28 &#183; commit b0d9091 &#183; <a href="https://github.com/atostivint/agent-profile">atostivint/agent-profile</a> &#183; <a href="stats.html" data-en="System Properties" data-fr="Propriétés du système">Propriétés du système</a></footer>
 </div>
       </div>
       </div>
@@ -900,7 +975,7 @@ handshake_agent=machine-signal
            grip in the bottom-right corner (visual: the window is not
            resizable). -->
       <div class="xp-statusbar" id="xp-statusbar">
-        <span class="sb-cell sb-info">index.html</span>
+        <span class="sb-cell sb-info" role="status">index.html</span>
         <span class="sb-cell sb-pos" data-sb-pos>0 %</span>
         <span class="sb-grip" aria-hidden="true"></span>
       </div>
@@ -1029,8 +1104,8 @@ handshake_agent=machine-signal
          A 1px divider on the left of the list pane separates the two panes. -->
     <div class="proj-detail" id="proj-detail" role="region" aria-labelledby="proj-detail-title" hidden>
       <div class="proj-head" id="proj-detail-head">
-        <img class="proj-head-ico" id="proj-detail-ico" src="img/projects/hermes-adaptive-effort.svg" alt="" width="16" height="16" />
-        <span class="proj-title" id="proj-detail-title"><span id="proj-detail-name">Hermes Adaptive Effort</span></span>
+        <img class="proj-head-ico" id="proj-detail-ico" src="" alt="" width="16" height="16" />
+        <span class="proj-title" id="proj-detail-title"><span id="proj-detail-name"></span></span>
       </div>
       <div class="proj-detail-body" id="proj-detail-body">
       <!-- AT-PROJ-18: the preview pane has no card of its own any more. Each
@@ -1048,8 +1123,8 @@ handshake_agent=machine-signal
        js/projects-explorer.js keeps writing it), the object count, the agent
        inventory link and, in the XP themes, the scroll cell and resize grip. -->
   <div class="proj-status" id="proj-status">
-    <span class="proj-st-cell sb-info"><span id="proj-detail-status-name">atostivint/hermes-adaptive-effort</span></span>
-    <span class="proj-st-cell"><span class="konq-obj-ico" aria-hidden="true"><img src="img/kde3/cr16-filesys-folder.png" alt="" width="16" height="16" /></span><span id="proj-status-count" data-en="18 objects" data-fr="18 objets">18 objets</span></span>
+    <span class="proj-st-cell sb-info"><span id="proj-detail-status-name"></span></span>
+    <span class="proj-st-cell"><span class="konq-obj-ico" aria-hidden="true"><img src="img/kde3/cr16-filesys-folder.png" alt="" width="16" height="16" /></span><span id="proj-status-count" data-en="" data-fr=""></span></span>
     <span class="proj-st-cell"><span data-en="Inventory for agents" data-fr="Inventaire pour les agents">Inventaire pour les agents</span>&nbsp;<a href="/projects.md">/projects.md</a></span>
     <span class="proj-st-cell"><a href="projects.html">projects.html</a></span>
     <!-- AT-STATUSBAR-1: scroll position of the project list and the XP resize

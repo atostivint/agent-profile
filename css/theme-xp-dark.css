@@ -423,6 +423,12 @@
     --rp-dim: #b4b4bd;
     --rp-line: #4a4a52;
     --rp-accent: #8ab4f8;
+    /* AT-V2-COHESION-1: the issuer edge of a certification card on the dark
+       sheet. The two amber and blue of the light themes do not clear 3:1 on
+       #26262b, so the dark pair is the lighter step of the same two hues:
+       #f59e0b is 7.01:1 on the card, #60a5fa 5.92:1. */
+    --rp-cert-aws: #f59e0b;
+    --rp-cert-azure: #60a5fa;
     --rp-radius: 2px;
     --rp-header-bg: linear-gradient(180deg, #2c2c30 0%, #26262b 100%);
     --rp-header-line: #7a7a86;

@@ -350,6 +350,13 @@
     --rp-dim: #4e6152;
     --rp-line: #cbb98f;
     --rp-accent: #9a1c22;
+    /* AT-V2-COHESION-1: the issuer edge of a certification card, 3px on the
+       left (.retro-cert[data-vendor] in css/portfolio.css). A state marking,
+       so 3:1 against the card face is the bar: #d97706 on #f7efdd is 2.78:1,
+       which the darker #b45309 lifts to 4.39:1; #0078d4 on the same cream is
+       3.96:1. */
+    --rp-cert-aws: #b45309;
+    --rp-cert-azure: #0078d4;
     --rp-radius: 4px;
     --rp-header-bg: linear-gradient(180deg, #fdf8ee 0%, #f3e7cd 100%);
     --rp-header-line: #12482a;

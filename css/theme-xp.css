@@ -73,6 +73,12 @@
     --rp-dim: #465770;
     --rp-line: #b8c7dc;
     --rp-accent: #0a246a;
+    /* AT-V2-COHESION-1: the issuer edge of a certification card, 3px on the
+       left (.retro-cert[data-vendor] in css/portfolio.css). It is a state
+       mark, not text, so 3:1 is what it has to clear against the card:
+       #d97706 on #f8fafd is 3.05:1, #0078d4 on the same face is 4.33:1. */
+    --rp-cert-aws: #d97706;
+    --rp-cert-azure: #0078d4;
     --rp-radius: 0px;
     --rp-header-bg: linear-gradient(180deg, #eef3fa 0%, #dce6f4 100%);
     --rp-header-line: #2b579a;

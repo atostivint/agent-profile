@@ -351,15 +351,22 @@ donc elle prend la couleur du texte du bouton dans chaque theme.
 
 - Fichiers : dix-huit icones de 64x64 affichees en 32x32 (quinze SVG et trois PNG)
   et sept images header en WebP, sous `img/projects/` et `img/projects/headers/`.
-- Source exacte : sept images header et deux icones viennent des depots
-  `atostivint/*` eux-memes, telechargees a l'URL `raw.githubusercontent.com`
-  indiquee dans `img/projects/MANIFEST.md` (HTTP 200 verifie les 2026-12-06 et
-  2026-12-07). Les quinze autres icones sont dessinees pour la page, comme les huit
-  SVG deja servis avant AT-PROJ-5, sauf `img/projects/hermes-whoami.png`, servi tel
-  quel depuis AT-PROJ-3 et non modifie : les depots correspondants ne publient
-  aucune image, ou seulement des bitmaps d'appareil de 8x8 et 11x11.
-- SHA-256 : les vingt-deux fichiers servis sont listes avec leur SHA-256, et les
-  originaux avec le leur, dans `img/projects/MANIFEST.md`.
+- Source exacte : sept images header et trois icones viennent des depots
+  `atostivint/*` eux-memes, a l'URL `raw.githubusercontent.com` indiquee dans
+  `img/projects/MANIFEST.md` pour les sept headers et les deux icones ramenees a
+  64x64 (HTTP 200 verifie les 2026-12-06 et 2026-12-07), et `docs/icon.png` de
+  `atostivint/hermes-whoami` pour la troisieme, servie telle quelle depuis AT-PROJ-3.
+  Les quinze autres icones sont dessinees pour la page, comme les huit SVG deja
+  servis avant AT-PROJ-5 : les depots correspondants ne publient aucune image, ou
+  seulement des bitmaps d'appareil de 8x8 et 11x11.
+- SHA-256 : les vingt-cinq fichiers servis sont listes avec le SHA-256 de leur blob
+  git, et les originaux avec le leur, dans `img/projects/MANIFEST.md`. Ce depot etant
+  en `core.autocrlf=true`, les SHA des fichiers texte sont ceux du blob en LF et non
+  ceux de la copie CRLF de l'arbre de travail.
+- En attente : `hermes-plugin-lanes` et `opencode-a2a` doivent publier leur
+  `assets/icon.png` (voie A, commits locaux `1aa9e5e` et `a718a5c`, push bloque par
+  l'approbation de la session). Leur icone reste dessinee jusque-la ; le detail et les
+  SHA-256 a retrouver sont dans `img/projects/MANIFEST.md`.
 - Role : icone de chaque entree de la liste et image header du volet droit, dans la
   fenetre Projets de index.html (`#proj-win`) et dans projects.html.
 - Verification : `projects_cards` de tests/suite-projects.js verifie src, HTTP 200 et

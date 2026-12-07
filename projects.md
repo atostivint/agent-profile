@@ -1,6 +1,6 @@
 # Open-source projects
 
-Inventory of the eighteen open-source projects listed in [index.md](/index.md). This file is the source of truth for agents: it is served as is, like index.md, and the human rendering is [projects.html](/projects.html). The two are resynchronised by hand, with no build step and no generated JSON.
+Inventory of the eighteen open-source projects of this profile. This file is the source of truth for agents: it is served as is, like index.md, and the human rendering is [projects.html](/projects.html). The two are resynchronised by hand, with no build step and no generated JSON.
 
 The first nine rows are the projects [index.md](/index.md) lists. Every name, description, GitHub link and Marketplace link there is preserved from index.md. A Marketplace link appears only where index.md has one, which is the four Hermes projects with a marketplace listing. index.md describes Hermes Hindsight Plus as not release-ready, with no marketplace listing.
 
@@ -18,7 +18,7 @@ The last nine rows were added on 2026-12-07, after Alexandre approved them throu
 | Hermes Hindsight Plus | experimental, injects Hindsight mental models into the first turn. Not release-ready, no marketplace listing. | Python | MIT | https://github.com/atostivint/hermes-hindsight-plus |  | Experimental, not release-ready (not archived) | Hermes Agent, Hindsight | 2026-11-28 |
 | tronic-printer-app | a Windows app that prints text, images, QR codes and receipts on the Lidl Tronic / Silvercrest pocket printer over Bluetooth LE (Rust, Rune, MCP server included). | Rust | MIT | https://github.com/atostivint/tronic-printer-app |  | Not archived (to confirm) | Standalone Windows app (MCP server included) | 2026-11-28 |
 | opencode-new-session | an OpenCode V2 server plugin that exposes one Code Mode tool, session.new, and creates a session with the title, directory, agent and model the caller chooses (JavaScript). | JavaScript | MIT | https://github.com/atostivint/opencode-new-session |  | Not archived (to confirm) | OpenCode V2 (server plugin) | 2026-12-04 |
-| bc250-ansible | an Ansible role and playbook that turn an AMD BC-250 on Bazzite into a tuned local inference node for LLMs, vision, OCR, embeddings and audio (Python, Ansible). | Python | MIT | https://github.com/atostivint/bc250-ansible |  | Not archived (to confirm) | Standalone (AMD BC-250 inference node, pairs with bc250-gateway) | 2026-12-07 |
+| bc250-ansible | an Ansible role and playbook that turn an AMD BC-250 on Bazzite into a tuned local inference node for LLMs, vision, OCR, embeddings and audio (Python, Shell, Jinja). | Python | MIT | https://github.com/atostivint/bc250-ansible |  | Not archived (to confirm) | Standalone (AMD BC-250 inference node, pairs with bc250-gateway) | 2026-12-07 |
 | Hermes Model Presets | a Hermes Agent plugin for model presets with precepts, per-conversation or per-project activation and reasoned refusals (Python). | Python | MIT | https://github.com/atostivint/hermes-model-presets |  | Not archived (to confirm) | Hermes Agent (plugin, Desktop pane and slash command) | 2026-12-05 |
 | opencode-model-presets | an OpenCode V2 plugin for model presets per conversation or per project, with precepts and reasoned refusals (JavaScript). | JavaScript | MIT | https://github.com/atostivint/opencode-model-presets |  | Not archived (to confirm) | OpenCode V2 (plugin) | 2026-12-05 |
 | Hermes Plugin Lanes | a Hermes Kanban plugin that claims the cards assigned to outside agents, hands them to an external harness and closes them with the agent's own summary (Python). | Python | MIT | https://github.com/atostivint/hermes-plugin-lanes |  | Not archived (to confirm) | Hermes Agent (Kanban dispatcher, external lanes) | 2026-11-07 |
@@ -29,7 +29,9 @@ The last nine rows were added on 2026-12-07, after Alexandre approved them throu
 
 ## Inventory notes
 
-- Language, License and Last update (UTC `pushed_at` date) come from the live GitHub API (`user:atostivint`). The first nine rows were checked on 2026-12-05, the nine rows added by AT-PROJ-5 on 2026-12-07.
+- Language, License and Last update come from the live GitHub API (`user:atostivint`). The first nine rows were checked on 2026-12-05, the nine rows added by AT-PROJ-5 on 2026-12-07.
+- The Language column is the primary language GitHub reports for the repository; the fuller breakdown, from the same API, is in [data/projects.json](/data/projects.json). For `bc250-ansible` that breakdown is Python, Shell and Jinja, so the row says Python and no longer Ansible.
+- Last update is the UTC date of `pushed_at`, the last push, not of `updated_at`, which also moves on a star or a metadata edit. `offpeak` is the case in point: pushed on 2026-11-29, last metadata change on 2026-11-05.
 - Related app comes from [index.md](/index.md) for the first nine rows, and from each repository README and description for the nine newer ones.
 - Maintained reports GitHub archive status (`not archived`). None of the eighteen repositories is archived. Long-term maintenance intent is confirmed by Alexandre.
 - Icons live in `img/projects/`, header images in `img/projects/headers/`. Sources, dimensions and SHA-256 are in [img/projects/MANIFEST.md](/img/projects/MANIFEST.md).

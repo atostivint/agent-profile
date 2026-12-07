@@ -1,28 +1,50 @@
 # MANIFEST - images de la fenetre Projets (depots atostivint/*, AT-PROJ-3 et AT-PROJ-5)
 
 Le volet droit de la fenetre Projets affiche, en haut, l'image header que le depot
-GitHub publie lui-meme. Chaque image ci-dessous est un fichier reel du depot
-`atostivint/<projet>`, telecharge a l'URL indiquee, puis redimensionne a 640 px de
-large au plus et reencode en WebP qualite 82 (aucune retouche de contenu, aucun
-pixel invente). Les onze autres depots ne publient pas d'image header : le volet
-droit y affiche la grande icone du projet.
+GitHub publie lui-meme, et la liste affiche l'icone de chaque projet en 32x32. Ce
+dossier sert vingt-cinq fichiers : dix-huit icones et sept images header.
 
-## Images header (sept depots)
+Toutes les valeurs SHA-256 de ce fichier sont mesurees sur le blob git versionne,
+c'est-a-dire sur les octets tels que GitHub les sert, et non sur la copie de
+l'arbre de travail (voir la note LF/CRLF en fin de fichier).
 
-| Projet | Fichier servi | Dimensions | Octets | SHA-256 du fichier servi |
-| ------ | ------------- | ---------- | ------ | ------------------------ |
-| hermes-adaptive-effort | `img/projects/headers/hermes-adaptive-effort.webp` | 640x320 | 10410 | `35f451d470641bc1dc5610a24a9799547efb57cc7bcb89bea627c2c11d7e5adc` |
-| hermes-vitals-light | `img/projects/headers/hermes-vitals-light.webp` | 640x360 | 4896 | `ecd8c42043acbba6e0bafaf2b7c758dfcc8a46ff88a7b99809bd498fae2930f1` |
-| hermes-whoami | `img/projects/headers/hermes-whoami.webp` | 640x360 | 3800 | `1af6dc830f7cc61ce1811d074a43dc68ab75307b70b18719fd97d290cf038559` |
-| hermes-compute-priority | `img/projects/headers/hermes-compute-priority.webp` | 640x320 | 17498 | `56fac5d331e72c5b5f5ba40373ca7e908ddc356121cd3325aa6aadcc10883877` |
-| tronic-printer-app | `img/projects/headers/tronic-printer-app.webp` | 640x510 | 23178 | `83d54adc31d9417ef7a4c503b3d212129f56b70fdde5eac7cd41f37b27de5699` |
-| offpeak | `img/projects/headers/offpeak.webp` | 640x320 | 7272 | `ea558dc4ae8da3680856af8e55ef675577e0788ddf47e0d7cb44d69e958125c5` |
-| busybar-apps-dev | `img/projects/headers/busybar-apps-dev.webp` | 640x168 | 8414 | `46ef06d78182d6fbfb426325a23b748d1477794f0787fc05181c506d43dd362d` |
+## Les vingt-cinq fichiers servis
 
-## Sources exactes (originaux des depots)
+| Fichier servi | Type | Dimensions | Octets du blob | SHA-256 du blob |
+| ------------- | ---- | ---------- | -------------- | --------------- |
+| `img/projects/bc250-ansible.svg` | icone | 64x64 | 637 | `719e655bbe866165fe8f9a7c42041a6c0eb85fd15555982a4efa15f3dfb48fef` |
+| `img/projects/bc250-gateway.svg` | icone | 64x64 | 1323 | `e91b29e3b5fb32e5fcbbab242240fe6fd48b22ad37c1170f83aa66ce78989bde` |
+| `img/projects/busybar-apps-dev.png` | icone | 64x64 | 4729 | `60f5a793d5f99f5f23a9b92c43e3f0908e3576a284c2cfffa375249c8f6bdb0d` |
+| `img/projects/busybar-halloween-clock.svg` | icone | 64x64 | 980 | `f86a428a11f085e24bbdc256ffda1c340a7785323cf82e78895f0a92a141a9d2` |
+| `img/projects/ha-carel-pcoweb.svg` | icone | 64x64 | 796 | `c4dd32db113d6a7618c00d861acfc7e3a1fe853576af7133b4fccc36ea1d79bf` |
+| `img/projects/hermes-adaptive-effort.svg` | icone | 64x64 | 729 | `b676e4db9f861dfb7472e70a05969a1992e290bea0cadf27a70c2a3ac5bd4b63` |
+| `img/projects/hermes-compute-priority.svg` | icone | 64x64 | 784 | `f4fcf778692b3a6303f214846cdb9d4779b629e5c56e3477562b236d8f4aa97c` |
+| `img/projects/hermes-hindsight-plus.svg` | icone | 64x64 | 670 | `f71afe5794239a7cf45329a81cbf0542b1717b4594d091b2c1ad6d5e9636653f` |
+| `img/projects/hermes-model-presets.svg` | icone | 64x64 | 713 | `589e01bfbbc61e8412c01a983dc15ecfe08dd6b4115d4dd68e8273fb3bee1cb2` |
+| `img/projects/hermes-plugin-lanes.svg` | icone | 64x64 | 700 | `5643445f5e82c6c70ead2edc086fa5c693085d7f40e774b49081abc31477831a` |
+| `img/projects/hermes-vitals-light.svg` | icone | 64x64 | 1098 | `327f47665727620a1447405410dc1af8d4670b4c262bb2069668807b711c88b6` |
+| `img/projects/hermes-whoami.png` | icone | 512x512 | 6921 | `9397e88fcf6db19d18a260003faf20f55359cf98e6bca7b4a77b1a5bdf8d360e` |
+| `img/projects/memedl.svg` | icone | 64x64 | 1244 | `43f1499be1999db157de04a548b9e39734323e0d8c0141e00a5114edebafc25c` |
+| `img/projects/offpeak.png` | icone | 64x64 | 2303 | `aaa9e1632b12680f47c7ff66d77f4faa6ab3a4e1410a5652f75245336cc072c0` |
+| `img/projects/opencode-a2a.svg` | icone | 64x64 | 610 | `1f0f75c19fcb9d3fd47f24965a624049a5ec097774c3818b0be3b9b50481cd4d` |
+| `img/projects/opencode-model-presets.svg` | icone | 64x64 | 600 | `e872577722818ab7b6ecab8cab6e507ea971c51f0c17e425a8e5c66d62c86c07` |
+| `img/projects/opencode-new-session.svg` | icone | 64x64 | 675 | `34fafa16988750a060f39b466a37cfe8b9aba5be8ecaa08fa81581055e4adf02` |
+| `img/projects/tronic-printer-app.svg` | icone | 64x64 | 1360 | `6f636f6c251647c1f495113c1386c6f76c0c61d9bf6d8269b5f2ad1d3d1e7e62` |
+| `img/projects/headers/busybar-apps-dev.webp` | header | 640x168 | 8414 | `46ef06d78182d6fbfb426325a23b748d1477794f0787fc05181c506d43dd362d` |
+| `img/projects/headers/hermes-adaptive-effort.webp` | header | 640x320 | 10410 | `35f451d470641bc1dc5610a24a9799547efb57cc7bcb89bea627c2c11d7e5adc` |
+| `img/projects/headers/hermes-compute-priority.webp` | header | 640x320 | 17498 | `56fac5d331e72c5b5f5ba40373ca7e908ddc356121cd3325aa6aadcc10883877` |
+| `img/projects/headers/hermes-vitals-light.webp` | header | 640x360 | 4896 | `ecd8c42043acbba6e0bafaf2b7c758dfcc8a46ff88a7b99809bd498fae2930f1` |
+| `img/projects/headers/hermes-whoami.webp` | header | 640x360 | 3800 | `1af6dc830f7cc61ce1811d074a43dc68ab75307b70b18719fd97d290cf038559` |
+| `img/projects/headers/offpeak.webp` | header | 640x320 | 7272 | `ea558dc4ae8da3680856af8e55ef675577e0788ddf47e0d7cb44d69e958125c5` |
+| `img/projects/headers/tronic-printer-app.webp` | header | 640x510 | 23178 | `83d54adc31d9417ef7a4c503b3d212129f56b70fdde5eac7cd41f37b27de5699` |
 
-Les cinq premieres lignes ont ete telechargees le 2026-12-06 (AT-PROJ-3), les deux
-dernieres le 2026-12-07 (AT-PROJ-5). Toutes repondent en HTTP 200.
+## Images header (sept depots), sources exactes
+
+Chaque image est un fichier reel du depot `atostivint/<projet>`, telecharge a l'URL
+indiquee, puis redimensionne a 640 px de large au plus et reencode en WebP qualite
+82 (aucune retouche de contenu, aucun pixel invente). Les cinq premieres lignes ont
+ete telechargees le 2026-12-06 (AT-PROJ-3), les deux dernieres le 2026-12-07
+(AT-PROJ-5) ; toutes ont repondu en HTTP 200 ce jour-la.
 
 | Projet | Chemin dans le depot | URL source (HTTP 200) | Original | Dimensions | SHA-256 de l'original |
 | ------ | -------------------- | --------------------- | -------- | ---------- | --------------------- |
@@ -34,32 +56,35 @@ dernieres le 2026-12-07 (AT-PROJ-5). Toutes repondent en HTTP 200.
 | offpeak | `docs/banner.png` | `https://raw.githubusercontent.com/atostivint/offpeak/main/docs/banner.png` | PNG 31042 o | 1200x600 | `711245844d4358053408a4ddacd7bcfdd0b8cf3b2320a41f6a322924bf59f19e` |
 | busybar-apps-dev | `docs/banner.png` | `https://raw.githubusercontent.com/atostivint/busybar-apps-dev/master/docs/banner.png` | PNG 183450 o | 1600x420 | `2957505d7961104b7249ea83d6c35fc04bafb5d86b075c5ad5315835ada0baaa` |
 
-## Icones des projets (vingt-deux fichiers servis)
+Les onze autres depots ne publient aucune image header : le volet droit y affiche la
+grande icone du projet.
 
-Chaque entree de la fenetre Projets affiche l'icone du projet, en 32x32 depuis un
-fichier de 64x64. Deux des neuf projets ajoutes par AT-PROJ-5 publient leur propre
-icone : elle est telechargee, recadree au centre quand elle n'est pas carree, puis
-ramenee a 64x64 (aucun pixel invente). Les sept autres ne publient aucune image
-utilisable a cette taille, leur icone est donc dessinee pour cette page.
+## Icones (dix-huit), origine
 
-| Projet | Fichier servi | Dimensions | Octets | SHA-256 du fichier servi | Origine |
-| ------ | ------------- | ---------- | ------ | ------------------------ | ------- |
-| offpeak | `img/projects/offpeak.png` | 64x64 | 2303 | `aaa9e1632b12680f47c7ff66d77f4faa6ab3a4e1410a5652f75245336cc072c0` | icone du depot, reduite |
-| busybar-apps-dev | `img/projects/busybar-apps-dev.png` | 64x64 | 4729 | `60f5a793d5f99f5f23a9b92c43e3f0908e3576a284c2cfffa375249c8f6bdb0d` | icone du depot, reduite |
-| opencode-new-session | `img/projects/opencode-new-session.svg` | 64x64 | 683 | `957e058b76b1422044c8fea13ccf0afed95c4bad7d5e7dfeeb46f0f0e5eebd47` | dessinee |
-| bc250-ansible | `img/projects/bc250-ansible.svg` | 64x64 | 650 | `d41ee0099da42331ca5887d0b3c1eeed962373f3c6f69525adf4448909119ea0` | dessinee |
-| hermes-model-presets | `img/projects/hermes-model-presets.svg` | 64x64 | 723 | `16198235ee0bae7fa155c970829723bc80ffb3c00d2fbf37ab5c4a10d685e654` | dessinee |
-| opencode-model-presets | `img/projects/opencode-model-presets.svg` | 64x64 | 611 | `e717f9239f3906dc032280139639e17ff4b5ab7b2dc1ab341f35120e6253b61d` | dessinee |
-| hermes-plugin-lanes | `img/projects/hermes-plugin-lanes.svg` | 64x64 | 715 | `80b02ea763f8841c0da3747822a559b57fdcf9bf97f1f626bad872c54e7d3521` | dessinee |
-| opencode-a2a | `img/projects/opencode-a2a.svg` | 64x64 | 621 | `729a8f6cc9f71397ee4009137deda447f6c674dba5d44fe45e776266a0bcb362` | dessinee |
-| busybar-halloween-clock | `img/projects/busybar-halloween-clock.svg` | 64x64 | 993 | `ffd1789e3cf136e06f4302757fbbea08ffd0c07b468ce1b79537d7342b9ed3ba` | dessinee |
+Deux icones sont un fichier du depot, ramene a 64x64 ; une troisieme vient d'un
+fichier du depot servi tel quel depuis AT-PROJ-3 ; les quinze autres sont dessinees
+pour la page, aucun depot ne publiant d'image exploitable a cette taille.
 
-Sources des deux icones telechargees, HTTP 200 verifie le 2026-12-07 :
-
-| Projet | Chemin dans le depot | URL source (HTTP 200) | Original | Dimensions | SHA-256 de l'original |
-| ------ | -------------------- | --------------------- | -------- | ---------- | --------------------- |
-| offpeak | `docs/icon.png` | `https://raw.githubusercontent.com/atostivint/offpeak/main/docs/icon.png` | PNG 7077 o | 512x512 | `bbc6c3dc92d2bb238a70a6fbebcc57c2714c7e9d9b7dc25b0f7a61ca8748aa0a` |
-| busybar-apps-dev | `docs/icons/icon-96.png` | `https://raw.githubusercontent.com/atostivint/busybar-apps-dev/master/docs/icons/icon-96.png` | PNG 8146 o | 96x96 | `b650c6f32a6ad7cc18e04c91338c8b3ee28694bf624e82f86c5d369b0a90374d` |
+| Projet | Fichier servi | Origine | URL source | Original | SHA-256 de l'original |
+| ------ | ------------- | ------- | ---------- | -------- | --------------------- |
+| offpeak | `img/projects/offpeak.png` | fichier du depot, recadre au centre et ramene a 64x64 | `https://raw.githubusercontent.com/atostivint/offpeak/main/docs/icon.png` | PNG 7077 o, 512x512 | `bbc6c3dc92d2bb238a70a6fbebcc57c2714c7e9d9b7dc25b0f7a61ca8748aa0a` |
+| busybar-apps-dev | `img/projects/busybar-apps-dev.png` | fichier du depot, ramene a 64x64 | `https://raw.githubusercontent.com/atostivint/busybar-apps-dev/master/docs/icons/icon-96.png` | PNG 8146 o, 96x96 | `b650c6f32a6ad7cc18e04c91338c8b3ee28694bf624e82f86c5d369b0a90374d` |
+| whoami | `img/projects/hermes-whoami.png` | fichier du depot, servi tel quel depuis AT-PROJ-3, inchange | `docs/icon.png` du depot `atostivint/hermes-whoami` | PNG 6921 o, 512x512 | `9397e88fcf6db19d18a260003faf20f55359cf98e6bca7b4a77b1a5bdf8d360e` |
+| bc250-gateway | `img/projects/bc250-gateway.svg` | dessinee | aucune | SVG 64x64 |  |
+| ha-carel-pcoweb | `img/projects/ha-carel-pcoweb.svg` | dessinee | aucune | SVG 64x64 |  |
+| hermes-adaptive-effort | `img/projects/hermes-adaptive-effort.svg` | dessinee | aucune | SVG 64x64 |  |
+| hermes-vitals-light | `img/projects/hermes-vitals-light.svg` | dessinee | aucune | SVG 64x64 |  |
+| hermes-compute-priority | `img/projects/hermes-compute-priority.svg` | dessinee | aucune | SVG 64x64 |  |
+| hermes-hindsight-plus | `img/projects/hermes-hindsight-plus.svg` | dessinee | aucune | SVG 64x64 |  |
+| tronic-printer-app | `img/projects/tronic-printer-app.svg` | dessinee | aucune | SVG 64x64 |  |
+| memedl | `img/projects/memedl.svg` | dessinee | aucune | SVG 64x64 |  |
+| opencode-new-session | `img/projects/opencode-new-session.svg` | dessinee | aucune | SVG 64x64 |  |
+| bc250-ansible | `img/projects/bc250-ansible.svg` | dessinee | aucune | SVG 64x64 |  |
+| hermes-model-presets | `img/projects/hermes-model-presets.svg` | dessinee | aucune | SVG 64x64 |  |
+| opencode-model-presets | `img/projects/opencode-model-presets.svg` | dessinee | aucune | SVG 64x64 |  |
+| hermes-plugin-lanes | `img/projects/hermes-plugin-lanes.svg` | dessinee, en attendant la publication de `assets/icon.png` (voir plus bas) | aucune | SVG 64x64 |  |
+| opencode-a2a | `img/projects/opencode-a2a.svg` | dessinee, en attendant la publication de `assets/icon.png` (voir plus bas) | aucune | SVG 64x64 |  |
+| busybar-halloween-clock | `img/projects/busybar-halloween-clock.svg` | dessinee | aucune | SVG 64x64 |  |
 
 ## Pourquoi ces sept images header
 
@@ -69,33 +94,69 @@ Sources des deux icones telechargees, HTTP 200 verifie le 2026-12-07 :
 - `hermes-adaptive-effort` publie la carte 2:1 de sa fiche marketplace dans
   `assets/illustrations/plugin-card-2x1@2x.png`.
 - `offpeak` ouvre son README sur `docs/banner.png` et publie aussi `docs/icon.png`.
-- `busybar-apps-dev` publie un bandeau `docs/banner.png` (1600x420) et un jeu
-  d'icones `docs/icons/icon-16.png` a `icon-512.png` ; la version 96 px sert d'icone.
+- `busybar-apps-dev` publie un bandeau `docs/banner.png` et un jeu d'icones
+  `docs/icons/icon-16.png` a `icon-512.png` ; la version 96 px sert d'icone.
 - `hermes-vitals-light` et `tronic-printer-app` n'ont pas de bandeau : leur README
   s'ouvre sur leur visuel de demonstration, `assets/mockups/vitals-light.png` et
   `docs/img/app-receipt.png`, qui servent donc d'image header.
 
-## Pourquoi sept icones dessinees
+## Pourquoi quinze icones dessinees
 
-Ces sept depots ne publient aucune image au format exploitable :
+Ces depots ne publient aucune image au format exploitable :
 
 - `opencode-new-session`, `bc250-ansible`, `hermes-model-presets`,
   `opencode-model-presets`, `hermes-plugin-lanes` et `opencode-a2a` ne publient ni
-  icone ni image : l'arbre Git du depot ne contient que du README et du code, et
-  leur eventuelle icone locale (`assets/icon.png`) n'est pas suivie par Git, donc
-  pas servie par GitHub.
+  icone ni image : l'arbre Git du depot ne contient que du README et du code.
 - `busybar-halloween-clock` publie deux bitmaps d'ecran de l'appareil,
   `src/appmeta/icon_front_8x8.png` (8x8) et `src/appmeta/icon_back_11x11.png`
-  (11x11). Affiches en 32x32, ils ne montrent rien : l'icone de la fenetre est donc
-  dessinee, comme les huit SVG deja servis pour les neuf premiers projets.
+  (11x11). Affiches en 32x32, ils ne montrent rien.
+- Pour `hermes-plugin-lanes` et `opencode-a2a`, la voie A choisie par Alexandre via
+  Hark (demande `int_G0DF5shaMznVHG56`, reponse du 2026-12-07 14:48) est de publier
+  le fichier `assets/icon.png` deja present dans leurs clones locaux, puis de
+  servir cette icone reelle. Ce push n'a pas pu etre fait dans cette passe, voir ci-dessous.
+- Aucune de ces icones ne porte d'information sur Alexandre ou sur le contenu du
+  depot : ce sont des reperes visuels, au meme format que les icones deja en place
+  (64x64, fond arrondi, `role="img"` et `aria-label` en Title Case).
 
-Aucune de ces sept icones ne porte d'information sur Alexandre ou sur le contenu du
-depot : ce sont des reperes visuels, au meme format que les icones deja en place
-(64x64, fond arrondi, `role="img"` et `aria-label`).
+## Deux icones reelles en attente de publication (B1)
+
+Les deux commits locaux sont prets, ils ne contiennent que `assets/icon.png` :
+
+| Depot | Etat local | Fichier | Octets | Blob git | SHA-256 |
+| ----- | ---------- | ------- | ------ | -------- | ------- |
+| atostivint/hermes-plugin-lanes | commit `1aa9e5e` sur `main`, non pousse | `assets/icon.png` | 2015 | `810dcd344eec14e7e2401d3e8bbb10a6cf4e522a` | `39eeeb76ef8d88980e94461f616eb8f83c6333d7210827a39d3730354279e668` |
+| atostivint/opencode-a2a | commit `a718a5c` sur `main`, non pousse | `assets/icon.png` | 2062 | `8aeff16f074728a43c4a03d33d0bc8f050c0b5a5` | `4547249c7a27ab175ebca3e1606116ccfd3d82e6e3ba6ce4086ca3e5d3d0f973` |
+
+Le push vers les deux depots est bloque par l'approbation de cette session (aucune
+reponse aux demandes). Des qu'il passe, l'etape suivante est mecanique : telecharger
+`https://raw.githubusercontent.com/atostivint/hermes-plugin-lanes/main/assets/icon.png`
+et la meme URL pour `opencode-a2a`, ramener chaque fichier a 64x64, remplacer les deux
+SVG par des PNG, mettre a jour `data/projects.json` et ce manifeste. Le SHA-256 des
+originaux ci-dessus est celui qui devra etre retrouve a l'identique dans la copie
+servie par raw.githubusercontent.com, les octets pousses etant ces octets-la.
+
+## Note LF/CRLF sur les SHA-256
+
+Les SHA-256 de la premiere table sont ceux des blobs, donc des octets servis par
+GitHub. Ce depot est en `core.autocrlf=true` : les fichiers texte (les SVG, les
+fichiers `.md`, `.json`, `.html`) sont en LF dans l'index et en CRLF dans l'arbre de
+travail, donc un `sha256sum` lance sur la copie disque d'un SVG donne un autre
+resultat, et un autre nombre d'octets, que ceux du blob. Les binaires (PNG, WebP)
+ne sont pas concernes. Pour rejouer les valeurs :
+
+```
+git cat-file blob :img/projects/bc250-ansible.svg | sha256sum
+```
 
 ## Verification
 
-Les vingt-deux fichiers servis repondent en HTTP 200 depuis ce depot, et les
-assertions de `tests.html` recomptent les icones des nouveaux projets ainsi que les
-deux images header ajoutees. URL et SHA-256 des originaux ci-dessus, SHA-256 des
-fichiers servis dans les deux premiers tableaux.
+- Les vingt-cinq fichiers existent dans ce dossier et leurs blobs ont ete hashes le
+  2026-12-07 (`git cat-file blob`), dimensions relues avec `file`.
+- Les dix-huit entrees de `data/projects.json` pointent toutes vers un fichier present,
+  et l'assertion `projects_cards` de `tests/suite-projects.js` les recompte en HTTP
+  200 (dix-huit icones, sept images header). Le run de `tests.html` n'a pas ete rejoue
+  dans cette passe : le lancement de Chromium et du serveur local est bloque par
+  l'approbation de la session.
+- Aucun pixel invente : les sept images header et les deux icones telechargees sont les
+  fichiers des depots, seulement redimensionnes. Les quinze SVG sont dessines pour la
+  page et ne portent aucune donnee sur les projets, seulement un repere visuel.

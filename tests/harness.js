@@ -386,16 +386,6 @@
       /* #contact is the heading; the links live in the section it titles. */
       const contactBlock = doc.getElementById('contact').closest('section');
       const contactLinks = [...contactBlock.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
-      const cards = [...doc.querySelectorAll('#proj-detail .proj-card')];
-      const cardNames = cards.map(card => ((card.querySelector('.proj-name') || {}).textContent || '').trim());
-      const published = (card, label) => {
-        const field = [...card.querySelectorAll('.proj-f')].filter(f => {
-          const dt = f.querySelector('dt');
-          return !!dt && dt.getAttribute('data-en') === label;
-        })[0];
-        const value = field && field.querySelector('dd');
-        return value && !value.classList.contains('proj-empty') ? value.textContent.trim() : undefined;
-      };
 
       const profile = three ? byName.getProfile.execute() : null;
       profileOk = !!profile && !!person && profile.readOnly === true &&
@@ -412,20 +402,37 @@
         /Never state a rate/.test(profile.availabilityNote || '');
 
       /* listProjects is async since AT-WEBMCP-2 (it reads data/projects.json
-         first), so the call is awaited here. */
+         first), so the call is awaited here.
+         AT-PROJ-5: the tool publishes the eighteen projects of projects.md,
+         because data/projects.json is the agent-facing source. index.html is on
+         hold and still renders nine cards, so the comparison is made against
+         the JSON entries and never against the cards: the window only joins
+         them once a separate GO takes index.html to eighteen. */
       const projects = three ? await byName.listProjects.execute() : null;
-      const marketCards = cards.filter(card => [...card.querySelectorAll('.proj-actions a[href]')]
-        .some(a => a.host !== 'github.com')).length;
-      projectsOk = Array.isArray(projects) && projects.length === 9 &&
-        projects.map(item => item.name).join('|') === cardNames.join('|') &&
+      let catalogue = [];
+      try {
+        const res = await fetch('data/projects.json', { cache: 'no-store' });
+        const data = await res.json();
+        catalogue = Array.isArray(data.projects) ? data.projects : [];
+      } catch (e) { catalogue = []; }
+      const variants = value => {
+        if (value == null) return [];
+        return typeof value === 'object' ? [value.en, value.fr].filter(Boolean) : [value];
+      };
+      const norm = value => String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+      const jsonMarket = catalogue.filter(entry => !!entry.marketplace).map(entry => entry.marketplace);
+      projectsOk = Array.isArray(projects) && catalogue.length === 18 &&
+        projects.length === catalogue.length &&
+        projects.map(item => norm(item.name)).join('|') ===
+          catalogue.map(entry => norm(entry.name)).join('|') &&
         projects.every(item => !!item.description && /^https:\/\/github\.com\/atostivint\//.test(item.github || '')) &&
-        projects.filter(item => item.marketplace).length === 4 &&
-        projects.filter(item => item.marketplace).length === marketCards &&
+        projects.filter(item => item.marketplace).length === jsonMarket.length &&
+        jsonMarket.every(url => projects.some(item => item.marketplace === url)) &&
         projects.filter(item => item.marketplace)
           .every(item => /^https:\/\/hermes-agent\.nousresearch\.com\/marketplace\//.test(item.marketplace)) &&
-        projects.every((item, i) => item.stack === published(cards[i], 'Language / stack') &&
-                                    item.maintained === published(cards[i], 'Maintained') &&
-                                    item.lastUpdated === published(cards[i], 'Last update'));
+        projects.every((item, i) => variants(catalogue[i].language).map(norm).indexOf(norm(item.stack)) >= 0 &&
+                                    variants(catalogue[i].maintained).map(norm).indexOf(norm(item.maintained)) >= 0 &&
+                                    norm(item.lastUpdated) === norm(catalogue[i].lastUpdate));
 
       const contact = three ? byName.getContact.execute() : null;
       contactOk = !!contact &&
@@ -447,8 +454,10 @@
       readOnly = three && again === once && state() === before;
 
       detail = 'inert=' + inert + ', tools=' + names.join(',') + ', shape=' + shape +
-               ', profile=' + profileOk + ', projects=' + projectsOk + ', contact=' + contactOk +
-               ', readOnly=' + readOnly;
+               ', profile=' + profileOk + ', projects=' + projectsOk +
+               ' (' + (Array.isArray(projects) ? projects.length : 0) + ' listProjects/' +
+               catalogue.length + ' in data/projects.json)' +
+               ', contact=' + contactOk + ', readOnly=' + readOnly;
       return { ok: inert && shape && profileOk && projectsOk && contactOk && readOnly, detail };
     } finally {
       unshadow();

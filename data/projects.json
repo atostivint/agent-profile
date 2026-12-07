@@ -516,7 +516,7 @@
         "en": "Not archived (to confirm)",
         "fr": "Non archivé (à confirmer)"
       },
-      "lastUpdate": "2026-11-07",
+      "lastUpdate": "2026-12-07",
       "related": {
         "en": "Hermes Agent (Kanban dispatcher, external lanes)",
         "fr": "Hermes Agent (dispatcher Kanban, voies externes)"
@@ -548,7 +548,7 @@
         "en": "Not archived (to confirm)",
         "fr": "Non archivé (à confirmer)"
       },
-      "lastUpdate": "2026-11-07",
+      "lastUpdate": "2026-12-07",
       "related": {
         "en": "OpenCode V2 (plugin, A2A over JSON-RPC)",
         "fr": "OpenCode V2 (plugin, A2A en JSON-RPC)"

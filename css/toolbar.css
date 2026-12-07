@@ -72,7 +72,14 @@
   }
   html[data-theme="xp"] .xp-addr-box input {
     flex: 1; min-width: 0; min-height: 28px; border: 0; background: transparent;
-    font: 12px Tahoma, sans-serif; color: #1b1b1b; padding: 2px 6px; outline: none;
+    font: 12px Tahoma, sans-serif; color: #1b1b1b; padding: 2px 6px;
+  }
+  /* AT-ANCHOR-REVIEW-1 D-N4: the field of the IE6 address bar is focusable,
+     and it used to erase the focus ring of css/base.css with `outline: none`.
+     The bar's own navy is drawn inside the field, 2px, so the ring reads on
+     the white face without moving the layout. */
+  html[data-theme="xp"] .xp-addr-box input:focus-visible {
+    outline: 2px solid #0a246a; outline-offset: -2px;
   }
   html[data-theme="xp"] .xp-addr-drop {
     width: 24px; min-height: 28px; border: 0; border-left: 1px solid #b7c0cd;

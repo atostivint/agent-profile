@@ -338,8 +338,7 @@
      on #fffdf6 is 14.7:1, the dim #4e6152 6.5:1, the accent #9a1c22 7.7:1,
      the tab ink #14612f on the #f3e7cd row 6.2:1, the active tab #0f2e1d on
      the paper 12.4:1, white on the pine button from #1c5c37 to #12482a
-     7.97:1 and darker, the AWS badge #9a4a00 5.5:1 and the Azure one
-     #00559a 6.7:1 on the #f7efdd box. The three fit edges take the green,
+     7.97:1 and darker. The three fit edges take the green,
      brass and holly of the scheme over the same paper, all above 5:1. The
      --fit tokens are renamed inside .retro-page only: the fit blocks of the
      profile sheet keep the pairs they were measured with in css/base.css. */
@@ -360,7 +359,7 @@
     --rp-tab-hover-bg: #f7efdd;
     --rp-tab-hover-line: #dcc99a;
     --rp-tab-active-bg: #fffdf6;
-    --rp-tab-active-line: #c8a13a;
+    --rp-tab-active-line: #8a6a1f;
     --rp-tab-active-ink: #0f2e1d;
     --rp-box-bg: #f7efdd;
     --rp-box-line: #cbb98f;
@@ -371,19 +370,21 @@
     --rp-btn-ink: #ffffff;
     --rp-btn2-a: #fffdf6;
     --rp-btn2-b: #f3e7cd;
-    --rp-btn2-line: #a89163;
+    --rp-btn2-line: #8a7a4d;
     --rp-btn2-ink: #1c2a20;
     --rp-hit-bg: #fdeec2;
     --rp-track: #f7efdd;
     --rp-thumb-a: #dcc99a;
     --rp-thumb-b: #c8a13a;
     --rp-thumb-line: #8f7a44;
-    --rp-badge-aws: #9a4a00;
-    --rp-badge-azure: #00559a;
     --fit-green: #14612f;
     --fit-amber: #7a4b00;
     --fit-red: #9a1c22;
   }
+  /* AT-ANCHOR-REVIEW-1 D-N3: the border of the finder field clears 3:1 on
+     the #fffdf6 field (5.21:1) and on the #f7efdd finder (4.63:1); the old
+     brass #cbb98f sat at 1.90:1 and 1.69:1. */
+  html[data-theme="xmas"] { --skills-q-line: #7a6a3f; }
   html[data-theme="xmas"] .retro-page ul.skills-list .stag.is-hit {
     box-shadow: inset 0 0 0 1px #c8a13a;
   }

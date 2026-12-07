@@ -63,8 +63,7 @@
      the gradient and 5.85:1 at its foot, AA for 12.5 px bold). Ink #1b1b1b
      on #ffffff is 17.2:1, the dim #465770 7.3:1, the head #0b2a5b 13.0:1,
      the accent #0a246a 14.2:1, the tab ink #2c4a75 on the #f3f6fb tab row
-     8.3:1, the AWS badge #a25700 5.4:1 and the Azure one #005a9e 7.1:1 on
-     the #f8fafd box. Hard corners: Luna has no rounded panel, and the tabs
+     8.3:1. Hard corners: Luna has no rounded panel, and the tabs
      keep their 2 px shoulder like the browser tabs of IE6. */
   html[data-theme="xp"] .retro-page {
     --rp-font: Tahoma, Verdana, sans-serif;
@@ -83,7 +82,7 @@
     --rp-tab-hover-bg: #e6eef9;
     --rp-tab-hover-line: #c5d5eb;
     --rp-tab-active-bg: #ffffff;
-    --rp-tab-active-line: #9ab0d1;
+    --rp-tab-active-line: #4d6f9e;
     --rp-tab-active-ink: #0b3a82;
     --rp-box-bg: #f8fafd;
     --rp-box-line: #c5d2e3;
@@ -94,20 +93,23 @@
     --rp-btn-ink: #ffffff;
     --rp-btn2-a: #ffffff;
     --rp-btn2-b: #ece9d8;
-    --rp-btn2-line: #7f9db9;
+    --rp-btn2-line: #5b7fa6;
     --rp-btn2-ink: #1b1b1b;
     --rp-hit-bg: #fff6bf;
     --rp-track: #f3f1e9;
     --rp-thumb-a: #c8dcf9;
     --rp-thumb-b: #a5c4f5;
     --rp-thumb-line: #7ea6e0;
-    --rp-badge-aws: #a25700;
-    --rp-badge-azure: #005a9e;
   }
   html[data-theme="xp"] .retro-page .retro-tab,
   html[data-theme="xp"] .retro-page .retro-tab-active {
     border-radius: 2px 2px 0 0;
   }
+  /* AT-ANCHOR-REVIEW-1 D-N3: the one border of the finder field has to clear
+     WCAG 2.1 1.4.11 on the face it is drawn on and on the surface behind it.
+     #6b7f96 is 4.12:1 on the white field and 3.80:1 on the #f5f6f7 finder;
+     declared on the html element, so the chrome and the retro sheet agree. */
+  html[data-theme="xp"] { --skills-q-line: #6b7f96; }
   /* the search hit of the competence finder is the highlighter yellow IE6
      gave a find result, not a blue tint; the box-shadow of that hit is the
      one css/portfolio.css measures for ul.skills-list .stag.is-hit */

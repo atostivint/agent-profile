@@ -93,6 +93,12 @@
       writeAddr(wanted);
     }
     const active = byId('tab-' + wanted + (lang() === 'fr' ? '-fr' : ''));
+    /* AT-ANCHOR-REVIEW-1 A-B2: under 600px the tab row is one scrolling strip
+       (css/mobile.css), so the tab that was just selected has to be brought
+       into view or it stays half cut past the edge of the window. `nearest`
+       on both axes is a no-op on the desktop strip, where all four tabs are
+       already visible. */
+    if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const cell = statusCell();
     if (cell) {
       const key = lang() === 'fr' ? STATUS_FR : STATUS_EN;

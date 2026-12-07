@@ -454,10 +454,12 @@
       /* listProjects is async since AT-WEBMCP-2 (it reads data/projects.json
          first), so the call is awaited here.
          AT-PROJ-5: the tool publishes the eighteen projects of projects.md,
-         because data/projects.json is the agent-facing source. index.html is on
-         hold and still renders nine cards, so the comparison is made against
-         the JSON entries and never against the cards: the window only joins
-         them once a separate GO takes index.html to eighteen. */
+         because data/projects.json is the agent-facing source.
+         AT-PROJ-18: the Projets window renders those entries from the same
+         file, so the tool is compared with the file and with what the two panes
+         of the window actually show. None of the three holds a list of its own,
+         and the comparison is made by project id because the list is grouped by
+         category while the file is not. */
       const projects = three ? await byName.listProjects.execute() : null;
       let catalogue = [];
       try {
@@ -471,7 +473,16 @@
       };
       const norm = value => String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
       const jsonMarket = catalogue.filter(entry => !!entry.marketplace).map(entry => entry.marketplace);
+      /* AT-PROJ-18: the two panes of the window are read back here. Every entry
+         of the file has its row in the list and its card in the pane, and no
+         row or card names a project the file does not publish. */
+      const rendered = [...doc.querySelectorAll('#proj-detail .proj-card')].map(card => card.dataset.proj);
+      const listed = [...doc.querySelectorAll('#proj-win .proj-item[data-proj]')].map(item => item.dataset.proj);
+      const windowOk = catalogue.length === 18 &&
+        rendered.length === catalogue.length && listed.length === catalogue.length &&
+        catalogue.every(entry => rendered.indexOf(entry.id) >= 0 && listed.indexOf(entry.id) >= 0);
       projectsOk = Array.isArray(projects) && catalogue.length === 18 &&
+        windowOk &&
         projects.length === catalogue.length &&
         projects.map(item => norm(item.name)).join('|') ===
           catalogue.map(entry => norm(entry.name)).join('|') &&
@@ -506,7 +517,8 @@
       detail = 'inert=' + inert + ', tools=' + names.join(',') + ', shape=' + shape +
                ', profile=' + profileOk + ', projects=' + projectsOk +
                ' (' + (Array.isArray(projects) ? projects.length : 0) + ' listProjects/' +
-               catalogue.length + ' in data/projects.json)' +
+               catalogue.length + ' in data/projects.json, ' +
+               rendered.length + ' rendered/' + listed.length + ' listed)' +
                ', contact=' + contactOk + ', readOnly=' + readOnly;
       return { ok: inert && shape && profileOk && projectsOk && contactOk && readOnly, detail };
     } finally {

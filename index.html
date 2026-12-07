@@ -990,14 +990,17 @@ handshake_agent=machine-signal
 <!-- Projets folder, opened inside the page by the desktop shortcut (the
      official GitHub Mark) and by the discreet link of the open-source section.
      AT-PROJ-3 (2026-12-06): one Explorer window, not two. The left pane lists
-     the nine projects of projects.md grouped by the app they belong to
-     (projects.md "Related app": Hermes Agent, Home Assistant, Standalone); the
-     right pane is the preview pane of the same window, with the header image
-     the repository publishes, the name, the description and the metadata of
-     the project. Nothing is added here: names, descriptions and links come
-     from projects.md, language, licence, maintenance and last update come
-     from the same file, and a field without a value is hidden instead of
-     printed. Both languages are copied from the text this page publishes. -->
+     the open-source projects grouped by the app they belong to; the right pane
+     is the preview pane of the same window, with the header image the
+     repository publishes, the name, the description and the metadata of the
+     project.
+     AT-PROJ-18 (2026-12-07): both panes are rendered at runtime by
+     js/projects-explorer.js from data/projects.json, the single source of
+     truth the listProjects tool of js/webmcp.js already reads. This markup
+     carries the frame, the two empty panes and the status bar, never a project:
+     names, categories, descriptions in both languages, tags, stack, licence,
+     maintenance note, last update, related app and links all come from that
+     file, and a field without a value is hidden instead of printed. -->
 <div class="proj-win" id="proj-win" role="dialog" aria-label="Open-source projects" data-en="Open-source projects" data-fr="Projets open source" hidden>
   <div class="proj-bar" id="proj-bar">
     <!-- AT-PROJ-4: one Explorer title bar, one folder icon (the same XP
@@ -1011,26 +1014,12 @@ handshake_agent=machine-signal
     <button type="button" class="proj-btn" id="proj-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
   </div>
   <div class="proj-body" id="proj-body">
-    <div class="proj-nav" id="proj-nav" role="group" aria-label="Projects by app" data-en="Projects by app" data-fr="Projets par application">
-      <p class="proj-cat"><span class="proj-cat-lbl" data-en="Hermes Agent" data-fr="Hermes Agent">Hermes Agent</span><span class="proj-cat-n">5</span></p>
-      <ul class="proj-list" role="list">
-        <li><button type="button" class="proj-item" data-proj="hermes-adaptive-effort" aria-controls="proj-detail" aria-expanded="false"><img src="img/projects/hermes-adaptive-effort.svg" alt="" width="32" height="32" /><span class="proj-lbl">Hermes Adaptive Effort</span></button></li>
-        <li><button type="button" class="proj-item" data-proj="hermes-vitals-light" aria-controls="proj-detail" aria-expanded="false"><img src="img/projects/hermes-vitals-light.svg" alt="" width="32" height="32" /><span class="proj-lbl">Hermes Vitals Light</span></button></li>
-        <li><button type="button" class="proj-item" data-proj="hermes-whoami" aria-controls="proj-detail" aria-expanded="false"><img src="img/projects/hermes-whoami.png" alt="" width="32" height="32" /><span class="proj-lbl">whoami</span></button></li>
-        <li><button type="button" class="proj-item" data-proj="hermes-compute-priority" aria-controls="proj-detail" aria-expanded="false"><img src="img/projects/hermes-compute-priority.svg" alt="" width="32" height="32" /><span class="proj-lbl">Hermes Compute Priority</span></button></li>
-        <li><button type="button" class="proj-item" data-proj="hermes-hindsight-plus" aria-controls="proj-detail" aria-expanded="false"><img src="img/projects/hermes-hindsight-plus.svg" alt="" width="32" height="32" /><span class="proj-lbl">Hermes Hindsight Plus</span></button></li>
-      </ul>
-      <p class="proj-cat"><span class="proj-cat-lbl" data-en="Home Assistant" data-fr="Home Assistant">Home Assistant</span><span class="proj-cat-n">1</span></p>
-      <ul class="proj-list" role="list">
-        <li><button type="button" class="proj-item" data-proj="ha-carel-pcoweb" aria-controls="proj-detail" aria-expanded="false"><img src="img/projects/ha-carel-pcoweb.svg" alt="" width="32" height="32" /><span class="proj-lbl">ha-carel-pcoweb</span></button></li>
-      </ul>
-      <p class="proj-cat"><span class="proj-cat-lbl" data-en="Standalone" data-fr="Autonome">Standalone</span><span class="proj-cat-n">3</span></p>
-      <ul class="proj-list" role="list">
-        <li><button type="button" class="proj-item" data-proj="bc250-gateway" aria-controls="proj-detail" aria-expanded="false"><img src="img/projects/bc250-gateway.svg" alt="" width="32" height="32" /><span class="proj-lbl">bc250-gateway</span></button></li>
-        <li><button type="button" class="proj-item" data-proj="memedl" aria-controls="proj-detail" aria-expanded="false"><img src="img/projects/memedl.svg" alt="" width="32" height="32" /><span class="proj-lbl">memedl</span></button></li>
-        <li><button type="button" class="proj-item" data-proj="tronic-printer-app" aria-controls="proj-detail" aria-expanded="false"><img src="img/projects/tronic-printer-app.svg" alt="" width="32" height="32" /><span class="proj-lbl">tronic-printer-app</span></button></li>
-      </ul>
-    </div>
+    <!-- AT-PROJ-18: the list pane has no project of its own any more. It is
+         built at runtime from data/projects.json, the single source of truth
+         the listProjects tool of js/webmcp.js already reads, so the categories,
+         their counts, the icons and the names cannot drift from that file. One
+         line takes the place of a stale list when the file cannot be read. -->
+    <div class="proj-nav" id="proj-nav" role="group" aria-label="Projects by app" data-en="Projects by app" data-fr="Projets par application"></div>
     <!-- Preview pane of the same window (AT-PROJ-3, flattened by AT-PROJ-4):
          no second title bar, no frame, no status line of its own. It keeps
          the ids the WebMCP tools and the tests read (js/webmcp.js,
@@ -1044,209 +1033,13 @@ handshake_agent=machine-signal
         <span class="proj-title" id="proj-detail-title"><span id="proj-detail-name">Hermes Adaptive Effort</span></span>
       </div>
       <div class="proj-detail-body" id="proj-detail-body">
-      <article class="proj-card" data-proj="bc250-gateway" aria-labelledby="proj-name-bc250-gateway" hidden>
-        <figure class="proj-hero proj-hero-icon">
-          <img src="img/projects/bc250-gateway.svg" alt="" width="96" height="96" />
-        </figure>
-        <h3 class="proj-name" id="proj-name-bc250-gateway">bc250-gateway</h3>
-        <p class="proj-desc"><span class="proj-l" data-lang="en">An OpenAI gateway that wakes a machine on demand and shuts it down when idle</span><span class="proj-l" data-lang="fr">Une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive</span></p>
-        <ul class="proj-badges" aria-label="Tags" data-en="Tags" data-fr="Étiquettes">
-          <li class="proj-badge">Python</li>
-          <li class="proj-badge">MIT</li>
-        </ul>
-        <dl class="proj-fields">
-          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="Python, FastAPI, Kubernetes, wake-on-LAN" data-fr="Python, FastAPI, Kubernetes, wake-on-LAN">Python, FastAPI, Kubernetes, wake-on-LAN</dd></div>
-          <div class="proj-f"><dt data-en="License" data-fr="Licence">Licence</dt><dd data-en="MIT" data-fr="MIT">MIT</dd></div>
-          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd data-en="Not archived (to confirm)" data-fr="Non archivé (à confirmer)">Not archived (to confirm)</dd></div>
-          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd data-en="2026-12-05" data-fr="2026-12-05">2026-12-05</dd></div>
-          <div class="proj-f"><dt data-en="Related app" data-fr="Application liée">Application liée</dt><dd data-en="Standalone (OpenAI-compatible gateway)" data-fr="Autonome (passerelle compatible OpenAI)">Standalone (OpenAI-compatible gateway)</dd></div>
-          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/bc250-gateway">atostivint/bc250-gateway</a></dd></div>
-        </dl>
-        <div class="proj-actions">
-          <a class="proj-pbtn" href="https://github.com/atostivint/bc250-gateway">GitHub</a>
-        </div>
-      </article>
-      <article class="proj-card" data-proj="memedl" aria-labelledby="proj-name-memedl" hidden>
-        <figure class="proj-hero proj-hero-icon">
-          <img src="img/projects/memedl.svg" alt="" width="96" height="96" />
-        </figure>
-        <h3 class="proj-name" id="proj-name-memedl">memedl</h3>
-        <p class="proj-desc"><span class="proj-l" data-lang="en">Downloads media from a shared X or Instagram link to a NAS share</span><span class="proj-l" data-lang="fr">Télécharge des médias depuis un lien X ou Instagram partagé vers un partage NAS</span></p>
-        <ul class="proj-badges" aria-label="Tags" data-en="Tags" data-fr="Étiquettes">
-          <li class="proj-badge">Python</li>
-          <li class="proj-badge">Not specified</li>
-        </ul>
-        <dl class="proj-fields">
-          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="Python" data-fr="Python">Python</dd></div>
-          <div class="proj-f"><dt data-en="License" data-fr="Licence">Licence</dt><dd data-en="Not specified" data-fr="Non spécifiée">Not specified</dd></div>
-          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd data-en="Not archived (to confirm)" data-fr="Non archivé (à confirmer)">Not archived (to confirm)</dd></div>
-          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd data-en="2026-11-28" data-fr="2026-11-28">2026-11-28</dd></div>
-          <div class="proj-f"><dt data-en="Related app" data-fr="Application liée">Application liée</dt><dd data-en="Standalone (X / Instagram to NAS)" data-fr="Autonome (X / Instagram vers NAS)">Standalone (X / Instagram to NAS)</dd></div>
-          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/memedl">atostivint/memedl</a></dd></div>
-        </dl>
-        <div class="proj-actions">
-          <a class="proj-pbtn" href="https://github.com/atostivint/memedl">GitHub</a>
-        </div>
-      </article>
-      <article class="proj-card" data-proj="ha-carel-pcoweb" aria-labelledby="proj-name-ha-carel-pcoweb" hidden>
-        <figure class="proj-hero proj-hero-icon">
-          <img src="img/projects/ha-carel-pcoweb.svg" alt="" width="96" height="96" />
-        </figure>
-        <h3 class="proj-name" id="proj-name-ha-carel-pcoweb">ha-carel-pcoweb</h3>
-        <p class="proj-desc"><span class="proj-l" data-lang="en">Read-only Home Assistant integration for a Dimplex heat pump on a Carel pCOWeb controller</span><span class="proj-l" data-lang="fr">Intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb</span></p>
-        <ul class="proj-badges" aria-label="Tags" data-en="Tags" data-fr="Étiquettes">
-          <li class="proj-badge">Python</li>
-          <li class="proj-badge">MIT</li>
-        </ul>
-        <dl class="proj-fields">
-          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="Python, Home Assistant (HACS)" data-fr="Python, Home Assistant (HACS)">Python, Home Assistant (HACS)</dd></div>
-          <div class="proj-f"><dt data-en="License" data-fr="Licence">Licence</dt><dd data-en="MIT" data-fr="MIT">MIT</dd></div>
-          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd data-en="Not archived (to confirm)" data-fr="Non archivé (à confirmer)">Not archived (to confirm)</dd></div>
-          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd data-en="2026-12-05" data-fr="2026-12-05">2026-12-05</dd></div>
-          <div class="proj-f"><dt data-en="Related app" data-fr="Application liée">Application liée</dt><dd data-en="Home Assistant (HACS)" data-fr="Home Assistant (HACS)">Home Assistant (HACS)</dd></div>
-          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/ha-carel-pcoweb">atostivint/ha-carel-pcoweb</a></dd></div>
-        </dl>
-        <div class="proj-actions">
-          <a class="proj-pbtn" href="https://github.com/atostivint/ha-carel-pcoweb">GitHub</a>
-        </div>
-      </article>
-      <article class="proj-card" data-proj="hermes-adaptive-effort" aria-labelledby="proj-name-hermes-adaptive-effort" hidden>
-        <figure class="proj-hero">
-          <img class="proj-hero-img" src="img/projects/headers/hermes-adaptive-effort.webp" alt="Plugin card of Hermes Adaptive Effort" width="640" height="320" loading="lazy" decoding="async" data-alt-en="Plugin card of Hermes Adaptive Effort" data-alt-fr="Carte du plugin Hermes Adaptive Effort" />
-        </figure>
-        <h3 class="proj-name" id="proj-name-hermes-adaptive-effort">Hermes Adaptive Effort</h3>
-        <p class="proj-desc"><span class="proj-l" data-lang="en">A separate scorer picks the reasoning effort for each request</span><span class="proj-l" data-lang="fr">Un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête</span></p>
-        <ul class="proj-badges" aria-label="Tags" data-en="Tags" data-fr="Étiquettes">
-          <li class="proj-badge">Python</li>
-          <li class="proj-badge">MIT</li>
-        </ul>
-        <dl class="proj-fields">
-          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="Python" data-fr="Python">Python</dd></div>
-          <div class="proj-f"><dt data-en="License" data-fr="Licence">Licence</dt><dd data-en="MIT" data-fr="MIT">MIT</dd></div>
-          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd data-en="Not archived (to confirm)" data-fr="Non archivé (à confirmer)">Not archived (to confirm)</dd></div>
-          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd data-en="2026-12-05" data-fr="2026-12-05">2026-12-05</dd></div>
-          <div class="proj-f"><dt data-en="Related app" data-fr="Application liée">Application liée</dt><dd data-en="Hermes Agent" data-fr="Hermes Agent">Hermes Agent</dd></div>
-          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/hermes-adaptive-effort">atostivint/hermes-adaptive-effort</a></dd></div>
-        </dl>
-        <div class="proj-actions">
-          <a class="proj-pbtn" href="https://github.com/atostivint/hermes-adaptive-effort">GitHub</a>
-          <a class="proj-pbtn" href="https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort">Marketplace</a>
-        </div>
-      </article>
-      <article class="proj-card" data-proj="hermes-vitals-light" aria-labelledby="proj-name-hermes-vitals-light" hidden>
-        <figure class="proj-hero">
-          <img class="proj-hero-img" src="img/projects/headers/hermes-vitals-light.webp" alt="Hermes Vitals Light in the Hermes Desktop status bar" width="640" height="360" loading="lazy" decoding="async" data-alt-en="Hermes Vitals Light in the Hermes Desktop status bar" data-alt-fr="Hermes Vitals Light dans la barre d'état de Hermes Desktop" />
-        </figure>
-        <h3 class="proj-name" id="proj-name-hermes-vitals-light">Hermes Vitals Light</h3>
-        <p class="proj-desc"><span class="proj-l" data-lang="en">Server health in the Hermes Desktop status bar</span><span class="proj-l" data-lang="fr">L'état du serveur dans la barre d'état de Hermes Desktop</span></p>
-        <ul class="proj-badges" aria-label="Tags" data-en="Tags" data-fr="Étiquettes">
-          <li class="proj-badge">JavaScript</li>
-          <li class="proj-badge">MIT</li>
-        </ul>
-        <dl class="proj-fields">
-          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="JavaScript" data-fr="JavaScript">JavaScript</dd></div>
-          <div class="proj-f"><dt data-en="License" data-fr="Licence">Licence</dt><dd data-en="MIT" data-fr="MIT">MIT</dd></div>
-          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd data-en="Not archived (to confirm)" data-fr="Non archivé (à confirmer)">Not archived (to confirm)</dd></div>
-          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd data-en="2026-11-28" data-fr="2026-11-28">2026-11-28</dd></div>
-          <div class="proj-f"><dt data-en="Related app" data-fr="Application liée">Application liée</dt><dd data-en="Hermes Agent (Desktop and TUI)" data-fr="Hermes Agent (Desktop et TUI)">Hermes Agent (Desktop and TUI)</dd></div>
-          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/hermes-vitals-light">atostivint/hermes-vitals-light</a></dd></div>
-        </dl>
-        <div class="proj-actions">
-          <a class="proj-pbtn" href="https://github.com/atostivint/hermes-vitals-light">GitHub</a>
-          <a class="proj-pbtn" href="https://hermes-agent.nousresearch.com/marketplace/hermes-vitals-light">Marketplace</a>
-        </div>
-      </article>
-      <article class="proj-card" data-proj="hermes-whoami" aria-labelledby="proj-name-hermes-whoami" hidden>
-        <figure class="proj-hero">
-          <img class="proj-hero-img" src="img/projects/headers/hermes-whoami.webp" alt="The whoami pill in the Hermes Desktop composer" width="640" height="360" loading="lazy" decoding="async" data-alt-en="The whoami pill in the Hermes Desktop composer" data-alt-fr="La pastille whoami dans le composeur de Hermes Desktop" />
-        </figure>
-        <h3 class="proj-name" id="proj-name-hermes-whoami">whoami</h3>
-        <p class="proj-desc"><span class="proj-l" data-lang="en">Shows which profile the next session will use</span><span class="proj-l" data-lang="fr">Affiche le profil que la prochaine session utilisera</span></p>
-        <ul class="proj-badges" aria-label="Tags" data-en="Tags" data-fr="Étiquettes">
-          <li class="proj-badge">JavaScript</li>
-          <li class="proj-badge">MIT</li>
-        </ul>
-        <dl class="proj-fields">
-          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="JavaScript" data-fr="JavaScript">JavaScript</dd></div>
-          <div class="proj-f"><dt data-en="License" data-fr="Licence">Licence</dt><dd data-en="MIT" data-fr="MIT">MIT</dd></div>
-          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd data-en="Not archived (to confirm)" data-fr="Non archivé (à confirmer)">Not archived (to confirm)</dd></div>
-          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd data-en="2026-11-28" data-fr="2026-11-28">2026-11-28</dd></div>
-          <div class="proj-f"><dt data-en="Related app" data-fr="Application liée">Application liée</dt><dd data-en="Hermes Agent (Desktop)" data-fr="Hermes Agent (Desktop)">Hermes Agent (Desktop)</dd></div>
-          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/hermes-whoami">atostivint/hermes-whoami</a></dd></div>
-        </dl>
-        <div class="proj-actions">
-          <a class="proj-pbtn" href="https://github.com/atostivint/hermes-whoami">GitHub</a>
-          <a class="proj-pbtn" href="https://hermes-agent.nousresearch.com/marketplace/whoami">Marketplace</a>
-        </div>
-      </article>
-      <article class="proj-card" data-proj="hermes-compute-priority" aria-labelledby="proj-name-hermes-compute-priority" hidden>
-        <figure class="proj-hero">
-          <img class="proj-hero-img" src="img/projects/headers/hermes-compute-priority.webp" alt="Two panels on one core, with and without the plugin" width="640" height="320" loading="lazy" decoding="async" data-alt-en="Two panels on one core, with and without the plugin" data-alt-fr="Deux panneaux sur un coeur, avec et sans le plugin" />
-        </figure>
-        <h3 class="proj-name" id="proj-name-hermes-compute-priority">Hermes Compute Priority</h3>
-        <p class="proj-desc"><span class="proj-l" data-lang="en">Keeps the Desktop connection ahead of isolated turn workers on CPU-constrained hosts</span><span class="proj-l" data-lang="fr">Priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité</span></p>
-        <ul class="proj-badges" aria-label="Tags" data-en="Tags" data-fr="Étiquettes">
-          <li class="proj-badge">Python</li>
-          <li class="proj-badge">MIT</li>
-        </ul>
-        <dl class="proj-fields">
-          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="Python" data-fr="Python">Python</dd></div>
-          <div class="proj-f"><dt data-en="License" data-fr="Licence">Licence</dt><dd data-en="MIT" data-fr="MIT">MIT</dd></div>
-          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd data-en="Not archived (to confirm)" data-fr="Non archivé (à confirmer)">Not archived (to confirm)</dd></div>
-          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd data-en="2026-11-28" data-fr="2026-11-28">2026-11-28</dd></div>
-          <div class="proj-f"><dt data-en="Related app" data-fr="Application liée">Application liée</dt><dd data-en="Hermes Agent (Desktop)" data-fr="Hermes Agent (Desktop)">Hermes Agent (Desktop)</dd></div>
-          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/hermes-compute-priority">atostivint/hermes-compute-priority</a></dd></div>
-        </dl>
-        <div class="proj-actions">
-          <a class="proj-pbtn" href="https://github.com/atostivint/hermes-compute-priority">GitHub</a>
-          <a class="proj-pbtn" href="https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority">Marketplace</a>
-        </div>
-      </article>
-      <article class="proj-card" data-proj="hermes-hindsight-plus" aria-labelledby="proj-name-hermes-hindsight-plus" hidden>
-        <figure class="proj-hero proj-hero-icon">
-          <img src="img/projects/hermes-hindsight-plus.svg" alt="" width="96" height="96" />
-        </figure>
-        <h3 class="proj-name" id="proj-name-hermes-hindsight-plus">Hermes Hindsight Plus</h3>
-        <p class="proj-desc"><span class="proj-l" data-lang="en">Experimental, injects Hindsight mental models into the first turn. Not release-ready, no marketplace listing</span><span class="proj-l" data-lang="fr">Expérimental, injecte les modèles mentaux de Hindsight dans le premier tour. Pas prêt pour une version finale, aucune fiche sur le marketplace</span></p>
-        <ul class="proj-badges" aria-label="Tags" data-en="Tags" data-fr="Étiquettes">
-          <li class="proj-badge">Python</li>
-          <li class="proj-badge">MIT</li>
-          <li class="proj-badge proj-badge-warn" data-en="Experimental" data-fr="Expérimental">Experimental</li>
-        </ul>
-        <dl class="proj-fields">
-          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="Python" data-fr="Python">Python</dd></div>
-          <div class="proj-f"><dt data-en="License" data-fr="Licence">Licence</dt><dd data-en="MIT" data-fr="MIT">MIT</dd></div>
-          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd data-en="Experimental, not release-ready (not archived)" data-fr="Expérimental, pas prêt pour une version finale (non archivé)">Experimental, not release-ready (not archived)</dd></div>
-          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd data-en="2026-11-28" data-fr="2026-11-28">2026-11-28</dd></div>
-          <div class="proj-f"><dt data-en="Related app" data-fr="Application liée">Application liée</dt><dd data-en="Hermes Agent, Hindsight" data-fr="Hermes Agent, Hindsight">Hermes Agent, Hindsight</dd></div>
-          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/hermes-hindsight-plus">atostivint/hermes-hindsight-plus</a></dd></div>
-        </dl>
-        <div class="proj-actions">
-          <a class="proj-pbtn" href="https://github.com/atostivint/hermes-hindsight-plus">GitHub</a>
-        </div>
-      </article>
-      <article class="proj-card" data-proj="tronic-printer-app" aria-labelledby="proj-name-tronic-printer-app" hidden>
-        <figure class="proj-hero">
-          <img class="proj-hero-img" src="img/projects/headers/tronic-printer-app.webp" alt="The receipt theme on the paper, in the printer" width="640" height="510" loading="lazy" decoding="async" data-alt-en="The receipt theme on the paper, in the printer" data-alt-fr="Le thème ticket sur le papier, dans l'imprimante" />
-        </figure>
-        <h3 class="proj-name" id="proj-name-tronic-printer-app">tronic-printer-app</h3>
-        <p class="proj-desc"><span class="proj-l" data-lang="en">Prints text, images, QR codes and receipts on a Lidl Tronic pocket printer over Bluetooth LE</span><span class="proj-l" data-lang="fr">Imprime texte, images, QR codes et tickets sur une imprimante de poche Lidl Tronic en Bluetooth LE</span></p>
-        <ul class="proj-badges" aria-label="Tags" data-en="Tags" data-fr="Étiquettes">
-          <li class="proj-badge">Rust</li>
-          <li class="proj-badge">MIT</li>
-        </ul>
-        <dl class="proj-fields">
-          <div class="proj-f"><dt data-en="Language / stack" data-fr="Langage / stack">Langage / stack</dt><dd data-en="Rust, Rune, MCP server included" data-fr="Rust, Rune, serveur MCP inclus">Rust, Rune, MCP server included</dd></div>
-          <div class="proj-f"><dt data-en="License" data-fr="Licence">Licence</dt><dd data-en="MIT" data-fr="MIT">MIT</dd></div>
-          <div class="proj-f"><dt data-en="Maintained" data-fr="Maintenu">Maintenu</dt><dd data-en="Not archived (to confirm)" data-fr="Non archivé (à confirmer)">Not archived (to confirm)</dd></div>
-          <div class="proj-f"><dt data-en="Last update" data-fr="Dernière mise à jour">Dernière mise à jour</dt><dd data-en="2026-11-28" data-fr="2026-11-28">2026-11-28</dd></div>
-          <div class="proj-f"><dt data-en="Related app" data-fr="Application liée">Application liée</dt><dd data-en="Standalone Windows app (MCP server included)" data-fr="Application Windows autonome (serveur MCP inclus)">Standalone Windows app (MCP server included)</dd></div>
-          <div class="proj-f"><dt data-en="Repository" data-fr="Dépôt">Dépôt</dt><dd><a href="https://github.com/atostivint/tronic-printer-app">atostivint/tronic-printer-app</a></dd></div>
-        </dl>
-        <div class="proj-actions">
-          <a class="proj-pbtn" href="https://github.com/atostivint/tronic-printer-app">GitHub</a>
-        </div>
-      </article>
+      <!-- AT-PROJ-18: the preview pane has no card of its own any more. Each
+           card is built at runtime from data/projects.json, the single source
+           of truth the listProjects tool of js/webmcp.js already reads: header
+           image or icon, name, description in both languages, tags, stack,
+           licence, maintenance note, last update, related app and repository
+           link all come from that file, and a row without a value is never
+           rendered. -->
       </div>
     </div>
   </div>
@@ -1256,7 +1049,7 @@ handshake_agent=machine-signal
        inventory link and, in the XP themes, the scroll cell and resize grip. -->
   <div class="proj-status" id="proj-status">
     <span class="proj-st-cell sb-info"><span id="proj-detail-status-name">atostivint/hermes-adaptive-effort</span></span>
-    <span class="proj-st-cell"><span class="konq-obj-ico" aria-hidden="true"><img src="img/kde3/cr16-filesys-folder.png" alt="" width="16" height="16" /></span><span data-en="9 objects" data-fr="9 objets">9 objets</span></span>
+    <span class="proj-st-cell"><span class="konq-obj-ico" aria-hidden="true"><img src="img/kde3/cr16-filesys-folder.png" alt="" width="16" height="16" /></span><span id="proj-status-count" data-en="18 objects" data-fr="18 objets">18 objets</span></span>
     <span class="proj-st-cell"><span data-en="Inventory for agents" data-fr="Inventaire pour les agents">Inventaire pour les agents</span>&nbsp;<a href="/projects.md">/projects.md</a></span>
     <span class="proj-st-cell"><a href="projects.html">projects.html</a></span>
     <!-- AT-STATUSBAR-1: scroll position of the project list and the XP resize

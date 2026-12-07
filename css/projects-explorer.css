@@ -321,15 +321,27 @@
   html[data-theme="kde3"] .proj-badge { border-color: #b4b4b4; background: #e9e9e9; color: #3c3c3c; }
   html[data-theme="kde3"] .proj-name { color: #000000; }
   html[data-theme="kde3"] .proj-f dd a, html[data-theme="kde3"] .proj-pbtn { color: #000000; }
+  /* A file that cannot be read leaves one line in the list pane (AT-PROJ-18):
+     it reads as a note of the pane, never as a project row. */
+  .proj-note {
+    margin: 8px 6px; font-size: 11.5px; line-height: 1.4; color: var(--dim);
+  }
   /* Phones: the two panes stack, the list first with a bounded height, and the
-     pane keeps the full width of the window. */
+     pane keeps the full width of the window.
+     AT-PROJ-18: the bound is a share of the viewport height, not a percentage
+     of the body. The body is a flex child of a window whose height the content
+     decides, so a percentage resolves against an indefinite height and was
+     ignored once the list grew from nine projects to eighteen: the list then
+     pushed the preview pane and the status bar out of the window. The pane
+     keeps the rest and scrolls inside it. */
   @media (max-width: 620px) {
     .proj-win { width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
     .proj-body { flex-direction: column; }
     .proj-nav {
-      flex: 0 0 auto; max-height: 42%; padding: 4px 6px 8px;
+      flex: 0 0 auto; max-height: 45vh; min-height: 0; padding: 4px 6px 8px;
       border-right: 0; border-bottom: 1px solid var(--line);
     }
+    .proj-detail { flex: 1 1 auto; min-height: 0; }
     .proj-hero-img { max-height: 120px; }
   }
 

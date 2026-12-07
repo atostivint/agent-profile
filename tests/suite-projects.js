@@ -1,12 +1,15 @@
 /* Projects suite: the open-source section of the page, the single Projets
    Explorer window opened from the desktop icon, and the preview pane it
-   carries instead of a second window. AT-PROJ-5 adds a last block that reads
-   data/projects.json, projects.md and projects.html, the three files that
-   carry the eighteen approved projects; index.html still renders the first
-   nine, so the window checks keep their nine. The body is exported instead of
-   registered on its own: the harness runs exactly ten named tests, so
-   tests/suite-desktop.js calls it at the end of its shell entry, and this
-   file is loaded before that one for the export to exist. */
+   carries instead of a second window. AT-PROJ-18: both panes of that window are
+   rendered at runtime from data/projects.json, the single source of truth of
+   the eighteen projects, so this suite reads that file first and compares it
+   with what the panes show, matching by project id rather than by rank (the
+   list is grouped by category, the file is not). A last block reads
+   projects.md and projects.html, the other two files that publish the same
+   eighteen projects. The body is exported instead of registered on its own:
+   the harness runs exactly ten named tests, so tests/suite-desktop.js calls it
+   at the end of its shell entry, and this file is loaded before that one for
+   the export to exist. */
 window.__PROJECTS_CHECKS = async () => {
       /* AT-PROJ-DEDUP-1: the nine bullet lines of the open-source block are
          gone, because the window already lists them. AT-PAGE-REORG-2 folded
@@ -60,14 +63,40 @@ window.__PROJECTS_CHECKS = async () => {
       click('#desk-projets');
       const winOpen = await waitFor(() => visible(q('#proj-win')), 1200);
       const nav = q('#proj-win .proj-nav');
+      /* AT-PROJ-18: the two panes are rendered from data/projects.json at
+         runtime, so the assertions read that file here and compare it with what
+         the window shows. Nothing is written down twice: the number of
+         categories, their labels, their counts and the order of the list all
+         come from the file, and the comparison is made by project id. */
+      let file = [];
+      let fileCats = [];
+      try {
+        const res = await fetch('data/projects.json', { cache: 'no-store' });
+        const json = await res.json();
+        file = Array.isArray(json.projects) ? json.projects : [];
+        fileCats = Array.isArray(json.categories) ? json.categories : [];
+      } catch (e) { file = []; fileCats = []; }
+      const flat = value => String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+      const biText = (value, lang) => flat(value && typeof value === 'object'
+        ? (value[lang] == null ? value.en : value[lang]) : value);
+      const pathOf = src => new URL(src, w().location.href).pathname;
+      const inCat = id => file.filter(p => p.category === id);
+      const fileOrder = fileCats.map(c => c.id).filter(id => inCat(id).length)
+        .reduce((all, id) => all.concat(inCat(id).map(p => p.id)), []).join('|');
+      const fileHeroes = file.filter(p => p.header && p.header.src).length;
+      const fileCount = file.length;
       const items = qa('#proj-win .proj-item[data-proj]');
+      const itemIds = items.map(i => i.dataset.proj);
       const cats = qa('#proj-win .proj-cat');
-      const catNames = cats.map(c => (c.querySelector('.proj-cat-lbl') || {}).textContent || '');
+      const catNames = cats.map(c => flat((c.querySelector('.proj-cat-lbl') || {}).textContent));
       const catCounts = cats.map(c => parseInt((c.querySelector('.proj-cat-n') || {}).textContent || '0', 10));
-      const grouped = items.length === 9 && cats.length === 3 &&
-                      catNames.join('|') === 'Hermes Agent|Home Assistant|Standalone' &&
-                      catCounts.join(',') === '5,1,3';
-      /* the nine list icons are real 32x32 files, each served 200 */
+      const grouped = fileCount === 18 && items.length === fileCount &&
+                      new Set(itemIds).size === fileCount &&
+                      itemIds.join('|') === fileOrder &&
+                      cats.length === fileCats.length &&
+                      catNames.join('|') === fileCats.map(c => biText(c.label, 'en')).join('|') &&
+                      catCounts.join(',') === fileCats.map(c => inCat(c.id).length).join(',');
+      /* every list icon is a real 32x32 file, each served 200 */
       let imgsOk = 0;
       for (const im of qa('#proj-win .proj-item img')) {
         try {
@@ -75,7 +104,7 @@ window.__PROJECTS_CHECKS = async () => {
           if (r.status === 200) imgsOk++;
         } catch (e) {}
       }
-      const gridOk = qa('#proj-win .proj-item img').length === 9 &&
+      const gridOk = qa('#proj-win .proj-item img').length === fileCount &&
                      qa('#proj-win .proj-item img').every(im => Math.round(im.getBoundingClientRect().width) === 32 &&
                                                                Math.round(im.getBoundingClientRect().height) === 32);
       /* the preview pane belongs to the folder window: nothing is left outside */
@@ -91,8 +120,9 @@ window.__PROJECTS_CHECKS = async () => {
                       openCards[0].dataset.proj === firstSel[0].dataset.proj &&
                       ((q('#proj-detail-name') || {}).textContent || '').trim() === firstLbl;
       /* AT-PROJ-3: the header image of the repository sits at the top of the
-         pane. Five repositories publish one (img/projects/MANIFEST.md), the
-         four others fall back to their big icon. */
+         pane; a repository that publishes none falls back to its big icon.
+         AT-PROJ-18: both numbers come from data/projects.json, never from a
+         count written here. */
       const heroes = qa('#proj-detail .proj-hero-img');
       const iconHeroes = qa('#proj-detail .proj-hero-icon');
       let heroesOk = 0;
@@ -102,16 +132,57 @@ window.__PROJECTS_CHECKS = async () => {
           if (r.status === 200) heroesOk++;
         } catch (e) {}
       }
-      const heroFirst = qa('#proj-detail .proj-card .proj-hero').length === 9 &&
+      const heroFirst = qa('#proj-detail .proj-card .proj-hero').length === fileCount &&
                         qa('#proj-detail .proj-card').every(card => {
                           const fig = card.querySelector('.proj-hero');
                           const name = card.querySelector('.proj-name');
                           return !!fig && !!name &&
                                  (fig.compareDocumentPosition(name) & 4) !== 0;
                         });
-      const heroOk = heroes.length === 5 && heroesOk === 5 && iconHeroes.length === 4 &&
+      const heroOk = heroes.length === fileHeroes && heroesOk === fileHeroes &&
+                     iconHeroes.length === fileCount - fileHeroes &&
                      iconHeroes.every(f => w().getComputedStyle(f.querySelector('img')).width === '96px') &&
                      heroFirst;
+      /* AT-PROJ-18: each card is the project of the file, matched by id: the
+         name, the description in both languages, the stack, the repository and
+         the Marketplace listing it publishes, and the header image or icon it
+         serves. A project the file approves can neither be missing nor carry
+         the metadata of another one. */
+      const cardsById = {};
+      qa('#proj-detail .proj-card').forEach(card => { cardsById[card.dataset.proj] = card; });
+      let cardsMatch = 0;
+      file.forEach(p => {
+        const card = cardsById[p.id];
+        if (!card) return;
+        const name = flat((card.querySelector('.proj-name') || {}).textContent);
+        const descEn = flat((card.querySelector('.proj-desc .proj-l[data-lang="en"]') || {}).textContent);
+        const descFr = flat((card.querySelector('.proj-desc .proj-l[data-lang="fr"]') || {}).textContent);
+        const gh = (card.querySelector('.proj-actions a[href*="github.com"]') || {}).href || '';
+        const mk = (card.querySelector('.proj-actions a[href*="marketplace"]') || {}).href || '';
+        const hero = card.querySelector('.proj-hero img');
+        const stackRow = [...card.querySelectorAll('.proj-f')].filter(row => {
+          const dt = row.querySelector('dt');
+          return !!dt && dt.getAttribute('data-en') === 'Language / stack';
+        })[0];
+        const ok = name === flat(p.name) &&
+                   descEn === biText(p.description, 'en') &&
+                   descFr === biText(p.description, 'fr') &&
+                   gh === p.github && mk === (p.marketplace || '') &&
+                   !!hero && pathOf(hero.getAttribute('src')) ===
+                     pathOf(p.header && p.header.src ? p.header.src : p.icon) &&
+                   !!stackRow &&
+                   flat(stackRow.querySelector('dd').textContent) === biText(p.language, 'en');
+        if (ok) cardsMatch++;
+      });
+      const cardsOk = fileCount === 18 && qa('#proj-detail .proj-card').length === fileCount &&
+                      cardsMatch === fileCount;
+      /* The page carries no project of its own any more: a card or a row written
+         by hand in index.html would be a fourth copy of the inventory. */
+      let singleSource = false;
+      try {
+        const html = await (await fetch('index.html', { cache: 'no-store' })).text();
+        singleSource = html.indexOf('class="proj-card"') < 0 && html.indexOf('class="proj-item"') < 0;
+      } catch (e) { singleSource = false; }
       /* XP Luna: 3px #0054e3 frame, Luna gradient bar, white client area, and
          the pane's frame pulled under the window frame so only its divider
          shows between the two panes */
@@ -137,9 +208,12 @@ window.__PROJECTS_CHECKS = async () => {
       const closeOk = closeCs.backgroundImage.indexOf('radial-gradient') >= 0 &&
                       closeCs.backgroundImage.indexOf('rgb(217, 64, 43)') >= 0;
       const statusEl = q('#proj-status');
+      /* AT-PROJ-18: the object count of the status bar is the number of
+         projects of data/projects.json, written in the language on screen. */
+      const countCell = q('#proj-status-count');
       const winStatusOk = visible(statusEl) &&
                           w().getComputedStyle(statusEl).backgroundColor === 'rgb(236, 233, 216)' &&
-                          (statusEl.textContent || '').indexOf('9') >= 0 &&
+                          !!countCell && flat(countCell.textContent) === fileCount + ' objects' &&
                           !!statusEl.querySelector('a[href="/projects.md"]');
       const bodyCs = w().getComputedStyle(q('#proj-win .proj-body'));
       const navCs = w().getComputedStyle(nav);
@@ -208,10 +282,24 @@ window.__PROJECTS_CHECKS = async () => {
                          mkIco.path.endsWith('/img/icons/brand/bootstrap-shop.svg') && mkIcoServed === 200 &&
                          ghIco.w === 13 && ghIco.h === 13 && mkIco.w === 13 && mkIco.h === 13 &&
                          ghIco.first && mkIco.first;
-      /* real metadata, and no placeholder: the pane never prints an empty word */
+      /* real metadata, and no placeholder: the pane never prints an empty word.
+         AT-PROJ-18: the values are read from the row they belong to, by the
+         label of that row, and compared with what the file states for the
+         project: the cards are built at runtime, so their text is the text the
+         file carries, not a copy written here. */
+      const whoami = file.filter(p => p.id === 'hermes-whoami')[0] || {};
+      const fieldValue = (el, rowLabel) => {
+        const row = el ? [...el.querySelectorAll('.proj-f')].filter(item => {
+          const dt = item.querySelector('dt');
+          return !!dt && dt.getAttribute('data-en') === rowLabel;
+        })[0] : null;
+        const dd = row ? row.querySelector('dd') : null;
+        return dd ? flat(dd.textContent) : '';
+      };
       const fieldsOk = !!card && card.querySelectorAll('.proj-f:not([hidden])').length === 6 &&
-                       /\bMIT\b/.test(card.textContent) && /\bJavaScript\b/.test(card.textContent) &&
-                       /2026-11-28/.test(card.textContent) &&
+                       fieldValue(card, 'License') === biText(whoami.license, 'en') &&
+                       fieldValue(card, 'Language / stack') === biText(whoami.language, 'en') &&
+                       fieldValue(card, 'Last update') === flat(whoami.lastUpdate) &&
                        qa('#proj-detail .proj-f').every(f => {
                          const dd = f.querySelector('dd');
                          const txt = dd ? dd.textContent.trim() : '';
@@ -227,6 +315,25 @@ window.__PROJECTS_CHECKS = async () => {
       const card2 = q('#proj-detail .proj-card[data-proj="memedl"]');
       const noMk = !!card2 && card2.querySelectorAll('.proj-actions a[href*="marketplace"]').length === 0;
       const licNotSpecified = !!card2 && /Not specified/.test(card2.textContent);
+      /* AT-PROJ-18: the strings this file renders follow the language toggle:
+         the category names, the licence tag projects.md does not state, the
+         description that is shown and the object count of the status bar. Read
+         back from the file, then the page is put back on English for the
+         checks that follow. */
+      const memedl = file.filter(p => p.id === 'memedl')[0] || {};
+      const toFr = await setLang('fr');
+      const frCats = qa('#proj-win .proj-cat .proj-cat-lbl').map(n => flat(n.textContent)).join('|');
+      const frTags = card2 ? [...card2.querySelectorAll('.proj-badge')].map(n => flat(n.textContent)) : [];
+      const frLicence = biText(memedl.license, 'fr');
+      const frShown = card2 ? w().getComputedStyle(card2.querySelector('.proj-desc .proj-l[data-lang="fr"]')).display : '';
+      const enHidden = card2 ? w().getComputedStyle(card2.querySelector('.proj-desc .proj-l[data-lang="en"]')).display : '';
+      const frCount = flat((q('#proj-status-count') || {}).textContent);
+      const backEn = await setLang('en');
+      const langOk = toFr && backEn && !!frLicence &&
+                     frCats === fileCats.map(c => biText(c.label, 'fr')).join('|') &&
+                     frTags.indexOf(frLicence) >= 0 &&
+                     frCount === fileCount + ' objets' &&
+                     frShown === 'inline' && enHidden === 'none';
       /* Escape closes the single window and takes the pane with it */
       w().document.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
       const winClosed = await waitFor(() => hidden(q('#proj-win')), 700);
@@ -311,7 +418,8 @@ window.__PROJECTS_CHECKS = async () => {
         catalogueDetail = 'error=' + (e && e.message);
       }
       const ok = dedupEn && dedupFr && noHeroDetails && markOk && winOpen && grouped && paneInWin &&
-                 firstOk && heroOk && imgsOk === 9 && gridOk && frameOk && barOk && barIcoOk && barIcoSingle && closeOk &&
+                 firstOk && heroOk && cardsOk && singleSource && langOk &&
+                 imgsOk === fileCount && gridOk && frameOk && barOk && barIcoOk && barIcoSingle && closeOk &&
                  winStatusOk && panelOk && swapped && selOk && titleOk &&
                  statusOk && btnsOk && btnIconsOk && fieldsOk && swapped2 && noMk && licNotSpecified &&
                  winClosed && paneClosed && reopened && mobileOk && closed && pStatusOk && propsClosed &&
@@ -322,6 +430,8 @@ window.__PROJECTS_CHECKS = async () => {
                           ', cats=' + catNames.join('|') + ':' + catCounts.join(',') +
                           ', pane=' + paneInWin + '/' + firstOk + '/' + heroOk +
                           ' (hero=' + heroes.length + '/' + heroesOk + ', icon=' + iconHeroes.length + ')' +
+                          ', cards=' + cardsOk + ' (' + cardsMatch + '/' + fileCount + ')' +
+                          ', source=' + singleSource + ', lang=' + langOk + ' (' + frCats + ' / ' + frCount + ')' +
                           ', xp=' + frameOk + '/' + barOk + '/' + barIcoOk + '/' + barIcoSingle + '/' + closeOk + '/' + winStatusOk + '/' + panelOk +
                           ', pick=' + swapped + '/' + selOk + '/' + titleOk + '/' + statusOk + '/' + btnsOk +
                           ', pbtn=' + btnIconsOk + ' (' + ghIco.w + 'x' + ghIco.h + '/' + ghIcoServed +

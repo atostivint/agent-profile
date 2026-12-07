@@ -234,3 +234,20 @@ URL de base des huit fichiers :
   (garde `geometry_guards` de tests/suite-geo.js sur la barre et son menu).
 - Licence : `img/kde3/LICENSE.crystalsvg`, comme les autres icones Crystal de ce
   dossier (auteurs KDE, LGPL 2.1 avec l'add-on explicite couvrant l'artwork).
+
+## img/xp/windows-xp-logo.svg (drapeau Windows XP, AT-STARTMENU-2)
+
+- Fichier : `img/xp/windows-xp-logo.svg`, SVG 100x60 (le drapeau a quatre
+  quartiers, sans wordmark), 12 417 octets, copie binaire exacte.
+- SHA-256 : `eb9e2a465249ed48baf5d791d795d3948ed27b531f5468ca465b63368ef1ac3f`
+- Source exacte : Wikimedia Commons, `File:Unofficial fan made Windows XP logo variant.svg`
+  <https://commons.wikimedia.org/wiki/File:Windows_XP_logo.svg>,
+  <https://upload.wikimedia.org/wikipedia/commons/6/6a/Unofficial_fan_made_Windows_XP_logo_variant.svg>
+  (HTTP 200, telecharge le 2026-12-07, SHA-256 identique au blob commite, 12 417 octets).
+- Role : logo de la barre de titre de stats.html (`.tb-ico`), logo du panneau
+  Proprietes (`html[data-theme="xp"] .brand-logo`), logo de la boite A propos
+  (`#about-win .about-logo`) et, depuis AT-STARTMENU-2, drapeau du bouton
+  Demarrer (`#tb-start .tb-start-flag` dans index.html, dessine par
+  css/startmenu.css a 16px de haut). Servi en HTTP 200 depuis ce depot.
+- Licence : fichier "unofficial fan made" de Commons, marque Microsoft citee
+  telle quelle, meme traitement que les autres actifs XP du depot.

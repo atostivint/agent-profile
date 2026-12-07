@@ -69,18 +69,11 @@ html[data-theme="xp"] .tb-start[aria-expanded="true"] {
   background: linear-gradient(180deg, #1c6a1a 0%, #237a1e 30%, #2f8d25 70%, #3f9f31 100%);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, .5);
 }
-/* The four pane flag of the Start button, drawn in CSS: no bitmap invented,
-   no asset added. Four 8px panes, a 1px gap, the slight skew the XP flag
-   reads as, and a white hairline between the panes. */
+/* AT-STARTMENU-2: the flag of the Start button is the real Windows XP flag
+   bitmap, img/xp/windows-xp-logo.svg (source, SHA-256 et URL dans
+   img/MANIFEST.md), not four flat CSS panes. Ratio 100x60, so 16px high. */
 .tb-start-flag {
-  flex: 0 0 18px; width: 18px; height: 16px; position: relative;
-  transform: skewY(-4deg); border-radius: 2px; overflow: hidden;
-  background:
-    linear-gradient(#f6553a, #d2401f) 0 0 / 8px 7px no-repeat,
-    linear-gradient(#8cc63f, #5f9e21) 10px 0 / 8px 7px no-repeat,
-    linear-gradient(#1ba7e8, #0a7cb8) 0 9px / 8px 7px no-repeat,
-    linear-gradient(#ffc61e, #e8a600) 10px 9px / 8px 7px no-repeat;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
+  flex: 0 0 auto; width: auto; height: 16px; display: block;
 }
 
 /* ---- Task area -------------------------------------------------------- */

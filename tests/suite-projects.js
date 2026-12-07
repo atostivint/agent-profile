@@ -5,10 +5,11 @@
    tests/suite-desktop.js calls it at the end of its shell entry, and this
    file is loaded before that one for the export to exist. */
 window.__PROJECTS_CHECKS = async () => {
-      /* AT-PROJ-DEDUP-1: the nine bullet lines of the open-source section are
-         gone, because the window already lists them; the section keeps its
-         heading, an anchor id the menus still target, one discreet button that
-         opens the window and the projects.md link for agents.
+      /* AT-PROJ-DEDUP-1: the nine bullet lines of the open-source block are
+         gone, because the window already lists them. AT-PAGE-REORG-2 folded
+         that block into the Selected work section: the lab-note carries the
+         anchor id the menus still target, one button that opens the window
+         and the projects.md link for agents.
          AT-PROJ-3: the folder window and the Properties sheet are one window
          now. The left pane groups the nine projects by the app they belong to
          (projects.md "Related app"), the right pane is the preview pane of the
@@ -17,8 +18,10 @@ window.__PROJECTS_CHECKS = async () => {
          is hidden, never printed as an empty word. */
       await setTheme('xp');
       await ensureEnglish();
-      const secEn = q('#lang-en section[aria-labelledby="open-source-projects"]');
-      const secFr = q('#lang-fr section[aria-labelledby="open-source-projects-fr"]');
+      const anchorEn = q('#lang-en #open-source-projects');
+      const anchorFr = q('#lang-fr #open-source-projects-fr');
+      const secEn = anchorEn && anchorEn.closest('section');
+      const secFr = anchorFr && anchorFr.closest('section');
       const slim = sec => !!sec && sec.querySelectorAll('ul, ol, li').length === 0 &&
                           sec.querySelectorAll('[data-open-projects]').length === 1 &&
                           !!sec.querySelector('a[href="/projects.md"]');

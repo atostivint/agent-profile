@@ -31,6 +31,13 @@
     font-size: 15.5px; line-height: 1.2; font-weight: 700;
     color: var(--head); font-variant-numeric: tabular-nums;
   }
+  /* AT-PAGE-REORG-2: the facts that used to sit in a separate About me
+     section close the intro now, as a short dim list under the lead. */
+  .win .body ul.intro-facts {
+    margin: 10px 0 0; padding: 0 0 0 18px;
+    color: var(--dim); font-size: 14px; line-height: 1.55;
+  }
+  .win .body ul.intro-facts li { margin: 0 0 3px; }
 
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; margin: 0 0 8px; }
   .hero-link {

@@ -31,13 +31,15 @@ window.__TESTS.push(
       };
       /* AT-RAIL-REMOVE-1: the sidebar is gone, so its two language buttons and
          its section links cannot come back. The language the page is showing
-         is read from the layer it actually displays: the About me heading of
-         the French block in French, the English one in English. */
+         is read from the layer it actually displays: the h1 of the French
+         block in French, the English one in English (AT-PAGE-REORG-2 merged
+         the old About me section into the intro, so the h1 is the heading
+         that identifies the visible layer). */
       const sidebarGone = !q('#site-rail') && !q('.rail') && !q('#rail-toggle') &&
                           qa('.rail button[data-lang], .rail .lang-switch').length === 0;
       const heading = () => {
-        const fr = q('#lang-fr #about-me-fr');
-        const en = q('#lang-en #about-me');
+        const fr = q('#lang-fr h1');
+        const en = q('#lang-en h1');
         if (fr && visible(fr)) return fr.textContent.trim();
         if (en && visible(en)) return en.textContent.trim();
         return '';
@@ -72,19 +74,19 @@ window.__TESTS.push(
       const headingBackFr = heading();
       const urlBackFr = new URL(w().location.href).searchParams.get('lang');
       const backFr = snap();
-      const roundTrip = headingBackFr === 'À propos' && urlBackFr === 'fr' && backFr.file === 'flag-us.ico' &&
+      const roundTrip = headingBackFr === 'Alexandre Tostivint' && urlBackFr === 'fr' && backFr.file === 'flag-us.ico' &&
                         stored() === 'fr';
       /* Persistence: no ?lang in the URL, so localStorage alone has to decide. */
       await load('index.html');
       const keptLang = w().document.documentElement.lang;
       const keptHeading = heading();
       const kept = snap();
-      const persisted = keptLang === 'fr' && keptHeading === 'À propos' && kept.file === 'flag-us.ico' &&
+      const persisted = keptLang === 'fr' && keptHeading === 'Alexandre Tostivint' && kept.file === 'flag-us.ico' &&
                         kept.label === 'English';
       const barLangOk = frBarText === 'Vous êtes un agent ? Le profil lisible par machine est' &&
                         enBarText === 'Are you an agent? The machine-readable profile is';
-      const ok = sidebarGone && headingFr === 'À propos' && urlFr === 'fr' && frOk && frSized &&
-                 headingEn === 'About me' && urlEn === 'en' && storedEn === 'en' && enOk &&
+      const ok = sidebarGone && headingFr === 'Alexandre Tostivint' && urlFr === 'fr' && frOk && frSized &&
+                 headingEn === 'Alexandre Tostivint' && urlEn === 'en' && storedEn === 'en' && enOk &&
                  roundTrip && persisted && barLangOk;
       return { ok, detail: 'sidebarGone=' + sidebarGone + ', headingFr=' + headingFr + '/' + urlFr +
                           ', barFr=' + frBarText + ', barEn=' + enBarText +

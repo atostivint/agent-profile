@@ -244,3 +244,67 @@
   @media print {
     html[data-theme] .bar { display: none; }
   }
+  /* ---- AT-V2-PORTAL-1: the four retro tabs, sober ---------------------
+     This sheet is the neutral decorator: it owns the window frame of a
+     theme that names no chrome of its own. The retro sheet follows the same
+     rule, and it is the declination used whenever the document carries no
+     theme of the desktop (xp, xp-dark, kde3, xmas). Four :not() guard the
+     other four blocks, so this one never wins over a theme that names
+     itself, whatever the sheet order.
+
+     Sober means: no gradient anywhere, one hairline per boundary, 6 px
+     radii, a single accent on the two actions and the section titles, and
+     the mono face kept for the metadata lines only. Ink #1a2233 on #ffffff
+     is 15.2:1, the dim #475569 7.5:1, the head #14203a 15.9:1, the accent
+     #1f4fd8 6.6:1, the tab ink #3c4a5e on #f5f7fa 8.0:1, white on the flat
+     #1f4fd8 button 6.6:1, the AWS badge #a25700 5.4:1 and the Azure one
+     #005a9e 7.1:1 on the #f7f9fc box: AA everywhere, no button below 4.5. */
+  html:not([data-theme="xp"]):not([data-theme="xp-dark"]):not([data-theme="kde3"]):not([data-theme="xmas"]) .retro-page {
+    --rp-font: system-ui, -apple-system, "Segoe UI", Roboto, Verdana, sans-serif;
+    --rp-bg: #ffffff;
+    --rp-ink: #1a2233;
+    --rp-head: #14203a;
+    --rp-dim: #475569;
+    --rp-line: #dfe5ec;
+    --rp-accent: #1f4fd8;
+    --rp-radius: 6px;
+    --rp-header-bg: #fafbfd;
+    --rp-header-line: #dfe5ec;
+    --rp-nav-bg: #f5f7fa;
+    --rp-nav-line: #dfe5ec;
+    --rp-tab-ink: #3c4a5e;
+    --rp-tab-hover-bg: #ffffff;
+    --rp-tab-hover-line: #cfd8e3;
+    --rp-tab-active-bg: #ffffff;
+    --rp-tab-active-line: #cfd8e3;
+    --rp-tab-active-ink: #14203a;
+    --rp-box-bg: #f7f9fc;
+    --rp-box-line: #dfe5ec;
+    --rp-field-bg: #ffffff;
+    --rp-btn-a: #1f4fd8;
+    --rp-btn-b: #1f4fd8;
+    --rp-btn-line: #1a42b4;
+    --rp-btn-ink: #ffffff;
+    --rp-btn2-a: #ffffff;
+    --rp-btn2-b: #ffffff;
+    --rp-btn2-line: #cfd8e3;
+    --rp-btn2-ink: #1a2233;
+    --rp-hit-bg: #e8eefc;
+    --rp-track: #f5f7fa;
+    --rp-thumb-a: #cfd8e3;
+    --rp-thumb-b: #b6c2d2;
+    --rp-thumb-line: #a8b6c8;
+    --rp-badge-aws: #a25700;
+    --rp-badge-azure: #005a9e;
+    --rp-scroll-h: 470px;
+  }
+  html:not([data-theme="xp"]):not([data-theme="xp-dark"]):not([data-theme="kde3"]):not([data-theme="xmas"]) .retro-page .retro-header {
+    border-bottom-width: 1px;
+  }
+  html:not([data-theme="xp"]):not([data-theme="xp-dark"]):not([data-theme="kde3"]):not([data-theme="xmas"]) .retro-page .retro-btn-primary:hover {
+    filter: none; background: #1a42b4;
+  }
+  html:not([data-theme="xp"]):not([data-theme="xp-dark"]):not([data-theme="kde3"]):not([data-theme="xmas"]) .retro-page .retro-tab,
+  html:not([data-theme="xp"]):not([data-theme="xp-dark"]):not([data-theme="kde3"]):not([data-theme="xmas"]) .retro-page .retro-tab-active {
+    border-radius: 4px 4px 0 0;
+  }

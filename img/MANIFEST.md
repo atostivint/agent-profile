@@ -300,3 +300,49 @@ URL de base des huit fichiers :
 - Provenance a relire : ce fichier n'a pas ete retelecharge par AT-STARTMENU-3.
   Il derive du SVG Commons deja versionne dans le depot, dont l'URL et le
   SHA-256 sont ci-dessus.
+
+## img/icons/brand/ (icones des boutons GitHub et Marketplace, AT-PROJ-5)
+
+Trois fichiers, aucun redessine : deux copies binaires exactes et la licence de
+la source du glyphe. Ils habillent les boutons `GitHub` et `Marketplace` en bas
+du volet Details de la fenetre Projets : `js/projects-explorer.js` pose l'icone
+dans le lien d'apres sa cible, `css/projects-explorer.css` la peint en masque,
+donc elle prend la couleur du texte du bouton dans chaque theme.
+
+| Fichier | SHA-256 | Detail |
+| --- | --- | --- |
+| `img/icons/brand/github-mark.png` | `74cf90ac2fe6624ab1056cacea11cf7ed4f8bef54bbb0e869638013bba45bc08` | PNG 32x32, 8 bits, RGBA, non entrelace, 958 octets |
+| `img/icons/brand/bootstrap-shop.svg` | `657ce97e1e971d1902d3c9cddd1517401454c124c8b17ce1970965366902fce0` | SVG 16x16, `viewBox="0 0 16 16"`, 877 octets |
+| `img/icons/brand/LICENSE-bootstrap-icons.txt` | `0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969` | licence MIT de Bootstrap Icons, 1 093 octets |
+
+- `github-mark.png` : GitHub Mark officiel (invertocat), servi tel quel par le
+  CDN officiel de GitHub, <https://github.githubassets.com/favicons/favicon.png>
+  (HTTP 200, `Content-Type: image/png`, 958 octets, releve du 2026-12-07). C'est
+  le meme SHA-256 que `img/xp/github-mark.png` (img/xp/MANIFEST-additions.md),
+  copie dans un dossier neutre parce que le bouton existe dans tous les themes et
+  pas seulement en XP. Aucune transformation : ni redimensionnement ni retouche,
+  la taille d'affichage est posee en CSS. Marque GitHub servie publiquement par
+  son CDN (charte sur <https://github.com/logos>).
+- `bootstrap-shop.svg` : glyphe `shop` de Bootstrap Icons v1.11.3,
+  <https://raw.githubusercontent.com/twbs/icons/v1.11.3/icons/shop.svg>
+  (HTTP 200, `image/svg+xml`, 877 octets, releve du 2026-12-07), version epinglee
+  comme les Twemoji du theme Noel. C'est le seul fichier de ce dossier qui n'est
+  pas specifique a une marque, et le choix est argumente : le bouton
+  `Marketplace` mene a la page Hermes Agent du plugin, dont l'icone de site
+  (<https://hermes-agent.nousresearch.com/favicon.ico>, PNG 48x48, 4 100 octets,
+  HTTP 200) est un portrait en pixel art qui devient illisible a 13 px. Le
+  pictogramme de boutique garde le sens de la destination et reste lisible a
+  cette taille. Licence MIT, texte integral dans
+  `img/icons/brand/LICENSE-bootstrap-icons.txt` (copie exacte de
+  <https://raw.githubusercontent.com/twbs/icons/v1.11.3/LICENSE>), copyright
+  2019-2024 The Bootstrap Authors.
+- Servis en HTTP 200 depuis ce depot : assertion `pbtn=` du test `projects_cards`
+  de `tests.html`, qui lit le chemin dans le masque calcule des deux boutons et
+  fait un `fetch` direct sur les deux fichiers.
+- Les deux fichiers texte (`bootstrap-shop.svg` et
+  `LICENSE-bootstrap-icons.txt`) sont en LF dans l'index, comme le reste du
+  depot : les SHA-256 ci-dessus sont ceux des octets versionnes, et un checkout
+  Windows avec `core.autocrlf=true` les rend CRLF dans l'arbre de travail, ce qui
+  change le SHA du fichier sur disque sans changer celui du blob (meme remarque
+  que pour les licences Twemoji et Crystal SVG plus haut). `github-mark.png`
+  n'est pas concerne, c'est un binaire.

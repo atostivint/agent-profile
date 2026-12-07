@@ -44,6 +44,25 @@
       if (alt) img.setAttribute('alt', alt);
     });
   };
+  /* AT-PROJ-5: the buttons at the bottom of the pane carry a real icon, the
+     official GitHub mark and the Bootstrap Icons store glyph, both served by
+     this repository (img/MANIFEST.md) and tinted by css/projects-explorer.css
+     in the colour of the button text, so every theme keeps its contrast. The
+     target of the link picks the icon; the label stays in the markup. */
+  const decoratePbtn = () => {
+    detail.querySelectorAll('.proj-actions .proj-pbtn').forEach(btn => {
+      if (btn.querySelector('.proj-pbtn-ico')) return;
+      const href = btn.getAttribute('href') || '';
+      const key = /\/\/github\.com\//.test(href) ? 'github'
+        : /\/marketplace\//.test(href) ? 'marketplace' : '';
+      if (!key) return;
+      const ico = document.createElement('span');
+      ico.className = 'proj-pbtn-ico';
+      ico.dataset.ico = key;
+      ico.setAttribute('aria-hidden', 'true');
+      btn.insertBefore(ico, btn.firstChild);
+    });
+  };
   const select = item => {
     if (!item) return;
     const slug = item.dataset.proj;
@@ -123,6 +142,7 @@
   document.addEventListener('profile-langchange', e => {
     syncAlts(e && e.detail && e.detail.lang === 'fr' ? 'fr' : 'en');
   });
+  decoratePbtn();
   hideEmptyFields();
   syncAlts(document.documentElement.lang === 'fr' ? 'fr' : 'en');
   if (detail) detail.hidden = true;

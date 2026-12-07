@@ -19,6 +19,11 @@
      left the viewport. The tooltip is one element, created on show and
      removed on hide, position fixed and clamped inside the viewport, so the
      scrolling window never cuts it and it never widens the page at 390 px.
+     AT-V2-PORTAL-1: on the tabbed page a tag also answers on click, so a
+     visitor without a pointer that hovers reads the same context in the line
+     under the field. The text is the one the tag already carries, or the one
+     of its category row, exactly as the tooltip reads it: nothing is written
+     here that the page does not state.
      Everything is scoped to .skills-finder and .skills-list. The Internet
      Explorer find bar is js/toolbar-search.js and is not touched: it works on
      #xp-search and on its own mark[data-search-hit] elements. */
@@ -160,6 +165,17 @@
        hook to keep the context in step with the keyboard. */
     el.addEventListener('focusin', () => { show(el); });
     el.addEventListener('focusout', () => { if (host === el) hide(); });
+    /* Click and tap answer in the line under the field: the same context the
+       tooltip shows on hover, without having to hover. */
+    el.addEventListener('click', () => {
+      const text = textOf(el, lang());
+      if (!text) return;
+      const list = el.closest('.skills-list');
+      const section = list ? list.closest('section') : null;
+      const out = section ? section.querySelector('.skills-out') : null;
+      if (!out) return;
+      out.textContent = el.textContent.trim() + ' : ' + text;
+    });
   });
   /* Scrolling follows the tag instead of dropping the tooltip: focusing a tag
      that sits lower in the window makes the browser scroll it into view, and

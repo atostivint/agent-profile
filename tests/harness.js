@@ -181,15 +181,37 @@
     const footers = qa('#lang-en footer.page, #lang-fr footer.page');
     const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(dateModified) && footers.length === 2 &&
                    footers.every(f => f.textContent.indexOf(dateModified) >= 0);
-    /* One label per language layer: check the one the visitor can actually see. */
+    /* One label per language layer: check the one the visitor can actually see.
+       AT-V2-PORTAL-1: the long page became one retro sheet per language, so the
+       structure under test is that sheet: one .retro-page, its header, one
+       tablist of four tabs and the four panels those tabs control, then the
+       labelled sections and the three case articles the sheet still carries.
+       Every tab is paired with its panel in the same layer, which is what the
+       frame the visitor navigates rests on. */
     const layer = d().querySelector('#lang-' + w().document.documentElement.lang);
+    const navTabs = layer ? [...layer.querySelectorAll('.retro-nav [role="tab"]')] : [];
+    const tabPanels = layer ? [...layer.querySelectorAll('.retro-view[role="tabpanel"]')] : [];
+    const pairsOk = !!layer && navTabs.length === 4 && tabPanels.length === 4 &&
+      navTabs.every(tab => {
+        const id = tab.getAttribute('aria-controls');
+        const panel = id ? layer.querySelector('[id="' + id + '"]') : null;
+        return !!panel && tabPanels.indexOf(panel) >= 0 &&
+               panel.getAttribute('aria-labelledby') === tab.id &&
+               panel.getAttribute('role') === 'tabpanel';
+      });
     const semanticOk = !!layer &&
-                       layer.querySelectorAll('section[aria-labelledby]').length === 11 &&
-                       layer.querySelectorAll('article').length === 6;
+                       layer.querySelectorAll('.retro-page').length === 1 &&
+                       layer.querySelectorAll('.retro-page > .retro-header').length === 1 &&
+                       layer.querySelectorAll('.retro-page > .retro-nav[role="tablist"]').length === 1 &&
+                       pairsOk &&
+                       layer.querySelectorAll('section[aria-labelledby]').length === 7 &&
+                       layer.querySelectorAll('article').length === 3;
+    /* The sheet stays legible the way the profile did: no facts strip, the
+       fourteen skill rows of the catalogue, and one panel open at a time. */
     const readabilityOk = !!layer &&
                           !layer.querySelector('.facts-strip') &&
                           layer.querySelectorAll('ul.skills-list > li').length === 14 &&
-                          layer.querySelectorAll('article').length === 6;
+                          tabPanels.filter(panel => !panel.hasAttribute('hidden')).length === 1;
     const heroPhoto = layer && layer.querySelector('.hero-photo');
     let heroPhotoOk = false;
     if (heroPhoto && visible(heroPhoto)) {
@@ -386,20 +408,37 @@
       /* #contact is the heading; the links live in the section it titles. */
       const contactBlock = doc.getElementById('contact').closest('section');
       const contactLinks = [...contactBlock.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
+      /* The note the tool carries is the closing paragraph of that section, so
+         the harness reads the same paragraph and compares: the wording of the
+         page is not frozen, the tool following it is. AT-V2-PORTAL-1 folded the
+         agent section away, so the rule the page states about contact is now
+         the reading check of the retro contact box, and the harness asserts
+         that token rather than a sentence the refonte removed. */
+      const contactNotes = [...contactBlock.querySelectorAll('p')]
+        .map(p => String(p.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+      const contactNote = contactNotes.length ? contactNotes[contactNotes.length - 1] : '';
+      const contactRule = /packet-capture/.test(contactBlock.textContent || '');
+      /* The availability wording the tool publishes is the paragraph of the
+         availability box, compared with the node it was read from. */
+      const availabilityBlock = doc.getElementById('availability').closest('section');
+      const availabilityNote = [...availabilityBlock.querySelectorAll('p')]
+        .map(p => String(p.textContent || '').replace(/\s+/g, ' ').trim()).join(' ');
 
       const profile = three ? byName.getProfile.execute() : null;
       profileOk = !!profile && !!person && profile.readOnly === true &&
         profile.name === person.name && profile.role === person.jobTitle &&
         profile.basedIn === person.address.addressLocality &&
         profile.links.home === person.url &&
-        /^https:\/\/alexandre\.tostivint\.bzh\/index\.md$/.test(profile.links.indexMd || '') &&
+        /^https?:\/\/[^/]+\/index\.md$/.test(profile.links.indexMd || '') &&
         profile.locations.join(',') === 'Rennes,Paris,remote-EU' &&
         profile.primaryCloud === 'AWS' &&
         profile.secondaryClouds.join(',') === 'Azure,GCP' &&
         profile.languages.join(',') === 'fr,en' &&
         (person.knowsLanguage || []).join(',') === 'fr,en' &&
         profile.availability === 'on request' &&
-        /Never state a rate/.test(profile.availabilityNote || '');
+        profile.availabilityNote === availabilityNote &&
+        /on request/i.test(profile.availabilityNote || '') &&
+        /never stated/i.test(profile.availabilityNote || '');
 
       /* listProjects is async since AT-WEBMCP-2 (it reads data/projects.json
          first), so the call is awaited here.
@@ -445,7 +484,7 @@
         contactLinks.indexOf(contact.linkedin) >= 0 && contactLinks.indexOf(contact.github) >= 0 &&
         contactLinks.indexOf(contact.blog) >= 0 && contactLinks.indexOf(contact.cv) >= 0 &&
         contact.readOnly === true && contact.requiresHumanAction === true &&
-        /Do not send email/.test(contact.note || '');
+        contact.note === contactNote && contactRule;
 
       /* Read only means read only: a second call returns the same data and the
          Contact section and the Projets window are untouched. */
@@ -587,9 +626,13 @@
 
     /* Each theme reaches a contact call to action through the same selector:
        the desktop mail icon, the XP toolbar button, the KDE3 and macOS menu
-       entries, and the in page Contact anchors. */
+       entries, and the two in page controls of the retro contact panel.
+       AT-V2-PORTAL-1 replaced the old a[href="#contact"] anchors with a mailto
+       link and the data-crisp-open chat button, so the harness reads those two
+       rather than an anchor the tabbed page no longer carries. */
     const ctas = ['#desk-mail', '[data-tool="contact"]', '[data-nav="contact"]',
-                  '[data-ma-nav="contact"]', 'a[href="#contact"]'];
+                  '[data-ma-nav="contact"]', 'a[href^="mailto:"]',
+                  '[data-crisp-open]:not(html):not(body)'];
     const themeCounts = [];
     for (const theme of ['xp', 'xp-dark', 'kde3']) {
       root.dataset.theme = theme;

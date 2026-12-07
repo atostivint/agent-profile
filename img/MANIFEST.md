@@ -244,15 +244,18 @@ URL de base des huit fichiers :
   <https://commons.wikimedia.org/wiki/File:Windows_XP_logo.svg>,
   <https://upload.wikimedia.org/wikipedia/commons/6/6a/Unofficial_fan_made_Windows_XP_logo_variant.svg>
   (HTTP 200, telecharge le 2026-12-07, SHA-256 identique au blob commite, 12 417 octets).
-- Role : logo de la barre de titre de stats.html (`.tb-ico`), logo du panneau
-  Proprietes (`html[data-theme="xp"] .brand-logo`) et logo de la boite A propos
+- Role : logo du panneau Proprietes de stats.html (`html[data-theme="xp"]
+  .brand-logo`, 52x52) et logo de la boite A propos d'index.html
   (`#about-win .about-logo`, 72x48, ou le wordmark complet est voulu). Servi en
   HTTP 200 depuis ce depot.
+- Il ne sert plus dans la barre de titre de stats.html : `.tb-ico` prend
+  desormais `img/xp/windows-xp-flag.svg` (AT-STARTMENU-3-STATS), et il ne reste
+  donc dans stats.html que le `.brand-logo` du panneau Proprietes.
 - AT-STARTMENU-2 l'avait aussi pose comme drapeau du bouton Demarrer
   (`#tb-start .tb-start-flag`), ce qui y ecrasait le wordmark dans 27x16 px.
   AT-STARTMENU-3 a retire cet usage : le bouton Demarrer prend desormais
   `img/xp/windows-xp-flag.svg` (section suivante), ce fichier garde le
-  wordmark pour la boite A propos et stats.html.
+  wordmark pour la boite A propos et le `.brand-logo` de stats.html.
 - Licence : fichier "unofficial fan made" de Commons, marque Microsoft citee
   telle quelle, meme traitement que les autres actifs XP du depot.
 
@@ -290,7 +293,8 @@ URL de base des huit fichiers :
 - Role : drapeau du bouton Demarrer (`#tb-start .tb-start-flag` dans index.html,
   dessine par css/startmenu.css a 17 px de haut, largeur laissee au ratio de
   l'actif). Le wordmark complet reste dans la boite A propos
-  (`#about-win .about-logo`, 72x48) et dans stats.html (`.tb-ico`).
+  (`#about-win .about-logo`, 72x48) et dans le panneau Proprietes de stats.html
+  (`.brand-logo`).
 - Garde : l'entree `geometry_guards` de tests/suite-geo.js verifie que l'image
   du bouton pointe sur ce fichier, mesure 16 a 18 px de haut et 17 a 21 px de
   large, et que sa boite garde le ratio de l'actif.

@@ -29,7 +29,7 @@ l'arbre de travail (voir la note LF/CRLF en fin de fichier).
 | `img/projects/opencode-a2a.png` | icone | 64x64 | 2378 | `0bde0be647fdb3b4eead631954dddc60e0507a589f219b4a4ffed5be9a0734a4` |
 | `img/projects/opencode-model-presets.svg` | icone | 64x64 | 600 | `e872577722818ab7b6ecab8cab6e507ea971c51f0c17e425a8e5c66d62c86c07` |
 | `img/projects/opencode-new-session.svg` | icone | 64x64 | 675 | `34fafa16988750a060f39b466a37cfe8b9aba5be8ecaa08fa81581055e4adf02` |
-| `img/projects/tronic-printer-app.svg` | icone | 64x64 | 1360 | `6f636f6c251647c1f495113c1386c6f76c0c61d9bf6d8269b5f2ad1d3d1e7e62` |
+| `img/projects/tronic-printer-app.svg` | icone | 256x256 | 1360 | `6f636f6c251647c1f495113c1386c6f76c0c61d9bf6d8269b5f2ad1d3d1e7e62` |
 | `img/projects/headers/busybar-apps-dev.webp` | header | 640x168 | 8414 | `46ef06d78182d6fbfb426325a23b748d1477794f0787fc05181c506d43dd362d` |
 | `img/projects/headers/hermes-adaptive-effort.webp` | header | 640x320 | 10410 | `35f451d470641bc1dc5610a24a9799547efb57cc7bcb89bea627c2c11d7e5adc` |
 | `img/projects/headers/hermes-compute-priority.webp` | header | 640x320 | 17498 | `56fac5d331e72c5b5f5ba40373ca7e908ddc356121cd3325aa6aadcc10883877` |
@@ -78,7 +78,7 @@ pour la page, aucun depot ne publiant d'image exploitable a cette taille.
 | hermes-vitals-light | `img/projects/hermes-vitals-light.svg` | dessinee | aucune | SVG 64x64 |  |
 | hermes-compute-priority | `img/projects/hermes-compute-priority.svg` | dessinee | aucune | SVG 64x64 |  |
 | hermes-hindsight-plus | `img/projects/hermes-hindsight-plus.svg` | dessinee | aucune | SVG 64x64 |  |
-| tronic-printer-app | `img/projects/tronic-printer-app.svg` | dessinee | aucune | SVG 64x64 |  |
+| tronic-printer-app | `img/projects/tronic-printer-app.svg` | dessinee, anterieure a AT-PROJ-3, inchangee | aucune | SVG 256x256 |  |
 | memedl | `img/projects/memedl.svg` | dessinee | aucune | SVG 64x64 |  |
 | opencode-new-session | `img/projects/opencode-new-session.svg` | dessinee | aucune | SVG 64x64 |  |
 | bc250-ansible | `img/projects/bc250-ansible.svg` | dessinee | aucune | SVG 64x64 |  |
@@ -112,7 +112,9 @@ Ces depots ne publient aucune image au format exploitable :
   (11x11). Affiches en 32x32, ils ne montrent rien.
 - Aucune de ces icones ne porte d'information sur Alexandre ou sur le contenu du
   depot : ce sont des reperes visuels, au meme format que les icones deja en place
-  (64x64, fond arrondi, `role="img"` et `aria-label` en Title Case).
+  (64x64, fond arrondi). Douze des treize SVG dessines portent en plus `role="img"`
+  et un `aria-label` en Title Case : `tronic-printer-app.svg` est anterieur a cette
+  passe, reste en 256x256 et ne porte ni l'un ni l'autre, et il n'a pas ete modifie.
 
 ## Les deux icones publiees par la voie A (B1)
 

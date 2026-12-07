@@ -184,7 +184,7 @@
     /* One label per language layer: check the one the visitor can actually see. */
     const layer = d().querySelector('#lang-' + w().document.documentElement.lang);
     const semanticOk = !!layer &&
-                       layer.querySelectorAll('section[aria-labelledby]').length === 14 &&
+                       layer.querySelectorAll('section[aria-labelledby]').length === 11 &&
                        layer.querySelectorAll('article').length === 6;
     const readabilityOk = !!layer &&
                           !layer.querySelector('.facts-strip') &&

@@ -420,3 +420,57 @@
     }
     html[data-theme="kde3"] .win { box-shadow: none; }
   }
+  /* ---- AT-V2-PORTAL-1: the four retro tabs, in Plastik ----------------
+     Konqueror 3.5 reading a page of 2003: DejaVu Sans, 2 px radii, the
+     off-white #fefefc document of the theme, the grey Plastik faces for the
+     tab row and the secondary action, and the Mandriva selection blue on
+     the section titles and the links. Ink #000000 on #fefefc is 20.8:1, the
+     dim #3a3a3a 11.3:1, the accent #0000ee 9.3:1, the tab ink #355070 on
+     the #efebe7 row 7.0:1, the primary action from #2a5cb8 to the measured
+     selectBackground #21449c (white text 6.32:1 and 8.85:1), the AWS badge
+     #8a4a00 6.9:1 and the Azure one #003d80 10.6:1 on the box face. */
+  html[data-theme="kde3"] .retro-page {
+    --rp-font: "DejaVu Sans", Verdana, Tahoma, sans-serif;
+    --rp-bg: #fefefc;
+    --rp-ink: #000000;
+    --rp-head: #000000;
+    --rp-dim: #3a3a3a;
+    --rp-line: #b4b4b4;
+    --rp-accent: #0000ee;
+    --rp-radius: 2px;
+    --rp-header-bg: linear-gradient(180deg, #edf2f8 0%, #dde6f0 100%);
+    --rp-header-line: #4c72a8;
+    --rp-nav-bg: #efebe7;
+    --rp-nav-line: #b5afa6;
+    --rp-tab-ink: #355070;
+    --rp-tab-hover-bg: #e2e9f2;
+    --rp-tab-hover-line: #b7c8de;
+    --rp-tab-active-bg: #fefefc;
+    --rp-tab-active-line: #8ea7c7;
+    --rp-tab-active-ink: #244a7a;
+    --rp-box-bg: #f7f8fa;
+    --rp-box-line: #c3ccd8;
+    --rp-field-bg: #fefefc;
+    --rp-btn-a: #2a5cb8;
+    --rp-btn-b: #21449c;
+    --rp-btn-line: #1a3470;
+    --rp-btn-ink: #ffffff;
+    --rp-btn2-a: #ffffff;
+    --rp-btn2-b: #e2e2e2;
+    --rp-btn2-line: #8c867e;
+    --rp-btn2-ink: #000000;
+    --rp-hit-bg: #ffffcc;
+    --rp-track: #e8e8e8;
+    --rp-thumb-a: #d2d2d2;
+    --rp-thumb-b: #b4b4b4;
+    --rp-thumb-line: #8a8a8a;
+    --rp-badge-aws: #8a4a00;
+    --rp-badge-azure: #003d80;
+    --rp-scroll-h: 470px;
+  }
+  /* the highlighted tag of the finder is the pale yellow of a KFind hit,
+     with the black text of the theme */
+  html[data-theme="kde3"] .retro-page .retro-pill-hit,
+  html[data-theme="kde3"] .retro-page .retro-pill.is-hit {
+    box-shadow: inset 0 0 0 1px #8a8a8a;
+  }

@@ -55,3 +55,63 @@
     box-shadow: 3px -3px 0 -1px #ffffff, 3px -3px 0 0 #0a246a;
   }
   html[data-theme="xp"] .win.is-maximized { max-width: none; margin: 10px 8px; }
+  /* ---- AT-V2-PORTAL-1: the four retro tabs, in Luna -------------------
+     The white sheet keeps the colours of the scheme: Tahoma, hard corners,
+     the navy of the welcome screen on the section titles and on the links,
+     the raised cream face on the secondary action, and the measured
+     #2f6fe0 to #1a5fd0 on the primary one (white text, 4.70:1 at the top of
+     the gradient and 5.85:1 at its foot, AA for 12.5 px bold). Ink #1b1b1b
+     on #ffffff is 17.2:1, the dim #465770 7.3:1, the head #0b2a5b 13.0:1,
+     the accent #0a246a 14.2:1, the tab ink #2c4a75 on the #f3f6fb tab row
+     8.3:1, the AWS badge #a25700 5.4:1 and the Azure one #005a9e 7.1:1 on
+     the #f8fafd box. Hard corners: Luna has no rounded panel, and the tabs
+     keep their 2 px shoulder like the browser tabs of IE6. */
+  html[data-theme="xp"] .retro-page {
+    --rp-font: Tahoma, Verdana, sans-serif;
+    --rp-bg: #ffffff;
+    --rp-ink: #1b1b1b;
+    --rp-head: #0b2a5b;
+    --rp-dim: #465770;
+    --rp-line: #b8c7dc;
+    --rp-accent: #0a246a;
+    --rp-radius: 0px;
+    --rp-header-bg: linear-gradient(180deg, #eef3fa 0%, #dce6f4 100%);
+    --rp-header-line: #2b579a;
+    --rp-nav-bg: #f3f6fb;
+    --rp-nav-line: #b8c7dc;
+    --rp-tab-ink: #2c4a75;
+    --rp-tab-hover-bg: #e6eef9;
+    --rp-tab-hover-line: #c5d5eb;
+    --rp-tab-active-bg: #ffffff;
+    --rp-tab-active-line: #9ab0d1;
+    --rp-tab-active-ink: #0b3a82;
+    --rp-box-bg: #f8fafd;
+    --rp-box-line: #c5d2e3;
+    --rp-field-bg: #ffffff;
+    --rp-btn-a: #2f6fe0;
+    --rp-btn-b: #1a5fd0;
+    --rp-btn-line: #14489f;
+    --rp-btn-ink: #ffffff;
+    --rp-btn2-a: #ffffff;
+    --rp-btn2-b: #ece9d8;
+    --rp-btn2-line: #7f9db9;
+    --rp-btn2-ink: #1b1b1b;
+    --rp-hit-bg: #fff6bf;
+    --rp-track: #f3f1e9;
+    --rp-thumb-a: #c8dcf9;
+    --rp-thumb-b: #a5c4f5;
+    --rp-thumb-line: #7ea6e0;
+    --rp-badge-aws: #a25700;
+    --rp-badge-azure: #005a9e;
+    --rp-scroll-h: 470px;
+  }
+  html[data-theme="xp"] .retro-page .retro-tab,
+  html[data-theme="xp"] .retro-page .retro-tab-active {
+    border-radius: 2px 2px 0 0;
+  }
+  /* the search hit of the competence finder is the highlighter yellow IE6
+     gave a find result, not a blue tint */
+  html[data-theme="xp"] .retro-page .retro-pill-hit,
+  html[data-theme="xp"] .retro-page .retro-pill.is-hit {
+    box-shadow: inset 0 0 0 1px #c8a200;
+  }

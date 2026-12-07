@@ -118,11 +118,18 @@
   };
   /* AT-SCROLL-1: above 600px the main window scrolls its own visible
      language panel, under 600px the page scrolls. Resolved on every read so
-     a language switch moves the cell to the panel now on screen. */
+     a language switch moves the cell to the panel now on screen.
+     AT-V2-PORTAL-POLISH-1: the retro sheet of AT-V2-PORTAL-1 scrolls its own
+     panel, so above 600px the host is .retro-scroll inside the visible
+     language layer rather than the layer itself, which no longer overflows.
+     Both are read on every call, so the cell follows whichever of the two is
+     the scroll host right now. */
   const mainPanel = () => {
     const panel = document.querySelector('.win .lang:not([hidden])');
     if (!panel) return null;
-    return panel.scrollHeight - panel.clientHeight > 1 ? panel : null;
+    if (panel.scrollHeight - panel.clientHeight > 1) return panel;
+    const sheet = panel.querySelector('.retro-page .retro-scroll');
+    return sheet && sheet.scrollHeight - sheet.clientHeight > 1 ? sheet : null;
   };
   const pctOf = cell => {
     const target = targetOf(cell);

@@ -103,7 +103,6 @@
     --rp-thumb-line: #7ea6e0;
     --rp-badge-aws: #a25700;
     --rp-badge-azure: #005a9e;
-    --rp-scroll-h: 470px;
   }
   html[data-theme="xp"] .retro-page .retro-tab,
   html[data-theme="xp"] .retro-page .retro-tab-active {

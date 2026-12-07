@@ -242,7 +242,15 @@ window.__TESTS.push(
       const xpBits = ['.xp-toolbar', '.xp-address', '.xp-controls', '.bar .xp-ie-icon'];
       const shownKde = xpBits.filter(s => visible(q(s)));
       const dotsKde = qa('.bar .dot').filter(visible).length;
-      const before = cssPseudo('h1', '::before', 'content');
+      /* AT-V2-PORTAL-POLISH-1: the KDE 3.5 page icon the theme paints through
+         `html[data-theme="kde3"] h1::before` was the empty square a reader saw
+         in front of "Alexandre Tostivint" on the retro sheet, so the sheet
+         kills the ornament on its own headings. Both halves are asserted: the
+         decoration is still declared for the theme in css/theme-kde3.css, and
+         the heading of the sheet renders no pseudo content at all. */
+      const kdeIconCss = /html\[data-theme="kde3"\] h1::before/.test(await stylesText());
+      const before = cssPseudo('.win .body .retro-page h1', '::before', 'content');
+      const h1OrnamentGone = kdeIconCss && before === 'none';
       /* AT-RAIL-REMOVE-1: the hero quicklinks bar (CV, LinkedIn, E-mail, Blog
          and the Projects (9) accordion) is gone in both language layers, and
          the sidebar that carried the rail-foot copy of those links is gone
@@ -837,7 +845,7 @@ window.__TESTS.push(
                  noPrefOptions.join(',') === 'xp,xp-dark,kde3,xmas' && noPrefCheckedOk &&
                  wallpaperOk && xpDarkKept && bogusOk && defaultStoredOk && kdeStyled &&
                  mandrivaLabel && mandrivaOk && kdePagesOk && xmasOk &&
-                 !shownKde.length && dotsKde === 3 && before && before !== 'none' &&
+                 !shownKde.length && dotsKde === 3 && h1OrnamentGone &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controlsOk && toolbarOneRow && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
                  sidebarGone && langOk &&

@@ -16,6 +16,13 @@
     --fit-green: #0f7b3f;
     --fit-amber: #8a5a00;
     --fit-red: #a3221c;
+    /* The finder field of the profile is an interactive control, so its one
+       border owes WCAG 2.1 1.4.11 a 3:1 against the face it is drawn on and
+       against the surface behind it. #6b7f96 clears both on the white field
+       (4.12:1) and on the #f5f6f7 finder (3.80:1); every theme names its own
+       value in css/theme-*.css, at the level of the html element so the
+       chrome and the retro sheet read the same one. */
+    --skills-q-line: #6b7f96;
   }
   html[data-theme="xp"] { --fit-green: #1e6b2f; --fit-amber: #7a4b00; --fit-red: #9c1c14; }
   html[data-theme="xp-dark"] { --fit-green: #7fd4a0; --fit-amber: #e0b341; --fit-red: #f08a84; }
@@ -205,7 +212,7 @@
   }
   .skills-q {
     flex: 1 1 240px; min-width: 0; box-sizing: border-box; margin: 0; padding: 6px 8px;
-    border: 1px solid var(--line); border-radius: 6px;
+    border: 1px solid var(--skills-q-line); border-radius: 6px;
     background: var(--panel); color: var(--ink);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 13px; line-height: 1.3;
@@ -330,7 +337,7 @@
      highlighter yellow a search hit has always had on this desktop. */
   html[data-theme="xp"] .skills-finder { border-radius: 0; }
   html[data-theme="xp"] .skills-q {
-    border-radius: 0; border-color: #7f9db9; background: #ffffff; color: #1b1b1b;
+    border-radius: 0; border-color: var(--skills-q-line); background: #ffffff; color: #1b1b1b;
     font-family: Tahoma, Verdana, sans-serif; font-size: 12px;
   }
   html[data-theme="xp"] ul.skills-list .stag.is-hit {
@@ -340,7 +347,7 @@
   html[data-theme="xp"] .skills-tip { border-radius: 0; }
   /* XP dark: the amber accent, on the window face instead of a white field. */
   html[data-theme="xp-dark"] .skills-finder { background: #26262b; border-color: #4a4a52; }
-  html[data-theme="xp-dark"] .skills-q { background: #1f1f23; border-color: #55555e; color: #e6e6e6; }
+  html[data-theme="xp-dark"] .skills-q { background: #1f1f23; border-color: var(--skills-q-line); color: #e6e6e6; }
   html[data-theme="xp-dark"] ul.skills-list .stag.is-hit {
     background: #3a3a1e; border-color: #e0b341; color: #ffffff;
     box-shadow: inset 0 0 0 1px #e0b341;
@@ -348,7 +355,7 @@
   /* Mandriva KDE 3.5: Plastik, square corners, the pale yellow of a KFind hit. */
   html[data-theme="kde3"] .skills-finder { border-radius: 2px; }
   html[data-theme="kde3"] .skills-q {
-    border-radius: 2px; border-color: #b4b4b4; background: #fefefc; color: #000000;
+    border-radius: 2px; border-color: var(--skills-q-line); background: #fefefc; color: #000000;
     font-family: "DejaVu Sans", Verdana, sans-serif; font-size: 12px;
   }
   html[data-theme="kde3"] ul.skills-list .stag.is-hit {
@@ -435,7 +442,7 @@
     --rp-tab-hover-bg: #e6eef9;
     --rp-tab-hover-line: #c5d5eb;
     --rp-tab-active-bg: #ffffff;
-    --rp-tab-active-line: #9ab0d1;
+    --rp-tab-active-line: #7a8494;
     --rp-tab-active-ink: #0b3a82;
     --rp-box-bg: #f8fafd;
     --rp-box-line: #c5d2e3;
@@ -446,15 +453,13 @@
     --rp-btn-ink: #ffffff;
     --rp-btn2-a: #ffffff;
     --rp-btn2-b: #ece9d8;
-    --rp-btn2-line: #7f9db9;
+    --rp-btn2-line: #5b7fa6;
     --rp-btn2-ink: #1a2233;
     --rp-hit-bg: #e4eefb;
     --rp-track: #f3f1e9;
     --rp-thumb-a: #c8dcf9;
     --rp-thumb-b: #a5c4f5;
     --rp-thumb-line: #7ea6e0;
-    --rp-badge-aws: #a25700;
-    --rp-badge-azure: #005a9e;
 
     box-sizing: border-box;
     background: var(--rp-bg);
@@ -669,6 +674,10 @@
   .retro-page .retro-scroll {
     flex: 1 1 auto; min-height: 0;
     overflow-y: auto; overflow-x: hidden;
+    /* the gutter is reserved whether or not the panel scrolls, so a tab that
+       barely overflows does not shift the measure of the sheet by 15px and
+       the four tabs keep one text column */
+    scrollbar-gutter: stable;
     padding: 16px 24px 20px;
     background: var(--rp-bg);
   }
@@ -725,6 +734,15 @@
   .retro-page .retro-btn-secondary:hover { border-color: var(--rp-accent); color: var(--rp-accent); }
   .retro-page .retro-btn-primary:focus-visible,
   .retro-page .retro-btn-secondary:focus-visible {
+    outline: 2px solid var(--rp-accent); outline-offset: 2px;
+  }
+  /* AT-ANCHOR-REVIEW-1 D-D2: the call to action of the contact tab is also the
+     Crisp trigger, and css/toolbar.css paints that trigger with a one pixel
+     dotted navy outline on xp and xp-dark (0,3,2 against the 0,3,0 of the
+     pair above), which a 1px navy dotted line on a navy button makes
+     invisible. Four classes here win the pair back, in the accent of the
+     sheet, 2px and offset so the ring reads on every theme. */
+  .retro-page .retro-btn-primary[data-crisp-open]:focus-visible {
     outline: 2px solid var(--rp-accent); outline-offset: 2px;
   }
 
@@ -802,7 +820,7 @@
   .retro-page .retro-case-actions { margin: 8px 0 0; }
   .retro-page .retro-cert-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
-    list-style: none;
+    list-style: none; padding: 0;
   }
   .retro-page .retro-cert {
     display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 9px;
@@ -873,7 +891,7 @@
     font-size: 12px; font-weight: 700; color: var(--rp-head);
   }
   .retro-page .skills-q {
-    border-radius: 2px; border-color: var(--rp-box-line);
+    border-radius: 2px; border-color: var(--skills-q-line);
     background: var(--rp-field-bg); color: var(--rp-ink);
     font-size: 12.5px;
   }
@@ -890,7 +908,12 @@
     font-size: 12px; font-weight: 700; color: var(--rp-head);
   }
   .retro-page .skill-tags { flex: 1 1 12rem; min-width: 0; gap: 5px; }
+  /* AT-ANCHOR-REVIEW-1 D-N6: a tag is a target, so it is at least 24px high
+     (WCAG 2.2 AA, 2.5.8) on the 2px 8px padding of the sheet: the box is
+     inline-flex, one line of text centred in it, and the filter never
+     reflows the list when a tag becomes a hit. */
   .retro-page .stag {
+    display: inline-flex; align-items: center; min-height: 24px;
     border-radius: 2px; border-color: var(--rp-box-line);
     background: var(--rp-field-bg); color: var(--rp-ink);
     font-size: 11.5px; line-height: 1.4;
@@ -960,10 +983,15 @@
      same weight. css/mobile.css owns the under-600px reading of the same
      blocks and carries one class more again, so this floor never flattens a
      phone. */
-  .win .body .retro-page p,
-  .win .body .retro-page li,
-  .win .body .retro-page dd,
-  .win .body .retro-page dt {
+  /* AT-ANCHOR-REVIEW-1 B-B2: the retro class is written twice, so this rule
+     carries four classes and outranks the document typography of a theme
+     sheet (html[data-theme="kde3"] .win .body p, 0,3,2) instead of tying
+     with it and losing on source order. That tie is what painted the whole
+     KDE 3.5 sheet in 15px prose under a 13px sheet. */
+  .win .body .retro-page.retro-page p,
+  .win .body .retro-page.retro-page li,
+  .win .body .retro-page.retro-page dd,
+  .win .body .retro-page.retro-page dt {
     font-family: var(--rp-font); font-size: 13px; line-height: 1.55;
     max-width: none; color: var(--rp-ink);
   }
@@ -971,10 +999,15 @@
     margin: 0; font-size: 17px; line-height: 1.2; font-weight: 700;
     letter-spacing: 0; counter-increment: none; color: var(--rp-head);
   }
+  /* AT-ANCHOR-REVIEW-1 B-N2: the heading of a section is a rule under small
+     caps, not a painted bar. The theme sheets decorate h2 with a gradient, a
+     shadow and a radius (html[data-theme="kde3"] h2), and the floor has to
+     neutralise all three explicitly to keep the one reading of the sheet. */
   .win .body .retro-page h2,
   .win .body .retro-page .retro-section-title {
     margin: 0 0 8px; padding: 0 0 5px;
-    border-bottom: 1px solid var(--rp-line);
+    border: 0; border-bottom: 1px solid var(--rp-line);
+    background: none; box-shadow: none; border-radius: 0;
     font-size: 11.5px; line-height: 1.3; font-weight: 700;
     letter-spacing: .08em; text-transform: uppercase; color: var(--rp-accent);
   }
@@ -984,8 +1017,13 @@
   }
   .win .body .retro-page strong,
   .win .body .retro-page b { color: var(--rp-head); }
+  /* AT-ANCHOR-REVIEW-1 B-N3: the underline of a link belongs to the theme
+     (html[data-theme="kde3"] a sets text-decoration: underline), and in the
+     retro sheet a link is a dotted rule under the accent, not the blue
+     underlined prose of a KDE help page. */
   .win .body .retro-page a {
     color: var(--rp-accent); border-bottom: 1px dotted var(--rp-accent);
+    text-decoration: none;
   }
   .win .body .retro-page .retro-fact strong,
   .win .body .retro-page .retro-fact b {
@@ -1052,12 +1090,33 @@
   .win .body .retro-page .retro-fact { min-width: 0; }
   .win .body .retro-page .retro-cert-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
-    list-style: none;
+    list-style: none; padding: 0;
   }
   .win .body .retro-page .retro-fit {
     padding: 10px 12px; border-left-width: 4px; border-left-style: solid;
     min-width: 0;
   }
+  /* AT-ANCHOR-REVIEW-1 B-B1: the three states of the fit check are written on
+     the bare retro class above, and the floor below them takes the colour
+     back twice: its `.retro-box` rule (0,4,0) restates the block with a
+     `border` shorthand, which resets the left edge to the grey of the box,
+     and its prose rule (0,4,1) repaints the verdict heading in the ink of the
+     sheet. The six rules below carry the same two classes more, so the
+     measured --fit tokens win: a 4px left border at 3:1 and a heading above
+     5:1 in the four themes, and the colour of the verdict survives the themed
+     render instead of falling back to the grey of the box. */
+  .win .body .retro-page .retro-fit-strong { border-left-color: var(--fit-green); }
+  .win .body .retro-page .retro-fit-open { border-left-color: var(--fit-amber); }
+  .win .body .retro-page .retro-fit-out { border-left-color: var(--fit-red); }
+  .win .body .retro-page .retro-fit-strong .retro-fit-head { color: var(--fit-green); }
+  .win .body .retro-page .retro-fit-open .retro-fit-head { color: var(--fit-amber); }
+  .win .body .retro-page .retro-fit-out .retro-fit-head { color: var(--fit-red); }
+  /* AT-ANCHOR-REVIEW-1 A-B1: the one rhythm of the sheet. The floor restates
+     the prose of the sheet and the theme sheets keep their own margins, so
+     the space-y line of the panel is restated here at 16px: a blank line
+     between two blocks of a tab, never 0, 8, 10 or 12 depending on where the
+     block came from. */
+  .win .body .retro-page .retro-view > * + * { margin-top: 16px; }
   .win .body .retro-page .retro-cols {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
   }
@@ -1071,6 +1130,30 @@
      starts on a dashed rule. The `.hidden` utility is neutralised here by
      specificity (0,2,0 against 0,1,0), both rules being !important. */
   @media print {
+    /* AT-ANCHOR-REVIEW-1 D-D1: the application frame stops being a frame.
+       The window is `height: calc(100vh - 66px)` with a bounded body and a
+       scrolling panel, and in paged media those three sizes are the height
+       of the first sheet: the three other panels of the sheet landed below
+       the fold of a page that cannot scroll, so the printed profile was one
+       page of four. `auto` and `visible` here are the whole fix, and the
+       !important is what beats the viewport units. */
+    .win, .win > .lang, .win .body, .win .body > .retro-page {
+      height: auto !important; max-height: none !important; overflow: visible !important;
+    }
+    /* AT-ANCHOR-REVIEW-1 D-N7: the chrome of the window is not content. The
+       title bar, the three toolbars of the schemes, the IE6 address bar, the
+       information bar and the status bar all print as empty grey strips
+       without this rule. The declaration is important because the theme
+       sheets show the toolbars of their scheme at `html[data-theme="xp"]
+       .xp-toolbar` (0,2,1), one element above the (0,2,0) of these six
+       selectors: same class count, so the sheet that names the scheme would
+       win the pair on specificity. */
+    .win > .bar,
+    .win > .xp-toolbar,
+    .win > .konq-toolbar,
+    .win > .xp-address,
+    .win > .ie-infobar,
+    .win > .xp-statusbar { display: none !important; }
     .win .body .retro-page { background: #ffffff; color: #000000; }
     .win .body .retro-page .retro-header {
       background: #ffffff; border-bottom: 2px solid #333333;

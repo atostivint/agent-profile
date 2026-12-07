@@ -411,11 +411,10 @@
      off the surface it sits on. Ink #e6e6e6 on #1f1f23 is 13.2:1, the dim
      #b4b4bd 8.0:1, the head #ffffff 16.4:1, the accent #8ab4f8 7.8:1, the
      tab ink #d8d8de on #26262b 10.6:1, the active tab in white on the page
-     face it merges into, the AWS badge #e0b341 and the Azure one #8ab4f8
-     over 7:1. The primary action keeps the measured #2f6fe0 to #1a5fd0 pair
-     of the light scheme (white text 4.70:1 at the top of the gradient,
-     5.85:1 at its foot): it is the one saturated face of the theme, and it
-     keeps the button readable rather than fashionable. */
+     face it merges into. The primary action keeps the measured #2f6fe0 to
+     #1a5fd0 pair of the light scheme (white text 4.70:1 at the top of the
+     gradient, 5.85:1 at its foot): it is the one saturated face of the theme,
+     and it keeps the button readable rather than fashionable. */
   html[data-theme="xp-dark"] .retro-page {
     --rp-font: Tahoma, Verdana, sans-serif;
     --rp-bg: #1f1f23;
@@ -426,14 +425,14 @@
     --rp-accent: #8ab4f8;
     --rp-radius: 2px;
     --rp-header-bg: linear-gradient(180deg, #2c2c30 0%, #26262b 100%);
-    --rp-header-line: #000000;
+    --rp-header-line: #7a7a86;
     --rp-nav-bg: #26262b;
     --rp-nav-line: #4a4a52;
     --rp-tab-ink: #d8d8de;
     --rp-tab-hover-bg: #33333a;
     --rp-tab-hover-line: #55555e;
     --rp-tab-active-bg: #1f1f23;
-    --rp-tab-active-line: #6a6a76;
+    --rp-tab-active-line: #8a8a96;
     --rp-tab-active-ink: #ffffff;
     --rp-box-bg: #26262b;
     --rp-box-line: #4a4a52;
@@ -444,16 +443,18 @@
     --rp-btn-ink: #ffffff;
     --rp-btn2-a: #3a3a44;
     --rp-btn2-b: #2c2c30;
-    --rp-btn2-line: #6a6a76;
+    --rp-btn2-line: #8c867e;
     --rp-btn2-ink: #ffffff;
     --rp-hit-bg: #3a3a1e;
     --rp-track: #2c2c30;
     --rp-thumb-a: #55555e;
     --rp-thumb-b: #3d3d45;
     --rp-thumb-line: #6a6a76;
-    --rp-badge-aws: #e0b341;
-    --rp-badge-azure: #8ab4f8;
   }
+  /* AT-ANCHOR-REVIEW-1 D-N3: the border of the finder field clears 3:1 on
+     the #1f1f23 field (4.94:1) and on the #26262b finder behind it (4.53:1);
+     the old #55555e sat at 2.23:1 and 2.04:1, under the 1.4.11 threshold. */
+  html[data-theme="xp-dark"] { --skills-q-line: #8c8c98; }
   /* the highlighted tag of the competence finder keeps the amber of the
      scheme, on the window face instead of a white field */
   html[data-theme="xp-dark"] .retro-page ul.skills-list .stag.is-hit {

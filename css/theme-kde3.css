@@ -512,8 +512,7 @@
      the section titles and the links. Ink #000000 on #fefefc is 20.8:1, the
      dim #3a3a3a 11.3:1, the accent #0000ee 9.3:1, the tab ink #355070 on
      the #efebe7 row 7.0:1, the primary action from #2a5cb8 to the measured
-     selectBackground #21449c (white text 6.32:1 and 8.85:1), the AWS badge
-     #8a4a00 6.9:1 and the Azure one #003d80 10.6:1 on the box face. */
+     selectBackground #21449c (white text 6.32:1 and 8.85:1). */
   html[data-theme="kde3"] .retro-page {
     --rp-font: "DejaVu Sans", Verdana, Tahoma, sans-serif;
     --rp-bg: #fefefc;
@@ -531,7 +530,7 @@
     --rp-tab-hover-bg: #e2e9f2;
     --rp-tab-hover-line: #b7c8de;
     --rp-tab-active-bg: #fefefc;
-    --rp-tab-active-line: #8ea7c7;
+    --rp-tab-active-line: #5a7fa6;
     --rp-tab-active-ink: #244a7a;
     --rp-box-bg: #f7f8fa;
     --rp-box-line: #c3ccd8;
@@ -542,16 +541,18 @@
     --rp-btn-ink: #ffffff;
     --rp-btn2-a: #ffffff;
     --rp-btn2-b: #e2e2e2;
-    --rp-btn2-line: #8c867e;
+    --rp-btn2-line: #6b6b6b;
     --rp-btn2-ink: #000000;
     --rp-hit-bg: #ffffcc;
     --rp-track: #e8e8e8;
     --rp-thumb-a: #d2d2d2;
     --rp-thumb-b: #b4b4b4;
     --rp-thumb-line: #8a8a8a;
-    --rp-badge-aws: #8a4a00;
-    --rp-badge-azure: #003d80;
   }
+  /* AT-ANCHOR-REVIEW-1 D-N3: the border of the finder field clears 3:1 on
+     the #fefefc field (4.50:1), on the #f7f8fa box (4.27:1) and on the
+     #efebe7 finder (3.83:1); the old Plastik #b4b4b4 sat at 2.05:1. */
+  html[data-theme="kde3"] { --skills-q-line: #767676; }
   /* the highlighted tag of the finder is the pale yellow of a KFind hit,
      with the black text of the theme */
   html[data-theme="kde3"] .retro-page ul.skills-list .stag.is-hit {

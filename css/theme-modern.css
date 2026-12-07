@@ -257,8 +257,7 @@
      the mono face kept for the metadata lines only. Ink #1a2233 on #ffffff
      is 15.2:1, the dim #475569 7.5:1, the head #14203a 15.9:1, the accent
      #1f4fd8 6.6:1, the tab ink #3c4a5e on #f5f7fa 8.0:1, white on the flat
-     #1f4fd8 button 6.6:1, the AWS badge #a25700 5.4:1 and the Azure one
-     #005a9e 7.1:1 on the #f7f9fc box: AA everywhere, no button below 4.5. */
+     #1f4fd8 button 6.6:1: AA everywhere, no button below 4.5. */
   html:not([data-theme="xp"]):not([data-theme="xp-dark"]):not([data-theme="kde3"]):not([data-theme="xmas"]) .retro-page {
     --rp-font: system-ui, -apple-system, "Segoe UI", Roboto, Verdana, sans-serif;
     --rp-bg: #ffffff;
@@ -276,7 +275,7 @@
     --rp-tab-hover-bg: #ffffff;
     --rp-tab-hover-line: #cfd8e3;
     --rp-tab-active-bg: #ffffff;
-    --rp-tab-active-line: #cfd8e3;
+    --rp-tab-active-line: #7a8494;
     --rp-tab-active-ink: #14203a;
     --rp-box-bg: #f7f9fc;
     --rp-box-line: #dfe5ec;
@@ -287,15 +286,19 @@
     --rp-btn-ink: #ffffff;
     --rp-btn2-a: #ffffff;
     --rp-btn2-b: #ffffff;
-    --rp-btn2-line: #cfd8e3;
+    --rp-btn2-line: #64748b;
     --rp-btn2-ink: #1a2233;
     --rp-hit-bg: #e8eefc;
     --rp-track: #f5f7fa;
     --rp-thumb-a: #cfd8e3;
     --rp-thumb-b: #b6c2d2;
     --rp-thumb-line: #a8b6c8;
-    --rp-badge-aws: #a25700;
-    --rp-badge-azure: #005a9e;
+  }
+  /* AT-ANCHOR-REVIEW-1 D-N3: the border of the finder field clears 3:1 on
+     the white field (4.76:1) and on the #f7f9fc box (4.51:1); the old
+     #dfe5ec hairline sat at 1.27:1, invisible as a control boundary. */
+  html:not([data-theme="xp"]):not([data-theme="xp-dark"]):not([data-theme="kde3"]):not([data-theme="xmas"]) {
+    --skills-q-line: #64748b;
   }
   html:not([data-theme="xp"]):not([data-theme="xp-dark"]):not([data-theme="kde3"]):not([data-theme="xmas"]) .retro-page .retro-header {
     border-bottom-width: 1px;

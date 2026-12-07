@@ -388,16 +388,101 @@
     display: inline-block; vertical-align: -3px; margin-right: 5px;
     width: 16px; height: 16px;
   }
-  /* The desktop shortcut of the Projets folder shows the Crystal SVG folder
-     in KDE 3.5. The file itself is swapped by CSS, so the src attribute, the
-     32 px box and the served file all stay the ones the harness reads. */
+  /* ---- AT-THEME-ICONS-AUDIT-1: the whole desktop, in Crystal SVG -------
+     Every shortcut on the Mandriva desktop now wears a KDE 3.5 Crystal SVG
+     icon, not just the folder and the envelope: an audit of the four themes
+     found six Windows bitmaps still painted here (the properties bitmap, the
+     Visual Studio Code icon, the XP PDF sheet, the LinkedIn and Blog `.ico`
+     pair and the Luna recycle bin), plus the shell32 shortcut arrow over all
+     eight boxes. Each one is replaced below by a byte for byte copy of the
+     kdelibs 3.5.10 Crystal SVG file of the same size, extracted from the
+     official Debian source archive: URL, size, SHA-256 and the internal path
+     of every file are in img/MANIFEST.md, and no icon is drawn or redrawn
+     here.
+     The swap is `content` on the existing <img>, never a rewrite of the
+     markup: the src attribute, the 32 px box, the shortcut arrow overlay,
+     the drag and drop and the DOM stay exactly what the harness measures, so
+     the XP themes keep their Luna bitmaps and only the pixels change.
+     Mapping, shortcut by shortcut:
+       Projets                folder                 cr32-filesys-folder
+       Propriétés du projet   configure (wrench)     cr32-action-configure
+       agent-profile          www (web page)         cr32-filesys-www
+       CV (PDF)               PDF mimetype           cr32-mime-pdf
+       LinkedIn               identity card          cr32-action-identity
+       Email                  mail_generic           cr32-action-mail_generic
+       Blog                   html mimetype          cr32-mime-html
+       Corbeille              trashcan_empty         cr32-filesys-trashcan_empty
+     The two web shortcuts take the two different Crystal files on purpose: a
+     web URL (cr32-filesys-www) for the GitHub repository, an HTML document
+     (cr32-mime-html) for the blog article, so the strip stays readable at
+     32 px. The identity card is what KDE 3.5 shows for a personal profile
+     card, which is the closest thing it has to a LinkedIn page. */
   html[data-theme="kde3"] #desk-projets .desk-ico img:not(.desk-arrow) {
     content: url("../img/kde3/cr32-filesys-folder.png");
   }
-  /* Same CSS swap for the E-mail shortcut: the Crystal SVG mail icon shows
-     in KDE 3.5 while the src attribute stays the one the harness reads. */
+  html[data-theme="kde3"] #desk-props .desk-ico img:not(.desk-arrow) {
+    content: url("../img/kde3/cr32-action-configure.png");
+  }
+  html[data-theme="kde3"] #desk-repo .desk-ico img:not(.desk-arrow) {
+    content: url("../img/kde3/cr32-filesys-www.png");
+  }
+  html[data-theme="kde3"] #desk-cv .desk-ico img:not(.desk-arrow) {
+    content: url("../img/kde3/cr32-mime-pdf.png");
+  }
+  html[data-theme="kde3"] #desk-linkedin .desk-ico img:not(.desk-arrow) {
+    content: url("../img/kde3/cr32-action-identity.png");
+  }
   html[data-theme="kde3"] #desk-mail .desk-ico img:not(.desk-arrow) {
     content: url("../img/kde3/cr32-action-mail_generic.png");
+  }
+  html[data-theme="kde3"] #desk-blog .desk-ico img:not(.desk-arrow) {
+    content: url("../img/kde3/cr32-mime-html.png");
+  }
+  html[data-theme="kde3"] #desk-trash .desk-ico img:not(.desk-arrow) {
+    content: url("../img/kde3/cr32-filesys-trashcan_empty.png");
+  }
+  /* The shortcut arrow itself was the last Windows bitmap on the desktop: the
+     shell32 overlay drawn over all eight boxes. KDE 3.5 marks a link with its
+     own overlay, `filesys/link_overlay`, so the 32 px overlay box now paints
+     the Crystal arrow. Same box, same origin (left 0, top 0) and the same
+     rule that keeps the harness' 32x32 measurement: the Crystal file carries
+     its arrow in the lower left of its own canvas, so it lands on the icon
+     corner where the shell32 bitmap drew it, and nothing else moves. */
+  html[data-theme="kde3"] .desk-ico .desk-arrow {
+    content: url("../img/kde3/cr32-filesys-link_overlay.png");
+  }
+  /* The system tray button of the live chat wore the XP contact bitmap, the
+     last Windows icon of the KDE 3.5 taskbar. It becomes the Crystal mail
+     icon of the same 16 px slot, the same envelope the theme already shows on
+     the Email shortcut, so the tray reads as a KDE 3.5 tray instead of a Luna
+     one. The button, its size and its label do not change. */
+  html[data-theme="kde3"] .tb-tray #tb-crisp img {
+    content: url("../img/kde3/cr16-action-mail_generic.png");
+  }
+  /* Same story on the session snapshot page (stats.html): the disk row of the
+     overview painted the XP network drive bitmap. KDE 3.5 draws a mounted
+     remote volume with `filesys/network`, the globe over the drive, so the
+     32 px slot of the row takes it. The rule is scoped to that page, the only
+     one that carries the row. */
+  html[data-page="stats"][data-theme="kde3"] .disk-ico {
+    content: url("../img/kde3/cr32-filesys-network.png");
+  }
+  /* The language shortcut is the one icon no Crystal file can cover: KDE 3.5
+     ships no country flag, and the flag has to follow the language the click
+     leads to. It wore the two `.ico` panels that AT-LANG-1 built for the XP
+     taskbar, rasterised from the Wikimedia SVG of each flag (see
+     img/icons/xp/MANIFEST-additions.md) and therefore not a Windows asset,
+     but they live under img/icons/xp/ and read as one. KDE 3.5 draws the
+     vector instead: the two Wikimedia SVGs the repository already serves,
+     `img/flags/us.svg` and `img/flags/fr.svg`, picked by the src the language
+     script writes. Nothing is redrawn, and the white edge that made AT-LANG-1
+     drop those SVGs in the XP theme came from the white card behind the
+     button, which this theme does not draw. */
+  html[data-theme="kde3"] .desk-flag[src$="flag-us.ico"] {
+    content: url("../img/flags/us.svg");
+  }
+  html[data-theme="kde3"] .desk-flag[src$="flag-fr.ico"] {
+    content: url("../img/flags/fr.svg");
   }
   @media (max-width: 600px) {
     html[data-theme="kde3"] .konq-menubar { gap: 0; padding: 1px 3px; font-size: 11px; }

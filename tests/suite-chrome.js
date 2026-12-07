@@ -589,19 +589,20 @@ window.__TESTS.push(
         }, 1500);
         return { look: panelLook(), frameSettled };
       };
-      /* AT-WINCHROME-1: one decorator, four windows. Computed style is read on
-         the document window, the properties sheet, the Projects folder and the
-         project sheet, so the closed windows count too: in every theme the four
-         title bars, frames and caption buttons come from the same tokens. */
+      /* AT-WINCHROME-1: one decorator, three windows. Computed style is read on
+         the document window, the properties sheet and the Projects folder, so
+         the closed windows count too: in every theme the three title bars,
+         frames and caption buttons come from the same tokens. AT-PROJ-4: the
+         preview pane #proj-detail is no longer a window, so it has no bar,
+         frame or caption button to compare. */
       const chromeParity = () => {
         const cs = list => list.map(e => e ? w().getComputedStyle(e) : null);
         const same = (list, prop) => list.length > 0 &&
           list.every(c => c && list[0] && c[prop] === list[0][prop]);
-        const bars = cs([q('.win .bar'), q('.props-bar'), q('.proj-bar'),
-                         q('#proj-detail .proj-bar')]);
-        const frames = cs([q('.win'), q('#props-panel'), q('#proj-win'), q('#proj-detail')]);
+        const bars = cs([q('.win .bar'), q('.props-bar'), q('.proj-bar')]);
+        const frames = cs([q('.win'), q('#props-panel'), q('#proj-win')]);
         const caps = cs([q('.win .xp-controls button'), q('#props-close'),
-                         q('#proj-close'), q('#proj-detail-close')]);
+                         q('#proj-close')]);
         return {
           bars: ['backgroundImage', 'backgroundColor', 'color', 'paddingTop',
                  'paddingBottom', 'paddingLeft', 'fontFamily', 'fontSize',

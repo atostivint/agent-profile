@@ -1179,10 +1179,11 @@ handshake_agent=machine-signal
      printed. Both languages are copied from the text this page publishes. -->
 <div class="proj-win" id="proj-win" role="dialog" aria-label="Open-source projects" data-en="Open-source projects" data-fr="Projets open source" hidden>
   <div class="proj-bar" id="proj-bar">
-    <img class="proj-bar-ico" src="img/xp/github-mark.png" alt="" width="16" height="16" />
-    <!-- AT-KDE3-3: in kde3 the window is the Konqueror file manager, and this
-         is its kfm title icon. The XP mark is hidden by the theme instead of
-         removed, so the other two themes keep the icon they always had. -->
+    <!-- AT-PROJ-4: one Explorer title bar, one folder icon (the same XP
+         folder bitmap as the desktop shortcut). In kde3 the window is the
+         Konqueror file manager, so the kfm icon shows instead; the theme
+         hides the other one, never the markup. -->
+    <img class="proj-bar-ico" src="img/xp/xp-folder.png" alt="" width="16" height="16" />
     <img class="proj-bar-ico konq-fm-ico" src="img/kde3/hi16-app-kfm.png" alt="" width="16" height="16" />
     <span class="proj-title"><span data-en="Open-source projects" data-fr="Projets open source">Projets open source</span></span>
     <button type="button" class="proj-btn xp-min-btn" id="proj-min" data-window="min" aria-label="Minimize" title="Minimize" data-en="Minimize" data-fr="Réduire"></button>
@@ -1209,18 +1210,17 @@ handshake_agent=machine-signal
         <li><button type="button" class="proj-item" data-proj="tronic-printer-app" aria-controls="proj-detail" aria-expanded="false"><img src="img/projects/tronic-printer-app.svg" alt="" width="32" height="32" /><span class="proj-lbl">tronic-printer-app</span></button></li>
       </ul>
     </div>
-    <!-- Preview pane of the same window (AT-PROJ-3). It keeps the id, the
-         caption strip, the status line and the card markup that the shared
-         window decorator and the WebMCP tools read (js/webmcp.js), but it is a
-         pane of this window: no second window, no drag of its own, and its two
-         caption buttons stay invisible because a pane does not minimise or
-         close. -->
+    <!-- Preview pane of the same window (AT-PROJ-3, flattened by AT-PROJ-4):
+         no second title bar, no frame, no status line of its own. It keeps
+         the ids the WebMCP tools and the tests read (js/webmcp.js,
+         #proj-detail-title / #proj-detail-name / #proj-detail-ico), a
+         discreet head strip names the selected project, and the single
+         status bar of the window (#proj-status) carries its repository.
+         A 1px divider on the left of the list pane separates the two panes. -->
     <div class="proj-detail" id="proj-detail" role="region" aria-labelledby="proj-detail-title" hidden>
-      <div class="proj-bar" id="proj-detail-bar">
-        <img class="proj-bar-ico" id="proj-detail-ico" src="img/projects/hermes-adaptive-effort.svg" alt="" width="16" height="16" />
+      <div class="proj-head" id="proj-detail-head">
+        <img class="proj-head-ico" id="proj-detail-ico" src="img/projects/hermes-adaptive-effort.svg" alt="" width="16" height="16" />
         <span class="proj-title" id="proj-detail-title"><span id="proj-detail-name">Hermes Adaptive Effort</span></span>
-        <button type="button" class="proj-btn xp-min-btn" id="proj-detail-min" data-window="min" aria-label="Minimize" title="Minimize" data-en="Minimize" data-fr="Réduire"></button>
-        <button type="button" class="proj-btn" id="proj-detail-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
       </div>
       <div class="proj-detail-body" id="proj-detail-body">
       <article class="proj-card" data-proj="bc250-gateway" aria-labelledby="proj-name-bc250-gateway" hidden>
@@ -1427,13 +1427,14 @@ handshake_agent=machine-signal
         </div>
       </article>
       </div>
-      <!-- AT-STATUSBAR-1: status line of the preview pane, XP themes only. -->
-      <div class="xp-statusbar" id="proj-detail-status">
-        <span class="sb-cell sb-info" id="proj-detail-status-name">atostivint/hermes-adaptive-effort</span>
-      </div>
     </div>
   </div>
+  <!-- AT-PROJ-4: the single status bar of the window. It carries the
+       repository of the selected project (id kept from AT-STATUSBAR-1 so
+       js/projects-explorer.js keeps writing it), the object count, the agent
+       inventory link and, in the XP themes, the scroll cell and resize grip. -->
   <div class="proj-status" id="proj-status">
+    <span class="proj-st-cell sb-info"><span id="proj-detail-status-name">atostivint/hermes-adaptive-effort</span></span>
     <span class="proj-st-cell"><span class="konq-obj-ico" aria-hidden="true"><img src="img/kde3/cr16-filesys-folder.png" alt="" width="16" height="16" /></span><span data-en="9 objects" data-fr="9 objets">9 objets</span></span>
     <span class="proj-st-cell"><span data-en="Inventory for agents" data-fr="Inventaire pour les agents">Inventaire pour les agents</span>&nbsp;<a href="/projects.md">/projects.md</a></span>
     <span class="proj-st-cell"><a href="projects.html">projects.html</a></span>

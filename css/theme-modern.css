@@ -3,14 +3,15 @@
  * Shared by index.html, stats.html and projects.html.
  */
   /* ---- AT-WINCHROME-1: one window decorator for every window -----------
-     The document window (.win), the System Properties dialog (#props-panel),
-     the Projects folder (#proj-win) and its Properties sheet (#proj-detail)
-     are five instances of a single window. The frame, the title bar and the
-     caption buttons are therefore declared once, here, at the end of the
-     sheet: each theme only names the tokens below, so the three windows
-     cannot drift apart again and the caption buttons keep one size, one
-     shape and one glyph rule wherever they appear. Nothing here positions a
-     window: geometry, stacking and drag behaviour stay with each window. */
+     The document window (.win), the System Properties dialog (#props-panel)
+     and the Projects folder (#proj-win) are instances of a single window. The
+     frame, the title bar and the caption buttons are therefore declared once,
+     here, at the end of the sheet: each theme only names the tokens below, so
+     the windows cannot drift apart again and the caption buttons keep one
+     size, one shape and one glyph rule wherever they appear. AT-PROJ-4: the
+     preview pane #proj-detail is not a window, it gets no frame here. Nothing
+     here positions a window: geometry, stacking and drag behaviour stay with
+     each window. */
   :root {
     --wdg-frame-w: 1px;
     --wdg-frame-c: var(--line);
@@ -104,8 +105,7 @@
   }
   html[data-theme] .win,
   html[data-theme] .props-panel,
-  html[data-theme] .proj-win,
-  html[data-theme] .proj-detail {
+  html[data-theme] .proj-win {
     border: var(--wdg-frame-w) solid var(--wdg-frame-c);
     border-left: var(--wdg-frame-x) solid var(--wdg-frame-xc);
     border-right: var(--wdg-frame-x) solid var(--wdg-frame-xc);
@@ -163,8 +163,7 @@
   html[data-theme] .props-help span { display: block; line-height: 1; }
   /* Close is the red face of the scheme, in every window that carries one. */
   html[data-theme] #props-close,
-  html[data-theme] #proj-close,
-  html[data-theme] #proj-detail-close {
+  html[data-theme] #proj-close {
     background: var(--wdg-close-bg);
     border-color: var(--wdg-close-line);
     color: #ffffff;
@@ -233,8 +232,7 @@
      scheme, centred on the button face instead of sitting on its baseline. */
   html[data-theme] #props-close > span,
   html[data-theme] #props-about > span,
-  html[data-theme] #proj-close > span,
-  html[data-theme] #proj-detail-close > span {
+  html[data-theme] #proj-close > span {
     display: block; line-height: 1; transform: translateY(-1px);
   }
   html[data-theme] .props-btn:focus-visible,

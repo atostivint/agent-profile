@@ -117,7 +117,7 @@ window.__TESTS.push(
       const scrollXpOk = winFills && pageStill && panelOverflow && !!sbPanel && sbWidth === 17 &&
                          panelNoOverflowX && barCss;
       await setTheme('kde3');
-      const sbKdeHidden = hidden(q('.win .xp-statusbar')) && hidden(q('#proj-detail .xp-statusbar')) &&
+      const sbKdeHidden = hidden(q('.win .xp-statusbar')) && !q('#proj-detail .xp-statusbar') &&
                           hidden(q('#props-panel .xp-statusbar')) && hidden(q('#proj-status .sb-grip')) &&
                           hidden(q('#proj-status .sb-pos'));
       /* AT-SCROLL-1: KDE 3.5 keeps the internal scroll but with its own 16px
@@ -135,7 +135,8 @@ window.__TESTS.push(
          from the layout: the theme must style it, not just show it. */
       const sbXdFace = q('.win .xp-statusbar') ? w().getComputedStyle(q('.win .xp-statusbar')).backgroundColor : '';
       const sbXpDarkOk = visible(q('.win .xp-statusbar')) &&
-                         w().getComputedStyle(q('#proj-detail .xp-statusbar')).display === 'flex' &&
+                         !q('#proj-detail-status') &&
+                         w().getComputedStyle(q('#proj-status')).display === 'flex' &&
                          sbXdFace === 'rgb(44, 44, 48)';
       /* AT-SCROLL-1: XP dark keeps the same 17px geometry in its dark face. */
       await sleep(140);
@@ -316,7 +317,7 @@ window.__TESTS.push(
       /* outside XP: minimize buttons hidden, and clicking them changes nothing */
       await setTheme('kde3');
       const kdeBtnsHidden = hidden(q('#proj-min')) && hidden(q('#props-min')) &&
-                            hidden(q('#proj-detail-min')) && hidden(q('.win [data-window="min"]'));
+                            !q('#proj-detail-min') && hidden(q('.win [data-window="min"]'));
       click('#desk-projets');
       await sleep(150);
       click('#proj-min');

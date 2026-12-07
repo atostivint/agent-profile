@@ -1,12 +1,13 @@
 (() => {
   /* AT-MINIMIZE-1: minimize/restore through local mini-bars, XP themes only.
-     The "_" caption button of an XP window (.win, #proj-win, #proj-detail,
-     #props-panel) hides the window and leaves a 160x28 mini-bar in #min-dock
-     in the bottom right corner of the desktop; clicking a mini-bar restores
-     its window and removes the mini-bar. Several minimized windows stack as
-     several mini-bars in the same dock. Outside the XP and XP dark themes
-     the buttons are hidden and this handler is a no-op, so KDE 3 keeps its
-     exact behaviour. */
+     The "_" caption button of an XP window (.win, #proj-win, #props-panel)
+     hides the window and leaves a 160x28 mini-bar in #min-dock in the bottom
+     right corner of the desktop; clicking a mini-bar restores its window and
+     removes the mini-bar. Several minimized windows stack as several
+     mini-bars in the same dock. The preview pane #proj-detail is not a window
+     since AT-PROJ-4, so it has no minimize button and is not listed here.
+     Outside the XP and XP dark themes the buttons are hidden and this handler
+     is a no-op, so KDE 3 keeps its exact behaviour. */
   const root = document.documentElement;
   const dock = document.getElementById('min-dock');
   if (!dock) return;
@@ -27,13 +28,6 @@
       btn: document.getElementById('proj-min'),
       title: () => { const t = document.querySelector('#proj-win .proj-title'); return (t ? t.textContent : '').trim(); },
       ico: () => { const i = document.querySelector('#proj-win .proj-bar-ico'); return i ? i.getAttribute('src') : ''; },
-      hide: el => { el.hidden = true; },
-      show: el => { el.hidden = false; },
-      isHidden: el => el.hidden },
-    { key: 'proj-detail', el: document.getElementById('proj-detail'),
-      btn: document.getElementById('proj-detail-min'),
-      title: () => { const t = document.getElementById('proj-detail-title'); return (t ? t.textContent : '').trim(); },
-      ico: () => { const i = document.getElementById('proj-detail-ico'); return i ? i.getAttribute('src') : ''; },
       hide: el => { el.hidden = true; },
       show: el => { el.hidden = false; },
       isHidden: el => el.hidden },

@@ -105,9 +105,11 @@ window.__PROJECTS_CHECKS = async () => {
                     barGrad.indexOf('rgb(9, 151, 255)') >= 0 &&
                     barGrad.indexOf('rgb(0, 61, 217)') >= 0 &&
                     barCs.color === 'rgb(255, 255, 255)';
+      /* AT-PROJ-4: the single title bar carries the XP folder bitmap, the same
+         file as the desktop shortcut (img/MANIFEST.md AT-DESK-ICONS-1). */
       const barIco = q('#proj-bar .proj-bar-ico:not(.konq-fm-ico)');
       const barIcoOk = !!barIco && barIco.naturalWidth > 0 &&
-                       new URL(barIco.getAttribute('src'), w().location.href).pathname.endsWith('/img/xp/github-mark.png');
+                       new URL(barIco.getAttribute('src'), w().location.href).pathname.endsWith('/img/xp/xp-folder.png');
       const closeCs = w().getComputedStyle(q('#proj-close'));
       const closeOk = closeCs.backgroundImage.indexOf('radial-gradient') >= 0 &&
                       closeCs.backgroundImage.indexOf('rgb(217, 64, 43)') >= 0;
@@ -117,22 +119,30 @@ window.__PROJECTS_CHECKS = async () => {
                           (statusEl.textContent || '').indexOf('9') >= 0 &&
                           !!statusEl.querySelector('a[href="/projects.md"]');
       const bodyCs = w().getComputedStyle(q('#proj-win .proj-body'));
+      const navCs = w().getComputedStyle(nav);
       const paneCs = w().getComputedStyle(pane);
       const winRect = q('#proj-win').getBoundingClientRect();
       const paneRect = pane.getBoundingClientRect();
       const panelOk = bodyCs.backgroundColor === 'rgb(255, 255, 255)' &&
-                      w().getComputedStyle(nav).backgroundColor === 'rgb(255, 255, 255)' &&
+                      navCs.backgroundColor === 'rgb(255, 255, 255)' &&
                       w().getComputedStyle(q('#proj-detail-body')).backgroundColor === 'rgb(255, 255, 255)' &&
-                      /* the pane carries the frame tokens of the window, so its
-                         divider is the window's own left border, and its top,
-                         right and bottom edges are pulled under that frame */
-                      paneCs.borderLeftWidth === winCs.borderLeftWidth &&
-                      paneCs.borderLeftColor === winCs.borderLeftColor &&
-                      Math.abs(paneRect.right - winRect.right) <= 1 &&
+                      /* AT-PROJ-4: no window in the window. One title bar and one
+                         status bar for the whole folder, the right pane is a
+                         plain flex child (no frame, no own bar/status line), the
+                         selected project is named by the pane head and its
+                         repository by the single status bar, and the only
+                         divider is the 1px right border of the list pane */
+                      qa('#proj-win .proj-bar').length === 1 &&
+                      !!q('#proj-detail .proj-head') && !q('#proj-detail .proj-bar') &&
+                      !q('#proj-detail-status') && !q('#proj-detail-min') && !q('#proj-detail-close') &&
+                      !!q('#proj-status #proj-detail-status-name') &&
+                      navCs.borderRightWidth === '1px' && paneCs.borderLeftWidth === '0px' &&
+                      Math.abs(nav.getBoundingClientRect().right - paneRect.left) <= 1 &&
+                      paneRect.top >= nav.getBoundingClientRect().top - 1 &&
+                      /* the pane stays inside the window frame (3px in XP) */
+                      paneRect.right <= winRect.right + 1 && winRect.right - paneRect.right <= 4 &&
                       paneRect.left >= winRect.left + 120 &&
-                      w().getComputedStyle(pane).flexDirection === 'column' &&
-                      paneRect.top < nav.getBoundingClientRect().top &&
-                      Math.abs(nav.getBoundingClientRect().right - paneRect.left) <= 1;
+                      w().getComputedStyle(pane).flexDirection === 'column';
       /* selection: #316AC5 icon view, caption and status line follow, and the
          window stays the only window */
       click('#proj-win [data-proj="hermes-whoami"]');

@@ -80,8 +80,8 @@
     return out;
   };
 
-  /* The nine projects, read from data/projects.json first so the tool stays in
-     sync with the published inventory whatever the Projets window DOM looks
+  /* The eighteen projects, read from data/projects.json first so the tool stays
+     in sync with the published inventory whatever the Projets window DOM looks
      like; the cards remain the fallback when the fetch cannot run (file://).
      Inventory fields the page leaves empty stay absent here, the same
      convention projects.md uses (unknown, not no). */
@@ -141,9 +141,12 @@
   };
 
   /* Contact links, classified by host and scheme rather than by label, so the
-     tool matches whatever the Contact section publishes. The closing
-     paragraph of that section is his rule about contact; it travels verbatim
-     and nothing here acts on it. */
+     tool matches whatever the Contact section publishes. Two paragraphs carry
+     meaning and both are read by content rather than by position: `note` stays
+     the closing paragraph of the section, the node the harness compares, and
+     `rule` is the paragraph holding the reading-check token, which is the rule
+     the page states about contact. Both travel verbatim and nothing here acts
+     on them. */
   const getContact = () => {
     const out = { readOnly: true, requiresHumanAction: true };
     const block = sectionOf('contact');
@@ -160,8 +163,20 @@
         else if (/(^|\.)hashnode\.com$/.test(host)) { if (!out.blog) out.blog = link.href; }
         else if (/\.pdf$/i.test(link.pathname || '')) { if (!out.cv) out.cv = link.href; }
       });
-      const notes = [...block.querySelectorAll('p')].map(text).filter(Boolean);
+      const paragraphs = [...block.querySelectorAll('p')]
+        .map(el => ({ el: el, body: text(el) }))
+        .filter(entry => entry.body);
+      const notes = paragraphs.map(entry => entry.body);
       if (notes.length) out.note = notes[notes.length - 1];
+      /* `rule` is the paragraph that publishes the reading check, with the
+         paragraph carrying the mailto link as the fallback. The Crisp box that
+         closes the section holds a button, not a rule, so it is never picked
+         here; `note` above keeps reading the last paragraph the harness
+         compares. */
+      const rule = paragraphs.filter(entry => entry.body.indexOf('packet-capture') >= 0)[0] ||
+        paragraphs.filter(entry => [...entry.el.querySelectorAll('a[href]')]
+          .some(link => /^mailto:/i.test(String(link.getAttribute('href') || ''))))[0];
+      if (rule) out.rule = rule.body;
     }
     return out;
   };
@@ -180,7 +195,7 @@
     execute: listProjects
   }, {
     name: 'getContact',
-    description: 'Read only. Returns the published contact links: email, LinkedIn, GitHub, blog and CV PDF, plus the rule the page states about contact. Nothing is sent and no form is filled: writing to Alexandre stays a human action.',
+    description: 'Read only. Returns the published contact links: email, LinkedIn, GitHub, blog and CV PDF, plus two paragraphs of the Contact section read verbatim: `rule`, the one holding the reading check for humans, and `note`, the closing paragraph of the section. Nothing is sent and no form is filled: writing to Alexandre stays a human action.',
     annotations: { readOnlyHint: true },
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     execute: getContact

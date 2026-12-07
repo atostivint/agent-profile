@@ -233,10 +233,11 @@ window.__TESTS.push(
       const remaining = removed.filter(s => q(s));
       if (remaining.length) return { ok: false, detail: 'still present: ' + remaining.join(', ') };
       /* AT-MINIMIZE-1: exactly one minimize button per XP window (.win,
-         #proj-win, #proj-detail, #props-panel), and no taskbar to restore from. */
+         #proj-win, #props-panel; the preview pane #proj-detail is not a window
+         since AT-PROJ-4), and no taskbar to restore from. */
       const minBtns = qa('[data-window="min"]');
-      const minBtnsOk = minBtns.length === 4 && !!q('.win [data-window="min"]') &&
-                        !!q('#proj-min') && !!q('#proj-detail-min') && !!q('#props-min');
+      const minBtnsOk = minBtns.length === 3 && !!q('.win [data-window="min"]') &&
+                        !!q('#proj-min') && !!q('#props-min') && !q('#proj-detail-min');
       if (!minBtnsOk) return { ok: false, detail: 'min buttons wrong: n=' + minBtns.length };
       const xpBits = ['.xp-toolbar', '.xp-address', '.xp-controls', '.bar .xp-ie-icon'];
       const shownKde = xpBits.filter(s => visible(q(s)));

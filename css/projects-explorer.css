@@ -9,13 +9,12 @@
      nine projects of projects.md grouped by the app they belong to, the right
      pane is the preview pane of the same window, with the header image the
      repository publishes, the name, the description, the tags and the metadata
-     of the project. There is no second window any more.
-     The neutral shell is driven by the theme variables, and the pane keeps the
-     frame tokens of the shared window decorator (css/theme-modern.css) so it
-     reads as a pane of the window instead of a window of its own: its frame is
-     pulled under the frame of the folder window, which leaves a single divider
-     between the two panes in every theme. XP Luna, XP dark and Mandriva KDE 3.5
-     follow below. */
+     of the project. There is no second window any more. AT-PROJ-4 flattened
+     the pane completely: no title bar, no frame, no status line of its own,
+     just a discreet head strip and the single 1px divider (the right border
+     of the list pane) between the two panes in every theme.
+     The neutral shell is driven by the theme variables; XP Luna, XP dark and
+     Mandriva KDE 3.5 follow below. */
   .proj-win[hidden], .proj-detail[hidden], .proj-card[hidden], .proj-f[hidden] { display: none; }
   .proj-win {
     position: fixed; z-index: 340;
@@ -28,12 +27,11 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .proj-detail {
-    /* The preview pane keeps the frame tokens of the window decorator but not
-       its geometry: it is a flex child, pulled under the folder window frame on
-       the top, right and bottom edges so only the divider on its left shows. */
+    /* AT-PROJ-4: the preview pane is a plain flex child of the folder window,
+       no frame of its own. The 1px divider between the two panes is the right
+       border of the list pane (.proj-nav). */
     flex: 1 1 auto; min-width: 0; min-height: 0;
     display: flex; flex-direction: column; overflow: hidden;
-    margin: calc(-1 * var(--wdg-frame-w, 1px)) calc(-1 * var(--wdg-frame-x, var(--wdg-frame-w, 1px))) calc(-1 * var(--wdg-frame-w, 1px)) 0;
     background: var(--panel);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
@@ -44,12 +42,17 @@
     color: var(--head); font-size: 13px; font-weight: 600;
     user-select: none; cursor: move; touch-action: none;
   }
-  /* The caption strip of the preview pane names the project and carries the
-     icon of its repository; it is not a title bar, so it does not drag and its
-     two caption buttons stay invisible (a pane does neither minimise nor
-     close). */
-  #proj-detail .proj-bar { cursor: default; }
-  #proj-detail-min, #proj-detail-close { display: none; }
+  /* AT-PROJ-4: the pane head is a discreet caption strip, not a title bar:
+     no chrome face, no drag, no caption buttons. It names the selected
+     project and carries the icon of its repository. */
+  .proj-head {
+    display: flex; align-items: center; gap: 6px; flex: 0 0 auto;
+    padding: 4px 8px; border-bottom: 1px solid var(--line);
+    background: var(--panel); color: var(--head);
+    font-size: 12px; font-weight: 600;
+    user-select: none;
+  }
+  .proj-head-ico { flex: 0 0 auto; width: 16px; height: 16px; }
   .proj-bar-ico { flex: 0 0 auto; width: 16px; height: 16px; }
   .proj-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .proj-btn {
@@ -196,6 +199,10 @@
   }
   html[data-theme="xp"] .proj-item { color: #1b1b1b; font: 11px Tahoma, Verdana, sans-serif; }
   html[data-theme="xp"] .proj-detail { background: #ffffff; }
+  html[data-theme="xp"] .proj-head {
+    border-bottom-color: #d4d0c8; background: #ffffff; color: #1b1b1b;
+    font: 600 11px Tahoma, Verdana, sans-serif;
+  }
   html[data-theme="xp"] .proj-detail-body { background: #ffffff; }
   html[data-theme="xp"] .proj-hero { border-color: #d4d0c8; background: #f4f3ec; }
   html[data-theme="xp"] .proj-hero-icon {
@@ -296,7 +303,6 @@
       flex: 0 0 auto; max-height: 42%; padding: 4px 6px 8px;
       border-right: 0; border-bottom: 1px solid var(--line);
     }
-    html[data-theme] .proj-win .proj-detail { margin: 0; }
     .proj-hero-img { max-height: 120px; }
   }
 

@@ -282,10 +282,10 @@
     background: radial-gradient(circle at 30% 25%, #8a8a96 0%, #4a4a55 60%, #232329 100%);
   }
   html[data-theme="xp-dark"] #props-frame { background: #1f1f23; }
-  /* Projets folder window and Properties sheet: same Royale Noir chrome as
-     the main window, on the dark surface of the document. */
-  html[data-theme="xp-dark"] .proj-win,
-  html[data-theme="xp-dark"] .proj-detail {
+  /* Projets folder window: same Royale Noir chrome as the main window, on
+     the dark surface of the document. AT-PROJ-4: the preview pane
+     #proj-detail is not a window and keeps no frame of its own. */
+  html[data-theme="xp-dark"] .proj-win {
     background: #1f1f23; border: 3px solid #2c2c30; border-radius: 8px 8px 0 0;
     box-shadow: 0 12px 30px rgba(0, 0, 0, .75); font-family: Tahoma, Verdana, sans-serif;
   }

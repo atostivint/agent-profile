@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Hermes Model Presets">
+  <rect width="64" height="64" rx="14" fill="#1E1B4B"/>
+  <rect x="9" y="13" width="34" height="12" rx="3.5" fill="#4338CA" stroke="#A5B4FC" stroke-width="2"/>
+  <rect x="9" y="30" width="34" height="12" rx="3.5" fill="#F8FAFC" stroke="#A5B4FC" stroke-width="2"/>
+  <g stroke="#312E81" stroke-width="2.2" stroke-linecap="round">
+    <path d="M15 19 H37"/>
+    <path d="M15 36 H32"/>
+  </g>
+  <path d="M46 34 L48.4 39.3 L54 39.9 L49.9 43.7 L51 49.3 L46 46.5 L41 49.3 L42.1 43.7 L38 39.9 L43.6 39.3 Z" fill="#FBBF24" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

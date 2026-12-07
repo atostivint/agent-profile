@@ -346,3 +346,21 @@ donc elle prend la couleur du texte du bouton dans chaque theme.
   change le SHA du fichier sur disque sans changer celui du blob (meme remarque
   que pour les licences Twemoji et Crystal SVG plus haut). `github-mark.png`
   n'est pas concerne, c'est un binaire.
+
+## img/projects/ (icones et images header de la fenetre Projets, AT-PROJ-3 et AT-PROJ-5)
+
+- Fichiers : dix-huit icones de 64x64 affichees en 32x32 (quinze SVG et trois PNG)
+  et sept images header en WebP, sous `img/projects/` et `img/projects/headers/`.
+- Source exacte : sept images header et deux icones viennent des depots
+  `atostivint/*` eux-memes, telechargees a l'URL `raw.githubusercontent.com`
+  indiquee dans `img/projects/MANIFEST.md` (HTTP 200 verifie les 2026-12-06 et
+  2026-12-07). Les quinze autres icones sont dessinees pour la page, comme les huit
+  SVG deja servis avant AT-PROJ-5, sauf `img/projects/hermes-whoami.png`, servi tel
+  quel depuis AT-PROJ-3 et non modifie : les depots correspondants ne publient
+  aucune image, ou seulement des bitmaps d'appareil de 8x8 et 11x11.
+- SHA-256 : les vingt-deux fichiers servis sont listes avec leur SHA-256, et les
+  originaux avec le leur, dans `img/projects/MANIFEST.md`.
+- Role : icone de chaque entree de la liste et image header du volet droit, dans la
+  fenetre Projets de index.html (`#proj-win`) et dans projects.html.
+- Verification : `projects_cards` de tests/suite-projects.js verifie src, HTTP 200 et
+  32x32 pour les icones, et recompte les images header servies.

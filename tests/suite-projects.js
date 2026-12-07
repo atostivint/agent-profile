@@ -1,6 +1,9 @@
 /* Projects suite: the open-source section of the page, the single Projets
    Explorer window opened from the desktop icon, and the preview pane it
-   carries instead of a second window. The body is exported instead of
+   carries instead of a second window. AT-PROJ-5 adds a last block that reads
+   data/projects.json, projects.md and projects.html, the three files that
+   carry the eighteen approved projects; index.html still renders the first
+   nine, so the window checks keep their nine. The body is exported instead of
    registered on its own: the harness runs exactly ten named tests, so
    tests/suite-desktop.js calls it at the end of its shell entry, and this
    file is loaded before that one for the export to exist. */
@@ -240,11 +243,66 @@ window.__PROJECTS_CHECKS = async () => {
                         /^\d+ %$/.test((pStatus.querySelector('.sb-pos') || {}).textContent || '');
       click('#props-close');
       const propsClosed = await waitFor(() => hidden(q('#props-panel')), 800);
+      /* AT-PROJ-5: data/projects.json, projects.md and projects.html carry the
+         eighteen projects Alexandre approved on 2026-12-07. index.html is on
+         hold for a separate change, so its window still renders the first nine
+         and the checks above keep asserting those nine: the block below reads
+         the three files projects.md owns instead of editing that markup.
+         Eighteen icons and seven header images must answer 200, and
+         projects.html has to publish every GitHub link projects.md does. */
+      let catalogueOk = false;
+      let catalogueDetail = 'fetch-failed';
+      let fileIcons = 0;
+      let fileHeaders = 0;
+      let mdRows = 0;
+      let htmlEntries = 0;
+      let htmlTiles = 0;
+      let ghMissing = -1;
+      let catalogueComplete = false;
+      try {
+        const res = await fetch('data/projects.json', { cache: 'no-store' });
+        const cat = await res.json();
+        const catIds = cat.categories.map(c => c.id);
+        const ids = cat.projects.map(p => p.id);
+        catalogueComplete = cat.projects.every(p => !!p.id && !!p.name && !!p.category &&
+                                                    catIds.indexOf(p.category) >= 0 &&
+                                                    !!p.description && !!p.description.en && !!p.description.fr &&
+                                                    !!p.license && !!p.related && !!p.github &&
+                                                    /^\d{4}-\d{2}-\d{2}$/.test(p.lastUpdate || ''));
+        for (const p of cat.projects) {
+          try {
+            if ((await fetch(p.icon, { cache: 'no-store' })).status === 200) fileIcons += 1;
+          } catch (e) {}
+          if (p.header) {
+            try {
+              if ((await fetch(p.header.src, { cache: 'no-store' })).status === 200) fileHeaders += 1;
+            } catch (e) {}
+          }
+        }
+        const md = await (await fetch('projects.md', { cache: 'no-store' })).text();
+        mdRows = md.split('\n').filter(l => /^\| /.test(l.trim()) && !/^\| (-|Project)/.test(l.trim())).length;
+        const html = await (await fetch('projects.html', { cache: 'no-store' })).text();
+        htmlEntries = (html.match(/<article class="entry"/g) || []).length;
+        htmlTiles = (html.match(/<li><a href="#/g) || []).length;
+        ghMissing = cat.projects.filter(p => md.indexOf(p.github) < 0 || html.indexOf(p.github) < 0).length;
+        catalogueOk = cat.projects.length === 18 && cat.categories.length === 5 &&
+                      new Set(ids).size === 18 && catalogueComplete &&
+                      fileIcons === 18 && fileHeaders === 7 &&
+                      mdRows === 18 && htmlEntries === 18 && htmlTiles === 18 &&
+                      ghMissing === 0 && /18 objets|18 objects/.test(html);
+        catalogueDetail = cat.projects.length + ' proj/' + cat.categories.length + ' cat' +
+                          ', ' + fileIcons + ' icons/' + fileHeaders + ' headers' +
+                          ', md=' + mdRows + ' html=' + htmlEntries + '/' + htmlTiles +
+                          ', gh-missing=' + ghMissing + ', complete=' + catalogueComplete;
+      } catch (e) {
+        catalogueDetail = 'error=' + (e && e.message);
+      }
       const ok = dedupEn && dedupFr && noHeroDetails && markOk && winOpen && grouped && paneInWin &&
                  firstOk && heroOk && imgsOk === 9 && gridOk && frameOk && barOk && barIcoOk && barIcoSingle && closeOk &&
                  winStatusOk && panelOk && swapped && selOk && titleOk &&
                  statusOk && btnsOk && btnIconsOk && fieldsOk && swapped2 && noMk && licNotSpecified &&
-                 winClosed && paneClosed && reopened && mobileOk && closed && pStatusOk && propsClosed;
+                 winClosed && paneClosed && reopened && mobileOk && closed && pStatusOk && propsClosed &&
+                 catalogueOk;
       return { ok, detail: 'dedup=' + dedupEn + '/' + dedupFr + '/' + noHeroDetails +
                           ', mark=' + markOk + ' (' + markPath + '/' + markServed + ')' +
                           ', win=' + winOpen + '/' + grouped + ', imgs=' + imgsOk + '/' + gridOk +
@@ -258,5 +316,6 @@ window.__PROJECTS_CHECKS = async () => {
                           ', fields=' + fieldsOk + ', memedl=' + swapped2 + '/' + noMk + '/' + licNotSpecified +
                           ', close=' + winClosed + '/' + paneClosed + '/' + reopened +
                           ', mobile=' + mobileOk + ' (' + stackCs + '/' + paneMargin + ')' +
-                          ', props=' + pStatusOk + '/' + propsClosed };
+                          ', props=' + pStatusOk + '/' + propsClosed +
+                          ', catalogue=' + catalogueOk + ' (' + catalogueDetail + ')' };
 };

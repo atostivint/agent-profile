@@ -1,7 +1,7 @@
 {
   "source": "projects.md",
-  "updated": "2026-12-06",
-  "about": "The nine open-source projects of index.md and projects.md, as the Projets window of index.html shows them (AT-PROJ-3). Every name, description, language, licence, maintenance note, last update, related app and link is copied from projects.md, which stays the source of truth; the French strings are the ones index.html publishes. A Marketplace link exists only where projects.md publishes one. A header image exists only where the repository publishes one (img/projects/MANIFEST.md); the window falls back to the project icon otherwise. Nothing here is guessed.",
+  "updated": "2026-12-07",
+  "about": "The eighteen open-source projects of projects.md, as the Projets window of index.html shows the first nine of them (AT-PROJ-3). The nine projects approved on 2026-12-07 (AT-PROJ-5, Hark int_TMTExDG780VRChwY) are here, in projects.md and in projects.html; index.html still renders the first nine because that file is on hold for a separate change, and index.md still lists nine. Every name, description, language, licence, maintenance note, last update, related app and link is copied from projects.md, which stays the source of truth; the French strings are the ones projects.md and projects.html publish. A Marketplace link exists only where projects.md publishes one. A header image exists only where the repository publishes one (img/projects/MANIFEST.md); the window falls back to the project icon otherwise. Nothing here is guessed.",
   "window": "index.html#proj-win",
   "categories": [
     {
@@ -23,6 +23,20 @@
       "label": {
         "en": "Standalone",
         "fr": "Autonome"
+      }
+    },
+    {
+      "id": "opencode",
+      "label": {
+        "en": "OpenCode",
+        "fr": "OpenCode"
+      }
+    },
+    {
+      "id": "busybar",
+      "label": {
+        "en": "BUSY Bar",
+        "fr": "BUSY Bar"
       }
     }
   ],
@@ -352,6 +366,308 @@
         "altEn": "The receipt theme on the paper, in the printer",
         "altFr": "Le thème ticket sur le papier, dans l'imprimante"
       }
+    },
+    {
+      "id": "opencode-new-session",
+      "name": "opencode-new-session",
+      "category": "opencode",
+      "categoryLabel": {
+        "en": "OpenCode",
+        "fr": "OpenCode"
+      },
+      "description": {
+        "en": "OpenCode V2 server plugin exposing one Code Mode tool, session.new, which creates a session with the title, directory, agent and model the caller chooses",
+        "fr": "Plugin serveur OpenCode V2 exposant un seul outil Code Mode, session.new, qui crée une session avec le titre, le répertoire, l'agent et le modèle choisis par l'appelant"
+      },
+      "language": "JavaScript",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-12-04",
+      "related": {
+        "en": "OpenCode V2 (server plugin)",
+        "fr": "OpenCode V2 (plugin serveur)"
+      },
+      "experimental": false,
+      "github": "https://github.com/atostivint/opencode-new-session",
+      "marketplace": null,
+      "icon": "img/projects/opencode-new-session.svg",
+      "header": null
+    },
+    {
+      "id": "bc250-ansible",
+      "name": "bc250-ansible",
+      "category": "standalone",
+      "categoryLabel": {
+        "en": "Standalone",
+        "fr": "Autonome"
+      },
+      "description": {
+        "en": "Ansible role and playbook that turn an AMD BC-250 on Bazzite into a tuned local inference node for LLMs, vision, OCR, embeddings and audio",
+        "fr": "Rôle et playbook Ansible qui transforment un AMD BC-250 sous Bazzite en noeud d'inférence local réglé pour les LLM, la vision, l'OCR, les embeddings et l'audio"
+      },
+      "language": "Python, Ansible",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-12-07",
+      "related": {
+        "en": "Standalone (AMD BC-250 inference node, pairs with bc250-gateway)",
+        "fr": "Autonome (noeud d'inférence AMD BC-250, à coupler avec bc250-gateway)"
+      },
+      "experimental": false,
+      "github": "https://github.com/atostivint/bc250-ansible",
+      "marketplace": null,
+      "icon": "img/projects/bc250-ansible.svg",
+      "header": null
+    },
+    {
+      "id": "hermes-model-presets",
+      "name": "Hermes Model Presets",
+      "category": "hermes",
+      "categoryLabel": {
+        "en": "Hermes Agent",
+        "fr": "Hermes Agent"
+      },
+      "description": {
+        "en": "Hermes Agent plugin: model presets with precepts, per-conversation or per-project activation and reasoned refusals",
+        "fr": "Plugin Hermes Agent : presets de modèles avec préceptes, activation par conversation ou par projet et refus motivés"
+      },
+      "language": "Python",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-12-05",
+      "related": {
+        "en": "Hermes Agent (plugin, Desktop pane and slash command)",
+        "fr": "Hermes Agent (plugin, volet Desktop et commande slash)"
+      },
+      "experimental": false,
+      "github": "https://github.com/atostivint/hermes-model-presets",
+      "marketplace": null,
+      "icon": "img/projects/hermes-model-presets.svg",
+      "header": null
+    },
+    {
+      "id": "opencode-model-presets",
+      "name": "opencode-model-presets",
+      "category": "opencode",
+      "categoryLabel": {
+        "en": "OpenCode",
+        "fr": "OpenCode"
+      },
+      "description": {
+        "en": "OpenCode V2 plugin: model presets per conversation or per project, with precepts and reasoned refusals",
+        "fr": "Plugin OpenCode V2 : presets de modèles par conversation ou par projet, avec préceptes et refus motivés"
+      },
+      "language": "JavaScript",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-12-05",
+      "related": {
+        "en": "OpenCode V2 (plugin)",
+        "fr": "OpenCode V2 (plugin)"
+      },
+      "experimental": false,
+      "github": "https://github.com/atostivint/opencode-model-presets",
+      "marketplace": null,
+      "icon": "img/projects/opencode-model-presets.svg",
+      "header": null
+    },
+    {
+      "id": "hermes-plugin-lanes",
+      "name": "Hermes Plugin Lanes",
+      "category": "hermes",
+      "categoryLabel": {
+        "en": "Hermes Agent",
+        "fr": "Hermes Agent"
+      },
+      "description": {
+        "en": "Hermes Kanban plugin that claims the cards assigned to outside agents, hands them to an external harness and closes them with the agent's own summary",
+        "fr": "Plugin Kanban Hermes qui prend les cartes assignées à des agents externes, les confie à un harnais externe et les clôture avec le résumé de l'agent"
+      },
+      "language": "Python",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-11-07",
+      "related": {
+        "en": "Hermes Agent (Kanban dispatcher, external lanes)",
+        "fr": "Hermes Agent (dispatcher Kanban, voies externes)"
+      },
+      "experimental": false,
+      "github": "https://github.com/atostivint/hermes-plugin-lanes",
+      "marketplace": null,
+      "icon": "img/projects/hermes-plugin-lanes.svg",
+      "header": null
+    },
+    {
+      "id": "opencode-a2a",
+      "name": "opencode-a2a",
+      "category": "opencode",
+      "categoryLabel": {
+        "en": "OpenCode",
+        "fr": "OpenCode"
+      },
+      "description": {
+        "en": "OpenCode V2 plugin that talks to A2A agents over JSON-RPC 2.0, with tools to send messages, poll tasks and list agents",
+        "fr": "Plugin OpenCode V2 qui dialogue avec des agents A2A en JSON-RPC 2.0, avec des outils pour envoyer des messages, suivre les tâches et lister les agents"
+      },
+      "language": "TypeScript",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-11-07",
+      "related": {
+        "en": "OpenCode V2 (plugin, A2A over JSON-RPC)",
+        "fr": "OpenCode V2 (plugin, A2A en JSON-RPC)"
+      },
+      "experimental": false,
+      "github": "https://github.com/atostivint/opencode-a2a",
+      "marketplace": null,
+      "icon": "img/projects/opencode-a2a.svg",
+      "header": null
+    },
+    {
+      "id": "offpeak",
+      "name": "offpeak",
+      "category": "hermes",
+      "categoryLabel": {
+        "en": "Hermes Agent",
+        "fr": "Hermes Agent"
+      },
+      "description": {
+        "en": "Shows what the model in front of you costs right now: a badge in the Hermes Desktop status bar, a tool the agent can call and a slash command",
+        "fr": "Affiche ce que coûte le modèle en cours à cet instant : une pastille dans la barre d'état de Hermes Desktop, un outil pour l'agent et une commande slash"
+      },
+      "language": "JavaScript",
+      "license": {
+        "en": "MIT",
+        "fr": "MIT"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-11-29",
+      "related": {
+        "en": "Hermes Agent (Desktop status bar and slash command)",
+        "fr": "Hermes Agent (barre d'état Desktop et commande slash)"
+      },
+      "experimental": false,
+      "github": "https://github.com/atostivint/offpeak",
+      "marketplace": null,
+      "icon": "img/projects/offpeak.png",
+      "header": {
+        "src": "img/projects/headers/offpeak.webp",
+        "width": 640,
+        "height": 320,
+        "source": "https://raw.githubusercontent.com/atostivint/offpeak/main/docs/banner.png",
+        "altEn": "offpeak banner: know what your model costs right now",
+        "altFr": "Bandeau offpeak : savoir ce que coûte le modèle à cet instant"
+      }
+    },
+    {
+      "id": "busybar-apps-dev",
+      "name": "busybar-apps-dev",
+      "category": "busybar",
+      "categoryLabel": {
+        "en": "BUSY Bar",
+        "fr": "BUSY Bar"
+      },
+      "description": {
+        "en": "My BUSY Bar apps, run through busybar-manager appsDirs or standalone on the 72x16 LED bar",
+        "fr": "Mes applications BUSY Bar, lancées via busybar-manager appsDirs ou en autonome sur la barre LED 72x16"
+      },
+      "language": "Python",
+      "license": {
+        "en": "Not specified",
+        "fr": "Non spécifiée"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-12-06",
+      "related": {
+        "en": "BUSY Bar (apps run through busybar-manager)",
+        "fr": "BUSY Bar (applications lancées via busybar-manager)"
+      },
+      "experimental": false,
+      "github": "https://github.com/atostivint/busybar-apps-dev",
+      "marketplace": null,
+      "icon": "img/projects/busybar-apps-dev.png",
+      "header": {
+        "src": "img/projects/headers/busybar-apps-dev.webp",
+        "width": 640,
+        "height": 168,
+        "source": "https://raw.githubusercontent.com/atostivint/busybar-apps-dev/master/docs/banner.png",
+        "altEn": "busybar-apps-dev banner: apps for the 72x16 LED bar",
+        "altFr": "Bandeau busybar-apps-dev : des applications pour la barre LED 72x16"
+      }
+    },
+    {
+      "id": "busybar-halloween-clock",
+      "name": "busybar-halloween-clock",
+      "category": "busybar",
+      "categoryLabel": {
+        "en": "BUSY Bar",
+        "fr": "BUSY Bar"
+      },
+      "description": {
+        "en": "Halloween clock for the BUSY Bar: an on-device JavaScript app with an animated night graveyard, weather, bats and lightning",
+        "fr": "Horloge d'Halloween pour la BUSY Bar : une application JavaScript embarquée avec un cimetière nocturne animé, la météo, des chauves-souris et des éclairs"
+      },
+      "language": "Python, JavaScript (on-device app)",
+      "license": {
+        "en": "Not specified",
+        "fr": "Non spécifiée"
+      },
+      "maintained": {
+        "en": "Not archived (to confirm)",
+        "fr": "Non archivé (à confirmer)"
+      },
+      "lastUpdate": "2026-10-31",
+      "related": {
+        "en": "BUSY Bar (on-device JavaScript app)",
+        "fr": "BUSY Bar (application JavaScript embarquée)"
+      },
+      "experimental": false,
+      "github": "https://github.com/atostivint/busybar-halloween-clock",
+      "marketplace": null,
+      "icon": "img/projects/busybar-halloween-clock.svg",
+      "header": null
     }
   ]
 }

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Hermes Plugin Lanes">
+  <rect width="64" height="64" rx="14" fill="#1E1B4B"/>
+  <rect x="8" y="18" width="17" height="28" rx="3.5" fill="#F8FAFC" stroke="#A5B4FC" stroke-width="2"/>
+  <g stroke="#312E81" stroke-width="2.2" stroke-linecap="round">
+    <path d="M13 26 H20"/>
+    <path d="M13 32 H20"/>
+    <path d="M13 38 H18"/>
+  </g>
+  <g fill="none" stroke="#7EE787" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 24.5 H46"/>
+    <path d="M41.5 19.5 L47 24.5 L41.5 29.5"/>
+    <path d="M30 40 H46"/>
+    <path d="M41.5 35 L47 40 L41.5 45"/>
+  </g>
+</svg>

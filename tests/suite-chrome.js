@@ -548,6 +548,42 @@ window.__TESTS.push(
       const singleTitle = qa('.props-title').filter(visible).length === 1 && iframeTitleHidden;
       const noInnerLang = !!propsFrame.contentDocument &&
         !propsFrame.contentDocument.querySelector('.lang-switch, [data-lang], #lang-en, #lang-fr');
+      /* AT-STARTMENU-3-STATS: the bar of the sheet carries the wallpaper flag
+         alone, img/xp/windows-xp-flag.svg, the asset the Start button already
+         uses. The wordmark of img/xp/windows-xp-logo.svg used to land in this
+         16px box, where its lettering was unreadable. The frame is embedded
+         here and the embedded sheet hides its own bar, so the probe lifts that
+         flag for the length of one read, measures, then puts it back. A src
+         that still lands on windows-xp-logo.svg fails on the src alone, and the
+         box keeps the ratio of the asset so the four panes stay square. */
+      const statBarImg = propsFrame.contentDocument &&
+        propsFrame.contentDocument.querySelector('.tb-ico img');
+      const statBarSrc = statBarImg
+        ? new URL(statBarImg.getAttribute('src'), propsFrame.src || w().location.href).pathname : '';
+      let statFlagW = 0;
+      let statFlagH = 0;
+      let statFlagRatio = null;
+      if (statBarImg && propsFrame.contentDocument.documentElement) {
+        const root = propsFrame.contentDocument.documentElement;
+        const heldEmbed = root.getAttribute('data-embedded');
+        root.removeAttribute('data-embedded');
+        const box = statBarImg.getBoundingClientRect();
+        statFlagW = box.width;
+        statFlagH = box.height;
+        statFlagRatio = statBarImg.naturalWidth > 0 && statBarImg.naturalHeight > 0
+          ? statBarImg.naturalWidth / statBarImg.naturalHeight : null;
+        if (heldEmbed) root.setAttribute('data-embedded', heldEmbed);
+      }
+      const statFlagOk = /\/img\/xp\/windows-xp-flag\.svg$/.test(statBarSrc) &&
+                         statFlagH >= 15.5 && statFlagH <= 16.5 &&
+                         statFlagW >= 17 && statFlagW <= 19.5 &&
+                         (statFlagRatio === null ||
+                          Math.abs(statFlagW / statFlagH - statFlagRatio) < 0.06);
+      const statFlagLog = Math.round(statFlagW * 10) / 10 + 'x' +
+                          Math.round(statFlagH * 10) / 10 +
+                          '/' + (statFlagRatio === null
+                            ? 'no-ratio' : Math.round(statFlagRatio * 100) / 100) +
+                          '/' + (statBarSrc.split('/').pop() || 'none');
       click('#props-about');
       const aboutSelected = await waitFor(() => aboutIsSelected() &&
                seen.some(c => c.type === 'profile-tab' && c.tab === 'about'));
@@ -806,7 +842,7 @@ window.__TESTS.push(
                  icoAll && icoDistinct && icoServed && icoNoBorder &&
                  propsOpen && frameLoaded && glyphOk && noLock && dragged &&
                  clamped && dragAgain && escapeClosed && focusRestored && propsClosed &&
-                 singleTitle && titleLocalized && langFrUpdated && langEnUpdated && contextSeen &&
+                 singleTitle && statFlagOk && titleLocalized && langFrUpdated && langEnUpdated && contextSeen &&
                  retransmitNoTab && aboutSelected && noInnerLang &&
                  aboutAfterLangFr && aboutAfterLangEn &&
                  aboutAfterThemeKde && kdePick.frameSettled && aboutAfterThemeXp &&
@@ -829,6 +865,7 @@ window.__TESTS.push(
                           ', props=' + propsOpen + '/' + frameLoaded + '/' + glyphOk + '/' + noLock + '/' + dragged +
                           '/' + clamped + '/' + dragAgain + '/' + escapeClosed + '/' + focusRestored + '/' + propsClosed +
                           ', chrome=' + singleTitle + '/' + titleEn + '>' + titleFr +
+                          ', statFlag=' + statFlagOk + ' [' + statFlagLog + ']' +
                           ', langctx=' + langFrUpdated + '/' + langEnUpdated + '/' + contextSeen +
                           ', about=' + aboutSelected + '/' + aboutAfterLangFr + '/' + aboutAfterLangEn +
                           '/' + aboutAfterThemeKde + '/' + aboutAfterThemeXp +

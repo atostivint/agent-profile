@@ -270,7 +270,13 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
 }
   html[data-page="stats"][data-theme="xp"] .tb-ico{ display:inline-flex; }
-  html[data-page="stats"][data-theme="xp"] .tb-ico img{ display:block; width:16px; height:16px; }
+  /* AT-STARTMENU-3-STATS: the bar icon is the wallpaper flag alone
+     (img/xp/windows-xp-flag.svg), the same asset the Start button uses, so the
+     wordmark of img/xp/windows-xp-logo.svg no longer lands in this 16px box.
+     Only the height is fixed; the width follows the ratio of the asset, which
+     is 45.68 by 40.31, so the four panes stay square instead of being squashed
+     into 16x16. */
+  html[data-page="stats"][data-theme="xp"] .tb-ico img{ display:block; width:auto; height:16px; }
   html[data-page="stats"][data-theme="xp"] .tb-title{
   flex:1 1 auto; min-width:0; margin-left:2px; line-height:normal;
   color:#ffffff; font:700 12px Tahoma, Verdana, sans-serif; text-shadow:1px 1px 1px #0a246a;
@@ -479,7 +485,9 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
 }
   html[data-page="stats"][data-theme="xp-dark"] .tb-ico{ display:inline-flex; }
-  html[data-page="stats"][data-theme="xp-dark"] .tb-ico img{ display:block; width:16px; height:16px; }
+  /* Same flag and same ratio rule as the xp theme above; the dark bar only
+     changes the backdrop behind it. */
+  html[data-page="stats"][data-theme="xp-dark"] .tb-ico img{ display:block; width:auto; height:16px; }
   html[data-page="stats"][data-theme="xp-dark"] .tb-title{
   flex:1 1 auto; min-width:0; margin-left:2px; line-height:normal;
   color:#ffffff; font:700 12px Tahoma, Verdana, sans-serif; text-shadow:1px 1px 1px #000000;

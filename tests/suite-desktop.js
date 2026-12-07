@@ -75,9 +75,13 @@ window.__TESTS.push(
                      sbHeight >= 20 && sbHeight <= 24 && /Tahoma/.test(sbFont) &&
                      sbFace === 'rgb(236, 233, 216)';
       /* AT-SCROLL-1: above 600px the window fills the viewport height, the
-         page itself does not scroll, and the visible language panel is the
-         scroll host: 17px XP scrollbar with grip lines and arrow buttons,
-         and no sideways overflow inside the window. */
+         page itself does not scroll, and the panel of the sheet is the scroll
+         host: the 15px gutter of css/portfolio.css, no sideways overflow
+         inside the window. AT-V2-PORTAL-POLISH-1 moved the host one level
+         down, from the language layer to .retro-scroll, because the retro
+         sheet scrolls itself and the layer no longer overflows; the panel is
+         resolved by panelScroller(), which reads whichever of the two is the
+         scroller right now. */
       const winRect = win.getBoundingClientRect();
       const viewH = w().innerHeight;
       const rootEl = d().documentElement;
@@ -114,19 +118,31 @@ window.__TESTS.push(
                       /html\[data-theme="xp-dark"\] [^\n]*scrollbar-color: #33547d #26262b/,
                       /html\[data-theme="kde3"\] [^\n]*scrollbar-color: #c9c9c9 #e2e2e2/]
                        .every(re => re.test(scrollCss));
-      const scrollXpOk = winFills && pageStill && panelOverflow && !!sbPanel && sbWidth === 17 &&
-                         panelNoOverflowX && barCss;
+      /* AT-V2-PORTAL-POLISH-1: the panel of the retro sheet is not one of the
+         three chrome hosts of css/scrollbars.css, it carries the 15px IE6 era
+         gutter of its own sheet, themed by the --rp-track and --rp-thumb
+         tokens of the four theme blocks. The two asserts below are that rule
+         and those tokens, so a theme that lost its retro palette is caught
+         here and not only on a screenshot. */
+      const retroBar = /\.retro-page \.retro-scroll::-webkit-scrollbar\s*\{[^}]*width:\s*15px/.test(scrollCss) &&
+                       ['xp', 'xp-dark', 'kde3', 'xmas'].every(theme => new RegExp(
+                         'html\\[data-theme="' + theme + '"\\] \\.retro-page \\{[^}]*' +
+                         '--rp-track:[^}]*--rp-thumb-a:[^}]*--rp-thumb-b:[^}]*--rp-thumb-line:').test(scrollCss));
+      const scrollXpOk = winFills && pageStill && panelOverflow && !!sbPanel && sbWidth === 15 &&
+                         panelNoOverflowX && barCss && retroBar;
       await setTheme('kde3');
       const sbKdeHidden = hidden(q('.win .xp-statusbar')) && !q('#proj-detail .xp-statusbar') &&
                           hidden(q('#props-panel .xp-statusbar')) && hidden(q('#proj-status .sb-grip')) &&
                           hidden(q('#proj-status .sb-pos'));
-      /* AT-SCROLL-1: KDE 3.5 keeps the internal scroll but with its own 16px
-         Plastik gutter, and the page still does not scroll. */
+      /* AT-SCROLL-1: KDE 3.5 keeps the internal scroll, and the page still
+         does not scroll. AT-V2-PORTAL-POLISH-1: the host is the panel of the
+         retro sheet, which keeps the 15px gutter of its own sheet on every
+         theme instead of the 16px Plastik bar of the chrome hosts. */
       await sleep(140);
       const kdePanel = panelScroller();
       const kdeSbWidth = kdePanel ? kdePanel.offsetWidth - kdePanel.clientWidth : 0;
       const kdePageStill = d().documentElement.scrollHeight - d().documentElement.clientHeight <= 1;
-      const kdeScrollOk = !!kdePanel && kdeSbWidth === 16 && kdePageStill &&
+      const kdeScrollOk = !!kdePanel && kdeSbWidth === 15 && kdePageStill &&
                           w().getComputedStyle(kdePanel).overflowY === 'auto';
       await setTheme('xp-dark');
       /* The status bar is window chrome and XP dark keeps it, in the dark face
@@ -138,11 +154,12 @@ window.__TESTS.push(
                          !q('#proj-detail-status') &&
                          w().getComputedStyle(q('#proj-status')).display === 'flex' &&
                          sbXdFace === 'rgb(44, 44, 48)';
-      /* AT-SCROLL-1: XP dark keeps the same 17px geometry in its dark face. */
+      /* AT-SCROLL-1: XP dark keeps the same geometry, on the 15px gutter of
+         the retro sheet the panel now is. */
       await sleep(140);
       const xdPanel = panelScroller();
       const xdSbWidth = xdPanel ? xdPanel.offsetWidth - xdPanel.clientWidth : 0;
-      const xdScrollOk = !!xdPanel && xdSbWidth === 17 &&
+      const xdScrollOk = !!xdPanel && xdSbWidth === 15 &&
                          d().documentElement.scrollHeight - d().documentElement.clientHeight <= 1;
       await setTheme('xp');
       const sbBack = visible(q('.win .xp-statusbar'));

@@ -391,7 +391,7 @@
      extracting the retro tokens of index.html and diffing them against this
      sheet). The
      vocabulary: .retro-page is the sheet, .retro-header the persistent
-     header, .retro-id, .retro-mono and .retro-id-text the identity block,
+     header, .retro-id, .retro-photo and .retro-id-text the identity block,
      .retro-header-actions the two buttons beside it, .retro-nav the tab row,
      .retro-tab and .retro-tab-active the four tabs, .retro-scroll the
      panel, .retro-view the four panels it holds, .retro-intro and
@@ -455,7 +455,6 @@
     --rp-thumb-line: #7ea6e0;
     --rp-badge-aws: #a25700;
     --rp-badge-azure: #005a9e;
-    --rp-scroll-h: 470px;
 
     box-sizing: border-box;
     background: var(--rp-bg);
@@ -468,6 +467,56 @@
   .retro-page *,
   .retro-page *::before,
   .retro-page *::after { box-sizing: border-box; }
+
+  /* ---- AT-V2-PORTAL-POLISH-1: one column, edge to edge ------------------
+     The sheet used to be a fixed 470px scroll box in a padded body: the window
+     painted 34px of white around the header and the tab strip, and the panel
+     stopped mid-line with an empty void under it, whatever the height of the
+     window. The chain below is intrinsic instead. css/scrollbars.css already
+     makes .win one viewport tall and a flex column above 600px, so .lang hands
+     its remaining height to .body, which hands it to .retro-page, which hands
+     it to .retro-scroll: only the panel scrolls. No pixel max-height is left
+     anywhere, so a vertical resize of the window (AT-RESIZE-1) grows or
+     shrinks the panel with it, with no clipped line and no void below.
+     .body stays a block on purpose. A percentage height on the sheet resolves
+     against the definite height of the flex item above it, while a nested flex
+     distribution does not (measured: a flex child of .body kept its content
+     height and left the void the ticket reports). The header, the tab strip
+     and the footer are the three fixed rows of the sheet; the panel is the
+     one that takes the rest.
+     The body padding goes to zero so the header and the tab strip sit flush
+     under the information bar; the breathing room lives inside the header, the
+     tab strip and the panel. Under 600px the window keeps its natural height
+     and the page scrolls, so css/mobile.css puts the sheet back in the flow. */
+  .win .body { padding: 0; }
+  .win .body > .retro-page {
+    display: flex; flex-direction: column; flex: 1 1 auto;
+    height: 100%; min-height: 0;
+  }
+  .win .body > .retro-page > .retro-header,
+  .win .body > .retro-page > .retro-nav,
+  .win .body > .retro-page > footer.page { flex: 0 0 auto; }
+  @media (min-width: 601px) {
+    .win > .lang:not([hidden]) {
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    .win .body { flex: 1 1 auto; min-height: 0; }
+  }
+  /* the closing line of the sheet is the last fixed row of that column: it
+     keeps the quiet type of the profile footer, on the sheet's own surface,
+     and the two links of it stay plain instead of taking the dotted rule of a
+     retro link. */
+  .win .body .retro-page > footer.page {
+    margin: 0; padding: 10px 24px 12px;
+    border-top: 1px solid var(--rp-line);
+    background: var(--rp-bg);
+    font-family: var(--rp-font); font-size: 11.5px; line-height: 1.45;
+    color: var(--rp-dim);
+  }
+  .win .body .retro-page > footer.page a {
+    color: var(--rp-accent); border-bottom: 0;
+  }
+  .win .body .retro-page > footer.page a:hover { border-bottom: 1px dotted var(--rp-accent); }
 
   /* ---- the sheet's own typography --------------------------------------
      The document rules of css/base.css are measured for 16 px prose and a
@@ -517,9 +566,15 @@
     font-family: var(--rp-font); color: var(--rp-head);
     letter-spacing: 0; counter-increment: none;
   }
-  .retro-page h1::before,
-  .retro-page h2::before,
-  .retro-page h3::before { content: none; }
+  /* AT-V2-PORTAL-POLISH-1: no theme paints a glyph before a heading of the
+     sheet. KDE 3.5 draws its page icon through html[data-theme="kde3"]
+     h1::before and the Christmas sheet a snowflake through
+     html[data-theme="xmas"] h1::before, both at (0,1,2); the !important is
+     what a per theme decoration cannot outrank without an !important of its
+     own, and it is the one place of this sheet that needs it. */
+  .win .body .retro-page h1::before,
+  .win .body .retro-page h2::before,
+  .win .body .retro-page h3::before { content: none !important; }
   .retro-page h1 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 700; }
   .retro-page h2,
   .retro-page .retro-section-title {
@@ -536,7 +591,7 @@
   /* ---- persistent header: identity on the left, two actions on the right */
   .retro-page .retro-header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px 16px; padding: 14px 20px 13px;
+    gap: 10px 16px; padding: 16px 24px 14px;
     background: var(--rp-header-bg);
     border-bottom: 2px solid var(--rp-header-line);
   }
@@ -544,14 +599,19 @@
     display: flex; align-items: center; gap: 14px;
     flex: 1 1 auto; min-width: 0;
   }
-  /* the monogram square: the initialled tile a 2003 site put where a logo
-     would go. Text, not an image, so it stays crisp on every theme. */
-  .retro-page .retro-mono {
-    flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
-    width: 46px; height: 46px; overflow: hidden;
+  /* the portrait: the real face of img/profile.jpg, once, in the header of
+     every tab. 52x52, one hairline of the box token, object-fit cover so the
+     square crop keeps the middle of the frame, and the width and height
+     attributes on the <img> carry the same number so the header never
+     reflows while the bitmap decodes. AT-V2-PORTAL-POLISH-1 replaced the
+     "AT" monogram tile with this portrait and removed the duplicate from
+     .retro-intro: the face appears once, where a 2003 page put its logo. */
+  .win .body .retro-page .retro-photo {
+    flex: 0 0 auto; display: block;
+    width: 52px; height: 52px; max-width: none;
+    object-fit: cover; object-position: center top;
     border: 1px solid var(--rp-box-line); border-radius: var(--rp-radius);
-    background: var(--rp-field-bg); color: var(--rp-accent);
-    font-family: var(--rp-font); font-size: 15px; font-weight: 700; line-height: 1;
+    background: var(--rp-field-bg);
   }
   .retro-page .retro-id-text { min-width: 0; }
   .retro-page .retro-header h1 { font-size: 17px; line-height: 1.2; }
@@ -569,7 +629,7 @@
   /* ---- the four tabs, drawn as browser tabs ---------------------------- */
   .retro-page .retro-nav {
     display: flex; flex-wrap: wrap; align-items: flex-end; gap: 3px;
-    padding: 8px 20px 0;
+    padding: 8px 24px 0;
     background: var(--rp-nav-bg);
     border-bottom: 1px solid var(--rp-nav-line);
   }
@@ -600,14 +660,28 @@
     font-weight: 700;
   }
 
-  /* ---- the panel: one screen of text per tab, class scrollbar ---------- */
+  /* ---- the panel: the one scroll host of the sheet ---------------------
+     AT-V2-PORTAL-POLISH-1: intrinsic, never a fixed height. flex-basis auto
+     and min-height 0 let it take exactly the height the window leaves under
+     the tab strip, the way the intrinsic stack of Every Layout does, and the
+     sheet under it keeps its own 15px IE6 era gutter whatever the theme
+     (the --rp-thumb and --rp-track tokens below are the per theme ones). */
   .retro-page .retro-scroll {
-    max-height: var(--rp-scroll-h);
+    flex: 1 1 auto; min-height: 0;
     overflow-y: auto; overflow-x: hidden;
-    padding: 18px 20px 20px;
+    padding: 16px 24px 20px;
     background: var(--rp-bg);
-    scrollbar-color: var(--rp-thumb-b) var(--rp-track);
-    scrollbar-width: thin;
+  }
+  /* The standard two colour pair is the Firefox bar, and it is declared only
+     where the engine has no ::-webkit-scrollbar of its own: setting
+     scrollbar-color in Chromium opts the element out of the sized gutter below
+     and hands an overlay bar back on a touch pointer, which would break the
+     15 px IE6 gutter and, with it, the alignment of the panel under the tab
+     strip. */
+  @supports not selector(::-webkit-scrollbar) {
+    .retro-page .retro-scroll {
+      scrollbar-color: var(--rp-thumb-b) var(--rp-track);
+    }
   }
   .retro-page .retro-scroll::-webkit-scrollbar { width: 15px; }
   .retro-page .retro-scroll::-webkit-scrollbar-track {
@@ -654,18 +728,12 @@
     outline: 2px solid var(--rp-accent); outline-offset: 2px;
   }
 
-  /* ---- the home lede: portrait, one bold sentence, one paragraph ------- */
-  .retro-page .retro-intro {
-    display: flex; align-items: flex-start; gap: 14px; min-width: 0;
-  }
-  .retro-page .retro-photo {
-    flex: 0 0 auto; display: block;
-    width: 108px; height: 108px; max-width: 100%;
-    object-fit: cover; object-position: center top;
-    border: 1px solid var(--rp-box-line); border-radius: var(--rp-radius);
-    background: var(--rp-field-bg);
-  }
-  .retro-page .retro-intro-copy { flex: 1 1 14rem; min-width: 0; }
+  /* ---- the home lede: one bold sentence and one paragraph --------------
+     AT-V2-PORTAL-POLISH-1 took the second portrait out of this block: the
+     face lives in the header now, so the lede is a plain column of text and
+     the tab does not repeat the same image twice on one screen. */
+  .retro-page .retro-intro { display: block; min-width: 0; }
+  .retro-page .retro-intro-copy { min-width: 0; }
   .retro-page .retro-lede {
     margin: 0 0 6px; max-width: none;
     font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--rp-head);
@@ -875,34 +943,156 @@
   .retro-page .retro-links li { margin: 0; font-size: 12.5px; }
   .retro-page .retro-contact-actions { margin: 8px 0 0; }
 
+  /* ---- AT-V2-PORTAL-POLISH-1: the specificity floor --------------------
+     Every theme sheet writes the prose of the old long page as
+     `html[data-theme="kde3"] .win .body p` (0,3,2) and decorates the headings
+     through `html[data-theme="xmas"] h1::before` and
+     `html[data-theme="kde3"] h1` (0,1,2), while the blocks above are written
+     on the bare class (`.retro-page p`, 0,1,1). Those theme selectors
+     therefore won on a themed render: KDE 3.5 painted its whole sheet in 15px
+     prose under a 21px title with a page icon in front of it, and the sheet
+     lost the one measure it documents at the top of this section.
+     The rules below restate the type and the structure of the sheet with
+     `.win .body` in front of the retro class, two classes more than any theme
+     selector that does not name a retro class. No !important outside the
+     heading ornaments, no edit inside a theme sheet, and css/portfolio.css
+     loads after the four of them, which settles the pairs that end up at the
+     same weight. css/mobile.css owns the under-600px reading of the same
+     blocks and carries one class more again, so this floor never flattens a
+     phone. */
+  .win .body .retro-page p,
+  .win .body .retro-page li,
+  .win .body .retro-page dd,
+  .win .body .retro-page dt {
+    font-family: var(--rp-font); font-size: 13px; line-height: 1.55;
+    max-width: none; color: var(--rp-ink);
+  }
+  .win .body .retro-page h1 {
+    margin: 0; font-size: 17px; line-height: 1.2; font-weight: 700;
+    letter-spacing: 0; counter-increment: none; color: var(--rp-head);
+  }
+  .win .body .retro-page h2,
+  .win .body .retro-page .retro-section-title {
+    margin: 0 0 8px; padding: 0 0 5px;
+    border-bottom: 1px solid var(--rp-line);
+    font-size: 11.5px; line-height: 1.3; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--rp-accent);
+  }
+  .win .body .retro-page h3 {
+    margin: 0 0 4px; padding: 0; border-top: 0;
+    font-size: 13.5px; line-height: 1.35; font-weight: 700; color: var(--rp-head);
+  }
+  .win .body .retro-page strong,
+  .win .body .retro-page b { color: var(--rp-head); }
+  .win .body .retro-page a {
+    color: var(--rp-accent); border-bottom: 1px dotted var(--rp-accent);
+  }
+  .win .body .retro-page .retro-fact strong,
+  .win .body .retro-page .retro-fact b {
+    font-size: 12.5px; line-height: 1.35; color: var(--rp-accent);
+  }
+  .win .body .retro-page .retro-fact span {
+    font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
+  }
+  .win .body .retro-page .retro-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 16px; padding: 16px 24px 14px;
+    background: var(--rp-header-bg);
+    border-bottom: 2px solid var(--rp-header-line);
+  }
+  .win .body .retro-page .retro-nav {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 3px;
+    padding: 8px 24px 0;
+    background: var(--rp-nav-bg);
+    border-bottom: 1px solid var(--rp-nav-line);
+  }
+  .win .body .retro-page .retro-tab,
+  .win .body .retro-page .retro-tab-active {
+    appearance: none; -webkit-appearance: none;
+    margin: 0 0 -1px; padding: 6px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--rp-radius) var(--rp-radius) 0 0;
+    background: transparent; color: var(--rp-tab-ink);
+    font-family: var(--rp-font); font-size: 12.5px; font-weight: 400; line-height: 1.4;
+    text-align: center; white-space: nowrap; cursor: pointer;
+  }
+  .win .body .retro-page .retro-tab-active,
+  .win .body .retro-page .retro-tab[aria-selected="true"] {
+    background: var(--rp-tab-active-bg); color: var(--rp-tab-active-ink);
+    border: 1px solid var(--rp-tab-active-line);
+    border-bottom: 2px solid var(--rp-tab-active-bg);
+    font-weight: 700;
+  }
+  .win .body .retro-page .retro-btn-primary,
+  .win .body .retro-page .retro-btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 32px; padding: 6px 14px;
+    border-radius: var(--rp-radius);
+    font-family: var(--rp-font); font-size: 12.5px; font-weight: 600; line-height: 1.3;
+    text-align: center; text-decoration: none; cursor: pointer;
+  }
+  .win .body .retro-page .retro-btn-primary {
+    background: linear-gradient(180deg, var(--rp-btn-a) 0%, var(--rp-btn-b) 100%);
+    border: 1px solid var(--rp-btn-line); color: var(--rp-btn-ink);
+  }
+  .win .body .retro-page .retro-btn-secondary {
+    background: linear-gradient(180deg, var(--rp-btn2-a) 0%, var(--rp-btn2-b) 100%);
+    border: 1px solid var(--rp-btn2-line); color: var(--rp-btn2-ink);
+  }
+  .win .body .retro-page .retro-box {
+    padding: 10px 12px;
+    background: var(--rp-box-bg);
+    border: 1px solid var(--rp-box-line);
+    border-radius: var(--rp-radius);
+  }
+  .win .body .retro-page .retro-facts {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    list-style: none;
+  }
+  .win .body .retro-page .retro-fact { min-width: 0; }
+  .win .body .retro-page .retro-cert-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    list-style: none;
+  }
+  .win .body .retro-page .retro-fit {
+    padding: 10px 12px; border-left-width: 4px; border-left-style: solid;
+    min-width: 0;
+  }
+  .win .body .retro-page .retro-cols {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  }
+  .win .body .retro-page .retro-col,
+  .win .body .retro-page .retro-avail,
+  .win .body .retro-page .retro-contact { min-width: 0; }
+
   /* ---- print: the four tabs, unfolded, on paper ------------------------
      A printed profile is a document, not an application: every panel opens,
      the navigation, the buttons and the scrolling go away, and each tab
      starts on a dashed rule. The `.hidden` utility is neutralised here by
      specificity (0,2,0 against 0,1,0), both rules being !important. */
   @media print {
-    .retro-page { background: #ffffff; color: #000000; }
-    .retro-page .retro-header {
+    .win .body .retro-page { background: #ffffff; color: #000000; }
+    .win .body .retro-page .retro-header {
       background: #ffffff; border-bottom: 2px solid #333333;
     }
-    .retro-page .retro-scroll {
-      max-height: none; overflow: visible;
+    .win .body .retro-page .retro-scroll {
+      overflow: visible; flex: 0 0 auto;
       padding: 0; border: 0; scrollbar-width: none;
     }
-    .retro-page [id^="view-"] { display: block !important; }
-    .retro-page .retro-nav,
-    .retro-page .retro-header-actions,
-    .retro-page .retro-btn-primary,
-    .retro-page .retro-btn-secondary,
-    .retro-page .retro-link,
-    .retro-page .retro-quick { display: none; }
-    .retro-page .retro-view + .retro-view {
+    .win .body .retro-page [id^="view-"] { display: block !important; }
+    .win .body .retro-page .retro-nav,
+    .win .body .retro-page .retro-header-actions,
+    .win .body .retro-page .retro-btn-primary,
+    .win .body .retro-page .retro-btn-secondary,
+    .win .body .retro-page .retro-link,
+    .win .body .retro-page .retro-quick { display: none; }
+    .win .body .retro-page .retro-view + .retro-view {
       margin-top: 18px; padding-top: 14px; border-top: 1px dashed #999999;
     }
-    .retro-page .retro-box,
-    .retro-page .retro-facts,
-    .retro-page .retro-cert,
-    .retro-page .retro-case,
-    .retro-page .retro-fit,
-    .retro-page ul.skills-list > li { break-inside: avoid; }
+    .win .body .retro-page .retro-box,
+    .win .body .retro-page .retro-facts,
+    .win .body .retro-page .retro-cert,
+    .win .body .retro-page .retro-case,
+    .win .body .retro-page .retro-fit,
+    .win .body .retro-page ul.skills-list > li { break-inside: avoid; }
   }

@@ -27,11 +27,16 @@
   const q = sel => d().querySelector(sel);
   const qa = sel => [...d().querySelectorAll(sel)];
   /* AT-SCROLL-1: above 600px the main window scrolls its visible language
-     panel, under 600px the page scrolls. */
+     panel, under 600px the page scrolls. AT-V2-PORTAL-POLISH-1: the retro
+     sheet of that panel scrolls its own .retro-scroll, so the host under test
+     is the panel when it overflows and the sheet panel inside it otherwise. */
   const mainPanel = () => d().querySelector('.win .lang:not([hidden])');
   const panelScroller = () => {
     const p = mainPanel();
-    return p && p.scrollHeight - p.clientHeight > 1 ? p : null;
+    if (!p) return null;
+    if (p.scrollHeight - p.clientHeight > 1) return p;
+    const sheet = p.querySelector('.retro-page .retro-scroll');
+    return sheet && sheet.scrollHeight - sheet.clientHeight > 1 ? sheet : null;
   };
   const spriteLoaded = async () => {
     const el = q('#minos');
@@ -212,7 +217,13 @@
                           !layer.querySelector('.facts-strip') &&
                           layer.querySelectorAll('ul.skills-list > li').length === 14 &&
                           tabPanels.filter(panel => !panel.hasAttribute('hidden')).length === 1;
-    const heroPhoto = layer && layer.querySelector('.hero-photo');
+    /* AT-V2-PORTAL-POLISH-1: the portrait is the real bitmap of img/profile.jpg
+       and it appears once, in the header of the sheet, where the "AT" monogram
+       tile used to sit. The sheet of the visible language layer is the one
+       under test, so the duplicate that .retro-intro used to carry is gone. */
+    const heroPhoto = layer && layer.querySelector('.retro-header .retro-photo');
+    const heroPhotoIntro = layer ? layer.querySelectorAll('.retro-intro .retro-photo').length : 0;
+    const heroPhotoMono = layer ? layer.querySelectorAll('.retro-mono').length : 0;
     let heroPhotoOk = false;
     if (heroPhoto && visible(heroPhoto)) {
       const pu = new URL(heroPhoto.src, w().location.href);
@@ -309,7 +320,7 @@
     } catch (e) { ogImageDetail = 'error'; }
     return { ok: ldOk && socialOk && ogImageMetaOk && ogImageServed &&
                  personImageOk && pagePrimaryImageOk && faqOk && semanticOk &&
-                 readabilityOk && heroPhotoOk &&
+                 readabilityOk && heroPhotoOk && heroPhotoIntro === 0 && heroPhotoMono === 0 &&
                  profileOk && knowsOk && credentialsOk && alumniOk &&
                  ownsOk && sameAsOk && dateOk && statsOk &&
                  iconOk && iconServed && robotsOk && llmsOk && sitemapOk,
@@ -317,7 +328,7 @@
                      ', ogImage=' + ogImageMetaOk + '/' + ogImageServed + ' (' + ogImageDetail + ')' +
                      ', jsonImg=' + personImageOk + '/' + pagePrimaryImageOk +
                      ', faq=' + faqItems.length + '/' + faqOk + ', semantic=' + semanticOk +
-                     ', read=' + readabilityOk + '/' + heroPhotoOk +
+                     ', read=' + readabilityOk + '/' + heroPhotoOk + '/' + heroPhotoIntro + heroPhotoMono +
                      ', profile=' + profileOk + ', knows=' + knows.length + '/' + knowsOk +
                      (missing.length ? ' missing:' + missing.join('|') : '') +
                      ', creds=' + credentials.length + '/' + credentialsOk +

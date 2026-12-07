@@ -187,8 +187,11 @@ window.__TESTS.push(
         click('#tab-accueil');
         await sleep(140);
         const homeView = viewOf('accueil');
-        const portrait = qaIn('#view-accueil' + sfx() + ' img')
-          .filter(img => /img\/profile\.jpg$/i.test(img.getAttribute('src') || ''))[0];
+        /* AT-V2-PORTAL-POLISH-1: the portrait is the bitmap of the header, the
+           one copy of it the sheet carries, so the accueil tab is checked
+           against the face of its own layer rather than against a duplicate it
+           used to repeat beside the lede. */
+        const portrait = inLayer('.retro-header .retro-photo');
         let portraitOk = false;
         if (portrait) {
           const src = new URL(portrait.src, w().location.href);

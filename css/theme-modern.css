@@ -296,7 +296,6 @@
     --rp-thumb-line: #a8b6c8;
     --rp-badge-aws: #a25700;
     --rp-badge-azure: #005a9e;
-    --rp-scroll-h: 470px;
   }
   html:not([data-theme="xp"]):not([data-theme="xp-dark"]):not([data-theme="kde3"]):not([data-theme="xmas"]) .retro-page .retro-header {
     border-bottom-width: 1px;

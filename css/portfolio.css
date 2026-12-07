@@ -258,10 +258,21 @@
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 3px 18px; margin: 0 0 1rem; padding: 0; list-style: none; max-width: none;
   }
+  /* AT-CERTS-1: one layout for all six certifications, whatever the row: the
+     logo in its own left column spanning both lines, the title on the first
+     line and the dates on the second, so no row reads differently from
+     another in the two-column grid. */
   .win .body .cert-list li {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px;
+    display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto;
+    column-gap: 8px; align-items: center;
     margin: 0; font-size: 13.5px; line-height: 1.45; max-width: none;
   }
+  .win .body .cert-list li img.cert-logo {
+    grid-column: 1; grid-row: 1 / span 2; align-self: center;
+    height: 20px; width: auto; margin-right: 0;
+  }
+  .win .body .cert-list li a { grid-column: 2; grid-row: 1; }
+  .win .body .cert-list li .cert-date { grid-column: 2; grid-row: 2; }
   .cert-date {
     font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11.5px; color: var(--dim); white-space: nowrap;

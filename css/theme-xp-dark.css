@@ -404,4 +404,64 @@
     }
     html[data-theme="xp-dark"] .win { box-shadow: none; }
   }
+  /* ---- AT-V2-PORTAL-1: the four retro tabs, in Royale Noir ------------
+     The sheet turns black with the chrome: the document sits on #1f1f23,
+     the boxes and the tab row on #26262b, the fields on #1a1a1e, and every
+     raise the light themes draw with a gradient is a solid here, one step
+     off the surface it sits on. Ink #e6e6e6 on #1f1f23 is 13.2:1, the dim
+     #b4b4bd 8.0:1, the head #ffffff 16.4:1, the accent #8ab4f8 7.8:1, the
+     tab ink #d8d8de on #26262b 10.6:1, the active tab in white on the page
+     face it merges into, the AWS badge #e0b341 and the Azure one #8ab4f8
+     over 7:1. The primary action keeps the measured #2f6fe0 to #1a5fd0 pair
+     of the light scheme (white text 4.70:1 at the top of the gradient,
+     5.85:1 at its foot): it is the one saturated face of the theme, and it
+     keeps the button readable rather than fashionable. */
+  html[data-theme="xp-dark"] .retro-page {
+    --rp-font: Tahoma, Verdana, sans-serif;
+    --rp-bg: #1f1f23;
+    --rp-ink: #e6e6e6;
+    --rp-head: #ffffff;
+    --rp-dim: #b4b4bd;
+    --rp-line: #4a4a52;
+    --rp-accent: #8ab4f8;
+    --rp-radius: 2px;
+    --rp-header-bg: linear-gradient(180deg, #2c2c30 0%, #26262b 100%);
+    --rp-header-line: #000000;
+    --rp-nav-bg: #26262b;
+    --rp-nav-line: #4a4a52;
+    --rp-tab-ink: #d8d8de;
+    --rp-tab-hover-bg: #33333a;
+    --rp-tab-hover-line: #55555e;
+    --rp-tab-active-bg: #1f1f23;
+    --rp-tab-active-line: #6a6a76;
+    --rp-tab-active-ink: #ffffff;
+    --rp-box-bg: #26262b;
+    --rp-box-line: #4a4a52;
+    --rp-field-bg: #1a1a1e;
+    --rp-btn-a: #2f6fe0;
+    --rp-btn-b: #1a5fd0;
+    --rp-btn-line: #14489f;
+    --rp-btn-ink: #ffffff;
+    --rp-btn2-a: #3a3a44;
+    --rp-btn2-b: #2c2c30;
+    --rp-btn2-line: #6a6a76;
+    --rp-btn2-ink: #ffffff;
+    --rp-hit-bg: #3a3a1e;
+    --rp-track: #2c2c30;
+    --rp-thumb-a: #55555e;
+    --rp-thumb-b: #3d3d45;
+    --rp-thumb-line: #6a6a76;
+    --rp-badge-aws: #e0b341;
+    --rp-badge-azure: #8ab4f8;
+    --rp-scroll-h: 470px;
+  }
+  /* the highlighted tag of the competence finder keeps the amber of the
+     scheme, on the window face instead of a white field */
+  html[data-theme="xp-dark"] .retro-page ul.skills-list .stag.is-hit {
+    box-shadow: inset 0 0 0 1px #e0b341;
+  }
+  html[data-theme="xp-dark"] .retro-page ul.skills-list .stag.is-hit:focus-visible,
+  html[data-theme="xp-dark"] .retro-page .skills-q:focus-visible {
+    outline-color: #e0b341;
+  }
 

@@ -21,13 +21,26 @@ window.__PROJECTS_CHECKS = async () => {
          is hidden, never printed as an empty word. */
       await setTheme('xp');
       await ensureEnglish();
+      /* AT-V2-PORTAL-1: the open-source block is the first case article of the
+         Parcours panel, inside its own #open-source-projects anchor, so the
+         slim() check reads the article itself and not the tabpanel a
+         closest('section') walk would reach. The projects.md link the agent
+         path needs is the one the Projets window carries in its status bar,
+         asserted by winStatusOk below, so the block keeps only its one call to
+         action: a button that opens that window and says which window it
+         controls. */
       const anchorEn = q('#lang-en #open-source-projects');
       const anchorFr = q('#lang-fr #open-source-projects-fr');
-      const secEn = anchorEn && anchorEn.closest('section');
-      const secFr = anchorFr && anchorFr.closest('section');
-      const slim = sec => !!sec && sec.querySelectorAll('ul, ol, li').length === 0 &&
-                          sec.querySelectorAll('[data-open-projects]').length === 1 &&
-                          !!sec.querySelector('a[href="/projects.md"]');
+      const secEn = anchorEn;
+      const secFr = anchorFr;
+      const slim = block => {
+        if (!block) return false;
+        const cta = block.querySelector('[data-open-projects]');
+        return block.querySelectorAll('ul, ol, li').length === 0 &&
+               block.querySelectorAll('[data-open-projects]').length === 1 &&
+               !!cta && cta.getAttribute('aria-controls') === 'proj-win' &&
+               block.tagName === 'ARTICLE';
+      };
       const dedupEn = slim(secEn);
       const dedupFr = slim(secFr);
       const noHeroDetails = !q('#lang-en details.projects-details') && !q('#lang-fr details.projects-details');

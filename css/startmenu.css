@@ -104,12 +104,18 @@ html[data-theme="xp"] .tb-tray {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px #0d5cb8;
 }
 .tb-tray-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  flex: 0 0 auto; width: 18px; height: 18px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  flex: 0 0 auto; width: auto; height: 18px; padding: 0 6px;
   border: 0; border-radius: 2px; background: transparent; cursor: pointer;
 }
 .tb-tray-btn:hover { background: rgba(255, 255, 255, .28); }
 .tb-tray-btn img { display: block; width: 16px; height: 16px; }
+/* AT-CRISP-UX-1: the Crisp launcher of the tray says what it is, icon plus
+   explicit label, so a visitor sees the chat action at a glance. */
+.tb-tray-lbl {
+  font: 11px/1 Tahoma, Verdana, sans-serif; color: #ffffff; white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(6, 26, 74, .55);
+}
 .tb-clock {
   flex: 0 0 auto; font: 12px/1 Tahoma, Verdana, sans-serif; color: #ffffff;
   text-shadow: 0 1px 0 rgba(6, 26, 74, .55); white-space: nowrap;
@@ -142,6 +148,7 @@ html[data-theme="kde3"] .tb-tray {
 }
 html[data-theme="kde3"] .tb-clock { color: #000000; text-shadow: none; font: 12px/1 "DejaVu Sans", Verdana, sans-serif; }
 html[data-theme="kde3"] .tb-tray-btn:hover { background: rgba(33, 68, 156, .18); }
+html[data-theme="kde3"] .tb-tray-lbl { color: #000000; text-shadow: none; font-family: "DejaVu Sans", Verdana, sans-serif; }
 
 /* ---- The XP Start menu: two columns, real links only ------------------- */
 .tb-menu, .tb-kmenu {
@@ -390,13 +397,6 @@ html[data-theme="kde3"] .tb-k:focus-visible,
 html[data-theme="xp"] .tb-start:focus-visible,
 html[data-theme="xp-dark"] .tb-start:focus-visible,
 html[data-theme="xmas"] .tb-start:focus-visible { outline: 1px dotted #ffffff; outline-offset: -3px; }
-/* A control only a screen reader reads: the accessible name of the Crisp
-   launcher of the tray, kept in the page language by js/lang.js. */
-.tb-sr {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
-  border: 0; white-space: nowrap;
-}
 @media (prefers-reduced-motion: reduce) {
   .tb-bar, .tb-bar * { transition: none; animation: none; }
 }

@@ -104,18 +104,15 @@ html[data-theme="xp"] .tb-tray {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px #0d5cb8;
 }
 .tb-tray-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  flex: 0 0 auto; width: auto; height: 18px; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; width: 22px; height: 18px; padding: 0;
   border: 0; border-radius: 2px; background: transparent; cursor: pointer;
 }
 .tb-tray-btn:hover { background: rgba(255, 255, 255, .28); }
 .tb-tray-btn img { display: block; width: 16px; height: 16px; }
-/* AT-CRISP-UX-1: the Crisp launcher of the tray says what it is, icon plus
-   explicit label, so a visitor sees the chat action at a glance. */
-.tb-tray-lbl {
-  font: 11px/1 Tahoma, Verdana, sans-serif; color: #ffffff; white-space: nowrap;
-  text-shadow: 0 1px 0 rgba(6, 26, 74, .55);
-}
+/* AT-CRISP-UX-2: the Crisp launcher is a bare 16px icon in the notification
+   area, next to the clock; the action is carried by the hover tooltip
+   (title) and the aria-label, both bilingual via data-en/data-fr. */
 .tb-clock {
   flex: 0 0 auto; font: 12px/1 Tahoma, Verdana, sans-serif; color: #ffffff;
   text-shadow: 0 1px 0 rgba(6, 26, 74, .55); white-space: nowrap;
@@ -148,7 +145,6 @@ html[data-theme="kde3"] .tb-tray {
 }
 html[data-theme="kde3"] .tb-clock { color: #000000; text-shadow: none; font: 12px/1 "DejaVu Sans", Verdana, sans-serif; }
 html[data-theme="kde3"] .tb-tray-btn:hover { background: rgba(33, 68, 156, .18); }
-html[data-theme="kde3"] .tb-tray-lbl { color: #000000; text-shadow: none; font-family: "DejaVu Sans", Verdana, sans-serif; }
 
 /* ---- The XP Start menu: two columns, real links only ------------------- */
 .tb-menu, .tb-kmenu {

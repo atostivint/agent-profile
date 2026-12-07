@@ -105,17 +105,28 @@ window.__TESTS.push(
          addressed by id and panels by role, never by a sentence: both
          languages have to pass, and only the French catalogue is frozen. */
       const portal = await (async () => {
+        /* AT-V2-PORTAL-1: the page is bilingual as two complete layers, so
+           every id exists twice: the English set is bare, the French set
+           carries the -fr suffix and js/lang.js hides the layer that is not
+           shown. The sheet is therefore read in the layer the visitor has on
+           screen, never in a bare id that may sit in the hidden one: inLayer()
+           scopes a selector to that layer and sfx() names a panel-local id. */
         const tabs = ['accueil', 'parcours', 'competences', 'contact'];
-        const tabOf = t => q('#tab-' + t);
-        const viewOf = t => q('#view-' + t);
+        const langNow = () => (w().document.documentElement.lang === 'fr' ? 'fr' : 'en');
+        const sfx = () => (langNow() === 'fr' ? '-fr' : '');
+        const layerEl = () => q('#lang-' + langNow());
+        const inLayer = sel => { const el = layerEl(); return el ? el.querySelector(sel) : null; };
+        const qaIn = sel => { const el = layerEl(); return el ? [...el.querySelectorAll(sel)] : []; };
+        const tabOf = t => inLayer('#tab-' + t + sfx());
+        const viewOf = t => inLayer('#view-' + t + sfx());
         const shownTabs = () => tabs.filter(t => { const v = viewOf(t); return !!v && !v.hasAttribute('hidden'); });
-        const activeTab = () => tabOf(tabs[0]) ? (tabs.filter(t => tabOf(t) && tabOf(t).getAttribute('aria-selected') === 'true')[0] || '') : '';
+        const activeTab = () => tabs.filter(t => tabOf(t) && tabOf(t).getAttribute('aria-selected') === 'true')[0] || '';
         const flat = el => (el ? el.textContent : '').replace(/\s+/g, ' ');
         /* The shell: one sheet, one header, one tablist, four tabs and four
            panels, each panel labelled by its own tab and each tab announcing
            the panel it controls. Accueil is the tab a bare URL opens. */
-        const nav = q('.retro-nav');
-        const shellOk = !!q('.retro-page') && !!q('.retro-page .retro-header') &&
+        const nav = inLayer('.retro-nav');
+        const shellOk = !!inLayer('.retro-page') && !!inLayer('.retro-page .retro-header') &&
           !!nav && nav.getAttribute('role') === 'tablist' &&
           tabs.every(t => {
             const b = tabOf(t);
@@ -123,9 +134,9 @@ window.__TESTS.push(
             if (!b || !v) return false;
             const label = v.getAttribute('aria-labelledby');
             return b.getAttribute('role') === 'tab' &&
-                   b.getAttribute('aria-controls') === 'view-' + t &&
+                   b.getAttribute('aria-controls') === 'view-' + t + sfx() &&
                    v.getAttribute('role') === 'tabpanel' &&
-                   (label === null || label === 'tab-' + t) &&
+                   (label === null || label === 'tab-' + t + sfx()) &&
                    (b.getAttribute('aria-selected') === 'true') === (t === 'accueil') &&
                    (v.hasAttribute('hidden') === (t !== 'accueil')) &&
                    (t === 'accueil' ? b.classList.contains('retro-tab-active')
@@ -176,7 +187,8 @@ window.__TESTS.push(
         click('#tab-accueil');
         await sleep(140);
         const homeView = viewOf('accueil');
-        const portrait = qa('#view-accueil img').filter(img => /img\/profile\.jpg$/i.test(img.getAttribute('src') || ''))[0];
+        const portrait = qaIn('#view-accueil' + sfx() + ' img')
+          .filter(img => /img\/profile\.jpg$/i.test(img.getAttribute('src') || ''))[0];
         let portraitOk = false;
         if (portrait) {
           const src = new URL(portrait.src, w().location.href);
@@ -185,10 +197,16 @@ window.__TESTS.push(
                        portrait.naturalWidth === 256 && portrait.naturalHeight === 256;
         }
         const homeText = flat(homeView);
-        const missions = homeView ? (qa('#view-accueil table tr').filter(tr => tr.querySelectorAll('td').length >= 2).length ||
-                                     qa('#view-accueil li').length) : 0;
+        /* AT-V2-PORTAL-1: the five missions are a table whose first cell is the
+           mission name, a th[scope="row"], and whose second is the sentence: a
+           row is one mission when it carries that header, whatever the number
+           of td cells it also holds. */
+        const missions = homeView
+          ? qaIn('#view-accueil' + sfx() + ' table tr')
+              .filter(tr => !!tr.querySelector('th[scope="row"]') || tr.querySelectorAll('td').length >= 2).length
+          : 0;
         const figures = /300\+/.test(homeText) && /10\+/.test(homeText) && /\b6\b/.test(homeText);
-        const shortcuts = homeView ? qa('#view-accueil [data-tab], #view-accueil a[href^="#"]').filter(el => {
+        const shortcuts = homeView ? qaIn('#view-accueil' + sfx() + ' [data-tab], #view-accueil' + sfx() + ' a[href^="#"]').filter(el => {
           const value = (el.getAttribute('data-tab') || el.getAttribute('href') || '').replace(/^#/, '');
           return tabs.some(t => t === value || 'view-' + t === value);
         }).length : 0;
@@ -198,7 +216,7 @@ window.__TESTS.push(
         click('#tab-parcours');
         await sleep(140);
         const trackText = flat(viewOf('parcours'));
-        const certs = qa('#view-parcours a[href]').filter(a =>
+        const certs = qaIn('#view-parcours' + sfx() + ' a[href]').filter(a =>
           /certmetrics\.com|learn\.microsoft\.com/i.test(a.getAttribute('href') || '')).length;
         const trackOk = /DoiT International/i.test(trackText) && /Cloudreach/i.test(trackText) &&
                         /(ind[eé]pendant|independent|lab actuel)/i.test(trackText) &&
@@ -207,9 +225,9 @@ window.__TESTS.push(
            is clicked, and clearing the field leaves the whole list in place. */
         click('#tab-competences');
         await sleep(140);
-        const field = q('#skill-q');
-        const answer = q('#skill-answer');
-        const skillList = q('#skills-list');
+        const field = inLayer('#skill-q' + sfx());
+        const answer = inLayer('#skill-answer' + sfx());
+        const skillList = inLayer('#skills-list' + sfx());
         const tagCount = () => (skillList ? skillList.querySelectorAll('button, .stag, li').length : 0);
         const tagsBefore = tagCount();
         const typeInto = value => {
@@ -233,7 +251,12 @@ window.__TESTS.push(
           await sleep(160);
           cleared = field.value === '' && tagCount() >= tagsBefore &&
                     /terraform/i.test(flat(skillList));
-          const tag = skillList.querySelector('button, .stag, li');
+          /* AT-V2-PORTAL-1: a row of the list opens with its category label,
+             then holds its tags, so the first child of the list is a heading
+             and not a tag. The tag that answers on click is a real .stag of
+             js/skills-filter.js, the one the visitor clicks. */
+          const tag = skillList.querySelector('.stag') ||
+                      skillList.querySelector('button, li');
           if (tag) {
             tag.click();
             await sleep(120);
@@ -250,13 +273,17 @@ window.__TESTS.push(
         await sleep(140);
         const contactView = viewOf('contact');
         const contactText = flat(contactView);
-        const boxes = contactView ? qa('#view-contact [class*="retro-box"]').length : 0;
-        const mail = qa('#view-contact a[href]').filter(a =>
+        const boxes = contactView ? qaIn('#view-contact' + sfx() + ' [class*="retro-box"]').length : 0;
+        const mail = qaIn('#view-contact' + sfx() + ' a[href]').filter(a =>
           (a.getAttribute('href') || '') === 'mailto:alexandre@tostivint.bzh').length;
-        const chat = qa('#view-contact [data-crisp-open]').length;
+        const chat = qaIn('#view-contact' + sfx() + ' [data-crisp-open]').length;
+        /* AT-V2-PORTAL-1: the fit check is three boxes whose heading the page
+           writes in the language it is showing - Très bon match / À discuter /
+           Hors scope in French, Strong fit / Worth discussing / Out of scope in
+           English - so each heading is read as one of its two wordings. */
         const fitOk = /(tr[eè]s bon match|strong fit)/i.test(contactText) &&
-                      /(a discuter|weak fit)/i.test(contactText) &&
-                      /(hors scope|not a fit)/i.test(contactText) &&
+                      /(à discuter|a discuter|worth discussing|weak fit)/i.test(contactText) &&
+                      /(hors scope|out of scope|not a fit)/i.test(contactText) &&
                       /(vous recrutez|you are recruiting|you.hire)/i.test(contactText) &&
                       /(vous avez un projet|have a project)/i.test(contactText);
         const contactOk = fitOk && boxes >= 5 && mail >= 1 && chat >= 1 &&
@@ -303,10 +330,12 @@ window.__TESTS.push(
       /* AT-V2-PORTAL-1: the tabs are panels, so a hidden one is out of
          innerText. The sweep reads the rendered text of the whole page - the
          four panels included, hidden or not - plus the assistant bubble, in
-         both languages. */
+         both languages. The panels of both layers are swept: the hidden layer
+         is out of innerText, and a punctuation slip in the French panels has
+         to fail the sweep just like one in the English panels. */
       const panelsText = async lang => {
         await setLang(lang);
-        return qa('#view-accueil, #view-parcours, #view-competences, #view-contact').map(el => el.textContent).join(' ');
+        return qa('.retro-view').map(el => el.textContent).join(' ');
       };
       await setLang('fr');
       const matchFr = d().body.innerText.match(bad);
@@ -614,9 +643,22 @@ window.__TESTS.push(
       const menuStaysOpen = visible(q('#xp-menu')) &&
                             q('#xp-reading-toggle').getAttribute('aria-checked') === 'true';
       const prosePanel = mainPanel();
-      const proseP = prosePanel ? prosePanel.querySelector('.body p') : null;
-      const proseMax = proseP ? parseFloat(w().getComputedStyle(proseP).maxWidth) : 0;
+      /* AT-V2-PORTAL-1: the prose of the sheet is the paragraph of the panel
+         on screen, read in the column the retro sheet gives it. The first p of
+         the body is the subtitle of the header now, which is not prose, so the
+         paragraph is taken from the open tabpanel and its measure is compared
+         with that column: css/base.css keeps the 68ch rule for the profile
+         sheet, and css/portfolio.css restates max-width: none inside
+         .retro-page, so the column itself is the measure the reader gets. */
+      const proseColumn = prosePanel ? prosePanel.querySelector('.retro-scroll') : null;
+      const proseView = proseColumn ? proseColumn.querySelector('.retro-view:not([hidden])') : null;
+      const proseP = proseView
+        ? proseView.querySelector('p:not(.retro-meta):not(.retro-sub):not(.retro-fit-head)')
+        : null;
+      const proseCs = proseP ? w().getComputedStyle(proseP) : null;
+      const proseMax = proseCs ? parseFloat(proseCs.maxWidth) : 0;
       const proseW = proseP ? proseP.getBoundingClientRect().width : 0;
+      const proseColW = proseColumn ? proseColumn.clientWidth : 0;
       const css = await stylesText();
       const readingOn = read() === 'pure' && menuStaysOpen &&
         hidden(q('.desk')) && hidden(q('#desk-trash')) && hidden(q('#desk-version')) &&
@@ -624,8 +666,10 @@ window.__TESTS.push(
         w().getComputedStyle(d().body).backgroundImage === 'none' &&
         w().getComputedStyle(q('.win')).borderTopWidth === '0px' &&
         w().getComputedStyle(q('.win')).boxShadow === 'none' &&
-        /max-width:\s*68ch/.test(css) && proseMax >= 500 && proseMax <= 780 &&
-        proseW <= proseMax + 1 &&
+        /max-width:\s*68ch/.test(css) && !!proseP && !!proseCs &&
+        proseCs.fontSize === '13px' &&
+        (isNaN(proseMax) ? proseW <= proseColW + 1 : proseW <= proseMax + 1) &&
+        proseW >= 400 && proseW <= 780 && proseColW <= 900 &&
         w().localStorage.getItem('profile-reading') === 'pure';
       d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
       await waitFor(() => hidden(q('#xp-menu')), 600);
@@ -666,14 +710,17 @@ window.__TESTS.push(
       frame.style.width = '390px';
       await sleep(220);
       const tabsAt390 = [];
+      /* The ids exist twice, so the strip of the layer on screen is the one
+         driven here: a bare id would drive the hidden English layer. */
+      const sfx390 = w().document.documentElement.lang === 'fr' ? '-fr' : '';
       for (const t of ['accueil', 'parcours', 'competences', 'contact']) {
-        const b = q('#tab-' + t);
-        const v = q('#view-' + t);
+        const b = q('#tab-' + t + sfx390);
+        const v = q('#view-' + t + sfx390);
         if (!b || !v) { tabsAt390.push(t + ':missing'); continue; }
         b.click();
         await sleep(200);
         const root390 = d().documentElement;
-        const strip = q('.retro-nav');
+        const strip = b.closest('.retro-nav');
         tabsAt390.push(t + ':' + (root390.scrollWidth === root390.clientWidth) +
                        '/' + (!v.hasAttribute('hidden') && visible(v)) +
                        '/' + (!!strip && strip.getBoundingClientRect().width <= root390.clientWidth + 1));
@@ -681,7 +728,7 @@ window.__TESTS.push(
       const tabsOk = tabsAt390.every(x => x.endsWith(':true/true/true'));
       frame.style.width = '';
       await sleep(180);
-      click('#tab-accueil');
+      click('#tab-accueil' + sfx390);
       await sleep(120);
       return { ok: baguetteOff && assistantOpen && opens.every(x => x.endsWith(':true')) &&
                    results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&

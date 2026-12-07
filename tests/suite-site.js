@@ -108,8 +108,9 @@ window.__TESTS.push(
       /* the same nine characters are also forbidden in the published files
          themselves, not only in the rendered text */
       /* css/portfolio.css is the human layer of the profile, so it is held to
-         the same punctuation rule as the files it styles. */
-      const files = ['index.html', 'stats.html', 'projects.html', 'tests.html', 'index.md', 'AGENTS.md', 'css/portfolio.css'];
+         the same punctuation rule as the files it styles. AT-SKILLS-2 adds the
+         finder script, whose tips and answers are read from the page. */
+      const files = ['index.html', 'stats.html', 'projects.html', 'tests.html', 'index.md', 'AGENTS.md', 'css/portfolio.css', 'js/skills-filter.js'];
       const badFiles = [];
       for (const f of files) {
         try {
@@ -119,7 +120,7 @@ window.__TESTS.push(
         } catch (e) { badFiles.push(f + ':fetch-failed'); }
       }
       return { ok: !found && badFiles.length === 0, detail: (found ? 'found U+' + found[0].charCodeAt(0).toString(16) :
-               'page=none (fr, en, assistant)') + ', files=' + (badFiles.length ? badFiles.join(',') : '7 clean') };
+               'page=none (fr, en, assistant)') + ', files=' + (badFiles.length ? badFiles.join(',') : '8 clean') };
     }],
     ['no_horizontal_overflow', async () => {
       /* Independent of the order: forget the once-per-session prompt flag and
@@ -439,14 +440,91 @@ window.__TESTS.push(
       const readingOk = readingOff && readLabelEn === 'Reading view' &&
                         readLabelFr === 'Affichage épuré' && readingOn && readingNoOverflow &&
                         readingKept && readingMobile && readingRestored;
+      /* AT-SKILLS-2: the finder above the skills filters the tags as it is
+         typed, answers the term with the tags it found, and gives every tag a
+         context on keyboard focus that Escape puts away. It stays a filter:
+         a cleared field leaves no mark and no sentence behind, and the count
+         of tags is the same in both languages. */
+      const skillsFind = async language => {
+        await setLang(language);
+        const finder = q('#lang-' + language + ' .skills-finder');
+        const list = q('#lang-' + language + ' .skills-list');
+        const input = finder ? finder.querySelector('.skills-q') : null;
+        const out = finder ? finder.querySelector('.skills-out') : null;
+        if (!input || !out || !list) return { ok: false, detail: language + ':missing' };
+        const tags = list.querySelectorAll('.stag').length;
+        const type = value => {
+          input.value = value;
+          input.dispatchEvent(new (w().Event)('input', { bubbles: true }));
+        };
+        type('terraform');
+        await sleep(90);
+        const hits = [...list.querySelectorAll('.stag.is-hit')].map(tag => tag.textContent.trim());
+        const misses = list.querySelectorAll('.stag.is-miss').length;
+        const answer = out.textContent.trim();
+        const filtered = list.classList.contains('is-filtering') &&
+                         hits.indexOf('Terraform') >= 0 && misses > 0 &&
+                         answer.length > 0 && answer.indexOf('Terraform') >= 0 &&
+                         answer.indexOf('IaC') >= 0 && tags === 99;
+        /* A term no tag carries answers without lighting anything up. */
+        type('zzzz');
+        await sleep(70);
+        const none = out.textContent.trim().length > 0 &&
+                     list.querySelectorAll('.stag.is-hit').length === 0;
+        /* Clearing the field puts the section back exactly as it was. */
+        type('');
+        await sleep(70);
+        const cleared = !list.classList.contains('is-filtering') &&
+                        list.querySelectorAll('.stag.is-hit, .stag.is-miss, li.is-hit, li.is-miss').length === 0 &&
+                        out.textContent.trim() === '';
+        /* Every tag answers on hover, and on keyboard focus (focusin is
+           dispatched explicitly: a programmatic focus() does not fire it in
+           headless), with the context inside the viewport. Escape puts it
+           away, and so does leaving the tag. */
+        const tag = list.querySelector('.stag');
+        const focusable = !!tag && tag.getAttribute('tabindex') === '0';
+        const pev = type => tag.dispatchEvent(new (w().PointerEvent)(type, { bubbles: true }));
+        pev('pointerenter');
+        const hoverShown = await waitFor(() => !!q('#skills-tip'), 900);
+        pev('pointerleave');
+        const hoverGone = await waitFor(() => !q('#skills-tip'), 900);
+        tag.focus();
+        tag.dispatchEvent(new (w().FocusEvent)('focusin', { bubbles: true }));
+        const focusShown = await waitFor(() => !!q('#skills-tip'), 900);
+        const tip = q('#skills-tip');
+        const rect = tip ? tip.getBoundingClientRect() : null;
+        const shown = focusable && focusShown && !!tip && visible(tip) && d().activeElement === tag &&
+                      tag.getAttribute('aria-describedby') === 'skills-tip' &&
+                      tip.getAttribute('role') === 'tooltip' && tip.textContent.trim().length > 20 &&
+                      !!rect && rect.left >= -1 && rect.right <= w().innerWidth + 1;
+        d().dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+        await sleep(90);
+        const escaped = !q('#skills-tip') && !tag.hasAttribute('aria-describedby');
+        tag.dispatchEvent(new (w().FocusEvent)('focusout', { bubbles: true }));
+        tag.blur();
+        await sleep(40);
+        return {
+          ok: filtered && none && cleared && hoverShown && hoverGone && shown && escaped,
+          detail: language + ':tags=' + tags + ',hits=' + hits.join('+') + ',miss=' + misses +
+                  ',answer=' + answer + ',none=' + none + ',cleared=' + cleared +
+                  ',hover=' + hoverShown + '/' + hoverGone + ',focus=' + shown +
+                  ',esc=' + escaped
+        };
+      };
+      const skillsEn = await skillsFind('en');
+      const skillsFr = await skillsFind('fr');
+      await setLang('en');
+      const skillsOk = skillsEn.ok && skillsFr.ok;
       return { ok: baguetteOff && assistantOpen && opens.every(x => x.endsWith(':true')) &&
                    results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&
                    trashStates.every(x => x.endsWith(':true')) &&
                    widths.every(x => x.endsWith(':220')) &&
                    escapeClosed && escapeFocus && dismissOk && mobileModeOk && rzMobile && touchOk &&
-                   readingOk,
+                   readingOk && skillsOk,
                detail: 'baguetteOff=' + baguetteOff + ', assistantOpen=' + assistantOpen +
                        ', launcherAbsent=' + launcherAbsent +
+                       ', skills=' + [skillsEn.ok, skillsFr.ok].join('/') + ' [' +
+                         skillsEn.detail + '] [' + skillsFr.detail + ']' +
                        ', reading=' + [readingOff, readLabelEn, readLabelFr, readingOn,
                          readingNoOverflow, readingKept, readingMobile, readingRestored].join('/') +
                        ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +

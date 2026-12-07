@@ -580,8 +580,8 @@ window.__TESTS.push(
         click('#xp-submenu [data-theme-value="' + value + '"]');
         await waitFor(() => w().document.documentElement.getAttribute('data-theme') === value);
         /* stats.html knows the same three themes as the parent, so every one of
-           them reaches the frame as itself and paints its own palette. The tab
-           orientation follows the theme the frame landed on. */
+           them reaches the frame as itself and paints its own palette. AT-PROPS-2:
+           the tab strip is one horizontal row in every theme. */
         const frameSettled = await waitFor(() => {
           const fdoc = propsFrame && propsFrame.contentDocument;
           const t = fdoc && fdoc.documentElement ? fdoc.documentElement.getAttribute('data-theme') : null;
@@ -621,7 +621,7 @@ window.__TESTS.push(
       const kdePick = await pickTheme('kde3');
       const kdeChrome = chromeParity();
       const kdeLook = kdePick.look;
-      const aboutAfterThemeKde = aboutIsSelected() && tabOrientation() === 'vertical';
+      const aboutAfterThemeKde = aboutIsSelected() && tabOrientation() === 'horizontal';
       const xpDarkPick = await pickTheme('xp-dark');
       const xpDarkLook = xpDarkPick.look;
       const xpPick = await pickTheme('xp');
@@ -649,6 +649,12 @@ window.__TESTS.push(
         return !!tab && tab.getAttribute('aria-selected') === 'true' && !!panel && !panel.hidden &&
                seen.some(c => c.type === 'profile-context' && c.tab === 'system' && c.embedded === true);
       });
+      /* AT-PROPS-2: four tabs only, all on one row (same top edge) at 1370px. */
+      const stripTabs = propsFrame.contentDocument ?
+        [...propsFrame.contentDocument.querySelectorAll('[role="tab"]')] : [];
+      const tabsOneRow = stripTabs.length === 4 &&
+                         new Set(stripTabs.map(t => Math.round(t.getBoundingClientRect().top))).size === 1 &&
+                         stripTabs.every(t => t.getBoundingClientRect().width > 0);
       click('#props-close');
       const propsClosedAgain = await waitFor(() => hidden(propsPanel));
       /* Theme change resets Minos / mode baguette */
@@ -803,7 +809,7 @@ window.__TESTS.push(
                  retransmitNoTab && aboutSelected && noInnerLang &&
                  aboutAfterLangFr && aboutAfterLangEn &&
                  aboutAfterThemeKde && kdePick.frameSettled && aboutAfterThemeXp &&
-                 propsReopened && openOnSystem && propsClosedAgain &&
+                 propsReopened && openOnSystem && tabsOneRow && propsClosedAgain &&
                  themeFollows && framePalettes && themeHidMinos &&
                  assistantStartsHidden && assistantOutsideXp && assistantShown && assistantLook &&
                  radioKeyboard && petAnchored &&
@@ -825,7 +831,7 @@ window.__TESTS.push(
                           ', langctx=' + langFrUpdated + '/' + langEnUpdated + '/' + contextSeen +
                           ', about=' + aboutSelected + '/' + aboutAfterLangFr + '/' + aboutAfterLangEn +
                           '/' + aboutAfterThemeKde + '/' + aboutAfterThemeXp +
-                          ', reopen=' + propsReopened + '/' + openOnSystem + '/' + propsClosedAgain +
+                          ', reopen=' + propsReopened + '/' + openOnSystem + '/' + tabsOneRow + '(' + stripTabs.length + ')' + '/' + propsClosedAgain +
                           ', noTab=' + retransmitNoTab + ', innerLang=' + noInnerLang +
                           ', theme=' + themeFollows + ' [' + xpLook.theme + '/' + kdeLook.theme + '/' + xpDarkLook.theme + ' ' + styleDiffers + ']' +
                           ', framePalettes=' + framePalettes + ' [' + [xpLook.frameBg, kdeLook.frameBg, xpDarkLook.frameBg].join('/') + ']' +

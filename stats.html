@@ -29,12 +29,8 @@
   <div class="body">
     <div class="tabs" role="tablist" aria-orientation="horizontal" data-en-label="Sections" data-fr-label="Sections">
       <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0" data-tab="overview"><span data-en="Overview" data-fr="Vue d'ensemble">Vue d'ensemble</span></button>
-      <button type="button" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-tab="sources"><span data-en="Session sources" data-fr="Sources de sessions">Sources de sessions</span></button>
+      <button type="button" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-tab="sources"><span data-en="Sources" data-fr="Sources">Sources</span></button>
       <button type="button" role="tab" id="tab-system" aria-controls="panel-system" aria-selected="false" tabindex="-1" data-tab="system"><span data-en="General" data-fr="Général">Général</span></button>
-      <button type="button" role="tab" id="tab-prompts" aria-controls="panel-prompts" aria-selected="false" tabindex="-1" data-tab="prompts"><span data-en="Prompts" data-fr="Prompts">Prompts</span></button>
-      <button type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" tabindex="-1" data-tab="models"><span data-en="Models" data-fr="Modèles">Modèles</span></button>
-      <button type="button" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1" data-tab="tools"><span data-en="Tools" data-fr="Outils">Outils</span></button>
-      <button type="button" role="tab" id="tab-hindsight" aria-controls="panel-hindsight" aria-selected="false" tabindex="-1" data-tab="hindsight"><span data-en="Hindsight" data-fr="Hindsight">Hindsight</span></button>
       <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-tab="about"><span data-en="About" data-fr="À propos">À propos</span></button>
     </div>
 
@@ -194,7 +190,10 @@
       </section>
 
       <section role="tabpanel" id="panel-system" aria-labelledby="tab-system" tabindex="0" hidden>
-        <h2 class="group-title" data-en="About this session" data-fr="À propos de cette session">À propos de cette session</h2>
+        <h2 class="group-title" data-en="General" data-fr="Général">Général</h2>
+        <div class="cols">
+        <div>
+        <h3 class="group-title" data-en="About this session" data-fr="À propos de cette session">À propos de cette session</h3>
         <p class="lead" data-en="This page shows how Alexandre works with AI: prompts, models, tools and project memory. It describes a fixed past period, not a live state." data-fr="Cette page montre comment Alexandre travaille avec l'IA: quels prompts, quels modèles, quels outils et quelle mémoire de projet. Elle décrit une période passée et précise, pas un état en direct.">Cette page montre comment Alexandre travaille avec l'IA: quels prompts, quels modèles, quels outils et quelle mémoire de projet. Elle décrit une période passée et précise, pas un état en direct.</p>
         <div class="card">
           <div class="row"><span class="k" data-en="Data cut off" data-fr="Données arrêtées au">Données arrêtées au</span><span class="v">2026-12-04</span></div>
@@ -202,10 +201,9 @@
           <div class="row"><span class="k" data-en="Source" data-fr="Source">Source</span><span class="v">opencode.db</span></div>
         </div>
         <p class="note" data-en="Fixed snapshot: the figures do not change when you visit." data-fr="Instantané figé: les chiffres ne bougent pas avec la visite.">Instantané figé: les chiffres ne bougent pas avec la visite.</p>
-      </section>
-
-      <section role="tabpanel" id="panel-prompts" aria-labelledby="tab-prompts" tabindex="0" hidden>
-        <h2 class="group-title" data-en="Prompts and tokens" data-fr="Prompts et tokens">Prompts et tokens</h2>
+        </div>
+        <div>
+        <h3 class="group-title" data-en="Prompts and tokens" data-fr="Prompts et tokens">Prompts et tokens</h3>
         <div class="card">
           <div class="row"><span class="k" data-en="Sessions" data-fr="Sessions">Sessions</span><span class="v big">126</span></div>
           <div class="row"><span class="k" data-en="User messages (prompts)" data-fr="Messages utilisateur (prompts)">Messages utilisateur (prompts)</span><span class="v big">341</span></div>
@@ -217,10 +215,9 @@
           <div class="row"><span class="k" data-en="Cumulative cost" data-fr="Coût cumulé">Coût cumulé</span><span class="v">0,48</span></div>
         </div>
         <p class="note" data-en="Internal cost, not a price. Raw value: 0,48191368. Cache read dominates the token volume." data-fr="Coût interne, pas un tarif. Valeur brute: 0,48191368. La lecture du cache domine largement le volume de tokens.">Coût interne, pas un tarif. Valeur brute: 0,48191368. La lecture du cache domine largement le volume de tokens.</p>
-      </section>
-
-      <section role="tabpanel" id="panel-models" aria-labelledby="tab-models" tabindex="0" hidden>
-        <h2 class="group-title" data-en="Sessions per model" data-fr="Sessions par modèle">Sessions par modèle</h2>
+        </div>
+        <div>
+        <h3 class="group-title" data-en="Sessions per model and per agent" data-fr="Sessions par modèle et par agent">Sessions par modèle et par agent</h3>
         <div class="card list">
           <div class="list-head" aria-hidden="true"><span data-en="Item name" data-fr="Élément">Élément</span><span data-en="Value" data-fr="Valeur">Valeur</span></div>
           <div class="row"><span class="k">hy4-flash-free</span><span class="v">48</span></div>
@@ -234,7 +231,7 @@
           <div class="row"><span class="k">kimi-k3.1-pro</span><span class="v">1</span></div>
           <div class="row"><span class="k">hy4-flash</span><span class="v">1</span></div>
         </div>
-        <h2 class="group-title" data-en="Sessions per agent" data-fr="Sessions par agent">Sessions par agent</h2>
+        <h3 class="group-title" data-en="Sessions per agent" data-fr="Sessions par agent">Sessions par agent</h3>
         <div class="card list">
           <div class="list-head" aria-hidden="true"><span data-en="Item name" data-fr="Élément">Élément</span><span data-en="Value" data-fr="Valeur">Valeur</span></div>
           <div class="row"><span class="k">worker</span><span class="v">67</span></div>
@@ -243,10 +240,9 @@
           <div class="row"><span class="k">orchestrator</span><span class="v">2</span></div>
           <div class="row"><span class="k">build</span><span class="v">1</span></div>
         </div>
-      </section>
-
-      <section role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" tabindex="0" hidden>
-        <h2 class="group-title" data-en="Calls per tool" data-fr="Appels par outil">Appels par outil</h2>
+        </div>
+        <div>
+        <h3 class="group-title" data-en="Calls per tool" data-fr="Appels par outil">Appels par outil</h3>
         <div class="card list">
           <div class="list-head" aria-hidden="true"><span data-en="Item name" data-fr="Élément">Élément</span><span data-en="Value" data-fr="Valeur">Valeur</span></div>
           <div class="row"><span class="k">shell</span><span class="v">1470</span></div>
@@ -261,16 +257,17 @@
           <div class="row"><span class="k">write</span><span class="v">46</span></div>
         </div>
         <p class="note" data-en="Skill browser: 7 successful loads." data-fr="Skill browser: 7 chargements réussis.">Skill browser: 7 chargements réussis.</p>
-      </section>
-
-      <section role="tabpanel" id="panel-hindsight" aria-labelledby="tab-hindsight" tabindex="0" hidden>
-        <h2 class="group-title" data-en="Project memory" data-fr="Mémoire de projet">Mémoire de projet</h2>
+        </div>
+        <div>
+        <h3 class="group-title" data-en="Project memory" data-fr="Mémoire de projet">Mémoire de projet</h3>
         <div class="card">
           <div class="row"><span class="k" data-en="Pages" data-fr="Pages">Pages</span><span class="v big">19</span></div>
           <div class="row"><span class="k" data-en="Conversation documents" data-fr="Documents de conversation">Documents de conversation</span><span class="v">214</span></div>
           <div class="row"><span class="k" data-en="Indexed git diffs" data-fr="Diffs git indexés">Diffs git indexés</span><span class="v">0 / 139</span></div>
         </div>
         <p class="note" data-en="The cv-suite bank is shared across several projects. These figures are therefore not specific to agent-profile. Synchronization in progress: 0 of 139 diffs indexed." data-fr="La banque cv-suite est partagée entre plusieurs projets. Ces chiffres ne sont donc pas propres à agent-profile. Synchronisation en cours: 0 diff sur 139 indexé.">La banque cv-suite est partagée entre plusieurs projets. Ces chiffres ne sont donc pas propres à agent-profile. Synchronisation en cours: 0 diff sur 139 indexé.</p>
+        </div>
+        </div>
       </section>
 
       <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0" hidden>
@@ -296,7 +293,8 @@
 (function () {
   var root = document.documentElement;
   var THEMES = ['xp', 'xp-dark', 'kde3'];
-  var TABS = ['overview', 'sources', 'system', 'prompts', 'models', 'tools', 'hindsight', 'about'];
+  /* AT-PROPS-2: four tabs, one row, in every theme. */
+  var TABS = ['overview', 'sources', 'system', 'about'];
   var tablist = document.querySelector('.tabs');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var actions = document.getElementById('actions');
@@ -311,15 +309,11 @@
     if (actions) actions.hidden = !embedded;
   }
 
-  /* The tab strip is a column on wide screens, a row under 640px and a row in
-     the two XP skins. aria-orientation must describe what is rendered, not the
-     theme alone. */
+  /* AT-PROPS-2: the strip is one horizontal row in every theme and at every
+     width; under 640px it scrolls sideways instead of wrapping. */
   function syncOrientation() {
     if (!tablist) return;
-    var narrow = window.matchMedia && window.matchMedia('(max-width:640px)').matches;
-    var theme = root.getAttribute('data-theme');
-    var horizontal = narrow || theme === 'xp' || theme === 'xp-dark';
-    tablist.setAttribute('aria-orientation', horizontal ? 'horizontal' : 'vertical');
+    tablist.setAttribute('aria-orientation', 'horizontal');
   }
 
   /* An unknown theme, including the retired default, dark, light and high

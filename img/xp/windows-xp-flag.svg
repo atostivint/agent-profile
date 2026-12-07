@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Windows flag, four panes, no wordmark. AT-STARTMENU-3 (voir img/MANIFEST.md).
+     The four path elements below are the panes of img/xp/windows-xp-logo.svg,
+     copied unchanged: same d, same fill, same ids. The only things left out of
+     the source file are its metadata block and the group g2906, which holds
+     the "microsoft windows xp" letterforms; that group is why the Start button
+     showed a crushed wordmark instead of a flag. The viewBox is the geometry
+     hull of the four panes in the source coordinate system (layer1 translate
+     kept), 45.68 x 40.31 units, so the flag fills its box and nothing is
+     clipped. The wordmark itself stays in windows-xp-logo.svg, which the About
+     box and stats.html keep using. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="38.72 1.14 45.68 40.31">
+  <g transform="translate(0,-992.3622)">
+    <path
+       d="m 84.39329,999.06515 c -8.849786,3.65895 -13.104844,1.60195 -16.939961,-0.97894 l -4.365832,15.14349 c 3.831335,2.5957 8.456845,4.7299 16.947474,0.9287 z"
+       style="fill:#91c300;stroke-width:0.26820654"
+       id="path2" />
+    <path
+       style="fill:#00b4f1;stroke-width:0.26820654"
+       d="m 55.623316,1029.5081 c -3.843649,-2.5869 -8.022061,-4.7146 -16.89277,-1.0466 l 4.343573,-15.172 c 8.872604,-3.6686 13.134982,-1.5925 16.97485,1.0102 l -4.425653,15.208 z"
+       id="path4" />
+    <path
+       d="m 60.786525,1011.5609 c -2.314025,-1.5582 -4.802742,-3.0127 -8.337203,-3.0395 -2.331983,-0.018 -5.107948,0.6445 -8.632,2.1016 l 4.367294,-15.13273 c 8.86661,-3.6662 13.125449,-1.59132 16.962662,1.00951 z"
+       style="fill:#f8682c;stroke-width:0.26820654"
+       id="path6" />
+    <path
+       d="m 62.351258,1015.7594 c 3.838878,2.5847 8.103036,4.6435 16.962231,0.9816 l -4.366727,15.0826 c -8.860753,3.6646 -13.116042,1.5893 -16.950937,-1.0112 z"
+       style="fill:#ffc300;stroke-width:0.26820654"
+       id="path8" />
+  </g>
+</svg>

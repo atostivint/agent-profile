@@ -135,6 +135,25 @@ window.__TESTS.push(
       const barDesktop = visible(q('#tb'));
       const barAboveDesk = !!zBar && zBar < zWin;
       const barBox = q('#tb').getBoundingClientRect();
+      /* AT-STARTMENU-3: the Start button carries the wallpaper flag alone. The
+         img points at img/xp/windows-xp-flag.svg, draws 16 to 18 px high, and
+         its box keeps the ratio of the asset, so neither the wordmark nor a
+         squashed pane can come back into the button. A src that still lands on
+         windows-xp-logo.svg fails here even if the button looks small. */
+      const flag = q('#tb-start .tb-start-flag');
+      const flagBox = flag ? flag.getBoundingClientRect() : null;
+      const flagSrc = flag ? new URL(flag.getAttribute('src'), w().location.href).pathname : '';
+      const flagH = flagBox ? flagBox.height : 0;
+      const flagW = flagBox ? flagBox.width : 0;
+      const flagRatio = flag && flag.naturalWidth > 0 && flag.naturalHeight > 0
+        ? flag.naturalWidth / flag.naturalHeight : null;
+      const flagOk = visible(flag) && flagH >= 16 && flagH <= 18 &&
+                     flagW >= 17 && flagW <= 21 &&
+                     /\/img\/xp\/windows-xp-flag\.svg$/.test(flagSrc) &&
+                     (flagRatio === null || Math.abs(flagW / flagH - flagRatio) < 0.05);
+      const flagLog = Math.round(flagW * 10) / 10 + 'x' + Math.round(flagH * 10) / 10 +
+                      '/' + (flagRatio === null ? 'no-ratio' : Math.round(flagRatio * 100) / 100) +
+                      '/' + flagSrc.split('/').pop();
       /* The minimized window of AT-MINIMIZE-3 keeps its own place, right
          aligned above the desktop corner, and it clears this bar instead of
          hiding under it: one mini-bar, its bottom edge above the top edge of
@@ -160,7 +179,7 @@ window.__TESTS.push(
       await viewAt(1370);
       const barBack = visible(q('#tb'));
       const taskbarOk = barDesktop && barMobile && barBack && barAboveDesk &&
-                        dockClearsBar && minRestored &&
+                        dockClearsBar && minRestored && flagOk &&
                         menuShown && menuHidden && menuRows === 8;
 
       frame.style.width = '';
@@ -182,6 +201,7 @@ window.__TESTS.push(
                           ', z=' + zBar + '<' + zWin +
                           ', min=' + minShown + '/' + minRestored +
                           ', dock=' + dockClearsBar +
+                          ', flag=' + flagOk + ' (' + flagLog + ')' +
                           ', open=' + menuShown + '/' + menuRows +
                           ', closed=' + menuHidden + ']' };
     }],

@@ -245,9 +245,58 @@ URL de base des huit fichiers :
   <https://upload.wikimedia.org/wikipedia/commons/6/6a/Unofficial_fan_made_Windows_XP_logo_variant.svg>
   (HTTP 200, telecharge le 2026-12-07, SHA-256 identique au blob commite, 12 417 octets).
 - Role : logo de la barre de titre de stats.html (`.tb-ico`), logo du panneau
-  Proprietes (`html[data-theme="xp"] .brand-logo`), logo de la boite A propos
-  (`#about-win .about-logo`) et, depuis AT-STARTMENU-2, drapeau du bouton
-  Demarrer (`#tb-start .tb-start-flag` dans index.html, dessine par
-  css/startmenu.css a 16px de haut). Servi en HTTP 200 depuis ce depot.
+  Proprietes (`html[data-theme="xp"] .brand-logo`) et logo de la boite A propos
+  (`#about-win .about-logo`, 72x48, ou le wordmark complet est voulu). Servi en
+  HTTP 200 depuis ce depot.
+- AT-STARTMENU-2 l'avait aussi pose comme drapeau du bouton Demarrer
+  (`#tb-start .tb-start-flag`), ce qui y ecrasait le wordmark dans 27x16 px.
+  AT-STARTMENU-3 a retire cet usage : le bouton Demarrer prend desormais
+  `img/xp/windows-xp-flag.svg` (section suivante), ce fichier garde le
+  wordmark pour la boite A propos et stats.html.
 - Licence : fichier "unofficial fan made" de Commons, marque Microsoft citee
   telle quelle, meme traitement que les autres actifs XP du depot.
+
+## img/xp/windows-xp-flag.svg (drapeau du bouton Demarrer, AT-STARTMENU-3)
+
+- Fichier : `img/xp/windows-xp-flag.svg`, SVG sans dimensions intrinseques
+  (viewBox `38.72 1.14 45.68 40.31`, ratio 1.1333), 1 973 octets en LF dans
+  l'index, 2 004 octets sur disque avec les fins de ligne CRLF de ce checkout
+  Windows, 31 lignes. Aucune police, aucun texte, aucun attribut `width` ni
+  `height`.
+- SHA-256 du contenu versionne (LF) :
+  `9da8dbd96278ad0c64b7af684aa0fa3ceeb0a4d13b9a1d61aa07a971973ac125`
+- SHA-256 du fichier dans l'arbre de travail (CRLF, 2 004 octets) :
+  `e010d477666f41901be3c0e9f75969a97ba561b0fda02741616d08c2ab2b8de7`
+  Meme convention que les actifs Twemoji plus haut : le SHA de l'index est
+  celui a citer, le CRLF ne change que le fichier sur disque.
+- Provenance des octets : les quatre `path` de `img/xp/windows-xp-logo.svg`
+  (id `path2` vert `#91c300`, `path4` bleu `#00b4f1`, `path6` orange `#f8682c`,
+  `path8` jaune `#ffc300`), recopies a l'identique, meme `d`, meme `fill`,
+  memes id. Le fichier source est le SVG de Wikimedia Commons documente dans la
+  section precedente :
+  <https://commons.wikimedia.org/wiki/File:Windows_XP_logo.svg> et
+  <https://upload.wikimedia.org/wikipedia/commons/6/6a/Unofficial_fan_made_Windows_XP_logo_variant.svg>
+  (HTTP 200, telecharge le 2026-12-07, SHA-256 du blob LF
+  `eb9e2a465249ed48baf5d791d795d3948ed27b531f5468ca465b63368ef1ac3f`).
+  Seuls le bloc de metadonnees et le groupe `g2906` ont ete retires : `g2906`
+  porte les letterforms "microsoft windows xp", c'est lui qui s'affichait
+  ecrase dans le bouton. Aucune forme n'est redessinee ni ajoutee.
+- viewBox : enveloppe exacte des quatre quartiers dans le repere du fichier
+  source, mesuree sur les courbes des cubiques (echantillonnage au pas de
+  0.0002), soit x 38.731 a 84.393 et y 1.149 a 41.439 apres le
+  `translate(0,-992.3622)` du calque. Marge restante : 0.011 a gauche, 0.007 a
+  droite, 0.009 en haut, 0.011 en bas, donc le drapeau remplit sa boite sans
+  etre rogne.
+- Role : drapeau du bouton Demarrer (`#tb-start .tb-start-flag` dans index.html,
+  dessine par css/startmenu.css a 17 px de haut, largeur laissee au ratio de
+  l'actif). Le wordmark complet reste dans la boite A propos
+  (`#about-win .about-logo`, 72x48) et dans stats.html (`.tb-ico`).
+- Garde : l'entree `geometry_guards` de tests/suite-geo.js verifie que l'image
+  du bouton pointe sur ce fichier, mesure 16 a 18 px de haut et 17 a 21 px de
+  large, et que sa boite garde le ratio de l'actif.
+- Licence : meme traitement que `img/xp/windows-xp-logo.svg`, dont ce fichier
+  derive : fichier "unofficial fan made" de Commons, marque Microsoft citee
+  telle quelle.
+- Provenance a relire : ce fichier n'a pas ete retelecharge par AT-STARTMENU-3.
+  Il derive du SVG Commons deja versionne dans le depot, dont l'URL et le
+  SHA-256 sont ci-dessus.

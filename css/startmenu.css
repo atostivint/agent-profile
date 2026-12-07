@@ -69,11 +69,17 @@ html[data-theme="xp"] .tb-start[aria-expanded="true"] {
   background: linear-gradient(180deg, #1c6a1a 0%, #237a1e 30%, #2f8d25 70%, #3f9f31 100%);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, .5);
 }
-/* AT-STARTMENU-2: the flag of the Start button is the real Windows XP flag
-   bitmap, img/xp/windows-xp-logo.svg (source, SHA-256 et URL dans
-   img/MANIFEST.md), not four flat CSS panes. Ratio 100x60, so 16px high. */
+/* AT-STARTMENU-3: the Start button carries the Windows flag alone, not the
+   composite wordmark. AT-STARTMENU-2 pointed this rule at
+   img/xp/windows-xp-logo.svg, which is the whole logo: four panes plus the
+   "Microsoft Windows XP" wordmark, squeezed into 27x16 in the button and
+   unreadable there. The button now uses img/xp/windows-xp-flag.svg, the four
+   panes only (source and SHA-256 in img/MANIFEST.md), at 17px high with the
+   width left to the asset ratio, so the flag keeps its shape instead of being
+   squashed. The wordmark stays where it is wanted, in the About box
+   (#about-win .about-logo). */
 .tb-start-flag {
-  flex: 0 0 auto; width: auto; height: 16px; display: block;
+  flex: 0 0 auto; width: auto; height: 17px; display: block;
 }
 
 /* ---- Task area -------------------------------------------------------- */

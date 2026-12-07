@@ -1,6 +1,7 @@
-/* Site wide suite: language persistence, the forbidden punctuation sweep
-   over the published files, horizontal overflow at three widths, and the
-   console being clean, which also covers the Crisp chat. */
+/* Site wide suite: language persistence and the four tab retro page it now
+   heads, the forbidden punctuation sweep over the published files, horizontal
+   overflow at three widths, and the console being clean, which also covers the
+   Crisp chat. */
 window.__TESTS.push(
     ['language_switch', async () => {
       /* AT-LANG-1 fix: one flag on the desktop strip replaces the two rail
@@ -37,12 +38,13 @@ window.__TESTS.push(
          that identifies the visible layer). */
       const sidebarGone = !q('#site-rail') && !q('.rail') && !q('#rail-toggle') &&
                           qa('.rail button[data-lang], .rail .lang-switch').length === 0;
+      /* AT-V2-PORTAL-1: the page is one retro sheet now, so the heading is read
+         from whichever h1 the page actually displays - the site header of the
+         visible language layer - instead of from a layer id that the refonte
+         may rename. */
       const heading = () => {
-        const fr = q('#lang-fr h1');
-        const en = q('#lang-en h1');
-        if (fr && visible(fr)) return fr.textContent.trim();
-        if (en && visible(en)) return en.textContent.trim();
-        return '';
+        const shown = qa('#lang-fr h1, #lang-en h1, .retro-header h1, .win h1').filter(el => visible(el));
+        return shown.length ? shown[0].textContent.trim() : '';
       };
       const headingFr = heading();
       const urlFr = new URL(w().location.href).searchParams.get('lang');
@@ -83,46 +85,257 @@ window.__TESTS.push(
       const kept = snap();
       const persisted = keptLang === 'fr' && keptHeading === 'Alexandre Tostivint' && kept.file === 'flag-us.ico' &&
                         kept.label === 'English';
-      const barLangOk = frBarText === 'Vous êtes un agent ? Le profil lisible par machine est' &&
-                        enBarText === 'Are you an agent? The machine-readable profile is';
+      /* AT-V2-PORTAL-1: the information bar is the one place left that sends
+         agents to /index.md, so it has to survive the refonte in both
+         languages. Its wording may be tightened, so the test reads the
+         language it follows and the link it carries, not a frozen sentence. */
+      const barLink = q('#ie-infobar-link');
+      const barHref = barLink ? barLink.getAttribute('href') : '';
+      const barLangOk = barHref === '/index.md' &&
+                        frBarText.length > 0 && enBarText.length > 0 &&
+                        frBarText !== enBarText &&
+                        /agent/i.test(frBarText) && /agent/i.test(enBarText);
+      /* AT-V2-PORTAL-1: the long human page became one retro sheet with a
+         header and four tabs - Accueil, Realisations & Parcours, Competences,
+         Travailler ensemble - switched by click, by the URL hash and by the
+         arrow keys, one tabpanel visible at a time. The sheet, its tabs, its
+         per tab content and the agent noise that had to leave the page are
+         folded into this entry, the way the metadata checks are folded into
+         chrome_and_removals, so the harness keeps its ten named tests. Tabs are
+         addressed by id and panels by role, never by a sentence: both
+         languages have to pass, and only the French catalogue is frozen. */
+      const portal = await (async () => {
+        const tabs = ['accueil', 'parcours', 'competences', 'contact'];
+        const tabOf = t => q('#tab-' + t);
+        const viewOf = t => q('#view-' + t);
+        const shownTabs = () => tabs.filter(t => { const v = viewOf(t); return !!v && !v.hasAttribute('hidden'); });
+        const activeTab = () => tabOf(tabs[0]) ? (tabs.filter(t => tabOf(t) && tabOf(t).getAttribute('aria-selected') === 'true')[0] || '') : '';
+        const flat = el => (el ? el.textContent : '').replace(/\s+/g, ' ');
+        /* The shell: one sheet, one header, one tablist, four tabs and four
+           panels, each panel labelled by its own tab and each tab announcing
+           the panel it controls. Accueil is the tab a bare URL opens. */
+        const nav = q('.retro-nav');
+        const shellOk = !!q('.retro-page') && !!q('.retro-page .retro-header') &&
+          !!nav && nav.getAttribute('role') === 'tablist' &&
+          tabs.every(t => {
+            const b = tabOf(t);
+            const v = viewOf(t);
+            if (!b || !v) return false;
+            const label = v.getAttribute('aria-labelledby');
+            return b.getAttribute('role') === 'tab' &&
+                   b.getAttribute('aria-controls') === 'view-' + t &&
+                   v.getAttribute('role') === 'tabpanel' &&
+                   (label === null || label === 'tab-' + t) &&
+                   (b.getAttribute('aria-selected') === 'true') === (t === 'accueil') &&
+                   (v.hasAttribute('hidden') === (t !== 'accueil')) &&
+                   (t === 'accueil' ? b.classList.contains('retro-tab-active')
+                                    : !b.classList.contains('retro-tab-active') &&
+                                      b.classList.contains('retro-tab'));
+          });
+        /* A click on each tab shows its panel, hides the other three, keeps
+           one selected tab and puts the tab name in the URL hash. */
+        const clicks = [];
+        for (const t of tabs) {
+          const b = tabOf(t);
+          if (!b) { clicks.push(t + ':missing'); continue; }
+          b.click();
+          const open = await waitFor(() => { const v = viewOf(t); return !!v && visible(v); }, 900);
+          const restHidden = tabs.filter(o => o !== t).every(o => {
+            const v = viewOf(o);
+            return !!v && v.hasAttribute('hidden') && hidden(v) &&
+                   tabOf(o).getAttribute('aria-selected') === 'false' &&
+                   !tabOf(o).classList.contains('retro-tab-active');
+          });
+          const one = shownTabs().length === 1 && shownTabs()[0] === t && activeTab() === t;
+          clicks.push(t + ':' + (open && restHidden && one && w().location.hash === '#' + t));
+        }
+        /* A shared link opens its tab, and the bare URL opens Accueil again. */
+        await load('index.html?v2=1#competences');
+        const deepLink = activeTab() === 'competences' && visible(viewOf('competences')) &&
+                         viewOf('accueil') !== null && viewOf('accueil').hasAttribute('hidden') &&
+                         shownTabs().length === 1 && w().location.hash === '#competences';
+        await load('index.html');
+        const homeLink = activeTab() === 'accueil' && shownTabs().length === 1 &&
+                         w().location.hash === '';
+        /* Arrow keys walk the tablist: the panel, the hash, aria-selected and
+           the focus all follow the arrow. */
+        const arrow = async (from, key, to) => {
+          const start = tabOf(from);
+          const target = tabOf(to);
+          if (!start || !target) return false;
+          start.focus();
+          start.dispatchEvent(new (w().KeyboardEvent)('keydown', { key, bubbles: true, cancelable: true }));
+          const open = await waitFor(() => visible(viewOf(to)), 900);
+          return open && w().location.hash === '#' + to && d().activeElement === target &&
+                 target.getAttribute('aria-selected') === 'true' && activeTab() === to;
+        };
+        const keyRight = await arrow('accueil', 'ArrowRight', 'parcours');
+        const keyLeft = await arrow('parcours', 'ArrowLeft', 'accueil');
+        /* Accueil: the portrait, the three figure strip, the five missions the
+           page answers for, and the quiet links to the other tabs. */
+        click('#tab-accueil');
+        await sleep(140);
+        const homeView = viewOf('accueil');
+        const portrait = qa('#view-accueil img').filter(img => /img\/profile\.jpg$/i.test(img.getAttribute('src') || ''))[0];
+        let portraitOk = false;
+        if (portrait) {
+          const src = new URL(portrait.src, w().location.href);
+          for (let i = 0; i < 12 && !portrait.naturalWidth; i++) { portrait.loading = 'eager'; await sleep(80); }
+          portraitOk = src.origin === w().location.origin && visible(portrait) &&
+                       portrait.naturalWidth === 256 && portrait.naturalHeight === 256;
+        }
+        const homeText = flat(homeView);
+        const missions = homeView ? (qa('#view-accueil table tr').filter(tr => tr.querySelectorAll('td').length >= 2).length ||
+                                     qa('#view-accueil li').length) : 0;
+        const figures = /300\+/.test(homeText) && /10\+/.test(homeText) && /\b6\b/.test(homeText);
+        const shortcuts = homeView ? qa('#view-accueil [data-tab], #view-accueil a[href^="#"]').filter(el => {
+          const value = (el.getAttribute('data-tab') || el.getAttribute('href') || '').replace(/^#/, '');
+          return tabs.some(t => t === value || 'view-' + t === value);
+        }).length : 0;
+        const homeOk = portraitOk && missions === 5 && figures && shortcuts >= 2;
+        /* Parcours: the three realisations, the six certifications with their
+           verification links, and the compact career and education block. */
+        click('#tab-parcours');
+        await sleep(140);
+        const trackText = flat(viewOf('parcours'));
+        const certs = qa('#view-parcours a[href]').filter(a =>
+          /certmetrics\.com|learn\.microsoft\.com/i.test(a.getAttribute('href') || '')).length;
+        const trackOk = /DoiT International/i.test(trackText) && /Cloudreach/i.test(trackText) &&
+                        /(ind[eé]pendant|independent|lab actuel)/i.test(trackText) &&
+                        /ENSSAT/.test(trackText) && /Saint-Malo/.test(trackText) && certs === 6;
+        /* Competences: the finder answers as it is typed, a tag answers when it
+           is clicked, and clearing the field leaves the whole list in place. */
+        click('#tab-competences');
+        await sleep(140);
+        const field = q('#skill-q');
+        const answer = q('#skill-answer');
+        const skillList = q('#skills-list');
+        const tagCount = () => (skillList ? skillList.querySelectorAll('button, .stag, li').length : 0);
+        const tagsBefore = tagCount();
+        const typeInto = value => {
+          field.value = value;
+          field.dispatchEvent(new (w().Event)('input', { bubbles: true }));
+        };
+        let found = false;
+        let none = false;
+        let cleared = false;
+        let tagClick = false;
+        if (field && answer && skillList) {
+          typeInto('terraform');
+          await sleep(160);
+          const hitAnswer = flat(answer);
+          found = /terraform/i.test(hitAnswer) && /terraform/i.test(flat(skillList));
+          typeInto('zzzz');
+          await sleep(160);
+          const missAnswer = flat(answer);
+          none = missAnswer.trim().length > 0 && missAnswer !== hitAnswer;
+          typeInto('');
+          await sleep(160);
+          cleared = field.value === '' && tagCount() >= tagsBefore &&
+                    /terraform/i.test(flat(skillList));
+          const tag = skillList.querySelector('button, .stag, li');
+          if (tag) {
+            tag.click();
+            await sleep(120);
+            tagClick = flat(answer).trim().length > 0 &&
+                       flat(answer).indexOf(flat(tag).trim()) >= 0;
+          }
+        }
+        const skillsOk = !!field && field.tagName === 'INPUT' && !!answer && !!skillList &&
+                         tagsBefore >= 10 && found && none && cleared && tagClick;
+        /* Contact: the three stacked fit checks, the two framed answers, the
+           direct address, the human token and the chat button that opens Crisp
+           without loading it. */
+        click('#tab-contact');
+        await sleep(140);
+        const contactView = viewOf('contact');
+        const contactText = flat(contactView);
+        const boxes = contactView ? qa('#view-contact [class*="retro-box"]').length : 0;
+        const mail = qa('#view-contact a[href]').filter(a =>
+          (a.getAttribute('href') || '') === 'mailto:alexandre@tostivint.bzh').length;
+        const chat = qa('#view-contact [data-crisp-open]').length;
+        const fitOk = /(tr[eè]s bon match|strong fit)/i.test(contactText) &&
+                      /(a discuter|weak fit)/i.test(contactText) &&
+                      /(hors scope|not a fit)/i.test(contactText) &&
+                      /(vous recrutez|you are recruiting|you.hire)/i.test(contactText) &&
+                      /(vous avez un projet|have a project)/i.test(contactText);
+        const contactOk = fitOk && boxes >= 5 && mail >= 1 && chat >= 1 &&
+                          /alexandre@tostivint\.bzh/.test(contactText) &&
+                          /packet-capture/.test(contactText);
+        /* The page is the human layer again: no "Citing this page" block, no
+           "do not send email" reminder, and no old anchor for them. The notice
+           bar and its /index.md pointer are the only agent facing line left. */
+        const sheetText = flat(qa('.retro-page').filter(el => visible(el))[0] || q('.retro-page'));
+        const noiseGone = !/(citer cette page|citing this page)/i.test(sheetText) &&
+                          !/(do not send email|n.envoyez pas d.e-mail|do not email)/i.test(sheetText) &&
+                          !q('#citing-this-page') && !q('#citing-this-page-fr');
+        click('#tab-accueil');
+        await sleep(120);
+        const ok = shellOk && clicks.every(x => x.endsWith(':true')) && deepLink && homeLink &&
+                   keyRight && keyLeft && homeOk && trackOk && skillsOk && contactOk && noiseGone;
+        return {
+          ok: ok,
+          detail: 'shell=' + shellOk + ', clicks=' + clicks.join(', ') +
+                  ', hash=' + [deepLink, homeLink, keyRight, keyLeft].join('/') +
+                  ', home=' + [portraitOk, missions, shortcuts, figures].join('/') +
+                  ', track=' + [certs, trackOk].join('/') +
+                  ', skills=' + [tagsBefore, found, none, cleared, tagClick].join('/') +
+                  ', contact=' + [boxes, mail, chat, fitOk, contactOk].join('/') +
+                  ', noise=' + noiseGone
+        };
+      })();
       const ok = sidebarGone && headingFr === 'Alexandre Tostivint' && urlFr === 'fr' && frOk && frSized &&
                  headingEn === 'Alexandre Tostivint' && urlEn === 'en' && storedEn === 'en' && enOk &&
-                 roundTrip && persisted && barLangOk;
+                 roundTrip && persisted && barLangOk && portal.ok;
       return { ok, detail: 'sidebarGone=' + sidebarGone + ', headingFr=' + headingFr + '/' + urlFr +
-                          ', barFr=' + frBarText + ', barEn=' + enBarText +
+                          ', barFr=' + frBarText + ', barEn=' + enBarText + ', barHref=' + barHref +
                           ', frFlag=' + fr.file + '/' + fr.label + '/' + fr.aria + '/' + fr.target + '/' + fr.frame +
                           ', frBox=' + fr.box + '/' + fr.fit + '/' + fr.loaded +
                           ', headingEn=' + headingEn + '/' + urlEn + '/stored:' + storedEn +
                           ', enFlag=' + en.file + '/' + en.label + '/' + en.aria + '/' + en.target + '/' + en.frame +
                           ', roundTrip=' + headingBackFr + '/' + urlBackFr + '/' + backFr.file +
-                          ', persisted=' + keptLang + '/' + keptHeading + '/' + kept.file };
+                          ', persisted=' + keptLang + '/' + keptHeading + '/' + kept.file +
+                          ', portal=[' + portal.detail + ']' };
     }],
     ['punctuation', async () => {
       await setTheme('xp');
       const bad = /[\u2013\u2014\u2026\u2018\u2019\u201C\u201D\u00AB\u00BB]/;
+      /* AT-V2-PORTAL-1: the tabs are panels, so a hidden one is out of
+         innerText. The sweep reads the rendered text of the whole page - the
+         four panels included, hidden or not - plus the assistant bubble, in
+         both languages. */
+      const panelsText = async lang => {
+        await setLang(lang);
+        return qa('#view-accueil, #view-parcours, #view-competences, #view-contact').map(el => el.textContent).join(' ');
+      };
       await setLang('fr');
       const matchFr = d().body.innerText.match(bad);
+      const panelsFr = (await panelsText('fr')).match(bad);
       const assistantFr = q('#minos-assistant').textContent.match(bad);
       await setLang('en');
       const matchEn = d().body.innerText.match(bad);
+      const panelsEn = (await panelsText('en')).match(bad);
       const assistantEn = q('#minos-assistant').textContent.match(bad);
-      const found = matchFr || matchEn || assistantFr || assistantEn;
+      const found = matchFr || panelsFr || matchEn || panelsEn || assistantFr || assistantEn;
       /* the same nine characters are also forbidden in the published files
-         themselves, not only in the rendered text */
-      /* css/portfolio.css is the human layer of the profile, so it is held to
-         the same punctuation rule as the files it styles. AT-SKILLS-2 adds the
-         finder script, whose tips and answers are read from the page. */
-      const files = ['index.html', 'stats.html', 'projects.html', 'tests.html', 'index.md', 'AGENTS.md', 'css/portfolio.css', 'js/skills-filter.js'];
+         themselves, not only in the rendered text. index.html is first because
+         it carries the four tabs now, and AT-V2-PORTAL-1 adds the tab script
+         next to the finder script whose answers are read from the page. */
+      const files = ['index.html', 'stats.html', 'projects.html', 'tests.html', 'index.md', 'AGENTS.md', 'css/portfolio.css', 'js/skills-filter.js', 'js/v2-tabs.js'];
       const badFiles = [];
+      const missingFiles = [];
       for (const f of files) {
         try {
-          const txt = await (await fetch(f, { cache: 'no-store' })).text();
+          const res = await fetch(f, { cache: 'no-store' });
+          const txt = await res.text();
+          if (!res.ok) { missingFiles.push(f); continue; }
           const m = txt.match(bad);
           if (m) badFiles.push(f + ':U+' + m[0].charCodeAt(0).toString(16));
         } catch (e) { badFiles.push(f + ':fetch-failed'); }
       }
       return { ok: !found && badFiles.length === 0, detail: (found ? 'found U+' + found[0].charCodeAt(0).toString(16) :
-               'page=none (fr, en, assistant)') + ', files=' + (badFiles.length ? badFiles.join(',') : '8 clean') };
+               'page=none (fr, en, tabs, assistant)') + ', files=' + (badFiles.length ? badFiles.join(',') : (files.length - missingFiles.length) + ' clean') +
+               (missingFiles.length ? ', not served=' + missingFiles.join('+') : '') };
     }],
     ['no_horizontal_overflow', async () => {
       /* Independent of the order: forget the once-per-session prompt flag and
@@ -442,91 +655,43 @@ window.__TESTS.push(
       const readingOk = readingOff && readLabelEn === 'Reading view' &&
                         readLabelFr === 'Affichage épuré' && readingOn && readingNoOverflow &&
                         readingKept && readingMobile && readingRestored;
-      /* AT-SKILLS-2: the finder above the skills filters the tags as it is
-         typed, answers the term with the tags it found, and gives every tag a
-         context on keyboard focus that Escape puts away. It stays a filter:
-         a cleared field leaves no mark and no sentence behind, and the count
-         of tags is the same in both languages. */
-      const skillsFind = async language => {
-        await setLang(language);
-        const finder = q('#lang-' + language + ' .skills-finder');
-        const list = q('#lang-' + language + ' .skills-list');
-        const input = finder ? finder.querySelector('.skills-q') : null;
-        const out = finder ? finder.querySelector('.skills-out') : null;
-        if (!input || !out || !list) return { ok: false, detail: language + ':missing' };
-        const tags = list.querySelectorAll('.stag').length;
-        const type = value => {
-          input.value = value;
-          input.dispatchEvent(new (w().Event)('input', { bubbles: true }));
-        };
-        type('terraform');
-        await sleep(90);
-        const hits = [...list.querySelectorAll('.stag.is-hit')].map(tag => tag.textContent.trim());
-        const misses = list.querySelectorAll('.stag.is-miss').length;
-        const answer = out.textContent.trim();
-        const filtered = list.classList.contains('is-filtering') &&
-                         hits.indexOf('Terraform') >= 0 && misses > 0 &&
-                         answer.length > 0 && answer.indexOf('Terraform') >= 0 &&
-                         answer.indexOf('IaC') >= 0 && tags === 99;
-        /* A term no tag carries answers without lighting anything up. */
-        type('zzzz');
-        await sleep(70);
-        const none = out.textContent.trim().length > 0 &&
-                     list.querySelectorAll('.stag.is-hit').length === 0;
-        /* Clearing the field puts the section back exactly as it was. */
-        type('');
-        await sleep(70);
-        const cleared = !list.classList.contains('is-filtering') &&
-                        list.querySelectorAll('.stag.is-hit, .stag.is-miss, li.is-hit, li.is-miss').length === 0 &&
-                        out.textContent.trim() === '';
-        /* Every tag answers on hover, and on keyboard focus (focusin is
-           dispatched explicitly: a programmatic focus() does not fire it in
-           headless), with the context inside the viewport. Escape puts it
-           away, and so does leaving the tag. */
-        const tag = list.querySelector('.stag');
-        const focusable = !!tag && tag.getAttribute('tabindex') === '0';
-        const pev = type => tag.dispatchEvent(new (w().PointerEvent)(type, { bubbles: true }));
-        pev('pointerenter');
-        const hoverShown = await waitFor(() => !!q('#skills-tip'), 900);
-        pev('pointerleave');
-        const hoverGone = await waitFor(() => !q('#skills-tip'), 900);
-        tag.focus();
-        tag.dispatchEvent(new (w().FocusEvent)('focusin', { bubbles: true }));
-        const focusShown = await waitFor(() => !!q('#skills-tip'), 900);
-        const tip = q('#skills-tip');
-        const rect = tip ? tip.getBoundingClientRect() : null;
-        const shown = focusable && focusShown && !!tip && visible(tip) && d().activeElement === tag &&
-                      tag.getAttribute('aria-describedby') === 'skills-tip' &&
-                      tip.getAttribute('role') === 'tooltip' && tip.textContent.trim().length > 20 &&
-                      !!rect && rect.left >= -1 && rect.right <= w().innerWidth + 1;
-        d().dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
-        await sleep(90);
-        const escaped = !q('#skills-tip') && !tag.hasAttribute('aria-describedby');
-        tag.dispatchEvent(new (w().FocusEvent)('focusout', { bubbles: true }));
-        tag.blur();
-        await sleep(40);
-        return {
-          ok: filtered && none && cleared && hoverShown && hoverGone && shown && escaped,
-          detail: language + ':tags=' + tags + ',hits=' + hits.join('+') + ',miss=' + misses +
-                  ',answer=' + answer + ',none=' + none + ',cleared=' + cleared +
-                  ',hover=' + hoverShown + '/' + hoverGone + ',focus=' + shown +
-                  ',esc=' + escaped
-        };
-      };
-      const skillsEn = await skillsFind('en');
-      const skillsFr = await skillsFind('fr');
-      await setLang('en');
-      const skillsOk = skillsEn.ok && skillsFr.ok;
+      /* AT-V2-PORTAL-1: the competences finder is the third panel of the retro
+         sheet now (#skill-q, #skill-answer, #skills-list), one instance for
+         both languages, so the per layer AT-SKILLS-2 finder this entry used to
+         drive is gone with the layers; the finder itself is exercised in
+         language_switch, where the tabs are. What is left for this entry is
+         the width rule the four tabs inherit: at 390px the tab strip may
+         scroll inside itself, the document may not, and every panel opens on
+         that width without widening the page. */
+      frame.style.width = '390px';
+      await sleep(220);
+      const tabsAt390 = [];
+      for (const t of ['accueil', 'parcours', 'competences', 'contact']) {
+        const b = q('#tab-' + t);
+        const v = q('#view-' + t);
+        if (!b || !v) { tabsAt390.push(t + ':missing'); continue; }
+        b.click();
+        await sleep(200);
+        const root390 = d().documentElement;
+        const strip = q('.retro-nav');
+        tabsAt390.push(t + ':' + (root390.scrollWidth === root390.clientWidth) +
+                       '/' + (!v.hasAttribute('hidden') && visible(v)) +
+                       '/' + (!!strip && strip.getBoundingClientRect().width <= root390.clientWidth + 1));
+      }
+      const tabsOk = tabsAt390.every(x => x.endsWith(':true/true/true'));
+      frame.style.width = '';
+      await sleep(180);
+      click('#tab-accueil');
+      await sleep(120);
       return { ok: baguetteOff && assistantOpen && opens.every(x => x.endsWith(':true')) &&
                    results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&
                    trashStates.every(x => x.endsWith(':true')) &&
                    widths.every(x => x.endsWith(':220')) &&
                    escapeClosed && escapeFocus && dismissOk && mobileModeOk && rzMobile && touchOk &&
-                   readingOk && skillsOk,
+                   readingOk && tabsOk,
                detail: 'baguetteOff=' + baguetteOff + ', assistantOpen=' + assistantOpen +
                        ', launcherAbsent=' + launcherAbsent +
-                       ', skills=' + [skillsEn.ok, skillsFr.ok].join('/') + ' [' +
-                         skillsEn.detail + '] [' + skillsFr.detail + ']' +
+                       ', tabs390=' + tabsAt390.join(', ') +
                        ', reading=' + [readingOff, readLabelEn, readLabelFr, readingOn,
                          readingNoOverflow, readingKept, readingMobile, readingRestored].join('/') +
                        ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +

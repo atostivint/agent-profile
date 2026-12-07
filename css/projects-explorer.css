@@ -54,6 +54,13 @@
   }
   .proj-head-ico { flex: 0 0 auto; width: 16px; height: 16px; }
   .proj-bar-ico { flex: 0 0 auto; width: 16px; height: 16px; }
+  /* AT-PROJ-5: one icon on the title bar, never two. The markup carries both
+     bitmaps so each theme gets its own without touching the HTML: the XP
+     folder (img/xp/xp-folder.png) everywhere but kde3, where the window is the
+     Konqueror file manager and shows its kfm icon instead. The kde3 theme
+     already swaps them; this rule states the other half, so a theme that
+     loads before css/theme-kde3.css still shows a single icon. */
+  html:not([data-theme="kde3"]) #proj-bar .proj-bar-ico.konq-fm-ico { display: none; }
   .proj-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .proj-btn {
     display: inline-flex; align-items: center; justify-content: center;
@@ -135,6 +142,26 @@
     color: var(--ink); font: inherit; font-size: 11px; text-decoration: none; cursor: pointer;
   }
   .proj-pbtn:hover { border-color: var(--accent); }
+  /* AT-PROJ-5: the GitHub and Marketplace buttons carry a real icon, painted
+     as a mask so it takes the colour of the button text in every theme (black
+     on XP, light on xp-dark). The assets are served from this repository:
+     img/icons/brand/github-mark.png is the official GitHub mark, and
+     img/icons/brand/bootstrap-shop.svg the shop glyph of Bootstrap Icons; both
+     with their source URL and SHA-256 in img/MANIFEST.md. */
+  .proj-pbtn-ico {
+    flex: 0 0 auto; width: 13px; height: 13px; margin-right: 5px;
+    background-color: currentColor;
+    -webkit-mask-position: center; -webkit-mask-repeat: no-repeat; -webkit-mask-size: contain;
+    mask-position: center; mask-repeat: no-repeat; mask-size: contain;
+  }
+  .proj-pbtn-ico[data-ico="github"] {
+    -webkit-mask-image: url("../img/icons/brand/github-mark.png");
+    mask-image: url("../img/icons/brand/github-mark.png");
+  }
+  .proj-pbtn-ico[data-ico="marketplace"] {
+    -webkit-mask-image: url("../img/icons/brand/bootstrap-shop.svg");
+    mask-image: url("../img/icons/brand/bootstrap-shop.svg");
+  }
   /* Each description is published in both languages; the page already sets the
      document language, so the pair switches with it. */
   .proj-l[data-lang] { display: none; }

@@ -113,6 +113,10 @@ window.__PROJECTS_CHECKS = async () => {
       const barIco = q('#proj-bar .proj-bar-ico:not(.konq-fm-ico)');
       const barIcoOk = !!barIco && barIco.naturalWidth > 0 &&
                        new URL(barIco.getAttribute('src'), w().location.href).pathname.endsWith('/img/xp/xp-folder.png');
+      /* AT-PROJ-5: one icon on the title bar, never two. The Konqueror bitmap
+         of the kde3 theme stays in the markup but is hidden everywhere else. */
+      const barIconsSeen = qa('#proj-bar .proj-bar-ico').filter(visible);
+      const barIcoSingle = barIconsSeen.length === 1 && barIconsSeen[0] === barIco;
       const closeCs = w().getComputedStyle(q('#proj-close'));
       const closeOk = closeCs.backgroundImage.indexOf('radial-gradient') >= 0 &&
                       closeCs.backgroundImage.indexOf('rgb(217, 64, 43)') >= 0;
@@ -162,6 +166,32 @@ window.__PROJECTS_CHECKS = async () => {
       const ghBtn = card ? card.querySelector('.proj-actions a.proj-pbtn[href="https://github.com/atostivint/hermes-whoami"]') : null;
       const mkBtn = card ? card.querySelector('.proj-actions a.proj-pbtn[href="https://hermes-agent.nousresearch.com/marketplace/whoami"]') : null;
       const btnsOk = !!ghBtn && !!mkBtn && ((q('#proj-win .proj-item[data-proj="hermes-whoami"]').getAttribute('aria-expanded')) === 'true');
+      /* AT-PROJ-5: both buttons carry a real icon, served by this repository
+         (img/MANIFEST.md): the official GitHub mark and the Bootstrap Icons
+         shop glyph, painted as a mask so they take the colour of the button
+         text. 13 px box, first child of the link, before the label. */
+      const icoInfo = el => {
+        if (!el) return { path: '', w: 0, h: 0, first: false };
+        const cs = w().getComputedStyle(el);
+        const mask = cs.maskImage || cs.webkitMaskImage || '';
+        const hit = /url\("?([^")]+)"?\)/.exec(mask);
+        const r = el.getBoundingClientRect();
+        return { path: hit ? new URL(hit[1], w().location.href).pathname : '',
+                 w: Math.round(r.width), h: Math.round(r.height),
+                 first: !!el.parentElement && el.parentElement.firstElementChild === el };
+      };
+      const ghIco = icoInfo(ghBtn && ghBtn.querySelector('.proj-pbtn-ico'));
+      const mkIco = icoInfo(mkBtn && mkBtn.querySelector('.proj-pbtn-ico'));
+      const icoServed = async path => {
+        if (!path) return 0;
+        try { return (await fetch(new URL(path, w().location.href), { cache: 'no-store' })).status; } catch (e) { return 0; }
+      };
+      const ghIcoServed = await icoServed(ghIco.path);
+      const mkIcoServed = await icoServed(mkIco.path);
+      const btnIconsOk = ghIco.path.endsWith('/img/icons/brand/github-mark.png') && ghIcoServed === 200 &&
+                         mkIco.path.endsWith('/img/icons/brand/bootstrap-shop.svg') && mkIcoServed === 200 &&
+                         ghIco.w === 13 && ghIco.h === 13 && mkIco.w === 13 && mkIco.h === 13 &&
+                         ghIco.first && mkIco.first;
       /* real metadata, and no placeholder: the pane never prints an empty word */
       const fieldsOk = !!card && card.querySelectorAll('.proj-f:not([hidden])').length === 6 &&
                        /\bMIT\b/.test(card.textContent) && /\bJavaScript\b/.test(card.textContent) &&
@@ -211,9 +241,9 @@ window.__PROJECTS_CHECKS = async () => {
       click('#props-close');
       const propsClosed = await waitFor(() => hidden(q('#props-panel')), 800);
       const ok = dedupEn && dedupFr && noHeroDetails && markOk && winOpen && grouped && paneInWin &&
-                 firstOk && heroOk && imgsOk === 9 && gridOk && frameOk && barOk && barIcoOk && closeOk &&
+                 firstOk && heroOk && imgsOk === 9 && gridOk && frameOk && barOk && barIcoOk && barIcoSingle && closeOk &&
                  winStatusOk && panelOk && swapped && selOk && titleOk &&
-                 statusOk && btnsOk && fieldsOk && swapped2 && noMk && licNotSpecified &&
+                 statusOk && btnsOk && btnIconsOk && fieldsOk && swapped2 && noMk && licNotSpecified &&
                  winClosed && paneClosed && reopened && mobileOk && closed && pStatusOk && propsClosed;
       return { ok, detail: 'dedup=' + dedupEn + '/' + dedupFr + '/' + noHeroDetails +
                           ', mark=' + markOk + ' (' + markPath + '/' + markServed + ')' +
@@ -221,8 +251,10 @@ window.__PROJECTS_CHECKS = async () => {
                           ', cats=' + catNames.join('|') + ':' + catCounts.join(',') +
                           ', pane=' + paneInWin + '/' + firstOk + '/' + heroOk +
                           ' (hero=' + heroes.length + '/' + heroesOk + ', icon=' + iconHeroes.length + ')' +
-                          ', xp=' + frameOk + '/' + barOk + '/' + barIcoOk + '/' + closeOk + '/' + winStatusOk + '/' + panelOk +
+                          ', xp=' + frameOk + '/' + barOk + '/' + barIcoOk + '/' + barIcoSingle + '/' + closeOk + '/' + winStatusOk + '/' + panelOk +
                           ', pick=' + swapped + '/' + selOk + '/' + titleOk + '/' + statusOk + '/' + btnsOk +
+                          ', pbtn=' + btnIconsOk + ' (' + ghIco.w + 'x' + ghIco.h + '/' + ghIcoServed +
+                          ' ' + mkIco.w + 'x' + mkIco.h + '/' + mkIcoServed + ')' +
                           ', fields=' + fieldsOk + ', memedl=' + swapped2 + '/' + noMk + '/' + licNotSpecified +
                           ', close=' + winClosed + '/' + paneClosed + '/' + reopened +
                           ', mobile=' + mobileOk + ' (' + stackCs + '/' + paneMargin + ')' +

@@ -52,13 +52,6 @@
      click handler, the selectors and the flag are untouched. */
   .hero-link .crisp-ic, .section-contact .crisp-ic { display: none; }
 
-  .agent-link {
-    margin: 0 0 1rem;
-    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px; line-height: 1.5; color: var(--dim);
-  }
-  .agent-link a { border-bottom-style: solid; }
-
   /* ---- missions: five plain rows, one contact link for the whole section - */
   .win .body p.section-lede {
     margin: 0 0 12px; max-width: 66ch;
@@ -119,11 +112,11 @@
   }
   .case-ask { margin: .2rem 0 0; }
 
-  /* the self-directed platform, kept short, with a way into the window */
+  /* the self-directed platform, kept short, with a way into the window:
+     a plain block in the flow of the section, separated by a hairline */
   .lab-note {
-    margin: 1.4rem 0 0; padding: 12px 14px;
-    border: 1px solid var(--line); border-left: 3px solid var(--prompt);
-    border-radius: 8px; background: var(--quote);
+    margin: 1.4rem 0 0; padding: 12px 0 0;
+    border-top: 1px solid var(--line);
   }
   .lab-title {
     margin: 0 0 6px;
@@ -305,7 +298,6 @@
   html[data-theme="xp"] .section-contact:hover { text-decoration-color: #0a246a; }
   html[data-theme="xp"] .mission-item,
   html[data-theme="xp"] .fit-block,
-  html[data-theme="xp"] .lab-note,
   html[data-theme="xp"] .reassure,
   html[data-theme="xp"] .agent-pointer { border-radius: 0; }
   html[data-theme="xp"] .hero-facts strong { color: #0a246a; }
@@ -314,17 +306,14 @@
     background: linear-gradient(#ffffff, #ece9d8); color: #0a246a;
     box-shadow: inset 0 1px #ffffff;
   }
-  html[data-theme="xp"] .lab-note { border-left-color: #1e6b2f; }
   /* XP dark: the light blue accent, no white faces. */
   html[data-theme="xp-dark"] .fit-block,
-  html[data-theme="xp-dark"] .lab-note,
   html[data-theme="xp-dark"] .reassure,
   html[data-theme="xp-dark"] .agent-pointer { background: #26262b; border-color: #4a4a52; }
   html[data-theme="xp-dark"] .lab-cta { background: #2c2c30; }
   /* Mandriva KDE 3.5: Plastik, square corners, the Mandriva selection blue. */
   html[data-theme="kde3"] .mission-item,
   html[data-theme="kde3"] .fit-block,
-  html[data-theme="kde3"] .lab-note,
   html[data-theme="kde3"] .reassure,
   html[data-theme="kde3"] .agent-pointer { border-radius: 2px; }
   html[data-theme="kde3"] .lab-cta {

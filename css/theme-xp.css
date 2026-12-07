@@ -110,8 +110,8 @@
     border-radius: 2px 2px 0 0;
   }
   /* the search hit of the competence finder is the highlighter yellow IE6
-     gave a find result, not a blue tint */
-  html[data-theme="xp"] .retro-page .retro-pill-hit,
-  html[data-theme="xp"] .retro-page .retro-pill.is-hit {
+     gave a find result, not a blue tint; the box-shadow of that hit is the
+     one css/portfolio.css measures for ul.skills-list .stag.is-hit */
+  html[data-theme="xp"] .retro-page ul.skills-list .stag.is-hit {
     box-shadow: inset 0 0 0 1px #c8a200;
   }

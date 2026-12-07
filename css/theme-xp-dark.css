@@ -457,12 +457,11 @@
   }
   /* the highlighted tag of the competence finder keeps the amber of the
      scheme, on the window face instead of a white field */
-  html[data-theme="xp-dark"] .retro-page .retro-pill-hit,
-  html[data-theme="xp-dark"] .retro-page .retro-pill.is-hit {
+  html[data-theme="xp-dark"] .retro-page ul.skills-list .stag.is-hit {
     box-shadow: inset 0 0 0 1px #e0b341;
   }
-  html[data-theme="xp-dark"] .retro-page .retro-input:focus-visible,
-  html[data-theme="xp-dark"] .retro-page .retro-pill:focus-visible {
+  html[data-theme="xp-dark"] .retro-page ul.skills-list .stag.is-hit:focus-visible,
+  html[data-theme="xp-dark"] .retro-page .skills-q:focus-visible {
     outline-color: #e0b341;
   }
 

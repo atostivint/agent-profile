@@ -146,12 +146,12 @@
       flex-direction: column; align-items: flex-start; gap: 10px;
       padding: 12px 12px 10px;
     }
-    body .retro-page .retro-brand { gap: 10px; }
-    body .retro-page .retro-avatar { width: 38px; height: 38px; font-size: 13px; }
+    body .retro-page .retro-id { gap: 10px; width: 100%; }
+    body .retro-page .retro-mono { width: 38px; height: 38px; font-size: 13px; }
     body .retro-page .retro-header h1 { font-size: 15.5px; }
     body .retro-page .retro-header .retro-sub { font-size: 11.5px; }
-    body .retro-page .retro-actions { width: 100%; }
-    body .retro-page .retro-actions > * { flex: 1 1 auto; }
+    body .retro-page .retro-header-actions { width: 100%; }
+    body .retro-page .retro-header-actions > * { flex: 1 1 auto; }
     body .retro-page .retro-nav {
       flex-wrap: nowrap; gap: 2px;
       overflow-x: auto; overflow-y: hidden;
@@ -166,13 +166,20 @@
     body .retro-page .retro-scroll {
       max-height: none; overflow: visible; padding: 12px;
     }
-    body .retro-page .retro-scroll > [id^="view-"] > * + * { margin-top: 14px; }
+    body .retro-page .retro-view > * + * { margin-top: 14px; }
+    /* the portrait goes above the copy instead of squeezing it, and the three
+       figures, the two columns of the contact tab and the certificates stack:
+       one column, no grid wider than the phone */
+    body .retro-page .retro-intro { flex-direction: column; align-items: flex-start; gap: 10px; }
+    body .retro-page .retro-photo { width: 76px; height: 76px; }
+    body .retro-page .retro-intro-copy { flex: 1 1 auto; width: 100%; }
     body .retro-page .retro-facts,
-    body .retro-page .retro-grid-2,
+    body .retro-page .retro-cols,
     body .retro-page .retro-cert-grid { grid-template-columns: minmax(0, 1fr); }
-    body .retro-page .retro-skill-cat { flex: 1 1 100%; }
-    body .retro-page .retro-quicklinks { gap: 4px 10px; }
-    body .retro-page .retro-quicklinks .retro-sep { display: none; }
+    body .retro-page .retro-quick { gap: 4px 10px; }
+    body .retro-page .retro-quick .retro-sep { display: none; }
+    body .retro-page .retro-cert { align-items: flex-start; }
+    body .retro-page .retro-cert-logo { width: 40px; height: 24px; }
     /* The career and missions tables are two columns of a 2003 sheet: on a
        phone they stack as blocks. The labels the career table above injects
        into every td (Years / Role / Organization) belong to that table, so
@@ -181,6 +188,7 @@
     body .retro-page table,
     body .retro-page tbody,
     body .retro-page tr,
+    body .retro-page th,
     body .retro-page td { display: block; width: 100%; }
     body .retro-page thead {
       position: static; width: auto; height: auto;
@@ -189,8 +197,8 @@
     body .retro-page tr { padding: 8px 0; border-bottom: 1px solid var(--rp-line); }
     body .retro-page tr:last-child { border-bottom: 0; }
     body .retro-page td { padding: 1px 0; border: 0; }
-    body .retro-page table.retro-missions td:first-child {
-      width: auto; margin: 0 0 2px;
+    body .retro-page .retro-table th[scope="row"] {
+      width: auto; margin: 0 0 2px; padding: 0 0 1px; border-bottom: 0;
     }
     #lang-fr .retro-page td::before,
     #lang-en .retro-page td::before,

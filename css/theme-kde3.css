@@ -470,7 +470,6 @@
   }
   /* the highlighted tag of the finder is the pale yellow of a KFind hit,
      with the black text of the theme */
-  html[data-theme="kde3"] .retro-page .retro-pill-hit,
-  html[data-theme="kde3"] .retro-page .retro-pill.is-hit {
+  html[data-theme="kde3"] .retro-page ul.skills-list .stag.is-hit {
     box-shadow: inset 0 0 0 1px #8a8a8a;
   }

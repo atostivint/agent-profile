@@ -385,13 +385,19 @@
      purpose: the sheet reads like a site of 2003, hard pixels and small
      radii, while the window around it keeps the XP or KDE chrome.
 
-     AT-V2-PORTAL-1-CSS owns this layer. index.html produces the classes
-     below and nothing else paints them: .retro-page is the sheet,
-     .retro-header the persistent header, .retro-avatar and .retro-brand the
-     identity block, .retro-nav the tab row, .retro-tab and
-     .retro-tab-active the four tabs, .retro-scroll the panel,
-     #view-accueil, #view-parcours, #view-competences and #view-contact the
-     four panels, and .hidden the one utility js/v2-tabs.js toggles.
+     AT-V2-PORTAL-1-CSS owns this layer, and index.html is its source: every
+     class of the markup that carries the retro prefix is painted here, and
+     no rule below names a class the page does not produce (checked by
+     extracting the retro tokens of index.html and diffing them against this
+     sheet). The
+     vocabulary: .retro-page is the sheet, .retro-header the persistent
+     header, .retro-id, .retro-mono and .retro-id-text the identity block,
+     .retro-header-actions the two buttons beside it, .retro-nav the tab row,
+     .retro-tab and .retro-tab-active the four tabs, .retro-scroll the
+     panel, .retro-view the four panels it holds, .retro-intro and
+     .retro-intro-copy the home lede, .retro-stack, .retro-case and
+     .retro-cols the work and contact columns, and .hidden the one utility
+     js/v2-tabs.js toggles.
 
      Every colour below is a --rp token, so each theme only renames the
      tokens (css/theme-xp.css, css/theme-xp-dark.css, css/theme-kde3.css,
@@ -534,26 +540,30 @@
     background: var(--rp-header-bg);
     border-bottom: 2px solid var(--rp-header-line);
   }
-  .retro-page .retro-brand {
-    display: flex; align-items: center; gap: 14px; min-width: 0;
+  .retro-page .retro-id {
+    display: flex; align-items: center; gap: 14px;
+    flex: 1 1 auto; min-width: 0;
   }
-  .retro-page .retro-avatar {
+  /* the monogram square: the initialled tile a 2003 site put where a logo
+     would go. Text, not an image, so it stays crisp on every theme. */
+  .retro-page .retro-mono {
     flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
     width: 46px; height: 46px; overflow: hidden;
     border: 1px solid var(--rp-box-line); border-radius: var(--rp-radius);
     background: var(--rp-field-bg); color: var(--rp-accent);
     font-family: var(--rp-font); font-size: 15px; font-weight: 700; line-height: 1;
   }
-  .retro-page .retro-avatar img {
-    display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit;
-  }
+  .retro-page .retro-id-text { min-width: 0; }
   .retro-page .retro-header h1 { font-size: 17px; line-height: 1.2; }
   .retro-page .retro-header .retro-sub {
     margin: 3px 0 0; max-width: none;
     font-size: 12px; line-height: 1.4; color: var(--rp-dim);
   }
-  .retro-page .retro-actions {
+  /* the two actions sit on the right of the identity, and stay right aligned
+     when the header folds them under it on a narrow window */
+  .retro-page .retro-header-actions {
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin-left: auto;
   }
 
   /* ---- the four tabs, drawn as browser tabs ---------------------------- */
@@ -609,7 +619,8 @@
   }
   /* the tabs carry their own rhythm: one blank line between two blocks of a
      panel, the way a space-y stack of a 2003 layout did */
-  .retro-page .retro-scroll > [id^="view-"] > * + * { margin-top: 16px; }
+  .retro-page .retro-view { min-width: 0; }
+  .retro-page .retro-view > * + * { margin-top: 16px; }
 
   /* ---- boxes, actions, blocks ----------------------------------------- */
   .retro-page .retro-box {
@@ -643,28 +654,57 @@
     outline: 2px solid var(--rp-accent); outline-offset: 2px;
   }
 
-  /* the three figures of the accueil tab, on one line, not three cards */
+  /* ---- the home lede: portrait, one bold sentence, one paragraph ------- */
+  .retro-page .retro-intro {
+    display: flex; align-items: flex-start; gap: 14px; min-width: 0;
+  }
+  .retro-page .retro-photo {
+    flex: 0 0 auto; display: block;
+    width: 108px; height: 108px; max-width: 100%;
+    object-fit: cover; object-position: center top;
+    border: 1px solid var(--rp-box-line); border-radius: var(--rp-radius);
+    background: var(--rp-field-bg);
+  }
+  .retro-page .retro-intro-copy { flex: 1 1 14rem; min-width: 0; }
+  .retro-page .retro-lede {
+    margin: 0 0 6px; max-width: none;
+    font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--rp-head);
+  }
+  .retro-page .retro-intro-copy p { font-size: 12.5px; line-height: 1.55; }
+
+  /* the three figures of the accueil tab, on one line, not three cards. The
+     break between the figure and its caption is the <br> index.html writes,
+     so both halves stay inline-block and the caption never runs after the
+     figure on a narrow column. */
   .retro-page .retro-facts {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    list-style: none;
   }
   .retro-page .retro-fact { min-width: 0; }
   .retro-page .retro-fact strong,
   .retro-page .retro-fact b {
-    display: block; font-size: 12.5px; line-height: 1.35; color: var(--rp-accent);
+    display: inline-block; max-width: 100%;
+    font-size: 12.5px; line-height: 1.35; color: var(--rp-accent);
   }
-  .retro-page .retro-fact span,
-  .retro-page .retro-fact .retro-fact-sub {
-    display: block; margin-top: 1px;
+  .retro-page .retro-fact span {
+    display: inline-block; max-width: 100%;
     font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
   }
-  /* rows: two columns of boxes (certifications, recruit or project) */
-  .retro-page .retro-grid-2 {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-  }
 
-  /* ---- tables: the missions of the accueil tab, the career of the sheet */
-  .retro-page table {
-    width: 100%; border-collapse: collapse; margin: 0 0 10px; font-size: 12.5px;
+  /* ---- tables: the missions of the accueil tab, the career of the sheet.
+     The label of a row is a <th scope="row">, so it is reset to the sheet's
+     reading weight and colour instead of the small caps of a column head,
+     and it holds the left column the way the 2003 sheet did. */
+  .retro-page .retro-table {
+    width: 100%; border-collapse: collapse; margin: 0 0 10px;
+    font-size: 12.5px;
+  }
+  .retro-page .retro-table th[scope="row"] {
+    width: 13.5rem; padding: 7px 10px 7px 0;
+    border-bottom: 1px solid var(--rp-line);
+    font-family: var(--rp-font); font-size: 12.5px; font-weight: 700;
+    letter-spacing: 0; text-transform: none; text-align: left;
+    vertical-align: top; color: var(--rp-head);
   }
   .retro-page th {
     padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rp-box-line);
@@ -677,39 +717,46 @@
     vertical-align: top; font-size: 12.5px; line-height: 1.5; color: var(--rp-ink);
   }
   .retro-page tr:last-child td { border-bottom: 0; }
-  .retro-page table.retro-missions td:first-child {
-    width: 13.5rem; font-weight: 700; color: var(--rp-head);
-  }
+  .retro-page tr:last-child th[scope="row"] { border-bottom: 0; }
 
   /* ---- case studies and certifications --------------------------------- */
+  .retro-page .retro-stack {
+    display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  }
+  .retro-page .retro-stack > .retro-section-title { margin-bottom: 0; }
+  .retro-page .retro-case { min-width: 0; }
+  .retro-page .retro-case p { font-size: 12.5px; line-height: 1.5; }
   .retro-page .retro-case-head {
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
     gap: 4px 12px; margin: 0 0 5px;
   }
-  .retro-page .retro-case-head strong { font-size: 12.5px; }
-  .retro-page .retro-case-when {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px; line-height: 1.45; color: var(--rp-dim);
-  }
+  .retro-page .retro-case-head h3 { margin: 0; }
+  .retro-page .retro-case-actions { margin: 8px 0 0; }
   .retro-page .retro-cert-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    list-style: none;
   }
   .retro-page .retro-cert {
     display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 9px;
   }
-  .retro-page .retro-cert-badge {
-    flex: 0 0 auto; width: 44px;
-    font-size: 11px; font-weight: 700; line-height: 1.3;
+  /* The two issuer marks ship at 512x307 and 384x384; the box below is the
+     size they are drawn at, and index.html carries the same 44x26 on the
+     <img> so the panel never widens while the bitmap decodes. object-fit
+     keeps both ratios inside it. */
+  .retro-page .retro-cert-logo {
+    flex: 0 0 auto; display: block;
+    width: 44px; height: 26px; max-width: 100%;
+    object-fit: contain; object-position: left center;
   }
-  .retro-page .retro-cert-badge-aws { color: var(--rp-badge-aws); }
-  .retro-page .retro-cert-badge-azure { color: var(--rp-badge-azure); }
-  .retro-page .retro-cert-body { min-width: 0; }
-  .retro-page .retro-cert-name {
-    font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--rp-ink);
-  }
+  .retro-page .retro-cert > div { min-width: 0; }
   .retro-page .retro-cert-date {
+    display: block;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px; line-height: 1.35; color: var(--rp-dim);
+  }
+  /* the one-line career and education sentence, kept at the sheet's small size */
+  .retro-page .retro-career {
+    max-width: none; font-size: 12.5px; line-height: 1.5; color: var(--rp-ink);
   }
 
   /* ---- the fit check: three blocks, a green, an amber and a red edge ---
@@ -717,77 +764,32 @@
      blocks and the fit blocks of the profile cannot disagree. The border is
      a state, 3:1 is what it has to clear; the label inside is text and takes
      the same token, over 5:1 in every theme. */
-  .retro-page .retro-fit-strong,
-  .retro-page .retro-fit-open,
-  .retro-page .retro-fit-out,
-  .retro-page .retro-fit-green,
-  .retro-page .retro-fit-amber,
-  .retro-page .retro-fit-red {
+  .retro-page .retro-fit {
     padding: 10px 12px; border-left-width: 4px; border-left-style: solid;
+    min-width: 0;
   }
-  .retro-page .retro-fit-strong,
-  .retro-page .retro-fit-green { border-left-color: var(--fit-green); }
-  .retro-page .retro-fit-open,
-  .retro-page .retro-fit-amber { border-left-color: var(--fit-amber); }
-  .retro-page .retro-fit-out,
-  .retro-page .retro-fit-red { border-left-color: var(--fit-red); }
-  .retro-page .retro-fit-strong strong,
-  .retro-page .retro-fit-green strong { color: var(--fit-green); }
-  .retro-page .retro-fit-open strong,
-  .retro-page .retro-fit-amber strong { color: var(--fit-amber); }
-  .retro-page .retro-fit-out strong,
-  .retro-page .retro-fit-red strong { color: var(--fit-red); }
+  .retro-page .retro-fit-head {
+    margin: 0 0 3px; max-width: none;
+    font-size: 12px; font-weight: 700; line-height: 1.35;
+  }
+  .retro-page .retro-fit p { font-size: 12.5px; line-height: 1.5; }
+  .retro-page .retro-fit-strong { border-left-color: var(--fit-green); }
+  .retro-page .retro-fit-open { border-left-color: var(--fit-amber); }
+  .retro-page .retro-fit-out { border-left-color: var(--fit-red); }
+  .retro-page .retro-fit-strong .retro-fit-head { color: var(--fit-green); }
+  .retro-page .retro-fit-open .retro-fit-head { color: var(--fit-amber); }
+  .retro-page .retro-fit-out .retro-fit-head { color: var(--fit-red); }
 
   /* ---- the finder and the tags of the competences tab ------------------
      js/skills-filter.js keeps its hooks (.skills-finder, .skills-q,
-     .skills-list, .skill-cat, .stag, .skills-out); the rows below are the
-     retro reading of the same list, for markup that uses them. */
-  .retro-page .retro-skill-row {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
-    padding: 7px 0; border-bottom: 1px dotted var(--rp-box-line);
-  }
-  .retro-page .retro-skill-row:last-child { border-bottom: 0; }
-  .retro-page .retro-skill-cat {
-    flex: 0 0 11rem; min-width: 0;
-    font-size: 12px; font-weight: 700; color: var(--rp-head);
-  }
-  .retro-page .retro-skill-tags {
-    display: flex; flex-wrap: wrap; gap: 5px; flex: 1 1 12rem; min-width: 0;
-  }
-  .retro-page .retro-pill {
-    appearance: none; -webkit-appearance: none;
-    padding: 2px 8px; border: 1px solid var(--rp-box-line); border-radius: 2px;
-    background: var(--rp-field-bg); color: var(--rp-ink);
-    font-family: var(--rp-font); font-size: 11.5px; font-weight: 400; line-height: 1.4;
-    cursor: pointer;
-  }
-  .retro-page .retro-pill:hover {
-    background: var(--rp-tab-hover-bg); border-color: var(--rp-accent); color: var(--rp-head);
-  }
-  .retro-page .retro-pill-hit,
-  .retro-page .retro-pill.is-hit {
-    background: var(--rp-hit-bg); border-color: var(--rp-accent);
-    color: var(--rp-head); font-weight: 700;
-  }
-  .retro-page .retro-pill:focus-visible {
-    outline: 2px solid var(--rp-accent); outline-offset: 1px;
-  }
-  .retro-page .retro-input {
-    width: 100%; min-width: 0; padding: 6px 8px;
-    border: 1px solid var(--rp-box-line); border-radius: var(--rp-radius);
-    background: var(--rp-field-bg); color: var(--rp-ink);
-    font-family: var(--rp-font); font-size: 12.5px; line-height: 1.4;
-  }
-  .retro-page .retro-input::placeholder { color: var(--rp-dim); opacity: 1; }
-  .retro-page .retro-input:focus-visible {
-    outline: 2px solid var(--rp-accent); outline-offset: 1px; border-color: var(--rp-accent);
-  }
+     .skills-list, .skill-cat, .skill-tags, .stag, .skills-out, .skills-hint,
+     .skills-tip); these rules are the retro reading of the same list, so the
+     finder matches the sheet and the states the script toggles keep their
+     measured pairs. */
   .retro-page .retro-note {
     margin: 6px 0 0; min-height: 18px;
     font-size: 11.5px; line-height: 1.45; color: var(--rp-dim);
   }
-  /* the two hooks of js/skills-filter.js, brought to the retro rhythm: the
-     colours stay token driven, so every theme keeps its measured pairs */
   .retro-page .skills-finder {
     border-radius: var(--rp-radius); border-color: var(--rp-box-line);
     background: var(--rp-box-bg);
@@ -796,22 +798,82 @@
   .retro-page .skills-q,
   .retro-page .skills-list,
   .retro-page .skill-cat,
+  .retro-page .skills-hint,
+  .retro-page .skills-out,
   .retro-page .stag { font-family: var(--rp-font); }
+  .retro-page .skills-finder-lbl {
+    font-size: 12px; font-weight: 700; color: var(--rp-head);
+  }
   .retro-page .skills-q {
     border-radius: 2px; border-color: var(--rp-box-line);
     background: var(--rp-field-bg); color: var(--rp-ink);
+    font-size: 12.5px;
+  }
+  .retro-page .skills-q::placeholder { color: var(--rp-dim); opacity: 1; }
+  .retro-page .skills-hint,
+  .retro-page .skills-out { font-size: 11.5px; line-height: 1.45; color: var(--rp-dim); }
+  .retro-page .skills-out { color: var(--rp-ink); }
+  .retro-page ul.skills-list > li {
+    padding: 7px 0; border-bottom: 1px dotted var(--rp-box-line);
+  }
+  .retro-page ul.skills-list > li:last-child { border-bottom: 0; }
+  .retro-page .skill-cat {
+    flex: 0 0 11rem; min-width: 0;
+    font-size: 12px; font-weight: 700; color: var(--rp-head);
+  }
+  .retro-page .skill-tags { flex: 1 1 12rem; min-width: 0; gap: 5px; }
+  .retro-page .stag {
+    border-radius: 2px; border-color: var(--rp-box-line);
+    background: var(--rp-field-bg); color: var(--rp-ink);
+    font-size: 11.5px; line-height: 1.4;
+  }
+  .retro-page .stag:focus-visible,
+  .retro-page .skills-q:focus-visible {
+    outline: 2px solid var(--rp-accent); outline-offset: 1px;
+  }
+  /* the hit is the highlighter the theme measured for it (css/theme-*.css
+     renames --rp-hit-bg), so the filter never invents a colour here */
+  .retro-page ul.skills-list .stag.is-hit {
+    background: var(--rp-hit-bg); border-color: var(--rp-accent);
+    color: var(--rp-head); font-weight: 700;
   }
 
   /* the three quiet links that close the accueil tab */
-  .retro-page .retro-quicklinks {
+  .retro-page .retro-quick {
     display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+    margin: 0; max-width: none;
   }
-  .retro-page .retro-quicklinks > * {
-    font-size: 12.5px; font-weight: 600; color: var(--rp-accent);
+  .retro-page .retro-link {
+    appearance: none; -webkit-appearance: none;
+    margin: 0; padding: 0; border: 0; background: none;
+    font-family: var(--rp-font); font-size: 12.5px; font-weight: 600; line-height: 1.4;
+    color: var(--rp-accent); text-align: left; text-decoration: underline;
+    cursor: pointer;
   }
-  .retro-page .retro-quicklinks .retro-sep {
+  .retro-page .retro-link:hover { color: var(--rp-head); }
+  .retro-page .retro-link:focus-visible {
+    outline: 2px solid var(--rp-accent); outline-offset: 2px;
+  }
+  .retro-page .retro-quick .retro-sep {
     color: var(--rp-line); font-weight: 400;
   }
+
+  /* ---- the contact tab: two columns, the availability note, the links -- */
+  .retro-page .retro-cols {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  }
+  .retro-page .retro-col { min-width: 0; }
+  .retro-page .retro-col p { font-size: 12.5px; line-height: 1.5; }
+  .retro-page .retro-avail { min-width: 0; }
+  .retro-page .retro-avail p { font-size: 12.5px; line-height: 1.5; }
+  .retro-page .retro-contact { min-width: 0; }
+  .retro-page .retro-contact p { font-size: 12.5px; line-height: 1.5; }
+  .retro-page .retro-links {
+    display: flex; flex-wrap: wrap; gap: 4px 14px;
+    margin: 6px 0 0; padding: 0; list-style: none;
+  }
+  .retro-page .retro-links li { margin: 0; font-size: 12.5px; }
+  .retro-page .retro-contact-actions { margin: 8px 0 0; }
 
   /* ---- print: the four tabs, unfolded, on paper ------------------------
      A printed profile is a document, not an application: every panel opens,
@@ -829,18 +891,18 @@
     }
     .retro-page [id^="view-"] { display: block !important; }
     .retro-page .retro-nav,
-    .retro-page .retro-actions,
+    .retro-page .retro-header-actions,
     .retro-page .retro-btn-primary,
     .retro-page .retro-btn-secondary,
-    .retro-page .retro-quicklinks { display: none; }
-    .retro-page .retro-scroll > [id^="view-"] + [id^="view-"] {
+    .retro-page .retro-link,
+    .retro-page .retro-quick { display: none; }
+    .retro-page .retro-view + .retro-view {
       margin-top: 18px; padding-top: 14px; border-top: 1px dashed #999999;
     }
     .retro-page .retro-box,
     .retro-page .retro-facts,
     .retro-page .retro-cert,
-    .retro-page .retro-fit-strong,
-    .retro-page .retro-fit-open,
-    .retro-page .retro-fit-out,
-    .retro-page .retro-skill-row { break-inside: avoid; }
+    .retro-page .retro-case,
+    .retro-page .retro-fit,
+    .retro-page ul.skills-list > li { break-inside: avoid; }
   }

@@ -4,36 +4,35 @@
    runner reports the same sequence as before. */
 window.__TESTS.push(
     ['chrome_and_removals', async () => {
-      /* No stored preference: XP is the opening theme, the four menu options
-         are still offered, and the wallpaper is the local file, served. */
+      /* No stored preference: Christmas is the opening theme since
+         AT-XMAS-DEFAULT-1, the four menu options are still offered, the
+         Christmas row is the checked one, and the wallpaper of that theme is
+         the pure CSS night sky, so a first visit requests no image for the
+         desktop at all. */
       await reloadWithoutTheme();
       const noPrefTheme = w().document.documentElement.dataset.theme;
       const noPrefScheme = (q('meta[name="color-scheme"]') || {}).content;
       const noPrefOptions = qa('#xp-submenu [data-theme-value]').map(b => b.dataset.themeValue);
-      const noPrefChecked = qa('#xp-submenu [data-theme-value="xp"]')[0];
+      const noPrefChecked = qa('#xp-submenu [data-theme-value="xmas"]')[0];
       const noPrefCheckedOk = !!noPrefChecked && noPrefChecked.getAttribute('aria-checked') === 'true' &&
                               qa('#xp-submenu [data-theme-value]')
-                                .filter(b => b.dataset.themeValue !== 'xp')
+                                .filter(b => b.dataset.themeValue !== 'xmas')
                                 .every(b => b.getAttribute('aria-checked') === 'false');
+      /* The opening wallpaper: four star tiles of 240 px and three glows over
+         one linear gradient, all of them gradients, fixed like the picture of
+         the other themes, and no url() anywhere in the stack. */
       const bodyCs = w().getComputedStyle(d().body);
-      const wmRaw = bodyCs.backgroundImage.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
-      let wmUrl = null;
-      try { wmUrl = new URL(wmRaw, w().location.href); } catch (e) { wmUrl = null; }
-      const wmLocal = !!wmUrl && wmUrl.origin === w().location.origin &&
-                      wmUrl.pathname.endsWith('/img/xp/vortec-space.jpg');
-      let wmServed = 0;
-      let wmSize = '';
-      try {
-        const res = await fetch(wmUrl, { cache: 'no-store' });
-        wmServed = res.status;
-        const img = new (w().Image)();
-        img.src = wmUrl.href;
-        for (let i = 0; i < 20 && !img.naturalWidth; i++) await sleep(50);
-        wmSize = img.naturalWidth + 'x' + img.naturalHeight;
-      } catch (e) { wmServed = 0; }
-      const wallpaperOk = wmLocal && wmServed === 200 && wmSize === '800x600' &&
-                           bodyCs.backgroundSize === 'cover' &&
-                           bodyCs.backgroundAttachment === 'fixed' &&
+      const sky = bodyCs.backgroundImage;
+      const skyTiles = bodyCs.backgroundSize.split(',').map(s => s.trim());
+      const wallpaperOk = sky.indexOf('radial-gradient') >= 0 &&
+                           sky.indexOf('rgb(10, 27, 49)') >= 0 &&
+                           sky.indexOf('rgb(18, 40, 64)') >= 0 &&
+                           sky.indexOf('url(') < 0 &&
+                           bodyCs.backgroundColor === 'rgb(5, 13, 26)' &&
+                           skyTiles.length === 8 &&
+                           skyTiles.slice(0, 4).every(s => s === '240px 240px') &&
+                           skyTiles.slice(4).every(s => s === 'cover') &&
+                           bodyCs.backgroundAttachment.indexOf('fixed') === 0 &&
                            bodyCs.backgroundPosition.indexOf('50% 50%') === 0;
       /* A stored choice is honoured, so the fallback never overwrites it; the
          XP dark theme also asks the browser chrome for a dark scheme. */
@@ -41,20 +40,20 @@ window.__TESTS.push(
       const xpDarkKept = w().document.documentElement.dataset.theme === 'xp-dark' &&
                      (q('meta[name="color-scheme"]') || {}).content === 'dark';
       /* A stored value the menu never offers is not a choice: it falls back to
-         XP, light colour scheme, wallpaper present. */
+         the opening theme, Christmas, light colour scheme, night sky present. */
       await setTheme('bogus');
       const bogusTheme = w().document.documentElement.getAttribute('data-theme');
       const bogusScheme = (q('meta[name="color-scheme"]') || {}).content;
       const bogusBg = w().getComputedStyle(d().body).backgroundImage;
-      const bogusOk = bogusTheme === 'xp' && bogusScheme === 'light' &&
-                      bogusBg.indexOf('img/xp/vortec-space.jpg') >= 0;
+      const bogusOk = bogusTheme === 'xmas' && bogusScheme === 'light' &&
+                      bogusBg.indexOf('radial-gradient') >= 0;
       /* "default" was a menu entry before the theme menu was cut down to three:
-         a browser that still stores it now falls back to XP like any other
-         value the menu does not offer. */
+         a browser that still stores it now falls back to Christmas like any
+         other value the menu does not offer. */
       await setTheme('default');
       const defAttr = w().document.documentElement.getAttribute('data-theme');
       const defScheme = (q('meta[name="color-scheme"]') || {}).content;
-      const defaultStoredOk = defAttr === 'xp' && defScheme === 'light';
+      const defaultStoredOk = defAttr === 'xmas' && defScheme === 'light';
       /* Mandriva KDE 3.5 (data-theme="kde3"): the Plastik title bar is CSS
          only, and a live probe reads it back so an empty rule is caught. The
          two colours are the stops measured on the Mandriva Linux KDE 3.5.0
@@ -355,10 +354,45 @@ window.__TESTS.push(
         const xurl = new URL('css/theme-xmas.css', w().location.href);
         xmasServed = (await fetch(xurl, { cache: 'no-store' })).status;
       } catch (e) { xmasServed = 0; }
+      /* AT-XMAS-DEFAULT-1: the opening theme hands the weather to the taskbar.
+         The Start button carries a stepped snow cap and the bar a thin drift,
+         both drawn by a pseudo element in hard stopped gradients: absolutely
+         placed, out of the hit test so the button keeps every click, one white
+         and one pale ice row, no image in the stack, and no animation at all
+         when the reader asked for less motion. The box of the cap is read back
+         so an empty rule cannot pass. */
+      const snowOf = () => ({
+        cap: w().getComputedStyle(q('#tb-start'), '::before'),
+        drift: w().getComputedStyle(q('#tb'), '::after')
+      });
+      const snowHard = s => s.content !== 'none' && s.position === 'absolute' &&
+                            s.pointerEvents === 'none' &&
+                            s.backgroundImage.indexOf('linear-gradient') >= 0 &&
+                            s.backgroundImage.indexOf('url(') < 0;
+      const snow = snowOf();
+      const snowXmasOk = snowHard(snow.cap) && snowHard(snow.drift) &&
+                         snow.cap.top === '-2px' && snow.cap.height === '7px' &&
+                         parseFloat(snow.cap.width) > 20 && Number(snow.cap.zIndex) > 0 &&
+                         snow.cap.backgroundImage.indexOf('rgb(255, 255, 255)') >= 0 &&
+                         snow.cap.backgroundImage.indexOf('rgb(223, 234, 246)') >= 0 &&
+                         snow.drift.backgroundImage.indexOf('to right') >= 0 &&
+                         (xmasReduced ? snow.cap.animationName === 'none' &&
+                                        snow.drift.animationName === 'none' : true);
+      /* Computed style objects are live, and the loop below leaves the page on
+         XP, so the box of the cap is copied while Christmas is still on. */
+      const snowCapBox = [snow.cap.top, snow.cap.height, snow.cap.width,
+                          snow.cap.zIndex, snow.cap.pointerEvents, snow.cap.animationName];
       const xmasOk = xmasAttr === 'xmas' && xmasScheme === 'light' && xmasStyled &&
                      xmasInk === 'rgb(28, 42, 32)' && xmasPaper === 'rgb(255, 253, 246)' &&
                      xmasDesk === 'rgba(0, 0, 0, 0)' && xmasSnowOk && xmasLabel &&
-                     xmasServed === 200;
+                     xmasServed === 200 && snowXmasOk;
+      /* The three other themes keep a bare taskbar: no cap, no drift. */
+      const snowOther = [];
+      for (const theme of ['xp', 'xp-dark', 'kde3']) {
+        await setTheme(theme);
+        const other = snowOf();
+        snowOther.push(theme + ':' + (other.cap.content === 'none' && other.drift.content === 'none'));
+      }
       await setTheme('xp');
       const missingXp = xpBits.filter(s => hidden(q(s)));
       const dotsXp = qa('.bar .dot').filter(visible).length;
@@ -841,10 +875,11 @@ window.__TESTS.push(
       const deskOk = deskXpOk && deskThemes.every(x => x.endsWith(':true')) &&
                      deskOpened && deskClosed && deskFrame.endsWith('stats.html') && dragOk && trashOk && tipOk;
       const watermark = await watermarkChecks();
-      const ok = noPrefTheme === 'xp' && noPrefScheme === 'light' && noPrefOptions.length === 4 &&
+      const ok = noPrefTheme === 'xmas' && noPrefScheme === 'light' && noPrefOptions.length === 4 &&
                  noPrefOptions.join(',') === 'xp,xp-dark,kde3,xmas' && noPrefCheckedOk &&
                  wallpaperOk && xpDarkKept && bogusOk && defaultStoredOk && kdeStyled &&
-                 mandrivaLabel && mandrivaOk && kdePagesOk && xmasOk &&
+                 mandrivaLabel && mandrivaOk && kdePagesOk && xmasOk && snowXmasOk &&
+                 snowOther.every(x => x.endsWith(':true')) &&
                  !shownKde.length && dotsKde === 3 && h1OrnamentGone &&
                  !missingXp.length && dotsXp === 0 && title.indexOf('Microsoft Internet Explorer') >= 0 &&
                  controlsOk && toolbarOneRow && quickGone0.ok && quickGoneXp.ok && quickGoneMobile.ok && minBtnsOk &&
@@ -854,13 +889,14 @@ window.__TESTS.push(
                  watermark.ok;
       return { ok, detail: 'firstVisit=' + noPrefTheme + '/' + noPrefScheme + ', options=' +
                           noPrefOptions.join(',') + '/' + noPrefCheckedOk + ', wallpaper=' + wallpaperOk +
-                          ' (' + wmSize + '/' + wmServed + '/' + wmLocal + ')' + ', xpDarkKept=' + xpDarkKept +
+                          ' (sky tiles ' + skyTiles.join(' ') + ')' + ', xpDarkKept=' + xpDarkKept +
                           ', bogus=' + bogusTheme + '/' + bogusScheme + '/' + bogusOk +
                           ', defaultStored=' + defaultStoredOk + ' (' + defAttr + '/' + defScheme + ')' +
                           ', kdeStyled=' + kdeStyled + ', xmas=' + xmasOk +
                           ' (' + [xmasAttr, xmasScheme, xmasStyled, xmasInk,
                            xmasPaper, xmasDesk, xmasSnowOk, xmasLabel, xmasServed].join('/') +
-                          ')' + ', mandriva=' + mandrivaLabel + '/' + mandrivaOk +
+                          ')' + ', snow=' + snowXmasOk + '/' + snowOther.join(',') +
+                          ' (cap ' + snowCapBox.join(' ') + ')' + ', mandriva=' + mandrivaLabel + '/' + mandrivaOk +
                           ' (' + mandrivaSize + '/' + mandrivaServed + '/' + mandrivaBg + ', pages=' +
                           kdePages.join('|') + ')' +
                           ', kdeShown=' + shownKde.join(',') +

@@ -598,7 +598,7 @@
      expects. */
   const watermarkChecks = async () => {
     const root0 = d().documentElement;
-    const theme0 = root0.getAttribute('data-theme') || 'xp';
+    const theme0 = root0.getAttribute('data-theme') || 'xmas';
     const lang0 = root0.lang === 'fr' ? 'fr' : 'en';
     const probe = () => {
       const el = q('#desk-version');
@@ -894,8 +894,8 @@
     });
   }
 
-  /* First visit: nothing stored, so the XP theme has to be the one the page
-     picks on its own. */
+  /* First visit: nothing stored, so Christmas is the theme the page picks on
+     its own (AT-XMAS-DEFAULT-1). */
   async function reloadWithoutTheme() {
     await new Promise(resolve => {
       frame.onload = () => { watch(w()); setTimeout(resolve, 160); };

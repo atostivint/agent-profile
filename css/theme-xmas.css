@@ -395,3 +395,57 @@
   html[data-theme="xmas"] .retro-page ul.skills-list .stag.is-hit {
     box-shadow: inset 0 0 0 1px #c8a13a;
   }
+  /* ---- AT-XMAS-DEFAULT-1: snow on the Start button and the taskbar -----
+     Christmas is the opening theme now, so the first bar a visitor meets
+     wears the weather: a stepped snow cap on the top edge of the Start
+     button, and a thin drift along the top edge of the bar itself. Both are
+     pure CSS pixel art. Every edge of the silhouette falls on a hard stop, on
+     1 px and 2 px rows and on tiles of 12, 14, 22 and 26 px, so the mass
+     steps instead of blending: no image, no blur and no border radius is
+     involved, and the snow is one white through every band, with a single row
+     of pale ice (#dfeaf6) drawn under it to separate the cap from the red
+     face of the button. The cap is a pseudo element of the button, painted
+     over its face (z-index 2, over the flag and the label), and it runs from
+     2 px above the button, in the gap the bar leaves around it, down to 5 px,
+     so it never reaches the flag or the label. The drift stops at 2 px, the
+     first row of the bar below its red rule, and stays under the button. Both
+     are out of the hit test (pointer-events none), so the button keeps every
+     click over its whole 26 px, and neither adds a pixel of scroll: the cap
+     stays inside the bar's 30 px box. Under 600 px the bar and the button are
+     display:none, which leaves the phone layout untouched. The snow is still:
+     there is no animation to disable, and the reduce block says so for the
+     readers who asked for less motion. */
+  html[data-theme="xmas"] .tb-start { position: relative; z-index: 1; }
+  html[data-theme="xmas"] .tb-start::before {
+    content: ""; position: absolute; z-index: 2;
+    top: -2px; right: 0; left: 0; height: 7px;
+    pointer-events: none;
+    background-image:
+      linear-gradient(#ffffff, #ffffff),
+      linear-gradient(#dfeaf6, #dfeaf6),
+      linear-gradient(to right, #ffffff 0 7px, transparent 7px),
+      linear-gradient(to right, #ffffff 0 9px, transparent 9px);
+    background-repeat: no-repeat, no-repeat, repeat-x, repeat-x;
+    background-size: 100% 3px, 100% 1px, 12px 2px, 26px 1px;
+    background-position: 0 0, 0 3px, 0 4px, 5px 6px;
+  }
+  html[data-theme="xmas"] .tb-bar::after {
+    content: ""; position: absolute; z-index: 0;
+    top: 0; right: 0; left: 0; height: 2px;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, #ffffff 0 6px, transparent 6px),
+      linear-gradient(to right, #ffffff 0 3px, transparent 3px);
+    background-repeat: repeat-x, repeat-x;
+    background-size: 14px 1px, 22px 1px;
+    background-position: 0 0, 7px 1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="xmas"] .tb-start::before,
+    html[data-theme="xmas"] .tb-bar::after { animation: none; transition: none; }
+  }
+  /* The bar does not print, and neither does its snow. */
+  @media print {
+    html[data-theme="xmas"] .tb-start::before,
+    html[data-theme="xmas"] .tb-bar::after { content: none; }
+  }

@@ -236,6 +236,41 @@
                     pu.pathname.endsWith('/img/profile.jpg') &&
                     heroPhoto.naturalWidth === 256 && heroPhoto.naturalHeight === 256;
     }
+    /* AT-HEADER-ROW-1: the header of the sheet is a single row on desktop.
+       The portrait, the identity text and the two actions used to leave the
+       actions on a second line at 1370px, which made the header two rows tall
+       for an 88px photo and opened a dead band under it. Above 600px the row
+       is asserted from the geometry, not from the declaration: the actions
+       overlap the vertical band of the portrait, both flex containers are
+       nowrap, and the two buttons keep their label on one line. Under 600px
+       the header may fold (css/mobile.css), so only the absence of a sideways
+       overflow of the header itself is asserted there. */
+    const hdrHead = layer ? layer.querySelector('.retro-page > .retro-header') : null;
+    const hdrActions = hdrHead ? hdrHead.querySelector('.retro-header-actions') : null;
+    const hdrPhoto = hdrHead ? hdrHead.querySelector('.retro-photo') : null;
+    const hdrBtn = hdrActions ? hdrActions.querySelector('.retro-btn-primary') : null;
+    let headerRowOk = false;
+    let headerRowDetail = 'no header';
+    if (hdrHead && hdrActions && hdrPhoto && hdrBtn && visible(hdrHead)) {
+      const hcs = w().getComputedStyle(hdrHead);
+      const acs = w().getComputedStyle(hdrActions);
+      const bcs = w().getComputedStyle(hdrBtn);
+      const noOverflowX = hdrHead.scrollWidth <= hdrHead.clientWidth + 1;
+      const actionsNowrap = acs.flexWrap === 'nowrap' && bcs.whiteSpace === 'nowrap';
+      const headRect = hdrHead.getBoundingClientRect();
+      if (headRect.width >= 600) {
+        const pRect = hdrPhoto.getBoundingClientRect();
+        const aRect = hdrActions.getBoundingClientRect();
+        const oneRow = hcs.flexWrap === 'nowrap' && hcs.flexDirection === 'row' &&
+                       aRect.top < pRect.bottom && aRect.bottom > pRect.top;
+        headerRowOk = oneRow && actionsNowrap && noOverflowX;
+        headerRowDetail = 'wide ' + hcs.flexWrap + '/' + Math.round(aRect.top - pRect.top) +
+                          '/' + noOverflowX + '/' + actionsNowrap;
+      } else {
+        headerRowOk = noOverflowX;
+        headerRowDetail = 'narrow ' + Math.round(headRect.width) + '/' + noOverflowX;
+      }
+    }
     const stats = qa('a[href="stats.html"]');
     const statsLink = layer && layer.querySelector('footer a[href="stats.html"]');
     /* AT-V2-COHESION-1: the closing line of the sheet used to print both
@@ -332,6 +367,7 @@
     return { ok: ldOk && socialOk && ogImageMetaOk && ogImageServed &&
                  personImageOk && pagePrimaryImageOk && faqOk && semanticOk &&
                  readabilityOk && heroPhotoOk && heroPhotoIntro === 0 && heroPhotoMono === 0 &&
+                 headerRowOk &&
                  profileOk && knowsOk && credentialsOk && alumniOk &&
                  ownsOk && sameAsOk && dateOk && statsOk &&
                  iconOk && iconServed && robotsOk && llmsOk && sitemapOk,
@@ -340,6 +376,7 @@
                      ', jsonImg=' + personImageOk + '/' + pagePrimaryImageOk +
                      ', faq=' + faqItems.length + '/' + faqOk + ', semantic=' + semanticOk +
                      ', read=' + readabilityOk + '/' + heroPhotoOk + '/' + heroPhotoIntro + heroPhotoMono +
+                     ', headerRow=' + headerRowOk + ' (' + headerRowDetail + ')' +
                      ', profile=' + profileOk + ', knows=' + knows.length + '/' + knowsOk +
                      (missing.length ? ' missing:' + missing.join('|') : '') +
                      ', creds=' + credentials.length + '/' + credentialsOk +

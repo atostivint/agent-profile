@@ -593,7 +593,12 @@
     font-size: 13.5px; line-height: 1.35; font-weight: 700;
   }
 
-  /* ---- persistent header: identity on the left, two actions on the right */
+  /* ---- persistent header: identity on the left, two actions on the right
+     The block below is the folding reading, under 600px and in paged media,
+     where the header is allowed to put its actions on a second row. The
+     desktop reading is one row and is stated further down, in the
+     `@media (min-width: 600px)` block that follows the specificity floor
+     (AT-HEADER-ROW-1). */
   .retro-page .retro-header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 10px 16px; padding: 16px 24px 16px;
@@ -1118,6 +1123,35 @@
     gap: 10px 16px; padding: 16px 24px 16px;
     background: var(--rp-header-bg);
     border-bottom: 2px solid var(--rp-header-line);
+  }
+  /* AT-HEADER-ROW-1: from 600px up the sheet header is ONE row. It used to
+     wrap, and the two actions fell to a second line under the identity: the
+     header then measured two rows tall for an 88px portrait, and the sheet
+     carried a dead vertical band under the photo. The row is now intrinsic
+     from the left: the identity block is the flexible column (flex: 1 1 0,
+     min-width: 0) so the label of .retro-sub wraps inside it when the window
+     narrows, and the two actions are a non-wrapping, non-shrinking cluster
+     that never asks for a second line. Every selector here carries the four
+     classes of the floor above, so this block wins the pair by source order,
+     and the mobile sheet (css/mobile.css, <= 600px) still folds the header
+     into a column with its own selector one class heavier. Paged media keeps
+     the row too, and hides the two actions there, so paper never overflows. */
+  @media (min-width: 600px) {
+    .win .body .retro-page .retro-header {
+      display: flex; flex-wrap: nowrap; align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px; padding: 12px 20px;
+    }
+    .win .body .retro-page .retro-id {
+      flex: 1 1 0; min-width: 0; align-items: center;
+    }
+    .win .body .retro-page .retro-id-text { min-width: 0; }
+    .win .body .retro-page .retro-header-actions {
+      flex: 0 0 auto; display: flex; flex-wrap: nowrap; align-items: center;
+      gap: 8px; margin-left: 0;
+    }
+    .win .body .retro-page .retro-btn-primary,
+    .win .body .retro-page .retro-btn-secondary { white-space: nowrap; }
   }
   .win .body .retro-page .retro-nav {
     display: flex; flex-wrap: wrap; align-items: flex-end; gap: 3px;

@@ -183,10 +183,12 @@ window.__TESTS.push(
         const keyRight = await arrow('accueil', 'ArrowRight', 'parcours');
         const keyLeft = await arrow('parcours', 'ArrowLeft', 'accueil');
         /* Accueil: the portrait, the three figure strip that opens the tab, the
-           six missions the page answers for, and the quiet links to the other
-           tabs. AT-V2-COHESION-1 moved the strip above the lede (BLUF) and
-           gave the AI and agent platforms their own mission row, so the table
-           has six rows and the strip still carries 300+, 10+ and 6. */
+           six missions the page answers for, and the three buttons to the other
+           tabs (AT-CTA-BUTTONS-1 turned the bare links into buttons; the
+           shortcut count below reads the data-tab of either shape).
+           AT-V2-COHESION-1 moved the strip above the lede (BLUF) and gave the
+           AI and agent platforms their own mission row, so the table has six
+           rows and the strip still carries 300+, 10+ and 6. */
         click('#tab-accueil');
         await sleep(140);
         const homeView = viewOf('accueil');

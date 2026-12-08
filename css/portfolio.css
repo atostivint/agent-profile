@@ -1263,9 +1263,9 @@
     .win .body .retro-page .retro-table td { padding-top: 4px; padding-bottom: 4px; }
     .win .body .retro-page .retro-fact .retro-kpi { font-size: 20px; }
     .win .body .retro-page .retro-view > * + * { margin-top: 12px; }
-    .win .body .retro-page .retro-view + .retro-view {
-      margin-top: 14px; padding-top: 10px; border-top: 1px dashed #999999;
-    }
+    /* AT-CLEANUP-1: the 14px/10px pair that used to sit here was dead, the
+       18px/14px pair of the same selector below wins by source order inside
+       this block. */
     /* AT-ANCHOR-REVIEW-1 D-N7: the chrome of the window is not content. The
        title bar, the three toolbars of the schemes, the IE6 address bar, the
        information bar and the status bar all print as empty grey strips

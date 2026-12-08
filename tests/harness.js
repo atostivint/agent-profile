@@ -734,7 +734,12 @@
     const openCommands = () => queue().filter(cmd => cmd[0] === 'do' && cmd[1] === 'chat:open').length;
     const opensBefore = openCommands();
     d().querySelector('[data-tool="contact"]').click();
-    await sleep(80);
+    /* AT-CLEANUP-1: a fixed 80ms sleep raced the click handler on a slow CI
+       host and flapped the test. The wait is now on the condition the assertion
+       reads, with a bounded timeout; reopenOk keeps asserting the same thing
+       once the command has landed. */
+    await waitFor(() => root.getAttribute('data-crisp-open') === 'true' &&
+                        openCommands() === opensBefore + 1, 800);
     const reopenOk = root.getAttribute('data-crisp-open') === 'true' &&
                      openCommands() === opensBefore + 1 && injected.length === 1;
     scrub.disconnect();
@@ -816,12 +821,15 @@
     });
   }
 
+  /* AT-CLEANUP-1: the projects window lists 18 entries, so the helper waits
+     for 18 thumbnails, not the 9 of the old grid. The 20 x 150ms budget is
+     unchanged. */
   async function waitImages(lang) {
     const all = [...d().querySelectorAll('#lang-' + lang + ' ul.projects img')];
     all.forEach(x => { x.loading = 'eager'; x.src = x.src; });
     for (let i = 0; i < 20; i++) {
       const n = [...d().querySelectorAll('#lang-' + lang + ' ul.projects img')].filter(x => x.naturalWidth > 0).length;
-      if (n === 9) return n;
+      if (n === 18) return n;
       await sleep(150);
     }
     return [...d().querySelectorAll('#lang-' + lang + ' ul.projects img')].filter(x => x.naturalWidth > 0).length;

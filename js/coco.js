@@ -23,7 +23,7 @@
   const openers = [...document.querySelectorAll('[data-coco-open]')];
   const ALT = {
     en: 'Coco, a white budgie hanging upside down in her cage',
-    fr: 'Coco, une perruche ondulee blanche accrochee la tete en bas dans sa cage'
+    fr: 'Coco, une perruche ondulée blanche, accrochée la tête en bas dans sa cage'
   };
   const lang = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   const setAlt = () => { if (photo) photo.alt = ALT[lang()]; };

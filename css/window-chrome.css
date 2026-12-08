@@ -349,3 +349,57 @@
     .about-row { flex-direction: column; gap: 2px; }
     .about-row dt { flex: 0 0 auto; }
   }
+
+  /* ---- AT-COCO-1: the Coco mini-window ------------------------------- */
+  /* The sixth window of the shared decorator, so it borrows it whole: the
+     .props-bar of the other floating windows is its title bar, .props-title
+     its title, .props-btn its caption button, and the frame below reads the
+     same --wdg- token set. Only the geometry, the stacking order and the
+     client area are declared here, and no rule names a theme to paint the
+     frame. Stacking: a window, so above the desktop furniture (shortcuts at
+     1, a dragged icon at 2) and above the context menu (300); it opens from
+     the Contact tab, so it sits over the Recycle Bin (335) and the About box
+     (336), and under the two Projets windows (340, 350), which cover it
+     instead of the other way round.
+     A fixed centred box, clamped to the viewport, so it adds no horizontal
+     overflow at 390px; the photo is the whole client area, no padding, no
+     toolbar, and it scales with the frame. */
+  .coco-win[hidden] { display: none; }
+  .coco-win {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    z-index: 337;
+    display: flex; flex-direction: column; overflow: hidden;
+    width: min(430px, calc(100vw - 24px));
+    max-height: min(560px, calc(100vh - 24px));
+    border: var(--wdg-frame-w) solid var(--wdg-frame-c);
+    border-left: var(--wdg-frame-x) solid var(--wdg-frame-xc);
+    border-right: var(--wdg-frame-x) solid var(--wdg-frame-xc);
+    border-radius: var(--wdg-radius);
+    box-shadow: var(--wdg-shadow);
+    background: var(--panel);
+  }
+  .coco-win.is-moved { transform: none; }
+  /* The title bar is the decorator bar, so it only adds what the decorator
+     leaves to each window: a move cursor and the touch action
+     js/window-drag.js needs. Close is the red face of the scheme, glyph
+     centred on the face. */
+  .coco-win .props-bar { cursor: move; touch-action: none; }
+  html[data-theme] .coco-win #coco-close {
+    background: var(--wdg-close-bg);
+    border-color: var(--wdg-close-line);
+    color: #ffffff;
+  }
+  html[data-theme] .coco-win #coco-close > span {
+    display: block; line-height: 1; transform: translateY(-1px);
+  }
+  .coco-body {
+    flex: 1 1 auto; min-height: 0; display: flex;
+    background: var(--wdg-client-bg);
+  }
+  /* The photo fills the client area at its own ratio: the 720x702 of
+     img/coco.jpg is declared on the <img> so the box has its height before the
+     bitmap arrives, and object-fit keeps the frame from cropping it. */
+  .coco-photo {
+    display: block; width: 100%; height: auto; max-height: 100%;
+    object-fit: contain; background: var(--wdg-client-bg);
+  }

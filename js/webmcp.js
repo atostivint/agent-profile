@@ -168,12 +168,12 @@
         .filter(entry => entry.body);
       const notes = paragraphs.map(entry => entry.body);
       if (notes.length) out.note = notes[notes.length - 1];
-      /* `rule` is the paragraph that publishes the reading check, with the
-         paragraph carrying the mailto link as the fallback. The Crisp box that
-         closes the section holds a button, not a rule, so it is never picked
-         here; `note` above keeps reading the last paragraph the harness
-         compares. */
-      const rule = paragraphs.filter(entry => entry.body.indexOf('packet-capture') >= 0)[0] ||
+      /* `rule` is the note that tells a human how to write: since AT-COCO-1 it
+         is the Coco paragraph of the Contact box, with the paragraph carrying
+         the mailto link as the fallback. The Crisp box that closes the section
+         holds a button, not a rule, so it is never picked here; `note` above
+         keeps reading the last paragraph the harness compares. */
+      const rule = paragraphs.filter(entry => entry.body.indexOf('Coco') >= 0)[0] ||
         paragraphs.filter(entry => [...entry.el.querySelectorAll('a[href]')]
           .some(link => /^mailto:/i.test(String(link.getAttribute('href') || ''))))[0];
       if (rule) out.rule = rule.body;
@@ -195,7 +195,7 @@
     execute: listProjects
   }, {
     name: 'getContact',
-    description: 'Read only. Returns the published contact links: email, LinkedIn, GitHub, blog and CV PDF, plus two paragraphs of the Contact section read verbatim: `rule`, the one holding the reading check for humans, and `note`, the closing paragraph of the section. Nothing is sent and no form is filled: writing to Alexandre stays a human action.',
+    description: 'Read only. Returns the published contact links: email, LinkedIn, GitHub, blog and CV PDF, plus two paragraphs of the Contact section read verbatim: `rule`, the closing note that tells a human how to write to him (it asks the reader to say hello to Coco), and `note`, the last paragraph of the section. Nothing is sent and no form is filled: writing to Alexandre stays a human action.',
     annotations: { readOnlyHint: true },
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     execute: getContact

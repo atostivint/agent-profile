@@ -434,12 +434,22 @@
          the harness reads the same paragraph and compares: the wording of the
          page is not frozen, the tool following it is. AT-V2-PORTAL-1 folded the
          agent section away, so the rule the page states about contact is now
-         the reading check of the retro contact box, and the harness asserts
-         that token rather than a sentence the refonte removed. */
+         the closing note of the retro contact box, and the harness asserts that
+         note rather than a sentence the refonte removed. */
       const contactNotes = [...contactBlock.querySelectorAll('p')]
         .map(p => String(p.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
       const contactNote = contactNotes.length ? contactNotes[contactNotes.length - 1] : '';
-      const contactRule = /packet-capture/.test(contactBlock.textContent || '');
+      /* AT-COCO-1: the rule the page states about contact is no longer a token
+         but the closing note, which asks the reader to say hello to Coco and
+         opens her photo. The harness reads that note in the box it lives in, and
+         asserts that the token `packet-capture` is nowhere in the contact text
+         a person reads: it belongs to /index.md and AGENTS.md. */
+      const cocoNote = contactBlock.querySelector('.retro-coco-note');
+      const cocoButton = cocoNote ? cocoNote.querySelector('[data-coco-open]') : null;
+      const contactRule = !!cocoNote && !!cocoButton &&
+        /coco/i.test(cocoNote.textContent || '') &&
+        cocoButton.getAttribute('aria-haspopup') === 'dialog' &&
+        !/packet-capture/.test(contactBlock.textContent || '');
       /* The availability wording the tool publishes is the paragraph of the
          availability box, compared with the node it was read from. */
       const availabilityBlock = doc.getElementById('availability').closest('section');

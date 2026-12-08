@@ -436,6 +436,25 @@ donc elle prend la couleur du texte du bouton dans chaque theme.
 - Verification : `projects_cards` de tests/suite-projects.js verifie src, HTTP 200 et
   32x32 pour les icones, et recompte les images header servies.
 
+## img/coco.jpg (photo de Coco, note de fermeture de l'onglet Contact, AT-COCO-1)
+
+- Fichier : `img/coco.jpg`, JPEG 720x702, 70 270 octets.
+- SHA-256 : `5db9832c6f237f97878ca9a7f8f93812a2e38932c75c53b45ffe91ea46638298`
+- Provenance : provided directly by Alexandre Tostivint. Copie locale d'origine :
+  `C:\Users\elekt\.gemini\antigravity\brain\2d3dc150-1320-4d1c-93ff-636627bffed1\.user_uploaded\media_1796685765730_b65ed4f8.jpg`,
+  JPEG 1024x999 de 421 900 octets.
+- Retouche : une seule, pour le Web. L'original est reduit a 720 px de large
+  (facteur 0,703, reechantillonnage Lanczos) puis reencode en JPEG progressif
+  qualite 82 avec `optimize`, ce qui ramene le fichier de 421 900 a 70 270 octets.
+  Aucun recadrage, aucune retouche de couleur, aucun autre traitement.
+- Sujet : Coco, la perruche ondulee de la maison, la tete en bas dans sa cage. La
+  photo est reelle et fournie par Alexandre ; aucun visuel n'est genere.
+- Role : seule image de la mini-fenetre Coco (`#coco-win`) de index.html, ouverte
+  par le bouton `Coco` de la note de fermeture de l'onglet Contact, dans les deux
+  couches `#lang-fr` et `#lang-en`.
+- Verification : HTTP 200 depuis le depot, `naturalWidth > 0` dans
+  `language_switch` de tests/suite-site.js, et SHA-256 ci-dessus compare au blob.
+
 ## Inventaire des icones XP servies par le depot (AT-THEME-ICONS-AUDIT-1)
 
 L'audit des quatre themes a releve, theme par theme, les images reellement peintes

@@ -1023,6 +1023,21 @@
   }
   .retro-page .retro-links li { margin: 0; font-size: 12.5px; }
   .retro-page .retro-contact-actions { margin: 8px 0 0; }
+  /* AT-COCO-1: the closing note of the Contact box and the one control in it.
+     The note is a line of prose, so it keeps the size of the box around it and
+     only takes the small margin that separates it from the e-mail line. Coco
+     is a button, not a link, because it opens a window and not a page: it is
+     painted as a link-level inline control that inherits the prose it sits in,
+     underlined and in the accent, with the focus ring of the sheet instead of
+     the ring of a form control. */
+  .retro-page .retro-coco-note { margin: 6px 0 0; }
+  .retro-page .retro-coco {
+    display: inline; margin: 0; padding: 0; border: 0; background: none;
+    font: inherit; font-weight: 700; color: var(--rp-accent);
+    text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+  }
+  .retro-page .retro-coco:hover { text-decoration-thickness: 2px; }
+  .retro-page .retro-coco:focus-visible { outline: 1px dotted currentColor; outline-offset: 2px; }
 
   /* ---- AT-V2-PORTAL-POLISH-1: the specificity floor --------------------
      Every theme sheet writes the prose of the old long page as

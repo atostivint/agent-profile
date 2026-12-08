@@ -544,15 +544,19 @@ handshake_agent=machine-signal
 <td>TCO modelling, cost optimisation, technical workshops and customer enablement.</td>
 </tr>
 <tr>
-<th scope="row">Kubernetes, GitOps and agent platforms</th>
-<td>k3s, Flux CD and MCP servers on the self-directed platform described in the next tab, and, before it, the Kubernetes and CI/CD work delivered to clients at Cloudreach.</td>
+<th scope="row">Kubernetes, GitOps and cloud platforms</th>
+<td>k3s on my own cluster and EKS or GKE at clients, Flux CD for GitOps, and the CI/CD pipelines around them: the self-directed platform described in the next tab and, before it, the Jenkins platform on GKE delivered at Cloudreach.</td>
 </tr>
 <!-- AT-V2-COHESION-1: the AI half of the same work, split from the platform
      half of the row above so the two are not one vague line. Every item is
      the skill line of the profile: agentic systems (MCP, RAG), AI-assisted
-     development, LLMOps, Azure OpenAI and Bedrock. -->
+     development, LLMOps, Azure OpenAI and Bedrock.
+     AT-FIT-BULLETS-1: the two rows are now disjoint. The MCP servers left the
+     platform row for this one, where the agent harnesses already sit, so the
+     first row is Kubernetes, GitOps and CI/CD only and this row is the model
+     and agent side only. Nothing was added to either cell. -->
 <tr>
-<th scope="row">AI and agent platforms</th>
+<th scope="row">AI architecture and agentic systems</th>
 <td>Model selection and integration, agent harnesses on MCP servers, RAG and memory, AI security and AI governance, and LLMOps with the cost side of running models. This is the agentic systems and AI-assisted development work of the profile, on the self-directed platform and with Azure OpenAI and Bedrock.</td>
 </tr>
 </tbody>
@@ -671,17 +675,38 @@ handshake_agent=machine-signal
 <section class="retro-view hidden" id="view-contact" role="tabpanel" aria-labelledby="tab-contact" data-tab-view="contact" hidden>
 <h2 class="retro-section-title" id="fit-check">Where I fit</h2>
 <div class="retro-stack">
+<!-- AT-FIT-BULLETS-1: the three verdicts are lists now, one item per point of
+     the profile rather than one dense paragraph, and each verdict carries a
+     status icon drawn inline so the state reads before the title does. The
+     icon is an SVG in the markup, coloured by the --fit token of its block, so
+     the four themes paint it without a second asset. -->
 <div class="retro-box retro-fit retro-fit-strong">
-<p class="retro-fit-head">Strong fit</p>
-<p>Cloud, solution, platform or infrastructure architect. AWS-first, multi-cloud second: landing zones, governance, security, FinOps, migration and modernisation. Architect roles with a pre-sales or customer-facing half. Roles where someone has to make Kubernetes, Terraform and CI/CD behave together, and then explain the bill. Architect roles with an AI or agent-platform angle. Team-lead or tech-lead roles that keep a hands-on architecture half. Rennes or Paris, or fully remote in the EU.</p>
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.4 11.6 12.9 4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="retro-fit-label">Strong fit</span></p>
+<ul class="retro-fit-list">
+<li>Cloud architect, solution architect, platform or infrastructure architect.</li>
+<li>AWS-first, multi-cloud second: landing zones, governance, security, FinOps, migration and modernisation.</li>
+<li>Architect roles with a pre-sales or customer-facing half. I ran technical workshops, cost models and solution strategy with sales for years.</li>
+<li>Roles where someone has to make Kubernetes, Terraform and CI/CD behave together, and then explain the bill.</li>
+<li>Architect roles with an AI or agent-platform angle: infrastructure and governance for model-backed systems on AWS, Kubernetes and GitOps.</li>
+<li>Team-lead or tech-lead roles that still keep a hands-on architecture half. I have supported hiring and technical interviews, and I am open to growing into management progressively rather than starting there.</li>
+<li>Rennes or Paris, or fully remote in the EU. Hybrid in Rennes is fine; a move to Paris is possible if the timing works.</li>
+</ul>
 </div>
 <div class="retro-box retro-fit retro-fit-open">
-<p class="retro-fit-head">Weak fit, argue it honestly</p>
-<p>Azure-first roles with no AWS content: Azure is my second cloud. Engineering roles titled architect that are really ticket-driven implementation with no design authority.</p>
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle class="fit-ring" cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path class="fit-bar" d="M8 7.1v4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle class="fit-dot" cx="8" cy="4.8" r="1" fill="currentColor"></circle></svg><span class="retro-fit-label">Weak fit, argue it honestly</span></p>
+<ul class="retro-fit-list">
+<li>Azure-first roles with no AWS content: Azure is my second cloud.</li>
+<li>Engineering roles titled architect that are really ticket-driven implementation with no design authority.</li>
+</ul>
 </div>
 <div class="retro-box retro-fit retro-fit-out">
-<p class="retro-fit-head">Not a fit</p>
-<p>Relocation outside France and outside remote-EU work. People management as the entire job from day one. Roles requiring a language I do not speak: I speak French and English only. Marketing, CDP or MarTech architecture: no production experience.</p>
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4.3 4.3 11.7 11.7M11.7 4.3 4.3 11.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></svg><span class="retro-fit-label">Not a fit</span></p>
+<ul class="retro-fit-list">
+<li>Relocation outside France and outside remote-EU work.</li>
+<li>People management as the entire job from day one.</li>
+<li>Roles requiring a language I do not speak. I speak French and English.</li>
+<li>Marketing, CDP or MarTech architecture: no production experience.</li>
+</ul>
 </div>
 </div>
 <div class="retro-cols">
@@ -794,16 +819,21 @@ handshake_agent=machine-signal
 <td>Modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement client.</td>
 </tr>
 <tr>
-<th scope="row">Kubernetes, GitOps et plateformes d'agents</th>
-<td>k3s, Flux CD et serveurs MCP sur la plateforme personnelle décrite dans l'onglet suivant, et, avant elle, le travail Kubernetes et CI/CD livré à des clients chez Cloudreach.</td>
+<th scope="row">Kubernetes, GitOps et plateformes cloud</th>
+<td>k3s sur mon propre cluster et EKS ou GKE chez des clients, Flux CD pour le GitOps, et les pipelines CI/CD autour : la plateforme personnelle décrite dans l'onglet suivant et, avant elle, la plateforme Jenkins sur GKE livrée chez Cloudreach.</td>
 </tr>
 <!-- AT-V2-COHESION-1 : la moitié IA du même travail, séparée de la moitié
      plateforme de la ligne ci-dessus pour que les deux ne fassent pas une
      seule ligne vague. Chaque élément vient de la ligne de compétences du
      profil : systèmes agentiques (MCP, RAG), développement assisté par IA,
-     LLMOps, Azure OpenAI et Bedrock. -->
+     LLMOps, Azure OpenAI et Bedrock.
+     AT-FIT-BULLETS-1 : les deux lignes sont maintenant disjointes. Les
+     serveurs MCP quittent la ligne plateforme pour celle-ci, où les harnais
+     d'agents se trouvent déjà : la première ligne ne garde que Kubernetes,
+     GitOps et CI/CD, celle-ci que le versant modèles et agents. Aucun
+     contenu n'a été ajouté à l'une ou l'autre cellule. -->
 <tr>
-<th scope="row">Plateformes IA et agents</th>
+<th scope="row">Architecture IA et systèmes agentiques</th>
 <td>Sélection et intégration de modèles, orchestration d'agents (agent harnesses) sur serveurs MCP, RAG et mémoire, sécurité et gouvernance de l'IA, et LLMOps avec le versant coûts de l'exploitation des modèles. C'est le travail sur les systèmes agentiques et le développement assisté par IA du profil, sur la plateforme personnelle et avec Azure OpenAI et Bedrock.</td>
 </tr>
 </tbody>
@@ -923,16 +953,32 @@ handshake_agent=machine-signal
 <h2 class="retro-section-title" id="fit-check-fr">Où je me situe</h2>
 <div class="retro-stack">
 <div class="retro-box retro-fit retro-fit-strong">
-<p class="retro-fit-head">Très bon match</p>
-<p>Architecte cloud, solution, plateforme ou infrastructure. AWS d'abord, multi-cloud ensuite : landing zones, gouvernance, sécurité, FinOps, migration et modernisation. Des postes d'architecte avec une moitié avant-vente ou orientée client. Des postes où quelqu'un doit faire fonctionner Kubernetes, Terraform et la CI/CD ensemble, puis expliquer la facture. Des postes d'architecte avec une dimension IA ou plateforme d'agents. Des postes de team lead ou tech lead qui gardent une moitié d'architecture opérationnelle. Rennes ou Paris, ou télétravail complet dans l'UE.</p>
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.4 11.6 12.9 4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="retro-fit-label">Très bon match</span></p>
+<ul class="retro-fit-list">
+<li>Architecte cloud, solution, plateforme ou infrastructure.</li>
+<li>AWS d'abord, multi-cloud ensuite : landing zones, gouvernance, sécurité, FinOps, migration et modernisation.</li>
+<li>Des postes d'architecte avec une moitié avant-vente ou orientée client. J'ai mené des ateliers techniques, des modèles de coûts et de la stratégie de solution avec les ventes pendant des années.</li>
+<li>Des postes où quelqu'un doit faire fonctionner Kubernetes, Terraform et la CI/CD ensemble, puis expliquer la facture.</li>
+<li>Des postes d'architecte avec une dimension IA ou plateforme d'agents : infrastructure et gouvernance de systèmes adossés à des modèles, sur AWS, Kubernetes et GitOps.</li>
+<li>Des postes de team lead ou tech lead qui gardent une moitié d'architecture opérationnelle. J'ai participé à des recrutements et à des entretiens techniques, et je suis prêt à évoluer vers le management progressivement plutôt que de commencer par là.</li>
+<li>Rennes ou Paris, ou télétravail complet dans l'UE. L'hybride à Rennes me va ; un déménagement à Paris est possible si le calendrier s'y prête.</li>
+</ul>
 </div>
 <div class="retro-box retro-fit retro-fit-open">
-<p class="retro-fit-head">À discuter</p>
-<p>Des postes orientés Azure en priorité, sans contenu AWS : Azure est mon second cloud. Des postes d'ingénieur intitulés architecte qui sont en réalité de l'implémentation guidée par tickets, sans autorité de conception.</p>
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle class="fit-ring" cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path class="fit-bar" d="M8 7.1v4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle class="fit-dot" cx="8" cy="4.8" r="1" fill="currentColor"></circle></svg><span class="retro-fit-label">À discuter</span></p>
+<ul class="retro-fit-list">
+<li>Des postes orientés Azure en priorité, sans contenu AWS : Azure est mon second cloud.</li>
+<li>Des postes d'ingénieur intitulés architecte qui sont en réalité de l'implémentation guidée par tickets, sans autorité de conception.</li>
+</ul>
 </div>
 <div class="retro-box retro-fit retro-fit-out">
-<p class="retro-fit-head">Hors scope</p>
-<p>Une relocalisation hors de France et hors télétravail dans l'UE. Le management de personnes comme unique métier dès le premier jour. Les postes exigeant une langue que je ne parle pas : je parle français et anglais uniquement. L'architecture marketing, CDP ou MarTech : aucune expérience en production.</p>
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4.3 4.3 11.7 11.7M11.7 4.3 4.3 11.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></svg><span class="retro-fit-label">Hors scope</span></p>
+<ul class="retro-fit-list">
+<li>Une relocalisation hors de France et hors télétravail dans l'UE.</li>
+<li>Le management de personnes comme unique métier dès le premier jour.</li>
+<li>Les postes exigeant une langue que je ne parle pas : je parle français et anglais.</li>
+<li>L'architecture marketing, CDP ou MarTech : aucune expérience en production.</li>
+</ul>
 </div>
 </div>
 <div class="retro-cols">

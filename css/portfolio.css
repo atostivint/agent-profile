@@ -917,6 +917,52 @@
   .retro-page .retro-fit-open .retro-fit-head { color: var(--fit-amber); }
   .retro-page .retro-fit-out .retro-fit-head { color: var(--fit-red); }
 
+  /* ---- AT-FIT-BULLETS-1: the verdict icon and the bullets of the fit -----
+     Each verdict carries a status icon drawn inline in index.html, so the
+     state reads before its title: a green check for the strong fit, an amber
+     info for the block that has to be argued, a red cross for the out of
+     scope. The glyph is stroked in currentColor, which the three rules above
+     already set to the --fit token of its block, so one drawing serves the
+     four themes. The verdict is the first line of a list now, one item per
+     point of the profile: the square markers take the same token, the text
+     keeps the size of the block around it (12.5px, like .retro-fit p), and
+     the list hangs off the title at 17px so the bullets line up under the
+     label and not under the icon. */
+  .retro-page .retro-fit-head {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .retro-page .retro-fit-label { min-width: 0; }
+  .retro-page .fit-ico { flex: 0 0 14px; display: block; }
+  .retro-page .retro-fit-list {
+    margin: 0; padding-left: 17px; list-style: square;
+  }
+  .retro-page .retro-fit .retro-fit-list li {
+    font-size: 12.5px; line-height: 1.5; margin: 0 0 3px;
+  }
+  .retro-page .retro-fit .retro-fit-list li:last-child { margin-bottom: 0; }
+  .retro-page .retro-fit-strong .retro-fit-list li::marker { color: var(--fit-green); }
+  .retro-page .retro-fit-open .retro-fit-list li::marker { color: var(--fit-amber); }
+  .retro-page .retro-fit-out .retro-fit-list li::marker { color: var(--fit-red); }
+  /* The per theme rule is the texture of each chrome and never a second
+     colour: XP and XP dark stay flat and crisp, KDE 3 takes the bevelled
+     highlight of a Crystal 16px icon, Christmas warms the glyph in the brass
+     and the holly of its scheme. */
+  html[data-theme="kde3"] .retro-page .fit-ico {
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.45));
+  }
+  html[data-theme="kde3"] .retro-page .fit-ico > path,
+  html[data-theme="kde3"] .retro-page .fit-ico > .fit-ring,
+  html[data-theme="kde3"] .retro-page .fit-ico > .fit-bar { stroke-width: 2.2; }
+  html[data-theme="xp-dark"] .retro-page .fit-ico {
+    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.65));
+  }
+  html[data-theme="xmas"] .retro-page .fit-ico {
+    filter: drop-shadow(0 0 1.6px rgba(200, 161, 58, 0.95));
+  }
+  html[data-theme="xmas"] .retro-page .fit-ico > path,
+  html[data-theme="xmas"] .retro-page .fit-ico > .fit-ring,
+  html[data-theme="xmas"] .retro-page .fit-ico > .fit-bar { stroke-width: 2; }
+
   /* ---- the finder and the tags of the competences tab ------------------
      js/skills-filter.js keeps its hooks (.skills-finder, .skills-q,
      .skills-list, .skill-cat, .skill-tags, .stag, .skills-out, .skills-hint,

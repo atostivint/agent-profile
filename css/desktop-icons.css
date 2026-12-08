@@ -274,7 +274,6 @@
     border: 1px dashed var(--line); border-radius: 3px;
     color: var(--dim); text-align: center;
   }
-  .trash-hint { margin: 8px 4px 0; color: var(--dim); font-size: 11px; }
   /* ---- The single Explorer status bar --------------------------------- */
   .trash-status {
     flex: 0 0 auto; display: flex; align-items: stretch; gap: 3px;
@@ -318,7 +317,7 @@
     font: 11.5px/1.4 Tahoma, Verdana, sans-serif;
   }
   html[data-theme="xp"] .trash-act:hover:not([disabled]) { background: #e8f0fb; color: #00308f; }
-  html[data-theme="xp"] .trash-act[disabled] { color: #8d8a7d; }
+  html[data-theme="xp"] .trash-act[disabled] { color: #6f6c62; }
   html[data-theme="xp"] .trash-details { background: #ffffff; }
   html[data-theme="xp"] .trash-table { font: 11.5px/1.4 Tahoma, Verdana, sans-serif; }
   html[data-theme="xp"] .trash-table thead th {
@@ -331,7 +330,6 @@
   html[data-theme="xp"] .trash-item[aria-selected="true"] { background: #316ac5; color: #ffffff; }
   html[data-theme="xp"] .trash-type, html[data-theme="xp"] .trash-size { color: #465770; }
   html[data-theme="xp"] .trash-empty { border-color: #d4d0c8; color: #8d8a7d; }
-  html[data-theme="xp"] .trash-hint { color: #8d8a7d; }
   /* The one cell of the XP status bar, sunken like the cells of the other two
      windows (css/projects-explorer.css draws the same relief). */
   html[data-theme="xp"] .trash-count {

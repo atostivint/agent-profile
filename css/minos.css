@@ -51,6 +51,16 @@
     .minos.is-petted::after { animation: none; transform: translate(-50%, 0); opacity: 1; }
   }
   @media print {
+    /* AT-CLEANUP-1: the desktop is furniture, not content, so it does not
+       print. `display: none` was the first attempt and it is wrong here: #desk
+       is the first item of the .shell grid, and a display:none item stops
+       taking the narrow first track, which .win then inherits (measured 80px
+       wide, 30317px tall). On the paper that is the difference between the 4
+       pages of the printed profile and 32. An invisible box paints nothing,
+       background included, so the strip keeps its track and the icons stay off
+       the paper: measured with the same Page.printToPDF call, `visibility:
+       hidden` prints the same 4 pages as the profile without the rule. */
+    #desk { visibility: hidden !important; }
     .rail, .bar, .rail-backdrop, .rail-toggle, .rail-drawer-head { display: none; }
     .win { border: 0; box-shadow: none; margin: 0; max-width: none; }
     .win .body { padding: 0; }

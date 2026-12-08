@@ -136,12 +136,14 @@
     }
     .touch-menu[aria-expanded="true"] { color: var(--head); border-color: var(--prompt); }
     .touch-menu:focus-visible { outline: 2px solid var(--prompt); outline-offset: 2px; }
-    /* AT-ANCHOR-REVIEW-1 B-N8: the three quiet links that close the accueil
-       tab are 17.5px high on a phone, so a finger misses them. 24px is the
-       minimum target of WCAG 2.2 AA (2.5.8), centred on the one line of text
-       the link keeps. */
-    .win .body .retro-page .retro-link {
-      display: inline-flex; align-items: center; min-height: 24px;
+    /* AT-CTA-BUTTONS-1: the three controls that close the accueil tab are
+       secondary buttons of the sheet now, and this block only gives them the
+       height a finger asks for. 40px sits between the 32px of the desktop
+       reading and the 44px of WCAG 2.5.5, and the row keeps wrapping on the
+       8px gap of the sheet instead of the 24px line the old links were held
+       to. */
+    .win .body .retro-page .retro-quick .retro-btn-secondary {
+      min-height: 40px;
     }
   }
 
@@ -206,8 +208,7 @@
     html[data-theme] .win .body .retro-page .retro-facts,
     html[data-theme] .win .body .retro-page .retro-cols,
     html[data-theme] .win .body .retro-page .retro-cert-grid { grid-template-columns: minmax(0, 1fr); }
-    html[data-theme] .win .body .retro-page .retro-quick { gap: 4px 10px; }
-    html[data-theme] .win .body .retro-page .retro-quick .retro-sep { display: none; }
+    html[data-theme] .win .body .retro-page .retro-quick { gap: 8px; }
     html[data-theme] .win .body .retro-page .retro-cert { align-items: flex-start; }
     html[data-theme] .win .body .retro-page .retro-cert-logo { width: 40px; height: 24px; }
     /* AT-V2-COHESION-1: the career and education cards keep one column on a

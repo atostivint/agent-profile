@@ -980,24 +980,17 @@
     color: var(--rp-head); font-weight: 700;
   }
 
-  /* the three quiet links that close the accueil tab */
+  /* AT-CTA-BUTTONS-1: the three controls that close the accueil tab are three
+     secondary buttons now, not three bare underlined links. Refactoring UI:
+     an autonomous action is a control, so it gets the shape of a control; the
+     pair of buttons above already gives them min-height 32px, their padding,
+     their hover and their focus ring, so this block only owns the row. The
+     row is a wrap with an 8px gap on both axes (the 8pt grid of the sheet),
+     which is what lets the three labels stack on a phone without a separator
+     rule between them any more. */
   .retro-page .retro-quick {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     margin: 0; max-width: none;
-  }
-  .retro-page .retro-link {
-    appearance: none; -webkit-appearance: none;
-    margin: 0; padding: 0; border: 0; background: none;
-    font-family: var(--rp-font); font-size: 12.5px; font-weight: 600; line-height: 1.4;
-    color: var(--rp-accent); text-align: left; text-decoration: underline;
-    cursor: pointer;
-  }
-  .retro-page .retro-link:hover { color: var(--rp-head); }
-  .retro-page .retro-link:focus-visible {
-    outline: 2px solid var(--rp-accent); outline-offset: 2px;
-  }
-  .retro-page .retro-quick .retro-sep {
-    color: var(--rp-line); font-weight: 400;
   }
 
   /* ---- AT-V2-COHESION-1: the heading the tab label already says ---------
@@ -1352,7 +1345,6 @@
     .win .body .retro-page .retro-header-actions,
     .win .body .retro-page .retro-btn-primary,
     .win .body .retro-page .retro-btn-secondary,
-    .win .body .retro-page .retro-link,
     .win .body .retro-page .retro-quick { display: none; }
     .win .body .retro-page .retro-view + .retro-view {
       margin-top: 18px; padding-top: 14px; border-top: 1px dashed #999999;

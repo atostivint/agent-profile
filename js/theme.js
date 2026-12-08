@@ -10,13 +10,19 @@
      the first click. */
   const Profile = window.Profile || (window.Profile = {});
   /* Every value the Appearance menu offers. A stored value outside this list
-     is not a choice and falls back to XP, so the list is the single source of
-     truth for the attribute, the radio rows and the stored preference. */
+     is not a choice and falls back to the opening theme, so the list is the
+     single source of truth for the attribute, the radio rows and the stored
+     preference. */
   const valid = ['xp', 'xp-dark', 'kde3', 'xmas'];
+  /* AT-XMAS-DEFAULT-1: Christmas is the opening theme. A visitor with no
+     stored preference, or one whose stored value the menu no longer offers,
+     gets the theme the head script already painted, so the fallback of this
+     writer and the fallback of the first paint cannot drift apart. */
+  const fallback = 'xmas';
   const meta = document.querySelector('meta[name="color-scheme"]');
   const options = [...document.querySelectorAll('#xp-submenu [data-theme-value]')];
   const apply = (theme, persist) => {
-    const next = valid.indexOf(theme) >= 0 ? theme : 'xp';
+    const next = valid.indexOf(theme) >= 0 ? theme : fallback;
     document.documentElement.setAttribute('data-theme', next);
     if (meta) meta.setAttribute('content', next === 'xp-dark' ? 'dark' : 'light');
     options.forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeValue === next)));
@@ -26,7 +32,7 @@
   };
   Profile.theme = { apply };
   options.forEach(b => b.addEventListener('click', () => apply(b.dataset.themeValue, true)));
-  let stored = 'xp';
-  try { stored = localStorage.getItem('profile-theme') || 'xp'; } catch (e) {}
+  let stored = fallback;
+  try { stored = localStorage.getItem('profile-theme') || fallback; } catch (e) {}
   apply(stored, false);
 })();

@@ -36,16 +36,16 @@
 (function () {
   try {
     var t = localStorage.getItem('profile-theme');
-    /* No stored preference, or a value the menu does not offer (including the
-       retired light, dark and high contrast themes), falls back to the XP
-       theme. */
-    var next = (t === 'xp' || t === 'xp-dark' || t === 'kde3' || t === 'xmas') ? t : 'xp';
+    /* AT-XMAS-DEFAULT-1: no stored preference, or a value the menu does not
+       offer (including the retired light, dark and high contrast themes),
+       falls back to the Christmas theme, the opening theme of the site. */
+    var next = (t === 'xp' || t === 'xp-dark' || t === 'kde3' || t === 'xmas') ? t : 'xmas';
     document.documentElement.setAttribute('data-theme', next);
     document.querySelector('meta[name="color-scheme"]').setAttribute('content', next === 'xp-dark' ? 'dark' : 'light');
   } catch (e) {
-    /* localStorage blocked: same fallback, and the same light colour scheme,
-       so the browser chrome never stays in the dark default. */
-    document.documentElement.setAttribute('data-theme', 'xp');
+    /* localStorage blocked: same Christmas fallback, and the same light
+       colour scheme, so the browser chrome never stays in the dark default. */
+    document.documentElement.setAttribute('data-theme', 'xmas');
     document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
   }
   /* AT-NOTICE-1 fix: a bar dismissed earlier in this session stays dismissed

@@ -394,7 +394,7 @@
      found six Windows bitmaps still painted here (the properties bitmap, the
      Visual Studio Code icon, the XP PDF sheet, the LinkedIn and Blog `.ico`
      pair and the Luna recycle bin), plus the shell32 shortcut arrow over all
-     eight boxes. Each one is replaced below by a byte for byte copy of the
+     seven boxes. Each one is replaced below by a byte for byte copy of the
      kdelibs 3.5.10 Crystal SVG file of the same size, extracted from the
      official Debian source archive: URL, size, SHA-256 and the internal path
      of every file are in img/MANIFEST.md, and no icon is drawn or redrawn
@@ -442,7 +442,7 @@
     content: url("../img/kde3/cr32-filesys-trashcan_empty.png");
   }
   /* The shortcut arrow itself was the last Windows bitmap on the desktop: the
-     shell32 overlay drawn over all eight boxes. KDE 3.5 marks a link with its
+     shell32 overlay drawn over all seven boxes. KDE 3.5 marks a link with its
      own overlay, `filesys/link_overlay`, so the 32 px overlay box now paints
      the Crystal arrow. Same box, same origin (left 0, top 0) and the same
      rule that keeps the harness' 32x32 measurement: the Crystal file carries

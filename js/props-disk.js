@@ -69,6 +69,14 @@
   if (propsFrame) propsFrame.addEventListener('load', () => { bindPropsFrame(); postPropsContext(); });
   const deskProps = document.getElementById('desk-props');
   if (deskProps) deskProps.addEventListener('click', () => openProps(deskProps));
+  /* AT-AI-WORKFLOW-LINK-1: the link of the missions row opens this sheet, not
+     the stats.html page, and it asks for it through the same registry entry the
+     context menu uses, so there is one open path and not a second one. The
+     element is its own opener, so closing the sheet hands focus back to the
+     link the visitor clicked, the way the desktop shortcut gets focus back. */
+  [...document.querySelectorAll('[data-open-props]')].forEach(el => {
+    el.addEventListener('click', () => Profile.ui.open('props', el));
+  });
   document.addEventListener('profile-themechange', () => postPropsContext());
   document.addEventListener('profile-langchange', () => postPropsContext());
   if (propsAbout) propsAbout.addEventListener('click', () => {

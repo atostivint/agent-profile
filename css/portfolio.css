@@ -1038,6 +1038,14 @@
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     margin: 0; max-width: none;
   }
+  /* AT-AI-WORKFLOW-LINK-1: the one control of the missions table that opens
+     the Project Properties sheet sits on its own line under the sentence of
+     the row it belongs to, 8px below it, the grid of the sheet. The wrapper
+     owns the line, so the button keeps the shape of .retro-btn-secondary
+     without being stretched across the cell. */
+  .retro-page .retro-aiwf {
+    display: block; margin: 8px 0 0;
+  }
 
   /* ---- AT-V2-COHESION-1: the heading the tab label already says ---------
      The competences tab opened on an h2 "Skills" that repeated the name of the
@@ -1417,6 +1425,7 @@
     .win .body .retro-page .retro-header-actions,
     .win .body .retro-page .retro-btn-primary,
     .win .body .retro-page .retro-btn-secondary,
+    .win .body .retro-page .retro-aiwf,
     .win .body .retro-page .retro-quick { display: none; }
     .win .body .retro-page .retro-view + .retro-view {
       margin-top: 18px; padding-top: 14px; border-top: 1px dashed #999999;

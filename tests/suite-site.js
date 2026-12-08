@@ -218,7 +218,41 @@ window.__TESTS.push(
           const value = (el.getAttribute('data-tab') || el.getAttribute('href') || '').replace(/^#/, '');
           return tabs.some(t => t === value || 'view-' + t === value);
         }).length : 0;
-        const homeOk = portraitOk && missions === 6 && figures && shortcuts >= 2;
+        /* AT-AI-WORKFLOW-LINK-1: the AI row of the same table carries the one
+           control of the sheet that opens the Project Properties window in
+           place, so "I work with AI" can be checked where it is claimed. The
+           control has to sit in that row, be visible in the layer on screen,
+           carry the label of that language, announce the dialog it controls,
+           stand at least 24px tall, and a real click has to open the sheet on
+           the local stats.html and give the closed sheet back. */
+        const aiwf = inLayer('#view-accueil' + sfx() + ' [data-open-props]');
+        const aiwfRow = aiwf ? aiwf.closest('tr') : null;
+        const aiwfHead = aiwfRow ? aiwfRow.querySelector('th[scope="row"]') : null;
+        const aiwfLabel = langNow() === 'fr'
+          ? 'Voir comment je travaille avec l\'IA (Propriétés du projet)'
+          : 'See how I work with AI (Project Properties)';
+        const aiwfText = aiwf ? aiwf.textContent.replace(/\s+/g, ' ').trim() : '';
+        const aiwfBox = aiwf ? aiwf.getBoundingClientRect() : { width: 0, height: 0 };
+        const aiwfShape = !!aiwf && aiwf.tagName === 'BUTTON' && visible(aiwf) &&
+                          aiwfText === aiwfLabel &&
+                          aiwf.getAttribute('aria-haspopup') === 'dialog' &&
+                          aiwf.getAttribute('aria-controls') === 'props-panel' &&
+                          aiwfBox.width > 0 && aiwfBox.height >= 24;
+        const aiwfPlace = !!aiwfHead && /AI architecture|Architecture IA/.test(aiwfHead.textContent);
+        let aiwfOpens = false;
+        if (aiwf) {
+          const propsPanel = q('#props-panel');
+          const propsFrame = q('#props-frame');
+          aiwf.click();
+          const opened = await waitFor(() => !!propsPanel && visible(propsPanel) && !!propsFrame &&
+            !!propsFrame.getAttribute('src') &&
+            new URL(propsFrame.getAttribute('src'), w().location.href).pathname.endsWith('stats.html'), 2000);
+          const propsClose = q('#props-close');
+          if (propsClose) propsClose.click();
+          aiwfOpens = opened && await waitFor(() => hidden(propsPanel), 1000);
+        }
+        const homeOk = portraitOk && missions === 6 && figures && shortcuts >= 2 &&
+                       aiwfShape && aiwfPlace && aiwfOpens;
         /* Parcours: the three realisations, the six certifications with their
            verification links, and the compact career and education block. */
         click('#tab-parcours');
@@ -393,6 +427,7 @@ window.__TESTS.push(
           detail: 'shell=' + shellOk + ', clicks=' + clicks.join(', ') +
                   ', hash=' + [deepLink, homeLink, keyRight, keyLeft].join('/') +
                   ', home=' + [portraitOk, missions, shortcuts, figures].join('/') +
+                  ', aiwf=' + [aiwfShape, aiwfPlace, aiwfOpens].join('/') +
                   ', track=' + [certs, trackOk].join('/') +
                   ', skills=' + [tagsBefore, found, none, cleared, tagClick].join('/') +
                   ', contact=' + [boxes, mail, chat, fitOk, contactOk].join('/') +

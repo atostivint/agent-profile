@@ -145,6 +145,12 @@
     .win .body .retro-page .retro-quick .retro-btn-secondary {
       min-height: 40px;
     }
+    /* AT-AI-WORKFLOW-LINK-1: the link of the missions row is the same kind of
+       control, so a finger gets the same 40px the three buttons above get,
+       instead of the 32px of the desktop reading. */
+    html[data-theme] .win .body .retro-page .retro-aiwf .retro-btn-secondary {
+      min-height: 40px;
+    }
   }
 
   /* ---- AT-V2-PORTAL-1: the four retro tabs on a phone -----------------

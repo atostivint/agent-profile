@@ -141,9 +141,9 @@ Crystal), les deux copies etant binairement identiques.
 
 Neuf fichiers ajoutes par l'audit des icones des quatre themes. L'audit a rendu les
 trois pages dans chaque theme et releve les images reellement peintes : en
-`data-theme="kde3"` seize emplacements affichaient encore un bitmap Windows ou un
+`data-theme="kde3"` quinze emplacements affichaient encore un bitmap Windows ou un
 `.ico` du dossier XP, soit les six vignettes du bureau qui n'etaient pas encore
-traitees (Proprietes, agent-profile, CV, LinkedIn, Blog, Corbeille), les huit fleches
+traitees (Proprietes, agent-profile, CV, LinkedIn, Blog, Corbeille), les sept fleches
 de raccourci du bureau, le bouton de zone de notification et la rangee disque de
 `stats.html`. La corbeille Luna de `#desk-trash` et la surcouche de raccourci
 shell32 en faisaient partie. Chacun est remplace par le fichier Crystal SVG KDE 3.5
@@ -164,7 +164,7 @@ Prefixe interne de tous les fichiers : `kdelibs-3.5.10/pics/crystalsvg/`.
 | `cr32-mime-pdf.png` | 1 943 | `6a6ed16932043ed437f7cf8e2e1a3d9d62f8a5e01f39541635cbd7fccb2c6603` | `cr32-mime-pdf.png` | raccourci `#desk-cv` (remplace `img/xp/xp-file-pdf.png`) |
 | `cr32-action-identity.png` | 2 510 | `566d5b70275912585268dfdad62e8ba57994850dedac3ce3d17cbdc8a5dddba7` | `cr32-action-identity.png` | raccourci `#desk-linkedin` (remplace `img/icons/xp/linkedin.ico`) |
 | `cr32-mime-html.png` | 2 444 | `b71d48ca4382c67f1fff5d1426d139027faf64945a05103540047e2f4ea3efde` | `cr32-mime-html.png` | raccourci `#desk-blog` (remplace `img/icons/xp/blog.ico`) |
-| `cr32-filesys-link_overlay.png` | 370 | `20bcd70a7c3d7394bacf66cd7d48a83a3e3debf2a03ff388f8f3420647899b96` | `cr32-filesys-link_overlay.png` | fleche de raccourci `.desk-arrow` des huit vignettes (remplace la surcouche shell32 `img/xp/xp-shortcut-arrow.png`) |
+| `cr32-filesys-link_overlay.png` | 370 | `20bcd70a7c3d7394bacf66cd7d48a83a3e3debf2a03ff388f8f3420647899b96` | `cr32-filesys-link_overlay.png` | fleche de raccourci `.desk-arrow` des sept vignettes (remplace la surcouche shell32 `img/xp/xp-shortcut-arrow.png`) |
 | `cr16-action-mail_generic.png` | 552 | `f99bc26e62db08d25902ee96e31b2b5121a3a29a12f07487ffeb6f3ba1d4ed80` | `cr16-action-mail_generic.png` | bouton de zone de notification `#tb-crisp` (remplace `img/xp/xp-tool-contact.png`) |
 | `cr32-filesys-network.png` | 2 350 | `6e9607a0a95ce6b233c3f684826b344db8e7ae9d11cbf6a51cc4e4e223506be2` | `cr32-filesys-network.png` | rangee disque de `stats.html`, `.disk-ico` (remplace `img/xp/xp-network-drive.png`) |
 
@@ -475,28 +475,33 @@ manquait.
 | `img/xp/xp-tool-contact.png` | 2 130 | `2b682f8c20db0b25477443d366d29aa4d1ac6b794a8697d76b80095fa11a304b` | idem, commit `85a67cf` ; sert aussi le bouton de zone de notification `#tb-crisp` |
 | `img/xp/xp-tool-search.png` | 1 503 | `ce2a96c1917266154246f69ba1b6b90c534caab3c046cad6abb4fb9eff281848` | idem, commit `85a67cf` ; binaire identique a `img/xp/xp-quick-look.png` |
 | `img/xp/xp-shortcut-arrow.png` | 164 | `30b5da19ea04b97c44be3324b8383df8064d1211b49180f93a0178bbc19e193e` | surcouche de raccourci de `shell32.dll`, extraite sans retouche, commit `e9cd286` (AT-DESKTOP-2) |
-| `img/xp/xp-theme.png` | 2 897 | `21400023c0b073de161ef2f0cda3c966c4bb4633563aea1d631c826af032dcac` | PNG 20 px du menu contextuel XP, commit `3093b8b`, source publique non consignee dans le depot |
-| `img/xp/xp-copy.png` | 1 637 | `6e54c0c19b76694a2eb760dcebd11f5c1e7c492187daf0e8573af818c3ca1578` | idem, commit `3093b8b` |
-| `img/xp/xp-refresh.png` | 2 057 | `1a432ace69c48a74294959968a6c9efdc4d8acefdb1d1de595d0acc094c154f6` | idem, commit `3093b8b` |
-| `img/xp/xp-open-with.png` | 196 | `4ac353554dd80b569faa075da03cee615f6e7539497b71a750c95d87218664f7` | idem, commit `3093b8b` |
-| `img/xp/xp-quick-look.png` | 1 503 | `ce2a96c1917266154246f69ba1b6b90c534caab3c046cad6abb4fb9eff281848` | idem, commit `3093b8b` |
-| `img/xp/xp-adobe-acrobat-reader.png` | 199 | `2040d1d9a03174fc282c09121dc440dbb577bbe97be1489d406d904b8e3e829a` | idem, commit `3093b8b` |
-| `img/xp/xp-baguette.png` | 2 424 | `fcf7ee8401f685968d3ebe4d9b58f8a5798852eb60cf6d02864d10fa6334ab00` | icone du mode baguette de Minos, commit `3093b8b` |
-| `img/xp/xp-github-copilot.png` | 2 866 | `94aaec7528ba89d6aabd3eb5da6359f2a7113e5499cac53970d3f4d2495a780f` | idem, commit `3093b8b` |
-| `img/xp/ie-logo.svg` | 2 960 | `e21cd72160bc69cd2aed3bd346b5cbe0c9aa39516e25078b621d230008e74255` | logo Internet Explorer pose par le commit `48993d3`, avant la vague MANIFEST |
-| `img/xp/folder.svg` | 208 | `450ddbef01c6f04922bc1c2d6bfcb4831a6af4b08500e7ff32714abf2b272e1a` | icone de dossier XP, commit `48993d3` |
+| `img/xp/xp-theme.png` | 2 897 | `21400023c0b073de161ef2f0cda3c966c4bb4633563aea1d631c826af032dcac` | PNG 20 px du menu contextuel XP, commit `3093b8b`, URL publique non consignee au depot |
+| `img/xp/xp-copy.png` | 1 637 | `6e54c0c19b76694a2eb760dcebd11f5c1e7c492187daf0e8573af818c3ca1578` | idem, URL publique non consignee au depot, commit `3093b8b` |
+| `img/xp/xp-refresh.png` | 2 057 | `1a432ace69c48a74294959968a6c9efdc4d8acefdb1d1de595d0acc094c154f6` | idem, URL publique non consignee au depot, commit `3093b8b` |
+| `img/xp/xp-open-with.png` | 196 | `4ac353554dd80b569faa075da03cee615f6e7539497b71a750c95d87218664f7` | idem, URL publique non consignee au depot, commit `3093b8b` |
+| `img/xp/xp-quick-look.png` | 1 503 | `ce2a96c1917266154246f69ba1b6b90c534caab3c046cad6abb4fb9eff281848` | idem, URL publique non consignee au depot, commit `3093b8b` |
+| `img/xp/xp-adobe-acrobat-reader.png` | 199 | `2040d1d9a03174fc282c09121dc440dbb577bbe97be1489d406d904b8e3e829a` | idem, URL publique non consignee au depot, commit `3093b8b` |
+| `img/xp/xp-baguette.png` | 2 424 | `fcf7ee8401f685968d3ebe4d9b58f8a5798852eb60cf6d02864d10fa6334ab00` | icone du mode baguette de Minos, URL publique non consignee au depot, commit `3093b8b` |
+| `img/xp/xp-github-copilot.png` | 2 866 | `94aaec7528ba89d6aabd3eb5da6359f2a7113e5499cac53970d3f4d2495a780f` | idem, URL publique non consignee au depot, commit `3093b8b` |
+| `img/xp/ie-logo.svg` | 2 909 | `4d517bb8cf2ea469dbcd5b368863c770a959760b002d5fcfa8003e44c383ca0a` | logo Internet Explorer pose par le commit `48993d3`, avant la vague MANIFEST ; taille et SHA-256 du blob git (LF) |
+| `img/xp/folder.svg` | 204 | `21668349c76e0474c2508d35a2c253554ef7cfe3bef415e3a95715801c357118` | icone de dossier XP, commit `48993d3` ; taille et SHA-256 du blob git (LF) |
 | `img/xp/vortec-space.jpg` | 63 871 | `7b4fd2a52b5caabd629df5c1424493d4a9189b008c09162b37bcaf3269dde147` | fichier fourni par Alexandre le 2026-12-03 (`C:\Users\elekt\Downloads\Vortec_space.jpg`, 800x600), copie sans retouche, voir `.orchestrator/decisions.md` |
 
 - Ces fichiers ne sont pas nouveaux : ils sont servis depuis les vagues AT-TOOLBAR-1,
   AT-DESKTOP-2 et AT-CONTEXT-1, et l'audit du 2026-12-07 les a tous retrouves en
   HTTP 200 depuis le depot, aux dimensions attendues par le CSS.
-- Quand la source publique exacte n'est pas consignee dans le depot (les neuf PNG du
-  menu contextuel), la ligne le dit au lieu d'inventer une URL. Le binaire est
-  d'epoque et son SHA-256 est fige ici : il suffit de le comparer pour verifier
-  qu'aucune retouche n'est intervenue depuis.
-- Le dossier `img/icons/macos/` (quatre PNG) et `img/icons/xp/pdf.ico` /
-  `img/icons/xp/mail.ico` ne sont referencies par aucune page ni aucune feuille de
-  style : ils datent des premiers essais d'icones et restent dans le depot sans etre
-  servis. L'audit ne les affiche dans aucun des quatre themes, donc ils ne comptent
-  pas comme fuite cross-OS ; les supprimer est un menage, pas une correction d'icone,
-  et sort de ce ticket.
+- Quand la source publique exacte n'est pas consignee dans le depot, la ligne le dit
+  explicitement, avec la mention "URL publique non consignee au depot", au lieu
+  d'inventer une URL : c'est le cas des huit PNG du menu contextuel listes ci-dessus,
+  tous poses par le commit `3093b8b`. Les deux autres PNG du meme commit,
+  `img/xp/xp-open-folder.png` et `img/xp/xp-properties.png`, ne figurent pas dans ce
+  tableau et n'ont pas non plus d'URL publique consignee. Le binaire est d'epoque et
+  son SHA-256 est fige ici : il suffit de le comparer pour verifier qu'aucune retouche
+  n'est intervenue depuis.
+- Le dossier `img/icons/macos/` (quatre PNG : `blog.png`, `linkedin.png`, `mail.png`,
+  `pdf.png`) et `img/icons/xp/pdf.ico` / `img/icons/xp/mail.ico` n'etaient references
+  par aucune page, aucune feuille de style, aucun script ni aucun test : ils datent des
+  premiers essais d'icones et restaient dans le depot sans etre servis. L'audit ne les
+  affichait dans aucun des quatre themes, donc ils ne comptaient pas comme fuite
+  cross-OS. Ils ont ete supprimes du depot par AT-DOC-DATA-1 (2026-12-08), apres un
+  grep qui a confirme zero reference.

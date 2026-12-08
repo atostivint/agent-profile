@@ -221,6 +221,20 @@
        phone, and the rows already stack date, role and organisation, so only
        the gap between the two cards changes here. */
     html[data-theme] .win .body .retro-page .retro-cv { gap: 8px; }
+    /* AT-CAREER-TIMELINE-1: on a phone the two cards of the career block are
+       one column, so the timeline is the only spine on the sheet and it keeps
+       the geometry of the desktop: the node column stays 24px wide, the node
+       stays 8px, the rhythm between two entries stays 16px. The panel is
+       narrower, so the measure of a role title grows and the entries get
+       taller; the spine is one segment per item and the items stay adjacent,
+       so it follows that growth with no seam and no line past the last node.
+       Restated at the attribute of this sheet (0,4,1) so the phone geometry
+       wins over the four class floor of css/portfolio.css. */
+    html[data-theme] .win .body .retro-page .retro-tl { margin: 0; padding: 0; }
+    html[data-theme] .win .body .retro-page .retro-tl-item {
+      margin: 0; padding: 0 0 16px 24px;
+    }
+    html[data-theme] .win .body .retro-page .retro-tl-item:last-child { padding-bottom: 0; }
     /* The career and missions tables are two columns of a 2003 sheet: on a
        phone they stack as blocks. The labels the career table above injects
        into every td (Years / Role / Organization) belong to that table, so

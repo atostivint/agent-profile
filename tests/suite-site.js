@@ -263,6 +263,59 @@ window.__TESTS.push(
         const trackOk = /DoiT International/i.test(trackText) && /Cloudreach/i.test(trackText) &&
                         /(ind[eé]pendant|independent|lab actuel)/i.test(trackText) &&
                         /ENSSAT/.test(trackText) && /Saint-Malo/.test(trackText) && certs === 6;
+        /* AT-CAREER-TIMELINE-1: the career column is a vertical timeline now,
+           so the test reads the five nodes of the layer on screen instead of
+           the text alone. Four things are measured, the four claims of the
+           ticket: five entries in reverse chronological order; the newest one
+           opening on the role the user supplied, in the wording of the layer;
+           the independent period bounded at Nov 2026; and the geometry - every
+           entry on the same left edge, an 8px round node per entry centred on
+           the 2px spine of that same entry, and the segments meeting with no
+           gap, which is what makes the line continuous rather than five
+           fragments. The numbers are the ones of css/portfolio.css, so a rule
+           that moves the indent or the rhythm and forgets the node fails here.
+        */
+        const tl = inLayer('#view-parcours' + sfx() + ' .retro-tl');
+        const tlItems = tl ? [...tl.querySelectorAll('.retro-tl-item')] : [];
+        const tlYears = tlItems.map(li => {
+          const y = li.querySelector('.retro-tl-years');
+          return y ? y.textContent.replace(/\s+/g, ' ').trim() : '';
+        });
+        const tlExpect = langNow() === 'fr'
+          ? ['nov. 2026 à aujourd\'hui', 'mai 2025 - nov. 2026', 'nov. 2020 - mai 2025',
+             'oct. 2017 - nov. 2020', '2014 - 2017']
+          : ['Nov 2026 to Present', 'May 2025 - Nov 2026', 'Nov 2020 - May 2025',
+             'Oct 2017 - Nov 2020', '2014 - 2017'];
+        const tlOrder = tlItems.length === tlExpect.length &&
+                        tlYears.every((y, i) => y === tlExpect[i]);
+        const tlNow = tlItems.length ? flat(tlItems[0]).replace(/\s+/g, ' ') : '';
+        const tlNowOk = langNow() === 'fr'
+          ? /Architecte Cloud Souverain/.test(tlNow) &&
+            /Mission confidentielle - secteur public/.test(tlNow) &&
+            /réseau, stockage et automatisation/.test(tlNow)
+          : /Sovereign Cloud Architect/.test(tlNow) &&
+            /Confidential engagement - public sector/.test(tlNow) &&
+            /networking, storage, and automation/.test(tlNow);
+        const tlGeom = tlItems.map(li => {
+          const seg = w().getComputedStyle(li, '::before');
+          const nod = w().getComputedStyle(li, '::after');
+          const box = li.getBoundingClientRect();
+          return {
+            left: box.left, top: box.top, bottom: box.bottom, height: box.height,
+            segL: parseFloat(seg.left), segW: parseFloat(seg.width), segBg: seg.backgroundColor,
+            nodL: parseFloat(nod.left), nodW: parseFloat(nod.width), nodH: parseFloat(nod.height),
+            nodR: nod.borderRadius, nodBg: nod.backgroundColor
+          };
+        });
+        const tlSameEdge = tlGeom.every(g => Math.abs(g.left - tlGeom[0].left) <= 1);
+        const tlCentred = tlGeom.every(g =>
+          Math.abs((g.segL + g.segW / 2) - (g.nodL + g.nodW / 2)) <= 0.51 &&
+          g.segW === 2 && g.nodW === 8 && g.nodH === 8 &&
+          /^(50%|4px)$/.test(g.nodR) &&
+          g.segBg !== 'rgba(0, 0, 0, 0)' && g.nodBg !== 'rgba(0, 0, 0, 0)');
+        const tlJoin = tlGeom.every((g, i) => i === 0 || Math.abs(g.top - tlGeom[i - 1].bottom) <= 1);
+        const tlTall = tlItems.every(li => visible(li) && li.getBoundingClientRect().height >= 40);
+        const tlOk = tlOrder && tlNowOk && tlSameEdge && tlCentred && tlJoin && tlTall;
         /* Competences: the finder answers as it is typed, a tag answers when it
            is clicked, and clearing the field leaves the whole list in place. */
         click('#tab-competences');
@@ -421,7 +474,7 @@ window.__TESTS.push(
         click('#tab-accueil');
         await sleep(120);
         const ok = shellOk && clicks.every(x => x.endsWith(':true')) && deepLink && homeLink &&
-                   keyRight && keyLeft && homeOk && trackOk && skillsOk && contactOk && noiseGone;
+                   keyRight && keyLeft && homeOk && trackOk && tlOk && skillsOk && contactOk && noiseGone;
         return {
           ok: ok,
           detail: 'shell=' + shellOk + ', clicks=' + clicks.join(', ') +
@@ -429,6 +482,7 @@ window.__TESTS.push(
                   ', home=' + [portraitOk, missions, shortcuts, figures].join('/') +
                   ', aiwf=' + [aiwfShape, aiwfPlace, aiwfOpens].join('/') +
                   ', track=' + [certs, trackOk].join('/') +
+                  ', timeline=' + [tlItems.length, tlOrder, tlNowOk, tlSameEdge, tlCentred, tlJoin, tlTall].join('/') +
                   ', skills=' + [tagsBefore, found, none, cleared, tagClick].join('/') +
                   ', contact=' + [boxes, mail, chat, fitOk, contactOk].join('/') +
                   ', coco=' + [cocoOk, cocoWindowOk].join('/') +

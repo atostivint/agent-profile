@@ -896,6 +896,82 @@
     font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
   }
 
+  /* ---- AT-CAREER-TIMELINE-1: the career column as a vertical timeline ---
+     Three anchors hold this block, and each one is a visible decision, not a
+     style preference.
+
+     Gestalt continuity: the five posts read as one path, not as five cards, so
+     the spine is drawn as the left border of the run of items and never as a
+     decoration behind it. The spine is one segment per item, and the items are
+     adjacent (the rhythm lives in their bottom padding, not in a gap), so the
+     segments join with no seam at any height: continuity is a layout fact that
+     survives a longer role title or a zoomed font. The first segment starts at
+     the centre of the first node, the last one stops at the centre of the last
+     node, and no line runs past a node into the void.
+
+     8-Point Grid: the node is 8px, the indent that holds it is 24px, the
+     rhythm between two entries is 16px, and the spine is 2px wide, centred on
+     the node (both at 4px from the left edge of the item). The 24px indent is
+     the shelf the node sits on at every width, at 1370px in a 313px column and
+     at 390px on the phone, so the dates, the roles, the organisations and the
+     scope lines all start on one vertical edge from the first entry to the
+     last, and the eye follows a single continuous line down the column.
+
+     SSOT: every ink is a --rp token and every size is the one .retro-cv-* above
+     already sets, so the timeline and the education column beside it cannot
+     drift apart, and the four themes repaint it through their own tokens with
+     no rule of their own. The node is a real ::after on the item, filled with
+     the card ink behind it, so the spine reads as passing behind the node
+     instead of through it; the newest entry is the filled one and the four
+     historical ones are open. */
+  .retro-page .retro-tl {
+    position: relative;
+    display: flex; flex-direction: column;
+    margin: 0; padding: 0;
+    list-style: none;
+  }
+  .retro-page .retro-tl-item {
+    position: relative;
+    margin: 0; padding: 0 0 16px 24px;
+    min-width: 0;
+  }
+  .retro-page .retro-tl-item:last-child { padding-bottom: 0; }
+  /* The spine, one segment per item, left edge of the node column. */
+  .retro-page .retro-tl-item::before {
+    content: "";
+    position: absolute; left: 3px; top: 0; bottom: 0; width: 2px;
+    background: var(--rp-line);
+  }
+  .retro-page .retro-tl-item:first-child::before { top: 8px; }
+  .retro-page .retro-tl-item:last-child::before { bottom: auto; height: 8px; }
+  /* The node: 8px, centred on the spine, with a 2px halo of the card behind it
+     so the spine stops at the ring rather than crossing it. */
+  .retro-page .retro-tl-item::after {
+    content: "";
+    position: absolute; left: 0; top: 4px;
+    box-sizing: border-box;
+    width: 8px; height: 8px;
+    border: 2px solid var(--rp-accent); border-radius: 50%;
+    background: var(--rp-box-bg);
+    box-shadow: 0 0 0 2px var(--rp-box-bg);
+  }
+  .retro-page .retro-tl-now::after { background: var(--rp-accent); }
+  .retro-page .retro-tl-years {
+    display: block; margin: 0 0 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; line-height: 1.35; color: var(--rp-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .retro-page .retro-tl-role {
+    display: block;
+    font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--rp-head);
+  }
+  .retro-page .retro-tl-org,
+  .retro-page .retro-tl-scope {
+    display: block;
+    font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
+  }
+
   /* ---- the fit check: three blocks, a green, an amber and a red edge ---
      The colours are the measured --fit tokens of this sheet, so the retro
      blocks and the fit blocks of the profile cannot disagree. The border is
@@ -1329,6 +1405,29 @@
     font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--rp-head);
   }
   .win .body .retro-page .retro-cv-org {
+    font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
+  }
+  /* AT-CAREER-TIMELINE-1: the timeline nodes take the floor for the same
+     reason as the rows, and one more. A theme sheet repaints every <li> of the
+     window at its own size (html[data-theme="kde3"] .win .body li, 0,3,2),
+     which outranks the two class selectors of the sheet above (0,2,0), so the
+     inks are restated here at four classes (0,4,0). The box of the item is
+     restated too, so a theme that gives a list a margin or a marker cannot
+     pull the spine off the node column: the indent stays 24px, the rhythm
+     16px, and the spine keeps its 3px/2px pair whichever sheet loads last. */
+  .win .body .retro-page .retro-tl { margin: 0; padding: 0; list-style: none; }
+  .win .body .retro-page .retro-tl-item { margin: 0; padding: 0 0 16px 24px; }
+  .win .body .retro-page .retro-tl-item:last-child { padding-bottom: 0; }
+  .win .body .retro-page .retro-tl-years {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; line-height: 1.35; color: var(--rp-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .win .body .retro-page .retro-tl-role {
+    font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--rp-head);
+  }
+  .win .body .retro-page .retro-tl-org,
+  .win .body .retro-page .retro-tl-scope {
     font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
   }
   .win .body .retro-page .retro-sr-only {

@@ -115,8 +115,12 @@
      reads the same --wdg- token set the decorator paints every window with. So
      XP Luna, XP dark, Mandriva KDE 3.5 and the neutral token set each decline
      this window the way they decline the other four, and no rule here names a
-     theme. Two things stay local: the geometry (a small centred dialog, dragged
-     by its title bar through js/window-drag.js) and the stack order.
+     theme. Two things stay local: the geometry (a centred Explorer window,
+     600px wide by default, dragged by its title bar through
+     js/window-drag.js and resized by the eight hit zones of AT-RESIZE-1 plus
+     the grip of its status bar) and the stack order. AT-TRASH-3 widened it
+     from the 430px alert box it was: the two panes of the Explorer layout need
+     the room.
      AT-ZINDEX-1: it is a window, so it paints well over the desktop furniture
      (the shortcut strip, a dragged icon and the Recycle Bin icon at 1 and 2 in
      css/desktop-icons.css), and it sits above the context menu (300) and under
@@ -129,7 +133,7 @@
     position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
     z-index: 335;
     display: flex; flex-direction: column; overflow: hidden;
-    width: min(430px, calc(100vw - 24px));
+    width: min(600px, calc(100vw - 24px));
     max-height: min(460px, calc(100vh - 24px));
     border: var(--wdg-frame-w) solid var(--wdg-frame-c);
     border-left: var(--wdg-frame-x) solid var(--wdg-frame-xc);
@@ -139,10 +143,36 @@
     background: var(--panel);
   }
   .trash-win.is-moved { transform: none; }
+  /* A pinned geometry replaces the auto centring, exactly as it does for the
+     two floating windows of the shell, so a resize drag moves the dragged
+     edge and nothing else. */
+  .trash-win.is-sized { transform: none; }
   /* The title bar is the decorator bar of the two floating windows, so it only
      adds what the decorator leaves to each window: a move cursor and the touch
      action the shared drag helper needs. */
   .trash-win .props-bar { cursor: move; touch-action: none; }
+  /* AT-TRASH-3: one title icon, never two. The markup carries both bitmaps so
+     each theme gets its own without a script touching the HTML, the mechanism
+     #proj-bar already uses: the XP bin in xp, xp-dark and xmas, the Crystal
+     trashcan_empty of the Mandriva desktop in kde3. The decorator hides the
+     16px slot of a .props-bar outside the two XP themes (an iconless KDE 3.5
+     caption bar), so the three rules that show one of the two binmaps carry one
+     class more than that guard and win on specificity rather than on the order
+     of the sheets. */
+  .trash-win .wdg-ico.trash-ico-kde3 { display: none; }
+  html[data-theme="xp"] .trash-win .props-bar .wdg-ico.trash-ico-xp,
+  html[data-theme="xp-dark"] .trash-win .props-bar .wdg-ico.trash-ico-xp,
+  html[data-theme="xmas"] .trash-win .props-bar .wdg-ico.trash-ico-xp {
+    display: inline-block;
+  }
+  html[data-theme="kde3"] .trash-win .props-bar .wdg-ico.trash-ico-xp { display: none; }
+  html[data-theme="kde3"] .trash-win .props-bar .wdg-ico.trash-ico-kde3 {
+    display: inline-block;
+    /* a 32px Crystal PNG scaled down to the 16px slot of the decorator: smooth,
+       like the vector icons of the Christmas desktop, not the 1:1 bitmaps
+       image-rendering: pixelated was written for */
+    image-rendering: auto;
+  }
   /* Close is the red face of the scheme, like the close button of every other
      window, and the glyph is centred on the button face the same way. */
   html[data-theme] .trash-win #trash-close {

@@ -164,7 +164,13 @@
     resizable(document.getElementById('props-panel'), { minW: 420, minH: 340,
       grip: document.querySelector('#props-status .sb-grip') }),
     resizable(document.getElementById('proj-win'), { minW: 340, minH: 260,
-      grip: document.querySelector('#proj-status .sb-grip') })
+      grip: document.querySelector('#proj-status .sb-grip') }),
+    /* AT-TRASH-3: the Recycle Bin is an Explorer window too, so it takes the
+       eight hit zones of the frame and the grip of its status bar. Its floor is
+       the two panes side by side, 180px of task pane plus a list that can still
+       hold the three columns. */
+    resizable(document.getElementById('trash-win'), { minW: 420, minH: 260,
+      grip: document.querySelector('#trash-grip') })
   ].filter(Boolean);
   const onViewport = () => {
     const narrow = window.matchMedia ? window.matchMedia('(max-width: 600px)').matches : window.innerWidth <= 600;

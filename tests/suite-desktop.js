@@ -432,15 +432,20 @@ window.__TESTS.push(
       const zOk = zWinPos === 'relative' && zWin === 10 && zDesk === 1 &&
                   zTrash === 1 && zIconZ === 2 && zOver &&
                   zWin > zDesk && zWin > zTrash && zWin > zIconZ;
-      /* AT-TRASH-2: the Recycle Bin window. A click on the desktop bin opens a
-         small window that borrows the shared window decorator (AT-WINCHROME-1)
-         instead of restating it, so it is declined by the theme that draws the
-         page: the title bar, the caption button and the frame of this window
-         are compared with the ones of the Projets folder in XP Luna, XP dark,
-         Mandriva KDE 3.5 and the neutral token set, and the same tokens have to
-         paint both. Its four rows are the joke, and the two buttons play it:
-         emptying leaves a clean empty state, restoring puts the four files
-         back. The block drives the desktop width, because the bin is hidden
+      /* AT-TRASH-2, rebuilt by AT-TRASH-3: the Recycle Bin window. A click on
+         the desktop bin opens an Explorer window that borrows the shared window
+         decorator (AT-WINCHROME-1) instead of restating it, so it is declined
+         by the theme that draws the page: the title bar, the caption button and
+         the frame of this window are compared with the ones of the Projets
+         folder in XP Luna, XP dark, Mandriva KDE 3.5 and the neutral token set,
+         and the same tokens have to paint both. AT-TRASH-3 then checks the
+         layout it replaced the alert box with: two panes side by side, a 180px
+         task pane carrying the two tasks, a details list with the three column
+         headers and four selectable rows, one status bar at the bottom that
+         counts the objects and holds no action button, a window the existing
+         resize mechanism can grab, the empty state and the restore, both
+         languages, the drag, Escape, the close and the stack of the two panes
+         at 390px. The block drives the desktop width, because the bin is hidden
          under 600px (the one column layout), and gives the width and the theme
          back before the rest of the suite reads them. */
       frame.style.width = '1370px';
@@ -459,13 +464,66 @@ window.__TESTS.push(
                       tWin.getAttribute('role') === 'dialog' &&
                       tWin.getAttribute('aria-labelledby') === 'trash-title' &&
                       d().activeElement === q('#trash-close');
+      /* The Explorer layout: the body is a row of two panes, the task pane a
+         170-190px track on the left, the details list taking the rest, and the
+         window itself 580-640px wide. */
+      const tTask = q('#trash-win .trash-task');
+      const tDetails = q('#trash-win .trash-details');
+      const tBodyCs = w().getComputedStyle(q('#trash-win .trash-body'));
+      const tWinBox = tWin.getBoundingClientRect();
+      const tTaskBox = tTask.getBoundingClientRect();
+      const tDetBox = tDetails.getBoundingClientRect();
+      const tPanes = visible(tTask) && visible(tDetails) &&
+                     tBodyCs.display === 'flex' && tBodyCs.flexDirection === 'row' &&
+                     tTaskBox.width >= 170 && tTaskBox.width <= 190 &&
+                     tTaskBox.right <= tDetBox.left + 1 &&
+                     tDetBox.width > tTaskBox.width * 1.5 &&
+                     tWinBox.width >= 580 && tWinBox.width <= 640 &&
+                     tTaskBox.top >= tWinBox.top && tDetBox.right <= tWinBox.right + 1;
+      /* The two tasks of the bin live in the left pane, and only there. */
+      const tTaskTitleEn = (q('#trash-task-title').textContent || '').trim() === 'Recycle Bin Tasks';
+      const tTaskIds = qa('#trash-win .trash-task .trash-act').map(b => b.id).join(',');
+      const tTasks = tTaskIds === 'trash-empty-btn,trash-restore-btn' &&
+                     (q('#trash-empty-btn').textContent || '').trim() === 'Empty the Recycle Bin' &&
+                     (q('#trash-restore-btn').textContent || '').trim() === 'Restore all items' &&
+                     !q('#trash-empty-btn').disabled && q('#trash-restore-btn').disabled;
+      /* The details list: three column headers and four rows of metadata. */
+      const tHeads = qa('#trash-win thead th').map(th => th.textContent.trim()).join('|');
+      const tHeadsOk = tHeads === 'Name|Type|Size';
       const tNamesEn = qa('#trash-win .trash-name').map(n => n.textContent.trim()).join('|');
       const tNamesEnOk = tNamesEn === 'lift-and-shift-without-governance.pptx|forgotten-nat-gateway.csv|' +
                                     'powerpoint-architecture-slides.ppt|post-mortem-without-action-items.pdf';
       const tRowsOk = qa('#trash-win .trash-item').length === 4 &&
                       qa('#trash-win .trash-item').every(visible) &&
-                      qa('#trash-win .trash-meta').every(m => m.textContent.trim().length > 3) &&
-                      (q('#trash-count').textContent || '').trim() === '4 items';
+                      visible(q('#trash-table')) &&
+                      qa('#trash-win .trash-type').every(c => c.textContent.trim().length > 6) &&
+                      qa('#trash-win .trash-size').every(c => /^\d+ (MB|KB)$/.test(c.textContent.trim())) &&
+                      (q('#trash-count').textContent || '').trim() === '4 objects';
+      /* The one footer is the Explorer status bar: the count, and no action
+         button, the two tasks having moved to the left pane. */
+      const tStatus = q('#trash-win .trash-status');
+      const tStatusOk = visible(tStatus) && !!q('#trash-win .trash-status #trash-count') &&
+                        qa('#trash-win .trash-status button').length === 0 &&
+                        qa('#trash-win .trash-status input').length === 0 &&
+                        !q('#trash-win .trash-foot') && !q('#trash-win .trash-btn') &&
+                        tStatus.getBoundingClientRect().bottom <= tWinBox.bottom + 1;
+      /* A window of the shell: the eight hit zones of AT-RESIZE-1 are there. */
+      const tRz = [...tWin.querySelectorAll('.rz')].map(h => h.dataset.rz).sort().join(',') ===
+                  'e,n,ne,nw,s,se,sw,w';
+      /* Selectable rows: a click selects one row and only one, the arrow keys
+         walk the list from the keyboard. */
+      const tRows = qa('#trash-win .trash-item');
+      tRows[1].click();
+      await sleep(60);
+      const tSelClick = tRows[1].getAttribute('aria-selected') === 'true' &&
+                        tRows.filter(r => r.getAttribute('aria-selected') === 'true').length === 1 &&
+                        tRows[0].getAttribute('aria-selected') === 'false';
+      tRows[1].dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowDown', bubbles: true }));
+      await sleep(60);
+      const tSelKeys = tRows[2].getAttribute('aria-selected') === 'true' &&
+                       tRows[1].getAttribute('aria-selected') === 'false' &&
+                       d().activeElement === tRows[2];
+      const tSel = tSelClick && tSelKeys;
       const tClean = !badPunctT.test(tWin.textContent);
       /* One decorator, four windows: every surface of the frame and of the
          title bar has to be computed from the same token as the Projets folder
@@ -514,36 +572,52 @@ window.__TESTS.push(
       await sleep(120);
       await setTheme('xp');
       await setLang('en');
-      /* The two buttons: emptying hides the four rows and shows the empty
-         state, restoring brings the four rows back. */
+      /* The two tasks of the pane: emptying hides the list, shows the clean
+         empty state and hands the focus to the one task that still does
+         something; restoring brings the four rows back and disables itself. */
       click('#desk-trash');
       await sleep(150);
       click('#trash-empty-btn');
       await sleep(150);
       const tEmptied = q('#trash-list').hidden && hidden(q('#trash-list')) &&
+                       q('#trash-table').hidden && hidden(q('#trash-table')) &&
                        visible(q('#trash-empty')) &&
                        qa('#trash-win .trash-item').every(hidden) &&
-                       (q('#trash-count').textContent || '').trim() === '0 items' &&
+                       (q('#trash-count').textContent || '').trim() === '0 objects' &&
                        q('#trash-empty-btn').disabled && !q('#trash-restore-btn').disabled &&
+                       qa('#trash-win .trash-item').every(r => r.getAttribute('aria-selected') === 'false') &&
+                       d().activeElement === q('#trash-restore-btn') &&
                        !badPunctT.test(q('#trash-empty').textContent);
       click('#trash-restore-btn');
       await sleep(150);
-      const tRestored = !q('#trash-list').hidden && hidden(q('#trash-empty')) &&
+      const tRestored = !q('#trash-list').hidden && visible(q('#trash-table')) &&
+                        hidden(q('#trash-empty')) &&
                         qa('#trash-win .trash-item').every(visible) &&
-                        (q('#trash-count').textContent || '').trim() === '4 items' &&
+                        (q('#trash-count').textContent || '').trim() === '4 objects' &&
                         !q('#trash-empty-btn').disabled && q('#trash-restore-btn').disabled;
-      /* Both languages, from the one language toggle: the names, the title and
-         the two buttons follow the page, nothing is left in English in French. */
+      /* Both languages, from the one language toggle: the title, the task box,
+         the two tasks, the column headers, the four names and the count follow
+         the page, nothing is left in English in French. */
       await setLang('fr');
       await sleep(150);
       const tFr = qa('#trash-win .trash-name').map(n => n.textContent.trim()).join('|') ===
                     'lift-and-shift-sans-gouvernance.pptx|nat-gateway-oubliee.csv|' +
                     'slides-architecture-powerpoint.ppt|post-mortem-sans-action-corrective.pdf' &&
                   (q('#trash-title').textContent || '').trim() === 'Corbeille' &&
+                  (q('#trash-task-title').textContent || '').trim() === 'Gestion de la Corbeille' &&
                   (q('#trash-empty-btn').textContent || '').trim() === 'Vider la Corbeille' &&
-                  (q('#trash-restore-btn').textContent || '').trim() === 'Restaurer' &&
-                  (q('#trash-count').textContent || '').trim() === '4 éléments' &&
+                  (q('#trash-restore-btn').textContent || '').trim() === 'Restaurer tous les éléments' &&
+                  qa('#trash-win thead th').map(th => th.textContent.trim()).join('|') === 'Nom|Type|Taille' &&
+                  (q('#trash-count').textContent || '').trim() === '4 objets' &&
                   !badPunctT.test(q('#trash-win').textContent);
+      /* The empty state and its count, in French too. */
+      click('#trash-empty-btn');
+      await sleep(150);
+      const tFrEmpty = (q('#trash-count').textContent || '').trim() === '0 objet' &&
+                       visible(q('#trash-empty')) && q('#trash-empty-btn').disabled &&
+                       !badPunctT.test(q('#trash-win').textContent);
+      click('#trash-restore-btn');
+      await sleep(150);
       await setLang('en');
       await sleep(120);
       /* Drag by the title bar, through the same helper as the other windows. */
@@ -587,28 +661,39 @@ window.__TESTS.push(
         return zOf('#trash-win') > zOf('#desk-trash') && zOf('#trash-win') > zOf('#desk .desk-item') &&
                zOf('#trash-win') < zOf('#props-panel') && !!hit && q('#trash-win').contains(hit);
       })();
-      /* 390px: the window is clamped to the viewport and adds no sideways
-         overflow to the page behind it. The reference is the viewport width,
-         not the client width: a fixed dialog is centred on the viewport, so
-         with the classic desktop scrollbar of this frame its right edge can
-         sit a couple of pixels over the client box without overflowing the
-         document, which is what the scrollWidth check below covers. */
+      /* 390px: the two panes stack, the task pane over the list, so the window
+         keeps reading top to bottom with no sideways overflow in the window or
+         in the page behind it. The reference is the viewport width, not the
+         client width: a fixed window is centred on the viewport, so with the
+         classic desktop scrollbar of this frame its right edge can sit a couple
+         of pixels over the client box without overflowing the document, which
+         is what the scrollWidth check below covers. */
       frame.style.width = '390px';
       await sleep(280);
       const tRoot = d().documentElement;
       const tView390 = w().innerWidth;
       const tBox390 = q('#trash-win').getBoundingClientRect();
+      const tBody390 = w().getComputedStyle(q('#trash-win .trash-body')).flexDirection;
+      const tTask390 = q('#trash-win .trash-task').getBoundingClientRect();
+      const tDet390 = q('#trash-win .trash-details').getBoundingClientRect();
+      const tStack390 = tBody390 === 'column' &&
+                        tTask390.bottom <= tDet390.top + 1 &&
+                        Math.abs(tTask390.width - tDet390.width) <= 2 &&
+                        tTask390.width <= tBox390.width + 1;
+      const tOverflow390 = q('#trash-win .trash-body').scrollWidth <=
+                           q('#trash-win .trash-body').clientWidth + 1;
       const tMobileOk = tBox390.left >= 0 && tBox390.right <= tView390 + 1 &&
-                        tBox390.width <= tView390 - 20 &&
+                        tBox390.width <= tView390 - 20 && tStack390 && tOverflow390 &&
                         tRoot.scrollWidth === tRoot.clientWidth;
       click('#trash-close');
       await sleep(120);
       frame.style.width = '';
       await sleep(200);
-      const trashOk = trashClosed0 && tOpened && tNamesEnOk && tRowsOk && tClean &&
-                      decoThemes.every(x => x.endsWith(':true')) && decoNeutral &&
-                      tEmptied && tRestored && tFr && tDragOk && tEscOk && tCloseOk &&
-                      tZ && tMobileOk;
+      const trashOk = trashClosed0 && tOpened && tPanes && tTasks && tTaskTitleEn &&
+                      tHeadsOk && tNamesEnOk && tRowsOk && tStatusOk && tRz && tSel &&
+                      tClean && decoThemes.every(x => x.endsWith(':true')) && decoNeutral &&
+                      tEmptied && tRestored && tFr && tFrEmpty && tDragOk && tEscOk &&
+                      tCloseOk && tZ && tMobileOk;
       const ok = sidebar.every(x => x.endsWith(':true')) && center.every(x => x.endsWith(':0')) &&
                  minosSizes.every(x => x.endsWith(':true')) && maxed && restored &&
                  sbXpOk && sbKdeHidden && sbXpDarkOk && sbBack && rzOk &&
@@ -634,13 +719,18 @@ window.__TESTS.push(
                           ', trash=' + zTrash + ', win=' + zWin + '/' + zWinPos +
                           ', paintsOverTrash=' + zOver + ')' +
                           ', trash=' + trashOk + ' (closed=' + trashClosed0 + ', open=' + tOpened +
-                          ', names=' + tNamesEnOk + ', rows=' + tRowsOk + ', punct=' + tClean +
+                          ', panes=' + tPanes + ' (' + Math.round(tTaskBox.width) + 'px/' +
+                          Math.round(tWinBox.width) + 'px)' +
+                          ', tasks=' + tTasks + '/' + tTaskTitleEn + ', heads=' + tHeads +
+                          ', names=' + tNamesEnOk + ', rows=' + tRowsOk + ', status=' + tStatusOk +
+                          ', resize=' + tRz + ', select=' + tSel + ', punct=' + tClean +
                           ', decorator=' + decoThemes.join(',') + '/neutral=' + decoNeutral +
                           ', empty=' + tEmptied + ', restore=' + tRestored + ', fr=' + tFr +
+                          '/empty-fr=' + tFrEmpty +
                           ', drag=' + tDragOk + ' (' + Math.round(tAfter.left - tBefore.left) + 'x' +
                           Math.round(tAfter.top - tBefore.top) + ')' +
                           ', esc=' + tEscOk + ', close=' + tCloseOk + ', z=' + tZ +
-                          ', 390=' + tMobileOk + ')' };
+                          ', 390=' + tMobileOk + '/' + tStack390 + ')' };
       const projects = await window.__PROJECTS_CHECKS();
       return { ok: shell.ok && projects.ok,
                detail: shell.detail + ', projects=' + projects.detail };

@@ -161,51 +161,296 @@
      Vortec wallpaper reads the same. Fixed, so it scrolls with no content and
      cannot widen the page. */
 
-  /* ---- AT-TRASH-2: the inside of the Recycle Bin window ---------------- */
+  /* ---- AT-TRASH-3: the inside of the Recycle Bin window ---------------- */
   /* The frame, the title bar and the caption button of this window are the
      shared window decorator (see the .trash-win block in
-     css/window-chrome.css), so what is declared here is only the client area:
-     a one line hint, four rows of a name and its caption, the empty state that
-     replaces them, and a footer that holds the item count and the two buttons.
-     Every surface and every text colour is a decorator token, so the window
-     follows the theme it is drawn in (white client area and beige status strip
-     in XP Luna, the dark well of XP dark, the Plastik grey of KDE 3.5) instead
-     of carrying four rules of its own. */
+     css/window-chrome.css), so what is declared here is only the client area,
+     and it is the Explorer layout of the real Windows XP Recycle Bin rather
+     than the alert box AT-TRASH-2 shipped:
+       - a left task pane, the Luna task pane of Explorer, with one titled task
+         box and the two tasks of the bin;
+       - a right details list, three classic column headers over four rows;
+       - one Explorer status bar at the bottom, counting the objects.
+     Every surface and every text colour starts as a decorator or scheme token,
+     so the window follows the theme it is drawn in, and the four themes only
+     decline the pane and the list below. The client area never scrolls
+     sideways: the task pane is a fixed 180px track and the list takes the
+     rest, and under 600px the two panes stack. */
   .trash-body {
-    flex: 1 1 auto; min-height: 0; overflow: auto;
-    padding: 12px 14px 10px;
+    flex: 1 1 auto; min-height: 0; min-width: 0;
+    display: flex; align-items: stretch;
     background: var(--wdg-client-bg); color: var(--ink);
     font: 12px/1.45 Tahoma, Verdana, sans-serif;
   }
-  .trash-hint { margin: 0 0 8px; color: var(--dim); }
-  .trash-list { margin: 0; padding: 0; list-style: none; }
-  .trash-list[hidden], .trash-empty[hidden], .trash-item[hidden] { display: none; }
-  .trash-item { display: flex; align-items: baseline; gap: 10px; padding: 5px 2px; }
-  .trash-item + .trash-item { border-top: 1px solid var(--line); }
-  /* A file name is one long unbreakable token, so it wraps inside the window
-     instead of widening it: the caption keeps its own column on the right. */
-  .trash-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
-  .trash-meta { flex: 0 0 auto; color: var(--dim); font-size: 11px; text-align: right; }
-  .trash-empty { margin: 12px 0 4px; color: var(--dim); }
-  .trash-foot {
-    flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center;
-    gap: 6px 8px; padding: 8px 10px;
+  /* ---- Left pane: the task pane, the two tasks of the bin -------------- */
+  .trash-task {
+    flex: 0 0 180px; min-width: 0; max-width: 180px;
+    overflow: auto; padding: 10px 8px 12px;
+    border-right: 1px solid var(--wdg-status-rule);
+    background: var(--chrome);
+  }
+  .trash-task-box {
+    border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
+    background: var(--panel);
+  }
+  .trash-task-title {
+    margin: 0; padding: 4px 8px;
+    background: var(--tint); border-bottom: 1px solid var(--line);
+    color: var(--head);
+    font: 700 11.5px/1.35 Tahoma, Verdana, sans-serif;
+  }
+  /* A task is a link of the scheme with a small right pointing triangle in its
+     gutter, which is what the XP task pane draws, not a push button. A task
+     that cannot run reads as a dimmed label instead of a recoloured link, so
+     the two states stay legible in the four themes. */
+  .trash-act {
+    display: flex; align-items: baseline; gap: 6px;
+    width: 100%; min-width: 0; margin: 0; padding: 5px 8px;
+    border: 0; border-top: 1px solid var(--line);
+    background: transparent; color: var(--accent);
+    font: inherit; font-size: 11.5px; line-height: 1.35;
+    text-align: left; text-decoration: underline; cursor: pointer;
+  }
+  .trash-task-title + .trash-act { border-top: 0; }
+  .trash-act::before {
+    content: "\25B8"; flex: 0 0 auto; font-size: 10px; line-height: 1.5;
+    text-decoration: none; color: var(--prompt);
+  }
+  .trash-act:hover:not([disabled]) { background: var(--tint); }
+  .trash-act:focus-visible { outline: 1px dotted var(--ink); outline-offset: -3px; }
+  .trash-act[disabled] { color: var(--dim); text-decoration: none; cursor: default; }
+  .trash-act[disabled]::before { color: var(--dim); }
+  /* ---- Right pane: the details list view ------------------------------- */
+  .trash-details {
+    flex: 1 1 auto; min-width: 0; min-height: 0;
+    display: flex; flex-direction: column; overflow: auto;
+    padding: 6px 6px 8px;
+    background: var(--wdg-client-bg);
+  }
+  .trash-table {
+    width: 100%; min-width: 0; margin: 0; border-collapse: collapse; table-layout: fixed;
+    font: 11.5px/1.4 Tahoma, Verdana, sans-serif;
+  }
+  .trash-table[hidden], .trash-empty[hidden], .trash-item[hidden] { display: none; }
+  .trash-col-name { width: auto; }
+  .trash-col-type { width: 42%; }
+  .trash-col-size { width: 68px; }
+  .trash-table th, .trash-table td {
+    min-width: 0; padding: 2px 6px; text-align: left; vertical-align: middle;
+    /* the site table chrome (uppercase small caps headers, dotted cell rules)
+       is reset here: this is a details view, not a document table */
+    border: 0; text-transform: none; letter-spacing: 0;
+  }
+  .trash-table thead th {
+    position: sticky; top: 0; z-index: 1;
+    background: var(--chrome); border: 1px solid var(--line);
+    color: var(--dim); font-size: 11px; font-weight: 700;
+  }
+  .trash-table thead th.trash-col-size { text-align: right; }
+  .trash-table tbody tr { cursor: default; }
+  .trash-table tbody tr + tr { border-top: 1px solid var(--line); }
+  .trash-table tbody tr:hover { background: var(--tint); }
+  /* A selected row is the selection of the scheme, and the two metadata cells
+     take its ink instead of the dim one, so the row reads as one line. */
+  .trash-item[aria-selected="true"] { background: var(--accent); color: #ffffff; }
+  .trash-item[aria-selected="true"] .trash-type,
+  .trash-item[aria-selected="true"] .trash-size { color: inherit; }
+  .trash-item:focus-visible { outline: 1px dotted var(--ink); outline-offset: -2px; }
+  /* A file name is one long unbreakable token, so it wraps inside its cell
+     instead of widening the window; the two metadata columns end in a clean
+     ellipsis and the size column is right aligned, as Explorer draws it. */
+  .trash-name { overflow-wrap: anywhere; }
+  .trash-type, .trash-size {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--dim); font-size: 11px;
+  }
+  .trash-size { text-align: right; }
+  /* The empty state: one dashed well where the four rows were, not a blank
+     white rectangle. It keeps about the height of the table it replaces, so
+     emptying the bin does not collapse the window. */
+  .trash-empty {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 116px; margin: 10px 2px 0; padding: 16px 12px;
+    border: 1px dashed var(--line); border-radius: 3px;
+    color: var(--dim); text-align: center;
+  }
+  .trash-hint { margin: 8px 4px 0; color: var(--dim); font-size: 11px; }
+  /* ---- The single Explorer status bar --------------------------------- */
+  .trash-status {
+    flex: 0 0 auto; display: flex; align-items: stretch; gap: 3px;
+    min-height: 22px; padding: 2px 3px;
     background: var(--wdg-status-bg);
     border-top: 1px solid var(--wdg-status-rule);
     color: var(--wdg-status-fg);
+    font: 11px/1 Tahoma, Verdana, sans-serif;
   }
-  .trash-count { flex: 1 1 6rem; min-width: 0; font: 11px/1.2 Tahoma, Verdana, sans-serif; }
-  /* The buttons are dialog buttons of the scheme: the chrome face, the line
-     colour and the accent on hover, the same three tokens in every theme. */
-  .trash-btn {
-    flex: 0 0 auto; min-height: 24px; padding: 3px 10px;
-    border: 1px solid var(--line); border-radius: 3px;
-    background: var(--chrome); color: var(--ink);
-    font: inherit; font-size: 11px; line-height: 1.2; cursor: pointer;
+  .trash-count {
+    display: flex; align-items: center; flex: 1 1 auto; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .trash-btn:hover:not([disabled]) { border-color: var(--accent); }
-  .trash-btn:focus-visible { outline: 1px dotted var(--ink); outline-offset: -3px; }
-  /* Emptying the bin disables the button that empties it, and only the
-     restore button brings the four files back: a disabled face is dimmed, not
-     recoloured, so it stays legible in the three themes. */
-  .trash-btn[disabled] { opacity: .55; cursor: default; }
+  /* The grip is the bottom right hit zone of AT-RESIZE-1 for this window, so it
+     follows the rule of the other three: desktop widths only, hidden with the
+     handles under 600px. */
+  .trash-status .sb-grip {
+    display: block; flex: 0 0 auto; width: 15px; margin: -2px -3px -2px 0;
+    background-image: repeating-linear-gradient(135deg, currentColor 0, currentColor 1px, transparent 1px, transparent 4px);
+    opacity: .55; cursor: nwse-resize;
+  }
+  /* ---- AT-TRASH-3: the four declines of that layout -------------------- */
+  /* XP Luna: the pale blue task pane of Explorer, its gradient header and the
+     dark blue underlined tasks with a green triangle, the sunken white list
+     well, the beige column headers of a details view and the selection blue of
+     the shell. */
+  html[data-theme="xp"] .trash-task {
+    background: linear-gradient(180deg, #f4f8fd 0%, #dfeafa 55%, #cfe0f8 100%);
+    border-right: 1px solid #b6c9e5;
+  }
+  html[data-theme="xp"] .trash-task-box {
+    border: 1px solid #b6c9e5; background: #ffffff;
+  }
+  html[data-theme="xp"] .trash-task-title {
+    background: linear-gradient(180deg, #eaf2fd 0%, #d3e2f8 100%);
+    border-bottom: 1px solid #b6c9e5; color: #0a246a;
+    font: 700 11.5px/1.35 Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .trash-act {
+    border-top-color: #c9daf2; color: #0a246a;
+    font: 11.5px/1.4 Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .trash-act:hover:not([disabled]) { background: #e8f0fb; color: #00308f; }
+  html[data-theme="xp"] .trash-act[disabled] { color: #8d8a7d; }
+  html[data-theme="xp"] .trash-details { background: #ffffff; }
+  html[data-theme="xp"] .trash-table { font: 11.5px/1.4 Tahoma, Verdana, sans-serif; }
+  html[data-theme="xp"] .trash-table thead th {
+    background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+    border: 1px solid; border-color: #ffffff #aca899 #aca899 #ffffff;
+    color: #1b1b1b; font: 11px Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .trash-table tbody tr + tr { border-top-color: #e4e1d5; }
+  html[data-theme="xp"] .trash-table tbody tr:hover { background: #eaf2fd; }
+  html[data-theme="xp"] .trash-item[aria-selected="true"] { background: #316ac5; color: #ffffff; }
+  html[data-theme="xp"] .trash-type, html[data-theme="xp"] .trash-size { color: #465770; }
+  html[data-theme="xp"] .trash-empty { border-color: #d4d0c8; color: #8d8a7d; }
+  html[data-theme="xp"] .trash-hint { color: #8d8a7d; }
+  /* The one cell of the XP status bar, sunken like the cells of the other two
+     windows (css/projects-explorer.css draws the same relief). */
+  html[data-theme="xp"] .trash-count {
+    border: 1px solid; border-color: #aca899 #ffffff #ffffff #aca899;
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .08);
+  }
+  /* XP dark: the same layout on the dark slate of Royale Noir, the task pane a
+     shade under the list well, the tasks on the light blue link of the theme. */
+  html[data-theme="xp-dark"] .trash-task {
+    background: linear-gradient(180deg, #26262b 0%, #1b1b20 100%);
+    border-right: 1px solid #45454d;
+  }
+  html[data-theme="xp-dark"] .trash-task-box { border-color: #45454d; background: #232327; }
+  html[data-theme="xp-dark"] .trash-task-title {
+    background: linear-gradient(180deg, #2c2c30 0%, #232327 100%);
+    border-bottom-color: #45454d; color: #ffffff;
+  }
+  html[data-theme="xp-dark"] .trash-act { border-top-color: #3a3a42; color: #8ab4f8; }
+  html[data-theme="xp-dark"] .trash-act:hover:not([disabled]) { background: #2c2c30; color: #ffffff; }
+  html[data-theme="xp-dark"] .trash-table thead th {
+    background: linear-gradient(180deg, #2c2c30 0%, #232327 100%);
+    border-color: #45454d #55555e #55555e #45454d; color: #e6e6e6;
+  }
+  html[data-theme="xp-dark"] .trash-table tbody tr + tr { border-top-color: #3a3a42; }
+  html[data-theme="xp-dark"] .trash-table tbody tr:hover { background: #26262b; }
+  html[data-theme="xp-dark"] .trash-item[aria-selected="true"] { background: #316ac5; color: #ffffff; }
+  html[data-theme="xp-dark"] .trash-count {
+    border: 1px solid; border-color: #45454d #55555e #55555e #45454d;
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .5);
+  }
+  /* Mandriva KDE 3.5: the Plastik sidebar, a flat grey pane with the raised
+     title row of a Konqueror sidebar, black underlined tasks, the off-white
+     document view and the Mandriva selection blue. */
+  html[data-theme="kde3"] .trash-task {
+    background: #e9e9e9; border-right: 1px solid #b4b4b4;
+  }
+  html[data-theme="kde3"] .trash-task-box { border-color: #b4b4b4; background: #f4f4f4; }
+  html[data-theme="kde3"] .trash-task-title {
+    background: linear-gradient(180deg, #f2f2f2 0%, #dcdcdc 100%);
+    border-bottom: 1px solid #b4b4b4; color: #000000;
+    font: 700 11.5px/1.35 "DejaVu Sans", Verdana, sans-serif;
+  }
+  html[data-theme="kde3"] .trash-act {
+    border-top-color: #d0d0d0; color: #0000ee;
+    font: 11.5px/1.4 "DejaVu Sans", Verdana, sans-serif;
+  }
+  html[data-theme="kde3"] .trash-act:hover:not([disabled]) { background: #c9d6ea; color: #000000; }
+  html[data-theme="kde3"] .trash-act[disabled] { color: #6a6a6a; }
+  html[data-theme="kde3"] .trash-details { background: #fefefc; }
+  html[data-theme="kde3"] .trash-table { font: 11.5px/1.4 "DejaVu Sans", Verdana, sans-serif; }
+  html[data-theme="kde3"] .trash-table thead th {
+    background: linear-gradient(180deg, #f2f2f2 0%, #dcdcdc 100%);
+    border: 1px solid; border-color: #ffffff #a8a8a8 #a8a8a8 #ffffff;
+    color: #000000; font: 700 11px "DejaVu Sans", Verdana, sans-serif;
+  }
+  html[data-theme="kde3"] .trash-table tbody tr + tr { border-top-color: #d0d0d0; }
+  html[data-theme="kde3"] .trash-table tbody tr:hover { background: #e7eef9; }
+  html[data-theme="kde3"] .trash-item[aria-selected="true"] { background: #21449c; color: #ffffff; }
+  html[data-theme="kde3"] .trash-empty { border-color: #b4b4b4; color: #3a3a3a; }
+  /* Christmas: the pane in the cream of the theme, a garland green title row
+     with the red of the season on the tasks. */
+  html[data-theme="xmas"] .trash-task {
+    background: linear-gradient(180deg, #fffdf6 0%, #f6e6c6 100%);
+    border-right: 1px solid #cbb98f;
+  }
+  html[data-theme="xmas"] .trash-task-box { border-color: #cbb98f; background: #fffdf6; }
+  html[data-theme="xmas"] .trash-task-title {
+    background: linear-gradient(180deg, #eaf4e6 0%, #cfe3c6 100%);
+    border-bottom: 1px solid #cbb98f; color: #14612f;
+  }
+  html[data-theme="xmas"] .trash-act { border-top-color: #e3d3ab; color: #9a1c22; }
+  html[data-theme="xmas"] .trash-act:hover:not([disabled]) { background: #f3e7cd; color: #6d1015; }
+  html[data-theme="xmas"] .trash-table thead th {
+    background: linear-gradient(180deg, #fffdf6 0%, #f3e7cd 100%);
+    border: 1px solid; border-color: #ffffff #cbb98f #cbb98f #ffffff;
+    color: #0f2e1d; font: 700 11px Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xmas"] .trash-table tbody tr + tr { border-top-color: #e3d3ab; }
+  html[data-theme="xmas"] .trash-table tbody tr:hover { background: #fdf3dd; }
+  html[data-theme="xmas"] .trash-item[aria-selected="true"] { background: #14612f; color: #ffffff; }
+  /* ---- AT-TRASH-3: under 600px the two panes stack --------------------- */
+  /* The task pane goes over the list, full width, so the window keeps reading
+     top to bottom with no sideways scroll: the 180px track would leave the
+     list 200px wide at 390px. The grip and the eight resize handles go with
+     the other windows' (css/window-chrome.css hides the handles there). */
+  @media (max-width: 600px) {
+    .trash-body { flex-direction: column; }
+    .trash-task {
+      flex: 0 0 auto; max-width: none; overflow: visible;
+      padding: 8px 8px 6px;
+      border-right: 0; border-bottom: 1px solid var(--wdg-status-rule);
+    }
+    .trash-details { padding: 4px 4px 6px; }
+    .trash-col-type { width: 34%; }
+    .trash-col-size { width: 54px; }
+    /* The mobile sheet turns every table of the page into a stack of labelled
+       rows (css/mobile.css, the Year/Role/Organization block). That is the
+       right shape for the document tables, not for an Explorer details view
+       whose three column headers are the whole point, so this one keeps its
+       table display. The rules carry the id of the window on purpose: the
+       mobile sheet loads after this one, and an equal specificity would let it
+       win. */
+    #trash-win .trash-table { display: table; }
+    #trash-win .trash-table thead {
+      display: table-header-group; position: static;
+      width: auto; height: auto; overflow: visible;
+      clip-path: none; white-space: normal;
+    }
+    #trash-win .trash-table tbody { display: table-row-group; }
+    #trash-win .trash-table tr {
+      display: table-row; width: auto; padding: 0; border-bottom: 0;
+    }
+    #trash-win .trash-table th,
+    #trash-win .trash-table td {
+      display: table-cell; width: auto; padding: 2px 4px; border: 0;
+    }
+    #trash-win .trash-table td::before { content: none; }
+    /* the grips of the other windows are hidden under 601px with their handles,
+       so this one goes with them; one attribute more than the per theme grip
+       rule of css/projects-explorer.css, which would otherwise show it */
+    html[data-theme] .trash-status .sb-grip { display: none; }
+  }

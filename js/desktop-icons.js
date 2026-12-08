@@ -93,24 +93,32 @@
 })();
 
 (() => {
-  /* AT-TRASH-2: the Recycle Bin easter egg. A click on the desktop bin opens
-     the small window declared with the other windows in index.html, and the
-     window behaves like the rest of the shell: it drags by its title bar
-     through the shared helper of js/window-drag.js, it closes from its caption
-     button, from Escape or from a second click on the bin, and it hands the
-     focus back to the bin when it closes, as a dialog that is not modal
-     should. Escape is only taken while no other in page window is open, so one
-     key press still closes one window.
-     The two buttons are the whole of the joke: "Empty Recycle Bin" hides the
-     four rows and shows the empty state, "Restore" brings them back. The list
-     is markup, never built here, and the count is the only text this module
-     writes: it keeps its data-en/data-fr pair in step with the rows on screen,
-     so the page language script can swap it like any other label. */
+  /* AT-TRASH-2, rebuilt by AT-TRASH-3: the Recycle Bin easter egg. A click on
+     the desktop bin opens the Explorer window declared with the other windows
+     in index.html, and the window behaves like the rest of the shell: it drags
+     by its title bar through the shared helper of js/window-drag.js, resizes
+     through js/window-resize.js, closes from its caption button, from Escape or
+     from a second click on the bin, and it hands the focus back to the bin when
+     it closes, as a dialog that is not modal should. Escape is only taken while
+     no other in page window is open, so one key press still closes one window.
+     What changed with AT-TRASH-3 is the client area: it is the two pane
+     Explorer window of Windows XP, not the alert box. The two tasks live in the
+     left task pane, so this module drives two task buttons and no footer:
+     "Empty the Recycle Bin" hides the four rows and shows the clean empty
+     state, "Restore all items" brings them back, and each task is disabled in
+     the state where it has nothing to do. The rows of the details list are
+     selectable, by click or with the arrow keys of a grid, and the single
+     status bar counts them. The list is markup, never built here, and the count
+     is the only text this module writes: it keeps its data-en/data-fr pair in
+     step with the rows on screen, so the page language script can swap it like
+     any other label. The state is not persisted: the bin belongs to the page
+     load that opened it. */
   const win = document.getElementById('trash-win');
   if (!win) return;
   const bin = document.getElementById('desk-trash');
   const bar = document.getElementById('trash-drag');
   const closeBtn = document.getElementById('trash-close');
+  const table = document.getElementById('trash-table');
   const list = document.getElementById('trash-list');
   const emptyMsg = document.getElementById('trash-empty');
   const emptyBtn = document.getElementById('trash-empty-btn');
@@ -118,8 +126,8 @@
   const count = document.getElementById('trash-count');
   const rows = list ? [...list.querySelectorAll('.trash-item')] : [];
   const COUNT = {
-    full: { en: rows.length + ' items', fr: rows.length + ' éléments' },
-    empty: { en: '0 items', fr: '0 éléments' }
+    full: { en: rows.length + ' objects', fr: rows.length + ' objets' },
+    empty: { en: '0 objects', fr: '0 objet' }
   };
   let opener = null;
   /* The count is the one node whose text follows the state, so its pair of
@@ -133,12 +141,29 @@
     const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
     count.textContent = spec[lang];
   };
+  /* One selected row at a time, the roving tabindex of a grid: the selected row
+     is the only one a Tab reaches, and the arrow keys walk the list. */
+  const selectedRow = () => rows.filter(row => row.getAttribute('aria-selected') === 'true')[0] || null;
+  const selectRow = (row, focus) => {
+    rows.forEach(other => {
+      const on = other === row;
+      other.setAttribute('aria-selected', on ? 'true' : 'false');
+      other.tabIndex = on ? 0 : -1;
+    });
+    if (focus && row) row.focus();
+  };
+  const clearSelection = () => rows.forEach(row => {
+    row.setAttribute('aria-selected', 'false');
+    row.tabIndex = row === rows[0] ? 0 : -1;
+  });
   const render = emptied => {
     rows.forEach(row => { row.hidden = emptied; });
     if (list) list.hidden = emptied;
+    if (table) table.hidden = emptied;
     if (emptyMsg) emptyMsg.hidden = !emptied;
     if (emptyBtn) emptyBtn.disabled = emptied;
     if (restoreBtn) restoreBtn.disabled = !emptied;
+    clearSelection();
     setCount(emptied);
   };
   const open = from => {
@@ -164,15 +189,37 @@
     });
   }
   if (closeBtn) closeBtn.addEventListener('click', close);
+  /* A click selects the row it lands on; the arrow keys walk the same list from
+     the keyboard, so the four files can be selected without a pointer. */
+  rows.forEach(row => row.addEventListener('click', () => selectRow(row, false)));
+  if (list) {
+    list.addEventListener('keydown', e => {
+      const row = e.target.closest ? e.target.closest('.trash-item') : null;
+      if (!row || row.hidden) return;
+      const at = rows.indexOf(row);
+      const last = rows.length - 1;
+      let next = null;
+      if (e.key === 'ArrowDown') next = rows[Math.min(last, at + 1)];
+      else if (e.key === 'ArrowUp') next = rows[Math.max(0, at - 1)];
+      else if (e.key === 'Home') next = rows[0];
+      else if (e.key === 'End') next = rows[last];
+      else if (e.key === ' ' || e.key === 'Enter') next = row;
+      if (!next) return;
+      e.preventDefault();
+      selectRow(next, true);
+    });
+  }
   if (emptyBtn) emptyBtn.addEventListener('click', () => {
     render(true);
-    /* A disabled button cannot keep the focus, so the one action left takes
-       it: the keyboard path empties and restores without leaving the window. */
+    /* A disabled control cannot keep the focus, so the one task left takes it:
+       the keyboard path empties and restores without leaving the window. */
     if (restoreBtn) restoreBtn.focus();
   });
   if (restoreBtn) restoreBtn.addEventListener('click', () => {
     render(false);
-    if (closeBtn) closeBtn.focus();
+    /* Restoring brings the list back and disables the task that just ran, so the
+       focus lands on the first row of the list instead of on a dead button. */
+    if (rows[0]) rows[0].focus();
   });
   if (window.Profile && window.Profile.drag && bar) {
     window.Profile.drag.attach(bar, win, { moved: true, pin: true });

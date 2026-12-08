@@ -237,18 +237,34 @@
                     heroPhoto.naturalWidth === 256 && heroPhoto.naturalHeight === 256;
     }
     /* AT-HEADER-ROW-1: the header of the sheet is a single row on desktop.
-       The portrait, the identity text and the two actions used to leave the
-       actions on a second line at 1370px, which made the header two rows tall
+       The portrait, the identity text and the action cluster used to leave
+       the cluster on a second line at 1370px, which made the header two rows tall
        for an 88px photo and opened a dead band under it. Above 600px the row
        is asserted from the geometry, not from the declaration: the actions
        overlap the vertical band of the portrait, both flex containers are
-       nowrap, and the two buttons keep their label on one line. Under 600px
-       the header may fold (css/mobile.css), so only the absence of a sideways
-       overflow of the header itself is asserted there. */
+       nowrap, and every button keeps its label on one line. Under 600px the
+       header may fold (css/mobile.css), so only the absence of a sideways
+       overflow of the header itself is asserted there.
+       AT-HEADER-CV-1: the cluster carries three actions now, the primary
+       "Me contacter" / "Get in touch", the secondary "Projets" / "Projects"
+       and the secondary CV link that opens the public resume PDF. The row is
+       only a row if the three of them stay inside it, so the desktop branch
+       asserts the count, that each one paints a box inside the actions rect
+       and inside the vertical band of the portrait, and that the CV anchor
+       still points at the published PDF in a new tab. */
     const hdrHead = layer ? layer.querySelector('.retro-page > .retro-header') : null;
     const hdrActions = hdrHead ? hdrHead.querySelector('.retro-header-actions') : null;
     const hdrPhoto = hdrHead ? hdrHead.querySelector('.retro-photo') : null;
     const hdrBtn = hdrActions ? hdrActions.querySelector('.retro-btn-primary') : null;
+    const hdrBtns = hdrActions
+      ? [...hdrActions.querySelectorAll('.retro-btn-primary, .retro-btn-secondary')]
+      : [];
+    const hdrCv = hdrActions ? hdrActions.querySelector('a.retro-btn-secondary') : null;
+    const hdrCvOk = !!hdrCv &&
+                    hdrCv.getAttribute('href') === 'https://cv.alexandre.tostivint.bzh/resume.pdf' &&
+                    hdrCv.getAttribute('target') === '_blank' &&
+                    /\bnoopener\b/.test(hdrCv.getAttribute('rel') || '') &&
+                    hdrCv.textContent.trim() === 'CV (PDF)';
     let headerRowOk = false;
     let headerRowDetail = 'no header';
     if (hdrHead && hdrActions && hdrPhoto && hdrBtn && visible(hdrHead)) {
@@ -263,12 +279,23 @@
         const aRect = hdrActions.getBoundingClientRect();
         const oneRow = hcs.flexWrap === 'nowrap' && hcs.flexDirection === 'row' &&
                        aRect.top < pRect.bottom && aRect.bottom > pRect.top;
-        headerRowOk = oneRow && actionsNowrap && noOverflowX;
+        /* the three actions of AT-HEADER-CV-1 sit inside the cluster rect and
+           inside the band of the portrait: a button pushed to a second line
+           would break one of the two */
+        const btnsInRow = hdrBtns.length === 3 && hdrBtns.every(b => {
+          const r = b.getBoundingClientRect();
+          return r.width > 0 && r.height > 0 &&
+                 r.left >= aRect.left - 1 && r.right <= aRect.right + 1 &&
+                 r.top < pRect.bottom && r.bottom > pRect.top;
+        });
+        headerRowOk = oneRow && actionsNowrap && noOverflowX && btnsInRow && hdrCvOk;
         headerRowDetail = 'wide ' + hcs.flexWrap + '/' + Math.round(aRect.top - pRect.top) +
-                          '/' + noOverflowX + '/' + actionsNowrap;
+                          '/' + noOverflowX + '/' + actionsNowrap + '/' + hdrBtns.length +
+                          '/' + btnsInRow + '/cv=' + hdrCvOk;
       } else {
-        headerRowOk = noOverflowX;
-        headerRowDetail = 'narrow ' + Math.round(headRect.width) + '/' + noOverflowX;
+        headerRowOk = noOverflowX && !!hdrCv;
+        headerRowDetail = 'narrow ' + Math.round(headRect.width) + '/' + noOverflowX +
+                          '/cv=' + !!hdrCv;
       }
     }
     const stats = qa('a[href="stats.html"]');

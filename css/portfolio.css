@@ -1153,6 +1153,31 @@
     .win .body .retro-page .retro-btn-primary,
     .win .body .retro-page .retro-btn-secondary { white-space: nowrap; }
   }
+  /* AT-HEADER-CV-1: the actions of the header are three now, the primary
+     "Me contacter" / "Get in touch", the secondary "Projets" / "Projects"
+     and the secondary CV link that opens the public resume PDF. The sheet
+     window is 698px wide on a wide screen but only 546px at a 700px window
+     and 447px at 601px, so the cluster has to be compact enough to leave the
+     identity room on the same row: the two labels stay whole (white-space
+     nowrap above), the padding and the type of the three buttons step down
+     from 6x14 / 12.5px to 6x9 / 11px between 600 and 800px, and the subtitle
+     of the identity is held to two lines instead of wrapping into a column of
+     ten words, which is what the third button used to trigger at a 601px
+     window, where the header measured 1664px instead of the 170px it measured
+     with two. The 8px gap and the nowrap of the row are untouched, so the
+     header stays one band; above 800px nothing of this block applies and the
+     three buttons keep the type and the padding of the rest of the sheet. */
+  @media (min-width: 600px) and (max-width: 800px) {
+    .win .body .retro-page .retro-header-actions > .retro-btn-primary,
+    .win .body .retro-page .retro-header-actions > .retro-btn-secondary {
+      padding: 6px 9px;
+      font-size: 11px;
+    }
+    .win .body .retro-page .retro-header .retro-id-text .retro-sub {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+  }
   .win .body .retro-page .retro-nav {
     display: flex; flex-wrap: wrap; align-items: flex-end; gap: 3px;
     padding: 8px 24px 0;

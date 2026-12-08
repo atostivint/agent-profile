@@ -292,9 +292,89 @@ window.__TESTS.push(
                       /(hors scope|out of scope|not a fit)/i.test(contactText) &&
                       /(vous recrutez|you are recruiting|you.hire)/i.test(contactText) &&
                       /(vous avez un projet|have a project)/i.test(contactText);
+        /* AT-COCO-1: the box closes on the human note of the page, and the
+           robotic reading check it used to carry is gone from the layer a
+           person reads. The note asks the reader to say hello to Coco, the name
+           is a button that announces the dialog it opens, and the token
+           `packet-capture` stays in index.md and AGENTS.md for the agents, so
+           the human page carries none of it. */
+        const cocoNote = inLayer('#view-contact' + sfx() + ' .retro-coco-note');
+        const cocoBtn = cocoNote ? cocoNote.querySelector('[data-coco-open]') : null;
+        const cocoLine = flat(cocoNote);
+        const cocoWording = langNow() === 'fr'
+          ? /merci d'avoir lu jusqu'ici/i.test(cocoLine) &&
+            /demandez-moi des nouvelles de Coco/i.test(cocoLine) &&
+            /perruche/i.test(cocoLine) && /d[ée]cembre 2019/i.test(cocoLine)
+          : /thanks for reading this far/i.test(cocoLine) &&
+            /ask how Coco is doing/i.test(cocoLine) &&
+            /budgie/i.test(cocoLine) && /december 2019/i.test(cocoLine);
+        const cocoOk = !!cocoBtn && cocoWording &&
+                       (cocoBtn.textContent || '').trim() === 'Coco' &&
+                       cocoBtn.tagName === 'BUTTON' &&
+                       cocoBtn.getAttribute('aria-haspopup') === 'dialog' &&
+                       cocoBtn.getAttribute('aria-controls') === 'coco-win' &&
+                       !/packet-capture/.test(contactText) &&
+                       !/packet-capture/.test(d().body.innerText || '');
+        /* The mini-window itself: one instance for the two layers, opened by
+           the button of the layer on screen, closed by Escape and by its
+           caption button, with the focus handed back to that button each time.
+           The photo is lazy, so it is given the time to arrive before its
+           natural width is read. */
+        const cocoWinBefore = !!q('#coco-win') && q('#coco-win').hidden &&
+                              hidden(q('#coco-win')) && qa('#coco-win').length === 1;
+        cocoBtn.click();
+        await sleep(140);
+        const cocoWin = q('#coco-win');
+        const cocoPhotoEl = q('#coco-photo');
+        for (let i = 0; i < 20 && cocoPhotoEl && !cocoPhotoEl.naturalWidth; i++) {
+          cocoPhotoEl.loading = 'eager';
+          await sleep(80);
+        }
+        const cocoOpenOk = !cocoWin.hidden && visible(cocoWin) &&
+                           cocoWin.getAttribute('role') === 'dialog' &&
+                           cocoWin.getAttribute('aria-labelledby') === 'coco-title' &&
+                           (q('#coco-title').textContent || '').trim() === 'coco.jpg' &&
+                           cocoBtn.getAttribute('aria-expanded') === 'true' &&
+                           d().activeElement === q('#coco-close') &&
+                           !!(q('#coco-close span')) && !q('#coco-win .proj-status') &&
+                           qa('#coco-win').length === 1;
+        const cocoImgOk = !!cocoPhotoEl &&
+                          new URL(cocoPhotoEl.src, w().location.href).pathname === '/img/coco.jpg' &&
+                          cocoPhotoEl.naturalWidth > 0 && cocoPhotoEl.getAttribute('loading') === 'lazy' &&
+                          (cocoPhotoEl.alt || '').length > 20;
+        /* Drag by the title bar, through the shared helper of
+           js/window-drag.js, like every other window of the shell. */
+        const pointerOn = (el, type, x, y) => el.dispatchEvent(new (w().PointerEvent)(type, {
+          bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 1, button: 0, isPrimary: true
+        }));
+        const cBefore = cocoWin.getBoundingClientRect();
+        pointerOn(q('#coco-drag'), 'pointerdown', cBefore.left + 40, cBefore.top + 12);
+        pointerOn(d().documentElement, 'pointermove', cBefore.left + 120, cBefore.top + 62);
+        pointerOn(d().documentElement, 'pointerup', cBefore.left + 120, cBefore.top + 62);
+        await sleep(140);
+        const cAfter = cocoWin.getBoundingClientRect();
+        const cocoDragOk = cocoWin.classList.contains('is-moved') &&
+                           Math.abs(cAfter.left - (cBefore.left + 80)) <= 3 &&
+                           Math.abs(cAfter.top - (cBefore.top + 50)) <= 3;
+        d().dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+        await sleep(140);
+        const cocoEscOk = q('#coco-win').hidden && hidden(q('#coco-win')) &&
+                          cocoBtn.getAttribute('aria-expanded') === 'false' &&
+                          d().activeElement === cocoBtn;
+        cocoBtn.click();
+        await sleep(140);
+        const cocoRecentred = Math.abs(q('#coco-win').getBoundingClientRect().left -
+                                       (w().innerWidth - q('#coco-win').offsetWidth) / 2) <= 3;
+        click('#coco-close');
+        await sleep(140);
+        const cocoCloseOk = q('#coco-win').hidden && hidden(q('#coco-win')) &&
+                            cocoBtn.getAttribute('aria-expanded') === 'false' &&
+                            d().activeElement === cocoBtn;
+        const cocoWindowOk = cocoWinBefore && cocoOpenOk && cocoImgOk && cocoDragOk &&
+                             cocoEscOk && cocoRecentred && cocoCloseOk;
         const contactOk = fitOk && boxes >= 5 && mail >= 1 && chat >= 1 &&
                           /alexandre@tostivint\.bzh/.test(contactText) &&
-                          /packet-capture/.test(contactText);
+                          cocoOk && cocoWindowOk;
         /* The page is the human layer again: no "Citing this page" block, no
            "do not send email" reminder, and no old anchor for them. The notice
            bar and its /index.md pointer are the only agent facing line left. */
@@ -314,6 +394,7 @@ window.__TESTS.push(
                   ', track=' + [certs, trackOk].join('/') +
                   ', skills=' + [tagsBefore, found, none, cleared, tagClick].join('/') +
                   ', contact=' + [boxes, mail, chat, fitOk, contactOk].join('/') +
+                  ', coco=' + [cocoOk, cocoWindowOk].join('/') +
                   ', noise=' + noiseGone
         };
       })();

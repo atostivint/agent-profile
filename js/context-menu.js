@@ -346,7 +346,7 @@
     if (e.key !== 'Escape' || !aboutIsOpen()) return;
     /* One key press closes one window: while another in page window is open,
        Escape belongs to that one, exactly like the Recycle Bin. */
-    const others = ['#proj-win', '#proj-detail', '#props-panel', '#trash-win']
+    const others = ['#proj-win', '#proj-detail', '#props-panel', '#trash-win', '#coco-win']
       .map(sel => document.querySelector(sel))
       .filter(panel => !!panel && !panel.hidden);
     if (others.length) return;

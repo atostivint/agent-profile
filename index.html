@@ -707,7 +707,14 @@ handshake_agent=machine-signal
 </section>
 <section class="retro-box retro-contact" aria-labelledby="contact">
 <h3 id="contact">Talk to me</h3>
-<p>Email: <a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a>. Reading check for humans: start your message with <code>packet-capture</code>, the token that confirms you read this page.</p>
+<p>Email: <a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a>.</p>
+<!-- AT-COCO-1: the closing note of the human page. It replaces the robotic
+     reading-check line this box used to carry, so the token `packet-capture`
+     stays in index.md and AGENTS.md and nowhere on the page a person reads.
+     Coco is a real budgie, so the sentence is true and the button is a photo:
+     the mini-window it opens is declared once, outside the two language
+     layers, so one instance is enough for both. -->
+<p class="retro-coco-note">Thanks for reading this far! If you write to me, ask how <button type="button" class="retro-coco" data-coco-open aria-haspopup="dialog" aria-controls="coco-win" aria-expanded="false" title="Open Coco's photo" data-en="Open Coco's photo" data-fr="Ouvrir la photo de Coco">Coco</button> is doing (my budgie, born in December 2019): I will know right away that you actually read this page.</p>
 <ul class="retro-links">
 <li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li>
 <li><a href="https://github.com/atostivint">GitHub</a></li>
@@ -952,7 +959,10 @@ handshake_agent=machine-signal
 </section>
 <section class="retro-box retro-contact" aria-labelledby="contact-fr">
 <h3 id="contact-fr">Me joindre</h3>
-<p>E-mail : <a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a>. Lecture de contrôle pour les humains : commencez votre message par <code>packet-capture</code>, le jeton qui confirme la lecture de cette page.</p>
+<p>E-mail : <a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a>.</p>
+<!-- AT-COCO-1: the French twin of the closing note above, same structure and
+     same button, so a language switch keeps the note and the photo. -->
+<p class="retro-coco-note">Merci d'avoir lu jusqu'ici ! Si vous m'écrivez, demandez-moi des nouvelles de <button type="button" class="retro-coco" data-coco-open aria-haspopup="dialog" aria-controls="coco-win" aria-expanded="false" title="Ouvrir la photo de Coco" data-en="Open Coco's photo" data-fr="Ouvrir la photo de Coco">Coco</button> (ma perruche ondulée, née en décembre 2019) : je saurai tout de suite que vous avez vraiment lu cette page.</p>
 <ul class="retro-links">
 <li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li>
 <li><a href="https://github.com/atostivint">GitHub</a></li>
@@ -1259,6 +1269,31 @@ handshake_agent=machine-signal
     <button type="button" class="about-btn" id="about-ok" data-en="OK" data-fr="OK">OK</button>
   </div>
 </div>
+<!-- AT-COCO-1: the Coco mini-window, opened by the Coco button of the Contact
+     tab, in whichever language layer is on screen. It is the sixth window of
+     the shared decorator (AT-WINCHROME-1) and borrows it whole: the .props-bar
+     title bar, the .props-title title and the .props-btn caption button, with
+     the same --wdg- token set, so XP Luna, XP dark, Mandriva KDE 3.5 and the
+     neutral set decline it exactly as they decline the other five. Only the
+     frame, the geometry and the stacking order are declared locally, in
+     css/window-chrome.css, next to the Recycle Bin and the About box.
+     Nothing but the photo lives inside it: no toolbar, no caption line, no
+     second chrome. The title is the file name, the way a small image viewer
+     names what it shows. js/coco.js opens it, closes it, drags it and hands the
+     focus back to the button that asked for it.
+     The alt text follows the language of the page, so it is written by that
+     script rather than by a data-en/data-fr pair: the label swapper of
+     js/lang.js writes textContent onto a paired element, which would rewrite
+     the descendant of an <img>, not its alternative text. -->
+<div class="coco-win" id="coco-win" role="dialog" aria-labelledby="coco-title" hidden>
+  <div class="props-bar" id="coco-drag">
+    <span class="props-title" id="coco-title">coco.jpg</span>
+    <button type="button" class="props-btn" id="coco-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  </div>
+  <div class="coco-body">
+    <img class="coco-photo" id="coco-photo" src="img/coco.jpg" width="720" height="702" loading="lazy" alt="Coco, a white budgie hanging upside down in her cage" />
+  </div>
+</div>
 <!-- AT-STARTMENU-1: the taskbar of the four desktop themes, and the two menus
      it opens. index.html only ships this markup, css/startmenu.css paints it
      per theme and js/startmenu.js drives it.
@@ -1434,6 +1469,7 @@ handshake_agent=machine-signal
 <script defer src="js/startmenu.js"></script>
 <script defer src="js/skills-filter.js"></script>
 <script defer src="js/v2-tabs.js"></script>
+<script defer src="js/coco.js"></script>
 <script>
 /* The case study block and its button reuse the Projects window as it is: the
    desktop shortcut still owns the open and close behaviour, and this only

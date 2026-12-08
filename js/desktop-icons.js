@@ -179,7 +179,10 @@
   }
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || win.hidden) return;
-    const others = ['#proj-win', '#proj-detail', '#props-panel']
+    /* AT-COCO-1: the Coco mini-window of the Contact tab paints over this one
+       (337 against 335), so Escape belongs to it while both are open: one key
+       press still closes one window. */
+    const others = ['#proj-win', '#proj-detail', '#props-panel', '#coco-win']
       .map(sel => document.querySelector(sel))
       .filter(panel => !!panel && !panel.hidden);
     if (others.length) return;

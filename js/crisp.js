@@ -14,7 +14,31 @@
    page Contact anchors keep working through the same selector. A launcher
    also gets the themed icon of its theme (XP bitmap, Crystal SVG, neutral
    drawn bubble) from css/toolbar.css, applied here only when the author did
-   not draw an icon of their own. */
+   not draw an icon of their own.
+
+   AT-CRISP-DEBUG-1: two ways a click could end in nothing are closed here.
+   The queue first: Crisp replaces window.$crisp with its runtime object the
+   moment its bundle executes, and copies the array it finds exactly once, at
+   that instant. A command pushed on a reference captured before the swap
+   lands in an array nobody reads again, so the chat:open sent from the load
+   handler of l.js was dropped whenever that handler ran after the swap. Every
+   command now goes through the queue window.$crisp names at the time of the
+   push, which is the runtime object once it exists and the pending array
+   before. The dead end second: one failed or blocked load used to park the
+   loader for good, so a network hiccup, an extension or a privacy filter left
+   the button silently inert until a reload. An attempt that fails or that
+   loads a runtime which never mounts its chatbox is now dropped whole, with
+   its tag, and the next click tries again; Crisp's own loader refuses to run
+   twice, so a retry cannot mount a second widget. There is no chat:hide
+   command in this file: the only thing that hides the chat is the guard style
+   below, a CSS rule that cannot race the open command.
+
+   The systray balloon also lands here. It is built in script rather than in
+   index.html because its text follows the language switch and the markup of
+   the taskbar is not this file's to change, and css/toolbar.css decides where
+   it shows: the four desktop themes, above 600 px where the bar is on screen,
+   and never while the chat is open. Dismissing it writes one localStorage key
+   so a visitor who answered the note is not asked again. */
 (() => {
   const WEBSITE_ID = '-K4rlGkym4Yw7OXHl99n';
   const SRC = 'https://client.crisp.chat/l.js';
@@ -28,10 +52,33 @@
               '#desk-mail, ' + LAUNCHER;
   const GUARD = 'html:not([data-crisp-open="true"]) #crisp-chatbox{display:none !important;}';
   const ICON = 'crisp-ic';
+  /* A runtime that has not mounted its chatbox within this window never will
+     in this browser (the widget refuses a headless, a crawler or a viewport
+     under its own 280 px floor), so the attempt is dropped and the next click
+     starts a clean one. */
+  const DEADLINE = 12000;
+  const CALLOUT_ID = 'crisp-callout';
+  const CALLOUT_KEY = 'profile-crisp-callout';
+  const CALLOUT_TEXT = {
+    fr: 'Contactez-moi directement ici',
+    en: 'Contact me directly here'
+  };
+  const CALLOUT_CLOSE = { fr: 'Masquer ce message', en: 'Dismiss this message' };
   const root = document.documentElement;
   let state = 'idle';
+  let tag = null;
+  let deadline = 0;
+  let hooked = false;
+  let callout = null;
 
   const locale = () => (root.getAttribute('lang') === 'fr' ? 'fr' : 'en');
+
+  /* The queue Crisp is listening to right now. Before its bundle runs that is
+     the pending array, which the bundle copies once; after it, the runtime
+     object, whose push replays the command once the client is initialised. A
+     reference captured at load would silently take the first shape forever. */
+  const queue = () => (window.$crisp = window.$crisp || []);
+  const push = command => { queue().push(command); };
 
   const guard = () => {
     let style = document.getElementById('crisp-bubble-guard');
@@ -87,61 +134,159 @@
   const reopen = () => {
     guard();
     setOpen(true);
-    (window.$crisp = window.$crisp || []).push(['do', 'chat:open']);
+    push(['do', 'chat:open']);
   };
 
+  /* Nothing of a failed attempt is left behind: the tag goes away so the retry
+     can inject a fresh one, and the flag drops so the guard hides an empty
+     corner instead of promising a chat that never arrives. */
+  const fail = () => {
+    state = 'offline';
+    window.clearTimeout(deadline);
+    deadline = 0;
+    if (tag) {
+      tag.remove();
+      tag = null;
+    }
+    setOpen(false);
+  };
+
+  /* The runtime answered but mounted nothing: the widget declined this browser
+     or this viewport, which is the one case where the script loads and the
+     corner stays empty with no error at all. */
+  const mounted = () => !!document.getElementById('crisp-chatbox') ||
+                        !!document.getElementById('crisp-loader');
+
   const load = () => {
-    if (state === 'offline') return state;
-    if (state !== 'idle') {
+    if (state === 'loading' || state === 'ready') {
       reopen();
       return state;
     }
+    /* Idle, or an earlier attempt that failed: this click is the retry. The
+       event hooks are registered once, because a retry would otherwise stack a
+       second pair on the same runtime. */
     state = 'loading';
     guard();
     setOpen(true);
-    const crisp = (window.$crisp = window.$crisp || []);
-    crisp.push(['safe', true]);
-    crisp.push(['config', 'locale', [locale()]]);
-    crisp.push(['on', 'chat:opened', () => setOpen(true)]);
-    crisp.push(['on', 'chat:closed', () => setOpen(false)]);
+    if (!hooked) {
+      hooked = true;
+      push(['on', 'chat:opened', () => setOpen(true)]);
+      push(['on', 'chat:closed', () => setOpen(false)]);
+    }
+    push(['safe', true]);
+    push(['config', 'locale', [locale()]]);
     window.CRISP_WEBSITE_ID = WEBSITE_ID;
-    /* The language switch writes html[lang] and fires profile-langchange; the
-       observer is the fallback for anything that only writes the attribute. */
-    const sync = () => {
-      if (state === 'ready') crisp.push(['config', 'locale', [locale()]]);
-    };
-    document.addEventListener('profile-langchange', sync);
-    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
-    const script = document.createElement('script');
-    script.id = 'crisp-lazy';
-    script.async = true;
-    script.src = SRC;
-    script.addEventListener('load', () => {
+    tag = document.createElement('script');
+    tag.id = 'crisp-lazy';
+    tag.async = true;
+    tag.src = SRC;
+    tag.addEventListener('load', () => {
       state = 'ready';
-      crisp.push(['do', 'chat:open']);
+      push(['do', 'chat:open']);
+      window.clearTimeout(deadline);
+      deadline = window.setTimeout(() => {
+        deadline = 0;
+        if (!mounted()) fail();
+      }, DEADLINE);
     });
-    /* A third party that fails to answer leaves the button as the only broken
-       thing on the page: the page keeps working and no retry loop hammers the
-       network. */
-    script.addEventListener('error', () => {
-      state = 'offline';
-      setOpen(false);
-    });
-    document.head.appendChild(script);
+    tag.addEventListener('error', fail);
+    document.head.appendChild(tag);
     return state;
   };
 
+  /* This is an offer of one command, chat:open, and of the language of the
+     page: nothing here hides anything, because the guard style is what keeps
+     the closed chat out of the corner. The French and English switch writes
+     html[lang] and fires profile-langchange; the observer is the fallback for
+     anything that only writes the attribute. */
+  const sync = () => {
+    if (state === 'ready') push(['config', 'locale', [locale()]]);
+  };
+
+  /* Version marker of the note. The text follows the page language, and the
+     close button names itself in that language too; the stylesheet owns the
+     rest of the look, per theme. */
+  const calloutText = () => {
+    if (!callout) return;
+    const lang = locale();
+    const label = callout.querySelector('.crisp-callout-text');
+    if (label) label.textContent = CALLOUT_TEXT[lang];
+    const close = callout.querySelector('.crisp-callout-x');
+    if (close) close.setAttribute('aria-label', CALLOUT_CLOSE[lang]);
+  };
+
+  const calloutDismissed = () => {
+    try { return window.localStorage.getItem(CALLOUT_KEY) === 'off'; } catch (e) { return false; }
+  };
+
+  const dismissCallout = () => {
+    try { window.localStorage.setItem(CALLOUT_KEY, 'off'); } catch (e) {}
+    if (callout) {
+      callout.remove();
+      callout = null;
+    }
+  };
+
+  /* The balloon is one note with two controls: its body opens the chat through
+     the same delegated listener every other trigger uses, and its cross
+     dismisses it for good. It is a sibling of the tray rather than a child of
+     it, so it never joins the flex row of the bar, and the stylesheet is what
+     keeps it off the phone layout and off the theme without a bar. */
+  const buildCallout = () => {
+    if (callout || calloutDismissed()) return callout;
+    if (!document.querySelector('.tb-tray')) return null;
+    const box = document.createElement('div');
+    box.id = CALLOUT_ID;
+    box.className = 'crisp-callout';
+    box.setAttribute('role', 'note');
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'crisp-callout-open';
+    open.setAttribute('data-crisp-open', '');
+    const icon = document.createElement('span');
+    icon.className = ICON;
+    icon.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.className = 'crisp-callout-text';
+    open.append(icon, text);
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'crisp-callout-x';
+    box.append(open, close);
+    document.body.appendChild(box);
+    callout = box;
+    calloutText();
+    close.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      dismissCallout();
+    });
+    return box;
+  };
+
   /* A modified or non primary click belongs to the visitor, not to the chat:
-     opening in a new tab or downloading stays the browser's decision. */
+     opening in a new tab or downloading stays the browser's decision. The
+     cross of the balloon is read before the launcher it sits in, because this
+     listener runs in the capture phase and would otherwise open the chat on
+     the way to a dismissal. */
   const onClick = event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const node = event.target;
-    if (node && typeof node.closest === 'function' && node.closest(CTA)) load();
+    if (node && typeof node.closest === 'function') {
+      if (node.closest('.crisp-callout-x')) return;
+      if (node.closest(CTA)) load();
+    }
   };
 
   const listen = () => {
     document.addEventListener('click', onClick, true);
+    document.addEventListener('profile-langchange', () => {
+      sync();
+      calloutText();
+    });
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
     watch();
+    buildCallout();
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', listen);
@@ -155,7 +300,11 @@
     get launcher() { return LAUNCHER; },
     get icon() { return ICON; },
     get guard() { return GUARD; },
+    get callout() { return CALLOUT_ID; },
+    get calloutKey() { return CALLOUT_KEY; },
+    get calloutText() { return CALLOUT_TEXT; },
     locale,
-    load
+    load,
+    dismissCallout
   };
 })();

@@ -678,6 +678,32 @@
                      ', themes=' + themes.join(',') + ', widths=' + widths.join(',') };
   };
 
+  /* AT-CRISP-DEBUG-1: the widget script is swallowed where it is inserted,
+     before the browser can fetch it. The harness used to let the tag in and
+     pull it back out from a mutation observer; that is a race, because the
+     script is already started when the observer runs, and on a warm connection
+     the third party executed anyway, installed its runtime, and left the
+     assertions reading a queue the widget had replaced. appendChild runs
+     synchronously with the insertion, so the suite stays offline whatever the
+     network does, and the paths it records are exactly the scripts the page
+     tried to add. */
+  const swallowCrisp = () => {
+    const paths = [];
+    const proto = w().Node.prototype;
+    const append = proto.appendChild;
+    proto.appendChild = function (node) {
+      if (node && node.tagName === 'SCRIPT' && /client\.crisp\.chat/.test(node.src || '')) {
+        paths.push(node.src);
+        return node;
+      }
+      return append.call(this, node);
+    };
+    return {
+      paths,
+      stop() { proto.appendChild = append; }
+    };
+  };
+
   /* The Crisp support chat is a third party widget loaded on demand, so a cold
      load must request nothing from client.crisp.chat and must not even define
      the runtime. The click path is played against a MutationObserver that
@@ -730,16 +756,8 @@
        set, the English locale pushed, the chat opened and the locale helper
        reading the page language. */
     root.dataset.theme = 'xp';
-    const injected = [];
-    const scrub = new (w().MutationObserver)(records => {
-      records.forEach(record => [...record.addedNodes].forEach(node => {
-        if (node && node.tagName === 'SCRIPT' && /client\.crisp\.chat/.test(node.src || '')) {
-          injected.push(node.src);
-          node.remove();
-        }
-      }));
-    });
-    scrub.observe(d().head, { childList: true });
+    const net = swallowCrisp();
+    const injected = net.paths;
     const queue = () => (Array.isArray(w().$crisp) ? w().$crisp : []);
     d().querySelector('[data-tool="contact"]').click();
     await waitFor(() => injected.length > 0, 800);
@@ -779,43 +797,71 @@
                         openCommands() === opensBefore + 1, 800);
     const reopenOk = root.getAttribute('data-crisp-open') === 'true' &&
                      openCommands() === opensBefore + 1 && injected.length === 1;
-    scrub.disconnect();
+    const reopenSeen = root.getAttribute('data-crisp-open');
+    const reopenCommands = openCommands();
+    net.stop();
 
     /* Same wiring in French, after a real language switch: the locale helper
        and the pushed config follow the page. */
     await reloadFrame();
     await setLang('fr');
     const fr = w().profileCrisp;
-    const injectedFr = [];
-    const scrubFr = new (w().MutationObserver)(records => {
-      records.forEach(record => [...record.addedNodes].forEach(node => {
-        if (node && node.tagName === 'SCRIPT' && /client\.crisp\.chat/.test(node.src || '')) {
-          injectedFr.push(node.src);
-          node.remove();
-        }
-      }));
-    });
-    scrubFr.observe(d().head, { childList: true });
+    const netFr = swallowCrisp();
+    const injectedFr = netFr.paths;
     d().querySelector('[data-ma-nav="contact"]').click();
     await waitFor(() => injectedFr.length > 0, 800);
     const localeFr = fr.locale() === 'fr' &&
       (Array.isArray(w().$crisp) ? w().$crisp : [])
         .some(cmd => cmd[0] === 'config' && cmd[1] === 'locale' && cmd[2] && cmd[2][0] === 'fr');
     const lazyFr = injectedFr.length === 1;
-    scrubFr.disconnect();
+    netFr.stop();
     await reloadFrame();
     await ensureEnglish();
+
+    /* AT-CRISP-DEBUG-1: the systray balloon js/crisp.js builds in script. It is
+       one note whose body is a trigger and whose cross dismisses it, its label
+       follows the page language, it stands aside while the chat is open, and a
+       dismissal is remembered in one localStorage key. The cross also has to
+       dismiss without opening the chat: the delegated listener runs in the
+       capture phase, so the guard that reads it first is what the click below
+       really checks. */
+    const balloon = d().getElementById(api.callout);
+    const balloonBody = balloon && balloon.querySelector('.crisp-callout-open');
+    const balloonLabel = balloon && balloon.querySelector('.crisp-callout-text');
+    const balloonCross = balloon && balloon.querySelector('.crisp-callout-x');
+    const balloonDesk = w().innerWidth > 600;
+    const balloonBuilt = !!balloon && balloon.getAttribute('role') === 'note' &&
+                         !!balloonBody && balloonBody.matches(api.cta) && !!balloonCross;
+    const balloonText = !!balloonLabel && balloonLabel.textContent === api.calloutText.en &&
+                        api.calloutText.fr === 'Contactez-moi directement ici';
+    const balloonShown = !balloonDesk || (!!balloon && w().getComputedStyle(balloon).display !== 'none');
+    /* The two reloads above replaced the document, so the flag is written on
+       the root that is current now: the old handle belongs to a document that
+       is gone and the cascade would never see the attribute. */
+    const live = d().documentElement;
+    live.setAttribute('data-crisp-open', 'true');
+    const balloonAside = !balloonDesk || w().getComputedStyle(balloon).display === 'none';
+    live.setAttribute('data-crisp-open', 'false');
+    const opensBeforeCross = queue().filter(cmd => cmd[0] === 'do' && cmd[1] === 'chat:open').length;
+    if (balloonCross) balloonCross.click();
+    await sleep(60);
+    const balloonDismissed = !d().getElementById(api.callout) &&
+                             w().localStorage.getItem(api.calloutKey) === 'off' &&
+                             queue().filter(cmd => cmd[0] === 'do' && cmd[1] === 'chat:open').length === opensBeforeCross;
+    w().localStorage.removeItem(api.calloutKey);
+    const balloonOk = balloonBuilt && balloonText && balloonShown && balloonAside && balloonDismissed;
 
     const bubbleOk = bubbleHidden && bubbleShown && bubbleBack;
     return {
       ok: idle && quiet && wiring && themesOk && once && siteId && localeEn &&
-          hooks && opened && bubbleOk && reopenOk && lazyFr && localeFr,
+          hooks && opened && bubbleOk && reopenOk && lazyFr && localeFr && balloonOk,
       detail: 'idle=' + idle + ', quiet=' + quiet + ', requests=' + requestsOnLoad +
               ', wiring=' + wiring + ', themes=' + themeCounts.join(' ') +
               ', click=' + [once, siteId, localeEn, hooks, opened].join('/') +
               ', bubble=' + [bubbleHidden, bubbleShown, bubbleBack].join('/') +
-              ', reopen=' + [root.getAttribute('data-crisp-open'), openCommands(), injected.length].join('/') +
-              ', fr=' + [fr.locale(), localeFr].join('/') + ', lazyFr=' + lazyFr
+              ', reopen=' + [reopenSeen, reopenCommands, injected.length].join('/') +
+              ', fr=' + [fr.locale(), localeFr].join('/') + ', lazyFr=' + lazyFr +
+              ', balloon=' + [balloonBuilt, balloonText, balloonShown, balloonAside, balloonDismissed].join('/')
     };
   };
 
@@ -896,7 +942,7 @@
   const published = {
     frame, errors, sleep, waitFor, w, d, q, qa, mainPanel, panelScroller,
     spriteLoaded, visible, hidden, cssPseudo, stylesText, click, setLang, ensureEnglish,
-    metadataChecks, webmcpChecks, watermarkChecks, crispChecks,
+    metadataChecks, webmcpChecks, watermarkChecks, crispChecks, swallowCrisp,
     load, setTheme, reloadFrame, reloadWithoutTheme
   };
   for (const key of Object.keys(published)) window[key] = published[key];

@@ -16,16 +16,8 @@ window.__TESTS.push(
          the harness never talks to the third party, and the Contact click of the
          navigation loop below stays offline too: this reads the wiring and not
          the network. */
-      const injected = [];
-      const scrub = new (w().MutationObserver)(records => {
-        records.forEach(record => [...record.addedNodes].forEach(node => {
-          if (node && node.tagName === 'SCRIPT' && /client\.crisp\.chat/.test(node.src || '')) {
-            injected.push(node.src);
-            node.remove();
-          }
-        }));
-      });
-      scrub.observe(d().head, { childList: true });
+      const net = swallowCrisp();
+      const injected = net.paths;
       const crisp = w().profileCrisp;
       const chatRoot = d().documentElement;
       const chatCta = d().createElement('button');
@@ -113,7 +105,7 @@ window.__TESTS.push(
       const opensBefore = chatOpens();
       d().querySelector('h1').click();
       await sleep(60);
-      scrub.disconnect();
+      net.stop();
       const chatRootIgnored = !chatRoot.matches(crisp.cta) && chatOpens() === opensBefore &&
                               injected.length === 1;
       const crispOk = iconPainted && chatIcons && chatWired && chatOpened &&

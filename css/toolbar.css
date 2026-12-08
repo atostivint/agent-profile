@@ -219,3 +219,86 @@
   html[data-theme="kde3"] [data-crisp-open][aria-expanded="true"] .crisp-ic {
     box-shadow: inset 0 0 0 1px #000000;
   }
+  /* AT-CRISP-DEBUG-1: the systray balloon. js/crisp.js appends one note to the
+     body of every page that carries the bar, and this sheet, not the script,
+     decides where it shows: the four desktop themes only, above 600 px where
+     the bar itself is on screen, and never while the chat is open, where it
+     would sit on the window it points at. The tail hangs over the tray button,
+     so the note reads as coming from the icon. The note is a flex row of one
+     trigger and one cross, and it borrows no shadow from the window chrome. */
+  .crisp-callout {
+    display: none;
+    position: fixed; right: 8px; bottom: 34px; z-index: 400;
+    box-sizing: border-box; max-width: 250px;
+    align-items: center; gap: 6px;
+    padding: 6px 26px 6px 7px;
+    border: 1px solid #000000; border-radius: 6px;
+    background-color: #ffffe1; color: #000000;
+    font: 11px/1.35 Tahoma, Verdana, sans-serif;
+    text-align: left;
+    animation: crisp-callout-in 160ms ease-out both;
+  }
+  .crisp-callout::after {
+    content: ""; position: absolute; right: 44px; bottom: -6px;
+    width: 9px; height: 9px;
+    background-color: inherit;
+    border-right: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    transform: rotate(45deg);
+  }
+  html[data-theme="xp"] .crisp-callout,
+  html[data-theme="xp-dark"] .crisp-callout,
+  html[data-theme="xmas"] .crisp-callout,
+  html[data-theme="kde3"] .crisp-callout { display: flex; }
+  html[data-crisp-open="true"] .crisp-callout { display: none; }
+  @media (max-width: 600px) { .crisp-callout { display: none !important; } }
+  /* The body of the note is the trigger: it carries data-crisp-open and goes
+     through the same delegated listener as the tray icon it points at. */
+  .crisp-callout-open {
+    display: inline-flex; align-items: center; gap: 6px;
+    flex: 1 1 auto; min-width: 0;
+    margin: 0; padding: 0; border: 0; background: none; color: inherit;
+    font: inherit; text-align: left; cursor: pointer;
+  }
+  .crisp-callout-open:focus-visible, .crisp-callout-x:focus-visible {
+    outline: 1px dotted currentColor; outline-offset: 1px;
+  }
+  .crisp-callout-text { min-width: 0; }
+  .crisp-callout-x {
+    position: absolute; top: 3px; right: 4px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 14px; height: 14px;
+    margin: 0; padding: 0;
+    border: 1px solid transparent; border-radius: 2px;
+    background: none; color: inherit; cursor: pointer;
+  }
+  .crisp-callout-x:hover { border-color: currentColor; }
+  .crisp-callout-x::before, .crisp-callout-x::after {
+    content: ""; position: absolute; left: 3px; top: 6px; width: 8px; height: 1px;
+    background: currentColor;
+  }
+  .crisp-callout-x::before { transform: rotate(45deg); }
+  .crisp-callout-x::after { transform: rotate(-45deg); }
+  /* Royale Noir keeps the balloon and drops the Luna cream for the dark grey of
+     its own chrome, with the same one pixel frame on the box and on the tail. */
+  html[data-theme="xp-dark"] .crisp-callout {
+    background-color: #1d2733; color: #eef3f9; border-color: #7c8ea4;
+  }
+  html[data-theme="xp-dark"] .crisp-callout::after { border-color: #7c8ea4; }
+  /* KDE 3.5 tooltip: sharp corners, no shadow, 11 px DejaVu Sans and the pale
+     yellow of kdelibs, framed the way the Kicker balloons are framed. */
+  html[data-theme="kde3"] .crisp-callout {
+    padding: 4px 26px 4px 6px;
+    border-radius: 0;
+    background-color: #ffffe0;
+    font: 11px/1.35 "DejaVu Sans", Verdana, sans-serif;
+  }
+  @keyframes crisp-callout-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  /* The note is a hint, not a decoration: a visitor who asked their system for
+     less motion gets it in place, with no slide and no fade. */
+  @media (prefers-reduced-motion: reduce) {
+    .crisp-callout { animation: none; }
+  }

@@ -13,6 +13,17 @@
      maintenance note, the last update, the related app and the repository and
      Marketplace links the file carries. A field without a value is never
      printed: its row is not created, so neither language can show a placeholder.
+     AT-PROJ-MOBILE-RICH-1 (2026-12-08): under 600px the window stops being a
+     split pane. One screen at a time: the list of projects as a column of
+     tappable cards, then the detail of the project the visitor tapped, with a
+     back button the list returns from; Escape leaves the detail before it
+     closes the window. The breakpoint is the one css/mobile.css styles (599px
+     here and there), the frame above stays the markup's, and the desktop split
+     pane is untouched. The same change renders four optional fields of
+     data/projects.json when, and only when, the file carries them: features,
+     why, models and related links. A project the file does not describe any
+     further prints no empty section in either language, and this file writes
+     no value into that file: it renders what it is given.
      This file adds no content of its own and keeps the behaviours it had: open
      and close from the desktop shortcut, one selection at a time, the arrow
      keys with Home and End, Escape, the language switch and the four themes. */
@@ -42,6 +53,14 @@
   const labels = [];
   let opener = null;
   let current = null;
+  /* AT-PROJ-MOBILE-RICH-1: the phone layout runs the window as two screens, the
+     list and the detail of one project, instead of two panes side by side. The
+     breakpoint here is the one css/mobile.css styles, and the class it toggles
+     is the one that sheet reads: the desktop split pane keeps the markup and
+     the rules it always had. */
+  const MOBILE = '(max-width: 599px)';
+  const mq = typeof window.matchMedia === 'function' ? window.matchMedia(MOBILE) : null;
+  const isMobile = () => !!mq && mq.matches;
 
   const langNow = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   /* Bilingual fields are {en, fr} objects in data/projects.json: read the
@@ -79,6 +98,110 @@
     return n;
   };
   const relabel = () => labels.forEach(write);
+  /* AT-PROJ-MOBILE-RICH-1: the way back of the phone detail screen. Built here
+     and hidden by css/mobile.css, so the desktop pane never shows it and the
+     markup carries no button of its own. */
+  const detailHead = document.getElementById('proj-detail-head');
+  const backBtn = node('button', 'proj-back');
+  backBtn.type = 'button';
+  const backIco = node('span', 'proj-back-ico');
+  backIco.setAttribute('aria-hidden', 'true');
+  backIco.textContent = '\u2190';
+  backBtn.appendChild(backIco);
+  label(backBtn, 'All projects', 'Tous les projets', { aria: true });
+  if (detailHead) detailHead.insertBefore(backBtn, detailHead.firstChild);
+  /* The optional rich fields of data/projects.json. Each of them is a value the
+     file either carries or does not: a list of capabilities (features), why the
+     project exists (why), the models a gateway serves (models) and the tools it
+     sits next to (related, or relatedLinks when the project keeps the single
+     related app of projects.md in related). Every entry is a plain string or a
+     pair of languages, and no value is invented here. */
+  const textPairs = value => {
+    const list = Array.isArray(value) ? value : [value];
+    return list.map(item => {
+      if (item == null || item === '') return null;
+      const en = bi(item, 'en');
+      const fr = bi(item, 'fr') || en;
+      return en || fr ? { en, fr } : null;
+    }).filter(Boolean);
+  };
+  const linkPairs = value => {
+    const list = Array.isArray(value) ? value : [value];
+    return list.map(item => {
+      if (item == null || item === '') return null;
+      const named = typeof item === 'object' && !Array.isArray(item) && item.label != null ? item.label : item;
+      const en = bi(named, 'en');
+      const fr = bi(named, 'fr') || en;
+      if (!en && !fr) return null;
+      const raw = typeof item === 'object' && !Array.isArray(item) && item.href != null ? String(item.href).trim() : '';
+      /* Only a target this page can follow becomes an anchor: a name that is not
+         a URL stays text rather than a link that goes nowhere. */
+      const href = /^(https?:\/\/|\/|#)/i.test(raw) ? raw : '';
+      return { en, fr, href };
+    }).filter(Boolean);
+  };
+  /* One optional section: its heading, then the nodes the caller builds into it.
+     A section is only created when the file carries at least one value for it. */
+  const richSection = (cls, headEn, headFr) => {
+    const section = node('section', 'proj-rich ' + cls);
+    const head = node('h4', 'proj-rich-h');
+    head.appendChild(label(node('span', 'proj-rich-lbl'), headEn, headFr));
+    section.appendChild(head);
+    return section;
+  };
+  const richList = (section, entries, listCls, itemCls, asLink) => {
+    const list = node('ul', listCls);
+    entries.forEach(entry => {
+      const li = node('li', itemCls);
+      if (asLink && entry.href) {
+        const anchor = node('a');
+        anchor.setAttribute('href', entry.href);
+        anchor.setAttribute('rel', 'noopener');
+        label(anchor, entry.en, entry.fr);
+        li.appendChild(anchor);
+      } else {
+        label(li, entry.en, entry.fr);
+      }
+      list.appendChild(li);
+    });
+    section.appendChild(list);
+    return section;
+  };
+  /* The three sections that follow the description of a card, in reading order. */
+  const richFor = project => {
+    const parts = [];
+    const why = textPairs(project.why);
+    if (why.length) {
+      const section = richSection('proj-why-sec', 'Why I built it', "Pourquoi je l'ai construit");
+      why.forEach(entry => {
+        const para = node('p', 'proj-why');
+        label(para, entry.en, entry.fr);
+        section.appendChild(para);
+      });
+      parts.push(section);
+    }
+    const features = textPairs(project.features);
+    if (features.length) {
+      parts.push(richList(richSection('proj-feats', 'Key features', 'Fonctionnalités clés'),
+        features, 'proj-feat-list', 'proj-feat', false));
+    }
+    const models = textPairs(project.models);
+    if (models.length) {
+      parts.push(richList(richSection('proj-models', 'Models served', 'Modèles servis'),
+        models, 'proj-model-list', 'proj-model', false));
+    }
+    return parts;
+  };
+  /* The tools a project sits next to, when the file lists them as links. A
+     project whose related key is still the single related app of projects.md
+     keeps its row in the metadata table of the card instead, as before. */
+  const richRelated = project => {
+    const links = linkPairs(Array.isArray(project.related) ? project.related : null)
+      .concat(linkPairs(project.relatedLinks));
+    if (!links.length) return null;
+    return richList(richSection('proj-related', 'Related tools', 'Outils proches'),
+      links, 'proj-rel-list', 'proj-rel', true);
+  };
   /* The header image alt text follows the page language, like every other
      string of the pane. */
   const syncAlts = lang => {
@@ -108,6 +231,15 @@
   };
   const cardOf = slug => cards.filter(card => card.dataset.proj === slug)[0] || null;
   const itemOf = slug => items.filter(item => item.dataset.proj === slug)[0] || null;
+  /* AT-PROJ-MOBILE-RICH-1: which item claims to have the detail open. On the
+     phone the detail is a screen of its own, so an item only carries the mark
+     while that screen is on; on the desktop the selected item keeps the mark it
+     always had, whether the window is open or not. */
+  const syncExpanded = () => {
+    const open = !isMobile() || win.classList.contains('is-detail');
+    items.forEach(item => item.setAttribute('aria-expanded',
+      String(open && item.dataset.proj === current)));
+  };
   /* The name under the icon of the list, and the repository the status bar
      names, are read from the rendered node, never recomputed from the file. */
   const select = item => {
@@ -117,7 +249,7 @@
     if (!card) return;
     current = slug;
     cards.forEach(c => { c.hidden = c !== card; });
-    items.forEach(i => i.setAttribute('aria-expanded', String(i === item)));
+    syncExpanded();
     const labelNode = item.querySelector('.proj-lbl');
     const name = labelNode ? labelNode.textContent.trim() : slug;
     if (detailName) detailName.textContent = name;
@@ -129,13 +261,38 @@
     if (detailIco && ico) detailIco.setAttribute('src', ico.getAttribute('src'));
     if (detailBody) detailBody.scrollTop = 0;
   };
+  /* AT-PROJ-MOBILE-RICH-1: which of the two screens the phone shows. The list
+     is the screen the window opens on, a tap on a project moves to its detail,
+     and the back button of the detail head returns. On the desktop both panes
+     are on screen, so the class is never set and the pane stays visible with
+     its window. */
+  const setScreen = mode => {
+    const mob = isMobile();
+    const detailScreen = mob && mode === 'detail';
+    win.classList.toggle('is-detail', detailScreen);
+    if (detail) detail.hidden = win.hidden ? true : (mob ? !detailScreen : false);
+    syncExpanded();
+  };
+  /* Crossing the breakpoint leaves no state behind: entering the phone layout
+     drops the geometry a drag wrote and returns to the list, leaving it restores
+     the split pane with the project that was selected. */
+  const applyMode = () => {
+    const mob = isMobile();
+    win.classList.toggle('is-mob', mob);
+    if (mob) {
+      win.classList.remove('is-moved');
+      win.style.left = '';
+      win.style.top = '';
+    }
+    setScreen('list');
+  };
   const openWin = from => {
     opener = from || null;
     win.hidden = false;
     win.classList.remove('is-moved');
     win.style.left = '';
     win.style.top = '';
-    if (detail) detail.hidden = false;
+    setScreen('list');
     if (deskBtn) deskBtn.setAttribute('aria-expanded', 'true');
     /* A project is always selected when the window opens: the one that was
        picked last, or the first one of the list. The list may still be empty
@@ -152,7 +309,7 @@
     /* The pane is hidden with its window, so the Escape key of the other
        in page windows keeps belonging to them (js/context-menu.js,
        js/desktop-icons.js read this flag). */
-    if (detail) detail.hidden = true;
+    setScreen('list');
     if (deskBtn) deskBtn.setAttribute('aria-expanded', 'false');
     if (opener && opener.getClientRects().length) opener.focus();
   };
@@ -169,7 +326,14 @@
     nav.addEventListener('click', e => {
       const target = e.target;
       const item = target && target.closest ? target.closest('.proj-item[data-proj]') : null;
-      if (item && nav.contains(item)) select(item);
+      if (!item || !nav.contains(item)) return;
+      select(item);
+      /* AT-PROJ-MOBILE-RICH-1: on the phone the tap opens the detail screen of
+         that project, and the back button of its head brings the list back. */
+      if (isMobile()) {
+        setScreen('detail');
+        backBtn.focus();
+      }
     });
     nav.addEventListener('keydown', e => {
       const active = document.activeElement;
@@ -199,6 +363,21 @@
     name.textContent = project.name;
     button.appendChild(ico);
     button.appendChild(name);
+    /* AT-PROJ-MOBILE-RICH-1: the phone list is a column of scannable cards, so
+       each row also carries the description the file publishes, in both
+       languages like the description of a card. The desktop icon view hides it
+       (css/mobile.css), so the 32px icon and the one name line it had are
+       unchanged there. */
+    const desc = node('span', 'proj-item-desc');
+    const descEn = node('span', 'proj-l');
+    descEn.setAttribute('data-lang', 'en');
+    descEn.textContent = bi(project.description, 'en');
+    const descFr = node('span', 'proj-l');
+    descFr.setAttribute('data-lang', 'fr');
+    descFr.textContent = bi(project.description, 'fr');
+    desc.appendChild(descEn);
+    desc.appendChild(descFr);
+    button.appendChild(desc);
     li.appendChild(button);
     return li;
   };
@@ -262,6 +441,10 @@
     desc.appendChild(descEn);
     desc.appendChild(descFr);
     card.appendChild(desc);
+    /* AT-PROJ-MOBILE-RICH-1: why the project exists, what it does and the models
+       it serves, when data/projects.json carries them. Nothing is printed for a
+       key the file leaves out, so no heading ever sits over an empty list. */
+    richFor(project).forEach(part => card.appendChild(part));
     /* Tags: the first language of the stack and the licence, as projects.md
        states them, plus the experimental mark of the projects it flags. */
     const badges = node('ul', 'proj-badges');
@@ -302,6 +485,11 @@
       fields.appendChild(row);
     }
     card.appendChild(fields);
+    /* The tools the project sits next to, once the metadata table has named the
+       related app: a project the file gives no link list for keeps the row and
+       gets no section here. */
+    const relatedPart = richRelated(project);
+    if (relatedPart) card.appendChild(relatedPart);
     const actions = node('div', 'proj-actions');
     if (project.github) {
       const gh = node('a', 'proj-pbtn');
@@ -410,18 +598,52 @@
     else closeWin();
   });
   if (winClose) winClose.addEventListener('click', closeWin);
+  /* AT-PROJ-MOBILE-RICH-1: the back button is the way out of the detail screen
+     of a phone, and it keeps the project selected so the list marks it. */
+  backBtn.addEventListener('click', () => {
+    setScreen('list');
+    const item = itemOf(current);
+    if (item) item.focus();
+  });
   /* The window drags by its own title bar through the shared helper. The pane
-     is not a window any more, so it does not drag and has no geometry. */
-  if (winBar && Profile.drag) Profile.drag.attach(winBar, win, { moved: true, pin: true });
+     is not a window any more, so it does not drag and has no geometry. The
+     phone screen fills the viewport, so the bar stops dragging there: the press
+     is swallowed before the helper sees it. */
+  if (winBar && Profile.drag && !isMobile()) {
+    Profile.drag.attach(winBar, win, { moved: true, pin: true });
+  }
+  if (winBar) {
+    win.addEventListener('pointerdown', e => {
+      if (!isMobile()) return;
+      if (e.target === winBar || (winBar.contains(e.target) && !e.target.closest('button'))) {
+        e.stopPropagation();
+      }
+    }, true);
+  }
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || win.hidden) return;
     e.preventDefault();
+    /* On the phone Escape leaves the detail screen before it closes the window,
+       the way the back button does. */
+    if (isMobile() && win.classList.contains('is-detail')) {
+      setScreen('list');
+      const item = itemOf(current);
+      if (item) item.focus();
+      return;
+    }
     closeWin();
   });
   document.addEventListener('profile-langchange', () => {
     relabel();
     syncAlts(langNow());
   });
-  if (detail) detail.hidden = true;
+  /* The layout follows the viewport it is drawn in, at load and on every cross
+     of the breakpoint, so a window resized from the desktop to a phone width
+     returns to the list instead of keeping a two pane state. */
+  if (mq) {
+    if (typeof mq.addEventListener === 'function') mq.addEventListener('change', applyMode);
+    else if (typeof mq.addListener === 'function') mq.addListener(applyMode);
+  }
+  applyMode();
   boot();
 })();

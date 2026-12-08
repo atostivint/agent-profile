@@ -348,17 +348,62 @@ window.__PROJECTS_CHECKS = async () => {
       click('#desk-projets');
       await waitFor(() => visible(q('#proj-win')), 800);
       const reopened = visible(q('#proj-win')) && qa('#proj-detail .proj-card:not([hidden])').length === 1;
-      /* phones: the two panes stack and the pane keeps the full width */
+      /* AT-PROJ-MOBILE-RICH-1: under 600px the folder is one screen at a time,
+         not two panes side by side. The list fills the window; a tap opens the
+         detail of that project, which carries the back button of its head; the
+         back button and Escape both return to the list before the window
+         closes. Nothing overflows the document or the window, every row of the
+         list is a card with the description of the file in it, and no target is
+         under the 24px a finger needs. */
       frame.style.width = '390px';
       frame.style.height = '760px';
-      await sleep(220);
-      const stackCs = w().getComputedStyle(q('#proj-win .proj-body')).flexDirection;
-      const paneMargin = w().getComputedStyle(pane).marginTop;
-      const mobileOk = stackCs === 'column' && paneMargin === '0px' &&
-                       pane.getBoundingClientRect().width >= q('#proj-win').getBoundingClientRect().width - 8;
+      await sleep(260);
+      const winEl = q('#proj-win');
+      const navEl = q('#proj-win .proj-nav');
+      const rootEl = d().documentElement;
+      const boxOf = el => el.getBoundingClientRect();
+      const winBox = boxOf(winEl);
+      const listOk = w().matchMedia('(max-width: 599px)').matches &&
+                     w().getComputedStyle(q('#proj-win .proj-body')).flexDirection === 'column' &&
+                     visible(navEl) && hidden(pane) && hidden(q('#proj-detail .proj-back')) &&
+                     Math.round(boxOf(navEl).width) >= Math.round(winBox.width) - 8 &&
+                     Math.round(winBox.width) >= rootEl.clientWidth - 1 &&
+                     rootEl.scrollWidth === rootEl.clientWidth &&
+                     winEl.scrollWidth <= winEl.clientWidth + 1;
+      const rows = qa('#proj-win .proj-item');
+      const rowsOk = rows.length === fileCount &&
+                     rows.every(el => Math.round(boxOf(el).height) >= 24) &&
+                     /* a row fills the list pane, whatever its scrollbar */
+                     rows.every(el => Math.abs(Math.round(boxOf(el).width) - navEl.clientWidth) <= 2) &&
+                     rows.every(el => visible(el.querySelector('.proj-item-desc')) &&
+                                      !!el.querySelector('.proj-item-desc .proj-l[data-lang="en"]').textContent.trim());
+      /* measured here, read in the verdict line below: the window is closed by
+         the time the line is built, so its boxes read 0x0 then. */
+      const mobDiag = 'win' + Math.round(winBox.width) + ' viewport' + rootEl.clientWidth +
+                      ' nav' + Math.round(boxOf(navEl).width) +
+                      ' row' + (rows[0] ? Math.round(boxOf(rows[0]).width) + 'x' + Math.round(boxOf(rows[0]).height) : 'none');
+      click('#proj-win .proj-item[data-proj="memedl"]');
+      const detailOpened = await waitFor(() => visible(q('#proj-detail')) && hidden(navEl), 800);
+      const backEl = q('#proj-detail .proj-back');
+      const detailOk = detailOpened && visible(backEl) &&
+                       Math.round(boxOf(backEl).width) >= 24 && Math.round(boxOf(backEl).height) >= 24 &&
+                       ((q('#proj-detail-name') || {}).textContent || '').trim() === 'memedl' &&
+                       Math.round(boxOf(pane).width) >= Math.round(winBox.width) - 8 &&
+                       qa('#proj-detail .proj-card:not([hidden])').length === 1 &&
+                       rootEl.scrollWidth === rootEl.clientWidth &&
+                       winEl.scrollWidth <= winEl.clientWidth + 1;
+      click('#proj-detail .proj-back');
+      const backToList = await waitFor(() => visible(navEl) && hidden(q('#proj-detail')) && visible(winEl), 800);
+      /* Escape leaves the detail screen before it closes the window, so a phone
+         back gesture does not throw the visitor out of the folder. */
+      click('#proj-win .proj-item[data-proj="memedl"]');
+      await waitFor(() => visible(q('#proj-detail')), 800);
+      w().document.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
+      const escapeDetail = await waitFor(() => visible(navEl) && hidden(q('#proj-detail')) && visible(winEl), 800);
+      const mobileOk = listOk && rowsOk && detailOk && backToList && escapeDetail;
       frame.style.width = '1000px';
       frame.style.height = '700px';
-      await sleep(160);
+      await sleep(200);
       click('#proj-close');
       const closed = await waitFor(() => hidden(q('#proj-win')), 600);
       /* AT-STATUSBAR-1: the System Properties window keeps its XP status bar. */
@@ -424,13 +469,59 @@ window.__PROJECTS_CHECKS = async () => {
       } catch (e) {
         catalogueDetail = 'error=' + (e && e.message);
       }
+      /* AT-PROJ-MOBILE-RICH-1: the four optional rich fields a card knows how to
+         render (features, why, models, related links). The block reads the
+         renderer back to prove it reads those four keys, then asserts the state
+         the file is in: while no project declares one of them, the pane prints no
+         section of theirs in either language (no heading over an empty list);
+         and if a project does declare one, its card must carry the section, in
+         both languages. The two halves keep the assertion honest whichever way
+         Alexandre fills the file. */
+      let richOk = false;
+      let richDetail = 'fetch-failed';
+      try {
+        const src = await (await fetch('js/projects-explorer.js', { cache: 'no-store' })).text();
+        const reads = ['project.features', 'project.why', 'project.models', 'project.relatedLinks']
+          .filter(key => src.indexOf(key) >= 0).length;
+        const richCat = await (await fetch('data/projects.json', { cache: 'no-store' })).json();
+        const withRich = richCat.projects.filter(p => p.features || p.why || p.models ||
+                                                    Array.isArray(p.related) || p.relatedLinks);
+        const declared = withRich.length;
+        const sections = qa('#proj-detail .proj-rich').length;
+        const headings = qa('#proj-detail .proj-rich-h').length;
+        const cardsWith = qa('#proj-detail .proj-card').filter(card =>
+          withRich.some(p => p.id === card.dataset.proj));
+        /* The headings of the four sections are the only place they could reach
+           the pane, so the sweep reads the pane in both languages. */
+        const LABELS_FR = /Fonctionnalités clés|Modèles servis|Pourquoi je l'ai construit|Outils proches/;
+        const LABELS_EN = /Key features|Models served|Why I built it|Related tools/;
+        await setLang('fr');
+        const frText = (q('#proj-detail') || {}).textContent || '';
+        await setLang('en');
+        const enText = (q('#proj-detail') || {}).textContent || '';
+        if (declared === 0) {
+          richOk = sections === 0 && headings === 0 &&
+                   !LABELS_FR.test(frText) && !LABELS_EN.test(enText);
+        } else {
+          richOk = cardsWith.length === declared &&
+                   cardsWith.every(card => card.querySelectorAll('.proj-rich').length > 0) &&
+                   LABELS_FR.test(frText) && LABELS_EN.test(enText);
+        }
+        richOk = richOk && reads === 4 && qa('#proj-detail .proj-card').length === fileCount;
+        richDetail = reads + '/4 keys read, ' + declared + ' declared in the file, ' +
+                     cardsWith.length + ' card(s) with a section, ' + sections + ' section(s), ' +
+                     headings + ' heading(s), labels fr=' + LABELS_FR.test(frText) +
+                     ' en=' + LABELS_EN.test(enText);
+      } catch (e) {
+        richDetail = 'error=' + (e && e.message);
+      }
       const ok = dedupEn && dedupFr && noHeroDetails && markOk && winOpen && grouped && paneInWin &&
                  firstOk && heroOk && cardsOk && singleSource && langOk &&
                  imgsOk === fileCount && gridOk && frameOk && barOk && barIcoOk && barIcoSingle && closeOk &&
                  winStatusOk && panelOk && swapped && selOk && titleOk &&
                  statusOk && btnsOk && btnIconsOk && fieldsOk && swapped2 && noMk && licNotSpecified &&
                  winClosed && paneClosed && reopened && mobileOk && closed && pStatusOk && propsClosed &&
-                 catalogueOk;
+                 catalogueOk && richOk;
       return { ok, detail: 'dedup=' + dedupEn + '/' + dedupFr + '/' + noHeroDetails +
                           ', mark=' + markOk + ' (' + markPath + '/' + markServed + ')' +
                           ', win=' + winOpen + '/' + grouped + ', imgs=' + imgsOk + '/' + gridOk +
@@ -445,7 +536,9 @@ window.__PROJECTS_CHECKS = async () => {
                           ' ' + mkIco.w + 'x' + mkIco.h + '/' + mkIcoServed + ')' +
                           ', fields=' + fieldsOk + ', memedl=' + swapped2 + '/' + noMk + '/' + licNotSpecified +
                           ', close=' + winClosed + '/' + paneClosed + '/' + reopened +
-                          ', mobile=' + mobileOk + ' (' + stackCs + '/' + paneMargin + ')' +
+                          ', mobile=' + mobileOk + ' (' + listOk + '/' + rowsOk + '/' + detailOk +
+                          '/' + backToList + '/' + escapeDetail + ' ' + mobDiag + ')' +
+                          ', rich=' + richOk + ' (' + richDetail + ')' +
                           ', props=' + pStatusOk + '/' + propsClosed +
                           ', catalogue=' + catalogueOk + ' (' + catalogueDetail + ')' };
 };

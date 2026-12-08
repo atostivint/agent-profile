@@ -256,3 +256,145 @@
     html[data-theme] .win .body .retro-page .skills-finder.retro-box { margin-top: 8px; }
     html[data-theme] .win .body .retro-page .retro-view ul.skills-list { margin-top: 8px; }
   }
+
+/* ---- AT-PROJ-MOBILE-RICH-1: a phone layout of its own for the Projets window
+   Under 600px the folder stops being two panes side by side. The window fills
+   the viewport and shows one screen at a time: the list of projects as a column
+   of tappable cards (icon, name, one line or two of the description the file
+   publishes), then the detail of the project the visitor tapped, with the back
+   button of its head to return. js/projects-explorer.js moves the class this
+   block reads; above the breakpoint the desktop split pane keeps its rules in
+   css/projects-explorer.css and this sheet only hides what it adds.
+   The head of this block, outside the breakpoint, declares the two pieces the
+   desktop does not show and the rich fields a card renders when
+   data/projects.json carries them. */
+
+  /* The phone only pieces: hidden everywhere else. */
+  .proj-back,
+  .proj-item-desc { display: none; }
+
+  /* AT-PROJ-MOBILE-RICH-1: the optional rich fields of a card, the same in both
+     layouts. No rule invents content: a card without one of these keys gets no
+     section from js/projects-explorer.js, so nothing here has to be hidden. */
+  .proj-rich { margin: 0 0 10px; }
+  .proj-rich-h {
+    margin: 0 0 4px; font-size: 10.5px; font-weight: 700;
+    letter-spacing: .05em; text-transform: uppercase; color: var(--dim);
+  }
+  .proj-why { margin: 0 0 8px; font-size: 12px; line-height: 1.45; color: var(--ink); }
+  .proj-why:last-child { margin-bottom: 0; }
+  .proj-feat-list {
+    margin: 0; padding: 0 0 0 16px; list-style: disc;
+    font-size: 12px; line-height: 1.45; color: var(--ink);
+  }
+  .proj-feat { margin: 0 0 2px; overflow-wrap: anywhere; }
+  .proj-model-list {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    margin: 0; padding: 0; list-style: none;
+  }
+  .proj-model {
+    padding: 1px 7px; border: 1px solid var(--line); border-radius: 9px;
+    background: var(--tint); color: var(--ink); font-size: 10.5px; line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .proj-rel-list { margin: 0; padding: 0; list-style: none; font-size: 12px; line-height: 1.5; }
+  .proj-rel { overflow-wrap: anywhere; }
+  .proj-rel a { color: var(--accent); }
+  .proj-rel a:hover, .proj-rel a:focus-visible { text-decoration: underline; }
+
+  /* The phone layout. The window is the screen: no split pane, no cramped
+     sub-pane of 45vh, and nothing wider than the viewport. */
+  @media (max-width: 599px) {
+    html[data-theme] .proj-win {
+      left: 0; top: 0; right: 0; bottom: 0;
+      width: auto; height: auto; max-height: none;
+      transform: none; margin: 0; border-radius: 0;
+    }
+    /* The bar of the phone screen keeps a 32px close button, the touch target
+       the caption buttons of a desktop window do not need to be. The XP
+       minimize button is styled by css/window-chrome.css and
+       css/theme-xp-dark.css through .proj-bar .xp-min-btn, so it is named the
+       same way here rather than through .proj-btn alone. */
+    html[data-theme] .proj-bar { padding: 5px 6px 5px 8px; }
+    html[data-theme] .proj-btn,
+    html[data-theme] .proj-bar .xp-min-btn {
+      width: 32px; height: 32px; min-width: 32px; min-height: 32px;
+    }
+    /* The two links at the bottom of a card are buttons to a thumb: they keep
+       the 32px height of the bar buttons instead of the 23px of the desktop. */
+    html[data-theme] .proj-pbtn { min-height: 32px; }
+    html[data-theme] .proj-body { flex-direction: column; }
+    /* One screen at a time: the list fills the window and scrolls on its own,
+       the detail takes the whole width when the class says so. */
+    html[data-theme] .proj-win.is-mob.is-detail .proj-nav { display: none; }
+    html[data-theme] .proj-nav {
+      flex: 1 1 auto; width: 100%; max-height: none; min-height: 0;
+      padding: 0 0 12px; overflow-y: auto; overscroll-behavior: contain;
+      border-right: 0; border-bottom: 0;
+    }
+    html[data-theme] .proj-cat {
+      margin: 14px 14px 6px; padding: 2px 0; font-size: 11px;
+      /* The heading of a group stays at the top of the scrolling list, so a
+         finger that has scrolled knows which group it is reading. */
+      position: sticky; top: 0; z-index: 1; background: var(--panel);
+    }
+    html[data-theme] .proj-list { margin: 0; padding: 0; }
+    /* A row of the list is a card: icon on the left, name and description on
+       the right, separated by the divider of a list of rows. */
+    html[data-theme] .proj-item {
+      display: grid; grid-template-columns: 32px minmax(0, 1fr);
+      align-items: center; gap: 2px 10px;
+      min-height: 56px; padding: 10px 14px;
+      border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+      font-size: 13px;
+    }
+    html[data-theme] .proj-item img { grid-row: 1 / span 2; width: 32px; height: 32px; }
+    html[data-theme] .proj-lbl { grid-column: 2; font-weight: 600; line-height: 1.3; }
+    html[data-theme] .proj-item-desc {
+      grid-column: 2; display: -webkit-box; -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2; overflow: hidden;
+      color: var(--dim); font-size: 12px; line-height: 1.35;
+    }
+    /* The detail screen: the back button, the head that names the project, the
+       card it scrolls. */
+    html[data-theme] .proj-detail {
+      flex: 1 1 auto; width: 100%; min-height: 0; display: flex;
+      flex-direction: column; overflow: hidden;
+    }
+    /* The one pane of the list screen is away: the sheet shows the list only, so
+       the screen the visitor did not ask for keeps no room at all. */
+    html[data-theme] .proj-detail[hidden] { display: none; }
+    html[data-theme] .proj-head { padding: 5px 8px; }
+    html[data-theme] .proj-title { font-size: 12.5px; }
+    html[data-theme] .proj-back {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex: 0 0 auto; min-width: 32px; min-height: 32px; padding: 0 4px;
+      border: 1px solid var(--line); border-radius: 3px;
+      background: var(--tint); color: var(--ink);
+      font: inherit; font-size: 16px; line-height: 1; cursor: pointer;
+    }
+    html[data-theme] .proj-back:hover,
+    html[data-theme] .proj-back:focus-visible { border-color: var(--accent); }
+    html[data-theme] .proj-back-ico { display: block; }
+    html[data-theme] .proj-detail-body { padding: 12px 14px 16px; }
+    html[data-theme] .proj-hero-img { max-height: 170px; }
+    html[data-theme] .proj-name { font-size: 15px; }
+    html[data-theme] .proj-desc { font-size: 12.5px; }
+    /* The status bar of the window keeps its cells whole instead of clipping
+       them to a single line: the name of the repository takes a line of its
+       own, the object count and the two links share the next one, and no
+       cell is wider than the screen. */
+    html[data-theme] .proj-status {
+      flex-wrap: wrap; height: auto; padding: 3px 4px; font-size: 10.5px;
+      row-gap: 2px;
+    }
+    html[data-theme] .proj-st-cell {
+      flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 1px 5px;
+    }
+    html[data-theme] .proj-st-cell:first-child { flex: 1 1 100%; }
+    /* The scroll position cell and the resize grip of the XP status bar are
+       desktop chrome: on a phone the sheet scrolls full width and nothing
+       resizes, so both leave rather than print a 0 %. */
+    html[data-theme] .proj-status .sb-pos,
+    html[data-theme] .proj-status .sb-grip { display: none; }
+  }

@@ -821,20 +821,6 @@
     });
   }
 
-  /* AT-CLEANUP-1: the projects window lists 18 entries, so the helper waits
-     for 18 thumbnails, not the 9 of the old grid. The 20 x 150ms budget is
-     unchanged. */
-  async function waitImages(lang) {
-    const all = [...d().querySelectorAll('#lang-' + lang + ' ul.projects img')];
-    all.forEach(x => { x.loading = 'eager'; x.src = x.src; });
-    for (let i = 0; i < 20; i++) {
-      const n = [...d().querySelectorAll('#lang-' + lang + ' ul.projects img')].filter(x => x.naturalWidth > 0).length;
-      if (n === 18) return n;
-      await sleep(150);
-    }
-    return [...d().querySelectorAll('#lang-' + lang + ' ul.projects img')].filter(x => x.naturalWidth > 0).length;
-  }
-
   /* Suites push [name, fn] here in document order, so the runner keeps the
      original execution order whichever file a test lives in. */
   window.__TESTS = [];
@@ -868,8 +854,8 @@
 
   /* Every helper a test body calls has to be a window property, because the
      bodies are evaluated in the suite scripts and resolve there first. The
-     list is the exact set the ten bodies reference; waitImages, watch,
-     tbody, summary, passed and failed are harness only and stay private. */
+     list is the exact set the ten bodies reference; watch, tbody, summary,
+     passed and failed are harness only and stay private. */
   const published = {
     frame, errors, sleep, waitFor, w, d, q, qa, mainPanel, panelScroller,
     spriteLoaded, visible, hidden, cssPseudo, stylesText, click, setLang, ensureEnglish,

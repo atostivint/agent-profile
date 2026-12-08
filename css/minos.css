@@ -61,6 +61,18 @@
        the paper: measured with the same Page.printToPDF call, `visibility:
        hidden` prints the same 4 pages as the profile without the rule. */
     #desk { visibility: hidden !important; }
+    /* AT-CLEANUP-2: an invisible box still holds its track, and the wallpaper
+       of <body> showed through it as a 132px band down the left edge of every
+       printed page. One column closes the track: at the 794px of an A4 the
+       .win went from x=146 to x=14 and from 634px to 766px wide, the whole
+       content box of main, and the strip from 132px to 794px of nothing. A
+       zero height keeps that strip, which stays a grid item, from opening a
+       blank row above the window: with the single column alone the profile
+       printed 5 pages, one of them the empty 100vh the strip reserves. The
+       `!important` is there because css/mobile.css loads after this sheet and
+       sets the two column track at equal specificity. */
+    .shell { grid-template-columns: minmax(0, 1fr) !important; }
+    #desk { height: 0; min-height: 0; padding: 0; }
     .rail, .bar, .rail-backdrop, .rail-toggle, .rail-drawer-head { display: none; }
     .win { border: 0; box-shadow: none; margin: 0; max-width: none; }
     .win .body { padding: 0; }

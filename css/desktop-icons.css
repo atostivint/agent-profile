@@ -329,7 +329,11 @@
   html[data-theme="xp"] .trash-table tbody tr:hover { background: #eaf2fd; }
   html[data-theme="xp"] .trash-item[aria-selected="true"] { background: #316ac5; color: #ffffff; }
   html[data-theme="xp"] .trash-type, html[data-theme="xp"] .trash-size { color: #465770; }
-  html[data-theme="xp"] .trash-empty { border-color: #d4d0c8; color: #8d8a7d; }
+  /* AT-CLEANUP-2: the empty-bin note sat at #8d8a7d on the white well of the
+     list, 3.46:1, under the 4.5:1 of WCAG 2.1 AA for body text. It takes the
+     #6f6c62 measured on the disabled task of the same window (5.25:1), so the
+     muted grey of the theme is one value, not two. */
+  html[data-theme="xp"] .trash-empty { border-color: #d4d0c8; color: #6f6c62; }
   /* The one cell of the XP status bar, sunken like the cells of the other two
      windows (css/projects-explorer.css draws the same relief). */
   html[data-theme="xp"] .trash-count {

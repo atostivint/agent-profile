@@ -318,15 +318,25 @@
      can be mounted again without writing new CSS. */
   .touch-menu { display: none; }
 
-  /* ---- reading view (AT-A11Y-READ-1) -----------------------------------
+  /* ---- reading view / readability mode (AT-A11Y-READ-1, AT-READMODE-1) --
      An opt-in preference, one row of the context menu ("Affichage epure" /
-     "Reading view"), that flattens the desktop into a sheet of text. It hides
-     what is decoration and keeps what is content: the wallpaper, the shortcut
-     strip, the Recycle Bin, the build watermark, the window caption bar, the
-     toolbar, the address bar, the information bar, the status bar, the resize
-     handles and the decorative prefix of h1, h2 and h3. No token is redefined,
-     so the palette and the measured contrast documented at the top of this
-     sheet are exactly what the reader gets; nothing here lowers a ratio.
+     "Readability mode"), that turns the desktop into one clean sheet. It hides
+     what is desktop and what is browser chrome and keeps only .retro-page: the
+     wallpaper, the shortcut strip and its icons, the Recycle Bin, the build
+     watermark, the taskbar with its Start buttons and its two menus, the window
+     caption bar, the toolbar, the address bar, the information bar, the status
+     bar, the resize handles and the decorative prefix of h1, h2 and h3.
+     AT-READMODE-1 completes the mode: the taskbar leaves with the rest, the
+     sheet takes the whole width of the viewport under one fixed bar, and that
+     bar carries the single button that returns to the desktop. The panel
+     inside the sheet stays the only scroll box, so the window never grows a
+     second scrollbar on the way.
+
+     No token is redefined, so the palette and the measured contrast documented
+     at the top of this sheet are exactly what the reader gets; nothing here
+     lowers a ratio. Nothing here animates either, which is why the mode has the
+     same shape under prefers-reduced-motion: no transition, no keyframe, and
+     the one hover of the button below is a colour change that needs none.
 
      The hooks are html[data-theme][data-reading="pure"], never a bare class.
      This sheet loads first, so a rule that has to win against css/theme-*.css,
@@ -335,13 +345,19 @@
 
      The attribute is written by js/context-menu.js, kept in localStorage under
      profile-reading, and never set by the page on its own: a visitor who never
-     asks for it keeps the desktop, XP Luna included. The reading view is
-     reversible from the same menu, so the language flag it hides behind it is
-     two keystrokes away (Shift+F10 or the ContextMenu key, then the row). */
+     asks for it keeps the desktop, Christmas included. The mode is reversible
+     from two places: the row of that menu, and the button of the fixed bar
+     this sheet paints. js/context-menu.js builds the bar at runtime, the way
+     js/crisp.js builds its callout, because index.html is a HOLD file in that
+     lane and no markup may be added to it. */
   html[data-theme][data-reading="pure"] .shell { grid-template-columns: minmax(0, 1fr); }
+  html[data-theme][data-reading="pure"] main { padding: 0; }
   html[data-theme][data-reading="pure"] .desk,
   html[data-theme][data-reading="pure"] .desk-trash,
   html[data-theme][data-reading="pure"] .desk-version,
+  html[data-theme][data-reading="pure"] .tb-bar,
+  html[data-theme][data-reading="pure"] .tb-menu,
+  html[data-theme][data-reading="pure"] .tb-kmenu,
   html[data-theme][data-reading="pure"] .bar,
   html[data-theme][data-reading="pure"] .konq-menubar,
   html[data-theme][data-reading="pure"] .konq-toolbar,
@@ -351,33 +367,90 @@
   html[data-theme][data-reading="pure"] .ie-infobar,
   html[data-theme][data-reading="pure"] .xp-statusbar,
   html[data-theme][data-reading="pure"] .rz { display: none; }
-  /* The window stops being a window: one flat sheet on the document surface,
-     same measure, same padding rhythm, no frame and no shadow. */
+
+  /* The way back: one fixed bar at the top of the viewport, built by
+     js/context-menu.js and hidden the rest of the time, so it adds no pixel
+     and no tab stop outside the mode. Its 44 px are the height of the touch
+     target of its button and the offset the sheet starts at, so no line of the
+     document ever runs under it. z-index 200 sits above the desktop (1) and
+     the window (10) and under every transient panel the page opens (the
+     context menu at 300, the Start menus at 380, the tooltips at 400, the skip
+     link at 500). Background and border are theme tokens, so XP Luna, Dark XP,
+     Mandriva KDE 3.5 and Christmas each paint their own chrome and no new
+     ratio has to be measured. */
+  .readmode-bar { display: none; }
+  html[data-theme][data-reading="pure"] .readmode-bar {
+    display: flex; align-items: center; gap: 8px;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    box-sizing: border-box; height: 44px; padding: 0 8px;
+    background: var(--chrome); color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    font-family: Tahoma, Verdana, sans-serif; font-size: 12px;
+  }
+  .readmode-exit {
+    display: inline-flex; align-items: center; gap: 7px;
+    min-height: 32px; max-width: 100%; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 3px;
+    background: var(--panel); color: var(--ink);
+    font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+  }
+  .readmode-exit:hover { background: var(--bg); }
+  .readmode-exit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* The window stops being a window: the sheet takes the whole viewport under
+     the bar, with no frame, no shadow and no width of its own. The 44 px above
+     it are the bar, the 8 px below are the breathing room the desktop margin
+     used to give it, and main drops its own 26 px gutter so no white column
+     frames the sheet. The measure moves to the prose, in the rule below. */
   html[data-theme][data-reading="pure"] .win {
-    max-width: 46rem; margin: 10px auto 24px;
+    max-width: none; width: 100%; margin: 44px 0 8px;
     border: 0; border-radius: 0; box-shadow: none; background: var(--panel);
   }
   @media (min-width: 601px) {
-    html[data-theme][data-reading="pure"] .win {
-      height: calc(100vh - 34px); max-height: calc(100vh - 34px);
-    }
+    html[data-theme][data-reading="pure"] .win,
     html[data-theme][data-reading="pure"] .win.is-maximized {
-      height: calc(100vh - 16px); max-height: calc(100vh - 16px); margin: 8px;
+      height: calc(100vh - 52px); max-height: calc(100vh - 52px);
     }
+    html[data-theme][data-reading="pure"] .win.is-maximized { margin: 44px 0 8px; }
   }
-  html[data-theme][data-reading="pure"] .win .body { padding: 26px 30px 34px; }
+  /* The sheet is full width, the prose is not. Widening the window to the
+     viewport would otherwise hand a paragraph the whole 1370 px of a desktop,
+     twice the 635 px the same paragraph had in the 46 rem sheet, and no reader
+     follows a 200 character line. 82ch of the sheet's 13 px face is that
+     measure back (measured 679 px in Tahoma and 758 px in the KDE 3.5 face, at
+     1370), so the panel and its cards take the room the screen gives them and
+     the sentences keep the length they had. The selector names the two
+     wrappers and the sheet's own class, one attribute and one class above the
+     `max-width: none` floor of css/portfolio.css (.win .body .retro-page
+     .retro-page, 0,4,1), so it wins without an !important. */
+  html[data-theme][data-reading="pure"] .win .body .retro-page p,
+  html[data-theme][data-reading="pure"] .win .body .retro-page blockquote p { max-width: 82ch; }
+  /* The callout of the chat is desktop furniture too: it is pinned over the
+     bottom right corner of the viewport, which the sheet now fills, and the
+     mode keeps the way to the same chat in the header of the sheet. */
+  html[data-theme][data-reading="pure"] .crisp-callout { display: none; }
+  html[data-theme][data-reading="pure"] .win .body { padding: 0; }
+  /* Under 600 px the sheet keeps its natural height and the document scrolls
+     under the bar, which stays fixed: the one column layout of css/mobile.css
+     is untouched. */
   @media (max-width: 600px) {
-    html[data-theme][data-reading="pure"] .win { margin: 6px 0 18px; }
-    html[data-theme][data-reading="pure"] .win .body { padding: 18px 16px 24px; }
+    html[data-theme][data-reading="pure"] .win,
+    html[data-theme][data-reading="pure"] .win.is-maximized {
+      height: auto; max-height: none; margin: 44px 0 0;
+    }
   }
   /* Paper under the sheet, not wallpaper: the desktop picture is a decoration
      of the desktop, and on kde3 the blue --bg would otherwise frame the sheet
-     in a colour no text of the document is measured against. */
+     in a colour no text of the document is measured against. The two snowfall
+     layers of the Christmas theme are desktop decoration too, and both are
+     fixed over the whole viewport, so they leave with the wallpaper. */
   html[data-theme][data-reading="pure"] body {
     background-color: var(--panel);
     background-image: none;
     background-attachment: scroll;
   }
+  html[data-theme][data-reading="pure"] body::before,
+  html[data-theme][data-reading="pure"] body::after { display: none; }
   html[data-theme][data-reading="pure"] h1::before,
   html[data-theme][data-reading="pure"] h2::before,
   html[data-theme][data-reading="pure"] h3::before { content: none; }

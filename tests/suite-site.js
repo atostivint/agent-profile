@@ -733,11 +733,14 @@ window.__TESTS.push(
       await reloadFrame();
       const dismissCleared = !q('#minos-assistant input[type="checkbox"]').checked;
       const dismissOk = dismissStored && dismissFlagRead && dismissHolds && dismissCleared;
-      /* AT-A11Y-READ-1: the reading view, the checkbox row the context menu
-         carries next to the theme cascade. Turning it on must flatten the
-         desktop (shortcut strip, Recycle Bin, build watermark, caption bar,
-         toolbar, status bar, wallpaper, window frame) without touching a
-         token, and the choice must be kept in localStorage and survive a
+      /* AT-A11Y-READ-1 / AT-READMODE-1: the readability mode, the checkbox row
+         the context menu carries next to the theme cascade. Turning it on must
+         leave the sheet alone on screen: shortcut strip, Recycle Bin, build
+         watermark, taskbar, caption bar, toolbar, address bar, information bar,
+         status bar, window frame and wallpaper all leave, the sheet takes the
+         width of the viewport and the prose keeps its measure. The way back is
+         the button of the bar the mode builds, and the row of the menu still
+         toggles both ways. The choice is kept in localStorage and survives a
          reload. It ends off and with no preference left, because the harness
          has to pass twice in a row. */
       await setTheme('xp');
@@ -746,8 +749,13 @@ window.__TESTS.push(
       try { w().localStorage.removeItem('profile-reading'); } catch (e) {}
       await reloadFrame();
       const read = () => d().documentElement.getAttribute('data-reading');
+      /* AT-READMODE-1: the bar of the mode is built once and hidden by
+         css/base.css outside it, so a stored mode is complete on the first
+         frame of a reload. The desktop is the reference: the taskbar holds the
+         bottom of the screen and the bar of the mode is not there. */
       const readingOff = read() === null && visible(q('.desk')) && visible(q('.win > .bar')) &&
-                         visible(q('#desk-version')) &&
+                         visible(q('#desk-version')) && visible(q('.tb-bar')) &&
+                         hidden(q('#readmode-bar')) &&
                          q('#xp-reading-toggle').getAttribute('aria-checked') === 'false' &&
                          !w().localStorage.getItem('profile-reading');
       /* The label follows the language of the page, like every other row. */
@@ -784,8 +792,20 @@ window.__TESTS.push(
       const proseW = proseP ? proseP.getBoundingClientRect().width : 0;
       const proseColW = proseColumn ? proseColumn.clientWidth : 0;
       const css = await stylesText();
+      /* AT-READMODE-1: the mode leaves one sheet on screen and one control to
+         leave it. The frame is the viewport, the bar is the top row of it, the
+         bar carries one button with a real target, and the sheet under it is
+         the only thing painted: the desktop furniture and the whole browser
+         chrome of the window are gone, taskbar included. */
+      const frameW = d().documentElement.clientWidth;
+      const pageOn = qa('.retro-page').find(el => visible(el)) || null;
+      const winOn = q('.win').getBoundingClientRect();
+      const barOn = q('#readmode-bar') ? q('#readmode-bar').getBoundingClientRect() : null;
+      const exitOn = q('#readmode-exit') ? q('#readmode-exit').getBoundingClientRect() : null;
+      const exitLabelEn = q('#readmode-exit') ? q('#readmode-exit').textContent.trim() : '';
       const readingOn = read() === 'pure' && menuStaysOpen &&
         hidden(q('.desk')) && hidden(q('#desk-trash')) && hidden(q('#desk-version')) &&
+        hidden(q('.tb-bar')) && hidden(q('.tb-menu')) &&
         hidden(q('.win > .bar')) && hidden(q('.xp-toolbar')) && hidden(q('.xp-statusbar')) &&
         w().getComputedStyle(d().body).backgroundImage === 'none' &&
         w().getComputedStyle(q('.win')).borderTopWidth === '0px' &&
@@ -793,36 +813,81 @@ window.__TESTS.push(
         /max-width:\s*68ch/.test(css) && !!proseP && !!proseCs &&
         proseCs.fontSize === '13px' &&
         (isNaN(proseMax) ? proseW <= proseColW + 1 : proseW <= proseMax + 1) &&
-        proseW >= 400 && proseW <= 780 && proseColW <= 900 &&
+        proseW >= 400 && proseW <= 800 && proseColW >= frameW - 40 &&
+        !!pageOn && visible(pageOn) &&
+        winOn.width >= frameW - 1 && Math.abs(winOn.left) <= 1 &&
+        !!barOn && barOn.width >= frameW - 1 && barOn.height >= 36 && barOn.top <= 1 &&
+        !!exitOn && exitOn.width >= 80 && exitOn.height >= 30 &&
+        exitOn.top >= barOn.top && exitOn.bottom <= barOn.bottom + 1 &&
+        exitLabelEn === 'Exit readability mode' &&
         w().localStorage.getItem('profile-reading') === 'pure';
       d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
       await waitFor(() => hidden(q('#xp-menu')), 600);
       const readingNoOverflow = d().documentElement.scrollWidth === d().documentElement.clientWidth &&
-                                q('.win').getBoundingClientRect().width >= 600;
+                                q('.win').getBoundingClientRect().width >= 600 &&
+                                q('.win').getBoundingClientRect().width >= frameW - 1;
       await reloadFrame();
       const readingKept = read() === 'pure' && hidden(q('.win > .bar')) && hidden(q('.desk')) &&
+                          hidden(q('.tb-bar')) && visible(q('#readmode-bar')) &&
+                          visible(q('#readmode-exit')) &&
                           q('#xp-reading-toggle').getAttribute('aria-checked') === 'true';
-      /* 390 px: the one column sheet keeps its window and never overflows. */
+      /* 390 px: the one column sheet keeps its window and never overflows, and
+         the bar and its button stay inside the viewport. */
       frame.style.width = '390px';
       await sleep(240);
+      const exitMobile = q('#readmode-exit') ? q('#readmode-exit').getBoundingClientRect() : null;
+      /* The probe keeps the halves of the next assertion readable in the
+         report: the state, the document, the sheet, the bar, the button. */
+      const mobileProbe = [read(), d().documentElement.scrollWidth === d().documentElement.clientWidth,
+        Math.round(q('.win').getBoundingClientRect().width), visible(q('#readmode-bar')),
+        !!exitMobile, exitMobile ? Math.round(exitMobile.width) : -1,
+        exitMobile ? Math.round(exitMobile.right) : -1].join(':');
       const readingMobile = read() === 'pure' &&
                             d().documentElement.scrollWidth === d().documentElement.clientWidth &&
-                            q('.win').getBoundingClientRect().width >= 350;
+                            q('.win').getBoundingClientRect().width >= 350 &&
+                            visible(q('#readmode-bar')) && !!exitMobile &&
+                            exitMobile.width >= 80 && exitMobile.right <= 390;
+      /* Under 600 px the mobile layout of css/mobile.css hides the taskbar on
+         its own, so what proves the desktop is back is that the bar of the
+         mode left and the taskbar is in the state the layout gives it: on
+         screen on a desktop width, gone on a phone. */
+      const taskbarBack = () => d().documentElement.clientWidth < 600
+        ? hidden(q('.tb-bar')) : visible(q('.tb-bar'));
+      /* The way out of the mode is the button of the bar: one click and the
+         desktop is back, taskbar and window frame included, with nothing of
+         the preference left behind. */
+      click('#readmode-exit');
+      await sleep(220);
+      const readingRestored = read() === null && visible(q('.desk')) && visible(q('.win > .bar')) &&
+                              taskbarBack() && hidden(q('#readmode-bar')) &&
+                              q('#xp-reading-toggle').getAttribute('aria-checked') === 'false' &&
+                              !w().localStorage.getItem('profile-reading') &&
+                              d().documentElement.scrollWidth === d().documentElement.clientWidth;
+      /* The row of the menu still toggles the mode both ways: the button of the
+         bar is a second way out, never a replacement for the first. */
       openCtx();
       await waitFor(() => visible(q('#xp-menu')));
       click('#xp-reading-toggle');
-      await sleep(120);
+      await sleep(140);
+      const toggleBackOn = read() === 'pure' && visible(q('#readmode-bar')) &&
+                           hidden(q('.tb-bar'));
+      openCtx();
+      await waitFor(() => visible(q('#xp-menu')));
+      click('#xp-reading-toggle');
+      await sleep(140);
+      const offProbe = [read(), visible(q('#readmode-bar')),
+        w().getComputedStyle(q('.tb-bar')).display,
+        String(w().localStorage.getItem('profile-reading'))].join(':');
+      const toggleBackOff = read() === null && hidden(q('#readmode-bar')) &&
+                            taskbarBack() && !w().localStorage.getItem('profile-reading');
       d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
       await waitFor(() => hidden(q('#xp-menu')), 600);
       frame.style.width = '';
       await sleep(180);
-      const readingRestored = read() === null && visible(q('.desk')) && visible(q('.win > .bar')) &&
-                              q('#xp-reading-toggle').getAttribute('aria-checked') === 'false' &&
-                              !w().localStorage.getItem('profile-reading') &&
-                              d().documentElement.scrollWidth === d().documentElement.clientWidth;
-      const readingOk = readingOff && readLabelEn === 'Reading view' &&
+      const readingOk = readingOff && readLabelEn === 'Readability mode' &&
                         readLabelFr === 'Affichage épuré' && readingOn && readingNoOverflow &&
-                        readingKept && readingMobile && readingRestored;
+                        readingKept && readingMobile && readingRestored &&
+                        toggleBackOn && toggleBackOff;
       /* AT-V2-PORTAL-1: the competences finder is the third panel of the retro
          sheet now (#skill-q, #skill-answer, #skills-list), one instance for
          both languages, so the per layer AT-SKILLS-2 finder this entry used to
@@ -864,7 +929,10 @@ window.__TESTS.push(
                        ', launcherAbsent=' + launcherAbsent +
                        ', tabs390=' + tabsAt390.join(', ') +
                        ', reading=' + [readingOff, readLabelEn, readLabelFr, readingOn,
-                         readingNoOverflow, readingKept, readingMobile, readingRestored].join('/') +
+                         readingNoOverflow, readingKept, readingMobile, readingRestored,
+                         toggleBackOn, toggleBackOff].join('/') +
+                       ', readingMobile=' + mobileProbe +
+                       ', readingOff2=' + offProbe +
                        ', openAt=' + opens.join(', ') + ', noOverflow=' + results.join(', ') +
                        ', bubble=' + bubbles.join(', ') + ', bubbleWidth=' + widths.join(', ') +
                        ', trash=' + trashStates.join(', ') +

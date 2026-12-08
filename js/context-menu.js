@@ -159,48 +159,137 @@
   submenu.addEventListener('mouseenter', () => clearTimeout(submenuTimer));
   options.forEach(b => b.addEventListener('click', () => Profile.theme.apply(b.dataset.themeValue, true)));
 
-  /* AT-A11Y-READ-1: the reading view, the one row of the View menu that changes
-     how the document is displayed without changing a single colour. It writes
-     data-reading="pure" on <html>, which is the only hook css/base.css reads:
-     the wallpaper, the shortcut strip, the Recycle Bin, the build watermark,
-     the caption bar, the toolbar, the address bar, the information bar, the
-     status bar and the heading prefixes leave, and the window becomes a flat
-     sheet of text at the same measured contrasts.
+  /* AT-A11Y-READ-1 / AT-READMODE-1: the reading view, one row of the context
+     menu, that changes how the document is displayed without changing a single
+     colour. It writes data-reading="pure" on <html>, which is the only hook
+     css/base.css reads: the wallpaper, the shortcut strip and its icons, the
+     Recycle Bin, the build watermark, the taskbar with its Start buttons and
+     its two menus, the caption bar, the toolbar, the address bar, the
+     information bar, the status bar and the heading prefixes leave, and the
+     window becomes one flat sheet, full width under one fixed bar, at the same
+     measured contrasts.
 
-     The choice is kept in localStorage (profile-reading, value pure) and it is
-     the only place it is written: nothing turns the reading view on before the
-     visitor asks for it, so a first visit always gets the XP Luna desktop. The
-     preference is read here rather than in the early head script, which owns
-     the theme and belongs to another lane; this file is deferred, so it runs
-     after the parse and before the first paint, and the desktop never flashes
-     back on a reload.
+     AT-READMODE-1 finished the mode, so both halves live in the same state and
+     a visitor can never end up with half a desktop:
+     - the taskbar leaves with the rest of the chrome (css/base.css), and the
+       sheet takes the whole viewport width instead of the 46 rem measure it
+       had, because the ticket asks for the inner page alone;
+     - the way back is the bar built below, the one control of the mode;
+     - the mode is kept in localStorage (profile-reading, value pure), read at
+       load, so a reload never drops the reader back on the desktop.
+
+     On the anti-flash compromise: the earliest place a hook can be written on
+     <html> is the inline script of index.html, and index.html is a HOLD file
+     in this lane, so nothing here touches it. This file is deferred instead,
+     which means it runs after the parse of the whole document and before the
+     first paint: the desktop is never painted and then replaced, and the sheet
+     is on screen from the first frame. The one thing this placement cannot do
+     is run before the parse, which only matters for a stylesheet or a script
+     that would have to read the attribute during the parse; nothing does.
 
      The row is a menuitemcheckbox, so the menu stays open while it is toggled
      and aria-checked carries the state to a screen reader: closing the menu
      would hide the only feedback the choice has. Shift+F10 or the ContextMenu
      key opens this menu from the keyboard, which is how a keyboard user turns
-     the reading view on and off again once the shortcut strip is gone. */
+     the mode on and off again once the shortcut strip is gone. */
   const readingRow = document.getElementById('xp-reading-toggle');
   const READING_KEY = 'profile-reading';
   const readingOn = () => document.documentElement.getAttribute('data-reading') === 'pure';
+  /* The copy of the mode. The French label of the row is the one index.html
+     carries, "Affichage epure"; the English one is corrected here because the
+     markup of that row is a HOLD file in this lane and the mode is called
+     "Readability mode". js/lang.js reads data-en at every language switch, so
+     rewriting the attribute is enough for the row to follow the flag. The two
+     strings of the bar are escaped, so this file stays ASCII. */
+  const READMODE_EN = 'Readability mode';
+  const READMODE_BAR_FR = 'Mode \u00e9pur\u00e9';
+  const READMODE_EXIT_EN = 'Exit readability mode';
+  const READMODE_EXIT_FR = 'Quitter le mode \u00e9pur\u00e9';
+  const langOn = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
+  const readingLabel = readingRow && readingRow.querySelector('span[data-en]');
+  if (readingLabel) {
+    readingLabel.dataset.en = READMODE_EN;
+    if (langOn() === 'en') readingLabel.textContent = READMODE_EN;
+  }
+  /* The bar: one region, fixed at the top of the viewport, built the way
+     js/crisp.js builds its callout because no markup of index.html may change.
+     It is the first child of the body, so it is also the first thing a screen
+     reader meets in the mode, and css/base.css hides it with display: none the
+     rest of the time: outside the mode it adds no pixel and no tab stop. */
+  const READMODE_BAR_ID = 'readmode-bar';
+  let readmodeBar = null;
+  let readmodeExitLabel = null;
+  const paintReadmodeLabels = () => {
+    const lang = langOn();
+    if (readmodeBar) readmodeBar.setAttribute('aria-label', lang === 'fr' ? READMODE_BAR_FR : READMODE_EN);
+    if (readmodeExitLabel) readmodeExitLabel.textContent = lang === 'fr' ? READMODE_EXIT_FR : READMODE_EXIT_EN;
+  };
+  const buildReadmodeBar = () => {
+    if (readmodeBar || !readingRow) return readmodeBar;
+    const bar = document.createElement('div');
+    bar.className = 'readmode-bar';
+    bar.id = READMODE_BAR_ID;
+    bar.setAttribute('role', 'region');
+    const exit = document.createElement('button');
+    exit.type = 'button';
+    exit.className = 'readmode-exit';
+    exit.id = 'readmode-exit';
+    const label = document.createElement('span');
+    label.className = 'readmode-exit-lbl';
+    exit.append(label);
+    bar.append(exit);
+    document.body.insertBefore(bar, document.body.firstChild);
+    /* A button fires click for Enter, for Space and for a tap, so one listener
+       is the whole keyboard and pointer surface of the way back. */
+    exit.addEventListener('click', () => applyReading(false, true));
+    readmodeBar = bar;
+    readmodeExitLabel = label;
+    paintReadmodeLabels();
+    return bar;
+  };
   const paintReading = () => {
     if (readingRow) readingRow.setAttribute('aria-checked', readingOn() ? 'true' : 'false');
   };
-  const applyReading = on => {
+  /* The window of index.html is the one box a resize or a drag leaves inline
+     geometry on, and an inline width beats every rule of css/base.css: the
+     sheet would keep the box it was dragged to instead of taking the viewport.
+     The footprint is put aside for as long as the mode lasts and handed back on
+     the way out, so the desktop returns exactly as it was left. */
+  const mainWin = document.querySelector('.win');
+  let stashedWinStyle = null;
+  const applyReading = (on, fromBar = false) => {
     if (on) {
-      /* Focus must never stay inside something the reading view hides: a
-         shortcut of the strip, or a caption button of the bar, would be
+      /* Focus must never stay inside something the mode hides: a shortcut of
+         the strip, a taskbar button, a caption button of the bar would be
          unfocusable and invisible at the same time. The main landmark takes it
-         back, without scrolling, and the skip link is its tab stop. */
+         back, without scrolling, and the skip link is its tab stop; it is also
+         the way to the only other control of the mode, the button of the bar,
+         which comes right after it in the tab order. */
       const active = document.activeElement;
       if (active && active.closest &&
-          active.closest('.desk, .desk-trash, .bar, .xp-toolbar, .xp-address, .xp-statusbar, .konq-toolbar, .konq-menubar, .ie-infobar')) {
+          active.closest('.desk, .desk-trash, .desk-version, .tb-bar, .bar, .xp-toolbar, .xp-address, .xp-statusbar, .konq-toolbar, .konq-menubar, .ie-infobar')) {
         const main = document.getElementById('main-content');
         if (main) main.focus({ preventScroll: true });
       }
+      if (mainWin && mainWin.style.cssText) {
+        stashedWinStyle = mainWin.style.cssText;
+        mainWin.style.cssText = '';
+      }
+      buildReadmodeBar();
       document.documentElement.setAttribute('data-reading', 'pure');
     } else {
       document.documentElement.removeAttribute('data-reading');
+      if (mainWin && stashedWinStyle !== null) {
+        mainWin.style.cssText = stashedWinStyle;
+        stashedWinStyle = null;
+      }
+      /* The button just clicked is display: none by now, and focus on a hidden
+         control drops to the body: the landmark takes it, so the desktop is one
+         Tab away from where the reader left the mode. */
+      if (fromBar) {
+        const main = document.getElementById('main-content');
+        if (main) main.focus({ preventScroll: true });
+      }
     }
     try {
       if (on) localStorage.setItem(READING_KEY, 'pure');
@@ -213,10 +302,21 @@
       document.documentElement.setAttribute('data-reading', 'pure');
     } } catch (e) {}
     paintReading();
+    /* The bar exists outside the mode too, hidden by css/base.css, so a stored
+       mode is complete on the first frame of a reload. */
+    buildReadmodeBar();
     /* A button fires click for Enter, for Space and for a tap, so one listener
        is the whole keyboard and pointer surface of the row. */
     readingRow.addEventListener('click', () => applyReading(!readingOn()));
   }
+  /* js/lang.js rewrote the labels it collected at parse time before this file
+     ran, and it cannot know about a bar built afterwards: the flag announces
+     itself here, and the two strings of the mode follow it. */
+  document.addEventListener('profile-langchange', () => {
+    paintReadmodeLabels();
+    if (readingLabel) readingLabel.textContent = langOn() === 'fr'
+      ? (readingLabel.dataset.fr || readingLabel.textContent) : READMODE_EN;
+  });
   Profile.reading = { on: readingOn, apply: applyReading, toggle: () => applyReading(!readingOn()) };
 
   openwithMenu.addEventListener('keydown', e => {

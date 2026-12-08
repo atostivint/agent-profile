@@ -1329,6 +1329,32 @@
     overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
 
+  /* ---- AT-SKILLS-COMPACT-1: the slack of the competences tab -----------
+     The tab lost its whitespace in three places, and none of the three was
+     on the 8pt grid of the sheet. Measured on main at 1370 px, before this
+     block: the finder was a `.retro-box` at 12px 16px, so 24 px of a field
+     that holds one line; the panel opened 16 px above the finder and again
+     above the list (.retro-view > * + *, the space-y line of the sheet), and
+     the finder itself closed on a 12 px bottom margin inherited from the long
+     page (css/portfolio.css line 203, .skills-finder 0,1,0, a value that is
+     on no grid at all); a row of the list was 8px 0 with a 6px 10px gap,
+     because css/base.css sets `.win .body ul.skills-list > li` at (0,3,2),
+     one class above the 7px 0 of the retro sheet, so the retro rule never
+     landed and every row carried 16 px of padding around two lines of tags.
+     This block owns the rhythm of that one tab and nothing else. The box is
+     8px 16px, the panel opens 8 px between its blocks, the finder closes 8 px
+     above the list and the list closes 8 px under its last row, and a row is
+     4px 0 with a 4px gap: the half step of the grid, which is what a 24 px
+     tag in a two line row can take without shrinking the target. The tag
+     keeps its 24px min-height (WCAG 2.2 AA, 2.5.8) and the two lines of tags
+     their own 4 px, so nothing interactive gets smaller here. */
+  .win .body .retro-page .skills-finder.retro-box {
+    padding: 8px 16px; gap: 4px 8px; margin: 0 0 8px;
+  }
+  .win .body .retro-page ul.skills-list { margin: 8px 0 0; }
+  .win .body .retro-page ul.skills-list > li { padding: 4px 0; gap: 4px 8px; }
+  .win .body .retro-page .skill-tags { gap: 4px; }
+
   /* ---- print: the four tabs, unfolded, on paper ------------------------
      A printed profile is a document, not an application: every panel opens,
      the navigation, the buttons and the scrolling go away, and each tab

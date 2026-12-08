@@ -238,4 +238,15 @@
     #lang-fr .retro-page td::before,
     #lang-en .retro-page td::before,
     html[data-theme] .win .body .retro-page td::before { content: none; }
+    /* AT-SKILLS-COMPACT-1: the phone keeps the tightened rhythm of the two
+       competences panels. The 16px line of this block above is the one rhythm
+       of the whole sheet, so it has no reason to give the finder 16px on top
+       of it while css/portfolio.css closes it on 8px below: the two rules
+       here carry one class more than that line (six, against five and an
+       element) and only name the two blocks of the skills tab, so no other
+       panel moves. The finder keeps the 8px 16px of the desk reading from
+       css/portfolio.css, the list opens on 8px, and nothing interactive
+       changes size: the tag is still a 24px target, the field its own 30px. */
+    html[data-theme] .win .body .retro-page .skills-finder.retro-box { margin-top: 8px; }
+    html[data-theme] .win .body .retro-page .retro-view ul.skills-list { margin-top: 8px; }
   }

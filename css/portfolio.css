@@ -596,7 +596,7 @@
   /* ---- persistent header: identity on the left, two actions on the right */
   .retro-page .retro-header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px 16px; padding: 16px 24px 14px;
+    gap: 10px 16px; padding: 16px 24px 16px;
     background: var(--rp-header-bg);
     border-bottom: 2px solid var(--rp-header-line);
   }
@@ -605,15 +605,18 @@
     flex: 1 1 auto; min-width: 0;
   }
   /* the portrait: the real face of img/profile.jpg, once, in the header of
-     every tab. 52x52, one hairline of the box token, object-fit cover so the
-     square crop keeps the middle of the frame, and the width and height
-     attributes on the <img> carry the same number so the header never
+     every tab. 88x88 since AT-V2-COHESION-1 (the ten user captures said the
+     face read as a thumbnail), one hairline of the box token, object-fit
+     cover so the square crop keeps the middle of the frame, and the width and
+     height attributes on the <img> carry the same number so the header never
      reflows while the bitmap decodes. AT-V2-PORTAL-POLISH-1 replaced the
      "AT" monogram tile with this portrait and removed the duplicate from
-     .retro-intro: the face appears once, where a 2003 page put its logo. */
+     .retro-intro: the face appears once, where a 2003 page put its logo. The
+     88 is 8 x 11, a step of the 8pt grid, and leaves the 16px gap of the
+     identity block to the two actions at 1370px. */
   .win .body .retro-page .retro-photo {
     flex: 0 0 auto; display: block;
-    width: 52px; height: 52px; max-width: none;
+    width: 88px; height: 88px; max-width: none;
     object-fit: cover; object-position: center top;
     border: 1px solid var(--rp-box-line); border-radius: var(--rp-radius);
     background: var(--rp-field-bg);
@@ -678,7 +681,7 @@
        barely overflows does not shift the measure of the sheet by 15px and
        the four tabs keep one text column */
     scrollbar-gutter: stable;
-    padding: 16px 24px 20px;
+    padding: 16px 24px 24px;
     background: var(--rp-bg);
   }
   /* The standard two colour pair is the Firefox bar, and it is declared only
@@ -706,8 +709,11 @@
   .retro-page .retro-view > * + * { margin-top: 16px; }
 
   /* ---- boxes, actions, blocks ----------------------------------------- */
+  /* AT-V2-COHESION-1: 12px 16px, the 8pt grid, so the padding of a box is the
+     same as the padding of the figure strip and of the two columns of a
+     tab. It used to be 10px 12px, which is not on the grid at all. */
   .retro-page .retro-box {
-    padding: 10px 12px;
+    padding: 12px 16px;
     background: var(--rp-box-bg);
     border: 1px solid var(--rp-box-line);
     border-radius: var(--rp-radius);
@@ -758,22 +764,27 @@
   }
   .retro-page .retro-intro-copy p { font-size: 12.5px; line-height: 1.55; }
 
-  /* the three figures of the accueil tab, on one line, not three cards. The
-     break between the figure and its caption is the <br> index.html writes,
-     so both halves stay inline-block and the caption never runs after the
-     figure on a narrow column. */
+  /* ---- the three figures of the accueil tab, on one line -------------
+     AT-V2-COHESION-1: the strip is a KPI row, not a sentence with numbers in
+     it. The number is its own element (.retro-kpi), 24px, 800, tabular
+     figures so the three of them set their digits on the same columns, in the
+     accent of the sheet; the caption sits under it as a block, at most two
+     lines at 1370px, in the dim ink. The strip opens the tab (it comes before
+     the lede in index.html) and takes the 12px 16px padding of the grid. */
   .retro-page .retro-facts {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
-    list-style: none;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px;
+    list-style: none; padding: 12px 16px;
   }
   .retro-page .retro-fact { min-width: 0; }
-  .retro-page .retro-fact strong,
-  .retro-page .retro-fact b {
-    display: inline-block; max-width: 100%;
-    font-size: 12.5px; line-height: 1.35; color: var(--rp-accent);
+  .retro-page .retro-fact .retro-kpi {
+    display: block; max-width: 100%;
+    font-size: 24px; line-height: 1.1; font-weight: 800;
+    font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+    letter-spacing: -.01em;
+    color: var(--rp-accent);
   }
-  .retro-page .retro-fact span {
-    display: inline-block; max-width: 100%;
+  .retro-page .retro-fact .retro-kpi-cap {
+    display: block; margin: 4px 0 0; max-width: 24em;
     font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
   }
 
@@ -819,12 +830,20 @@
   .retro-page .retro-case-head h3 { margin: 0; }
   .retro-page .retro-case-actions { margin: 8px 0 0; }
   .retro-page .retro-cert-grid {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
     list-style: none; padding: 0;
   }
   .retro-page .retro-cert {
-    display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 9px;
+    display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 12px;
   }
+  /* AT-V2-COHESION-1: the issuer of a certification is a 3px edge on the left
+     of its card, amber for AWS, blue for Azure, from the two --rp-cert tokens
+     of the theme (css/theme-*.css), so the light themes and the dark one each
+     get the pair that clears 3:1 on their own card face. The card text is
+     untouched: it keeps its ink and its measured contrast, and the edge only
+     adds a state. */
+  .retro-page .retro-cert[data-vendor="aws"] { border-left: 3px solid var(--rp-cert-aws); }
+  .retro-page .retro-cert[data-vendor="azure"] { border-left: 3px solid var(--rp-cert-azure); }
   /* The two issuer marks ship at 512x307 and 384x384; the box below is the
      size they are drawn at, and index.html carries the same 44x26 on the
      <img> so the panel never widens while the bitmap decodes. object-fit
@@ -840,9 +859,36 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px; line-height: 1.35; color: var(--rp-dim);
   }
-  /* the one-line career and education sentence, kept at the sheet's small size */
-  .retro-page .retro-career {
-    max-width: none; font-size: 12.5px; line-height: 1.5; color: var(--rp-ink);
+  /* ---- AT-V2-COHESION-1: the career and education block ---------------
+     The one-line sentence is now two columns of dated rows (.retro-cv), the
+     grid of .retro-cols above them: Parcours and Formation, each a list of
+     rows with the dates, then the role or the degree, then the organisation.
+     The date opens the row on its own line instead of taking a left gutter:
+     measured at 1370px, a column of the sheet is 313px wide, so a 136px
+     gutter left 133px for "Cloud Architect, puis Senior Cloud Architect (a
+     partir de 2022)" and broke it over four lines. On its own line the date
+     still lines up with the three others of the column, and the role reads on
+     the measure of the card. */
+  .retro-page .retro-cv { gap: 16px; }
+  .retro-page .retro-cv-head { margin: 0 0 8px; }
+  .retro-page .retro-cv-list {
+    display: flex; flex-direction: column; gap: 8px;
+    margin: 0; padding: 0; list-style: none;
+  }
+  .retro-page .retro-cv-row { margin: 0; padding: 0; }
+  .retro-page .retro-cv-years {
+    display: block; margin: 0 0 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; line-height: 1.35; color: var(--rp-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .retro-page .retro-cv-role {
+    display: block;
+    font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--rp-head);
+  }
+  .retro-page .retro-cv-org {
+    display: block;
+    font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
   }
 
   /* ---- the fit check: three blocks, a green, an amber and a red edge ---
@@ -851,7 +897,7 @@
      a state, 3:1 is what it has to clear; the label inside is text and takes
      the same token, over 5:1 in every theme. */
   .retro-page .retro-fit {
-    padding: 10px 12px; border-left-width: 4px; border-left-style: solid;
+    padding: 12px 16px; border-left-width: 4px; border-left-style: solid;
     min-width: 0;
   }
   .retro-page .retro-fit-head {
@@ -949,6 +995,18 @@
     color: var(--rp-line); font-weight: 400;
   }
 
+  /* ---- AT-V2-COHESION-1: the heading the tab label already says ---------
+     The competences tab opened on an h2 "Skills" that repeated the name of the
+     tab the visitor had just clicked (MECE: one label for one thing). The
+     heading stays in the document for the outline of the panel and for the
+     #skills / #skills-fr anchor the IE and Konqueror toolbars navigate to, and
+     it is hidden visually with the usual clip, never display: none. */
+  .retro-page .retro-sr-only {
+    position: absolute; width: 1px; height: 1px;
+    margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+
   /* ---- the contact tab: two columns, the availability note, the links -- */
   .retro-page .retro-cols {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
@@ -1025,16 +1083,24 @@
     color: var(--rp-accent); border-bottom: 1px dotted var(--rp-accent);
     text-decoration: none;
   }
-  .win .body .retro-page .retro-fact strong,
-  .win .body .retro-page .retro-fact b {
-    font-size: 12.5px; line-height: 1.35; color: var(--rp-accent);
+  /* AT-V2-COHESION-1: the KPI strip of the accueil tab, restated above the
+     floor that paints every <strong> of the sheet in the head ink (0,4,1):
+     the number keeps its accent, its 24px and its 800, and the caption its
+     dim ink, on a selector one class heavier again (0,5,0). */
+  .win .body .retro-page .retro-fact .retro-kpi {
+    display: block; max-width: 100%;
+    font-size: 24px; line-height: 1.1; font-weight: 800;
+    font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+    letter-spacing: -.01em;
+    color: var(--rp-accent);
   }
-  .win .body .retro-page .retro-fact span {
+  .win .body .retro-page .retro-fact .retro-kpi-cap {
+    display: block; margin: 4px 0 0; max-width: 24em;
     font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
   }
   .win .body .retro-page .retro-header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px 16px; padding: 16px 24px 14px;
+    gap: 10px 16px; padding: 16px 24px 16px;
     background: var(--rp-header-bg);
     border-bottom: 2px solid var(--rp-header-line);
   }
@@ -1078,22 +1144,27 @@
     border: 1px solid var(--rp-btn2-line); color: var(--rp-btn2-ink);
   }
   .win .body .retro-page .retro-box {
-    padding: 10px 12px;
+    padding: 12px 16px;
     background: var(--rp-box-bg);
     border: 1px solid var(--rp-box-line);
     border-radius: var(--rp-radius);
   }
   .win .body .retro-page .retro-facts {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
-    list-style: none;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px;
+    list-style: none; padding: 12px 16px;
   }
   .win .body .retro-page .retro-fact { min-width: 0; }
   .win .body .retro-page .retro-cert-grid {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
     list-style: none; padding: 0;
   }
+  /* AT-V2-COHESION-1: the floor repaints every box with a `border` shorthand
+     (0,4,0), which would reset the 3px vendor edge of a certification to the
+     1px grey of the box. Two classes and the attribute keep the edge. */
+  .win .body .retro-page .retro-cert[data-vendor="aws"] { border-left: 3px solid var(--rp-cert-aws); }
+  .win .body .retro-page .retro-cert[data-vendor="azure"] { border-left: 3px solid var(--rp-cert-azure); }
   .win .body .retro-page .retro-fit {
-    padding: 10px 12px; border-left-width: 4px; border-left-style: solid;
+    padding: 12px 16px; border-left-width: 4px; border-left-style: solid;
     min-width: 0;
   }
   /* AT-ANCHOR-REVIEW-1 B-B1: the three states of the fit check are written on
@@ -1123,6 +1194,27 @@
   .win .body .retro-page .retro-col,
   .win .body .retro-page .retro-avail,
   .win .body .retro-page .retro-contact { min-width: 0; }
+  /* AT-V2-COHESION-1: the career rows and the hidden heading, restated above
+     the floor so a theme sheet cannot repaint the dates of a row in the ink
+     of its own prose (html[data-theme="kde3"] .win .body li, 0,3,2) and so the
+     visually hidden h2 keeps its 1px clip instead of the rule and the padding
+     of a section title (0,4,0). */
+  .win .body .retro-page .retro-cv-years {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; line-height: 1.35; color: var(--rp-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .win .body .retro-page .retro-cv-role {
+    font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--rp-head);
+  }
+  .win .body .retro-page .retro-cv-org {
+    font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
+  }
+  .win .body .retro-page .retro-sr-only {
+    position: absolute; width: 1px; height: 1px;
+    margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
 
   /* ---- print: the four tabs, unfolded, on paper ------------------------
      A printed profile is a document, not an application: every panel opens,
@@ -1139,6 +1231,25 @@
        !important is what beats the viewport units. */
     .win, .win > .lang, .win .body, .win .body > .retro-page {
       height: auto !important; max-height: none !important; overflow: visible !important;
+    }
+    /* AT-V2-COHESION-1: the sheet gained the two column career block and the
+       AI mission row, and four A4 pages is the budget of the printed profile.
+       Paper gets its own, tighter typography: 12px prose on a 1.45 line (9pt,
+       the usual measure of a dense CV), boxes and tables at their small
+       padding, a 20px figure and a shorter rule between two tabs. The screen
+       reading above is untouched; these rules only exist inside @media print
+       and carry four classes, so they beat the specificity floor. */
+    .win .body .retro-page.retro-page p,
+    .win .body .retro-page.retro-page li,
+    .win .body .retro-page.retro-page dd,
+    .win .body .retro-page.retro-page dt { font-size: 12px; line-height: 1.45; }
+    .win .body .retro-page .retro-box { padding: 8px 12px; }
+    .win .body .retro-page .retro-table th[scope="row"],
+    .win .body .retro-page .retro-table td { padding-top: 4px; padding-bottom: 4px; }
+    .win .body .retro-page .retro-fact .retro-kpi { font-size: 20px; }
+    .win .body .retro-page .retro-view > * + * { margin-top: 12px; }
+    .win .body .retro-page .retro-view + .retro-view {
+      margin-top: 14px; padding-top: 10px; border-top: 1px dashed #999999;
     }
     /* AT-ANCHOR-REVIEW-1 D-N7: the chrome of the window is not content. The
        title bar, the three toolbars of the schemes, the IE6 address bar, the

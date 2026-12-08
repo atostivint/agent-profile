@@ -182,8 +182,11 @@ window.__TESTS.push(
         };
         const keyRight = await arrow('accueil', 'ArrowRight', 'parcours');
         const keyLeft = await arrow('parcours', 'ArrowLeft', 'accueil');
-        /* Accueil: the portrait, the three figure strip, the five missions the
-           page answers for, and the quiet links to the other tabs. */
+        /* Accueil: the portrait, the three figure strip that opens the tab, the
+           six missions the page answers for, and the quiet links to the other
+           tabs. AT-V2-COHESION-1 moved the strip above the lede (BLUF) and
+           gave the AI and agent platforms their own mission row, so the table
+           has six rows and the strip still carries 300+, 10+ and 6. */
         click('#tab-accueil');
         await sleep(140);
         const homeView = viewOf('accueil');
@@ -200,10 +203,10 @@ window.__TESTS.push(
                        portrait.naturalWidth === 256 && portrait.naturalHeight === 256;
         }
         const homeText = flat(homeView);
-        /* AT-V2-PORTAL-1: the five missions are a table whose first cell is the
+        /* AT-V2-PORTAL-1: the missions are a table whose first cell is the
            mission name, a th[scope="row"], and whose second is the sentence: a
            row is one mission when it carries that header, whatever the number
-           of td cells it also holds. */
+           of td cells it also holds. Six of them since AT-V2-COHESION-1. */
         const missions = homeView
           ? qaIn('#view-accueil' + sfx() + ' table tr')
               .filter(tr => !!tr.querySelector('th[scope="row"]') || tr.querySelectorAll('td').length >= 2).length
@@ -213,7 +216,7 @@ window.__TESTS.push(
           const value = (el.getAttribute('data-tab') || el.getAttribute('href') || '').replace(/^#/, '');
           return tabs.some(t => t === value || 'view-' + t === value);
         }).length : 0;
-        const homeOk = portraitOk && missions === 5 && figures && shortcuts >= 2;
+        const homeOk = portraitOk && missions === 6 && figures && shortcuts >= 2;
         /* Parcours: the three realisations, the six certifications with their
            verification links, and the compact career and education block. */
         click('#tab-parcours');

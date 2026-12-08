@@ -113,7 +113,14 @@
     .hero-photo { float: left; width: 66px; height: 66px; margin: 4px 12px 0 0; border-radius: 10px; }
     .intro-wrap::after { content: ""; display: table; clear: both; }
     .win .body ul.skills-list > li { flex-direction: column; gap: 5px; }
-    .skill-cat, .skill-tags { flex: none; }
+    /* AT-V2-COHESION-1: the reset below was written on the bare class (0,1,0)
+       and never won against `.retro-page .skill-cat` (0,2,0), which keeps
+       `flex: 0 0 11rem` of the desktop row. In the column of a phone that
+       11rem is a HEIGHT: measured at 390px, the label box took 176px and the
+       row 390px, for three tags of 61px. The reset now carries the sheet and
+       the layer in front of it, and the label takes the width of the row. */
+    html[data-theme] .win .body .retro-page .skill-cat,
+    html[data-theme] .win .body .retro-page .skill-tags { flex: none; width: 100%; }
   }
   @media (pointer: coarse) {
     /* AT-RAIL-REMOVE-1: the trigger this block styles sat in the sidebar and
@@ -155,8 +162,11 @@
       flex-direction: column; align-items: flex-start; gap: 10px;
       padding: 12px 16px 10px;
     }
-    html[data-theme] .win .body .retro-page .retro-id { gap: 10px; width: 100%; }
-    html[data-theme] .win .body .retro-page .retro-photo { width: 44px; height: 44px; }
+    html[data-theme] .win .body .retro-page .retro-id { gap: 12px; width: 100%; }
+    /* AT-V2-COHESION-1: the portrait steps to 64x64 on a phone, the 8pt grid
+       again, and the header of index.html carries the 88px desktop pair of
+       attributes; the CSS is what makes the phone reading smaller. */
+    html[data-theme] .win .body .retro-page .retro-photo { width: 64px; height: 64px; }
     html[data-theme] .win .body .retro-page .retro-header h1 { font-size: 15.5px; }
     html[data-theme] .win .body .retro-page .retro-header .retro-sub { font-size: 11.5px; }
     html[data-theme] .win .body .retro-page .retro-header-actions { width: 100%; }
@@ -200,6 +210,10 @@
     html[data-theme] .win .body .retro-page .retro-quick .retro-sep { display: none; }
     html[data-theme] .win .body .retro-page .retro-cert { align-items: flex-start; }
     html[data-theme] .win .body .retro-page .retro-cert-logo { width: 40px; height: 24px; }
+    /* AT-V2-COHESION-1: the career and education cards keep one column on a
+       phone, and the rows already stack date, role and organisation, so only
+       the gap between the two cards changes here. */
+    html[data-theme] .win .body .retro-page .retro-cv { gap: 8px; }
     /* The career and missions tables are two columns of a 2003 sheet: on a
        phone they stack as blocks. The labels the career table above injects
        into every td (Years / Role / Organization) belong to that table, so

@@ -153,12 +153,16 @@
                       'https://hashnode.com/@atostivint',
                       'https://cv.alexandre.tostivint.bzh/resume.pdf'];
     /* The fourteen category labels of index.md stay in knowsAbout, and the
-       concrete tokens the page states are not traded away against them. */
+       concrete tokens the page states are not traded away against them.
+       AT-V2-COHESION-1 renamed two of those labels in the page, and the
+       structured data follows the page, not the other way round: the single
+       "CI/CD" and "GitOps and AI agents" rows became "GitOps & CI/CD" and
+       "AI & Agents", the split the ten user captures asked for. */
     const categories = ['AWS', 'Azure', 'GCP', 'Architecture', 'Security and governance',
                         'FinOps and advisory', 'Networking', 'IaC', 'Containers and Kubernetes',
-                        'Serverless and eventing', 'Observability', 'CI/CD', 'GitOps and AI agents',
+                        'Serverless and eventing', 'Observability', 'GitOps & CI/CD', 'AI & Agents',
                         'Scripting and operations'];
-    const tokens = ['Kubernetes', 'Terraform', 'FinOps', 'Well-Architected', 'MCP', 'RAG',
+    const tokens = ['Kubernetes', 'Terraform', 'FinOps', 'Well-Architected', 'MCP', 'RAG', 'LLMOps',
                     'AWS', 'IAM', 'Docker', 'GitHub Actions', 'Ansible'];
     const missing = categories.concat(tokens).filter(x => knows.indexOf(x) < 0);
     const knowsOk = !missing.length && new Set(knows).size === knows.length;
@@ -234,8 +238,15 @@
     }
     const stats = qa('a[href="stats.html"]');
     const statsLink = layer && layer.querySelector('footer a[href="stats.html"]');
+    /* AT-V2-COHESION-1: the closing line of the sheet used to print both
+       languages at once ("Propriétés du système / System Properties"). It now
+       carries data-en / data-fr, so js/lang.js writes the label of the layer on
+       screen and only that one; the test reads it in the language the document
+       declares. */
+    const layerLang = w().document.documentElement.lang === 'fr' ? 'fr' : 'en';
     const statsOk = stats.length === 2 && !!statsLink && visible(statsLink) &&
-                    statsLink.textContent.trim() === 'Propriétés du système / System Properties';
+                    statsLink.textContent.trim() ===
+                      (layerLang === 'fr' ? 'Propriétés du système' : 'System Properties');
     /* Crawler files: the head advertises the local icon, and the two plain
        text files are fetched from the same origin as the page. fetch is used
        instead of XHR because the harness runs under http.server; a file://

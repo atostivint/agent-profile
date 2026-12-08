@@ -81,6 +81,20 @@
   html[data-theme="xp"] .xp-addr-box input:focus-visible {
     outline: 2px solid #0a246a; outline-offset: -2px;
   }
+  /* AT-V2-COHESION-1 (revue fix-anchor) : the address field of the two other
+     schemes that draw an IE6 address bar kept `outline: none` from
+     css/base.css, so the keyboard had no visible focus there. The ring is the
+     accent of each sheet, drawn inside the field like the XP one so the bar
+     does not move. The two literals are the --rp-accent of
+     css/theme-xp-dark.css (#8ab4f8) and css/theme-xmas.css (#9a1c22), written
+     out because those tokens are scoped to .retro-page and this field is not
+     inside it. */
+  html[data-theme="xp-dark"] .xp-addr-box input:focus-visible {
+    outline: 2px solid #8ab4f8; outline-offset: -2px;
+  }
+  html[data-theme="xmas"] .xp-addr-box input:focus-visible {
+    outline: 2px solid #9a1c22; outline-offset: -2px;
+  }
   html[data-theme="xp"] .xp-addr-drop {
     width: 24px; min-height: 28px; border: 0; border-left: 1px solid #b7c0cd;
     background: linear-gradient(180deg, #f3f6fb, #cbd9f0); cursor: pointer;

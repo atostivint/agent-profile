@@ -16,6 +16,10 @@ window.__PROJECTS_CHECKS = async () => {
          that block into the Selected work section: the lab-note carries the
          anchor id the menus still target, one button that opens the window
          and the projects.md link for agents.
+         AT-V2-COHESION-1 (EARS 2, MECE): the button that opens the window now
+         lives in the header of the sheet and nowhere else, so the case article
+         carries none and the layer carries exactly one, in
+         .retro-header-actions.
          AT-PROJ-3: the folder window and the Properties sheet are one window
          now. The left pane groups the nine projects by the app they belong to
          (projects.md "Related app"), the right pane is the preview pane of the
@@ -38,10 +42,13 @@ window.__PROJECTS_CHECKS = async () => {
       const secFr = anchorFr;
       const slim = block => {
         if (!block) return false;
-        const cta = block.querySelector('[data-open-projects]');
+        const layer = block.closest('.lang');
+        const openers = layer ? [...layer.querySelectorAll('[data-open-projects]')] : [];
         return block.querySelectorAll('ul, ol, li').length === 0 &&
-               block.querySelectorAll('[data-open-projects]').length === 1 &&
-               !!cta && cta.getAttribute('aria-controls') === 'proj-win' &&
+               block.querySelectorAll('[data-open-projects]').length === 0 &&
+               openers.length === 1 &&
+               !!openers[0].closest('.retro-header-actions') &&
+               openers[0].getAttribute('aria-controls') === 'proj-win' &&
                block.tagName === 'ARTICLE';
       };
       const dedupEn = slim(secEn);

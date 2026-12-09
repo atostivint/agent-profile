@@ -1,24 +1,63 @@
 /* css/theme-kde3.css
- * Mandriva KDE 3.5 Plastik chrome and Konqueror controls.
- * Shared by index.html, stats.html and projects.html.
+ * KDE 3.5 chrome: Keramik widgets, Plastik window decoration, Konqueror
+ * controls. Shared by index.html, stats.html and projects.html.
  */
-  /* ---- Mandriva KDE 3.5 -------------------------------------------------
-     Source of the look: the Mandriva Linux KDE 3.5.0 desktop capture the
-     user supplied on 2026-12-05 ~22:10. Measured on that capture:
-     - desktop: the official Mandriva wallpaper (blue, star and "Mandriva
-       Linux" wordmark), served from img/mandriva-wallpaper.png, sourced in
-       img/MANIFEST.md; the flat Mandriva blue #004e9c only shows while the
-       image loads
-     - title bar: the Plastik gradient #67afd2 on the top edge down to
-       #5fa6ce, one dark 1px line #3c3c3c under the bar, white bold title,
-       rounded top corners; the buttons are round, slightly darker than the
-       bar, white glyphs
-     - window frame: blue side edges #5ba2cc under a dark hairline #3c3c3c
-     - kicker-style panel: grey gradient #d2d2d2 to #e6e6e6
-     - selection: Mandriva selectBackground #21449c (33,68,156), white text
-     - document view #fefefc, links #0000ee underlined
-     The wallpaper is the only image; everything else is CSS. No task bar and
-     no start menu either, which this site removed on purpose. */
+  /* ---- KDE 3.5 default look, reworked from the reference capture -------
+     AT-KDE3-2. Source of the look: the stock KDE 3.5 desktop capture kept as
+     a design reference outside this repository (a Konqueror 3.5 window on the
+     blue KDE 3.5 desktop, Keramik widget style, Plastik window decoration).
+     Every value below is sampled on that capture, not chosen:
+     - window frame: a 1px dark line #20476e around 4px blue side edges, light
+       on the outside (#66a4e2) and #3b81c8 on the inside
+     - title bar, 24px: a 1px #66a4e2 highlight on the top edge, then a blue
+       gradient #4892dd, #397ec3 at 24%, back up to #408ddb on the bottom
+       edge, closed by a 1px #3b81c8 rule; title white, 700, 12px, with a 1px
+       dark shadow
+     - caption buttons: rounded squares whose corners measure 3px of 16px, so
+       the 18px box of the site takes a 5px radius, face #5b94cd to #62a1e2,
+       1px #2f6ba6 border, white top-left inner highlight, white glyphs
+     - widget face: the Keramik light grey #efefef, flat, a 1px #f8f8f8
+       highlight on the top edge of a row and a 1px #bebebe rule under it
+     - document view #fefefc, black text, links #0000ee underlined
+     - selection: KDE 3.5 blue #2563ba with white text (5.88:1)
+     Everything is CSS: no drawn icon and no new bitmap. The desktop keeps the
+     sourced Mandriva wallpaper of img/MANIFEST.md, and the Kicker panel and
+     the K menu that AT-STARTMENU-1 added stay exactly as they are.
+     The chrome of .win, .bar, .props-bar and .proj-bar is painted by the
+     --wdg-* tokens of css/theme-modern.css, which loads after this sheet, so
+     those tokens are redefined on <body> below and win by inheritance instead
+     of by specificity. */
+  /* The Keramik palette, in one place for the whole sheet. The six surface
+     tokens of css/base.css are restated here because the widget faces of this
+     theme are the flat #efefef of Keramik, lighter than the #e2e2e2 the sheet
+     carried before the rework. */
+  html[data-theme="kde3"] {
+    --bg:#004e9c; --rail:#efefef; --panel:#fefefc; --chrome:#efefef;
+    --line:#b4b4b4; --ink:#000000; --head:#000000; --dim:#3a3a3a;
+    --accent:#0000ee; --prompt:#006600; --subhead:#000000; --mark:#5a5a5a;
+    --quote:#f2f2f2; --code:#efefef; --shadow:0 6px 18px rgba(0,0,0,.30);
+    --rule-dot:#d0d0d0; --tint:rgba(0,0,0,.06);
+    --kde-face:#efefef;
+    --kde-face-hi:#f8f8f8;
+    --kde-face-lo:#bebebe;
+    --kde-frame:#20476e;
+    --kde-frame-x:#4a8fce;
+    --kde-bar-a:#66a4e2;
+    --kde-bar-b:#4892dd;
+    --kde-bar-c:#397ec3;
+    --kde-bar-d:#408ddb;
+    --kde-bar-rule:#3b81c8;
+    --kde-btn-a:#5b94cd;
+    --kde-btn-b:#62a1e2;
+    --kde-btn-line:#2f6ba6;
+    --kde-btn-hi:rgba(255,255,255,.45);
+    --kde-btn-line-hover:#1d4e7d;
+    --kde-doc:#fefefc;
+    --kde-sel:#2563ba;
+    --kde-sel-ink:#ffffff;
+    --kde-sel-soft:#dbe7f6;
+    --kde-sel-soft-line:#8fb0d8;
+  }
   html[data-theme="kde3"] body {
     font-family: "DejaVu Sans", Verdana, Tahoma, sans-serif;
     font-size: 15px;
@@ -29,72 +68,96 @@
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
+    /* The Plastik decoration, handed to the shared chrome of
+       css/theme-modern.css through its own tokens. */
+    --wdg-frame-w: 1px; --wdg-frame-c: var(--kde-frame);
+    --wdg-frame-x: 4px; --wdg-frame-xc: var(--kde-frame-x);
+    --wdg-radius: 6px 6px 0 0;
+    --wdg-shadow: 0 6px 18px rgba(0,0,0,.32);
+    --wdg-bar-h: 26px;
+    --wdg-bar-bg: linear-gradient(180deg, var(--kde-bar-a) 0, var(--kde-bar-b) 6%,
+                  var(--kde-bar-c) 24%, var(--kde-bar-c) 42%, var(--kde-bar-d) 100%);
+    --wdg-bar-rule: var(--kde-bar-rule);
+    --wdg-bar-fg: #ffffff;
+    --wdg-bar-pad: 2px 3px 2px 4px;
+    --wdg-bar-radius: 5px 5px 0 0;
+    --wdg-bar-font: 700 12px/1.4 "DejaVu Sans", Verdana, sans-serif;
+    --wdg-bar-glow: 1px 1px 0 rgba(0,0,0,.55);
+    --wdg-bar-inset: inset 0 1px 0 var(--kde-bar-a);
+    --wdg-cap: 18px; --wdg-cap-radius: 5px; --wdg-cap-line: var(--kde-btn-line);
+    --wdg-cap-bg: linear-gradient(180deg, var(--kde-btn-a) 0%, var(--kde-btn-b) 100%);
+    --wdg-cap-fg: #ffffff;
+    --wdg-cap-inset: inset 1px 1px 0 var(--kde-btn-hi), inset -1px -1px 0 rgba(0,0,0,.10);
+    --wdg-cap-lift: 1.1; --wdg-cap-line-hover: var(--kde-btn-line-hover);
+    --wdg-close-bg: linear-gradient(180deg, var(--kde-btn-a) 0%, var(--kde-btn-b) 100%);
+    --wdg-close-line: var(--kde-btn-line);
   }
   /* The desktop icon strip lets the Mandriva wallpaper of <body> run behind
      the icons, exactly like the XP theme does with its own wallpaper. */
   html[data-theme="kde3"] .desk { background: transparent; }
-  html[data-theme="kde3"] ::selection { background: #21449c; color: #ffffff; }
-  /* The Plastik window: dark hairline, blue side edges, rounded top corners. */
+  html[data-theme="kde3"] ::selection { background: var(--kde-sel); color: var(--kde-sel-ink); }
+  /* The Plastik window: dark hairline, blue side edges, rounded top corners.
+     Painted by the --wdg-* tokens above; restated here so the rule reads as
+     the theme's own declaration. */
   html[data-theme="kde3"] .win {
-    background: #fefefc;
-    border: 1px solid #3c3c3c;
-    border-left: 3px solid #5ba2cc;
-    border-right: 3px solid #5ba2cc;
-    border-radius: 8px 8px 0 0;
-    box-shadow: 0 8px 24px rgba(0,0,0,.34);
+    background: var(--kde-doc);
+    border: 1px solid var(--kde-frame);
+    border-left: 4px solid var(--kde-frame-x);
+    border-right: 4px solid var(--kde-frame-x);
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,.32);
   }
   html[data-theme="kde3"] .bar {
-    gap: 3px; padding: 3px 4px 3px 5px; min-height: 26px;
-    background-color: #5fa6ce;
-    background-image: linear-gradient(180deg, #67afd2 0%, #63abd0 30%, #5fa6ce 100%);
-    border-bottom: 1px solid #3c3c3c;
-    border-radius: 7px 7px 0 0;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+    gap: 3px; padding: 2px 3px 2px 4px; min-height: 26px;
+    background-color: var(--kde-bar-c);
+    background-image: linear-gradient(180deg, var(--kde-bar-a) 0, var(--kde-bar-b) 6%,
+                                       var(--kde-bar-c) 24%, var(--kde-bar-c) 42%, var(--kde-bar-d) 100%);
+    border-bottom: 1px solid var(--kde-bar-rule);
+    border-radius: 5px 5px 0 0;
+    box-shadow: inset 0 1px 0 var(--kde-bar-a);
   }
-  /* the window menu icon every KDE 3.5 title bar carries, drawn in CSS */
-  html[data-theme="kde3"] .bar::before {
-    content: ""; flex: 0 0 auto; width: 14px; height: 14px; margin-right: 5px;
-    background-image: linear-gradient(180deg, #5ba2cc 0 4px, #f6f6f6 4px 100%);
-    border: 1px solid #3c6a94; border-radius: 2px;
-    box-shadow: 0 1px 0 rgba(255,255,255,.35);
-  }
+  /* AT-KDE3-2: the drawn window-menu square is gone. The reference title bar
+     carries the real Konqueror icon, which .konq-win-icon already paints from
+     img/kde3/hi16-app-konqueror.png, so the fake square only doubled it. */
+  html[data-theme="kde3"] .bar::before { content: none; }
   html[data-theme="kde3"] .bar .title {
     flex: 1 1 auto; min-width: 0; margin-left: 0; color: #ffffff;
     font: 700 12px/1.4 "DejaVu Sans", Verdana, sans-serif;
-    text-shadow: 1px 1px 0 rgba(0,0,0,.5);
+    text-shadow: 1px 1px 0 rgba(0,0,0,.55);
   }
-  /* The three dots become the three round Plastik buttons, minimise then
-     maximise then close from the left, on the right of the bar. */
+  /* The three dots become the three Plastik caption buttons, minimise then
+     maximise then close from the left, on the right of the bar: rounded
+     squares, not circles, because the reference corner measures 3px of 16px. */
   html[data-theme="kde3"] .bar .dot {
     position: relative; display: flex; align-items: center; justify-content: center;
-    flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%;
-    background-color: #4f92c4;
-    background-image: linear-gradient(180deg, #5f9fd0 0%, #4f92c4 60%, #4788bb 100%);
-    border: 1px solid #3c6a94;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 1px 0 rgba(0,0,0,.25);
+    flex: 0 0 auto; width: 18px; height: 18px; border-radius: 5px;
+    background-color: var(--kde-btn-a);
+    background-image: linear-gradient(180deg, var(--kde-btn-a) 0%, var(--kde-btn-b) 100%);
+    border: 1px solid var(--kde-btn-line);
+    box-shadow: inset 1px 1px 0 var(--kde-btn-hi), inset -1px -1px 0 rgba(0,0,0,.10);
   }
   html[data-theme="kde3"] .bar .dot.g { order: 1; margin-left: auto; }
   html[data-theme="kde3"] .bar .dot.y { order: 2; }
   html[data-theme="kde3"] .bar .dot.r { order: 3; }
   html[data-theme="kde3"] .bar .dot.g::after {
-    content: ""; width: 7px; height: 2px; background: #ffffff; box-shadow: 1px 1px 0 #33648c;
+    content: ""; width: 8px; height: 2px; background: #ffffff; box-shadow: 1px 1px 0 var(--kde-frame);
   }
   html[data-theme="kde3"] .bar .dot.y::after {
-    content: ""; width: 8px; height: 7px; border: 2px solid #ffffff; box-shadow: 1px 1px 0 #33648c;
+    content: ""; width: 8px; height: 7px; border: 2px solid #ffffff; box-shadow: 1px 1px 0 var(--kde-frame);
   }
   html[data-theme="kde3"] .bar .dot.r::after {
     content: ""; width: 9px; height: 9px;
     background-image: linear-gradient(45deg, transparent 38%, #ffffff 38%, #ffffff 62%, transparent 62%),
                       linear-gradient(-45deg, transparent 38%, #ffffff 38%, #ffffff 62%, transparent 62%);
-    filter: drop-shadow(1px 1px 0 #33648c);
+    filter: drop-shadow(1px 1px 0 var(--kde-frame));
   }
-  /* Side panel: the kicker-style grey of the Mandriva desktop, with the
-     Mandriva selection blue on the current entry and a tint on hover. */
+  /* Side panel: the flat Keramik grey, with the KDE 3.5 selection blue on the
+     current entry and a pale blue tint on hover. */
   html[data-theme="kde3"] .rail {
-    background-color: #dcdcdc;
-    background-image: linear-gradient(180deg, #d2d2d2 0%, #e6e6e6 100%);
-    border-right: 1px solid #7a7a7a;
-    box-shadow: inset -1px 0 0 rgba(255,255,255,.5);
+    background-color: var(--kde-face);
+    background-image: none;
+    border-right: 1px solid var(--kde-face-lo);
+    box-shadow: inset -1px 0 0 var(--kde-face-hi);
   }
   html[data-theme="kde3"] .rail .nm { color: #000000; font-weight: 700; }
   html[data-theme="kde3"] .rail .rl { color: #3a3a3a; letter-spacing: .06em; }
@@ -102,11 +165,11 @@
     color: #000000; font-size: 12.5px; border-left: 2px solid transparent; border-radius: 0;
     text-decoration: none;
   }
-  html[data-theme="kde3"] .rail nav a:hover { background: #c9d6ea; color: #000000; }
+  html[data-theme="kde3"] .rail nav a:hover { background: var(--kde-sel-soft); color: #000000; }
   html[data-theme="kde3"] .rail nav a.active {
-    background-color: #21449c;
-    background-image: linear-gradient(180deg, #2a4fae 0%, #1d3f8c 100%);
-    color: #ffffff; border-left-color: #10265c; font-weight: 700;
+    background-color: var(--kde-sel);
+    background-image: none;
+    color: var(--kde-sel-ink); border-left-color: #14315f; font-weight: 700;
   }
   html[data-theme="kde3"] .rail .util { border-top: 1px solid #b4b4b4; }
   html[data-theme="kde3"] .rail .util a { color: #000000; text-decoration: none; }
@@ -128,15 +191,15 @@
   html[data-theme="kde3"] h1::before {
     content: ""; display: inline-block; width: 13px; height: 16px; margin-right: .45em;
     vertical-align: -2px;
-    background-image: linear-gradient(180deg, #5ba2cc 0 4px, #ffffff 4px 100%);
-    border: 1px solid #3c6a94; border-radius: 1px;
+    background-image: linear-gradient(180deg, var(--kde-frame-x) 0 4px, #ffffff 4px 100%);
+    border: 1px solid var(--kde-frame); border-radius: 1px;
   }
   html[data-theme="kde3"] h2 {
     font-size: 12px; font-weight: 700; text-transform: none; letter-spacing: .01em; color: #000000;
-    margin: 2rem 0 .9rem; padding: 5px 9px; border: 1px solid #a8a8a8; border-radius: 2px;
-    background-color: #eeeeee;
-    background-image: linear-gradient(180deg, #fbfbfb 0%, #e2e2e2 100%);
-    box-shadow: inset 0 1px 0 #ffffff;
+    margin: 2rem 0 .9rem; padding: 5px 9px; border: 1px solid var(--kde-face-lo); border-radius: 2px;
+    background-color: var(--kde-face);
+    background-image: none;
+    box-shadow: inset 0 1px 0 var(--kde-face-hi);
   }
   html[data-theme="kde3"] h2::before { content: none; }
   html[data-theme="kde3"] h3 {
@@ -178,7 +241,7 @@
   html[data-theme="kde3"] .quicklinks a:hover,
   html[data-theme="kde3"] .projects-details summary:hover {
     background-image: linear-gradient(180deg, #ffffff 0%, #f6f6f6 48%, #e6e6e6 100%);
-    border-color: #7f9fce; color: #000000;
+    border-color: var(--kde-sel-soft-line); color: #000000;
   }
   html[data-theme="kde3"] .quicklinks a:active,
   html[data-theme="kde3"] .lang-switch button:active {
@@ -190,7 +253,7 @@
     background: #fefefc; border: 1px solid #b4b4b4; border-radius: 2px;
     box-shadow: inset 0 1px 0 #ffffff; text-decoration: none;
   }
-  html[data-theme="kde3"] .win .body .projects a:hover { border-color: #21449c; }
+  html[data-theme="kde3"] .win .body .projects a:hover { border-color: var(--kde-sel); }
   html[data-theme="kde3"] .projects .pname {
     font-family: "DejaVu Sans Mono", ui-monospace, monospace; color: #000000;
   }
@@ -201,7 +264,7 @@
   }
   /* Menus: the grey KDE 3.5 popup, hard 1px border, blue selection. */
   html[data-theme="kde3"] .xp-menu {
-    background: #f4f4f4; border: 1px solid #8a8a8a; border-radius: 2px; padding: 3px;
+    background: var(--kde-face); border: 1px solid #8a8a8a; border-radius: 2px; padding: 3px;
     box-shadow: 2px 2px 0 rgba(0,0,0,.16), 0 4px 12px rgba(0,0,0,.28);
     color: #000000; font-family: "DejaVu Sans", Verdana, sans-serif; font-size: 12px;
     -webkit-backdrop-filter: none; backdrop-filter: none;
@@ -209,27 +272,28 @@
   html[data-theme="kde3"] .xp-item { border-radius: 0; color: #000000; }
   html[data-theme="kde3"] .xp-item:hover,
   html[data-theme="kde3"] .xp-item:focus {
-    background-color: #21449c;
-    background-image: linear-gradient(180deg, #2a4fae 0%, #1d3f8c 100%);
-    color: #ffffff;
+    background-color: var(--kde-sel);
+    background-image: none;
+    color: var(--kde-sel-ink);
   }
   html[data-theme="kde3"] #xp-submenu .xp-item[aria-checked="true"]::after { color: inherit; }
   html[data-theme="kde3"] .xp-sep { background: #c4c4c4; height: 1px; }
-  /* Properties window: same Plastik decoration as the page window, grey
-     dialog body. */
+  /* Properties window: same Plastik decoration as the page window, Keramik
+     grey dialog body. */
   html[data-theme="kde3"] .props-panel {
-    background: #e2e2e2; border: 1px solid #3c3c3c; border-radius: 8px 8px 0 0;
-    box-shadow: inset 0 0 0 1px #5ba2cc, 0 10px 26px rgba(0,0,0,.36);
+    background: var(--kde-face); border: 1px solid var(--kde-frame); border-radius: 6px 6px 0 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,.32);
     font-family: "DejaVu Sans", Verdana, sans-serif;
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
   html[data-theme="kde3"] .props-bar {
-    background-color: #5fa6ce;
-    background-image: linear-gradient(180deg, #67afd2 0%, #63abd0 30%, #5fa6ce 100%);
-    border-bottom: 1px solid #3c3c3c; border-radius: 7px 7px 0 0;
+    background-color: var(--kde-bar-c);
+    background-image: linear-gradient(180deg, var(--kde-bar-a) 0, var(--kde-bar-b) 6%,
+                                       var(--kde-bar-c) 24%, var(--kde-bar-c) 42%, var(--kde-bar-d) 100%);
+    border-bottom: 1px solid var(--kde-bar-rule); border-radius: 5px 5px 0 0;
     color: #ffffff; font-size: 12px; font-weight: 700;
   }
-  html[data-theme="kde3"] .props-title { text-shadow: 1px 1px 0 rgba(0,0,0,.5); }
+  html[data-theme="kde3"] .props-title { text-shadow: 1px 1px 0 rgba(0,0,0,.55); }
   html[data-theme="kde3"] .props-btn {
     background-color: #eeeeee;
     background-image: linear-gradient(180deg, #fdfdfd 0%, #f0f0f0 48%, #dedede 100%);
@@ -238,7 +302,7 @@
   }
   html[data-theme="kde3"] .props-btn:hover {
     background-image: linear-gradient(180deg, #ffffff 0%, #f6f6f6 48%, #e6e6e6 100%);
-    border-color: #7f9fce; color: #000000;
+    border-color: var(--kde-sel-soft-line); color: #000000;
   }
   html[data-theme="kde3"] #props-frame { background: #fefefc; }
   /* ---- Konqueror chrome (AT-KDE3-3) -----------------------------------
@@ -263,12 +327,13 @@
     display: inline-flex; align-items: center; flex: 0 0 auto;
   }
   html[data-theme="kde3"] .konq-win-icon img { display: block; width: 16px; height: 16px; }
-  /* Menu bar: flat grey strip, one label per menu, the KDE 3.5 font. The
-     labels are chrome, not menus, so the row stays out of the accessibility
-     tree and no click is invented behind it. */
+  /* Menu bar: flat Keramik grey strip, one label per menu, the KDE 3.5 font.
+     The labels are chrome, not menus, so the row stays out of the
+     accessibility tree and no click is invented behind it. */
   html[data-theme="kde3"] .konq-menubar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px;
-    padding: 2px 5px; background: #e2e2e2; border-bottom: 1px solid #b4b4b4;
+    padding: 2px 5px; background: var(--kde-face); border-bottom: 1px solid var(--kde-face-lo);
+    box-shadow: inset 0 1px 0 var(--kde-face-hi);
     color: #000000; font: 12px/1.5 "DejaVu Sans", Verdana, sans-serif;
   }
   html[data-theme="kde3"] .konq-menubar > span {
@@ -280,13 +345,15 @@
   html[data-theme="kde3"] .konq-menubar .konq-menu-bm img {
     display: block; width: 16px; height: 16px;
   }
-  /* Main toolbar: flat, 22 px Crystal SVG actions, hairline separators. */
+  /* Main toolbar: flat Keramik grey, 22 px Crystal SVG actions, hairline
+     separators. */
   html[data-theme="kde3"] .konq-toolbar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 1px;
     padding: 2px 4px; min-height: 30px;
-    background-color: #e2e2e2;
-    background-image: linear-gradient(180deg, #f2f2f2 0%, #e2e2e2 100%);
-    border-bottom: 1px solid #b4b4b4;
+    background-color: var(--kde-face);
+    background-image: none;
+    border-bottom: 1px solid var(--kde-face-lo);
+    box-shadow: inset 0 1px 0 var(--kde-face-hi);
   }
   html[data-theme="kde3"] .konq-toolbar button,
   html[data-theme="kde3"] .konq-toolbar .konq-tool {
@@ -296,9 +363,11 @@
     color: #000000; cursor: pointer;
   }
   html[data-theme="kde3"] .konq-toolbar .konq-tool { cursor: default; }
-  html[data-theme="kde3"] .konq-toolbar button:hover { background: #c9d6ea; border-color: #7f9fce; }
+  html[data-theme="kde3"] .konq-toolbar button:hover {
+    background: var(--kde-sel-soft); border-color: var(--kde-sel-soft-line);
+  }
   html[data-theme="kde3"] .konq-toolbar button:active {
-    background: #adc2e0; border-color: #6c8fbe;
+    background: #c2d6ee; border-color: #6c8fbe;
     box-shadow: inset 0 1px 2px rgba(0,0,0,.22);
   }
   html[data-theme="kde3"] .konq-toolbar button:focus-visible,
@@ -311,7 +380,7 @@
   html[data-theme="kde3"] .konq-locbar .konq-clear img { width: 16px; height: 16px; }
   html[data-theme="kde3"] .konq-sep {
     flex: 0 0 auto; width: 1px; height: 20px; margin: 0 4px;
-    background: #b4b4b4; box-shadow: 1px 0 0 #ffffff;
+    background: var(--kde-face-lo); box-shadow: 1px 0 0 var(--kde-face-hi);
   }
   /* The spinning Konqueror mark closes the main toolbar, as the animated_logo
      action does in konqueror.rc. */
@@ -322,7 +391,8 @@
   /* Location toolbar: erase, label, sunken URL combo, go. */
   html[data-theme="kde3"] .konq-locbar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
-    padding: 3px 5px; background: #e2e2e2; border-bottom: 1px solid #b4b4b4;
+    padding: 3px 5px; background: var(--kde-face); border-bottom: 1px solid var(--kde-face-lo);
+    box-shadow: inset 0 1px 0 var(--kde-face-hi);
     color: #000000; font: 12px/1.5 "DejaVu Sans", Verdana, sans-serif;
   }
   html[data-theme="kde3"] .konq-locbar .konq-clear {
@@ -331,14 +401,14 @@
     background: none; border: 1px solid transparent; border-radius: 3px; cursor: pointer;
   }
   html[data-theme="kde3"] .konq-locbar .konq-clear:hover {
-    background: #c9d6ea; border-color: #7f9fce;
+    background: var(--kde-sel-soft); border-color: var(--kde-sel-soft-line);
   }
   html[data-theme="kde3"] .konq-loc-label { flex: 0 0 auto; white-space: nowrap; }
   html[data-theme="kde3"] .konq-url {
     position: relative; display: flex; align-items: center; gap: 2px;
     flex: 1 1 auto; min-width: 0; height: 24px; padding: 0 0 0 3px;
     background: #ffffff; border: 1px solid;
-    border-color: #7a7a7a #ffffff #ffffff #7a7a7a;
+    border-color: #8c8d90 var(--kde-face) var(--kde-face) #8c8d90;
   }
   html[data-theme="kde3"] .konq-url > img { flex: 0 0 auto; display: block; width: 16px; height: 16px; }
   html[data-theme="kde3"] .konq-url input {
@@ -353,13 +423,13 @@
     background: none; border: 1px solid transparent; border-radius: 2px; cursor: pointer;
   }
   html[data-theme="kde3"] .konq-drop img { width: 16px; height: 16px; }
-  html[data-theme="kde3"] .konq-drop:hover { background: #c9d6ea; border-color: #7f9fce; }
+  html[data-theme="kde3"] .konq-drop:hover { background: var(--kde-sel-soft); border-color: var(--kde-sel-soft-line); }
   /* History popup of the location bar: the grey KDE 3.5 popup menu, opened by
      the history button, one row per destination. */
   html[data-theme="kde3"] .konq-hist:not([hidden]) {
     display: flex; flex-direction: column; position: absolute;
     left: -1px; right: -1px; top: 100%; z-index: 210;
-    background: #f4f4f4; border: 1px solid #8a8a8a; padding: 2px;
+    background: var(--kde-face); border: 1px solid #8a8a8a; padding: 2px;
     box-shadow: 2px 2px 0 rgba(0,0,0,.16), 0 4px 12px rgba(0,0,0,.28);
   }
   html[data-theme="kde3"] .konq-hist button {
@@ -370,16 +440,16 @@
   }
   html[data-theme="kde3"] .konq-hist button:hover,
   html[data-theme="kde3"] .konq-hist button:focus-visible {
-    background-color: #21449c;
-    background-image: linear-gradient(180deg, #2a4fae 0%, #1d3f8c 100%);
-    color: #ffffff; outline: none;
+    background-color: var(--kde-sel);
+    background-image: none;
+    color: var(--kde-sel-ink); outline: none;
   }
   html[data-theme="kde3"] .konq-locbar .konq-go {
     display: inline-flex; align-items: center; justify-content: center;
     flex: 0 0 auto; width: 28px; height: 28px; margin: 0; padding: 0;
     background: none; border: 1px solid transparent; border-radius: 3px; cursor: pointer;
   }
-  html[data-theme="kde3"] .konq-locbar .konq-go:hover { background: #c9d6ea; border-color: #7f9fce; }
+  html[data-theme="kde3"] .konq-locbar .konq-go:hover { background: var(--kde-sel-soft); border-color: var(--kde-sel-soft-line); }
   /* The Projets window is Konqueror's file manager: kfm title icon, the same
      menu bar and a toolbar of folder actions. */
   html[data-theme="kde3"] .konq-fm-ico { display: block; }
@@ -499,9 +569,9 @@
     html[data-theme="kde3"] .bar { display: flex; }
     html[data-theme="kde3"] .bar .title { font-size: 11px; }
     html[data-theme="kde3"] .rail {
-      background-color: #dcdcdc;
-      background-image: linear-gradient(180deg, #d2d2d2 0%, #e6e6e6 100%);
-      border-right: 0; border-bottom: 1px solid #7a7a7a;
+      background-color: var(--kde-face);
+      background-image: none;
+      border-right: 0; border-bottom: 1px solid var(--kde-face-lo);
     }
     html[data-theme="kde3"] .win { box-shadow: none; }
   }
@@ -563,4 +633,66 @@
      with the black text of the theme */
   html[data-theme="kde3"] .retro-page ul.skills-list .stag.is-hit {
     box-shadow: inset 0 0 0 1px #8a8a8a;
+  }
+  /* ---- AT-KDE3-2: the same Plastik chrome on projects.html and stats.html
+     Those two pages paint the kde3 window of their own document in their own
+     sheet, with a two-attribute selector (html[data-page][data-theme], 0,3,1)
+     that is more specific than anything this sheet can say with one
+     attribute. Each rule below reuses the same element name twice, or adds
+     the classes this sheet owns, so the reworked decoration reaches those two
+     windows without editing files outside the scope of this ticket. */
+  html[data-page="projects"][data-theme="kde3"] .win.win {
+    background: var(--kde-doc);
+    border: 1px solid var(--kde-frame);
+    border-left: 4px solid var(--kde-frame-x);
+    border-right: 4px solid var(--kde-frame-x);
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,.32);
+  }
+  html[data-page="projects"][data-theme="kde3"] .bar.bar {
+    background: linear-gradient(180deg, var(--kde-bar-a) 0, var(--kde-bar-b) 6%,
+                var(--kde-bar-c) 24%, var(--kde-bar-c) 42%, var(--kde-bar-d) 100%);
+    border-bottom: 1px solid var(--kde-bar-rule);
+    border-radius: 5px 5px 0 0;
+    box-shadow: inset 0 1px 0 var(--kde-bar-a);
+  }
+  html[data-page="projects"][data-theme="kde3"] .bar-title {
+    color: #ffffff; text-shadow: 1px 1px 0 rgba(0,0,0,.55);
+  }
+  html[data-page="projects"][data-theme="kde3"] .bar-btn.bar-btn::before {
+    width: 14px; height: 14px; border-radius: 4px;
+    border: 1px solid var(--kde-btn-line);
+    background: linear-gradient(180deg, var(--kde-btn-a) 0%, var(--kde-btn-b) 100%);
+    box-shadow: inset 1px 1px 0 var(--kde-btn-hi);
+  }
+  html[data-page="projects"][data-theme="kde3"] .b-close.b-close::before {
+    background: linear-gradient(180deg, var(--kde-btn-a) 0%, var(--kde-btn-b) 100%);
+  }
+  html[data-page="projects"][data-theme="kde3"] .path.path {
+    background: var(--kde-face); border-color: var(--kde-face-lo);
+  }
+  html[data-page="projects"][data-theme="kde3"] .tiles a:hover,
+  html[data-page="projects"][data-theme="kde3"] .tiles a:focus-visible {
+    background: var(--kde-sel); border-color: var(--kde-sel); color: var(--kde-sel-ink);
+  }
+  html[data-page="projects"][data-theme="kde3"] .entry:target {
+    border-color: var(--kde-sel); box-shadow: 0 0 0 1px var(--kde-sel);
+  }
+  html[data-page="stats"][data-theme="kde3"] .titlebar.titlebar {
+    background: linear-gradient(180deg, var(--kde-bar-a) 0, var(--kde-bar-b) 6%,
+                var(--kde-bar-c) 24%, var(--kde-bar-c) 42%, var(--kde-bar-d) 100%);
+    border-bottom: 1px solid var(--kde-bar-rule);
+    border-radius: 5px 5px 0 0;
+    box-shadow: inset 0 1px 0 var(--kde-bar-a);
+  }
+  /* The K menu of the Kicker panel (css/startmenu.css) carries the same
+     Plastik title strip as a window, so it takes the reworked gradient too,
+     on a selector of the same two attributes plus the class it already
+     names. */
+  html[data-theme="kde3"] .tb-kmenu.tb-kmenu { border-top: 2px solid var(--kde-bar-c); }
+  html[data-theme="kde3"] .tb-kmenu .tb-kmenu-head {
+    background: linear-gradient(180deg, var(--kde-bar-a) 0, var(--kde-bar-b) 6%,
+                var(--kde-bar-c) 24%, var(--kde-bar-c) 42%, var(--kde-bar-d) 100%);
+    border-bottom: 1px solid var(--kde-bar-rule);
+    text-shadow: 1px 1px 0 rgba(0,0,0,.55);
   }

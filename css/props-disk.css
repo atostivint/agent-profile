@@ -176,7 +176,7 @@ html[data-page="stats"] *{ box-sizing:border-box; }
    encodes a number that is not printed beside it. */
   html[data-page="stats"] .pie-card{ padding:12px 14px 10px; }
   html[data-page="stats"] .pie{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
-  html[data-page="stats"] .pie-svg{ flex:0 0 auto; width:132px; height:132px; }
+  html[data-page="stats"] .pie-svg{ flex:0 0 auto; width:150px; height:150px; }
   html[data-page="stats"] .pie-legend{ flex:1 1 230px; min-width:0; margin:0; padding:0; list-style:none; }
   html[data-page="stats"] .pie-item{
   display:grid; grid-template-columns:12px minmax(0,1fr) auto auto;
@@ -197,6 +197,19 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   html[data-page="stats"] .pie-legend.hide-shares .pie-item{ grid-template-columns:12px minmax(0,1fr) auto; }
   html[data-page="stats"] .pie-legend.hide-values .pie-item{ grid-template-columns:12px minmax(0,1fr) auto; }
   html[data-page="stats"] .pie-legend.hide-values.hide-shares .pie-item{ grid-template-columns:12px minmax(0,1fr); }
+  /* AT-STATS-2B: the token figure is a ring, not a filled disc: same five
+   published slices, one hole that repeats the share of the first row, and a
+   rim that keeps the XP outline where the theme wants one. */
+  html[data-page="stats"] .donut-svg .donut-under{ stroke:var(--line-strong); opacity:.16; }
+  html[data-page="stats"] .donut-svg .donut-rim{ fill:none; stroke:var(--line-strong); stroke-width:1.2; }
+  html[data-page="stats"] .donut-svg .donut-gloss{ opacity:.6; }
+  html[data-page="stats"] .donut-svg .donut-share{
+  fill:var(--ink); font:700 15px Tahoma, Verdana, sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+  html[data-page="stats"] .donut-svg .donut-cap{
+  fill:var(--dim); font:400 8px Tahoma, Verdana, sans-serif; letter-spacing:.03em;
+}
   /* AT-PROPS-DISK-1: the drive header of the properties sheet. One 32px
    drive glyph, then the two identity lines the XP dialog prints under the
    name, then a single hairline under the block. */
@@ -229,7 +242,7 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   font-variant-numeric:tabular-nums;
 }
   html[data-page="stats"] .chart-track{
-  display:block; height:12px; background:var(--sel);
+  display:block; height:14px; background:var(--sel);
   border:1px solid var(--line); border-radius:3px; overflow:hidden;
 }
   html[data-page="stats"] .chart-bar{
@@ -409,13 +422,22 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   html[data-page="stats"][data-theme="xp"] .chart-k,
   html[data-page="stats"][data-theme="xp"] .chart-v{ font:400 12px/1.3 Tahoma, Verdana, sans-serif; color:#000000; }
   html[data-page="stats"][data-theme="xp"] .chart-track{
-  height:12px; background:#ffffff; border:1px solid #7f9db9; border-radius:0;
+  height:14px; background:#ffffff; border:1px solid #7f9db9; border-radius:0;
   box-shadow:inset 1px 1px 2px rgba(16,24,40,.12);
+  background-image:repeating-linear-gradient(to right, #e3eaf6 0 1px, transparent 1px 25%);
 }
   html[data-page="stats"][data-theme="xp"] .chart-bar{
   border-radius:0; border-right:1px solid #0a246a;
   background:linear-gradient(#8fc6ff, #1e65ec 55%, #0d3cb3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
 }
+  /* AT-STATS-2B: the ring wears the Luna blue rim and a glass sheen, the hole
+   prints the dominant share in the dialog blue. */
+  html[data-page="stats"][data-theme="xp"] .donut-svg .donut-under{ stroke:#0a246a; opacity:.2; }
+  html[data-page="stats"][data-theme="xp"] .donut-svg .donut-rim{ stroke:#0a246a; }
+  html[data-page="stats"][data-theme="xp"] .donut-svg .donut-gloss{ opacity:.75; }
+  html[data-page="stats"][data-theme="xp"] .donut-svg .donut-share{ fill:#0a246a; }
+  html[data-page="stats"][data-theme="xp"] .donut-svg .donut-cap{ fill:#465770; }
   html[data-page="stats"][data-theme="xp"] code{
   background:#f1efe2; border:1px solid #d6d2c2; border-radius:0; padding:0 2px;
   font-family:"Courier New", monospace;
@@ -603,13 +625,20 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   html[data-page="stats"][data-theme="xp-dark"] .chart-k,
   html[data-page="stats"][data-theme="xp-dark"] .chart-v{ font:400 12px/1.3 Tahoma, Verdana, sans-serif; color:#e6e6e6; }
   html[data-page="stats"][data-theme="xp-dark"] .chart-track{
-  height:12px; background:#16161a; border:1px solid #6a6a76; border-radius:0;
+  height:14px; background:#16161a; border:1px solid #6a6a76; border-radius:0;
   box-shadow:inset 1px 1px 2px rgba(0,0,0,.7);
+  background-image:repeating-linear-gradient(to right, #2f2f39 0 1px, transparent 1px 25%);
 }
   html[data-page="stats"][data-theme="xp-dark"] .chart-bar{
   border-radius:0; border-right:1px solid #8ab4f8;
   background:linear-gradient(#8ab4f8, #4a7fd6 55%, #2c5eb0);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
 }
+  html[data-page="stats"][data-theme="xp-dark"] .donut-svg .donut-under{ stroke:#000000; opacity:.55; }
+  html[data-page="stats"][data-theme="xp-dark"] .donut-svg .donut-rim{ stroke:#6a6a76; }
+  html[data-page="stats"][data-theme="xp-dark"] .donut-svg .donut-gloss{ opacity:.32; }
+  html[data-page="stats"][data-theme="xp-dark"] .donut-svg .donut-share{ fill:#ffffff; }
+  html[data-page="stats"][data-theme="xp-dark"] .donut-svg .donut-cap{ fill:#b4b4bd; }
   html[data-page="stats"][data-theme="xp-dark"] code{
   background:#2c2c30; border:1px solid #45454d; border-radius:0; padding:0 2px;
   font-family:"Courier New", monospace;
@@ -693,12 +722,20 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   html[data-page="stats"][data-theme="kde3"] .card{ margin:0 0 12px; border:1px solid #8f8a82; border-radius:0; }
   html[data-page="stats"][data-theme="kde3"] .row{ padding:7px 10px; border-top:1px solid #d6d3ce; }
   html[data-page="stats"][data-theme="kde3"] .chart-track{
-  background:#ffffff; border:1px solid; border-color:#5a564e #ffffff #ffffff #5a564e;
+  height:14px; background:#ffffff; border:1px solid; border-color:#5a564e #ffffff #ffffff #5a564e;
   border-radius:0;
+  background-image:repeating-linear-gradient(to right, #eaeaea 0 1px, transparent 1px 25%);
 }
   html[data-page="stats"][data-theme="kde3"] .chart-bar{
   background:#0033cc; border-radius:0; border-right:1px solid #5a564e;
 }
+  /* AT-STATS-2B: Plastik has no glass, so the ring is flat and keeps the
+   engraved rim of the dialog. */
+  html[data-page="stats"][data-theme="kde3"] .donut-svg .donut-under{ opacity:0; }
+  html[data-page="stats"][data-theme="kde3"] .donut-svg .donut-rim{ stroke:#5a564e; }
+  html[data-page="stats"][data-theme="kde3"] .donut-svg .donut-gloss{ opacity:0; }
+  html[data-page="stats"][data-theme="kde3"] .donut-svg .donut-share{ fill:#000000; font-family:Verdana, Tahoma, sans-serif; }
+  html[data-page="stats"][data-theme="kde3"] .donut-svg .donut-cap{ fill:#4a463f; font-family:Verdana, Tahoma, sans-serif; }
   html[data-page="stats"][data-theme="kde3"] .chart-v,
   html[data-page="stats"][data-theme="kde3"] .pie-p{ color:#4a463f; }
   html[data-page="stats"][data-theme="kde3"] .pie-chip{ border-color:#5a564e; }
@@ -805,6 +842,10 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   html[data-page="stats"] .cols{ grid-template-columns:1fr; }
   html[data-page="stats"] .brand-name{ font-size:22px; }
   html[data-page="stats"][data-theme="xp"] .pane{ padding:10px 11px 12px; margin:0 6px 6px; }
+  /* AT-STATS-2B: under 640px the ring sits alone on its row, centred, and the
+     legend takes the full width under it instead of a narrow column. */
+  html[data-page="stats"] .pie{ justify-content:center; }
+  html[data-page="stats"] .pie-legend{ flex:1 1 100%; }
   /* Four tabs on a 390px screen: they size to their label and the strip
      scrolls sideways, so the row never wraps to a second line. */
   html[data-page="stats"][data-theme="xp"] .tabs [role="tab"]{

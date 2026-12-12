@@ -54,7 +54,7 @@ explicite) ; même traitement que les 10 icônes du staging `xp-authentic/`
 |---|---|---|---|
 | `img/xp/github-mark.png` | `74cf90ac2fe6624ab1056cacea11cf7ed4f8bef54bbb0e869638013bba45bc08` | PNG 32x32, 8 bits, RGBA (colortype 6), non entrelacé, 958 octets | GitHub Mark officiel (invertocat), servi tel quel par le CDN officiel de GitHub : <https://github.githubassets.com/favicons/favicon.png> (le SVG jumeau <https://github.githubassets.com/favicons/favicon.svg>, viewBox 32x32, confirme la marque). Téléchargé le 2026-12-05 sans redimensionnement ni retouche ; SHA-256 identique après copie dans ce worktree. |
 
-Rôle : icône bureau « Projets » (`#desk-projets`) et icône de la barre de titre de la fenêtre Explorateur `#proj-win` dans `index.html`. Aucun asset inventé ni dessiné : le fichier est l'actif officiel de github.githubassets.com, copié octet pour octet. Servi en HTTP 200 depuis la racine de ce dépôt (assertion `markOk` du test `projects_cards` dans `tests.html`, fetch direct sur `img/xp/github-mark.png`). Licence : marque GitHub servie publiquement par son CDN (charte sur <https://github.com/logos>).
+Rôle : icône bureau " Projets " (`#desk-projets`) et icône de la barre de titre de la fenêtre Explorateur `#proj-win` dans `index.html`. Aucun asset inventé ni dessiné : le fichier est l'actif officiel de github.githubassets.com, copié octet pour octet. Servi en HTTP 200 depuis la racine de ce dépôt (assertion `markOk` du test `projects_cards` dans `tests.html`, fetch direct sur `img/xp/github-mark.png`). Licence : marque GitHub servie publiquement par son CDN (charte sur <https://github.com/logos>).
 
 ## Ajout AT-TRASH-1 (branche vibe/at-trash-1, 2026-12-06)
 
@@ -78,7 +78,53 @@ vide (icône de bureau XP par défaut), n° 33 = corbeille pleine.
 
 Rôle : icône fixe en bas à droite du bureau (`#desk-trash`, hors de la grille
 `#desk`, position `fixed`), visible dans tous les thèmes, libellé
-« Corbeille » / « Recycle Bin » ; masquée proprement sous 600 px. Servi en
+" Corbeille " / " Recycle Bin " ; masquée proprement sous 600 px. Servi en
 HTTP 200 depuis la racine du dépôt (assertions du test `chrome_and_removals`
 dans `tests.html`, fetch direct sur `img/xp/xp-trash.png`). Licence : binaire
 Microsoft, même traitement que les extraits shell32.dll ci-dessus.
+
+## Ajout XP-ICONS-1 (branche vibe/add-xp-icons-menu, 2026-12-12)
+
+Trois PNG 32x32 pour les trois rangées du menu contextuel qui portaient encore
+un `.xp-ico` vide : Affichage épuré, Aide et À propos. Un seul est un extrait
+binaire, les deux autres sont dessinés et signalés comme tels.
+
+| fichier | SHA-256 | dimensions | source exacte |
+|---|---|---|---|
+| `img/xp/xp-about.png` | `af252ddec10b9951f313299d2842ec7622844846c64826aabaaf720dcf147686` | PNG 32x32, 8 bits, RGBA (colortype 6), non entrelacé, 2449 octets | `shell32.dll` Windows XP (PE32, 8 461 312 octets, SHA-256 `7c201e812138e2b9cbc2aa94e41d5573775d893b8104833a997acc79486d9a3a`), ressource **RT_GROUP_ICON n° 24** (badge d'information du shell : disque bleu, i blanc), frame natif **32 px 32 bpp** = **RT_ICON n° 207** (4264 octets bruts, SHA-256 `589fc89db0292b9b`), extrait sans redimensionnement |
+| `img/xp/xp-help.png` | `972226bb1daeea70c0a18daf6a387a4164f56cdbe45f960a6b2e8f60db7dc515` | PNG 32x32, 8 bits, RGBA (colortype 6), non entrelacé, 2911 octets | dessiné, aucun source binaire : pastille Luna (liseré blanc, dégradé bleu radial, reflet bas, liseré haut) et point d'interrogation blanc en `tahomabd.ttf` 21 px avec ombre bleue, rendu sur un canevas 256 px (facteur 8) puis réduit en 32 px en LANCZOS |
+| `img/xp/xp-reading.png` | `b6f41954340a79420c76cda18af47a2b292a4b85faec2c5e47e9422274d823c2` | PNG 32x32, 8 bits, RGBA (colortype 6), non entrelacé, 1771 octets | dessiné, aucun source binaire : livre ouvert, couverture bleu Luna (32,62,122), pages crème, pli central, quatre lignes de texte par page, ruban doré, même canevas 256 px réduit en 32 px en LANCZOS |
+
+Provenance `xp-about.png`, source A (dépôt) : `bartekl1/windows-ui-assets`,
+<https://raw.githubusercontent.com/bartekl1/windows-ui-assets/main/Icons/Windows%20XP/dll/shell32.dll>,
+même DLL que `xp-open-folder.png` et `xp-properties.png` (copie de travail
+`C:/Users/elekt/AppData/Local/Temp/shell32_xp.dll`, SHA-256 `7c201e81...`
+revérifié le 2026-12-12). Extraction : `pefile`, script
+`C:/Users/elekt/AppData/Local/Temp/xpicons-work/extract_all.py`, qui parcourt
+les `RT_GROUP_ICON` du DLL, garde le frame 32 x 32 32 bpp de chacun et écrit un
+PNG par identifiant de groupe (`frames/%05d.png`) : **150 groupes** du DLL ont
+un frame 32 px 32 bpp, donc 150 fichiers. `frames/00024.png` est celui du
+groupe 24, identique pixel pour pixel à `frames/00263.png` (le groupe 263
+réutilise la même image, son frame est `RT_ICON 968`) ; le fichier commité est
+ce frame, réencodé en PNG (2449 octets contre 2468 pour `frames/00024.png`) mais
+identique pixel pour pixel.
+
+Provenance `xp-help.png` et `xp-reading.png` : aucun asset correspondant n'a été
+trouvé dans le DLL. Aucun des 150 frames 32 px extraits ne montre de point
+d'interrogation ni de livre ouvert (planches de contrôle `sheet00.png` à
+`sheet03.png` et `candidates.png` du même staging), donc les deux fichiers sont
+dessinés par
+`C:/Users/elekt/AppData/Local/Temp/xpicons-work/make_icons.py` (Pillow, suréchantillonnage
+x8 puis LANCZOS), dans la palette Luna ; `out32/xp-help.png` et
+`out32/xp-reading.png` sont identiques pixel pour pixel aux fichiers commités.
+Le même script sait aussi dessiner une pastille À propos
+(`out32/xp-about.png`) : elle n'est pas utilisée, l'extrait du DLL a la
+priorité sur le dessin quand une ressource réelle existe.
+
+Vérifications : magic PNG et IHDR 32x32 8 bits colortype 6 sur les trois
+fichiers, SHA-256 recalculés ici (valeurs du tableau), comparaison pixel à pixel
+avec `frames/00024.png` et avec `out32/`, HTTP 200 pour chaque fichier servi
+depuis la racine du dépôt (garde `icoPainted` et `icoMap` de `tests.html`).
+Licence : binaire Microsoft pour `xp-about.png`, même traitement que les
+extraits shell32.dll ci-dessus ; `xp-help.png` et `xp-reading.png` sont des
+dessins originaux de ce dépôt.

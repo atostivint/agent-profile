@@ -62,9 +62,11 @@
   .xp-ico-reading { background-image: url("../img/xp/xp-reading.png"); }
   .xp-ico-help { background-image: url("../img/xp/xp-help.png"); }
   .xp-ico-about { background-image: url("../img/xp/xp-about.png"); }
-  /* Native 32 px pixels stay hard at 20 px; the five downscaled artworks do not. */
+  /* XP-ICONS-1B: the six bitmaps that are native at 32 px (folder, Open with,
+     Quick Look, Copilot, Acrobat, about) stay hard when the box scales them to
+     20 px; the nine others keep the default smoothing. */
   .xp-ico-open-folder, .xp-ico-open-with, .xp-ico-quick-look,
-  .xp-ico-github-copilot, .xp-ico-adobe-reader { image-rendering: pixelated; }
+  .xp-ico-github-copilot, .xp-ico-adobe-reader, .xp-ico-about { image-rendering: pixelated; }
   .xp-arrow { margin-left: auto; font-size: 11px; }
   #xp-baguette[aria-checked="true"]::after { content: "\2713"; margin-left: auto; color: #0a4fc4; }
   html[data-theme="xp"] #xp-baguette[aria-checked="true"]::after { color: #1e6b2f; }

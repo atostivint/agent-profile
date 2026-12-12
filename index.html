@@ -1105,14 +1105,17 @@ handshake_agent=machine-signal
 </div>
 <div class="xp-menu" id="xp-openwith-submenu" role="menu" aria-label="Open with" data-en="Open with" data-fr="Ouvrir avec" aria-hidden="true" hidden>
   <button type="button" role="menuitem" class="xp-item" data-open-target="https://github.com/atostivint/agent-profile"><span class="xp-ico xp-ico-github-copilot" aria-hidden="true"></span><span>GitHub Copilot</span></button>
-  <!-- XP-ICONS-1: the two rows added here reuse artworks already in img/xp/,
-       one per row, and only URLs the page already carries. The PDF viewer row
-       is deliberately absent: Adobe Acrobat Reader above already opens the
-       same resume.pdf, so a second entry for it would be the same destination
-       twice under two labels. -->
+  <!-- XP-ICONS-1B: the two rows added here reuse artworks already in img/xp/,
+       one per row, and only URLs the page already carries. Two applications,
+       one repository: GitHub Copilot and Visual Studio Code both open
+       github.com/atostivint/agent-profile, the repository the desktop shortcut
+       #desk-repo already opens with xp-vscode.png, so this pair is that
+       shortcut seen from the menu. The PDF viewer row stays out: Adobe
+       Acrobat Reader above already opens resume.pdf, and a second row under
+       another viewer name would add a name, not a destination. -->
   <button type="button" role="menuitem" class="xp-item" data-open-target="https://github.com/atostivint/agent-profile"><span class="xp-ico xp-ico-vscode" aria-hidden="true"></span><span>Visual Studio Code</span></button>
   <button type="button" role="menuitem" class="xp-item" data-open-target="https://cv.alexandre.tostivint.bzh/resume.pdf"><span class="xp-ico xp-ico-adobe-reader" aria-hidden="true"></span><span>Adobe Acrobat Reader</span></button>
-  <button type="button" role="menuitem" class="xp-item" data-open-target="mailto:alexandre@tostivint.bzh"><span class="xp-ico xp-ico-mail" aria-hidden="true"></span><span>Mail</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-open-target="mailto:alexandre@tostivint.bzh"><span class="xp-ico xp-ico-mail" aria-hidden="true"></span><span data-en="Mail" data-fr="E-mail">Mail</span></button>
 </div>
 <div class="xp-menu" id="xp-help-submenu" role="menu" aria-label="Help" data-en="Help" data-fr="Aide" aria-hidden="true" hidden>
   <button type="button" role="menuitem" class="xp-item" id="xp-about" aria-haspopup="dialog"><span class="xp-ico xp-ico-about" aria-hidden="true"></span><span data-en="About" data-fr="À propos">À propos</span></button>

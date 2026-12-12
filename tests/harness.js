@@ -149,6 +149,7 @@
     const owns = list('owns');
     const sameAs = list('sameAs');
     const identity = ['https://www.linkedin.com/in/alexandretostivint/',
+                      'https://x.com/atostivint',
                       'https://github.com/atostivint',
                       'https://hashnode.com/@atostivint',
                       'https://cv.alexandre.tostivint.bzh/resume.pdf'];
@@ -354,13 +355,13 @@
                         'https://alexandre.tostivint.bzh/stats.html',
                         'https://alexandre.tostivint.bzh/projects.md',
                         'https://alexandre.tostivint.bzh/projects.html'];
-      /* Each date follows its own page: the homepage changed with the GEO
-         enrichment today, index.md follows its last content commit b0d9091, and
+      /* Each date follows its own page: the homepage and index.md changed with
+         the 2026-12-12 content refresh (X link, sovereign role, dates), and
          stats.html follows the 2026-12-10 figures snapshot. projects.md and
          projects.html are the two pages added on 2026-12-05. One shared date
          would claim a content change that did not happen. */
       const lastmods = (sitemapText.match(/<lastmod>[^<]+<\/lastmod>/g) || []).map(x => x.slice(9, -10));
-      const expectedLastmods = ['2026-12-02', '2026-11-28', '2026-12-10', '2026-12-05', '2026-12-05'];
+      const expectedLastmods = ['2026-12-12', '2026-12-12', '2026-12-10', '2026-12-05', '2026-12-05'];
       sitemapOk = sitemapRes.status === 200 && /<urlset[\s>]/.test(sitemapText) &&
                   locs.length === expected.length && expected.every((u, i) => locs[i] === u) &&
                   lastmods.length === expectedLastmods.length &&

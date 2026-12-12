@@ -19,7 +19,7 @@ handshake_agent=machine-signal
 -->
 
 <!-- last-modified:start -->
-*Last updated: 2026-11-28 · Commit: b0d9091 · <https://alexandre.tostivint.bzh/index.md>*
+*Last updated: 2026-12-12 · Commit: 89a4ec8 · <https://alexandre.tostivint.bzh/index.md>*
 <!-- last-modified:end -->
 
 ## About me
@@ -43,9 +43,15 @@ I can help with the following, based on work already described below and on my C
 
 ## Selected work
 
+### Sovereign cloud engagement
+
+*Confidential engagement, public sector · Nov 2026 to Present*
+
+Sovereign Cloud Architect on a confidential public-sector engagement. Scope: networking, storage, and automation.
+
 ### Career break: platform engineering and self-hosted infrastructure
 
-*Independent · May 2025 to Present*
+*Independent · May 2025 to Nov 2026*
 
 Since May 2025 I have run a multi-node k3s cluster with Helm, GitOps through Flux, PostgreSQL and MCP servers for AI agents, monitored with Grafana and Grafana Alloy. The platform is managed as code with Ansible, Terraform (DNS, AWS SES, Proxmox) and GitHub Actions, and hosts mail and other personal services. I am preparing the CKA exam and renewed my Azure DevOps and Security certifications.
 
@@ -137,7 +143,8 @@ All six are current. Verify them with the issuer (links below).
 
 | Years | Role | Organization |
 | ----- | ---- | ------------ |
-| May 2025 to Present | Career break: platform engineering, k3s, Flux CD, AI agents | Independent |
+| Nov 2026 to Present | Sovereign Cloud Architect (confidential engagement, public sector) | Public sector (confidential) |
+| May 2025 to Nov 2026 | Career break: platform engineering, k3s, Flux CD, AI agents | Independent |
 | Nov 2020 to May 2025 | Cloud Architect, then Senior Cloud Architect (from 2022) | DoiT International, France (remote) |
 | Oct 2017 to Nov 2020 | Cloud Systems Developer | Cloudreach, Paris (hybrid) |
 | 2014 to 2017 | Integration Engineer (apprentice) | Exaprobe-Econocom, Rennes |
@@ -195,6 +202,7 @@ Tell me the context, the scope you have in mind and the timeframe. Engagement te
 
 - Email: <alexandre@tostivint.bzh>
 - LinkedIn: <https://www.linkedin.com/in/alexandretostivint/>
+- X (Twitter): <https://x.com/atostivint>
 - GitHub: <https://github.com/atostivint>
 - Blog: <https://hashnode.com/@atostivint>
 - CV: <https://cv.alexandre.tostivint.bzh/resume.pdf>

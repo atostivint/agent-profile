@@ -357,7 +357,10 @@ window.__TESTS.push(
         refresh: '#xp-menu [data-action="refresh"]',
         baguette: '#xp-baguette',
         theme: '#xp-theme-parent',
+        reading: '#xp-reading-toggle',
         properties: '#xp-menu [data-action="properties"]',
+        help: '#xp-help-parent',
+        about: '#xp-about',
         copilot: '#xp-openwith-submenu [data-open-target$="atostivint/agent-profile"]',
         adobe: '#xp-openwith-submenu [data-open-target$="resume.pdf"]'
       };
@@ -378,6 +381,12 @@ window.__TESTS.push(
           const cs = w().getComputedStyle(x);
           return cs.borderTopWidth === '0px' && cs.width === '20px' && cs.height === '20px';
         });
+      /* XP-ICONS-1: no row of these three menus keeps an empty icon box any
+         more, so every .xp-ico in them paints a bitmap of img/xp/, and the
+         rows added to the Open with cascade are covered like the older
+         ones instead of being listed one by one. */
+      const icoPainted = qa('#xp-menu .xp-ico, #xp-submenu .xp-ico, #xp-openwith-submenu .xp-ico')
+        .every(x => /\/img\/xp\/xp-[a-z-]+\.png/.test(w().getComputedStyle(x).backgroundImage));
       q('#xp-theme-parent').dispatchEvent(new (w().MouseEvent)('mouseleave', { bubbles: false }));
       q('#xp-submenu').dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'ArrowLeft', bubbles: true }));
       const subClosed = await waitFor(() => hidden(q('#xp-submenu')));
@@ -841,10 +850,10 @@ window.__TESTS.push(
                  sameLabel && startsHidden && sprite && framesExact && keyboardReached &&
                  clickable && petted && unpetted && keyPetted &&
                  menuReopened && openwithOpen && openwithClosed && openwithCascade &&
-                 openwithLabels.join('|') === 'GitHub Copilot|Adobe Acrobat Reader' &&
+                 openwithLabels.join('|') === 'GitHub Copilot|Visual Studio Code|Adobe Acrobat Reader|Mail' &&
                  options.length === 4 && options.join(',') === 'xp,xp-dark,kde3,xmas' &&
                  cascadeRight && cascadeAligned && parentKept &&
-                 icoAll && icoDistinct && icoServed && icoNoBorder &&
+                 icoAll && icoDistinct && icoServed && icoNoBorder && icoPainted &&
                  propsOpen && frameLoaded && glyphOk && noLock && dragged &&
                  clamped && dragAgain && escapeClosed && focusRestored && propsClosed &&
                  singleTitle && statFlagOk && titleLocalized && langFrUpdated && langEnUpdated && contextSeen &&
@@ -866,7 +875,7 @@ window.__TESTS.push(
                           ', box=' + [menuBoxOpenwith.left, menuBoxOpenwith.right, openwithItem.top, openwithBox.left,
                             openwithBox.top, openwithBox.right, menuBox.left, menuBox.right, themeItem.top,
                             subBox.left, subBox.top, subBox.right, w().innerWidth, w().innerHeight].map(Math.round).join(',') +
-                          ', ico=' + [icoAll, icoDistinct, icoServedCount, icoNoBorder].join('/') +
+                          ', ico=' + [icoAll, icoDistinct, icoServedCount, icoNoBorder, icoPainted].join('/') +
                           ', props=' + propsOpen + '/' + frameLoaded + '/' + glyphOk + '/' + noLock + '/' + dragged +
                           '/' + clamped + '/' + dragAgain + '/' + escapeClosed + '/' + focusRestored + '/' + propsClosed +
                           ', chrome=' + singleTitle + '/' + titleEn + '>' + titleFr +

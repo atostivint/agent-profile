@@ -52,6 +52,16 @@
   .xp-ico-properties { background-image: url("../img/xp/xp-properties.png"); }
   .xp-ico-github-copilot { background-image: url("../img/xp/xp-github-copilot.png"); }
   .xp-ico-adobe-reader { background-image: url("../img/xp/xp-adobe-acrobat-reader.png"); }
+  .xp-ico-vscode { background-image: url("../img/xp/xp-vscode.png"); }
+  .xp-ico-mail { background-image: url("../img/xp/xp-mail.png"); }
+  /* XP-ICONS-1: the three rows that used to carry an empty .xp-ico box now have
+     their own 32x32 bitmap. xp-about.png is the information badge of the XP
+     shell, extracted from the same shell32.dll as the folder and properties
+     icons; xp-help.png and xp-reading.png are drawn in the Luna palette, since
+     that DLL ships no question mark and no reading artwork. */
+  .xp-ico-reading { background-image: url("../img/xp/xp-reading.png"); }
+  .xp-ico-help { background-image: url("../img/xp/xp-help.png"); }
+  .xp-ico-about { background-image: url("../img/xp/xp-about.png"); }
   /* Native 32 px pixels stay hard at 20 px; the five downscaled artworks do not. */
   .xp-ico-open-folder, .xp-ico-open-with, .xp-ico-quick-look,
   .xp-ico-github-copilot, .xp-ico-adobe-reader { image-rendering: pixelated; }

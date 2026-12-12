@@ -404,23 +404,36 @@ window.__TESTS.push(
                propsFrame.contentDocument.querySelector('h1');
       }, 2500);
       /* AT-PROPS-DISK-1: the embedded sheet is the XP Local Disk (C:)
-         Properties layout: one drive glyph with two identity lines, the 3D
-         pie whose two faces carry the five published slices in the XP blue
-         and magenta pair, two XP checkboxes that drive the optional legend
-         columns, key and value rows on one hairline, and the three buttons of
-         the dialog. No figure is read here: the snapshot is asserted
-         elsewhere, this reads the shape of the sheet. */
+         Properties layout: one drive glyph with two identity lines, the token
+         figure whose five published slices use the XP blue and magenta pair,
+         two XP checkboxes that drive the optional legend columns, key and
+         value rows on one hairline, and the three buttons of the dialog. No
+         figure is read here: the snapshot is asserted elsewhere, this reads
+         the shape of the sheet. */
       const diskDoc = propsFrame && propsFrame.contentDocument;
       const diskWin = propsFrame && propsFrame.contentWindow;
       const diskEl = diskDoc && diskDoc.querySelector('#panel-overview .disk');
       const diskIco = diskEl && diskEl.querySelector('img.disk-ico');
       const diskLines = diskEl ? diskEl.querySelectorAll('.disk-line') : [];
-      const pie3d = diskDoc && diskDoc.querySelector('svg.pie-svg-3d');
-      const pieSide = pie3d ? pie3d.querySelectorAll('.pie-side path') : [];
-      const pieTop = pie3d ? pie3d.querySelectorAll('.pie-top path') : [];
-      const pieFills = [...pieTop].map(p => (p.getAttribute('fill') || '').toLowerCase());
-      const pie3dOk = !!pie3d && pieSide.length === 5 && pieTop.length === 5 &&
-                      pieFills[0] === '#0a3fd0' && pieFills[1] === '#c400c4';
+      /* AT-STATS-2B: the token figure is a ring, not a filled disc. Five
+         annular slices, the same blue and magenta pair, a hole that prints a
+         share, and two rims that close the outline. A slice that stops being
+         an annulus, or a share that loses its percent sign, fails here. */
+      const donut = diskDoc && diskDoc.querySelector('svg.donut-svg');
+      const donutSlices = donut ? donut.querySelectorAll('path.donut-slice') : [];
+      const donutFills = [...donutSlices].map(p => (p.getAttribute('fill') || '').toLowerCase());
+      const donutRims = donut ? donut.querySelectorAll('circle.donut-rim') : [];
+      const donutShare = donut && donut.querySelector('.donut-share');
+      const donutShareText = donutShare ? (donutShare.textContent || '').trim() : '';
+      const donutOk = !!donut && donutSlices.length === 5 &&
+                      donutFills[0] === '#0a3fd0' && donutFills[1] === '#c400c4' &&
+                      donutFills[4] === '#6a3fa0' &&
+                      donutRims.length === 2 &&
+                      /^\d+,\d+ %$/.test(donutShareText) &&
+                      [...donutSlices].every(p => {
+                        const d = p.getAttribute('d') || '';
+                        return (d.match(/A/g) || []).length === 2 && d.slice(-1) === 'Z';
+                      });
       const diskChecks = diskDoc ? diskDoc.querySelectorAll('.props-checks input[type="checkbox"]') : [];
       const diskRows = diskDoc ? diskDoc.querySelectorAll('#panel-overview .card .row') : [];
       const rowHair = diskRows.length && diskWin
@@ -435,7 +448,7 @@ window.__TESTS.push(
         checkToggles = checkToggles && !!legend && !legend.classList.contains('hide-shares');
       }
       const diskOk = !!diskEl && !!diskIco && diskIco.getAttribute('width') === '32' &&
-                     diskLines.length === 2 && pie3dOk &&
+                     diskLines.length === 2 && donutOk &&
                      diskChecks.length === 2 && diskChecks[0].checked && diskChecks[1].checked &&
                      checkToggles && diskRows.length >= 4 && rowHair === '1px' &&
                      diskActions.length === 3 &&

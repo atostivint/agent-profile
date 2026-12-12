@@ -47,7 +47,7 @@
 
       <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
         <h2 class="group-title" data-en="Overview" data-fr="Vue d'ensemble">Vue d'ensemble</h2>
-        <p class="lead" data-en="Everything below is drawn from the figures already published in this snapshot: no new number, no estimate. The pie splits the token volume, the bars compare one series at a time." data-fr="Tout ce qui suit est tracé à partir des chiffres déjà publiés dans cet instantané: aucun chiffre nouveau, aucune estimation. Le camembert découpe le volume de tokens, les barres comparent une série à la fois.">Tout ce qui suit est tracé à partir des chiffres déjà publiés dans cet instantané: aucun chiffre nouveau, aucune estimation. Le camembert découpe le volume de tokens, les barres comparent une série à la fois.</p>
+        <p class="lead" data-en="Everything below is drawn from the figures already published in this snapshot: no new number, no estimate. The ring splits the token volume, the bars compare one series at a time." data-fr="Tout ce qui suit est tracé à partir des chiffres déjà publiés dans cet instantané: aucun chiffre nouveau, aucune estimation. L'anneau découpe le volume de tokens, les barres comparent une série à la fois.">Tout ce qui suit est tracé à partir des chiffres déjà publiés dans cet instantané: aucun chiffre nouveau, aucune estimation. L'anneau découpe le volume de tokens, les barres comparent une série à la fois.</p>
         <div class="disk">
           <img class="disk-ico" src="img/xp/xp-network-drive.png" alt="" width="32" height="32" />
           <div class="disk-id">
@@ -66,28 +66,36 @@
         <h2 class="group-title" data-en="Token composition" data-fr="Composition des tokens">Composition des tokens</h2>
         <div class="card pie-card">
           <div class="pie">
-            <svg class="pie-svg pie-svg-3d" viewBox="0 0 132 132" width="146" height="146" role="img" aria-labelledby="pie-tokens-title">
-              <title id="pie-tokens-title" data-en="Token composition of the snapshot: cache read 1 200 710 638, input 50 727 113, output 1 956 181, reasoning 1 890 737, cache write 261 029" data-fr="Composition des tokens de l'instantané: cache lecture 1 200 710 638, entrée 50 727 113, sortie 1 956 181, raisonnement 1 890 737, écriture 261 029">Composition des tokens de l'instantané: cache lecture 1 200 710 638, entrée 50 727 113, sortie 1 956 181, raisonnement 1 890 737, écriture 261 029</title>
-              <!-- AT-PROPS-DISK-1: the XP 3D pie. The lower copy is the
-                   extruded wall of the disc, the upper one its face; both
-                   carry the five published slices, so no angle and no share
-                   is invented, and the blue and magenta pair is the one the
-                   drive dialog uses. -->
-              <g class="pie-side" transform="translate(0,11)" aria-hidden="true">
-                <path d="M66.00 60.00 L66.00 25.00 A52 35 0 1 1 51.91 26.31 Z" fill="#06206b"></path>
-                <path d="M66.00 60.00 L51.91 26.31 A52 35 0 0 1 64.93 25.01 Z" fill="#6a006a"></path>
-                <path d="M66.00 60.00 L64.93 25.01 A52 35 0 0 1 65.44 25.00 Z" fill="#075451"></path>
-                <path d="M66.00 60.00 L65.44 25.00 A52 35 0 0 1 65.93 25.00 Z" fill="#5a4100"></path>
-                <path d="M66.00 60.00 L65.93 25.00 A52 35 0 0 1 66.00 25.00 Z" fill="#38215a"></path>
+            <svg class="pie-svg donut-svg" viewBox="0 0 132 132" width="150" height="150" role="img" aria-labelledby="donut-tokens-title">
+              <defs>
+                <linearGradient id="donut-gloss" x1="0" y1="0" x2=".25" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".55"></stop>
+                  <stop offset=".45" stop-color="#ffffff" stop-opacity=".12"></stop>
+                  <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <title id="donut-tokens-title" data-en="Token composition of the snapshot: cache read 1 200 710 638, input 50 727 113, output 1 956 181, reasoning 1 890 737, cache write 261 029" data-fr="Composition des tokens de l'instantané: cache lecture 1 200 710 638, entrée 50 727 113, sortie 1 956 181, raisonnement 1 890 737, écriture 261 029">Composition des tokens de l'instantané: cache lecture 1 200 710 638, entrée 50 727 113, sortie 1 956 181, raisonnement 1 890 737, écriture 261 029</title>
+              <!-- AT-STATS-2B: the XP ring of the drive dialog. The five slices
+                   carry the same five published values, so no angle and no share
+                   is invented; the blue and magenta pair is still the one the
+                   drive dialog uses. The hole carries the share the legend
+                   prints first, the four small posts stay as true as the pixel
+                   grid allows and are read in the legend. -->
+              <circle class="donut-under" cx="66" cy="68" r="46" fill="none" stroke-width="16" aria-hidden="true"></circle>
+              <g class="donut-slices">
+                <path class="donut-slice" d="M66.00 12.00 A54 54 0 1 1 51.37 14.02 L55.70 29.42 A38 38 0 1 0 66.00 28.00 Z" fill="#0a3fd0" stroke="#ffffff" stroke-width="0.9"><title data-en="Cache, read: 1 200 710 638 tokens, 95,63 % of the published tokens" data-fr="Cache, lecture: 1 200 710 638 tokens, 95,63 % des tokens publiés">Cache, lecture: 1 200 710 638 tokens, 95,63 % des tokens publiés</title></path>
+                <path class="donut-slice" d="M51.37 14.02 A54 54 0 0 1 64.89 12.01 L65.22 28.01 A38 38 0 0 0 55.70 29.42 Z" fill="#c400c4" stroke="#ffffff" stroke-width="0.9"><title data-en="Input tokens: 50 727 113, 4,04 % of the published tokens" data-fr="Tokens en entrée: 50 727 113, 4,04 % des tokens publiés">Tokens en entrée: 50 727 113, 4,04 % des tokens publiés</title></path>
+                <path class="donut-slice" d="M64.89 12.01 A54 54 0 0 1 65.42 12.00 L65.59 28.00 A38 38 0 0 0 65.22 28.01 Z" fill="#0f8f8c" stroke="#ffffff" stroke-width="0.9"><title data-en="Output tokens: 1 956 181, 0,16 % of the published tokens" data-fr="Tokens en sortie: 1 956 181, 0,16 % des tokens publiés">Tokens en sortie: 1 956 181, 0,16 % des tokens publiés</title></path>
+                <path class="donut-slice" d="M65.42 12.00 A54 54 0 0 1 65.93 12.00 L65.95 28.00 A38 38 0 0 0 65.59 28.00 Z" fill="#a87900" stroke="#ffffff" stroke-width="0.9"><title data-en="Reasoning tokens: 1 890 737, 0,15 % of the published tokens" data-fr="Tokens de raisonnement: 1 890 737, 0,15 % des tokens publiés">Tokens de raisonnement: 1 890 737, 0,15 % des tokens publiés</title></path>
+                <path class="donut-slice" d="M65.93 12.00 A54 54 0 0 1 66.00 12.00 L66.00 28.00 A38 38 0 0 0 65.95 28.00 Z" fill="#6a3fa0" stroke="#ffffff" stroke-width="0.9"><title data-en="Cache, write: 261 029, 0,02 % of the published tokens" data-fr="Cache, écriture: 261 029, 0,02 % des tokens publiés">Cache, écriture: 261 029, 0,02 % des tokens publiés</title></path>
               </g>
-              <g class="pie-top">
-                <path d="M66.00 60.00 L66.00 25.00 A52 35 0 1 1 51.91 26.31 Z" fill="#0a3fd0" stroke="#ffffff" stroke-width="0.9"><title data-en="Cache, read: 1 200 710 638 tokens, 95,63 % of the published tokens" data-fr="Cache, lecture: 1 200 710 638 tokens, 95,63 % des tokens publiés">Cache, lecture: 1 200 710 638 tokens, 95,63 % des tokens publiés</title></path>
-                <path d="M66.00 60.00 L51.91 26.31 A52 35 0 0 1 64.93 25.01 Z" fill="#c400c4" stroke="#ffffff" stroke-width="0.9"><title data-en="Input tokens: 50 727 113, 4,04 % of the published tokens" data-fr="Tokens en entrée: 50 727 113, 4,04 % des tokens publiés">Tokens en entrée: 50 727 113, 4,04 % des tokens publiés</title></path>
-                <path d="M66.00 60.00 L64.93 25.01 A52 35 0 0 1 65.44 25.00 Z" fill="#0f8f8c" stroke="#ffffff" stroke-width="0.9"><title data-en="Output tokens: 1 956 181, 0,16 % of the published tokens" data-fr="Tokens en sortie: 1 956 181, 0,16 % des tokens publiés">Tokens en sortie: 1 956 181, 0,16 % des tokens publiés</title></path>
-                <path d="M66.00 60.00 L65.44 25.00 A52 35 0 0 1 65.93 25.00 Z" fill="#a87900" stroke="#ffffff" stroke-width="0.9"><title data-en="Reasoning tokens: 1 890 737, 0,15 % of the published tokens" data-fr="Tokens de raisonnement: 1 890 737, 0,15 % des tokens publiés">Tokens de raisonnement: 1 890 737, 0,15 % des tokens publiés</title></path>
-                <path d="M66.00 60.00 L65.93 25.00 A52 35 0 0 1 66.00 25.00 Z" fill="#6a3fa0" stroke="#ffffff" stroke-width="0.9"><title data-en="Cache, write: 261 029, 0,02 % of the published tokens" data-fr="Cache, écriture: 261 029, 0,02 % des tokens publiés">Cache, écriture: 261 029, 0,02 % des tokens publiés</title></path>
+              <g class="donut-gloss" aria-hidden="true">
+                <circle cx="66" cy="66" r="46" fill="none" stroke="url(#donut-gloss)" stroke-width="16"></circle>
               </g>
-              <ellipse cx="66" cy="60" rx="52" ry="35" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2"></ellipse>
+              <circle class="donut-rim" cx="66" cy="66" r="54" aria-hidden="true"></circle>
+              <circle class="donut-rim" cx="66" cy="66" r="38" aria-hidden="true"></circle>
+              <text class="donut-share" x="66" y="65.5" text-anchor="middle" data-en="95,63 %" data-fr="95,63 %">95,63 %</text>
+              <text class="donut-cap" x="66" y="76.5" text-anchor="middle" data-en="cache, read" data-fr="cache, lecture">cache, lecture</text>
             </svg>
             <ul class="pie-legend">
               <li class="pie-item"><span class="pie-chip" style="background:#0a3fd0" aria-hidden="true"></span><span class="pie-k" data-en="Cache, read" data-fr="Cache, lecture">Cache, lecture</span><span class="pie-v">1 200 710 638</span><span class="pie-p">95,63 %</span></li>
@@ -98,7 +106,7 @@
             </ul>
           </div>
         </div>
-        <p class="note" data-en="Shares are each published value against the sum of the five, and the three smallest are thinner than a pixel: read them in the legend. Cache read is the story." data-fr="Les parts rapportent chaque valeur publiée à la somme des cinq, et les trois plus petites sont plus fines qu'un pixel: elles se lisent dans la légende. La lecture du cache est l'histoire.">Les parts rapportent chaque valeur publiée à la somme des cinq, et les trois plus petites sont plus fines qu'un pixel: elles se lisent dans la légende. La lecture du cache est l'histoire.</p>
+        <p class="note" data-en="Shares are each published value against the sum of the five, and the three smallest are thinner than a pixel: read them in the legend. The hole repeats the share its first row prints. Cache read is the story." data-fr="Les parts rapportent chaque valeur publiée à la somme des cinq, et les trois plus petites sont plus fines qu'un pixel: elles se lisent dans la légende. Le trou reprend la part de la première ligne. La lecture du cache est l'histoire.">Les parts rapportent chaque valeur publiée à la somme des cinq, et les trois plus petites sont plus fines qu'un pixel: elles se lisent dans la légende. Le trou reprend la part de la première ligne. La lecture du cache est l'histoire.</p>
 
         <div class="props-checks" role="group" aria-labelledby="checks-title">
           <h2 class="group-title" id="checks-title" data-en="Display" data-fr="Affichage">Affichage</h2>

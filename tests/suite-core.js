@@ -277,7 +277,8 @@ window.__TESTS.push(
       const macMenuIconsHidden = menuIconSelectors.every(s => qa(s + ' .xp-ico').every(x => w().getComputedStyle(x).display === 'none'));
       const openwithReady = !!q('#xp-openwith-parent') && !!q('#xp-openwith-submenu') &&
                             qa('#xp-openwith-submenu [data-open-target]').map(b => b.dataset.openTarget).join(',') ===
-                            'https://github.com/atostivint/agent-profile,https://cv.alexandre.tostivint.bzh/resume.pdf';
+                            'https://github.com/atostivint/agent-profile,https://github.com/atostivint/agent-profile,' +
+                            'https://cv.alexandre.tostivint.bzh/resume.pdf,mailto:alexandre@tostivint.bzh';
       const propertiesMac = !!q('#xp-menu [data-action="properties"]') && !q('#xp-menu [data-action="properties"]').classList.contains('xp-only');
       /* AT-LANG-1 fix: the two rail flags are gone, replaced by one desktop
          shortcut whose icon is a real multi-frame .ico (not an SVG on a white

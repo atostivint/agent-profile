@@ -349,6 +349,10 @@ window.__TESTS.push(
         const span = el ? el.querySelector('.xp-ico') : null;
         return span ? w().getComputedStyle(span).backgroundImage : '';
       };
+      /* XP-ICONS-1B: GitHub Copilot and Visual Studio Code share the repository
+         URL, so the two rows are told apart by their position in the cascade,
+         which the label assertion below pins in the same order. Mail has a URL
+         of its own, so it is selected on that. */
       const icoMap = {
         open: '#xp-menu [data-action="open"]',
         openwith: '#xp-openwith-parent',
@@ -361,8 +365,10 @@ window.__TESTS.push(
         properties: '#xp-menu [data-action="properties"]',
         help: '#xp-help-parent',
         about: '#xp-about',
-        copilot: '#xp-openwith-submenu [data-open-target$="atostivint/agent-profile"]',
-        adobe: '#xp-openwith-submenu [data-open-target$="resume.pdf"]'
+        copilot: '#xp-openwith-submenu [data-open-target$="atostivint/agent-profile"]:nth-of-type(1)',
+        vscode: '#xp-openwith-submenu [data-open-target$="atostivint/agent-profile"]:nth-of-type(2)',
+        adobe: '#xp-openwith-submenu [data-open-target$="resume.pdf"]',
+        mail: '#xp-openwith-submenu [data-open-target^="mailto:"]'
       };
       const icoFiles = Object.keys(icoMap).map(k => icoOf(icoMap[k]));
       const icoAll = icoFiles.every(v => /\/img\/xp\/xp-[a-z-]+\.png/.test(v));

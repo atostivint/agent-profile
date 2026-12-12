@@ -56,14 +56,15 @@ window.__TESTS.push(
       const defaultStoredOk = defAttr === 'xmas' && defScheme === 'light';
       /* Mandriva KDE 3.5 (data-theme="kde3"): the Plastik title bar is CSS
          only, and a live probe reads it back so an empty rule is caught. The
-         two colours are the stops measured on the Mandriva Linux KDE 3.5.0
-         reference capture supplied 2026-12-05: the light top edge #67afd2 and
-         the flat foot #5fa6ce of the Plastik gradient. */
+         three colours are the stops measured on the KDE 3.5 reference capture
+         of this theme (AT-KDE3-2 rework): the light #66a4e2 highlight of the
+         top edge, the #4892dd of the 6% stop and the #408ddb of the foot. */
       await setTheme('kde3');
       const kdeBar = w().getComputedStyle(q('.bar')).backgroundImage;
       const kdeStyled = kdeBar.indexOf('linear-gradient') >= 0 &&
-                        kdeBar.indexOf('rgb(103, 175, 210)') >= 0 &&
-                        kdeBar.indexOf('rgb(95, 166, 206)') >= 0;
+                        kdeBar.indexOf('rgb(102, 164, 226)') >= 0 &&
+                        kdeBar.indexOf('rgb(72, 146, 221)') >= 0 &&
+                        kdeBar.indexOf('rgb(64, 141, 219)') >= 0;
       /* The third menu entry is the Mandriva one in both languages, the
          desktop background is the sourced Mandriva wallpaper served from
          this repo, and all three pages expose data-theme="kde3" when the
@@ -205,8 +206,12 @@ window.__TESTS.push(
           root.removeAttribute('data-embedded');
           const bar = q('.titlebar');
           const grad = bar ? w().getComputedStyle(bar).backgroundImage : '';
+          /* AT-KDE3-2: the stats title bar takes the same reworked Plastik
+             gradient as the window of this theme, so the two stops the probe
+             reads back are the #66a4e2 top edge and the #408ddb foot measured
+             on the KDE 3.5 reference capture. */
           kdePagesApp.push('stats-bar:' + (visible(bar) &&
-            grad.indexOf('rgb(103, 175, 210)') >= 0 && grad.indexOf('rgb(95, 166, 206)') >= 0));
+            grad.indexOf('rgb(102, 164, 226)') >= 0 && grad.indexOf('rgb(64, 141, 219)') >= 0));
           if (held) root.setAttribute('data-embedded', held);
         }
       }

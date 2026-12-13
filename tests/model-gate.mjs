@@ -1,0 +1,741 @@
+#!/usr/bin/env node
+/* Model gate: data/content-model.json had no automatic net anywhere in the
+   repository. Nothing read it, so the four paths of meta.sources[].chemin, the
+   fr/en pairs, the counts announced in meta and the todoHumain table were only
+   verified by hand-written checkers that lived outside the repository and were
+   lost with the session. This file is that net, inside the repository, in one
+   command:
+
+       node tests/model-gate.mjs
+
+   It prints one line per control, names the field at fault when the model
+   lies, and exits 1. A model that holds exits 0. `node tests/model-gate.mjs
+   <chemin>` applies the same rules to another file, which is how --mutants
+   proves each control able to fail:
+
+       node tests/model-gate.mjs --mutants
+
+   --mutants builds nine real mutants of the model in a temporary directory,
+   checks the corrupted value is on disk before reading any result, runs the
+   gate on it, and demands a red gate with the expected message. A gate that
+   passes on a broken model is a decoration, so the mutation bench ships with
+   the gate instead of living in a session log.
+
+   The gate reads the model and never writes it: data/content-model.json is the
+   input and the report is the output. tests.html and tests/suite-*.js are the
+   browser gate of the pages and stay out of this file. When a CI exists one
+   day, it runs the two commands above as they are: no network, no browser, no
+   fixture, and an exit code that already means something. */
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ICI = fileURLToPath(import.meta.url);
+const RACINE = path.resolve(path.dirname(ICI), '..');
+const MODELE = path.join('data', 'content-model.json');
+
+const LANGUES = ['fr', 'en'];
+
+/* Root keys the model must carry. A missing one is a broken model; an
+   unexpected one is a block no control below covers, so it fails here until it
+   is added to this list and given its own check. */
+const CLES_RACINE = [
+  'meta', 'hero', 'preuves', 'missions', 'competences', 'projetsPhares',
+  'projetsOpenSource', 'parcours', 'certifications', 'fitCheck', 'disponibilite',
+  'contact', 'citation', 'todoHumain',
+];
+
+/* The nine characters the content rule forbids, addressed by codepoint so that
+   this file cannot be caught by its own sweep. */
+const PONCTUATION = [
+  { point: 0x2013, nom: 'U+2013 tiret demi-cadratin' },
+  { point: 0x2014, nom: 'U+2014 tiret cadratin' },
+  { point: 0x2026, nom: 'U+2026 points de suspension' },
+  { point: 0x201c, nom: 'U+201C guillemet anglais ouvrant' },
+  { point: 0x201d, nom: 'U+201D guillemet anglais fermant' },
+  { point: 0x2018, nom: 'U+2018 apostrophe courbe ouvrante' },
+  { point: 0x2019, nom: 'U+2019 apostrophe courbe fermante' },
+  { point: 0x00ab, nom: 'U+00AB guillemet francais ouvrant' },
+  { point: 0x00bb, nom: 'U+00BB guillemet francais fermant' },
+];
+
+/* Counts the model announces nowhere. The nine figures the ticket names are
+   checked in two places: those the model states about itself (the total of
+   projetsOpenSource, the certification proof, and the sentences of meta.notes
+   and meta.sources) are compared to the content by `compteurs_annonces`; the
+   four blocks that announce nothing keep their inventory here, so their count
+   cannot drift without somebody reading this line. Growth is fine, silent
+   growth is not: update the figure in the same commit as the content. */
+const INVENTAIRE = [
+  { quoi: 'preuves', attendu: 4, lieu: 'preuves', lire: m => m.preuves.length },
+  { quoi: 'experiences', attendu: 5, lieu: 'parcours.experiences', lire: m => m.parcours.experiences.length },
+  { quoi: 'formations', attendu: 2, lieu: 'parcours.formation', lire: m => m.parcours.formation.length },
+  { quoi: 'liens de contact', attendu: 5, lieu: 'contact.liens', lire: m => m.contact.liens.length },
+];
+
+/* French and English number words the prose announcements use. A number the
+   gate cannot read is a finding, not a pass: an unreadable announcement would
+   otherwise move a check out of the way without anybody noticing. */
+const NOMBRES = {
+  fr: { trois: 3, quatre: 4, quatorze: 14, 'dix-sept': 17, 'dix-huit': 18, 'soixante et onze': 71, cent: 100 },
+  en: { three: 3, four: 4, fourteen: 14, seventeen: 17, eighteen: 18, 'seventy-one': 71, hundred: 100 },
+};
+
+const estObjet = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const egalProfond = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/* Position of a character in the raw text, for a message that can be found. */
+function position(texte, index) {
+  const avant = texte.slice(0, index);
+  const ligne = avant.split('\n').length;
+  const colonne = index - avant.lastIndexOf('\n');
+  return ligne + ':' + colonne;
+}
+
+/* The punctuation detector, addressed by codepoint. It is the single function
+   used both by the sweep over the model and by the positive witness that
+   proves it still sees what it forbids. */
+function trouverPonctuation(texte) {
+  const interdits = new Map(PONCTUATION.map(p => [String.fromCodePoint(p.point), p]));
+  const trouves = [];
+  for (let i = 0; i < texte.length; i += 1) {
+    const p = interdits.get(texte[i]);
+    if (p) trouves.push({ point: p.point, nom: p.nom, index: i });
+  }
+  return trouves;
+}
+
+/* Resolve a dotted path where a `[]` suffix means "every element of that
+   array". The result lists the nodes reached, or the segment that broke so the
+   message can name it. */
+function resoudre(racine, chemin) {
+  let noeuds = [{ valeur: racine, ou: 'modele' }];
+  for (const etape of String(chemin).split('.')) {
+    const tableau = etape.endsWith('[]');
+    const cle = etape.replace(/\[\]$/, '');
+    const suivant = [];
+    for (const noeud of noeuds) {
+      const valeur = estObjet(noeud.valeur) || Array.isArray(noeud.valeur) ? noeud.valeur[cle] : undefined;
+      if (valeur === undefined) continue;
+      if (tableau) {
+        if (!Array.isArray(valeur)) continue;
+        valeur.forEach((element, i) => suivant.push({ valeur: element, ou: noeud.ou + '.' + cle + '[' + i + ']' }));
+      } else {
+        suivant.push({ valeur, ou: noeud.ou + '.' + cle });
+      }
+    }
+    if (!suivant.length) return { noeuds: [], echec: etape };
+    noeuds = suivant;
+  }
+  return { noeuds, echec: null };
+}
+
+/* Every id and every key the model declares under a node: todoHumain cites
+   entries by their id and tags by their cle. */
+function idsDe(noeud, trouves = new Set()) {
+  if (Array.isArray(noeud)) {
+    noeud.forEach(element => idsDe(element, trouves));
+    return trouves;
+  }
+  if (!estObjet(noeud)) return trouves;
+  for (const cle of Object.keys(noeud)) {
+    if ((cle === 'id' || cle === 'cle') && typeof noeud[cle] === 'string') trouves.add(noeud[cle]);
+    idsDe(noeud[cle], trouves);
+  }
+  return trouves;
+}
+
+/* Walk the model and report every fr/en pair that is not two non-empty
+   languages. A `[]` in the path marks an array level so the message stays
+   short on the hundred tags. */
+function visiterPaires(valeur, chemin, constats, compte) {
+  if (Array.isArray(valeur)) {
+    valeur.forEach((element, i) => visiterPaires(element, chemin + '[' + i + ']', constats, compte));
+    return;
+  }
+  if (!estObjet(valeur)) return;
+  const cles = Object.keys(valeur);
+  const aFr = cles.includes('fr');
+  const aEn = cles.includes('en');
+  if (aFr || aEn) {
+    compte.paires += 1;
+    if (!aFr || !aEn) {
+      constats.push('paire incomplete ' + chemin + ' : ' + (aFr ? 'en manque, fr seul' : 'fr manque, en seul'));
+    }
+    for (const langue of LANGUES) {
+      if (!(langue in valeur)) continue;
+      const cote = valeur[langue];
+      const ou = chemin + '.' + langue;
+      if (Array.isArray(cote)) {
+        compte.tableaux += 1;
+        if (!cote.length) constats.push('paire de tableaux vide ' + ou + ' : aucun element');
+        cote.forEach((element, i) => {
+          if (typeof element !== 'string') {
+            constats.push('paire de tableaux ' + ou + '[' + i + '] : ' + (element === null ? 'null' : typeof element) + ' au lieu d une chaine');
+          } else if (!element.trim()) {
+            constats.push('paire de tableaux ' + ou + '[' + i + '] : chaine vide');
+          }
+        });
+      } else if (typeof cote === 'string') {
+        if (!cote.trim()) constats.push('texte vide ' + ou);
+      } else {
+        constats.push('valeur inattendue ' + ou + ' : ' + (cote === null ? 'null' : typeof cote) + ', chaine non vide ou tableau attendu');
+      }
+    }
+  }
+  for (const cle of cles) visiterPaires(valeur[cle], chemin + '.' + cle, constats, compte);
+}
+
+/* Read one prose announcement: the number word captured by `motif`, read
+   through NOMBRES in the language of the text it comes from. */
+function lireAnnonce(texte, motif, langue) {
+  const trouve = String(texte).match(motif);
+  if (!trouve) return { trouve: false };
+  const mot = String(trouve[1]).toLowerCase();
+  return { trouve: true, mot, valeur: NOMBRES[langue][mot] };
+}
+
+/* The two things every control reads, set by `inspecter` before the controls
+   run: the raw text for the punctuation sweep, the parsed model for the rest. */
+let texte = '';
+let modele = null;
+
+const resultats = [];
+
+function verifier(nom, controle) {
+  const constats = [];
+  let resume = '';
+  try {
+    resume = controle(constats) || '';
+  } catch (erreur) {
+    constats.push("exception pendant le controle : " + erreur.message);
+  }
+  resultats.push({ nom, resume, constats });
+}
+
+/* The controls, in the order the ticket lists them. */
+function executerControles() {
+  resultats.length = 0;
+
+  /* 1. Valid JSON, and every root key the model promises. */
+  verifier('json_et_cles_racine', constats => {
+    const absentes = CLES_RACINE.filter(cle => !(cle in modele));
+    const enPlus = Object.keys(modele).filter(cle => !CLES_RACINE.includes(cle));
+    for (const cle of absentes) constats.push('cle racine absente : ' + cle);
+    for (const cle of enPlus) {
+      constats.push('cle racine inattendue : ' + cle + ", aucun controle ne la couvre ; l'ajouter a CLES_RACINE et a son controle");
+    }
+    if (constats.length) return '';
+    return CLES_RACINE.length + ' cles racine presentes';
+  });
+
+  /* 2. Every pair carries two non-empty languages, arrays included, and the
+     walker itself is proved alive on a fixture before it is trusted. */
+  verifier('paires_fr_en', constats => {
+    const temoin = [
+      { fr: 'bonjour', en: '' },
+      { fr: ['une phrase'], en: [] },
+      { fr: 'seul' },
+      { fr: 'deux langues', en: 'two languages' },
+    ];
+    const constatsTemoin = [];
+    const compteTemoin = { paires: 0, tableaux: 0 };
+    temoin.forEach((entree, i) => visiterPaires(entree, 'temoin[' + i + ']', constatsTemoin, compteTemoin));
+    if (constatsTemoin.length !== 3) {
+      constats.push('temoin des paires mort : 3 defauts attendus sur la piece de test, ' + constatsTemoin.length + ' vus. Le parcours ne prouve rien tant qu il ne les voit pas');
+    }
+    if (compteTemoin.paires !== 4) {
+      constats.push('temoin des paires mort : 4 paires attendues sur la piece de test, ' + compteTemoin.paires + ' comptees');
+    }
+    const compte = { paires: 0, tableaux: 0 };
+    const constatsModele = [];
+    visiterPaires(modele, 'modele', constatsModele, compte);
+    for (const constat of constatsModele) constats.push(constat);
+    /* A walker that stops visiting after a schema change would report a clean
+       sweep over nothing. The model carries hundreds of pairs, so an order of
+       magnitude below that means the walk is broken, not the model. */
+    if (compte.paires < 100) {
+      constats.push('parcours suspect : ' + compte.paires + ' paires visitees seulement dans un modele qui en porte des centaines, le parcours rate le modele');
+    }
+    if (constats.length) return '';
+    return compte.paires + ' paires (dont ' + compte.tableaux + ' paires de tableaux), deux langues non vides partout';
+  });
+
+  /* 3. Zero occurrence of the nine forbidden characters in the whole file,
+     with a positive witness: the detector is handed a string that carries all
+     nine and must return all nine. Without that witness a broken detector
+     would report a clean file forever. */
+  verifier('ponctuation_interdite', constats => {
+    const temoin = PONCTUATION.map(p => String.fromCodePoint(p.point)).join('');
+    const vus = trouverPonctuation(temoin);
+    const points = new Set(vus.map(v => v.point));
+    if (vus.length !== 9 || points.size !== 9) {
+      constats.push('temoin positif mort : le detecteur a vu ' + vus.length + ' caractere(s) et ' + points.size + ' codepoint(s) sur 9 dans une chaine qui les contient tous. Le balayage du modele ne prouverait rien');
+    }
+    const propre = 'texte ascii propre, sans tiret cadratin ni guillemet typographique';
+    if (trouverPonctuation(propre).length !== 0) {
+      constats.push('temoin negatif faux : le detecteur signale une chaine ascii propre');
+    }
+    const trouves = trouverPonctuation(texte);
+    for (const trouve of trouves) {
+      const extrait = texte.slice(Math.max(0, trouve.index - 24), trouve.index + 24).replace(/\n/g, ' ');
+      constats.push('ponctuation interdite ligne ' + position(texte, trouve.index) + ' : ' + trouve.nom + ' dans "' + extrait + '"');
+    }
+    if (constats.length) return '';
+    return 'zero occurrence des neuf caracteres sur ' + texte.length + ' caracteres lus';
+  });
+
+  /* 4. The source paths the model cites exist in the repository. */
+  verifier('sources_existent', constats => {
+    const sources = modele.meta && Array.isArray(modele.meta.sources) ? modele.meta.sources : null;
+    if (!sources) {
+      constats.push('meta.sources absent ou pas un tableau : aucun chemin de source a verifier');
+      return '';
+    }
+    sources.forEach((source, i) => {
+      const chemin = source && source.chemin;
+      if (typeof chemin !== 'string' || !chemin.trim()) {
+        constats.push('meta.sources[' + i + '].chemin absent ou vide');
+        return;
+      }
+      const absolu = path.resolve(RACINE, chemin);
+      if (absolu !== RACINE && !absolu.startsWith(RACINE + path.sep)) {
+        constats.push('meta.sources[' + i + '].chemin = ' + chemin + ' sort du depot');
+        return;
+      }
+      if (!fs.existsSync(absolu)) {
+        constats.push('meta.sources[' + i + '].chemin = ' + chemin + ' : fichier absent du depot (' + absolu + ')');
+        return;
+      }
+      if (!fs.statSync(absolu).isFile()) constats.push('meta.sources[' + i + '].chemin = ' + chemin + ' : pas un fichier');
+    });
+    if (constats.length) return '';
+    return sources.length + ' chemins de source presents dans le depot';
+  });
+
+  /* 5. The counts the model announces about itself match the content it
+     carries. The prose of meta.notes and meta.sources is read, not rewritten:
+     when a sentence goes away the check fails and says which announcement it
+     lost, because a silent disappearance is the same failure as a false
+     figure. */
+  verifier('compteurs_annonces', constats => {
+    const notesFr = (modele.meta.notes || []).map(note => note.fr).join('\n');
+    const notesEn = (modele.meta.notes || []).map(note => note.en).join('\n');
+    const usagesFr = (modele.meta.sources || []).map(source => (source.usage || {}).fr).join('\n');
+    const etiquettes = modele.competences.entrees.flatMap(entree => entree.tags || []);
+    const projetsOs = modele.projetsOpenSource.entrees;
+    const copies = projetsOs.filter(entree => (entree.copieDepuis || []).includes('langages')).length;
+    const annonces = [
+      { quoi: 'domaines de competences', ou: 'meta.notes (fr)', texte: notesFr, motif: /(\S+) domaines/, langue: 'fr', reel: () => modele.competences.domaines.length },
+      { quoi: 'domaines de competences', ou: 'meta.notes (en)', texte: notesEn, motif: /The (\S+) skill domains/, langue: 'en', reel: () => modele.competences.domaines.length },
+      { quoi: 'competences', ou: 'meta.notes (fr)', texte: notesFr, motif: /Les (\S+) catégories/, langue: 'fr', reel: () => modele.competences.entrees.length },
+      { quoi: 'competences', ou: 'meta.notes (en)', texte: notesEn, motif: /The (\S+) categories/, langue: 'en', reel: () => modele.competences.entrees.length },
+      { quoi: 'etiquettes', ou: 'meta.notes (fr)', texte: notesFr, motif: /(cent) étiquettes/, langue: 'fr', reel: () => etiquettes.length },
+      { quoi: 'etiquettes', ou: 'meta.notes (en)', texte: notesEn, motif: /the (hundred) tags/, langue: 'en', reel: () => etiquettes.length },
+      { quoi: 'etiquettes sans infobulle', ou: 'meta.notes (fr)', texte: notesFr, motif: /([a-z-]+(?: et onze)?) des cent étiquettes/, langue: 'fr', reel: () => etiquettes.filter(e => e.tip === null).length },
+      { quoi: 'etiquettes sans infobulle', ou: 'meta.notes (en)', texte: notesEn, motif: /(seventy-one) of the hundred tags/, langue: 'en', reel: () => etiquettes.filter(e => e.tip === null).length },
+      { quoi: 'projets open source', ou: 'meta.notes (fr)', texte: notesFr, motif: /liste (dix-huit)/, langue: 'fr', reel: () => projetsOs.length },
+      { quoi: 'projets open source', ou: 'meta.notes (en)', texte: notesEn, motif: /lists (eighteen)/, langue: 'en', reel: () => projetsOs.length },
+      { quoi: 'projets open source', ou: 'meta.sources (fr)', texte: usagesFr, motif: /les (\S+) projets open source/, langue: 'fr', reel: () => projetsOs.length },
+      { quoi: 'realisations cles', ou: 'meta.notes (fr)', texte: notesFr, motif: /Les (trois) réalisations/, langue: 'fr', reel: () => modele.projetsPhares.length },
+      { quoi: 'realisations cles', ou: 'meta.notes (en)', texte: notesEn, motif: /The (three) published case studies/, langue: 'en', reel: () => modele.projetsPhares.length },
+      { quoi: 'projets recopies faute de source francaise', ou: 'meta.notes (fr)', texte: notesFr, motif: /(dix-sept) des dix-huit projets/, langue: 'fr', reel: () => copies },
+      { quoi: 'projets recopies faute de source francaise', ou: 'meta.notes (en)', texte: notesEn, motif: /(seventeen) of the eighteen projects/, langue: 'en', reel: () => copies },
+    ];
+    for (const annonce of annonces) {
+      const lue = lireAnnonce(annonce.texte, annonce.motif, annonce.langue);
+      if (!lue.trouve) {
+        constats.push("annonce introuvable : " + annonce.ou + " n'annonce plus le nombre de " + annonce.quoi + " (" + annonce.motif + "). Le gate refuse de perdre la trace d'un compteur : remettre l'annonce ou ajuster le motif");
+        continue;
+      }
+      if (lue.valeur === undefined) {
+        constats.push("nombre illisible dans " + annonce.ou + " : " + lue.mot + " pour les " + annonce.quoi + ", absent de la table NOMBRES");
+        continue;
+      }
+      const reel = annonce.reel();
+      if (lue.valeur !== reel) {
+        constats.push(annonce.quoi + " : annonce " + lue.mot + " = " + lue.valeur + " dans " + annonce.ou + ", le modele en contient " + reel);
+      }
+    }
+    const total = modele.projetsOpenSource.total;
+    if (typeof total !== 'number') {
+      constats.push('projetsOpenSource.total absent ou pas un nombre');
+    } else if (total !== projetsOs.length) {
+      constats.push(projetsOs.length + " projets open source dans le modele, projetsOpenSource.total annonce " + total);
+    }
+    const preuveCertifs = (modele.preuves || []).find(preuve => preuve.id === 'certifications');
+    if (!preuveCertifs) {
+      constats.push("preuve certifications absente : le chiffre des certifications n'est plus annonce");
+    } else {
+      for (const langue of LANGUES) {
+        const chiffre = (preuveCertifs.chiffre || {})[langue];
+        if (chiffre !== String(modele.certifications.length)) {
+          constats.push('preuves[certifications].chiffre.' + langue + ' annonce "' + chiffre + '", le modele contient ' + modele.certifications.length + ' certifications');
+        }
+      }
+    }
+    if (constats.length) return '';
+    return annonces.length + ' annonces de prose et 3 compteurs de structure concordent avec le contenu';
+  });
+
+  /* 6. The four blocks that announce no figure keep an inventory here, so a
+     silent addition fails like a false announcement instead of passing. */
+  verifier('compteurs_inventaire', constats => {
+    for (const ligne of INVENTAIRE) {
+      const reel = ligne.lire(modele);
+      if (reel !== ligne.attendu) {
+        constats.push(ligne.quoi + " : l'inventaire de tests/model-gate.mjs attend " + ligne.attendu + " entree(s) dans " + ligne.lieu + ", le modele en contient " + reel + ". Le modele n'annonce aucun compte pour ce bloc : si l'ajout est voulu, mettre a jour INVENTAIRE dans ce fichier");
+      }
+    }
+    if (constats.length) return '';
+    return INVENTAIRE.map(ligne => ligne.quoi + ' ' + ligne.attendu).join(', ') + ' (inventaire tenu par le gate)';
+  });
+
+  /* 7. The block to source map resolves: every block has an entry, every entry
+     names a block that exists, and every source it cites is a file of the
+     repository. */
+  verifier('correspondance_blocs', constats => {
+    const correspondance = modele.meta && modele.meta.correspondanceBlocs;
+    if (!estObjet(correspondance)) {
+      constats.push('meta.correspondanceBlocs absent ou pas un objet');
+      return '';
+    }
+    const blocs = CLES_RACINE.filter(cle => cle !== 'meta');
+    for (const bloc of blocs) {
+      if (!(bloc in correspondance)) constats.push('bloc ' + bloc + ' sans entree dans meta.correspondanceBlocs');
+    }
+    for (const [bloc, sources] of Object.entries(correspondance)) {
+      if (!CLES_RACINE.includes(bloc) || bloc === 'meta') {
+        constats.push('meta.correspondanceBlocs cite le bloc inconnu ' + bloc);
+      }
+      if (!Array.isArray(sources) || !sources.length) {
+        constats.push('meta.correspondanceBlocs.' + bloc + ' : liste de sources vide');
+        continue;
+      }
+      for (const source of sources) {
+        if (typeof source !== 'string' || !source.trim()) {
+          constats.push('meta.correspondanceBlocs.' + bloc + ' : source vide ou pas une chaine');
+          continue;
+        }
+        const fichier = source.split(/[[#]/)[0].trim();
+        if (!fichier) {
+          constats.push('meta.correspondanceBlocs.' + bloc + ' : source "' + source + '" sans nom de fichier');
+          continue;
+        }
+        if (!fs.existsSync(path.resolve(RACINE, fichier))) {
+          constats.push('meta.correspondanceBlocs.' + bloc + ' : source "' + source + '" renvoie au fichier absent ' + fichier);
+        }
+      }
+    }
+    if (constats.length) return '';
+    return blocs.length + ' blocs cartographies vers des fichiers du depot';
+  });
+
+  /* 8. todoHumain declares one field and its ids per row, and both resolve: the
+     field path exists in the model, each id is an entry of the block the field
+     lives in or a declared language. This is what keeps the table from rotting
+     into a list of ids nobody can find. */
+  verifier('todoHumain_renvois', constats => {
+    const lignes = modele.todoHumain;
+    if (!Array.isArray(lignes) || !lignes.length) {
+      constats.push('todoHumain absent, vide ou pas un tableau');
+      return '';
+    }
+    const vus = new Set();
+    lignes.forEach((ligne, i) => {
+      const ou = 'todoHumain[' + i + ']';
+      if (!estObjet(ligne)) {
+        constats.push(ou + ' : pas un objet');
+        return;
+      }
+      const champ = ligne.champ;
+      if (typeof champ !== 'string' || !champ.trim()) {
+        constats.push(ou + ' : champ absent ou vide');
+        return;
+      }
+      if (vus.has(champ)) constats.push(ou + ' : champ ' + champ + ' deja decrit par une autre ligne');
+      vus.add(champ);
+      if (!Array.isArray(ligne.ids) || !ligne.ids.length) {
+        constats.push(ou + ' (' + champ + ') : ids absents ou vides, la ligne ne dit pas quelle entree est concernee');
+      }
+      if (!estObjet(ligne.raison) || !estObjet(ligne.questionAlexandre)) {
+        constats.push(ou + ' (' + champ + ') : raison ou questionAlexandre absente, la ligne ne dit plus quoi demander');
+      }
+      if (ligne.langueManquante !== null && ligne.langueManquante !== undefined && !LANGUES.includes(ligne.langueManquante)) {
+        constats.push(ou + ' (' + champ + ') : langueManquante "' + ligne.langueManquante + '" n est pas une langue declaree (' + LANGUES.join(', ') + ')');
+      }
+      const resolu = resoudre(modele, champ);
+      if (resolu.echec) {
+        constats.push(ou + ' : champ ' + champ + ' ne resout pas dans le modele, segment "' + resolu.echec + '" introuvable');
+      }
+      const bloc = champ.split('.')[0].replace(/\[\]$/, '');
+      const declares = new Set([...LANGUES, ...idsDe(modele[bloc])]);
+      const doubles = new Set();
+      const cites = Array.isArray(ligne.ids) ? ligne.ids : [];
+      for (const id of cites) {
+        if (typeof id !== 'string' || !id.trim()) {
+          constats.push(ou + ' (' + champ + ') : id vide ou pas une chaine');
+          continue;
+        }
+        if (doubles.has(id)) constats.push(ou + ' (' + champ + ') : id ' + id + ' cite deux fois');
+        doubles.add(id);
+        if (!declares.has(id)) {
+          constats.push(ou + ' (' + champ + ') : id "' + id + '" ne correspond a rien, ni une entree de ' + bloc + ', ni une langue de meta.langues');
+        }
+      }
+    });
+    if (constats.length) return '';
+    const tous = lignes.reduce((n, ligne) => n + (Array.isArray(ligne.ids) ? ligne.ids.length : 0), 0);
+    return lignes.length + ' lignes, ' + tous + ' ids, tous resolus dans le modele';
+  });
+
+  /* 9. The hole marker of meta.schema holds in both directions: every field a
+     copieDepuis names is a real pair whose two languages are identical, and
+     every one of them has its todoHumain row. A row without a copieDepuis has
+     to be the TODO-humain sentinel everywhere it appears, or it is a hole the
+     table describes but the model filled without saying so. */
+  verifier('copieDepuis_todoHumain', constats => {
+    const champs = new Set();
+    const parcourir = (valeur, segs, arrs) => {
+      if (Array.isArray(valeur)) {
+        for (const element of valeur) parcourir(element, segs, arrs.map((marque, i) => marque || i === arrs.length - 1));
+        return;
+      }
+      if (!estObjet(valeur)) return;
+      if (Array.isArray(valeur.copieDepuis)) {
+        for (const champ of valeur.copieDepuis) {
+          const chemin = segs.concat(champ).map((seg, i) => seg + (arrs[i] ? '[]' : '')).join('.');
+          champs.add(chemin);
+          const cote = valeur[champ];
+          if (cote === undefined) {
+            constats.push(chemin + " : copieDepuis annonce ce champ, absent de l'objet");
+          } else if (!estObjet(cote) || !('fr' in cote) || !('en' in cote)) {
+            constats.push(chemin + " : copieDepuis annonce ce champ, qui n'est pas une paire fr/en");
+          } else if (!egalProfond(cote.fr, cote.en)) {
+            constats.push(chemin + " : copieDepuis annonce une copie de l'anglais, mais fr differe de en");
+          }
+        }
+      }
+      for (const cle of Object.keys(valeur)) parcourir(valeur[cle], segs.concat(cle), arrs.concat(false));
+    };
+    parcourir(modele, [], []);
+    const lignes = Array.isArray(modele.todoHumain) ? modele.todoHumain : [];
+    const champsTable = new Set(lignes.map(ligne => ligne && ligne.champ));
+    for (const champ of champs) {
+      if (!champsTable.has(champ)) constats.push(champ + " : copieDepuis sans ligne dans todoHumain, le trou n'est pas declare");
+    }
+    const sentinelle = modele.meta && modele.meta.sentinelle;
+    for (const ligne of lignes) {
+      if (!ligne || champs.has(ligne.champ)) continue;
+      const resolu = resoudre(modele, ligne.champ || '');
+      if (resolu.echec || !resolu.noeuds.length) continue;
+      for (const noeud of resolu.noeuds) {
+        const cote = noeud.valeur;
+        if (!estObjet(cote) || cote.fr !== sentinelle || cote.en !== sentinelle) {
+          constats.push(ligne.champ + ' : ligne sans copieDepuis, mais ' + noeud.ou + ' ne porte pas la sentinelle ' + sentinelle + ' dans les deux langues');
+        }
+      }
+    }
+    if (constats.length) return '';
+    return champs.size + ' champs copieDepuis, tous declares dans todoHumain et identiques dans les deux langues';
+  });
+}
+
+/* Report: one line per control, its findings indented underneath, then the
+   verdict. The exit code is the contract, the text is for the human. */
+function inspecter(cheminModele) {
+  const absolu = path.resolve(RACINE, cheminModele);
+  console.log('model-gate : ' + absolu);
+  console.log('='.repeat(78));
+  if (!fs.existsSync(absolu)) {
+    console.log('KO   0  lecture : fichier introuvable ' + absolu);
+    console.log('gate : ROUGE');
+    return 1;
+  }
+  texte = fs.readFileSync(absolu, 'utf8');
+  try {
+    modele = JSON.parse(texte);
+  } catch (erreur) {
+    console.log('KO   1  json_et_cles_racine : JSON invalide, ' + erreur.message);
+    console.log('gate : ROUGE');
+    return 1;
+  }
+  executerControles();
+  let rouges = 0;
+  for (const [i, resultat] of resultats.entries()) {
+    const numero = String(i + 1).padStart(2, ' ');
+    if (resultat.constats.length) {
+      rouges += 1;
+      console.log('KO  ' + numero + '  ' + resultat.nom);
+      for (const constat of resultat.constats) console.log('      - ' + constat);
+    } else {
+      console.log('ok  ' + numero + '  ' + resultat.nom + ' : ' + resultat.resume);
+    }
+  }
+  console.log('-'.repeat(78));
+  console.log((resultats.length - rouges) + ' ok, ' + rouges + ' ko sur ' + resultats.length + ' controles');
+  console.log('gate : ' + (rouges ? 'ROUGE, le modele est faux, voir les constats ci-dessus' : 'VERT, le modele tient'));
+  return rouges ? 1 : 0;
+}
+
+/* Mutants: five real corruptions of the model, each one proved applied and
+   read back from disk before any result is read, each one demanding a red gate
+   with the message that names the fault. This is the part that keeps the gate
+   honest: two mutation benches on this repository already failed silently, one
+   because an exception was swallowed and nothing was mutated, the other
+   because the file written was not the file read. */
+const MUTANTS = [
+  {
+    nom: "paire fr/en vide d'un cote",
+    appliquer: m => { m.hero.titre.en = ''; },
+    constat: m => 'hero.titre.en = ' + JSON.stringify(m.hero.titre.en),
+    controle: 'paires_fr_en',
+    marqueur: 'hero.titre.en',
+  },
+  {
+    nom: 'ponctuation interdite glissee dans un texte',
+    appliquer: m => { m.hero.intro.fr = m.hero.intro.fr + ' ' + String.fromCodePoint(0x2013) + ' suite du texte'; },
+    constat: m => 'hero.intro.fr porte U+2013 : ' + m.hero.intro.fr.includes(String.fromCodePoint(0x2013)),
+    controle: 'ponctuation_interdite',
+    marqueur: 'U+2013',
+  },
+  {
+    nom: 'chemin de meta.sources[].chemin inexistant',
+    appliquer: m => { m.meta.sources[0].chemin = 'docs/index-introuvable.md'; },
+    constat: m => 'meta.sources[0].chemin = ' + JSON.stringify(m.meta.sources[0].chemin),
+    controle: 'sources_existent',
+    marqueur: 'docs/index-introuvable.md',
+  },
+  {
+    nom: 'compteur annonce faux',
+    appliquer: m => { m.projetsOpenSource.total = 19; },
+    constat: m => 'projetsOpenSource.total = ' + JSON.stringify(m.projetsOpenSource.total),
+    controle: 'compteurs_annonces',
+    marqueur: 'projetsOpenSource.total annonce 19',
+  },
+  {
+    nom: 'id cite par todoHumain inexistant',
+    appliquer: m => { m.todoHumain[0].ids = ['fantome-inexistant']; },
+    constat: m => 'todoHumain[0].ids = ' + JSON.stringify(m.todoHumain[0].ids),
+    controle: 'todoHumain_renvois',
+    marqueur: 'fantome-inexistant',
+  },
+  /* The four below are not on the ticket list. They are here because a control
+     nobody has seen fail is a control nobody should trust: the remaining four
+     checks get their mutant too. */
+  {
+    nom: 'cle racine absente',
+    appliquer: m => { delete m.citation; },
+    constat: m => 'citation presente : ' + ('citation' in m),
+    controle: 'json_et_cles_racine',
+    marqueur: 'cle racine absente : citation',
+  },
+  {
+    nom: 'block qui annonce aucun compte, une entree en moins',
+    appliquer: m => { m.preuves.pop(); },
+    constat: m => 'preuves = ' + m.preuves.length,
+    controle: 'compteurs_inventaire',
+    marqueur: "l'inventaire de tests/model-gate.mjs attend 4",
+  },
+  {
+    nom: 'correspondanceBlocs vers un fichier absent',
+    appliquer: m => { m.meta.correspondanceBlocs.hero.push('index-absent.html[.retro-header]'); },
+    constat: m => 'meta.correspondanceBlocs.hero = ' + JSON.stringify(m.meta.correspondanceBlocs.hero),
+    controle: 'correspondance_blocs',
+    marqueur: 'index-absent.html',
+  },
+  {
+    nom: 'copieDepuis menteur, la copie francaise diverge',
+    appliquer: m => { m.contact.readingCheck.en = m.contact.readingCheck.en + ' (variante)'; },
+    constat: m => 'contact.readingCheck.en ne copie plus fr : ' + (m.contact.readingCheck.en !== m.contact.readingCheck.fr),
+    controle: 'copieDepuis_todoHumain',
+    marqueur: 'contact.readingCheck',
+  },
+];
+
+function blocKo(sortie, controle) {
+  const lignes = sortie.split('\n');
+  const motif = new RegExp('^KO\\s+\\d+\\s+' + controle + '\\b');
+  const debut = lignes.findIndex(ligne => motif.test(ligne));
+  if (debut < 0) return null;
+  const bloc = [lignes[debut]];
+  for (let i = debut + 1; i < lignes.length && /^\s{2,}\S/.test(lignes[i]); i += 1) bloc.push(lignes[i]);
+  return bloc.join('\n');
+}
+
+function lancerMutants() {
+  const base = JSON.parse(fs.readFileSync(path.resolve(RACINE, MODELE), 'utf8'));
+  const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'model-gate-mutants-'));
+  const bilan = [];
+  try {
+    MUTANTS.forEach((mutant, i) => {
+      const copie = structuredClone(base);
+      mutant.appliquer(copie);
+      const avant = mutant.constat(base);
+      const apres = mutant.constat(copie);
+      const constats = [];
+      if (avant === apres) {
+        constats.push("mutation sans effet : la valeur avant et apres est identique (" + avant + ")");
+      }
+      const fichier = path.join(dossier, 'mutant-' + (i + 1) + '.json');
+      fs.writeFileSync(fichier, JSON.stringify(copie, null, 2) + '\n', 'utf8');
+      /* The proof, and the trap the repository already fell into: the file on
+         disk is read back and parsed, so a gate run on this path cannot be
+         reading the healthy model by accident. */
+      const relu = JSON.parse(fs.readFileSync(fichier, 'utf8'));
+      const preuve = mutant.constat(relu);
+      if (preuve !== apres) {
+        constats.push('mutation non relue : le fichier ecrit ne porte pas la mutation, relu = ' + preuve);
+      }
+      const enfant = spawnSync(process.execPath, [ICI, fichier], { encoding: 'utf8' });
+      const sortie = (enfant.stdout || '') + (enfant.stderr || '');
+      const bloc = blocKo(sortie, mutant.controle);
+      if (enfant.status !== 1) {
+        constats.push('gate vert sur un modele casse : code de sortie ' + enfant.status + ' au lieu de 1');
+      }
+      if (!bloc) {
+        constats.push('le gate ne signale pas le controle ' + mutant.controle + ' en echec');
+      } else if (!bloc.includes(mutant.marqueur)) {
+        constats.push('le gate signale ' + mutant.controle + " mais sans nommer le defaut attendu " + mutant.marqueur);
+      }
+      bilan.push({ nom: mutant.nom, preuve, bloc, constats, fichier });
+    });
+  } finally {
+    fs.rmSync(dossier, { recursive: true, force: true });
+  }
+
+  console.log('Banc de mutants : ' + path.resolve(RACINE, MODELE) + ', ' + MUTANTS.length + ' mutants');
+  console.log('='.repeat(78));
+  let tues = 0;
+  for (const [i, resultat] of bilan.entries()) {
+    const code = resultat.constats.length ? 'MUTANT SURVIVANT' : 'mutant tue';
+    console.log('');
+    console.log('[' + (i + 1) + '/' + MUTANTS.length + '] ' + resultat.nom + ' : ' + code);
+    console.log('    mutation appliquee : ' + resultat.preuve);
+    console.log('    fichier mute       : ' + resultat.fichier + ', relu depuis le disque');
+    if (resultat.constats.length) {
+      for (const constat of resultat.constats) console.log('    - ' + constat);
+    } else {
+      tues += 1;
+      for (const ligne of resultat.bloc.split('\n')) console.log('    ' + ligne);
+    }
+  }
+  const survivants = MUTANTS.length - tues;
+  console.log('');
+  console.log('-'.repeat(78));
+  console.log(tues + ' mutants tues sur ' + MUTANTS.length + ', ' + survivants + ' survivant(s)');
+  console.log('banc : ' + (survivants ? "ROUGE, le gate ne prouve pas ce qu'il annonce" : 'VERT, chaque controle sait echouer'));
+  return survivants ? 1 : 0;
+}
+
+function main() {
+  const demandes = process.argv.slice(2);
+  if (demandes.includes('--mutants')) return lancerMutants();
+  const chemin = demandes.find(argument => !argument.startsWith('--')) || MODELE;
+  return inspecter(chemin);
+}
+
+process.exitCode = main();

@@ -28,10 +28,28 @@ authoritative file is [`index.md`](index.md); everything else here is support.
 Push to `main`. GitHub Pages serves the root directory; there is no build step
 and no generated page to keep in sync.
 
+## Model gate
+
+`data/content-model.json` gets an automatic gate of its own, next to the browser
+harness of `tests.html`. It runs locally, in one command, with no network, no
+browser and no build step:
+
+    node tests/model-gate.mjs            # exit 0 when the model holds, 1 when it lies
+    node tests/model-gate.mjs --mutants  # proves that every control can fail
+
+The gate reads the model and never writes it. It checks the JSON and its root
+keys, the fr/en pairs, the nine forbidden characters, the source paths of
+`meta.sources`, the counts the model announces about itself, the ids cited by
+`todoHumain`, and the `copieDepuis` holes against the table. `--mutants` builds
+nine broken copies of the model in a temporary directory, reads each one back
+from disk, and demands a red gate with a message naming the fault, so the gate
+itself cannot rot into a decoration. When a CI exists, it runs those two
+commands and nothing else is needed.
+
 ## Verify by hand
 
-Automatic gates have been removed: drift is a human responsibility again.
-Before and after each edit:
+Automatic gates cover the content model only, as above: everything else is a
+human responsibility again. Before and after each edit:
 
 1. Compare the two copies: `git diff --no-index index.md AGENTS.md` (no output
    means they match).

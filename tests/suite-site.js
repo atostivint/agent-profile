@@ -687,6 +687,15 @@ window.__TESTS.push(
       const menuInView = menuRect.left >= 0 && menuRect.top >= 0 &&
                          menuRect.right <= w().innerWidth + 1 &&
                          menuRect.bottom <= w().innerHeight + 1;
+      /* AT-MOBILE-CRISP-LAUNCHER-1: under 600 px the taskbar leaves, so its
+         systray chat button goes with it. The row of this menu is then the
+         only chat trigger left at that width besides the Contact panel, so it
+         has to be on screen and tall enough for a finger; the desktop menu
+         keeps its single entry, in the tray. */
+      const crispRow = q('#xp-crisp');
+      const crispMobile = visible(crispRow) &&
+                          crispRow.getBoundingClientRect().height >= 24 &&
+                          crispRow.querySelector('[data-en][data-fr]') !== null;
       /* Submenus open on a tap, not only on hover. */
       const tap = sel => {
         const el = q(sel);
@@ -739,8 +748,9 @@ window.__TESTS.push(
       const ctxClosed = await waitFor(() => hidden(q('#xp-menu')), 600);
       const touchOk = pressClass && pressNoSelect && shortTapNoMenu && movedNoMenu &&
                       longPressOpen && ariaOpen && pressClassCleared && contextSuppressed &&
-                      menuInView && releaseSwallowed && secondTapWorks && openwithTap &&
-                      menuNoOverflow && touchClosed && heldSafe && mouseReposition && ctxClosed;
+                      menuInView && crispMobile && releaseSwallowed && secondTapWorks &&
+                      openwithTap && menuNoOverflow && touchClosed && heldSafe &&
+                      mouseReposition && ctxClosed;
       frame.style.width = '';
       /* AT-MINOS-4: the pinned launcher is gone from the markup and mode
          baguette is the only trigger left, so nothing may advertise an
@@ -998,6 +1008,7 @@ window.__TESTS.push(
                        ', coarse=' + coarse +
                        ', touch=' + [pressClass, pressNoSelect, shortTapNoMenu, movedNoMenu,
                          longPressOpen, ariaOpen, pressClassCleared, contextSuppressed, menuInView,
+                         crispMobile,
                          releaseSwallowed, secondTapWorks, openwithTap, menuNoOverflow, touchClosed,
                          heldSafe, mouseReposition, ctxClosed].join('/') };
     }],

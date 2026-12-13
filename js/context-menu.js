@@ -484,6 +484,19 @@
     actions[b.dataset.action](b);
   }));
 
+  /* AT-MOBILE-CRISP-LAUNCHER-1: the chat row of this menu, the mobile entry
+     point the taskbar no longer carries under 600 px. Opening the chat is
+     js/crisp.js's job alone: its delegated listener already owns every
+     data-crisp-open trigger and runs in the capture phase, so by the time this
+     handler sees the click the chat is on its way. All this file does is take
+     the menu down, the way the About row does, so one menu leaves one chat
+     behind it and no third party call is made from here. */
+  const crispRow = document.getElementById('xp-crisp');
+  if (crispRow) crispRow.addEventListener('click', e => {
+    e.stopPropagation();
+    closeAll();
+  });
+
   /* Touch: a 500 ms press on the page opens the same #xp-menu, at the finger.
      The visible Menu button is the fallback where a long press is not
      discoverable. Both go through place(), so there is one menu, not two. */

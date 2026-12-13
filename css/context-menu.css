@@ -95,4 +95,24 @@
   html[data-theme="xp"] .xp-item:hover, html[data-theme="xp"] .xp-item:focus { background: #316ac5; color: #ffffff; }
   html[data-theme="xp"] .xp-sep { height: 0; margin: 3px 4px; border-top: 1px solid #ffffff; border-bottom: 1px solid #a9b4c2; background: transparent; }
   html[data-theme="xp"] .xp-ico { width: 20px; height: 20px; }
+  /* AT-MOBILE-CRISP-LAUNCHER-1: the chat row of the menu is the mobile entry
+     point. Above 600 px the taskbar carries the same trigger in its tray, so
+     the row stays out of the way and the desktop menu keeps its one chat
+     entry; under 600 px the bar is gone and the row is the way in. The 28 px
+     floor of .xp-item above is the touch target, and the icon column stays as
+     empty as the other rows on a neutral theme, since only the XP pair draws
+     bitmaps there. */
+  .xp-item.touch-only { display: none; }
+  @media (max-width: 600px) {
+    .xp-item.touch-only { display: flex; }
+  }
+  html:not([data-theme="xp"]):not([data-theme="xp-dark"]) .xp-menu .crisp-ic { display: none; }
+  /* The 16 px box of the launcher icon is the toolbar size of css/toolbar.css,
+     the right one in a bar and 4 px too narrow in this menu: the column of the
+     other XP rows is a 20 px .xp-ico, and a 16 px icon leaves the label of this
+     one row 4 px to the left of its neighbours. The XP pair takes the 20 px box
+     here, so every label of the menu starts on the same pixel and the bitmap of
+     img/xp/xp-tool-contact.png, native at 32 px, stays hard at 20. */
+  html[data-theme="xp"] .xp-menu .crisp-ic,
+  html[data-theme="xp-dark"] .xp-menu .crisp-ic { flex: 0 0 20px; width: 20px; height: 20px; }
   html[data-theme="xp"] #xp-submenu .xp-item[aria-checked="true"]::after { content: "\2713"; color: #1e6b2f; }

@@ -37,14 +37,17 @@ browser and no build step:
     node tests/model-gate.mjs            # exit 0 when the model holds, 1 when it lies
     node tests/model-gate.mjs --mutants  # proves that every control can fail
 
-The gate reads the model and never writes it. It checks the JSON and its root
-keys, the fr/en pairs, the nine forbidden characters, the source paths of
-`meta.sources`, the counts the model announces about itself, the ids cited by
-`todoHumain`, and the `copieDepuis` holes against the table. `--mutants` builds
-nine broken copies of the model in a temporary directory, reads each one back
-from disk, and demands a red gate with a message naming the fault, so the gate
-itself cannot rot into a decoration. When a CI exists, it runs those two
-commands and nothing else is needed.
+The gate reads the model and never writes it. It checks, in order: the JSON and
+its root keys; the fr/en pairs, exactly the two declared languages and both non
+empty; the nine forbidden characters; the source paths of `meta.sources` with
+the usage of each; the counts the model announces about itself, plus the
+inventory of the four blocks that announce none; the block to source map; the
+ids cited by `todoHumain`; and the `copieDepuis` holes against that table.
+`--mutants` builds a broken copy of the model for each control in a temporary
+directory, reads every one back from disk, and demands a red gate with a message
+naming the fault, so the gate itself cannot rot into a decoration. Exit codes:
+0 the model holds, 1 it does not, 2 the command line is wrong. When a CI exists,
+it runs those two commands and nothing else is needed.
 
 ## Verify by hand
 

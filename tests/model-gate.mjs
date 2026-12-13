@@ -15,11 +15,17 @@
 
        node tests/model-gate.mjs --mutants
 
-   --mutants builds nine real mutants of the model in a temporary directory,
-   checks the corrupted value is on disk before reading any result, runs the
-   gate on it, and demands a red gate with the expected message. A gate that
-   passes on a broken model is a decoration, so the mutation bench ships with
-   the gate instead of living in a session log.
+   --mutants builds real mutants of the model in a temporary directory, checks
+   the corrupted value on disk before reading any result, runs the gate on it,
+   and demands a red gate with the expected message. A gate that passes on a
+   broken model is a decoration, so the mutation bench ships with the gate
+   instead of living in a session log. It also runs the three command-line
+   cases below.
+
+   Exit codes: 0 the model holds, 1 the model does not, 2 the command line is
+   wrong. A relative path is resolved against the repository root, never
+   against the current directory, and this file has to stay one level below the
+   root because RACINE is deduced from its own location.
 
    The gate reads the model and never writes it: data/content-model.json is the
    input and the report is the output. tests.html and tests/suite-*.js are the
@@ -47,6 +53,28 @@ const CLES_RACINE = [
   'projetsOpenSource', 'parcours', 'certifications', 'fitCheck', 'disponibilite',
   'contact', 'citation', 'todoHumain',
 ];
+
+/* The scalar keys the model may carry outside a fr/en pair: the technical
+   citations meta.schema lists (ids, URLs, ISO dates, booleans, numbers,
+   language codes, source paths) and null, which means the source publishes
+   nothing for that field. A scalar under any other key is a pair that degraded
+   into a string or a number, which is how a broken model stops looking like a
+   model. A new technical key is a deliberate edit of this list, in the same
+   commit as the model. */
+const SCALAIRES = new Set([
+  'agent', 'askMeAbout', 'bloc', 'categorie', 'champ', 'chemin', 'cle',
+  'contexte', 'dateGeneration', 'dernierChangement', 'detail', 'domaine',
+  'email', 'experimental', 'github', 'hauteur', 'humain', 'icone', 'id',
+  'imageEntete', 'langueManquante', 'langueParDefaut', 'largeur',
+  'marketplace', 'sentinelle', 'source', 'src', 'tip', 'total', 'updated',
+  'url', 'verification', 'version',
+]);
+
+/* Floor of the number of fr/en pairs. A pair deleted outright leaves nothing
+   for the walker to inspect, so the count is the only witness left: growth
+   stays green, a silent disappearance does not. Update this figure in the same
+   commit as a deliberate removal. */
+const PAIRES_PLANCHER = 468;
 
 /* The nine characters the content rule forbids, addressed by codepoint so that
    this file cannot be caught by its own sweep. */
@@ -148,9 +176,15 @@ function idsDe(noeud, trouves = new Set()) {
   return trouves;
 }
 
-/* Walk the model and report every fr/en pair that is not two non-empty
-   languages. A `[]` in the path marks an array level so the message stays
-   short on the hundred tags. */
+/* Walk the model and report every pair that is not exactly two non-empty
+   languages, and every scalar under a key no rule knows. A `[]` in the path
+   marks an array level so the message stays short on the hundred tags.
+
+   The first version of this walker only looked at objects that already looked
+   like a pair, so the absence passed: a pair replaced by a string, a third
+   language, or a pair deleted outright were all invisible. Three rules close
+   that: the keys of a pair are exactly the declared languages, a scalar only
+   lives under a key of SCALAIRES, and the number of pairs has a floor. */
 function visiterPaires(valeur, chemin, constats, compte) {
   if (Array.isArray(valeur)) {
     valeur.forEach((element, i) => visiterPaires(element, chemin + '[' + i + ']', constats, compte));
@@ -158,12 +192,23 @@ function visiterPaires(valeur, chemin, constats, compte) {
   }
   if (!estObjet(valeur)) return;
   const cles = Object.keys(valeur);
-  const aFr = cles.includes('fr');
-  const aEn = cles.includes('en');
-  if (aFr || aEn) {
+  for (const cle of cles) {
+    const contenu = valeur[cle];
+    if (contenu === null || ['string', 'number', 'boolean'].includes(typeof contenu)) {
+      if (LANGUES.includes(cle)) continue;
+      if (!SCALAIRES.has(cle)) {
+        constats.push('valeur scalaire sous une cle inconnue : ' + chemin + '.' + cle + ' = ' + JSON.stringify(contenu) + ". Du contenu de profil demande une paire fr/en ; une citation technique demande son nom dans SCALAIRES");
+      }
+    }
+  }
+  if (LANGUES.some(langue => cles.includes(langue))) {
     compte.paires += 1;
-    if (!aFr || !aEn) {
-      constats.push('paire incomplete ' + chemin + ' : ' + (aFr ? 'en manque, fr seul' : 'fr manque, en seul'));
+    const manquantes = LANGUES.filter(langue => !cles.includes(langue));
+    const enTrop = cles.filter(cle => !LANGUES.includes(cle));
+    if (manquantes.length || enTrop.length) {
+      constats.push('paire incomplete ' + chemin + ' : cles ' + JSON.stringify(cles) + ' au lieu de exactement ' + JSON.stringify(LANGUES) +
+        (manquantes.length ? ', ' + manquantes.join('+') + ' manque' : '') +
+        (enTrop.length ? ', ' + enTrop.join('+') + ' en trop' : ''));
     }
     for (const langue of LANGUES) {
       if (!(langue in valeur)) continue;
@@ -250,15 +295,19 @@ function executerControles() {
     if (compteTemoin.paires !== 4) {
       constats.push('temoin des paires mort : 4 paires attendues sur la piece de test, ' + compteTemoin.paires + ' comptees');
     }
+    const declarees = modele.meta && modele.meta.langues;
+    if (!Array.isArray(declarees) || declarees.length !== LANGUES.length || LANGUES.some((langue, i) => declarees[i] !== langue)) {
+      constats.push('meta.langues = ' + JSON.stringify(declarees) + ' au lieu de ' + JSON.stringify(LANGUES) + ' : le modele et le gate ne parlent plus des memes langues');
+    }
     const compte = { paires: 0, tableaux: 0 };
     const constatsModele = [];
     visiterPaires(modele, 'modele', constatsModele, compte);
     for (const constat of constatsModele) constats.push(constat);
-    /* A walker that stops visiting after a schema change would report a clean
-       sweep over nothing. The model carries hundreds of pairs, so an order of
-       magnitude below that means the walk is broken, not the model. */
-    if (compte.paires < 100) {
-      constats.push('parcours suspect : ' + compte.paires + ' paires visitees seulement dans un modele qui en porte des centaines, le parcours rate le modele');
+    /* The floor: the walker cannot miss a pair that is not there, so the count
+       has to. It also catches a walker that stops visiting after a schema
+       change, which would otherwise report a clean sweep over nothing. */
+    if (compte.paires < PAIRES_PLANCHER) {
+      constats.push('plancher de paires : ' + compte.paires + ' paires visitees, plancher a ' + PAIRES_PLANCHER + '. Une paire a disparu du modele : la remettre, ou abaisser PAIRES_PLANCHER dans tests/model-gate.mjs si la suppression est voulue');
     }
     if (constats.length) return '';
     return compte.paires + ' paires (dont ' + compte.tableaux + ' paires de tableaux), deux langues non vides partout';
@@ -290,9 +339,9 @@ function executerControles() {
 
   /* 4. The source paths the model cites exist in the repository. */
   verifier('sources_existent', constats => {
-    const sources = modele.meta && Array.isArray(modele.meta.sources) ? modele.meta.sources : null;
-    if (!sources) {
-      constats.push('meta.sources absent ou pas un tableau : aucun chemin de source a verifier');
+    const sources = modele.meta && modele.meta.sources;
+    if (!Array.isArray(sources) || !sources.length) {
+      constats.push('meta.sources absent, vide ou pas un tableau : le modele ne cite plus aucune source');
       return '';
     }
     sources.forEach((source, i) => {
@@ -311,6 +360,10 @@ function executerControles() {
         return;
       }
       if (!fs.statSync(absolu).isFile()) constats.push('meta.sources[' + i + '].chemin = ' + chemin + ' : pas un fichier');
+      const usage = source.usage;
+      if (!estObjet(usage) || typeof usage.fr !== 'string' || !usage.fr.trim() || typeof usage.en !== 'string' || !usage.en.trim()) {
+        constats.push('meta.sources[' + i + '].usage.fr et .usage.en doivent dire a quoi sert la source : l un des deux manque ou est vide');
+      }
     });
     if (constats.length) return '';
     return sources.length + ' chemins de source presents dans le depot';
@@ -325,7 +378,24 @@ function executerControles() {
     const notesFr = (modele.meta.notes || []).map(note => note.fr).join('\n');
     const notesEn = (modele.meta.notes || []).map(note => note.en).join('\n');
     const usagesFr = (modele.meta.sources || []).map(source => (source.usage || {}).fr).join('\n');
-    const etiquettes = modele.competences.entrees.flatMap(entree => entree.tags || []);
+    /* Every tag is read as an object below, so a tag that is null, a string or
+       a number is named here rather than surfacing as an exception two lines
+       later, which used to say nothing about the field at fault. */
+    const etiquettes = [];
+    modele.competences.entrees.forEach((entree, i) => {
+      const tags = entree && entree.tags;
+      if (!Array.isArray(tags)) {
+        constats.push('competences.entrees[' + i + '].tags : ' + (tags === undefined ? 'absent' : tags === null ? 'null' : typeof tags) + ' au lieu d une liste d etiquettes');
+        return;
+      }
+      tags.forEach((tag, j) => {
+        if (!estObjet(tag)) {
+          constats.push('competences.entrees[' + i + '].tags[' + j + '] : ' + (tag === null ? 'null' : typeof tag) + ' au lieu d une etiquette');
+          return;
+        }
+        etiquettes.push(tag);
+      });
+    });
     const projetsOs = modele.projetsOpenSource.entrees;
     const copies = projetsOs.filter(entree => (entree.copieDepuis || []).includes('langages')).length;
     const annonces = [
@@ -555,11 +625,23 @@ function inspecter(cheminModele) {
     console.log('gate : ROUGE');
     return 1;
   }
-  texte = fs.readFileSync(absolu, 'utf8');
+  /* The read is inside the same try as the parse: a directory or an
+     unreadable file used to escape as a stack trace with no report and no
+     verdict, which is the opposite of a gate. */
   try {
+    texte = fs.readFileSync(absolu, 'utf8');
     modele = JSON.parse(texte);
   } catch (erreur) {
-    console.log('KO   1  json_et_cles_racine : JSON invalide, ' + erreur.message);
+    console.log('KO   1  lecture_du_modele : ' + erreur.message);
+    console.log('gate : ROUGE');
+    return 1;
+  }
+  /* A parsed value that is not an object is not a content model, whatever the
+     JSON parser had to say: say it once instead of letting nine controls throw
+     their own version of the same sentence. */
+  if (!estObjet(modele)) {
+    const nature = Array.isArray(modele) ? 'tableau' : modele === null ? 'null' : typeof modele;
+    console.log('KO   1  lecture_du_modele : la racine du fichier est un ' + nature + ', un objet de modele est attendu');
     console.log('gate : ROUGE');
     return 1;
   }
@@ -654,6 +736,90 @@ const MUTANTS = [
     controle: 'copieDepuis_todoHumain',
     marqueur: 'contact.readingCheck',
   },
+  /* The ten below close the holes an independent review found by walking
+     around the controls instead of through them: every one of them is an
+     absence that used to pass, which the five original mutants could not
+     reveal because they were chosen to fall on a control that reads them. */
+  {
+    nom: 'meta.sources vide, le modele ne cite plus aucune source',
+    appliquer: m => { m.meta.sources = []; },
+    constat: m => 'meta.sources = ' + JSON.stringify(m.meta.sources),
+    controle: 'sources_existent',
+    marqueur: 'ne cite plus aucune source',
+  },
+  {
+    nom: 'source sans usage, elle ne dit plus a quoi elle sert',
+    appliquer: m => { delete m.meta.sources[0].usage; },
+    constat: m => 'meta.sources[0] porte un usage : ' + ('usage' in m.meta.sources[0]),
+    controle: 'sources_existent',
+    marqueur: '.usage.fr et .usage.en',
+  },
+  {
+    nom: 'paire remplacee par une chaine',
+    appliquer: m => { m.hero.titre = 'Architecte cloud senior'; },
+    constat: m => 'hero.titre = ' + JSON.stringify(m.hero.titre),
+    controle: 'paires_fr_en',
+    marqueur: 'valeur scalaire sous une cle inconnue : modele.hero.titre',
+  },
+  {
+    nom: 'langue en trop dans une paire',
+    appliquer: m => { m.hero.titre.de = 'Senior Cloud Architekt'; },
+    constat: m => 'hero.titre = ' + JSON.stringify(m.hero.titre),
+    controle: 'paires_fr_en',
+    marqueur: 'paire incomplete modele.hero.titre',
+  },
+  {
+    nom: 'meta.langues avec une langue de trop',
+    appliquer: m => { m.meta.langues.push('de'); },
+    constat: m => 'meta.langues = ' + JSON.stringify(m.meta.langues),
+    controle: 'paires_fr_en',
+    marqueur: 'meta.langues = ["fr","en","de"]',
+  },
+  {
+    nom: 'paire supprimee entierement',
+    appliquer: m => { delete m.hero.titre; },
+    constat: m => 'hero porte une cle titre : ' + ('titre' in m.hero),
+    controle: 'paires_fr_en',
+    marqueur: 'plancher de paires',
+  },
+  {
+    nom: 'etiquette remplacee par null, la lecture nomme le champ',
+    appliquer: m => { m.competences.entrees[0].tags[0] = null; },
+    constat: m => 'competences.entrees[0].tags[0] = ' + JSON.stringify(m.competences.entrees[0].tags[0]),
+    controle: 'compteurs_annonces',
+    marqueur: 'tags[0] : null au lieu d une etiquette',
+  },
+  {
+    nom: 'inventaire, une experience en moins',
+    appliquer: m => { m.parcours.experiences.pop(); },
+    constat: m => 'parcours.experiences = ' + m.parcours.experiences.length,
+    controle: 'compteurs_inventaire',
+    marqueur: 'attend 5 entree(s) dans parcours.experiences',
+  },
+  {
+    nom: 'inventaire, une formation en moins',
+    appliquer: m => { m.parcours.formation.pop(); },
+    constat: m => 'parcours.formation = ' + m.parcours.formation.length,
+    controle: 'compteurs_inventaire',
+    marqueur: 'attend 2 entree(s) dans parcours.formation',
+  },
+  {
+    nom: 'inventaire, un lien de contact en moins',
+    appliquer: m => { m.contact.liens.pop(); },
+    constat: m => 'contact.liens = ' + m.contact.liens.length,
+    controle: 'compteurs_inventaire',
+    marqueur: 'attend 5 entree(s) dans contact.liens',
+  },
+];
+
+/* The command line is a control too: a flag nobody knows must not silently
+   mean "check the healthy model", and a directory must give a report rather
+   than a stack trace. These three cases are run by --mutants, so the bench
+   proves the command line as well as the controls. */
+const ARGUMENTS = [
+  { nom: 'argument inconnu refuse', args: ['--inexistant'], code: 2, marqueur: 'argument inconnu --inexistant' },
+  { nom: 'deux chemins refuses', args: ['data/content-model.json', 'data/content-model.json'], code: 2, marqueur: 'un seul chemin a la fois' },
+  { nom: 'dossier en argument, rapport au lieu d une trace', args: ['.'], code: 1, marqueur: 'lecture_du_modele' },
 ];
 
 function blocKo(sortie, controle) {
@@ -664,6 +830,15 @@ function blocKo(sortie, controle) {
   const bloc = [lignes[debut]];
   for (let i = debut + 1; i < lignes.length && /^\s{2,}\S/.test(lignes[i]); i += 1) bloc.push(lignes[i]);
   return bloc.join('\n');
+}
+
+function lancerArguments() {
+  return ARGUMENTS.map(cas => {
+    const enfant = spawnSync(process.execPath, [ICI, ...cas.args], { encoding: 'utf8', cwd: RACINE });
+    const sortie = (enfant.stdout || '') + (enfant.stderr || '');
+    const ok = enfant.status === cas.code && sortie.includes(cas.marqueur);
+    return { nom: cas.nom, attendu: cas.code, code: enfant.status, marqueur: cas.marqueur, ok };
+  });
 }
 
 function lancerMutants() {
@@ -709,6 +884,13 @@ function lancerMutants() {
 
   console.log('Banc de mutants : ' + path.resolve(RACINE, MODELE) + ', ' + MUTANTS.length + ' mutants');
   console.log('='.repeat(78));
+  const argumentsRatees = lancerArguments().filter(cas => !cas.ok);
+  const argumentsBilan = ARGUMENTS.length - argumentsRatees.length;
+  console.log('');
+  console.log('[arguments] ' + argumentsBilan + '/' + ARGUMENTS.length + ' garde-fous de ligne de commande tiennent');
+  for (const cas of argumentsRatees) {
+    console.log('    - ' + cas.nom + ' : code ' + cas.code + ' au lieu de ' + cas.attendu + ', marqueur ' + cas.marqueur + ' absent');
+  }
   let tues = 0;
   for (const [i, resultat] of bilan.entries()) {
     const code = resultat.constats.length ? 'MUTANT SURVIVANT' : 'mutant tue';
@@ -726,16 +908,29 @@ function lancerMutants() {
   const survivants = MUTANTS.length - tues;
   console.log('');
   console.log('-'.repeat(78));
-  console.log(tues + ' mutants tues sur ' + MUTANTS.length + ', ' + survivants + ' survivant(s)');
-  console.log('banc : ' + (survivants ? "ROUGE, le gate ne prouve pas ce qu'il annonce" : 'VERT, chaque controle sait echouer'));
-  return survivants ? 1 : 0;
+  console.log(argumentsBilan + '/' + ARGUMENTS.length + ' garde-fous d arguments, ' + tues + ' mutants tues sur ' + MUTANTS.length + ', ' + survivants + ' survivant(s)');
+  console.log('banc : ' + (survivants || argumentsRatees.length ? "ROUGE, le gate ne prouve pas ce qu'il annonce" : 'VERT, chaque controle sait echouer'));
+  return survivants || argumentsRatees.length ? 1 : 0;
 }
 
+/* The command line is part of the contract. An unknown flag used to be read as
+   "check the healthy model", so a mis-spelled command in a CI would have been
+   green without proving anything: it is refused with exit 2. A relative path is
+   resolved against the repository root, never against the current directory. */
 function main() {
   const demandes = process.argv.slice(2);
-  if (demandes.includes('--mutants')) return lancerMutants();
-  const chemin = demandes.find(argument => !argument.startsWith('--')) || MODELE;
-  return inspecter(chemin);
+  const inconnus = demandes.filter(argument => argument.startsWith('--') && argument !== '--mutants');
+  const chemins = demandes.filter(argument => !argument.startsWith('--'));
+  const mutants = demandes.includes('--mutants');
+  if (inconnus.length || chemins.length > 1 || (mutants && chemins.length)) {
+    if (inconnus.length) console.error('model-gate : argument inconnu ' + inconnus.join(', '));
+    if (chemins.length > 1) console.error('model-gate : un seul chemin a la fois, ' + chemins.length + ' recus (' + chemins.join(', ') + ')');
+    if (mutants && chemins.length) console.error('model-gate : --mutants ne prend pas de chemin, il attaque le modele du depot');
+    console.error('usage : node tests/model-gate.mjs [chemin, depuis la racine du depot] | --mutants');
+    return 2;
+  }
+  if (mutants) return lancerMutants();
+  return inspecter(chemins[0] || MODELE);
 }
 
 process.exitCode = main();

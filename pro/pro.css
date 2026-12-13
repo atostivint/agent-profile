@@ -1,6 +1,6 @@
 /* Skin Pro "Convergence" de alexandre.tostivint.bzh.
    Éditorial clair par défaut, sombre si le système le demande, et un mode
-   Rayon X IA qui révèle la couche machine. Aucune ressource tierce : polices
+   mode avancé qui révèle la couche machine. Aucune ressource tierce : polices
    système, aucun fichier distant, aucune animation qui retarde la lecture.
    Contrastes ciblés : 4.5:1 pour le texte, 3:1 pour le grand texte et les
    composants (WCAG 2.1 AA). */
@@ -52,7 +52,7 @@
   }
 }
 
-/* Rayon X IA : sombre, grille technique bleu électrique, couche machine
+/* Mode avancé : sombre, grille technique bleu électrique, couche machine
    visible. Même structure, même ordre de lecture. */
 [data-ray="xray"] {
   color-scheme: dark;
@@ -213,6 +213,43 @@ img {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* ------------------------------------------------------- deux langues, deux couches */
+
+/* Chaque paire du modèle de contenu est rendue deux fois, une fois par langue.
+   La langue du document décide de ce qui s'affiche : ce n'est donc pas un
+   script qui écrit le texte, rien ne clignote au chargement, et la page reste
+   lisible sans JavaScript. */
+.l-en {
+  display: none;
+}
+
+html[lang="en"] .l-fr {
+  display: none;
+}
+
+html[lang="en"] .l-en {
+  display: inline;
+}
+
+html[lang="fr"] .l-en {
+  display: none;
+}
+
+/* Un champ dont le français du modèle est une copie de l'anglais ne s'affiche
+   qu'en anglais : la page française n'a pas de texte anglais, elle garde le
+   trou tracé en commentaire. Ce sélecteur est plus fort que les règles du
+   mode avancé, donc un bloc en-only reste masqué en français même en mode
+   avancé. */
+html[lang="fr"] .en-only {
+  display: none;
+}
+
+/* Le pendant de .en-only : un bloc qui n'existe qu'en français, ici la ligne
+   qui pointe le trou des questions de relance. */
+html[lang="en"] .fr-only {
+  display: none;
 }
 
 /* --------------------------------------------------- etiquettes de section */
@@ -397,6 +434,27 @@ img {
   color: var(--on-accent);
 }
 
+/* Les deux bascules, mode et langue, sur une seule ligne qui se replie avant
+   de déborder aux 360 px. */
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block-start: 1.5rem;
+}
+
+.switches .switch {
+  margin-block-start: 0;
+}
+
+.switch-lang .switch-btn {
+  min-width: 44px;
+  padding-inline: .7rem;
+  font-family: var(--mono);
+  letter-spacing: .06em;
+}
+
 /* --------------------------------------------------------------- reperes */
 
 /* Quatre chiffres : deux colonnes des 560 px, une seule en dessous. Les
@@ -554,6 +612,27 @@ img {
   text-decoration: none;
 }
 
+/* Vingt-neuf des cent étiquettes portent un détail technique dans le modèle.
+   Ce détail n'est pas de la lecture courante : il reste masqué en mode Humain
+   et ne s'affiche qu'en mode avancé, sous sa puce, comme une fiche technique. */
+.tag-name {
+  display: inline;
+}
+
+.tag-tip-text {
+  display: none;
+}
+
+/* Les justifications de méthode (pourquoi un chiffre, comment une barre est
+   mesurée) ne sont pas de la lecture humaine : mode avancé seulement. */
+.xray-only {
+  display: none;
+}
+
+[data-ray="xray"] .xray-only {
+  display: block;
+}
+
 /* -------------------------------------------------------------- missions */
 
 .missions {
@@ -622,6 +701,7 @@ img {
 }
 
 .case-ask {
+  display: none;
   margin-block: .8rem 1rem;
   padding-left: .85rem;
   border-left: 2px solid var(--accent);
@@ -639,6 +719,12 @@ img {
 .case-ask ul {
   display: grid;
   gap: .2rem;
+  font-size: .88rem;
+  color: var(--ink-2);
+}
+
+.case-ask-note {
+  margin: 0;
   font-size: .88rem;
   color: var(--ink-2);
 }
@@ -1267,7 +1353,7 @@ img {
   color: var(--accent);
 }
 
-/* Le mode Rayon X accentue les repères, jamais la mise en page. */
+/* Le mode avancé accentue les repères, jamais la mise en page. */
 [data-ray="xray"] .facts,
 [data-ray="xray"] .explorer,
 [data-ray="xray"] .switch,
@@ -1278,6 +1364,35 @@ img {
 [data-ray="xray"] .tag {
   background: rgba(99, 198, 255, .1);
   color: var(--ink);
+}
+
+/* Mode avancé : les vingt-neuf détails techniques du modèle passent sous leur
+   puce, en fiche technique lisible. En Humain, seule la puce reste. */
+[data-ray="xray"] .tags {
+  align-items: flex-start;
+}
+
+[data-ray="xray"] .tag-tip {
+  padding: .35rem .55rem .45rem;
+  max-width: min(100%, 36rem);
+}
+
+[data-ray="xray"] .tag-tip-text {
+  display: block;
+  margin-block-start: .4rem;
+  padding-block-start: .4rem;
+  border-top: 1px dashed var(--rule);
+  font-family: var(--face);
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+
+/* Mode avancé : les questions "askMeAbout" des réalisations, du détail technique
+   qui n'a pas sa place dans la lecture courante. */
+[data-ray="xray"] .case-ask {
+  display: block;
 }
 
 [data-ray="xray"] .label span,

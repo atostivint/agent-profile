@@ -307,11 +307,35 @@
    there the ramp covers only the gutter the strip keeps at its edge. Where a
    reader has scrolled a strip to its end the fade still sits over its last
    pixels, which is the cost of doing this without a script, and the reason
-   the band stops at 28px instead of reaching further in. js/v2-tabs.js keeps
-   the selected tab in view as before; this block only adds the edge. */
+   the band stops at 28px instead of reaching further in. The toolbar is the
+   one strip that cost does not cover, because the last item of its strip is
+   the search field and not a tab; the split rule below parks it outside the
+   ramp. js/v2-tabs.js keeps the selected tab in view as before; this block
+   only adds the edge. */
   @media (max-width: 600px) {
-    html[data-theme] .win .body .retro-page .retro-nav,
+    html[data-theme] .win .body .retro-page .retro-nav {
+      -webkit-mask-image: linear-gradient(to right, #000000 calc(100% - 28px), rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to right, #000000 calc(100% - 28px), rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+    }
+    /* AT-MOBILE-TOOLBAR-SEARCH-FADE-1: the toolbar keeps the same 28px ramp
+       and stops its content before it instead of narrowing the band. The last
+       item of the strip is the search field, an input, not a button: measured
+       on the merged rule at 360, 390 and 560px, the strip scrolled to its end
+       parked the right edge of the field 6.27px from the mask edge (the 6px
+       padding-right of the sheet and a quarter pixel of layout), which is
+       22.4% of the ramp, so the right border of the field and the tail of its
+       placeholder were painted at alpha 0.22. A narrower ramp only moves the
+       attenuation: at 16px the same edge lands at 39%. The end padding is
+       what clears it, so the band keeps the width that makes it readable and
+       the strip parks its last item outside it: 30px of padding-right, 28px
+       of ramp, 2px of subpixel margin, so the field and whatever the search
+       appends after it are painted at alpha 1 at the end of the scroll, at
+       every width. While the strip still holds something to the right, the
+       fade sits over buttons as before. */
     html[data-theme] .win > .xp-toolbar {
+      padding-right: 30px;
       -webkit-mask-image: linear-gradient(to right, #000000 calc(100% - 28px), rgba(0, 0, 0, 0) 100%);
       mask-image: linear-gradient(to right, #000000 calc(100% - 28px), rgba(0, 0, 0, 0) 100%);
       -webkit-mask-repeat: no-repeat;

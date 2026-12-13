@@ -548,6 +548,13 @@
   .retro-page li { margin: 0 0 3px; }
   .retro-page strong,
   .retro-page b { color: var(--rp-head); }
+  /* AT-MOBILE-TOUCH-TARGETS-1: a link inside a sentence keeps the size of its
+     prose, it is not a 24px target. WCAG 2.5.8 exempts a target that sits
+     inline in a block of text, and these ones are read as words in the sentence
+     they belong to: the six certification links of the parcours tab and the
+     five contact links of the contact box. Raising them to a 24px box would
+     cut the line rhythm of the sheet for no reach, so the box stays the size of
+     the text and the inline exception is what answers for it. */
   .retro-page a { color: var(--rp-accent); border-bottom: 1px dotted var(--rp-accent); }
   .retro-page a:hover { border-bottom-style: solid; }
   .retro-page code {
@@ -1159,6 +1166,11 @@
      underlined and in the accent, with the focus ring of the sheet instead of
      the ring of a form control. */
   .retro-page .retro-coco-note { margin: 6px 0 0; }
+  /* AT-MOBILE-TOUCH-TARGETS-1: same inline exception as the anchors above.
+     Coco is one word of the note around it and is painted at the size of that
+     prose, so 2.5.8 exempts it as a target that sits inline in a block of text.
+     The reach of the line is the note itself, which is what the visitor reads,
+     and a 24px box on this one word would push the note out of its measure. */
   .retro-page .retro-coco {
     display: inline; margin: 0; padding: 0; border: 0; background: none;
     font: inherit; font-weight: 700; color: var(--rp-accent);

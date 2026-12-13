@@ -225,9 +225,19 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   border-radius:12px;
 }
   html[data-page="stats"] .props-checks .group-title{ flex:1 1 100%; margin:0 0 2px; }
+  /* AT-MOBILE-TOUCH-TARGETS-1: these two rows are the legend controls of the
+   sheet, so each one is a tap target and not a line of prose. The label is the
+   target: it wraps the checkbox, so a tap anywhere in the box flips the state,
+   and it carries 26px of height, above the 24px floor of WCAG 2.5.8. Only the
+   height was under the floor; at 390 the two rows are 108px and 182px wide.
+   The 13px square drawn inside the label stays the glyph of the dialog: a
+   native checkbox blown up to 24px would no longer read as this sheet, and it
+   is not needed, because the label is what the finger lands on. The two rows
+   wrap at 390 and then sit a few pixels apart, too close to argue the spacing
+   exception of 2.5.8, so the height itself is what is raised. */
   html[data-page="stats"] .xp-check{
-  display:inline-flex; align-items:center; gap:7px; min-height:24px;
-  font-size:13px; color:var(--ink); cursor:pointer;
+  display:inline-flex; align-items:center; gap:7px; min-height:26px;
+  padding:1px 0; font-size:13px; color:var(--ink); cursor:pointer;
 }
   html[data-page="stats"] .xp-check input{ width:14px; height:14px; margin:0; accent-color:var(--accent); }
   html[data-page="stats"] .chart-card{ padding:10px 12px 8px; }
@@ -398,7 +408,7 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   background:#fbfaf6; border:1px solid #d6d2c2;
 }
   html[data-page="stats"][data-theme="xp"] .props-checks .group-title{ margin:0 0 3px; }
-  html[data-page="stats"][data-theme="xp"] .xp-check{ min-height:22px; font:400 12px Tahoma, Verdana, sans-serif; color:#1b1b1b; }
+  html[data-page="stats"][data-theme="xp"] .xp-check{ min-height:26px; padding:1px 0; font:400 12px Tahoma, Verdana, sans-serif; color:#1b1b1b; }
   html[data-page="stats"][data-theme="xp"] .xp-check input{
   appearance:none; -webkit-appearance:none; position:relative; flex:0 0 13px;
   width:13px; height:13px; margin:0; border:1px solid #7f9db9; border-radius:0;
@@ -608,7 +618,7 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   background:#26262b; border:1px solid #45454d;
 }
   html[data-page="stats"][data-theme="xp-dark"] .props-checks .group-title{ margin:0 0 3px; }
-  html[data-page="stats"][data-theme="xp-dark"] .xp-check{ min-height:22px; font:400 12px Tahoma, Verdana, sans-serif; color:#e6e6e6; }
+  html[data-page="stats"][data-theme="xp-dark"] .xp-check{ min-height:26px; padding:1px 0; font:400 12px Tahoma, Verdana, sans-serif; color:#e6e6e6; }
   html[data-page="stats"][data-theme="xp-dark"] .xp-check input{
   appearance:none; -webkit-appearance:none; position:relative; flex:0 0 13px;
   width:13px; height:13px; margin:0; border:1px solid #6a6a76; border-radius:0;
@@ -751,7 +761,7 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   background:#f4f4f4; border:1px solid #8f8a82;
 }
   html[data-page="stats"][data-theme="kde3"] .props-checks .group-title{ margin:0 0 3px; }
-  html[data-page="stats"][data-theme="kde3"] .xp-check{ min-height:22px; font:400 12px Verdana, Tahoma, sans-serif; color:#000000; }
+  html[data-page="stats"][data-theme="kde3"] .xp-check{ min-height:26px; padding:1px 0; font:400 12px Verdana, Tahoma, sans-serif; color:#000000; }
   html[data-page="stats"][data-theme="kde3"] .xp-check input{ accent-color:#21449c; }
   html[data-page="stats"][data-theme="kde3"] .actions{
   display:flex; justify-content:flex-end; gap:6px; flex:0 0 auto;

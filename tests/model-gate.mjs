@@ -54,27 +54,83 @@ const CLES_RACINE = [
   'contact', 'citation', 'todoHumain',
 ];
 
-/* The scalar keys the model may carry outside a fr/en pair: the technical
-   citations meta.schema lists (ids, URLs, ISO dates, booleans, numbers,
-   language codes, source paths) and null, which means the source publishes
-   nothing for that field. A scalar under any other key is a pair that degraded
-   into a string or a number, which is how a broken model stops looking like a
-   model. A new technical key is a deliberate edit of this list, in the same
-   commit as the model. */
-const SCALAIRES = new Set([
-  'agent', 'askMeAbout', 'bloc', 'categorie', 'champ', 'chemin', 'cle',
-  'contexte', 'dateGeneration', 'dernierChangement', 'detail', 'domaine',
-  'email', 'experimental', 'github', 'hauteur', 'humain', 'icone', 'id',
-  'imageEntete', 'langueManquante', 'langueParDefaut', 'largeur',
-  'marketplace', 'sentinelle', 'source', 'src', 'tip', 'total', 'updated',
-  'url', 'verification', 'version',
-]);
+/* Every scalar of the model, by path and by admitted form. This replaces a
+   list of key names, which a review defeated with thirteen silent
+   substitutions: the model puts different things under the same name depending
+   where it sits (imageEntete is an object here and null there, source is a list
+   here and a path there), so a name said nothing about the shape expected.
 
-/* Floor of the number of fr/en pairs. A pair deleted outright leaves nothing
-   for the walker to inspect, so the count is the only witness left: growth
-   stays green, a silent disappearance does not. Update this figure in the same
-   commit as a deliberate removal. */
-const PAIRES_PLANCHER = 468;
+   The rule is now: a scalar is admitted only at a declared path, and only in a
+   declared form. A path is written like everywhere else in this file, `[]` for
+   every element of an array, and it is resolved by the same reading as
+   copieDepuis. The list was taken mechanically from the model, path and
+   observed form, and the bench prints its size so that no prose can claim a
+   figure it does not have. A new technical field is a deliberate line here, in
+   the same commit as the model: the friction is wanted, it is what stops an
+   object from passing where a string was expected. */
+const SCALAIRES = [
+  { chemin: "certifications[].id", formes: ["string"] },
+  { chemin: "certifications[].verification", formes: ["string"] },
+  { chemin: "citation.reference.url", formes: ["string"] },
+  { chemin: "competences.domaines[].id", formes: ["string"] },
+  { chemin: "competences.entrees[].domaine", formes: ["string"] },
+  { chemin: "competences.entrees[].id", formes: ["string"] },
+  { chemin: "competences.entrees[].tags[].cle", formes: ["string"] },
+  { chemin: "competences.entrees[].tags[].tip", formes: ["null"] },
+  { chemin: "contact.appels[].cle", formes: ["string"] },
+  { chemin: "contact.email", formes: ["string"] },
+  { chemin: "contact.liens[].cle", formes: ["string"] },
+  { chemin: "contact.liens[].url", formes: ["string"] },
+  { chemin: "fitCheck[].cle", formes: ["string"] },
+  { chemin: "hero.handshake.agent", formes: ["string"] },
+  { chemin: "hero.handshake.humain", formes: ["string"] },
+  { chemin: "meta.dateGeneration", formes: ["string"] },
+  { chemin: "meta.langueParDefaut", formes: ["string"] },
+  { chemin: "meta.sentinelle", formes: ["string"] },
+  { chemin: "meta.sources[].bloc", formes: ["string"] },
+  { chemin: "meta.sources[].chemin", formes: ["string"] },
+  { chemin: "meta.version", formes: ["string"] },
+  { chemin: "missions[].id", formes: ["string"] },
+  { chemin: "parcours.experiences[].id", formes: ["string"] },
+  { chemin: "parcours.formation[].id", formes: ["string"] },
+  { chemin: "preuves[].id", formes: ["string"] },
+  { chemin: "projetsOpenSource.categories[].id", formes: ["string"] },
+  { chemin: "projetsOpenSource.entrees[].categorie", formes: ["string"] },
+  { chemin: "projetsOpenSource.entrees[].dernierChangement", formes: ["string"] },
+  { chemin: "projetsOpenSource.entrees[].experimental", formes: ["boolean"] },
+  { chemin: "projetsOpenSource.entrees[].icone", formes: ["string"] },
+  { chemin: "projetsOpenSource.entrees[].id", formes: ["string"] },
+  { chemin: "projetsOpenSource.entrees[].imageEntete", formes: ["null"] },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.hauteur", formes: ["number"] },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.largeur", formes: ["number"] },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.source", formes: ["string"] },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.src", formes: ["string"] },
+  { chemin: "projetsOpenSource.entrees[].liens.github", formes: ["string"] },
+  { chemin: "projetsOpenSource.entrees[].liens.marketplace", formes: ["null", "string"] },
+  { chemin: "projetsOpenSource.source", formes: ["string"] },
+  { chemin: "projetsOpenSource.total", formes: ["number"] },
+  { chemin: "projetsOpenSource.updated", formes: ["string"] },
+  { chemin: "projetsPhares[].askMeAbout", formes: ["null"] },
+  { chemin: "projetsPhares[].contexte", formes: ["null"] },
+  { chemin: "projetsPhares[].detail", formes: ["null"] },
+  { chemin: "projetsPhares[].id", formes: ["string"] },
+  { chemin: "todoHumain[].champ", formes: ["string"] },
+  { chemin: "todoHumain[].langueManquante", formes: ["null", "string"] },
+];
+const SCALAIRES_PAR_CHEMIN = new Map(SCALAIRES.map(ligne => [ligne.chemin, ligne]));
+
+/* Floor of the number of pairs, block by block. One global figure told a human
+   that a pair had disappeared somewhere in four hundred and sixty eight; the
+   thirteen blocks of meta.correspondanceBlocs, plus meta which carries pairs of
+   its own (statut, schema, notes, sources), tell which one. Same doctrine as
+   the single floor it replaces: growth stays green, a silent disappearance does
+   not, and the message names the block. A block that grows a pair keeps its
+   floor; a block that loses one fails until the figure is lowered on purpose. */
+const PAIRES_PAR_BLOC = {
+  meta: 19, hero: 10, preuves: 16, missions: 13, competences: 161,
+  projetsPhares: 26, projetsOpenSource: 120, parcours: 26, certifications: 30,
+  fitCheck: 6, disponibilite: 5, contact: 13, citation: 3, todoHumain: 20,
+};
 
 /* The nine characters the content rule forbids, addressed by codepoint so that
    this file cannot be caught by its own sweep. */
@@ -182,9 +238,17 @@ function idsDe(noeud, trouves = new Set()) {
 
    The first version of this walker only looked at objects that already looked
    like a pair, so the absence passed: a pair replaced by a string, a third
-   language, or a pair deleted outright were all invisible. Three rules close
-   that: the keys of a pair are exactly the declared languages, a scalar only
-   lives under a key of SCALAIRES, and the number of pairs has a floor. */
+   language, or a pair deleted outright were all invisible. A second version
+   admitted any scalar whose key name was known, so a wrong shape passed: an
+   object where a string belonged, a number where a boolean belonged. Four
+   rules close that, all of them by path: the keys of a pair are exactly the
+   declared languages, a scalar is admitted only at a path and in a form of
+   SCALAIRES, the count of pairs has a floor inside each block, and a block
+   without a floor is a finding. */
+function compteVide() {
+  return { paires: 0, tableaux: 0, scalaires: 0, blocs: {} };
+}
+
 function visiterPaires(valeur, chemin, constats, compte) {
   if (Array.isArray(valeur)) {
     valeur.forEach((element, i) => visiterPaires(element, chemin + '[' + i + ']', constats, compte));
@@ -196,13 +260,25 @@ function visiterPaires(valeur, chemin, constats, compte) {
     const contenu = valeur[cle];
     if (contenu === null || ['string', 'number', 'boolean'].includes(typeof contenu)) {
       if (LANGUES.includes(cle)) continue;
-      if (!SCALAIRES.has(cle)) {
-        constats.push('valeur scalaire sous une cle inconnue : ' + chemin + '.' + cle + ' = ' + JSON.stringify(contenu) + ". Du contenu de profil demande une paire fr/en ; une citation technique demande son nom dans SCALAIRES");
+      compte.scalaires += 1;
+      const ou = chemin + '.' + cle;
+      /* the table is written from the root of the model, the walk carries the
+         modele prefix: drop it, then fold the indices away so that a path
+         declared with [] matches every element of the array. */
+      const declare = SCALAIRES_PAR_CHEMIN.get(ou.replace(/^modele\./, '').replace(/\[\d+\]/g, '[]'));
+      const forme = contenu === null ? 'null' : typeof contenu;
+      if (!declare) {
+        constats.push('chemin scalaire non declare : ' + ou + ' = ' + JSON.stringify(contenu) + ". Du contenu de profil demande une paire fr/en ; une citation technique demande son chemin et sa forme dans SCALAIRES");
+      } else if (!declare.formes.includes(forme)) {
+        constats.push('forme inattendue a ' + ou + ' : ' + forme + ' observe, ' + declare.formes.join(' ou ') + ' attendu par SCALAIRES');
       }
     }
   }
   if (LANGUES.some(langue => cles.includes(langue))) {
     compte.paires += 1;
+    const segment = chemin.split('.')[1] || '';
+    const bloc = segment.split('[')[0];
+    compte.blocs[bloc] = (compte.blocs[bloc] || 0) + 1;
     const manquantes = LANGUES.filter(langue => !cles.includes(langue));
     const enTrop = cles.filter(cle => !LANGUES.includes(cle));
     if (manquantes.length || enTrop.length) {
@@ -287,7 +363,7 @@ function executerControles() {
       { fr: 'deux langues', en: 'two languages' },
     ];
     const constatsTemoin = [];
-    const compteTemoin = { paires: 0, tableaux: 0 };
+    const compteTemoin = compteVide();
     temoin.forEach((entree, i) => visiterPaires(entree, 'temoin[' + i + ']', constatsTemoin, compteTemoin));
     if (constatsTemoin.length !== 3) {
       constats.push('temoin des paires mort : 3 defauts attendus sur la piece de test, ' + constatsTemoin.length + ' vus. Le parcours ne prouve rien tant qu il ne les voit pas');
@@ -299,18 +375,27 @@ function executerControles() {
     if (!Array.isArray(declarees) || declarees.length !== LANGUES.length || LANGUES.some((langue, i) => declarees[i] !== langue)) {
       constats.push('meta.langues = ' + JSON.stringify(declarees) + ' au lieu de ' + JSON.stringify(LANGUES) + ' : le modele et le gate ne parlent plus des memes langues');
     }
-    const compte = { paires: 0, tableaux: 0 };
+    const compte = compteVide();
     const constatsModele = [];
     visiterPaires(modele, 'modele', constatsModele, compte);
     for (const constat of constatsModele) constats.push(constat);
-    /* The floor: the walker cannot miss a pair that is not there, so the count
-       has to. It also catches a walker that stops visiting after a schema
-       change, which would otherwise report a clean sweep over nothing. */
-    if (compte.paires < PAIRES_PLANCHER) {
-      constats.push('plancher de paires : ' + compte.paires + ' paires visitees, plancher a ' + PAIRES_PLANCHER + '. Une paire a disparu du modele : la remettre, ou abaisser PAIRES_PLANCHER dans tests/model-gate.mjs si la suppression est voulue');
+    /* The floors, block by block: the walker cannot miss a pair that is not
+       there, so the count has to, and naming the block saves the human the git
+       diff over four hundred pairs. A block the model carries without a floor
+       is a hole too, so the reading goes both ways. */
+    for (const [bloc, plancher] of Object.entries(PAIRES_PAR_BLOC)) {
+      const vu = compte.blocs[bloc] || 0;
+      if (vu < plancher) {
+        constats.push('plancher du bloc ' + bloc + ' : ' + vu + ' paires visitees, plancher a ' + plancher + '. Une paire a disparu de ce bloc : la remettre, ou baisser son plancher dans PAIRES_PAR_BLOC si la suppression est voulue');
+      }
+    }
+    for (const [bloc, vu] of Object.entries(compte.blocs)) {
+      if (!(bloc in PAIRES_PAR_BLOC)) {
+        constats.push('bloc ' + bloc + ' porte ' + vu + ' paires et aucun plancher dans PAIRES_PAR_BLOC : ajouter le plancher de ce bloc');
+      }
     }
     if (constats.length) return '';
-    return compte.paires + ' paires (dont ' + compte.tableaux + ' paires de tableaux), deux langues non vides partout';
+    return compte.paires + ' paires (dont ' + compte.tableaux + ' paires de tableaux) sur ' + Object.keys(compte.blocs).length + ' blocs, ' + compte.scalaires + ' scalaires admis par leur chemin, deux langues non vides partout';
   });
 
   /* 3. Zero occurrence of the nine forbidden characters in the whole file,
@@ -759,7 +844,7 @@ const MUTANTS = [
     appliquer: m => { m.hero.titre = 'Architecte cloud senior'; },
     constat: m => 'hero.titre = ' + JSON.stringify(m.hero.titre),
     controle: 'paires_fr_en',
-    marqueur: 'valeur scalaire sous une cle inconnue : modele.hero.titre',
+    marqueur: 'chemin scalaire non declare : modele.hero.titre',
   },
   {
     nom: 'langue en trop dans une paire',
@@ -780,7 +865,7 @@ const MUTANTS = [
     appliquer: m => { delete m.hero.titre; },
     constat: m => 'hero porte une cle titre : ' + ('titre' in m.hero),
     controle: 'paires_fr_en',
-    marqueur: 'plancher de paires',
+    marqueur: 'plancher du bloc hero',
   },
   {
     nom: 'etiquette remplacee par null, la lecture nomme le champ',
@@ -788,6 +873,53 @@ const MUTANTS = [
     constat: m => 'competences.entrees[0].tags[0] = ' + JSON.stringify(m.competences.entrees[0].tags[0]),
     controle: 'compteurs_annonces',
     marqueur: 'tags[0] : null au lieu d une etiquette',
+  },
+  /* One mutant per family of wrong shape, because the previous version of this
+     check admitted a scalar on its key name alone: an object where a string
+     belonged, a number where a boolean belonged, a pair where a scalar
+     belonged. Each one must be named by its path, not merely counted by a
+     floor. */
+  {
+    nom: 'objet vers chaine (imageEntete)',
+    appliquer: m => { m.projetsOpenSource.entrees[3].imageEntete = 'img/projects/bc250-gateway.svg'; },
+    constat: m => 'imageEntete de l entree 3 = ' + JSON.stringify(m.projetsOpenSource.entrees[3].imageEntete).slice(0, 60),
+    controle: 'paires_fr_en',
+    marqueur: 'forme inattendue a modele.projetsOpenSource.entrees[3].imageEntete',
+  },
+  {
+    nom: 'tableau vers chaine (source)',
+    appliquer: m => { m.hero.langues[0].source = 'index.md#About me'; },
+    constat: m => 'hero.langues[0].source = ' + JSON.stringify(m.hero.langues[0].source),
+    controle: 'paires_fr_en',
+    marqueur: 'chemin scalaire non declare : modele.hero.langues[0].source',
+  },
+  {
+    nom: 'nombre vers chaine (hauteur)',
+    appliquer: m => { m.projetsOpenSource.entrees[3].imageEntete.hauteur = 'onze'; },
+    constat: m => 'imageEntete.hauteur = ' + JSON.stringify(m.projetsOpenSource.entrees[3].imageEntete.hauteur),
+    controle: 'paires_fr_en',
+    marqueur: 'imageEntete.hauteur : string observe, number attendu',
+  },
+  {
+    nom: 'paire vers chaine (tip), le chemin est nomme et pas le plancher',
+    appliquer: m => { m.competences.entrees[0].tags[0].tip = 'IAM dans les landing zones'; },
+    constat: m => 'tags[0].tip = ' + JSON.stringify(m.competences.entrees[0].tags[0].tip),
+    controle: 'paires_fr_en',
+    marqueur: 'tags[0].tip : string observe, null attendu',
+  },
+  {
+    nom: 'paire vers chaine (sources[0].version), le chemin est nomme',
+    appliquer: m => { m.meta.sources[0].version = '2026-12-12'; },
+    constat: m => 'meta.sources[0].version = ' + JSON.stringify(m.meta.sources[0].version),
+    controle: 'paires_fr_en',
+    marqueur: 'chemin scalaire non declare : modele.meta.sources[0].version',
+  },
+  {
+    nom: 'nombre sur une paire connue (hero.titre = 42)',
+    appliquer: m => { m.hero.titre = 42; },
+    constat: m => 'hero.titre = ' + JSON.stringify(m.hero.titre),
+    controle: 'paires_fr_en',
+    marqueur: 'chemin scalaire non declare : modele.hero.titre = 42',
   },
   {
     nom: 'inventaire, une experience en moins',
@@ -820,6 +952,7 @@ const ARGUMENTS = [
   { nom: 'argument inconnu refuse', args: ['--inexistant'], code: 2, marqueur: 'argument inconnu --inexistant' },
   { nom: 'deux chemins refuses', args: ['data/content-model.json', 'data/content-model.json'], code: 2, marqueur: 'un seul chemin a la fois' },
   { nom: 'dossier en argument, rapport au lieu d une trace', args: ['.'], code: 1, marqueur: 'lecture_du_modele' },
+  { nom: 'mutants avec un chemin refuses', args: ['--mutants', 'data/content-model.json'], code: 2, marqueur: 'ne prend pas de chemin' },
 ];
 
 function blocKo(sortie, controle) {
@@ -848,11 +981,19 @@ function lancerMutants() {
   try {
     MUTANTS.forEach((mutant, i) => {
       const copie = structuredClone(base);
-      mutant.appliquer(copie);
-      const avant = mutant.constat(base);
-      const apres = mutant.constat(copie);
       const constats = [];
-      if (avant === apres) {
+      /* A mutant whose mutation cannot even be applied is a survivor, not a
+         crash: the bench exists to report, and a stack trace would hide the
+         nineteen other answers. The repository already lost a mutation bench
+         to an exception that was swallowed; this one reports it. */
+      try {
+        mutant.appliquer(copie);
+      } catch (erreur) {
+        constats.push('mutation impossible : ' + erreur.message);
+      }
+      const avant = mutant.constat(base);
+      const apres = constats.length ? avant : mutant.constat(copie);
+      if (!constats.length && avant === apres) {
         constats.push("mutation sans effet : la valeur avant et apres est identique (" + avant + ")");
       }
       const fichier = path.join(dossier, 'mutant-' + (i + 1) + '.json');
@@ -883,6 +1024,9 @@ function lancerMutants() {
   }
 
   console.log('Banc de mutants : ' + path.resolve(RACINE, MODELE) + ', ' + MUTANTS.length + ' mutants');
+  /* The two figures a reader would trust are printed from the tables
+     themselves, never from a comment that could drift from them. */
+  console.log('Tables : SCALAIRES ' + SCALAIRES.length + ' chemins, PAIRES_PAR_BLOC ' + Object.keys(PAIRES_PAR_BLOC).length + ' blocs, MUTANTS ' + MUTANTS.length);
   console.log('='.repeat(78));
   const argumentsRatees = lancerArguments().filter(cas => !cas.ok);
   const argumentsBilan = ARGUMENTS.length - argumentsRatees.length;

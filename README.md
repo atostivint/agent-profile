@@ -35,7 +35,7 @@ harness of `tests.html`. It runs locally, in one command, with no network, no
 browser and no build step:
 
     node tests/model-gate.mjs            # exit 0 when the model holds, 1 when it lies
-    node tests/model-gate.mjs --mutants  # proves that every control can fail
+    node tests/model-gate.mjs --mutants  # proves that every rule can fail
 
 The gate reads the model and never writes it. It checks, in order: the JSON and
 its root keys; the fr/en pairs, exactly the two declared languages and both non
@@ -43,11 +43,18 @@ empty; the nine forbidden characters; the source paths of `meta.sources` with
 the usage of each; the counts the model announces about itself, plus the
 inventory of the four blocks that announce none; the block to source map; the
 ids cited by `todoHumain`; and the `copieDepuis` holes against that table.
-`--mutants` builds a broken copy of the model for each control in a temporary
-directory, reads every one back from disk, and demands a red gate with a message
-naming the fault, so the gate itself cannot rot into a decoration. Exit codes:
-0 the model holds, 1 it does not, 2 the command line is wrong. When a CI exists,
-it runs those two commands and nothing else is needed.
+
+Two tables in the gate are deliberate edits, not conventions to work around:
+`SCALAIRES` lists every technical scalar of the model by path and by admitted
+form, and `PAIRES_PAR_BLOC` gives the floor of pairs per block. A new technical
+field, a new block or a removed pair fails the gate until one line of the test
+changes, and that is the point: the alternative is a gate that admits any shape,
+and a model nobody has a reason to believe. `--mutants` builds a broken copy of
+the model for each rule in a temporary directory, reads every one back from
+disk, and demands a red gate with a message naming the fault, so the gate itself
+cannot rot into a decoration. Exit codes: 0 the model holds, 1 it does not, 2
+the command line is wrong. When a CI exists, it runs those two commands and
+nothing else is needed.
 
 ## Verify by hand
 

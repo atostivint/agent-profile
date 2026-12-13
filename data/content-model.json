@@ -10,7 +10,7 @@
       {
         "bloc": "index.md",
         "chemin": "index.md",
-        "version": {"fr": "2026-12-12, commit 89a4ec8", "en": "2026-12-12, commit 89a4ec8"},
+        "version": {"fr": "non figée, dérivée du dépôt (voir meta.notes[9])", "en": "not pinned, derived from the repository (see meta.notes[9])"},
         "usage": {
           "fr": "source de vérité du profil : faits, chiffres, missions, compétences, certifications, parcours, contact, règles pour agents. Anglais seulement.",
           "en": "source of truth for the profile: facts, figures, missions, skills, certifications, career, contact, rules for agents. English only."
@@ -28,7 +28,7 @@
       {
         "bloc": "index.html",
         "chemin": "index.html",
-        "version": {"fr": "2026-12-12, commit 89a4ec8", "en": "2026-12-12, commit 89a4ec8"},
+        "version": {"fr": "non figée, dérivée du dépôt (voir meta.notes[9])", "en": "not pinned, derived from the repository (see meta.notes[9])"},
         "usage": {
           "fr": "page publique bilingue : blocs lang-en et lang-fr, infobulles de catégorie et d'étiquette (data-tip-en, data-tip-fr). Seule source française du récit du profil.",
           "en": "public bilingual page: lang-en and lang-fr blocks, category and tag tooltips (data-tip-en, data-tip-fr). The only French source for the profile narrative."
@@ -99,6 +99,10 @@
       {
         "fr": "Les sources sont en ponctuation ASCII : aucune substitution de tiret, de guillemet ou d'apostrophe n'a été nécessaire pour tenir la règle de ponctuation de ce fichier.",
         "en": "The sources use ASCII punctuation: no dash, quote or apostrophe substitution was needed to meet this file punctuation rule."
+      },
+      {
+        "fr": "meta.sources[].version ne fige ni commit ni date pour index.md et index.html : aucun script du dépôt ne régénère ce modèle, donc une estampille écrite ici serait fausse dès le commit suivant, et celle qui s'y trouvait l'était déjà. Le commit 89a4ec8 qu'elle citait n'était plus le dernier commit de l'une ni de l'autre source : index.md a bougé en 3d91a46 le 2026-12-12 et index.html en b8f6ac3 le 2026-12-13, tous deux après lui. La version se dérive donc du fichier, par exemple avec git log -1 --format='%h %cd' --date=short -- index.md et git log -1 --format='%h %cd' --date=short -- index.html, et meta.sources[].version ne fait que l'annoncer : non figée, dérivée du dépôt, avec un renvoi vers cette note. Les deux sources portent encore leur propre estampille, la ligne last-modified de index.md et le pied de page de index.html, qui citent ce même commit 89a4ec8 : ce modèle ne les recopie plus. La seule estampille que le dépôt tient à jour automatiquement est data/build-info.json, rafraîchie par .orchestrator/update-build-info.sh.",
+        "en": "meta.sources[].version pins neither commit nor date for index.md and index.html: no script in the repository regenerates this model, so a stamp written here would be false from the next commit on, and the one it carried already was. The commit 89a4ec8 it cited was no longer the last commit of either source: index.md moved in 3d91a46 on 2026-12-12 and index.html in b8f6ac3 on 2026-12-13, both after it. The version is therefore derived from the file, for example with git log -1 --format='%h %cd' --date=short -- index.md and git log -1 --format='%h %cd' --date=short -- index.html, and meta.sources[].version only announces it: not pinned, derived from the repository, with a pointer to this note. Both sources still carry their own stamp, the last-modified line of index.md and the footer of index.html, which cite that same 89a4ec8 commit: this model no longer copies them. The only stamp the repository keeps up to date automatically is data/build-info.json, refreshed by .orchestrator/update-build-info.sh."
       }
     ]
   },

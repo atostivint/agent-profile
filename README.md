@@ -44,12 +44,15 @@ the usage of each; the counts the model announces about itself, plus the
 inventory of the four blocks that announce none; the block to source map; the
 ids cited by `todoHumain`; and the `copieDepuis` holes against that table.
 
-Two tables in the gate are deliberate edits, not conventions to work around:
-`SCALAIRES` lists every technical scalar of the model by path and by admitted
-form, and `PAIRES_PAR_BLOC` gives the floor of pairs per block. A new technical
-field, a new block or a removed pair fails the gate until one line of the test
-changes, and that is the point: the alternative is a gate that admits any shape,
-and a model nobody has a reason to believe. `--mutants` builds a broken copy of
+Two tables in the gate are deliberate edits, not conventions to work around.
+`SCALAIRES` lists every technical scalar of the model by path, by admitted form
+and by number of occurrences, and it is read in both directions: a scalar met in
+an unexpected shape fails, and a declared path that stops appearing fails too,
+which is how a deleted field or a pair laid over a scalar path is caught.
+`PAIRES_PAR_BLOC` gives the floor of pairs per block, and is read the same way. A
+new technical field, a new block or a removed pair fails the gate until one line
+of the test changes, and that is the point: the alternative is a gate that admits
+any shape, and a model nobody has a reason to believe. `--mutants` builds a broken copy of
 the model for each rule in a temporary directory, reads every one back from
 disk, and demands a red gate with a message naming the fault, so the gate itself
 cannot rot into a decoration. Exit codes: 0 the model holds, 1 it does not, 2

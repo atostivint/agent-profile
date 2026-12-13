@@ -63,59 +63,66 @@ const CLES_RACINE = [
    The rule is now: a scalar is admitted only at a declared path, and only in a
    declared form. A path is written like everywhere else in this file, `[]` for
    every element of an array, and it is resolved by the same reading as
-   copieDepuis. The list was taken mechanically from the model, path and
-   observed form, and the bench prints its size so that no prose can claim a
-   figure it does not have. A new technical field is a deliberate line here, in
-   the same commit as the model: the friction is wanted, it is what stops an
-   object from passing where a string was expected. */
+   copieDepuis. The list was taken mechanically from the model, path, observed
+   form and number of occurrences, and the bench prints its size so that no
+   prose can claim a figure it does not have.
+
+   The table reads in both directions, and that is what a third review found
+   missing: it used to constrain what it saw and demand nothing, so a scalar
+   could disappear, or turn into a pair, and the walk had nothing to complain
+   about. Each line therefore carries the number of times the path must appear,
+   and a path seen less often, or not at all, is a finding that names it. A new
+   technical field is a deliberate line here, in the same commit as the model:
+   the friction is wanted, it is what stops an object from passing where a
+   string was expected, and a field from vanishing without a word. */
 const SCALAIRES = [
-  { chemin: "certifications[].id", formes: ["string"] },
-  { chemin: "certifications[].verification", formes: ["string"] },
-  { chemin: "citation.reference.url", formes: ["string"] },
-  { chemin: "competences.domaines[].id", formes: ["string"] },
-  { chemin: "competences.entrees[].domaine", formes: ["string"] },
-  { chemin: "competences.entrees[].id", formes: ["string"] },
-  { chemin: "competences.entrees[].tags[].cle", formes: ["string"] },
-  { chemin: "competences.entrees[].tags[].tip", formes: ["null"] },
-  { chemin: "contact.appels[].cle", formes: ["string"] },
-  { chemin: "contact.email", formes: ["string"] },
-  { chemin: "contact.liens[].cle", formes: ["string"] },
-  { chemin: "contact.liens[].url", formes: ["string"] },
-  { chemin: "fitCheck[].cle", formes: ["string"] },
-  { chemin: "hero.handshake.agent", formes: ["string"] },
-  { chemin: "hero.handshake.humain", formes: ["string"] },
-  { chemin: "meta.dateGeneration", formes: ["string"] },
-  { chemin: "meta.langueParDefaut", formes: ["string"] },
-  { chemin: "meta.sentinelle", formes: ["string"] },
-  { chemin: "meta.sources[].bloc", formes: ["string"] },
-  { chemin: "meta.sources[].chemin", formes: ["string"] },
-  { chemin: "meta.version", formes: ["string"] },
-  { chemin: "missions[].id", formes: ["string"] },
-  { chemin: "parcours.experiences[].id", formes: ["string"] },
-  { chemin: "parcours.formation[].id", formes: ["string"] },
-  { chemin: "preuves[].id", formes: ["string"] },
-  { chemin: "projetsOpenSource.categories[].id", formes: ["string"] },
-  { chemin: "projetsOpenSource.entrees[].categorie", formes: ["string"] },
-  { chemin: "projetsOpenSource.entrees[].dernierChangement", formes: ["string"] },
-  { chemin: "projetsOpenSource.entrees[].experimental", formes: ["boolean"] },
-  { chemin: "projetsOpenSource.entrees[].icone", formes: ["string"] },
-  { chemin: "projetsOpenSource.entrees[].id", formes: ["string"] },
-  { chemin: "projetsOpenSource.entrees[].imageEntete", formes: ["null"] },
-  { chemin: "projetsOpenSource.entrees[].imageEntete.hauteur", formes: ["number"] },
-  { chemin: "projetsOpenSource.entrees[].imageEntete.largeur", formes: ["number"] },
-  { chemin: "projetsOpenSource.entrees[].imageEntete.source", formes: ["string"] },
-  { chemin: "projetsOpenSource.entrees[].imageEntete.src", formes: ["string"] },
-  { chemin: "projetsOpenSource.entrees[].liens.github", formes: ["string"] },
-  { chemin: "projetsOpenSource.entrees[].liens.marketplace", formes: ["null", "string"] },
-  { chemin: "projetsOpenSource.source", formes: ["string"] },
-  { chemin: "projetsOpenSource.total", formes: ["number"] },
-  { chemin: "projetsOpenSource.updated", formes: ["string"] },
-  { chemin: "projetsPhares[].askMeAbout", formes: ["null"] },
-  { chemin: "projetsPhares[].contexte", formes: ["null"] },
-  { chemin: "projetsPhares[].detail", formes: ["null"] },
-  { chemin: "projetsPhares[].id", formes: ["string"] },
-  { chemin: "todoHumain[].champ", formes: ["string"] },
-  { chemin: "todoHumain[].langueManquante", formes: ["null", "string"] },
+  { chemin: "certifications[].id", formes: ["string"], occurrences: 6 },
+  { chemin: "certifications[].verification", formes: ["string"], occurrences: 6 },
+  { chemin: "citation.reference.url", formes: ["string"], occurrences: 1 },
+  { chemin: "competences.domaines[].id", formes: ["string"], occurrences: 4 },
+  { chemin: "competences.entrees[].domaine", formes: ["string"], occurrences: 14 },
+  { chemin: "competences.entrees[].id", formes: ["string"], occurrences: 14 },
+  { chemin: "competences.entrees[].tags[].cle", formes: ["string"], occurrences: 100 },
+  { chemin: "competences.entrees[].tags[].tip", formes: ["null"], occurrences: 71 },
+  { chemin: "contact.appels[].cle", formes: ["string"], occurrences: 2 },
+  { chemin: "contact.email", formes: ["string"], occurrences: 1 },
+  { chemin: "contact.liens[].cle", formes: ["string"], occurrences: 5 },
+  { chemin: "contact.liens[].url", formes: ["string"], occurrences: 5 },
+  { chemin: "fitCheck[].cle", formes: ["string"], occurrences: 3 },
+  { chemin: "hero.handshake.agent", formes: ["string"], occurrences: 1 },
+  { chemin: "hero.handshake.humain", formes: ["string"], occurrences: 1 },
+  { chemin: "meta.dateGeneration", formes: ["string"], occurrences: 1 },
+  { chemin: "meta.langueParDefaut", formes: ["string"], occurrences: 1 },
+  { chemin: "meta.sentinelle", formes: ["string"], occurrences: 1 },
+  { chemin: "meta.sources[].bloc", formes: ["string"], occurrences: 4 },
+  { chemin: "meta.sources[].chemin", formes: ["string"], occurrences: 4 },
+  { chemin: "meta.version", formes: ["string"], occurrences: 1 },
+  { chemin: "missions[].id", formes: ["string"], occurrences: 6 },
+  { chemin: "parcours.experiences[].id", formes: ["string"], occurrences: 5 },
+  { chemin: "parcours.formation[].id", formes: ["string"], occurrences: 2 },
+  { chemin: "preuves[].id", formes: ["string"], occurrences: 4 },
+  { chemin: "projetsOpenSource.categories[].id", formes: ["string"], occurrences: 5 },
+  { chemin: "projetsOpenSource.entrees[].categorie", formes: ["string"], occurrences: 18 },
+  { chemin: "projetsOpenSource.entrees[].dernierChangement", formes: ["string"], occurrences: 18 },
+  { chemin: "projetsOpenSource.entrees[].experimental", formes: ["boolean"], occurrences: 18 },
+  { chemin: "projetsOpenSource.entrees[].icone", formes: ["string"], occurrences: 18 },
+  { chemin: "projetsOpenSource.entrees[].id", formes: ["string"], occurrences: 18 },
+  { chemin: "projetsOpenSource.entrees[].imageEntete", formes: ["null"], occurrences: 11 },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.hauteur", formes: ["number"], occurrences: 7 },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.largeur", formes: ["number"], occurrences: 7 },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.source", formes: ["string"], occurrences: 7 },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.src", formes: ["string"], occurrences: 7 },
+  { chemin: "projetsOpenSource.entrees[].liens.github", formes: ["string"], occurrences: 18 },
+  { chemin: "projetsOpenSource.entrees[].liens.marketplace", formes: ["null", "string"], occurrences: 18 },
+  { chemin: "projetsOpenSource.source", formes: ["string"], occurrences: 1 },
+  { chemin: "projetsOpenSource.total", formes: ["number"], occurrences: 1 },
+  { chemin: "projetsOpenSource.updated", formes: ["string"], occurrences: 1 },
+  { chemin: "projetsPhares[].askMeAbout", formes: ["null"], occurrences: 1 },
+  { chemin: "projetsPhares[].contexte", formes: ["null"], occurrences: 1 },
+  { chemin: "projetsPhares[].detail", formes: ["null"], occurrences: 2 },
+  { chemin: "projetsPhares[].id", formes: ["string"], occurrences: 3 },
+  { chemin: "todoHumain[].champ", formes: ["string"], occurrences: 10 },
+  { chemin: "todoHumain[].langueManquante", formes: ["null", "string"], occurrences: 10 },
 ];
 const SCALAIRES_PAR_CHEMIN = new Map(SCALAIRES.map(ligne => [ligne.chemin, ligne]));
 
@@ -246,7 +253,7 @@ function idsDe(noeud, trouves = new Set()) {
    SCALAIRES, the count of pairs has a floor inside each block, and a block
    without a floor is a finding. */
 function compteVide() {
-  return { paires: 0, tableaux: 0, scalaires: 0, blocs: {} };
+  return { paires: 0, tableaux: 0, scalaires: 0, blocs: {}, vus: new Map() };
 }
 
 function visiterPaires(valeur, chemin, constats, compte) {
@@ -265,7 +272,9 @@ function visiterPaires(valeur, chemin, constats, compte) {
       /* the table is written from the root of the model, the walk carries the
          modele prefix: drop it, then fold the indices away so that a path
          declared with [] matches every element of the array. */
-      const declare = SCALAIRES_PAR_CHEMIN.get(ou.replace(/^modele\./, '').replace(/\[\d+\]/g, '[]'));
+      const cible = ou.replace(/^modele\./, '').replace(/\[\d+\]/g, '[]');
+      const declare = SCALAIRES_PAR_CHEMIN.get(cible);
+      compte.vus.set(cible, (compte.vus.get(cible) || 0) + 1);
       const forme = contenu === null ? 'null' : typeof contenu;
       if (!declare) {
         constats.push('chemin scalaire non declare : ' + ou + ' = ' + JSON.stringify(contenu) + ". Du contenu de profil demande une paire fr/en ; une citation technique demande son chemin et sa forme dans SCALAIRES");
@@ -386,12 +395,25 @@ function executerControles() {
     for (const [bloc, plancher] of Object.entries(PAIRES_PAR_BLOC)) {
       const vu = compte.blocs[bloc] || 0;
       if (vu < plancher) {
-        constats.push('plancher du bloc ' + bloc + ' : ' + vu + ' paires visitees, plancher a ' + plancher + '. Une paire a disparu de ce bloc : la remettre, ou baisser son plancher dans PAIRES_PAR_BLOC si la suppression est voulue');
+        constats.push('plancher du bloc ' + bloc + ' : ' + vu + ' paires visitees, plancher a ' + plancher + '. Une paire a disparu de ce bloc : la remettre, ou baisser son plancher dans PAIRES_PAR_BLOC, du nombre exact de paires retirees, dans le meme commit que la suppression');
       }
     }
     for (const [bloc, vu] of Object.entries(compte.blocs)) {
       if (!(bloc in PAIRES_PAR_BLOC)) {
         constats.push('bloc ' + bloc + ' porte ' + vu + ' paires et aucun plancher dans PAIRES_PAR_BLOC : ajouter le plancher de ce bloc');
+      }
+    }
+    /* The other direction of SCALAIRES. Until here the table only judged what
+       it met, so a field that had been deleted, emptied into a [], or replaced
+       by a pair left nothing to judge: the address, the handshake token and the
+       model version could go without a word while every pair stayed valid. A
+       declared path is now owed its occurrences. */
+    for (const ligne of SCALAIRES) {
+      const vu = compte.vus.get(ligne.chemin) || 0;
+      if (!vu) {
+        constats.push('chemin declare muet : ' + ligne.chemin + ' est declare dans SCALAIRES et n apparait nulle part : le champ a disparu, ou il porte une paire la ou un scalaire est declare');
+      } else if (vu < ligne.occurrences) {
+        constats.push('chemin declare incomplet : ' + ligne.chemin + ' vu ' + vu + ' fois, ' + ligne.occurrences + ' attendues');
       }
     }
     if (constats.length) return '';
@@ -920,6 +942,45 @@ const MUTANTS = [
     constat: m => 'hero.titre = ' + JSON.stringify(m.hero.titre),
     controle: 'paires_fr_en',
     marqueur: 'chemin scalaire non declare : modele.hero.titre = 42',
+  },
+  /* The four below are the other direction of SCALAIRES: a field deleted, an
+     object emptied, and a pair laid on a path where a scalar is declared. Each
+     must name the path, and the third one needs the occurrence count, not just
+     the presence. */
+  {
+    nom: 'scalaire supprime (contact.email)',
+    appliquer: m => { delete m.contact.email; },
+    constat: m => 'contact.email present : ' + ('email' in m.contact),
+    controle: 'paires_fr_en',
+    marqueur: 'chemin declare muet : contact.email',
+  },
+  {
+    nom: 'paire posee sur un chemin declare scalaire (meta.sources[0].chemin)',
+    appliquer: m => { m.meta.sources[0].chemin = { fr: 'index.md', en: 'index.md' }; },
+    constat: m => 'meta.sources[0].chemin = ' + JSON.stringify(m.meta.sources[0].chemin),
+    controle: 'paires_fr_en',
+    marqueur: 'chemin declare incomplet : meta.sources[].chemin vu 3 fois, 4 attendues',
+  },
+  {
+    nom: 'paire posee sur meta.version',
+    appliquer: m => { m.meta.version = { fr: '1.1.0', en: '1.1.0' }; },
+    constat: m => 'meta.version = ' + JSON.stringify(m.meta.version),
+    controle: 'paires_fr_en',
+    marqueur: 'chemin declare muet : meta.version',
+  },
+  {
+    nom: 'un seul liens retire sur dix-huit entrees (occurrences)',
+    appliquer: m => { delete m.projetsOpenSource.entrees[0].liens; },
+    constat: m => 'entree 0 porte des liens : ' + ('liens' in m.projetsOpenSource.entrees[0]),
+    controle: 'paires_fr_en',
+    marqueur: 'chemin declare incomplet : projetsOpenSource.entrees[].liens.github vu 17 fois, 18 attendues',
+  },
+  {
+    nom: 'objet vide en tableau (hero.handshake)',
+    appliquer: m => { m.hero.handshake = []; },
+    constat: m => 'hero.handshake = ' + JSON.stringify(m.hero.handshake),
+    controle: 'paires_fr_en',
+    marqueur: 'chemin declare muet : hero.handshake.agent',
   },
   {
     nom: 'inventaire, une experience en moins',

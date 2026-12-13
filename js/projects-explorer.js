@@ -110,6 +110,22 @@
   backBtn.appendChild(backIco);
   label(backBtn, 'All projects', 'Tous les projets', { aria: true });
   if (detailHead) detailHead.insertBefore(backBtn, detailHead.firstChild);
+  /* AT-PROJ-2 (2026-12-13): the repository of the selected project in the head
+     strip of the preview pane, beside its name, as the vedette of the detail.
+     The URL and the owner/name path are the ones data/projects.json publishes
+     in the github key of the project: nothing is composed here, and a project
+     the file gives no repository for shows no chip at all rather than a link
+     that goes nowhere. It is built once and rewritten on every selection, the
+     way the status line names the repository of the selected item. */
+  const repoLink = node('a', 'proj-repo');
+  repoLink.hidden = true;
+  const repoIco = node('span', 'proj-repo-ico');
+  repoIco.setAttribute('aria-hidden', 'true');
+  repoLink.appendChild(repoIco);
+  const repoLbl = node('span', 'proj-repo-lbl');
+  repoLink.appendChild(repoLbl);
+  label(repoLink, 'Open the repository on GitHub', 'Ouvrir le dépôt sur GitHub', { aria: true });
+  if (detailHead) detailHead.appendChild(repoLink);
   /* The optional rich fields of data/projects.json. Each of them is a value the
      file either carries or does not: a list of capabilities (features), why the
      project exists (why), the models a gateway serves (models) and the tools it
@@ -257,6 +273,24 @@
        project, the way an XP status bar names the selected item. */
     const repo = card.querySelector('.proj-f dd a');
     if (detailStatus) detailStatus.textContent = repo ? repo.textContent.trim() : name;
+    /* AT-PROJ-2: the head chip names the same repository, read from the GitHub
+       button of the card, which is the href data/projects.json carries. A card
+       without one hides the chip and drops its href. */
+    const ghAnchor = card.querySelector('.proj-actions a[href*="github.com"]') || repo;
+    const ghHref = ghAnchor ? ghAnchor.getAttribute('href') : '';
+    if (repoLink) {
+      if (ghHref) {
+        repoLink.setAttribute('href', ghHref);
+        repoLink.setAttribute('rel', 'noopener');
+        repoLbl.textContent = repoName(ghHref);
+        repoLink.hidden = false;
+      } else {
+        repoLink.removeAttribute('href');
+        repoLink.removeAttribute('rel');
+        repoLbl.textContent = '';
+        repoLink.hidden = true;
+      }
+    }
     const ico = item.querySelector('img');
     if (detailIco && ico) detailIco.setAttribute('src', ico.getAttribute('src'));
     if (detailBody) detailBody.scrollTop = 0;

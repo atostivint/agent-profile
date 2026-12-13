@@ -295,6 +295,44 @@ window.__PROJECTS_CHECKS = async () => {
          project: the cards are built at runtime, so their text is the text the
          file carries, not a copy written here. */
       const whoami = file.filter(p => p.id === 'hermes-whoami')[0] || {};
+      /* AT-PROJ-2: the repository of the selected project is the vedette of the
+         detail. It sits in the head strip of the pane, beside the name, as the
+         GitHub mark and the owner/name the github key of data/projects.json
+         carries, in a link that points at that same repository. The chip is
+         written on every selection, so it can never name the project that was
+         selected before. */
+      const chip = q('#proj-detail .proj-head .proj-repo');
+      const chipIco = icoInfo(chip && chip.querySelector('.proj-repo-ico'));
+      const chipServed = await icoServed(chipIco.path);
+      const chipLabel = flat((chip && chip.querySelector('.proj-repo-lbl') || {}).textContent);
+      const chipOk = !!chip && visible(chip) && chip.tagName === 'A' &&
+                     chip.getAttribute('href') === whoami.github &&
+                     chipLabel === whoami.github.replace(/^https?:\/\/github\.com\//, '') &&
+                     chipIco.path.endsWith('/img/icons/brand/github-mark.png') && chipServed === 200 &&
+                     chipIco.w > 0 && chipIco.h > 0 &&
+                     Math.round(chip.getBoundingClientRect().width) >= 24 &&
+                     qa('#proj-detail .proj-head .proj-repo').length === 1;
+      /* AT-PROJ-2: the other branch of that chip, a project the file gives no
+         repository for. All eighteen projects of data/projects.json carry a
+         github key today, so the branch is held by mutating the card it belongs
+         to: the two anchors that carry the URL lose their href, the card is
+         selected again, and the chip has to go rather than keep the repository
+         of the project selected before it. The attributes are put back and the
+         card selected again afterwards, so the rest of this suite reads the
+         pane the file describes. */
+      const chipAnchors = [...card.querySelectorAll('.proj-actions a[href*="github.com"], .proj-f dd a')];
+      const chipHrefs = chipAnchors.map(a => a.getAttribute('href'));
+      chipAnchors.forEach(a => a.removeAttribute('href'));
+      click('#proj-win [data-proj="hermes-whoami"]');
+      await sleep(150);
+      const chipAbsent = !!chip && chip.hidden && !chip.hasAttribute('href') &&
+                         !(chip.textContent || '').trim() &&
+                         w().getComputedStyle(chip).display === 'none';
+      chipAnchors.forEach((a, i) => { if (chipHrefs[i] != null) a.setAttribute('href', chipHrefs[i]); });
+      click('#proj-win [data-proj="hermes-whoami"]');
+      await sleep(150);
+      const chipRestored = !!chip && !chip.hidden && chip.getAttribute('href') === whoami.github;
+      const chipGoneOk = chipAbsent && chipRestored;
       const fieldValue = (el, rowLabel) => {
         const row = el ? [...el.querySelectorAll('.proj-f')].filter(item => {
           const dt = item.querySelector('dt');
@@ -348,6 +386,53 @@ window.__PROJECTS_CHECKS = async () => {
       click('#desk-projets');
       await waitFor(() => visible(q('#proj-win')), 800);
       const reopened = visible(q('#proj-win')) && qa('#proj-detail .proj-card:not([hidden])').length === 1;
+      /* AT-PROJ-2: the band between the two behaviours. js/projects-explorer.js
+         switches to the phone layout on '(max-width: 599px)' and
+         css/projects-explorer.css stacks the panes on that same value, so the
+         two must never disagree: above 599 the list and its preview pane are
+         side by side, at 599 and under the body is a column with one screen at
+         a time. The sheet used to stack at 620 while the script still believed
+         it was on the desktop, which left a band of forty pixels where the
+         frame and the script disagreed.
+         The frame of this harness is two pixels wider than the viewport it
+         gives its document (its border), so a width asked for in frame pixels
+         is not the width the media query sees: the two borders are added here,
+         and the three samples below are the viewports 620, 600 and 599, which
+         straddle the breakpoint one pixel apart. An assertion that only read a
+         viewport of 597 could not tell a sheet left at 600 from one at 599. */
+      const frameBorders = () => Math.max(0, frame.offsetWidth - frame.clientWidth);
+      const bandAt = async width => {
+        const borders = frameBorders();
+        frame.style.width = (width + borders) + 'px';
+        frame.style.height = '700px';
+        await sleep(240);
+        const n = q('#proj-win .proj-nav');
+        const p = q('#proj-detail');
+        if (!n || !p) return { vw: 0, agree: false, side: false };
+        const nb = n.getBoundingClientRect();
+        const pb = p.getBoundingClientRect();
+        const cs = w().getComputedStyle(q('#proj-win .proj-body'));
+        const vw = w().innerWidth;
+        const mob = w().matchMedia('(max-width: 599px)').matches;
+        const row = cs.flexDirection === 'row';
+        /* side by side: the pane starts where the list ends */
+        const side = row && visible(n) && visible(p) &&
+                     Math.abs(pb.left - nb.right) <= 1 && Math.abs(pb.top - nb.top) <= 1 &&
+                     Math.round(pb.width) > 200;
+        /* one screen at a time: the list fills the window, the pane is away */
+        const single = !row && mob && visible(n) && hidden(p);
+        const agree = vw >= 600 ? (side && !mob) : (single && mob);
+        return { vw, mob, side, single, agree };
+      };
+      const band620 = await bandAt(620);
+      const band600 = await bandAt(600);
+      const band599 = await bandAt(599);
+      const bandOk = band620.vw === 620 && band600.vw === 600 && band599.vw === 599 &&
+                     band620.agree && band600.agree && band599.agree &&
+                     band600.side && band599.single;
+      frame.style.width = '1000px';
+      frame.style.height = '700px';
+      await sleep(240);
       /* AT-PROJ-MOBILE-RICH-1: under 600px the folder is one screen at a time,
          not two panes side by side. The list fills the window; a tap opens the
          detail of that project, which carries the back button of its head; the
@@ -370,6 +455,16 @@ window.__PROJECTS_CHECKS = async () => {
                      Math.round(winBox.width) >= rootEl.clientWidth - 1 &&
                      rootEl.scrollWidth === rootEl.clientWidth &&
                      winEl.scrollWidth <= winEl.clientWidth + 1;
+      /* AT-PROJ-2: the group band of the phone list is sticky over the rows it
+         scrolls past, so its mask has to be opaque. A palette tint carries an
+         alpha of .06 to .08: painted as the background colour of the band, it
+         let the rows read through the heading, which a capture taken at the top
+         of the list cannot show. The band is therefore measured as it is drawn,
+         and its background colour must carry no alpha channel at all. */
+      const stickyCat = q('#proj-win .proj-cat');
+      const stickyCs = stickyCat ? w().getComputedStyle(stickyCat) : null;
+      const stickyOk = !!stickyCs && stickyCs.position === 'sticky' &&
+                       /^rgb\(\s*\d+,\s*\d+,\s*\d+\s*\)$/.test(stickyCs.backgroundColor);
       const rows = qa('#proj-win .proj-item');
       const rowsOk = rows.length === fileCount &&
                      rows.every(el => Math.round(boxOf(el).height) >= 24) &&
@@ -400,7 +495,7 @@ window.__PROJECTS_CHECKS = async () => {
       await waitFor(() => visible(q('#proj-detail')), 800);
       w().document.dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
       const escapeDetail = await waitFor(() => visible(navEl) && hidden(q('#proj-detail')) && visible(winEl), 800);
-      const mobileOk = listOk && rowsOk && detailOk && backToList && escapeDetail;
+      const mobileOk = listOk && rowsOk && detailOk && backToList && escapeDetail && stickyOk;
       frame.style.width = '1000px';
       frame.style.height = '700px';
       await sleep(200);
@@ -519,8 +614,8 @@ window.__PROJECTS_CHECKS = async () => {
                  firstOk && heroOk && cardsOk && singleSource && langOk &&
                  imgsOk === fileCount && gridOk && frameOk && barOk && barIcoOk && barIcoSingle && closeOk &&
                  winStatusOk && panelOk && swapped && selOk && titleOk &&
-                 statusOk && btnsOk && btnIconsOk && fieldsOk && swapped2 && noMk && licNotSpecified &&
-                 winClosed && paneClosed && reopened && mobileOk && closed && pStatusOk && propsClosed &&
+                 statusOk && chipOk && chipGoneOk && btnsOk && btnIconsOk && fieldsOk && swapped2 && noMk && licNotSpecified &&
+                 winClosed && paneClosed && reopened && bandOk && mobileOk && closed && pStatusOk && propsClosed &&
                  catalogueOk && richOk;
       return { ok, detail: 'dedup=' + dedupEn + '/' + dedupFr + '/' + noHeroDetails +
                           ', mark=' + markOk + ' (' + markPath + '/' + markServed + ')' +
@@ -531,12 +626,14 @@ window.__PROJECTS_CHECKS = async () => {
                           ', cards=' + cardsOk + ' (' + cardsMatch + '/' + fileCount + ')' +
                           ', source=' + singleSource + ', lang=' + langOk + ' (' + frCats + ' / ' + frCount + ')' +
                           ', xp=' + frameOk + '/' + barOk + '/' + barIcoOk + '/' + barIcoSingle + '/' + closeOk + '/' + winStatusOk + '/' + panelOk +
+                          ', chip=' + chipOk + '/' + chipGoneOk + ' (' + chipLabel + '/' + chipIco.path + '/' + chipServed + ')' +
+                          ', band=' + bandOk + ' (' + band620.vw + '=' + band620.side + ', ' + band600.vw + '=' + band600.side + ', ' + band599.vw + '=' + band599.single + ')' +
                           ', pick=' + swapped + '/' + selOk + '/' + titleOk + '/' + statusOk + '/' + btnsOk +
                           ', pbtn=' + btnIconsOk + ' (' + ghIco.w + 'x' + ghIco.h + '/' + ghIcoServed +
                           ' ' + mkIco.w + 'x' + mkIco.h + '/' + mkIcoServed + ')' +
                           ', fields=' + fieldsOk + ', memedl=' + swapped2 + '/' + noMk + '/' + licNotSpecified +
                           ', close=' + winClosed + '/' + paneClosed + '/' + reopened +
-                          ', mobile=' + mobileOk + ' (' + listOk + '/' + rowsOk + '/' + detailOk +
+                          ', mobile=' + mobileOk + ' (' + listOk + '/sticky=' + stickyOk + '/' + rowsOk + '/' + detailOk +
                           '/' + backToList + '/' + escapeDetail + ' ' + mobDiag + ')' +
                           ', rich=' + richOk + ' (' + richDetail + ')' +
                           ', props=' + pStatusOk + '/' + propsClosed +

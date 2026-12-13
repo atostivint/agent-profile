@@ -1097,6 +1097,12 @@ handshake_agent=machine-signal
   <div class="xp-sep xp-only" role="separator"></div>
   <button type="button" role="menuitem" class="xp-item" data-action="properties"><span class="xp-ico xp-ico-properties" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
   <div class="xp-sep" role="separator"></div>
+  <!-- AT-MOBILE-CRISP-LAUNCHER-1: under 600 px the taskbar leaves, so its
+       systray chat button leaves with it. This row is the same trigger, in the
+       menu a finger already opens with a 500 ms press: js/crisp.js owns the
+       click through data-crisp-open, the row adds no fact and asks for nothing
+       at load, and css/context-menu.css keeps it on that width only. -->
+  <button type="button" role="menuitem" class="xp-item touch-only" id="xp-crisp" data-crisp-open><span data-en="Live chat (Crisp)" data-fr="Discuter en direct (Crisp)">Live chat (Crisp)</span></button>
   <!-- AT-ABOUT-2: the Help cascade, the third submenu of this menu and the
        only way into the About box. XP-ICONS-1 gave the cascade xp-help.png
        here and xp-about.png on the About row, so neither row carries the empty

@@ -455,16 +455,80 @@ window.__PROJECTS_CHECKS = async () => {
                      Math.round(winBox.width) >= rootEl.clientWidth - 1 &&
                      rootEl.scrollWidth === rootEl.clientWidth &&
                      winEl.scrollWidth <= winEl.clientWidth + 1;
-      /* AT-PROJ-2: the group band of the phone list is sticky over the rows it
-         scrolls past, so its mask has to be opaque. A palette tint carries an
-         alpha of .06 to .08: painted as the background colour of the band, it
-         let the rows read through the heading, which a capture taken at the top
-         of the list cannot show. The band is therefore measured as it is drawn,
-         and its background colour must carry no alpha channel at all. */
-      const stickyCat = q('#proj-win .proj-cat');
-      const stickyCs = stickyCat ? w().getComputedStyle(stickyCat) : null;
-      const stickyOk = !!stickyCs && stickyCs.position === 'sticky' &&
-                       /^rgb\(\s*\d+,\s*\d+,\s*\d+\s*\)$/.test(stickyCs.backgroundColor);
+      /* AT-PROJ-2: the group bands of the phone list are sticky over the rows
+         they scroll past, so their mask has to be opaque. A palette tint
+         carries an alpha of .06 to .08: painted as the background colour of a
+         band, it let the rows read through the heading, which a capture taken
+         at the top of the list cannot show. Each band is therefore measured as
+         it is drawn, and its background colour must carry no alpha channel at
+         all.
+         AT-PROJ-2-FOLLOWUP-1: every band is measured, not the first one alone.
+         The five bands share one rule today, so a check that reads the first
+         band passes whatever the four others do: a rule that styled the first
+         band only, or that dropped the sticky position, the opaque mask or the
+         layer of the others, used to go unnoticed. Each band of the window has
+         to be sticky, opaque, out of the auto z-index, and painted above the
+         rows it covers. The stacking is measured rather than assumed: the pane
+         is scrolled until the band sits over its own rows, and the element
+         under the point the two boxes share has to belong to the band. The
+         scrollport is shortened for the run so the last band can reach the top
+         of the pane as well, and both its height and the scroll offset are
+         given back before the rows are measured below. */
+      const stickyBands = qa('#proj-win .proj-cat');
+      const listRows = qa('#proj-win .proj-item');
+      const portH = navEl.style.maxHeight;
+      const portTop = navEl.scrollTop;
+      const paneBox = boxOf(navEl);
+      let bandNeed = 0;
+      stickyBands.forEach(band => {
+        const r = boxOf(band);
+        bandNeed = Math.max(bandNeed, r.top - paneBox.top + portTop + Math.round(r.height * 0.6));
+      });
+      /* just short enough for the last band to be stuck over its own rows, and
+         never under 64px, so a band and a row still fit in the pane. */
+      const portWanted = Math.max(64, Math.min(140, Math.round(navEl.scrollHeight - bandNeed - 4)));
+      navEl.style.maxHeight = portWanted + 'px';
+      await sleep(200);
+      const bandFails = [];
+      for (let i = 0; i < stickyBands.length; i++) {
+        const band = stickyBands[i];
+        const name = flat((band.querySelector('.proj-cat-lbl') || {}).textContent || '') ||
+                     ('band ' + (i + 1));
+        const cs = w().getComputedStyle(band);
+        const sticky = cs.position === 'sticky';
+        const opaque = /^rgb\(\s*\d+,\s*\d+,\s*\d+\s*\)$/.test(cs.backgroundColor);
+        const layered = cs.zIndex !== 'auto';
+        /* scroll the band over its own rows: the point the band and a row both
+           cover has to answer with the band, or the rows paint over it. */
+        const natural = boxOf(band);
+        navEl.scrollTop = Math.round(natural.top - boxOf(navEl).top + navEl.scrollTop +
+                                    natural.height * 0.6);
+        await sleep(140);
+        const bb = boxOf(band);
+        const over = listRows.map(el => boxOf(el))
+          .filter(r => r.height > 0 && r.bottom > bb.top + 1 && r.top < bb.bottom - 1);
+        let above = false;
+        if (over.length) {
+          const r0 = over[0];
+          const x = (Math.max(bb.left, r0.left) + Math.min(bb.right, r0.right)) / 2;
+          const y = (Math.max(bb.top, r0.top) + Math.min(bb.bottom, r0.bottom)) / 2;
+          const hit = d().elementFromPoint(x, y);
+          above = !!hit && (hit === band || band.contains(hit));
+        }
+        if (!(sticky && opaque && layered && above)) {
+          bandFails.push(name + ' [sticky=' + sticky + ' opaque=' + opaque +
+                          ' z=' + cs.zIndex + ' above=' + above + ']');
+        }
+      }
+      navEl.style.maxHeight = portH;
+      navEl.scrollTop = portTop;
+      await sleep(180);
+      const stickyOk = stickyBands.length > 0 && bandFails.length === 0;
+      const stickyDiag = stickyOk
+        ? stickyBands.length + ' bands measured'
+        : stickyBands.length > 0
+          ? bandFails.length + '/' + stickyBands.length + ' failed: ' + bandFails.join(', ')
+          : 'no band in the list';
       const rows = qa('#proj-win .proj-item');
       const rowsOk = rows.length === fileCount &&
                      rows.every(el => Math.round(boxOf(el).height) >= 24) &&
@@ -633,7 +697,8 @@ window.__PROJECTS_CHECKS = async () => {
                           ' ' + mkIco.w + 'x' + mkIco.h + '/' + mkIcoServed + ')' +
                           ', fields=' + fieldsOk + ', memedl=' + swapped2 + '/' + noMk + '/' + licNotSpecified +
                           ', close=' + winClosed + '/' + paneClosed + '/' + reopened +
-                          ', mobile=' + mobileOk + ' (' + listOk + '/sticky=' + stickyOk + '/' + rowsOk + '/' + detailOk +
+                          ', mobile=' + mobileOk + ' (' + listOk + '/sticky=' + stickyOk +
+                          (stickyOk ? '' : ' [' + stickyDiag + ']') + '/' + rowsOk + '/' + detailOk +
                           '/' + backToList + '/' + escapeDetail + ' ' + mobDiag + ')' +
                           ', rich=' + richOk + ' (' + richDetail + ')' +
                           ', props=' + pStatusOk + '/' + propsClosed +

@@ -271,6 +271,54 @@
     html[data-theme] .win .body .retro-page .retro-view ul.skills-list { margin-top: 8px; }
   }
 
+/* ---- AT-MOBILE-TABSTRIP-AFFORDANCE-1: the two sideways strips of a phone
+   say that they continue ------------------------------------------------
+   Measured at 390px, French: the tab row of the retro sheet is a 368px box
+   holding 485px of tabs in XP and in xmas, 536px in KDE3 on its 366px box,
+   and the IE6 toolbar is a 368px box holding 750px of controls (681px in
+   English). Both boxes are `overflow-x: auto` under 600px, the tab row
+   through the block above, the toolbar through the xp rule above and through
+   css/theme-xp-dark.css and css/theme-xmas.css for the two other schemes, so
+   the fourth tab and the three last toolbar controls sat off screen with no
+   sign that they did: the strip cut them on a hard edge, which reads as a bug
+   and not as a scroll.
+
+   The signal is the last 28px of each strip fading out. The fade is written
+   as a mask on the scroll box itself, which is what makes it a property of
+   the frame and not of the content:
+   - a mask paints and never lays out, so the strips keep their exact scroll
+     and client widths and the document keeps its zero horizontal overflow;
+   - it is anchored to the border box of the strip, so it does not travel with
+     the tabs when the strip is scrolled;
+   - it only drops alpha, so every pixel under it stays legible for the first
+     half of the ramp, and the band it clears is the 16px gutter the tab row
+     already keeps at its own edge plus the last few pixels of the cut tab;
+   - it guesses no colour, so one declaration dissolves the scheme under it in
+     all four themes (xp, xp-dark, kde3 and modern/xmas) instead of needing a
+     gradient per palette. The rule carries the two spellings side by side, as
+     css/projects-explorer.css does for the brand marks.
+
+   Nothing here reads the scroll position: CSS cannot ask whether a strip is
+   still scrollable. In French the tab row overflows in all four themes and
+   the toolbar in the three schemes that mount one (kde3 keeps the Konqueror
+   toolbar, which fits its box), and the toolbar overflows in English too, so
+   the reading holds wherever the reader sees a cut control; in English the
+   four tabs of the tab row happen to fill the box exactly (368 of 368), and
+   there the ramp covers only the gutter the strip keeps at its edge. Where a
+   reader has scrolled a strip to its end the fade still sits over its last
+   pixels, which is the cost of doing this without a script, and the reason
+   the band stops at 28px instead of reaching further in. js/v2-tabs.js keeps
+   the selected tab in view as before; this block only adds the edge. */
+  @media (max-width: 600px) {
+    html[data-theme] .win .body .retro-page .retro-nav,
+    html[data-theme] .win > .xp-toolbar {
+      -webkit-mask-image: linear-gradient(to right, #000000 calc(100% - 28px), rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to right, #000000 calc(100% - 28px), rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+    }
+  }
+
 /* ---- AT-PROJ-MOBILE-RICH-1: a phone layout of its own for the Projets window
    Under 600px the folder stops being two panes side by side. The window fills
    the viewport and shows one screen at a time: the list of projects as a column

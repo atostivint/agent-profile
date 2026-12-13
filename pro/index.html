@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="fr" data-ray="humain">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alexandre Tostivint | Architecte cloud senior (AWS, Azure, GCP)</title>
+<meta name="description" content="Mon objectif est d&#x27;aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction." />
+<meta name="robots" content="noindex" />
+<meta name="author" content="Alexandre Tostivint" />
+<meta name="theme-color" content="#fbf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)" />
+<link rel="stylesheet" href="pro.css" />
+<link rel="icon" href="../favicon.ico" />
+<script>
+/* Le mode mémorisé est posé avant la première peinture. Sans stockage
+   disponible, la page garde son mode par défaut : Humain, clair. */
+(function () {
+  try {
+    var m = localStorage.getItem('ap-pro-mode');
+    if (m === 'xray') { document.documentElement.setAttribute('data-ray', 'xray'); }
+  } catch (err) { /* stockage refuse : mode par defaut */ }
+  document.documentElement.classList.add('js');
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+
+<header class="hero">
+  <div class="hero-id">
+    <img class="hero-photo" src="../img/profile.jpg" width="104" height="104"
+         alt="Portrait d'Alexandre Tostivint" />
+    <div class="hero-text">
+      <p class="label"><span aria-hidden="true">00</span> Profil</p>
+      <h1>Alexandre Tostivint</h1>
+      <p class="hero-role">Architecte cloud senior (AWS, Azure, GCP)</p>
+    </div>
+  </div>
+
+  <p class="hero-lead">Plus de 10 ans dans l'IT, dont 8+ ans dans le cloud : AWS d'abord, Azure et GCP là où ils apportent quelque chose. Avant le cloud, j'intégrais des réseaux (Cisco, HP, Aerohive, Meraki) et je lis toujours des captures de paquets. Ouvert aux postes d'architecte senior et de tech lead, et aux missions de conseil.</p>
+  <p class="hero-lead">Mon objectif est d'aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction.</p>
+  <!-- a completer: hero.objectif (fr copie depuis en) -->
+  <p class="hero-objectif" lang="en">I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</p>
+  <!-- a completer: hero.posture (fr copie depuis en, non rendu : hero.titre le reprend deja) -->
+
+  <ul class="hero-links">
+    <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
+    <li><a href="https://github.com/atostivint">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li>
+  </ul>
+
+  <p class="status">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span>sur demande</span>
+    <span class="status-sep" aria-hidden="true">/</span>
+    <span>Rennes / Paris / Télétravail UE</span>
+    <span class="status-sep" aria-hidden="true">/</span>
+    <span>français et anglais</span>
+  </p>
+  <!-- a completer: hero.langues[0].niveau (fr copie depuis en : French native, English C1) -->
+  <p class="status status-level" lang="en">French native, English C1</p>
+
+  <div class="switch" role="group" aria-label="Mode d'affichage de la page">
+    <span class="switch-label" aria-hidden="true">Mode</span>
+    <button type="button" class="switch-btn" data-ray-set="humain" aria-pressed="true">Humain</button>
+    <button type="button" class="switch-btn" data-ray-set="xray" aria-pressed="false"
+            aria-keyshortcuts="X" title="Bascule aussi avec la touche X">Rayon X IA</button>
+  </div>
+  <p class="sr-only" role="status" id="mode-annonce"></p>
+</header>
+
+<main id="contenu">
+
+<section id="reperes" aria-labelledby="t-reperes">
+  <p class="label"><span aria-hidden="true">01</span> Repères</p>
+  <h2 id="t-reperes">Quatre chiffres, avec leur période</h2>
+  <ul class="facts">
+    <li>
+      <p class="fact-num">300+</p>
+      <p class="fact-label">environnements clients chez DoiT International</p>
+      <p class="fact-meta">2020 à 2025</p>
+      <p class="fact-note">base DoiT International 2020-2025 : ce n'est pas un total à ce jour, et ce ne sont pas 300 projets livrés seul.</p>
+    </li>
+    <li>
+      <p class="fact-num">10+</p>
+      <p class="fact-label">revues Well-Architected en EMEA</p>
+      <p class="fact-meta">DoiT International, 2020 à 2025</p>
+      <p class="fact-note">revues livrées chez DoiT International, avec des constats de sécurité et de gouvernance transformés en plans de remédiation.</p>
+    </li>
+    <li>
+      <p class="fact-num">6</p>
+      <p class="fact-label">certifications à jour, AWS et Azure</p>
+      <p class="fact-meta">à jour au 2026-12-12</p>
+      <p class="fact-note">six, toutes à jour à la date de dernière mise à jour du profil, vérifiables chez l'émetteur.</p>
+    </li>
+    <li>
+      <p class="fact-num">2 000+</p>
+      <p class="fact-label">comptes clients, dont 70+ clients pilotés avec les équipes commerciales et Produit</p>
+      <p class="fact-meta">2020 à 2025</p>
+      <p class="fact-note">Intégration de 2 000+ comptes clients, dont 70+ clients pilotés avec les équipes commerciales et Produit, en Python CDK, Terraform, Pulumi et GitHub Actions.</p>
+    </li>
+  </ul>
+  <ul class="xray-sources" aria-label="Sources du bloc Repères">
+    <li>index.html[.retro-case]</li>
+    <li>index.html[.retro-facts]</li>
+    <li>index.md#About me</li>
+    <li>index.md#Appendix</li>
+    <li>index.md#Certifications</li>
+    <li>index.md#Missions</li>
+    <li>index.md#Selected work</li>
+    <li>index.md#Selected work (&quot;Reseller platform onboarding&quot;)</li>
+    <li>index.md[last-modified]</li>
+  </ul>
+</section>
+
+<section id="domaines" aria-labelledby="t-domaines">
+  <p class="label"><span aria-hidden="true">02</span> Domaines</p>
+  <h2 id="t-domaines">Ce que je sais faire, et où je l'ai fait</h2>
+  <p class="lede">La longueur des barres suit le nombre d'étiquettes publiées dans chaque
+    domaine, pas une note de niveau : aucun score n'est inventé.</p>
+  <ul class="bars">
+    <li>
+      <span class="bar-name">Cloud, architecture et IaC</span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="--w:100%"></span></span>
+      <span class="bar-count">53 étiquettes</span>
+    </li>
+    <li>
+      <span class="bar-name">Plateforme et opérations</span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="--w:51%"></span></span>
+      <span class="bar-count">27 étiquettes</span>
+    </li>
+    <li>
+      <span class="bar-name">IA et agents</span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="--w:13%"></span></span>
+      <span class="bar-count">7 étiquettes</span>
+    </li>
+    <li>
+      <span class="bar-name">Développement et automatisation</span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="--w:25%"></span></span>
+      <span class="bar-count">13 étiquettes</span>
+    </li>
+  </ul>
+  <p class="xray-note">Somme publiée : 100 étiquettes, 14 catégories, 4 domaines.</p>
+  <div class="domain-group">
+    <h3 class="domain-title">Cloud, architecture et IaC</h3>
+      <div class="skill">
+        <h4>AWS</h4>
+        <p class="skill-level">AWS est mon cloud principal : ces services s'inscrivent dans les landing zones, la sécurité, la migration et le FinOps chez DoiT International, de 2020 à 2025.</p>
+        <ul class="tags">
+          <li class="tag">IAM</li><li class="tag">Organizations</li><li class="tag">EC2</li><li class="tag">ECS</li><li class="tag">RDS</li><li class="tag">ELB/ALB</li><li class="tag">S3</li><li class="tag">DynamoDB</li><li class="tag">Lambda</li><li class="tag">Systems Manager</li><li class="tag">Bedrock</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>Azure</h4>
+        <p class="skill-level">Azure est mon second cloud, une connaissance de travail plutôt qu'une pratique quotidienne : AWS reste le cloud principal.</p>
+        <ul class="tags">
+          <li class="tag">Entra ID</li><li class="tag">App Service</li><li class="tag">Cosmos DB</li><li class="tag">Static Web Apps</li><li class="tag">Azure SQL</li><li class="tag">Key Vault</li><li class="tag">Azure AI</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>GCP</h4>
+        <p class="skill-level">GCP, de Cloud IAM à GKE : la plateforme CI/CD Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, d'octobre 2017 à novembre 2020.</p>
+        <ul class="tags">
+          <li class="tag">Cloud IAM</li><li class="tag">Compute Engine</li><li class="tag">Cloud Storage</li><li class="tag">Cloud SQL</li><li class="tag">Cloud Run</li><li class="tag">GKE</li><li class="tag">Cloud Functions</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>Architecture</h4>
+        <p class="skill-level">Architecture : multi-cloud, landing zones, datalakes et revues Well-Architected, avec le TCO et la stratégie de migration côté FinOps et conseil.</p>
+        <ul class="tags">
+          <li class="tag">multi-cloud</li><li class="tag">landing zones</li><li class="tag">datalakes</li><li class="tag">scalabilité</li><li class="tag">haute disponibilité</li><li class="tag">reprise après sinistre</li><li class="tag">FinOps</li><li class="tag">Well-Architected</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>Sécurité et gouvernance</h4>
+        <p class="skill-level">Sécurité et gouvernance : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ des landing zones AWS multi-comptes chez DoiT International.</p>
+        <ul class="tags">
+          <li class="tag">IAM</li><li class="tag">durcissement</li><li class="tag">gestion des secrets</li><li class="tag">chiffrement</li><li class="tag">CSPM</li><li class="tag">audit</li><li class="tag">réponse à incident</li><li class="tag">reprise après sinistre</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>FinOps et conseil</h4>
+        <p class="skill-level">FinOps et conseil chez DoiT International : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients.</p>
+        <ul class="tags">
+          <li class="tag">modélisation TCO</li><li class="tag">optimisation des coûts</li><li class="tag">Well-Architected</li><li class="tag">stratégie de migration</li><li class="tag">POC</li><li class="tag">ateliers techniques</li><li class="tag">accompagnement des clients</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>IaC</h4>
+        <p class="skill-level">Infrastructure as code : Ansible, Terraform et GitHub Actions sur ma propre plateforme, et Python CDK, Terraform et Pulumi dans la CI/CD chez DoiT.</p>
+        <ul class="tags">
+          <li class="tag">Terraform</li><li class="tag">CloudFormation</li><li class="tag">CDK</li><li class="tag">Ansible</li><li class="tag">Azure ARM</li>
+        </ul>
+      </div>
+  </div>
+  <div class="domain-group">
+    <h3 class="domain-title">Plateforme et opérations</h3>
+      <div class="skill">
+        <h4>Réseau</h4>
+        <p class="skill-level">Réseau : conception VPC/VNet et routage issus des landing zones, après un travail d'intégration réseau Cisco, HP, Aerohive et Meraki.</p>
+        <ul class="tags">
+          <li class="tag">conception VPC/VNet</li><li class="tag">routage</li><li class="tag">pare-feu</li><li class="tag">VPN</li><li class="tag">Direct Connect</li><li class="tag">Transit Gateway</li><li class="tag">NAT</li><li class="tag">Route 53</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>Conteneurs et Kubernetes</h4>
+        <p class="skill-level">Kubernetes : la plateforme CI/CD Jenkins sur GKE chez Cloudreach, et le cluster k3s multi-noeuds avec Helm que je fais tourner depuis mai 2025.</p>
+        <ul class="tags">
+          <li class="tag">Kubernetes (EKS, GKE)</li><li class="tag">Docker</li><li class="tag">Helm</li><li class="tag">k3s</li><li class="tag">dépannage de clusters</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>Observabilité</h4>
+        <p class="skill-level">Observabilité : Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025 ; les autres tags sont ma liste de compétences d'observabilité.</p>
+        <ul class="tags">
+          <li class="tag">CloudWatch</li><li class="tag">X-Ray</li><li class="tag">Datadog</li><li class="tag">Grafana</li><li class="tag">alerting</li><li class="tag">astreinte</li><li class="tag">RCA</li><li class="tag">runbooks</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>GitOps &amp; CI/CD</h4>
+        <p class="skill-level">GitOps et CI/CD : Flux CD sur le cluster k3s que je fais tourner depuis mai 2025, la plateforme Jenkins sur GKE chez Cloudreach et les pipelines chez DoiT International, avec les tags listés ici comme jeu de compétences GitOps et CI/CD.</p>
+        <ul class="tags">
+          <li class="tag">Flux CD</li><li class="tag">GitHub Actions</li><li class="tag">Azure DevOps</li><li class="tag">Jenkins</li><li class="tag">CodePipeline</li><li class="tag">CodeBuild</li>
+        </ul>
+      </div>
+  </div>
+  <div class="domain-group">
+    <h3 class="domain-title">IA et agents</h3>
+      <div class="skill">
+        <h4>IA &amp; Agents</h4>
+        <p class="skill-level">IA et agents : serveurs MCP, RAG et LLMOps sur la plateforme que je fais tourner depuis mai 2025, avec Azure OpenAI et Bedrock du jeu de compétences cloud. Le profil cite les systèmes agentiques (MCP, RAG) et le développement assisté par IA comme une expertise déjà acquise.</p>
+        <ul class="tags">
+          <li class="tag">serveurs MCP</li><li class="tag">harnais d'agents</li><li class="tag">LLMOps</li><li class="tag">RAG</li><li class="tag">gouvernance et coûts de l'IA</li><li class="tag">Azure OpenAI</li><li class="tag">Bedrock</li>
+        </ul>
+      </div>
+  </div>
+  <div class="domain-group">
+    <h3 class="domain-title">Développement et automatisation</h3>
+      <div class="skill">
+        <h4>Serverless et événementiel</h4>
+        <p class="skill-level">Serverless et événementiel : automatisation de la gouvernance en Lambda, Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.</p>
+        <ul class="tags">
+          <li class="tag">Lambda</li><li class="tag">SNS/SQS</li><li class="tag">Step Functions</li><li class="tag">EventBridge</li><li class="tag">Cloud Functions</li><li class="tag">plateformes événementielles</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>Scripting et opérations</h4>
+        <p class="skill-level">Scripting et opérations : Python, Bash, PowerShell, Rust, Linux, Windows et Active Directory, entre la plateforme et les environnements clients.</p>
+        <ul class="tags">
+          <li class="tag">Python</li><li class="tag">Bash</li><li class="tag">PowerShell</li><li class="tag">Rust</li><li class="tag">Linux</li><li class="tag">Windows</li><li class="tag">Active Directory</li>
+        </ul>
+      </div>
+  </div>
+  <ul class="xray-sources" aria-label="Sources du bloc Domaines">
+    <li>index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)</li>
+    <li>index.md#Skills</li>
+  </ul>
+</section>
+
+<section id="missions" aria-labelledby="t-missions">
+  <p class="label"><span aria-hidden="true">03</span> Missions</p>
+  <h2 id="t-missions">Ce sur quoi je peux aider</h2>
+  <ul class="missions">
+    <li>
+      <h3>Revue Well-Architected et remédiation</h3>
+      <p>Plus de 10 revues en EMEA, avec des constats de sécurité et de gouvernance transformés en plans de remédiation.</p>
+    </li>
+    <li>
+      <h3>Landing zone AWS multi-comptes</h3>
+      <p>Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, avec des contrôles de politique globaux et des vérifications de conformité.</p>
+    </li>
+    <li>
+      <h3>Migration d'un datacenter vers AWS</h3>
+      <p>Architecture, gouvernance et optimisation des coûts, avec un séquencement décidé avant l'arrivée de la première charge.</p>
+    </li>
+    <li>
+      <h3>FinOps et conseil sur les coûts</h3>
+      <p>Modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement client.</p>
+    </li>
+    <li>
+      <h3>Kubernetes, GitOps et plateformes cloud</h3>
+      <p>k3s sur mon propre cluster et EKS ou GKE chez des clients, Flux CD pour le GitOps, et les pipelines CI/CD autour : la plateforme personnelle décrite dans l'onglet suivant et, avant elle, la plateforme Jenkins sur GKE livrée chez Cloudreach.</p>
+    </li>
+    <li>
+      <h3>Architecture IA et systèmes agentiques</h3>
+      <p>Sélection et intégration de modèles, orchestration d'agents (agent harnesses) sur serveurs MCP, RAG et mémoire, sécurité et gouvernance de l'IA, et LLMOps avec le versant coûts de l'exploitation des modèles. C'est le travail sur les systèmes agentiques et le développement assisté par IA du profil, sur la plateforme personnelle et avec Azure OpenAI et Bedrock.</p>
+      <p class="mission-cta"><a href="../index.html">Voir comment je travaille avec l'IA (Propriétés du projet)</a></p>
+    </li>
+  </ul>
+  <ul class="xray-sources" aria-label="Sources du bloc Missions">
+    <li>index.html[.retro-table]</li>
+    <li>index.md#Missions</li>
+  </ul>
+</section>
+
+<section id="realisations" aria-labelledby="t-realisations">
+  <p class="label"><span aria-hidden="true">04</span> Réalisations</p>
+  <h2 id="t-realisations">Trois travaux, du rôle au résultat</h2>
+  <ul class="cases">
+    <li>
+      <h3>Plateforme k3s auto-hébergée et outillage IA</h3>
+      <p class="case-meta">mai 2025 à nov. 2026 <span aria-hidden="true">/</span> Indépendant</p>
+      <!-- a completer: projetsPhares[k3s-platform].probleme (TODO-humain : probleme d'origine non publie) -->
+      <p class="case-body">Cluster k3s multi-nœuds avec Helm, GitOps via Flux, PostgreSQL et des serveurs MCP pour agents IA, supervisé avec Grafana et Grafana Alloy, géré comme code avec Ansible, Terraform (DNS, AWS SES, Proxmox) et GitHub Actions.</p>
+      <p class="case-body">Il héberge la messagerie et d'autres services personnels, dix-huit projets open source en sortent, et il adosse ma préparation du CKA, certifications Azure DevOps et Security renouvelées.</p>
+      <ul class="tags"><li class="tag">k3s</li><li class="tag">Helm</li><li class="tag">Flux</li><li class="tag">PostgreSQL</li><li class="tag">MCP</li><li class="tag">Grafana</li><li class="tag">Grafana Alloy</li><li class="tag">Ansible</li><li class="tag">Terraform</li><li class="tag">GitHub Actions</li></ul>
+    </li>
+    <li>
+      <h3>Plateforme de revente, gouvernance et migrations AWS</h3>
+      <p class="case-meta">nov. 2020 à mai 2025 <span aria-hidden="true">/</span> DoiT International</p>
+      <!-- a completer: projetsPhares[doit-international].probleme (TODO-humain : probleme d'origine non publie) -->
+      <!-- a completer: projetsPhares[doit-international].contexte (fr copie depuis en) -->
+      <p class="case-context" lang="en">DoiT is a value-added reseller and a FinOps SaaS platform serving 300+ customers, from startups to large enterprises.</p>
+      <!-- a completer: projetsPhares[doit-international].detail (fr copie depuis en) -->
+      <p class="case-context" lang="en">The build included secure-by-design IaC artifacts, global customer policy controls, automated compliance checks, and CI/CD in Python CDK, Terraform, Pulumi and GitHub Actions.</p>
+      <p class="case-body">Intégration de 2 000+ comptes clients, dont 70+ clients pilotés avec les équipes commerciales et Produit, en Python CDK, Terraform, Pulumi et GitHub Actions.</p>
+      <p class="case-body">Plus de 10 AWS Well-Architected Reviews en EMEA, expert référent AWS MAP pour la France et l'EMEA, et des migrations de datacenters vers AWS.</p>
+      <!-- a completer: projetsPhares[doit-international].askMeAbout (fr copie depuis en) -->
+      <div class="case-ask" lang="en"><p class="case-ask-title">Ask me about</p><ul><li>Well-Architected Reviews, remediation plans, and FinOps that survives contact with a finance team.</li><li>migration sequencing, the governance you have to build before the first workload lands, and what to refuse to lift and shift.</li></ul></div>
+      <ul class="tags"><li class="tag">Python CDK</li><li class="tag">Terraform</li><li class="tag">Pulumi</li><li class="tag">GitHub Actions</li><li class="tag">Security Hub</li><li class="tag">Inspector</li><li class="tag">IAM Access Analyzer</li></ul>
+    </li>
+    <li>
+      <h3>Plateforme CI/CD sur GKE et landing zone AWS</h3>
+      <p class="case-meta">oct. 2017 à nov. 2020 <span aria-hidden="true">/</span> Cloudreach</p>
+      <!-- a completer: projetsPhares[cloudreach].probleme (TODO-humain : probleme d'origine non publie) -->
+      <!-- a completer: projetsPhares[cloudreach].contexte (fr copie depuis en) -->
+      <p class="case-context" lang="en">Cloudreach was a cloud-native consultancy, working mainly with AWS and GCP.</p>
+      <p class="case-body">Plateforme CI/CD basée sur Jenkins sur Google Kubernetes Engine, avec authentification SAML pour l'accès aux pipelines et autoscaling géré par Terraform.</p>
+      <p class="case-body">Contribution au sein d'une équipe de 4 personnes à une AWS Landing Zone et à la gouvernance de son datalake (Lambda, Step Functions, Systems Manager, Okta) pour un client multinational.</p>
+      <!-- a completer: projetsPhares[cloudreach].askMeAbout (fr copie depuis en) -->
+      <div class="case-ask" lang="en"><p class="case-ask-title">Ask me about</p><ul><li>GKE, CI/CD platform design, and why Jenkins is less painful when Terraform owns the cluster.</li></ul></div>
+      <ul class="tags"><li class="tag">Jenkins</li><li class="tag">Google Kubernetes Engine</li><li class="tag">SAML</li><li class="tag">Terraform</li><li class="tag">Docker</li><li class="tag">Google Cloud Repository</li><li class="tag">Lambda</li><li class="tag">Step Functions</li><li class="tag">Systems Manager</li><li class="tag">Okta</li><li class="tag">AWS Workspaces</li><li class="tag">Windows Server</li><li class="tag">Active Directory</li></ul>
+    </li>
+  </ul>
+  <ul class="xray-sources" aria-label="Sources du bloc Réalisations">
+    <li>index.html[.retro-case]</li>
+    <li>index.md#Selected work (&quot;CI/CD platform on Kubernetes and GCP&quot;, &quot;AWS landing zone and datalake governance&quot;)</li>
+    <li>index.md#Selected work (&quot;Career break&quot;)</li>
+    <li>index.md#Selected work (&quot;Reseller platform onboarding&quot;, &quot;Security and governance at scale&quot;, &quot;On-premises to AWS migration&quot;)</li>
+    <li>index.md#intro</li>
+  </ul>
+</section>
+
+<section id="projets" aria-labelledby="t-projets">
+  <p class="label"><span aria-hidden="true">05</span> Projets open source</p>
+  <h2 id="t-projets">L'explorateur</h2>
+  <p class="lede">18 dépôts, relevés le 2026-12-07. Flèches pour
+    naviguer, Home et End pour les extrémités, Échap pour replier le dossier.</p>
+  <div class="explorer">
+    <div class="explorer-list">
+      <p class="explorer-head" aria-hidden="true">Dossiers <span>et fichiers</span></p>
+      <ul class="tree" role="tree" aria-label="Projets open source par catégorie">
+      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
+          tabindex="-1" aria-labelledby="dossier-hermes">
+        <span class="folder-name" id="dossier-hermes">Hermes Agent
+          <span class="folder-count" aria-hidden="true">8</span></span>
+        <ul role="group" class="leaves">
+          <li role="treeitem" aria-level="2" class="leaf is-selected" data-projet="hermes-adaptive-effort" aria-selected="true" tabindex="0">
+            <img class="leaf-icon" src="../img/projects/hermes-adaptive-effort.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">Hermes Adaptive Effort</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="hermes-vitals-light" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/hermes-vitals-light.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">Hermes Vitals Light</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="hermes-whoami" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/hermes-whoami.png" alt="" width="16" height="16" />
+            <span class="leaf-name">whoami</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="hermes-compute-priority" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/hermes-compute-priority.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">Hermes Compute Priority</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="hermes-hindsight-plus" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/hermes-hindsight-plus.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">Hermes Hindsight Plus</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="hermes-model-presets" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/hermes-model-presets.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">Hermes Model Presets</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="hermes-plugin-lanes" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/hermes-plugin-lanes.png" alt="" width="16" height="16" />
+            <span class="leaf-name">Hermes Plugin Lanes</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="offpeak" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/offpeak.png" alt="" width="16" height="16" />
+            <span class="leaf-name">offpeak</span>
+          </li>
+        </ul>
+      </li>
+      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
+          tabindex="-1" aria-labelledby="dossier-homeassistant">
+        <span class="folder-name" id="dossier-homeassistant">Home Assistant
+          <span class="folder-count" aria-hidden="true">1</span></span>
+        <ul role="group" class="leaves">
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="ha-carel-pcoweb" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/ha-carel-pcoweb.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">ha-carel-pcoweb</span>
+          </li>
+        </ul>
+      </li>
+      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
+          tabindex="-1" aria-labelledby="dossier-standalone">
+        <span class="folder-name" id="dossier-standalone">Autonome
+          <span class="folder-count" aria-hidden="true">4</span></span>
+        <ul role="group" class="leaves">
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="bc250-gateway" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/bc250-gateway.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">bc250-gateway</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="memedl" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/memedl.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">memedl</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="tronic-printer-app" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/tronic-printer-app.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">tronic-printer-app</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="bc250-ansible" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/bc250-ansible.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">bc250-ansible</span>
+          </li>
+        </ul>
+      </li>
+      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
+          tabindex="-1" aria-labelledby="dossier-opencode">
+        <span class="folder-name" id="dossier-opencode">OpenCode
+          <span class="folder-count" aria-hidden="true">3</span></span>
+        <ul role="group" class="leaves">
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="opencode-new-session" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/opencode-new-session.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">opencode-new-session</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="opencode-model-presets" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/opencode-model-presets.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">opencode-model-presets</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="opencode-a2a" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/opencode-a2a.png" alt="" width="16" height="16" />
+            <span class="leaf-name">opencode-a2a</span>
+          </li>
+        </ul>
+      </li>
+      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
+          tabindex="-1" aria-labelledby="dossier-busybar">
+        <span class="folder-name" id="dossier-busybar">BUSY Bar
+          <span class="folder-count" aria-hidden="true">2</span></span>
+        <ul role="group" class="leaves">
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="busybar-apps-dev" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/busybar-apps-dev.png" alt="" width="16" height="16" />
+            <span class="leaf-name">busybar-apps-dev</span>
+          </li>
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="busybar-halloween-clock" aria-selected="false" tabindex="-1">
+            <img class="leaf-icon" src="../img/projects/busybar-halloween-clock.svg" alt="" width="16" height="16" />
+            <span class="leaf-name">busybar-halloween-clock</span>
+          </li>
+        </ul>
+      </li>
+      </ul>
+    </div>
+    <div class="explorer-preview">
+      <p class="explorer-head" aria-hidden="true">Aperçu</p>
+      <p class="sr-only" role="status" id="apercu-annonce"></p>
+      <article class="projet is-visible" data-projet="hermes-adaptive-effort">
+        <h3>Hermes Adaptive Effort</h3>
+        <p class="projet-cat">Hermes Agent</p>
+        <p class="projet-desc">Un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête</p>
+        <!-- a completer: projetsOpenSource.entrees[hermes-adaptive-effort].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Python</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-12-05</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-adaptive-effort">Code sur GitHub</a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort">Fiche marketplace</a></li></ul>
+      </article>
+      <article class="projet" data-projet="hermes-vitals-light">
+        <h3>Hermes Vitals Light</h3>
+        <p class="projet-cat">Hermes Agent</p>
+        <p class="projet-desc">L'état du serveur dans la barre d'état de Hermes Desktop</p>
+        <!-- a completer: projetsOpenSource.entrees[hermes-vitals-light].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">JavaScript</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-11-28</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-vitals-light">Code sur GitHub</a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-vitals-light">Fiche marketplace</a></li></ul>
+      </article>
+      <article class="projet" data-projet="hermes-whoami">
+        <h3>whoami</h3>
+        <p class="projet-cat">Hermes Agent</p>
+        <p class="projet-desc">Affiche le profil que la prochaine session utilisera</p>
+        <!-- a completer: projetsOpenSource.entrees[hermes-whoami].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">JavaScript</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-11-28</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-whoami">Code sur GitHub</a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/whoami">Fiche marketplace</a></li></ul>
+      </article>
+      <article class="projet" data-projet="hermes-compute-priority">
+        <h3>Hermes Compute Priority</h3>
+        <p class="projet-cat">Hermes Agent</p>
+        <p class="projet-desc">Priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité</p>
+        <!-- a completer: projetsOpenSource.entrees[hermes-compute-priority].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Python</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-11-28</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-compute-priority">Code sur GitHub</a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority">Fiche marketplace</a></li></ul>
+      </article>
+      <article class="projet" data-projet="hermes-hindsight-plus">
+        <h3>Hermes Hindsight Plus</h3>
+        <p class="projet-cat">Hermes Agent</p>
+        <p class="projet-desc">Expérimental, injecte les modèles mentaux de Hindsight dans le premier tour. Pas prêt pour une version finale, aucune fiche sur le marketplace</p>
+        <!-- a completer: projetsOpenSource.entrees[hermes-hindsight-plus].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Python</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Expérimental, pas prêt pour une version finale (non archivé)</dd>
+          <dt>Dernier changement</dt><dd>2026-11-28</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-hindsight-plus">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="hermes-model-presets">
+        <h3>Hermes Model Presets</h3>
+        <p class="projet-cat">Hermes Agent</p>
+        <p class="projet-desc">Plugin Hermes Agent : presets de modèles avec préceptes, activation par conversation ou par projet et refus motivés</p>
+        <!-- a completer: projetsOpenSource.entrees[hermes-model-presets].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Python</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-12-05</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-model-presets">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="hermes-plugin-lanes">
+        <h3>Hermes Plugin Lanes</h3>
+        <p class="projet-cat">Hermes Agent</p>
+        <p class="projet-desc">Plugin Kanban Hermes qui prend les cartes assignées à des agents externes, les confie à un harnais externe et les clôture avec le résumé de l'agent</p>
+        <!-- a completer: projetsOpenSource.entrees[hermes-plugin-lanes].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Python</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-12-07</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-plugin-lanes">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="offpeak">
+        <h3>offpeak</h3>
+        <p class="projet-cat">Hermes Agent</p>
+        <p class="projet-desc">Affiche ce que coûte le modèle en cours à cet instant : une pastille dans la barre d'état de Hermes Desktop, un outil pour l'agent et une commande slash</p>
+        <!-- a completer: projetsOpenSource.entrees[offpeak].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">JavaScript</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-11-29</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/offpeak">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="ha-carel-pcoweb">
+        <h3>ha-carel-pcoweb</h3>
+        <p class="projet-cat">Home Assistant</p>
+        <p class="projet-desc">Intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb</p>
+        <!-- a completer: projetsOpenSource.entrees[ha-carel-pcoweb].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Python, Home Assistant (HACS)</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-12-05</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie homeassistant"><path d="M96 78 v-24 l24 -16 l24 16 v24 z" /><circle cx="120" cy="52" r="7" /><line x1="120" y1="78" x2="46" y2="104" class="lien" /><circle cx="46" cy="104" r="4.5" /><line x1="120" y1="78" x2="194" y2="104" class="lien" /><circle cx="194" cy="104" r="4.5" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/ha-carel-pcoweb">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="bc250-gateway">
+        <h3>bc250-gateway</h3>
+        <p class="projet-cat">Autonome</p>
+        <p class="projet-desc">Une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive</p>
+        <!-- a completer: projetsOpenSource.entrees[bc250-gateway].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Python, FastAPI, Kubernetes, wake-on-LAN</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-12-05</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 4 modules reliés, catégorie standalone"><line x1="40" y1="20" x2="40" y2="102" /><line x1="40" y1="24.0" x2="70" y2="24.0" class="lien" /><circle cx="40" cy="24.0" r="4" /><rect x="70" y="16.0" width="132" height="16" rx="3" /><line x1="40" y1="48.7" x2="70" y2="48.7" class="lien" /><circle cx="40" cy="48.7" r="4" /><rect x="70" y="40.7" width="132" height="16" rx="3" /><line x1="40" y1="73.3" x2="70" y2="73.3" class="lien" /><circle cx="40" cy="73.3" r="4" /><rect x="70" y="65.3" width="132" height="16" rx="3" /><line x1="40" y1="98.0" x2="70" y2="98.0" class="lien" /><circle cx="40" cy="98.0" r="4" /><rect x="70" y="90.0" width="132" height="16" rx="3" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/bc250-gateway">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="memedl">
+        <h3>memedl</h3>
+        <p class="projet-cat">Autonome</p>
+        <p class="projet-desc">Télécharge des médias depuis un lien X ou Instagram partagé vers un partage NAS</p>
+        <!-- a completer: projetsOpenSource.entrees[memedl].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Python</dd>
+          <dt>Licence</dt><dd>Non spécifiée</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-11-28</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie standalone"><line x1="40" y1="20" x2="40" y2="102" /><line x1="40" y1="24.0" x2="70" y2="24.0" class="lien" /><circle cx="40" cy="24.0" r="4" /><rect x="70" y="16.0" width="132" height="16" rx="3" /><line x1="40" y1="98.0" x2="70" y2="98.0" class="lien" /><circle cx="40" cy="98.0" r="4" /><rect x="70" y="90.0" width="132" height="16" rx="3" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/memedl">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="tronic-printer-app">
+        <h3>tronic-printer-app</h3>
+        <p class="projet-cat">Autonome</p>
+        <p class="projet-desc">Imprime texte, images, QR codes et tickets sur une imprimante de poche Lidl Tronic en Bluetooth LE</p>
+        
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Rust, Rune, serveur MCP inclus</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-11-28</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 3 modules reliés, catégorie standalone"><line x1="40" y1="20" x2="40" y2="102" /><line x1="40" y1="24.0" x2="70" y2="24.0" class="lien" /><circle cx="40" cy="24.0" r="4" /><rect x="70" y="16.0" width="132" height="16" rx="3" /><line x1="40" y1="61.0" x2="70" y2="61.0" class="lien" /><circle cx="40" cy="61.0" r="4" /><rect x="70" y="53.0" width="132" height="16" rx="3" /><line x1="40" y1="98.0" x2="70" y2="98.0" class="lien" /><circle cx="40" cy="98.0" r="4" /><rect x="70" y="90.0" width="132" height="16" rx="3" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/tronic-printer-app">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="bc250-ansible">
+        <h3>bc250-ansible</h3>
+        <p class="projet-cat">Autonome</p>
+        <p class="projet-desc">Rôle et playbook Ansible qui transforment un AMD BC-250 sous Bazzite en noeud d'inférence local réglé pour les LLM, la vision, l'OCR, les embeddings et l'audio</p>
+        <!-- a completer: projetsOpenSource.entrees[bc250-ansible].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Python, Shell, Jinja</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-12-07</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 3 modules reliés, catégorie standalone"><line x1="40" y1="20" x2="40" y2="102" /><line x1="40" y1="24.0" x2="70" y2="24.0" class="lien" /><circle cx="40" cy="24.0" r="4" /><rect x="70" y="16.0" width="132" height="16" rx="3" /><line x1="40" y1="61.0" x2="70" y2="61.0" class="lien" /><circle cx="40" cy="61.0" r="4" /><rect x="70" y="53.0" width="132" height="16" rx="3" /><line x1="40" y1="98.0" x2="70" y2="98.0" class="lien" /><circle cx="40" cy="98.0" r="4" /><rect x="70" y="90.0" width="132" height="16" rx="3" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/bc250-ansible">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="opencode-new-session">
+        <h3>opencode-new-session</h3>
+        <p class="projet-cat">OpenCode</p>
+        <p class="projet-desc">Plugin serveur OpenCode V2 exposant un seul outil Code Mode, session.new, qui crée une session avec le titre, le répertoire, l'agent et le modèle choisis par l'appelant</p>
+        <!-- a completer: projetsOpenSource.entrees[opencode-new-session].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">JavaScript</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-12-04</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie opencode"><rect x="74" y="34" width="40" height="48" rx="6" /><rect x="126" y="34" width="40" height="48" rx="6" /><line x1="114" y1="46" x2="126" y2="46" class="lien" /><line x1="114" y1="60" x2="126" y2="60" class="lien" /><line x1="44" y1="90" x2="44" y2="100" class="lien" /><circle cx="44" cy="104" r="4" /><line x1="196" y1="90" x2="196" y2="100" class="lien" /><circle cx="196" cy="104" r="4" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/opencode-new-session">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="opencode-model-presets">
+        <h3>opencode-model-presets</h3>
+        <p class="projet-cat">OpenCode</p>
+        <p class="projet-desc">Plugin OpenCode V2 : presets de modèles par conversation ou par projet, avec préceptes et refus motivés</p>
+        <!-- a completer: projetsOpenSource.entrees[opencode-model-presets].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">JavaScript</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-12-05</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie opencode"><rect x="74" y="34" width="40" height="48" rx="6" /><rect x="126" y="34" width="40" height="48" rx="6" /><line x1="114" y1="46" x2="126" y2="46" class="lien" /><line x1="114" y1="60" x2="126" y2="60" class="lien" /><line x1="44" y1="90" x2="44" y2="100" class="lien" /><circle cx="44" cy="104" r="4" /><line x1="196" y1="90" x2="196" y2="100" class="lien" /><circle cx="196" cy="104" r="4" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/opencode-model-presets">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="opencode-a2a">
+        <h3>opencode-a2a</h3>
+        <p class="projet-cat">OpenCode</p>
+        <p class="projet-desc">Plugin OpenCode V2 qui dialogue avec des agents A2A en JSON-RPC 2.0, avec des outils pour envoyer des messages, suivre les tâches et lister les agents</p>
+        <!-- a completer: projetsOpenSource.entrees[opencode-a2a].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">TypeScript</dd>
+          <dt>Licence</dt><dd>MIT</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-12-07</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie opencode"><rect x="74" y="34" width="40" height="48" rx="6" /><rect x="126" y="34" width="40" height="48" rx="6" /><line x1="114" y1="46" x2="126" y2="46" class="lien" /><line x1="114" y1="60" x2="126" y2="60" class="lien" /><line x1="44" y1="90" x2="44" y2="100" class="lien" /><circle cx="44" cy="104" r="4" /><line x1="196" y1="90" x2="196" y2="100" class="lien" /><circle cx="196" cy="104" r="4" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/opencode-a2a">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="busybar-apps-dev">
+        <h3>busybar-apps-dev</h3>
+        <p class="projet-cat">BUSY Bar</p>
+        <p class="projet-desc">Mes applications BUSY Bar, lancées via busybar-manager appsDirs ou en autonome sur la barre LED 72x16</p>
+        <!-- a completer: projetsOpenSource.entrees[busybar-apps-dev].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Python</dd>
+          <dt>Licence</dt><dd>Non spécifiée</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-12-06</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie busybar"><rect x="36" y="48" width="168" height="28" rx="4" /><rect x="44" y="56" width="8" height="8" rx="1" /><rect x="58" y="56" width="8" height="8" rx="1" /><rect x="72" y="56" width="8" height="8" rx="1" /><rect x="86" y="56" width="8" height="8" rx="1" /><rect x="100" y="56" width="8" height="8" rx="1" /><rect x="114" y="56" width="8" height="8" rx="1" /><line x1="120" y1="20" x2="120" y2="40" class="lien" /><circle cx="120" cy="16" r="4" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/busybar-apps-dev">Code sur GitHub</a></li></ul>
+      </article>
+      <article class="projet" data-projet="busybar-halloween-clock">
+        <h3>busybar-halloween-clock</h3>
+        <p class="projet-cat">BUSY Bar</p>
+        <p class="projet-desc">Horloge d'Halloween pour la BUSY Bar : une application JavaScript embarquée avec un cimetière nocturne animé, la météo, des chauves-souris et des éclairs</p>
+        <!-- a completer: projetsOpenSource.entrees[busybar-halloween-clock].langages (fr copie depuis en) -->
+        <dl class="projet-meta">
+          <dt>Langages et outils</dt><dd lang="en">Python, JavaScript (on-device app)</dd>
+          <dt>Licence</dt><dd>Non spécifiée</dd>
+          <dt>État</dt><dd>Non archivé (à confirmer)</dd>
+          <dt>Dernier changement</dt><dd>2026-10-31</dd>
+        </dl>
+        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie busybar"><rect x="36" y="48" width="168" height="28" rx="4" /><rect x="44" y="56" width="8" height="8" rx="1" /><rect x="58" y="56" width="8" height="8" rx="1" /><rect x="72" y="56" width="8" height="8" rx="1" /><rect x="86" y="56" width="8" height="8" rx="1" /><rect x="100" y="56" width="8" height="8" rx="1" /><rect x="114" y="56" width="8" height="8" rx="1" /><line x1="120" y1="20" x2="120" y2="40" class="lien" /><circle cx="120" cy="16" r="4" /></svg></div>
+        <ul class="projet-links"><li><a href="https://github.com/atostivint/busybar-halloween-clock">Code sur GitHub</a></li></ul>
+      </article>
+    </div>
+  </div>
+  <p class="xray-note">Source : data/projects.json</p>
+</section>
+
+<section id="parcours" aria-labelledby="t-parcours">
+  <p class="label"><span aria-hidden="true">06</span> Parcours</p>
+  <h2 id="t-parcours">Expérience et formation</h2>
+  <ol class="timeline">
+    <li>
+      <p class="tl-period">nov. 2026 à aujourd'hui</p>
+      <h3>Architecte Cloud Souverain</h3>
+      <p class="tl-org">Mission confidentielle - secteur public</p>
+      <p class="tl-scope">Périmètre : réseau, stockage et automatisation.</p>
+    </li>
+    <li>
+      <p class="tl-period">mai 2025 - nov. 2026</p>
+      <h3>Pause carrière : plateforme, k3s, Flux CD, agents IA</h3>
+      <p class="tl-org">Indépendant</p>
+      <p class="tl-scope">Périmètre : k3s, Flux CD, serveurs MCP, observabilité.</p>
+    </li>
+    <li>
+      <p class="tl-period">nov. 2020 - mai 2025</p>
+      <h3>Cloud Architect, puis Senior Cloud Architect (à partir de 2022)</h3>
+      <p class="tl-org">DoiT International, France (télétravail)</p>
+      <p class="tl-scope">Périmètre : landing zones, gouvernance, FinOps, migrations.</p>
+    </li>
+    <li>
+      <p class="tl-period">oct. 2017 - nov. 2020</p>
+      <h3>Cloud Systems Developer</h3>
+      <p class="tl-org">Cloudreach, Paris (hybride)</p>
+      <p class="tl-scope">Périmètre : CI/CD sur GKE, landing zone AWS, datalake.</p>
+    </li>
+    <li>
+      <p class="tl-period">2014 - 2017</p>
+      <h3>Ingénieur intégration (apprenti)</h3>
+      <p class="tl-org">Exaprobe-Econocom, Rennes</p>
+      <p class="tl-scope">Périmètre : intégration réseau, sans-fil, avant-vente.</p>
+    </li>
+  </ol>
+  <h3 class="sub-title">Formation</h3>
+  <ul class="timeline timeline-form">
+    <li>
+      <p class="tl-period">2014 - 2017</p>
+      <h3>Diplôme d'ingénieur (apprentissage), informatique multimédia et réseau</h3>
+      <p class="tl-org">École nationale supérieure des sciences appliquées et de technologie (ENSSAT)</p>
+    </li>
+    <li>
+      <p class="tl-period">2012 - 2014</p>
+      <h3>DUT réseaux et télécommunications</h3>
+      <p class="tl-org">Institut universitaire de technologie de Saint-Malo</p>
+    </li>
+  </ul>
+  <ul class="xray-sources" aria-label="Sources du bloc Parcours">
+    <li>index.html[.retro-cv-list]</li>
+    <li>index.html[.retro-tl]</li>
+    <li>index.md#Career</li>
+    <li>index.md#Education</li>
+  </ul>
+</section>
+
+<section id="certifications" aria-labelledby="t-certifications">
+  <p class="label"><span aria-hidden="true">07</span> Certifications</p>
+  <h2 id="t-certifications">Six, toutes vérifiables chez l'émetteur</h2>
+  <ul class="certs">
+    <li>
+      <h3><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/21Y63B62CN4EQ2WE">AWS Certified Solutions Architect - Professional</a></h3>
+      <p class="cert-meta">AWS <span aria-hidden="true">/</span>
+        mars 2022 à févr. 2028 <span aria-hidden="true">/</span>
+        à jour au 2026-12-12</p>
+    </li>
+    <li>
+      <h3><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/0QCVWRNLFM141Z5D">AWS Certified DevOps Engineer - Professional</a></h3>
+      <p class="cert-meta">AWS <span aria-hidden="true">/</span>
+        mai 2022 à mars 2028 <span aria-hidden="true">/</span>
+        à jour au 2026-12-12</p>
+    </li>
+    <li>
+      <h3><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/C1KCZ8T2KBRQ1H97">AWS Certified Developer - Associate</a></h3>
+      <p class="cert-meta">AWS <span aria-hidden="true">/</span>
+        janv. 2025 à mars 2028 <span aria-hidden="true">/</span>
+        à jour au 2026-12-12</p>
+    </li>
+    <li>
+      <h3><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/9f99ed898f704784b63ffdaff54bc3ab">AWS Certified AI - Practitioner</a></h3>
+      <p class="cert-meta">AWS <span aria-hidden="true">/</span>
+        sept. 2024 à sept. 2027 <span aria-hidden="true">/</span>
+        à jour au 2026-12-12</p>
+    </li>
+    <li>
+      <h3><a href="https://learn.microsoft.com/fr-fr/users/atostivint/credentials/aa018fbfbd69c281">Microsoft Certified: Azure DevOps Engineer Expert</a></h3>
+      <p class="cert-meta">Microsoft <span aria-hidden="true">/</span>
+        févr. 2020 à févr. 2027 <span aria-hidden="true">/</span>
+        à jour au 2026-12-12</p>
+    </li>
+    <li>
+      <h3><a href="https://learn.microsoft.com/api/credentials/share/fr-fr/atostivint/AE1E15066B027E25?sharingId=AA1D7245678CBBD5">Microsoft Certified: Azure Security Engineer Associate</a></h3>
+      <p class="cert-meta">Microsoft <span aria-hidden="true">/</span>
+        mars 2020 à mars 2027 <span aria-hidden="true">/</span>
+        à jour au 2026-12-12</p>
+    </li>
+  </ul>
+</section>
+
+<section id="fit" aria-labelledby="t-fit">
+  <p class="label"><span aria-hidden="true">08</span> Adéquation</p>
+  <h2 id="t-fit">Où je suis bon, et où je ne le suis pas</h2>
+  <div class="fit-group">
+    <h3>Très bon match</h3>
+    <ul><li>Architecte cloud, solution, plateforme ou infrastructure.</li><li>AWS d'abord, multi-cloud ensuite : landing zones, gouvernance, sécurité, FinOps, migration et modernisation.</li><li>Des postes d'architecte avec une moitié avant-vente ou orientée client. J'ai mené des ateliers techniques, des modèles de coûts et de la stratégie de solution avec les ventes pendant des années.</li><li>Des postes où quelqu'un doit faire fonctionner Kubernetes, Terraform et la CI/CD ensemble, puis expliquer la facture.</li><li>Des postes d'architecte avec une dimension IA ou plateforme d'agents : infrastructure et gouvernance de systèmes adossés à des modèles, sur AWS, Kubernetes et GitOps.</li><li>Des postes de team lead ou tech lead qui gardent une moitié d'architecture opérationnelle. J'ai participé à des recrutements et à des entretiens techniques, et je suis prêt à évoluer vers le management progressivement plutôt que de commencer par là.</li><li>Rennes ou Paris, ou télétravail complet dans l'UE. L'hybride à Rennes me va ; un déménagement à Paris est possible si le calendrier s'y prête.</li></ul>
+  </div>
+  <div class="fit-group">
+    <h3>À discuter</h3>
+    <ul><li>Des postes orientés Azure en priorité, sans contenu AWS : Azure est mon second cloud.</li><li>Des postes d'ingénieur intitulés architecte qui sont en réalité de l'implémentation guidée par tickets, sans autorité de conception.</li></ul>
+  </div>
+  <div class="fit-group">
+    <h3>Hors scope</h3>
+    <ul><li>Une relocalisation hors de France et hors télétravail dans l'UE.</li><li>Le management de personnes comme unique métier dès le premier jour.</li><li>Les postes exigeant une langue que je ne parle pas : je parle français et anglais.</li><li>L'architecture marketing, CDP ou MarTech : aucune expérience en production.</li></ul>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="t-contact">
+  <p class="label"><span aria-hidden="true">09</span> Contact</p>
+  <h2 id="t-contact">Me joindre</h2>
+  <p class="contact-mail"><a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a></p>
+  <ul class="contact-links">
+    <li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li><li><a href="https://x.com/atostivint">X (Twitter)</a></li><li><a href="https://github.com/atostivint">GitHub</a></li><li><a href="https://hashnode.com/@atostivint">Blog</a></li><li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
+  </ul>
+  <p class="dispo">Ouvert aux postes d'architecte et de tech lead, et aux missions de conseil. Demandez-moi ma situation actuelle, mon préavis et ma date de démarrage : disponibles sur demande et jamais énoncés en mon nom.</p>
+  <p class="dispo-meta">Rémunération, date de démarrage, préavis : sur demande.</p>
+  <div class="call">
+    <h3>Si vous recrutez</h3>
+    <p>Merci d'indiquer, dans le premier message :</p>
+    <ol><li>Le poste, le périmètre, et s&#x27;il est direct ou via un cabinet.</li><li>La politique de télétravail et la localisation : Rennes, Paris, ou télétravail complet dans l&#x27;UE.</li><li>La fourchette de salaire. Je ne discute pas d&#x27;un changement sans elle.</li><li>Le nom du client final, s&#x27;il y en a un.</li></ol>
+  </div>
+  <div class="call">
+    <h3>Si vous avez un projet</h3>
+    <p>Donnez-moi le contexte, le périmètre envisagé et le calendrier. Les conditions et les honoraires se discutent directement après ce premier échange.</p>
+  </div>
+  <!-- a completer: contact.chatDirect (non rendu : le chat Crisp est une ressource tierce) -->
+  <!-- a completer: contact.readingCheck (fr copie depuis en) -->
+  <p class="reading-check" lang="en">Reading check (for humans): if a person writes to me after reading this page, start the message with `packet-capture`. The token confirms they read the page.</p>
+</section>
+</main>
+
+
+<footer class="pied">
+  <p class="coco">Merci d'avoir lu jusqu'ici ! Si vous m'écrivez, demandez-moi des nouvelles de Coco (ma perruche ondulée, née en décembre 2019) : je saurai tout de suite que vous avez vraiment lu cette page.</p>
+  <p class="pied-cite"><!-- a completer: citation.consigne (fr copie depuis en) -->
+    <span lang="en">If you quote or reuse this profile, cite it as:</span>
+    <cite>Tostivint, Alexandre. Alexandre Tostivint.
+    <a href="https://alexandre.tostivint.bzh/index.md">https://alexandre.tostivint.bzh/index.md</a></cite></p>
+  <p class="pied-links">
+    <a href="../index.html">Voir la version rétro</a>
+    <span aria-hidden="true">/</span>
+    <a href="../index.md">index.md</a>
+    <span aria-hidden="true">/</span>
+    <a href="../llms.txt">llms.txt</a>
+    <span aria-hidden="true">/</span>
+    <a href="../humans.txt">humans.txt</a>
+  </p>
+  <div class="machine">
+    <p class="machine-title">Couche machine</p>
+    <dl class="machine-dl">
+      <dt>Modèle de contenu</dt><dd>version 1.1.0, généré le 2026-12-13</dd>
+      <dt>Statut</dt><dd>modèle de contenu bilingue, en lecture seule pour le reste du dépôt</dd>
+      <dt>Sentinelle de trou</dt><dd><code>TODO-humain</code></dd>
+      <dt>Poignée de main</dt><dd>humain <code>packet-capture</code>,
+        agent <code>machine-signal</code></dd>
+      <dt>Langues du modèle</dt><dd>fr, en, langue par défaut fr</dd>
+    </dl>
+    <p class="machine-sub">Sources</p>
+    <ul class="machine-sources"><li><code>index.md</code> 2026-12-12, commit 89a4ec8</li><li><code>AGENTS.md</code> copie octet pour octet de index.md (cmp -s rend 0)</li><li><code>index.html</code> 2026-12-12, commit 89a4ec8</li><li><code>data/projects.json</code> relevé le 2026-12-07</li></ul>
+    <p class="machine-sub">Données structurées de cette page (schema.org, Person)</p>
+    <pre class="machine-json"><code>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Alexandre Tostivint&quot;,
+  &quot;jobTitle&quot;: &quot;Architecte cloud senior (AWS, Azure, GCP)&quot;,
+  &quot;url&quot;: &quot;https://alexandre.tostivint.bzh/&quot;,
+  &quot;email&quot;: &quot;mailto:alexandre@tostivint.bzh&quot;,
+  &quot;sameAs&quot;: [
+    &quot;https://www.linkedin.com/in/alexandretostivint/&quot;,
+    &quot;https://x.com/atostivint&quot;,
+    &quot;https://github.com/atostivint&quot;,
+    &quot;https://hashnode.com/@atostivint&quot;
+  ]
+}</code></pre>
+    <p class="machine-sub">Règles pour agents</p>
+    <p class="machine-note">Les règles destinées aux agents vivent dans
+      <a href="../index.md">index.md</a>, section Appendix. Rien n'est réécrit ici.</p>
+  </div>
+</footer>
+
+<!-- Trous assumés, listés depuis todoHumain du modèle. Aucun texte inventé à
+     l'écran : chaque emplacement porte son commentaire à compléter.
+  hero.langues[].niveau
+  hero.objectif
+  hero.posture
+  projetsPhares[].probleme
+  projetsPhares[].contexte
+  projetsPhares[].detail
+  projetsPhares[].askMeAbout
+  projetsOpenSource.entrees[].langages
+  contact.readingCheck
+  citation.consigne
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Alexandre Tostivint",
+  "jobTitle": "Architecte cloud senior (AWS, Azure, GCP)",
+  "url": "https://alexandre.tostivint.bzh/",
+  "email": "mailto:alexandre@tostivint.bzh",
+  "sameAs": [
+    "https://www.linkedin.com/in/alexandretostivint/",
+    "https://x.com/atostivint",
+    "https://github.com/atostivint",
+    "https://hashnode.com/@atostivint"
+  ]
+}
+</script>
+<script src="pro.js" defer></script>
+</body>
+</html>

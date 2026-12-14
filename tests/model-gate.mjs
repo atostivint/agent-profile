@@ -91,6 +91,10 @@ const SCALAIRES = [
   { chemin: "fitCheck[].cle", formes: ["string"], occurrences: 3 },
   { chemin: "hero.handshake.agent", formes: ["string"], occurrences: 1 },
   { chemin: "hero.handshake.humain", formes: ["string"], occurrences: 1 },
+  { chemin: "meta.compteurs.experiences", formes: ["number"], occurrences: 1 },
+  { chemin: "meta.compteurs.formations", formes: ["number"], occurrences: 1 },
+  { chemin: "meta.compteurs.liensContact", formes: ["number"], occurrences: 1 },
+  { chemin: "meta.compteurs.preuves", formes: ["number"], occurrences: 1 },
   { chemin: "meta.dateGeneration", formes: ["string"], occurrences: 1 },
   { chemin: "meta.langueParDefaut", formes: ["string"], occurrences: 1 },
   { chemin: "meta.sentinelle", formes: ["string"], occurrences: 1 },
@@ -153,18 +157,22 @@ const PONCTUATION = [
   { point: 0x00bb, nom: 'U+00BB guillemet francais fermant' },
 ];
 
-/* Counts the model announces nowhere. The nine figures the ticket names are
-   checked in two places: those the model states about itself (the total of
-   projetsOpenSource, the certification proof, and the sentences of meta.notes
-   and meta.sources) are compared to the content by `compteurs_annonces`; the
-   four blocks that announce nothing keep their inventory here, so their count
-   cannot drift without somebody reading this line. Growth is fine, silent
-   growth is not: update the figure in the same commit as the content. */
-const INVENTAIRE = [
-  { quoi: 'preuves', attendu: 4, lieu: 'preuves', lire: m => m.preuves.length },
-  { quoi: 'experiences', attendu: 5, lieu: 'parcours.experiences', lire: m => m.parcours.experiences.length },
-  { quoi: 'formations', attendu: 2, lieu: 'parcours.formation', lire: m => m.parcours.formation.length },
-  { quoi: 'liens de contact', attendu: 5, lieu: 'contact.liens', lire: m => m.contact.liens.length },
+/* The four counters this gate cannot deduce, and where the model writes them:
+   meta.compteurs, a machine-readable block of four numbers. They used to sit
+   here, in a table this file carried, so a legitimate addition to the model
+   meant editing a test to change a content figure, which is the definition of a
+   test that lies. The table below therefore holds no figure at all: it says
+   which block a declared counter names, the figure is the model's, and a figure
+   that disagrees with its block fails the control that reads it, naming the
+   counter. The other counts stay where they are because the model states them
+   in prose and in structure: the total of projetsOpenSource, the certification
+   proof, and the sentences of meta.notes and meta.sources are compared to the
+   content by `compteurs_annonces`. */
+const COMPTEURS = [
+  { cle: 'preuves', chemin: 'preuves' },
+  { cle: 'experiences', chemin: 'parcours.experiences' },
+  { cle: 'formations', chemin: 'parcours.formation' },
+  { cle: 'liensContact', chemin: 'contact.liens' },
 ];
 
 /* French and English number words the prose announcements use. A number the
@@ -558,17 +566,47 @@ function executerControles() {
     return annonces.length + ' annonces de prose et 3 compteurs de structure concordent avec le contenu';
   });
 
-  /* 6. The four blocks that announce no figure keep an inventory here, so a
-     silent addition fails like a false announcement instead of passing. */
-  verifier('compteurs_inventaire', constats => {
-    for (const ligne of INVENTAIRE) {
-      const reel = ligne.lire(modele);
-      if (reel !== ligne.attendu) {
-        constats.push(ligne.quoi + " : l'inventaire de tests/model-gate.mjs attend " + ligne.attendu + " entree(s) dans " + ligne.lieu + ", le modele en contient " + reel + ". Le modele n'annonce aucun compte pour ce bloc : si l'ajout est voulu, mettre a jour INVENTAIRE dans ce fichier");
+  /* 6. The four counters the model declares about itself, read where the model
+     writes them: meta.compteurs. The gate no longer holds a second source of
+     truth for these figures, it holds the comparison. Every counter is read in
+     both directions: a figure that disagrees with its block fails and names the
+     counter, a counter the model declares without a block known here fails, and
+     a counter known here without a figure in the model fails too, so neither
+     side can drop a line without a word. */
+  verifier('compteurs_declares', constats => {
+    const declares = modele.meta && modele.meta.compteurs;
+    if (!estObjet(declares)) {
+      constats.push('meta.compteurs absent ou pas un objet : le modele ne declare plus les quatre compteurs que ce gate ne sait pas deduire (preuves, experiences, formations, liensContact). Le bloc et sa forme sont decrits dans meta.schema');
+      return '';
+    }
+    for (const ligne of COMPTEURS) {
+      const annonce = declares[ligne.cle];
+      if (!(ligne.cle in declares)) {
+        constats.push('compteur ' + ligne.cle + ' absent de meta.compteurs : le bloc ' + ligne.chemin + ' n a plus de figure declaree a laquelle se comparer');
+        continue;
+      }
+      if (typeof annonce !== 'number' || !Number.isInteger(annonce) || annonce < 0) {
+        constats.push('compteur meta.compteurs.' + ligne.cle + ' = ' + JSON.stringify(annonce) + ' au lieu d un entier positif : un compteur se declare en nombre, jamais en prose ni en paire fr/en');
+        continue;
+      }
+      const resolu = resoudre(modele, ligne.chemin);
+      const noeud = resolu.echec ? null : resolu.noeuds[0];
+      if (!noeud || !Array.isArray(noeud.valeur)) {
+        constats.push('compteur meta.compteurs.' + ligne.cle + ' incomparable : ' + ligne.chemin + (resolu.echec ? ' ne resout pas, segment "' + resolu.echec + '" introuvable' : ' n est pas une liste'));
+        continue;
+      }
+      const reel = noeud.valeur.length;
+      if (annonce !== reel) {
+        constats.push('compteur meta.compteurs.' + ligne.cle + ' annonce ' + annonce + ', ' + ligne.chemin + ' en contient ' + reel + '. La figure du modele ne dit plus la verite : corriger meta.compteurs, ou corriger le bloc, jamais ce gate');
+      }
+    }
+    for (const cle of Object.keys(declares)) {
+      if (!COMPTEURS.some(ligne => ligne.cle === cle)) {
+        constats.push('compteur ' + cle + ' dans meta.compteurs : aucun bloc de ce nom n est connu du gate, donc aucune figure n est comparee. Ajouter la ligne a COMPTEURS dans ce fichier');
       }
     }
     if (constats.length) return '';
-    return INVENTAIRE.map(ligne => ligne.quoi + ' ' + ligne.attendu).join(', ') + ' (inventaire tenu par le gate)';
+    return COMPTEURS.map(ligne => ligne.cle + ' ' + declares[ligne.cle]).join(', ') + ' declares dans meta.compteurs, chacun concordant avec son bloc';
   });
 
   /* 7. The block to source map resolves: every block has an entry, every entry
@@ -822,12 +860,23 @@ const MUTANTS = [
     controle: 'json_et_cles_racine',
     marqueur: 'cle racine absente : citation',
   },
+  /* One mutant per counter the model declares in meta.compteurs, in the
+     direction the card names: an entry added for the proofs and the
+     experiences, an entry removed for the trainings and the contact links. The
+     expected message is built from the reference model when the bench runs,
+     never typed here: a figure written in this file would be the second source
+     of truth these counters were moved out of, and it would pass on the day
+     somebody edits the model to match it. */
   {
-    nom: 'block qui annonce aucun compte, une entree en moins',
-    appliquer: m => { m.preuves.pop(); },
+    nom: 'compteur des preuves, une preuve de plus dans le modele',
+    appliquer: m => {
+      const copie = structuredClone(m.preuves[0]);
+      copie.id = 'preuve-ajoutee-par-le-mutant';
+      m.preuves.push(copie);
+    },
     constat: m => 'preuves = ' + m.preuves.length,
-    controle: 'compteurs_inventaire',
-    marqueur: "l'inventaire de tests/model-gate.mjs attend 4",
+    controle: 'compteurs_declares',
+    marqueur: m => 'compteur meta.compteurs.preuves annonce ' + m.meta.compteurs.preuves + ', preuves en contient ' + (m.preuves.length + 1),
   },
   {
     nom: 'correspondanceBlocs vers un fichier absent',
@@ -983,25 +1032,29 @@ const MUTANTS = [
     marqueur: 'chemin declare muet : hero.handshake.agent',
   },
   {
-    nom: 'inventaire, une experience en moins',
-    appliquer: m => { m.parcours.experiences.pop(); },
+    nom: 'compteur des experiences, une experience de plus dans le modele',
+    appliquer: m => {
+      const copie = structuredClone(m.parcours.experiences[0]);
+      copie.id = 'experience-ajoutee-par-le-mutant';
+      m.parcours.experiences.push(copie);
+    },
     constat: m => 'parcours.experiences = ' + m.parcours.experiences.length,
-    controle: 'compteurs_inventaire',
-    marqueur: 'attend 5 entree(s) dans parcours.experiences',
+    controle: 'compteurs_declares',
+    marqueur: m => 'compteur meta.compteurs.experiences annonce ' + m.meta.compteurs.experiences + ', parcours.experiences en contient ' + (m.parcours.experiences.length + 1),
   },
   {
-    nom: 'inventaire, une formation en moins',
+    nom: 'compteur des formations, une formation en moins',
     appliquer: m => { m.parcours.formation.pop(); },
     constat: m => 'parcours.formation = ' + m.parcours.formation.length,
-    controle: 'compteurs_inventaire',
-    marqueur: 'attend 2 entree(s) dans parcours.formation',
+    controle: 'compteurs_declares',
+    marqueur: m => 'compteur meta.compteurs.formations annonce ' + m.meta.compteurs.formations + ', parcours.formation en contient ' + (m.parcours.formation.length - 1),
   },
   {
-    nom: 'inventaire, un lien de contact en moins',
+    nom: 'compteur des liens de contact, un lien en moins',
     appliquer: m => { m.contact.liens.pop(); },
     constat: m => 'contact.liens = ' + m.contact.liens.length,
-    controle: 'compteurs_inventaire',
-    marqueur: 'attend 5 entree(s) dans contact.liens',
+    controle: 'compteurs_declares',
+    marqueur: m => 'compteur meta.compteurs.liensContact annonce ' + m.meta.compteurs.liensContact + ', contact.liens en contient ' + (m.contact.liens.length - 1),
   },
 ];
 
@@ -1043,6 +1096,11 @@ function lancerMutants() {
     MUTANTS.forEach((mutant, i) => {
       const copie = structuredClone(base);
       const constats = [];
+      /* A marqueur is a string, or a function of the reference model: the
+         mutants of the four declared counters expect a message that carries the
+         figures of the model, and typing those figures here would put back the
+         second source of truth the counters left the gate to escape. */
+      const marqueur = typeof mutant.marqueur === 'function' ? mutant.marqueur(base) : mutant.marqueur;
       /* A mutant whose mutation cannot even be applied is a survivor, not a
          crash: the bench exists to report, and a stack trace would hide the
          nineteen other answers. The repository already lost a mutation bench
@@ -1075,8 +1133,8 @@ function lancerMutants() {
       }
       if (!bloc) {
         constats.push('le gate ne signale pas le controle ' + mutant.controle + ' en echec');
-      } else if (!bloc.includes(mutant.marqueur)) {
-        constats.push('le gate signale ' + mutant.controle + " mais sans nommer le defaut attendu " + mutant.marqueur);
+      } else if (!bloc.includes(marqueur)) {
+        constats.push('le gate signale ' + mutant.controle + " mais sans nommer le defaut attendu " + marqueur);
       }
       bilan.push({ nom: mutant.nom, preuve, bloc, constats, fichier });
     });

@@ -1,11 +1,310 @@
 /* Module timeline : frise Parcours verticale. Carte #32, et elle seule.
    Slot : #slot-timeline. Charge par pro/index.html en defer, apres pro.js.
-   Coquille : le module ne fait rien tant que le ticket #32 n'a rien ecrit. Il ne
-   lit et ne modifie que son slot, et sort sans bruit si le slot est absent.
-   Les entrees, leurs dates et leurs libelles viennent du <ol class="timeline">
-   de la section : aucun texte n'est invente ici. */
+
+   Les entrees viennent du document : le <ol class="timeline"> des emplois et le
+   <ul class="timeline-form"> des formations de la section #parcours. Le module
+   les lit, dessine la frise dans son slot, puis retire les deux listes de
+   l'affichage en leur posant une classe (voir timeline.css) : sans ce fichier,
+   rien n'est masque et la section reste la version d'origine, complete.
+
+   Aucun texte n'est ecrit ici et aucune donnee n'est inventee : chaque intitule
+   et chaque date est lu dans la liste source, dans les deux langues, et rendu
+   par paires .fr-fr / .fr-en que timeline.css affiche selon data-lang. Les
+   classes .l-fr / .l-en du document ne sont ni lues par la feuille ni stylees
+   par elle : le masquage de langue reste au garde-fou inline.
+
+   Le module ne lit et ne modifie que son slot et la section qui le porte, et
+   sort sans bruit si l'un des deux manque. */
 (function () {
   'use strict';
+
   var slot = document.getElementById('slot-timeline');
-  if (!slot) { return; }
+  var section = document.getElementById('parcours');
+  if (!slot || !section) {
+    return;
+  }
+
+  var SOURCE_OFF = 'fr-source-off';
+  var expListe = section.querySelector('ol.timeline');
+  var formListe = section.querySelector('ul.timeline-form');
+  var sousTitre = section.querySelector('.sub-title');
+
+  /* ------------------------------------------------------- lire le document */
+
+  function net(texte) {
+    return (texte || '').replace(/\s+/g, ' ').trim();
+  }
+
+  /* Un bloc a deux langues, lu dans le DOM : la paire .l-fr / .l-en quand elle
+     existe, le texte entier sinon (un poste qui s'ecrit pareil dans les deux
+     langues n'a pas de paire). Aucune phrase n'est ecrite ici. */
+  function paire(bloc) {
+    if (!bloc) {
+      return { fr: '', en: '' };
+    }
+    var fr = bloc.querySelector('.l-fr');
+    var en = bloc.querySelector('.l-en');
+    var entier = net(bloc.textContent);
+    var texteFr = fr ? net(fr.textContent) : entier;
+    return {
+      fr: texteFr,
+      en: en ? net(en.textContent) : texteFr
+    };
+  }
+
+  function entrees(liste, genre) {
+    if (!liste) {
+      return [];
+    }
+    var sortie = [];
+    Array.prototype.forEach.call(liste.children, function (item) {
+      if (!item.tagName || item.tagName.toLowerCase() !== 'li') {
+        return;
+      }
+      var perimetre = item.querySelector('.tl-scope');
+      sortie.push({
+        genre: genre,
+        date: paire(item.querySelector('.tl-period')),
+        titre: paire(item.querySelector('h3')),
+        organisation: paire(item.querySelector('.tl-org')),
+        perimetre: perimetre ? paire(perimetre) : null
+      });
+    });
+    return sortie;
+  }
+
+  /* L'ordre du document est l'ordre de la frise : les emplois puis les
+     diplomes, du plus recent au plus ancien. Aucun tri n'est rejoue sur les
+     dates, qui sont du texte libre ("nov. 2026 a aujourd'hui") et qu'un tri
+     obligerait a reecrire. */
+  var etapes = entrees(expListe, 'experience').concat(entrees(formListe, 'formation'));
+
+  if (!etapes.length) {
+    return;
+  }
+
+  /* ------------------------------------------------------ dessiner la frise */
+
+  function noeud(nom, classe) {
+    var el = document.createElement(nom);
+    if (classe) {
+      el.className = classe;
+    }
+    return el;
+  }
+
+  /* Une paire de langues : deux spans, chacun avec sa langue, et c'est la
+     feuille qui choisit. Le texte de la langue inactive est en display: none,
+     donc il ne sort ni a l'ecran, ni dans l'arbre d'accessibilite, ni dans la
+     recherche dans la page. */
+  function paireDeSpans(texte) {
+    var enveloppe = noeud('span', 'fr-pair');
+    var fr = noeud('span', 'fr-fr');
+    fr.lang = 'fr';
+    fr.textContent = texte.fr;
+    var en = noeud('span', 'fr-en');
+    en.lang = 'en';
+    en.textContent = texte.en;
+    enveloppe.appendChild(fr);
+    enveloppe.appendChild(en);
+    return enveloppe;
+  }
+
+  function langue() {
+    return document.documentElement.lang === 'en' ? 'en' : 'fr';
+  }
+
+  var racine = noeud('div', 'fr-frise');
+  racine.setAttribute('data-lang', langue());
+
+  var rail = noeud('div', 'fr-track');
+  rail.setAttribute('aria-hidden', 'true');
+  var remplissage = noeud('div', 'fr-fill');
+  rail.appendChild(remplissage);
+
+  var listeFrise = noeud('ol', 'fr-list');
+
+  etapes.forEach(function (etape, index) {
+    var base = 'fr-etape-' + (index + 1);
+    var item = noeud('li', 'fr-step');
+    item.setAttribute('data-kind', etape.genre);
+    item.setAttribute('data-open', 'false');
+
+    var pastille = noeud('span', 'fr-node');
+    pastille.setAttribute('aria-hidden', 'true');
+
+    var date = noeud('p', 'fr-date');
+    date.appendChild(paireDeSpans(etape.date));
+
+    var corps = noeud('div', 'fr-body');
+    var titre = noeud('h3', 'fr-title');
+
+    if (etape.perimetre) {
+      /* Le titre entier est le bouton : un seul arret de tabulation par etape,
+         un nom accessible qui est le titre, et aria-expanded qui dit l'etat. */
+      var bouton = noeud('button', 'fr-toggle');
+      bouton.type = 'button';
+      bouton.id = base + '-bouton';
+      bouton.setAttribute('aria-expanded', 'false');
+      bouton.setAttribute('aria-controls', base + '-detail');
+
+      var libelle = noeud('span', 'fr-label');
+      libelle.appendChild(paireDeSpans(etape.titre));
+
+      var chevron = noeud('span', 'fr-chev');
+      chevron.setAttribute('aria-hidden', 'true');
+
+      bouton.appendChild(libelle);
+      bouton.appendChild(chevron);
+      titre.appendChild(bouton);
+    } else {
+      /* Une etape sans perimetre n'a rien a deplier : son titre est un titre,
+         pas un bouton qui ne ferait rien. */
+      titre.appendChild(paireDeSpans(etape.titre));
+    }
+
+    corps.appendChild(titre);
+
+    if (etape.organisation.fr || etape.organisation.en) {
+      var organisation = noeud('p', 'fr-org');
+      organisation.appendChild(paireDeSpans(etape.organisation));
+      corps.appendChild(organisation);
+    }
+
+    if (etape.perimetre) {
+      var detail = noeud('div', 'fr-detail');
+      detail.id = base + '-detail';
+      var interieur = noeud('div', 'fr-detail-in');
+      var perimetre = noeud('p', 'fr-scope');
+      perimetre.appendChild(paireDeSpans(etape.perimetre));
+      interieur.appendChild(perimetre);
+      detail.appendChild(interieur);
+      corps.appendChild(detail);
+    }
+
+    item.appendChild(pastille);
+    item.appendChild(date);
+    item.appendChild(corps);
+    listeFrise.appendChild(item);
+  });
+
+  racine.appendChild(rail);
+  racine.appendChild(listeFrise);
+  slot.appendChild(racine);
+
+  /* Les listes d'origine sortent de l'affichage maintenant que la frise les
+     reprend. Le sous-titre "Formation" part avec elles : la frise est une seule
+     colonne chronologique, donc un titre de section au milieu d'elle serait
+     faux, et chaque diplome nomme deja son ecole. */
+  [expListe, formListe, sousTitre].forEach(function (el) {
+    if (el) {
+      el.classList.add(SOURCE_OFF);
+    }
+  });
+
+  /* ------------------------------------------------- le rail qui progresse */
+
+  var items = Array.prototype.slice.call(listeFrise.children);
+  var frame = 0;
+
+  function borne(ratio) {
+    return ratio < 0 ? 0 : (ratio > 1 ? 1 : ratio);
+  }
+
+  /* La progression du defilement : la ligne de lecture est a 62 pour cent de la
+     fenetre, et le remplissage suit la part de frise deja passee sous elle. */
+  function partDefilement() {
+    var cadre = racine.getBoundingClientRect();
+    var fenetre = window.innerHeight || document.documentElement.clientHeight || 0;
+    return borne((fenetre * 0.62 - cadre.top) / Math.max(1, cadre.height));
+  }
+
+  /* La progression d'une etape : la hauteur de sa pastille dans la frise. Un
+     detail ouvert tient le remplissage au moins jusqu'a son etape. */
+  function partEtape(item) {
+    var cadre = racine.getBoundingClientRect();
+    var pastille = item.querySelector('.fr-node');
+    if (!pastille) {
+      return 0;
+    }
+    var point = pastille.getBoundingClientRect();
+    return borne((point.top + point.height / 2 - cadre.top) / Math.max(1, cadre.height));
+  }
+
+  function peindre() {
+    frame = 0;
+    var part = partDefilement();
+    items.forEach(function (item) {
+      if (item.getAttribute('data-open') === 'true') {
+        part = Math.max(part, partEtape(item));
+      }
+    });
+    remplissage.style.transform = 'scaleY(' + part.toFixed(4) + ')';
+  }
+
+  function redemander() {
+    if (frame) {
+      return;
+    }
+    frame = window.requestAnimationFrame(peindre);
+  }
+
+  function basculer(bouton, ouvrir) {
+    var item = bouton.closest('.fr-step');
+    if (!item) {
+      return;
+    }
+    item.setAttribute('data-open', ouvrir ? 'true' : 'false');
+    bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+    redemander();
+  }
+
+  listeFrise.addEventListener('click', function (ev) {
+    var bouton = ev.target.closest ? ev.target.closest('.fr-toggle') : null;
+    if (!bouton) {
+      return;
+    }
+    basculer(bouton, bouton.getAttribute('aria-expanded') !== 'true');
+  });
+
+  /* Echap referme l'etape ouverte et rend le focus a son bouton : la frise se
+     pilote au clavier sans souris, et sans quitter la colonne. */
+  listeFrise.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') {
+      return;
+    }
+    var bouton = ev.target.closest ? ev.target.closest('.fr-toggle') : null;
+    if (!bouton || bouton.getAttribute('aria-expanded') !== 'true') {
+      return;
+    }
+    ev.preventDefault();
+    basculer(bouton, false);
+    bouton.focus();
+  });
+
+  window.addEventListener('scroll', redemander, { passive: true });
+  window.addEventListener('resize', redemander);
+
+  /* La langue du document est la seule source de l'etat de langue. pro.js ne
+     pose aujourd'hui que html[lang] ; l'evenement profile-langchange est ecoute
+     pour le jour ou il l'annoncera, et l'observateur d'attribut est le repli qui
+     marche des maintenant. Aucun des deux ne lit le DOM d'un autre module. */
+  function suivreLangue() {
+    racine.setAttribute('data-lang', langue());
+    redemander();
+  }
+
+  document.addEventListener('profile-langchange', suivreLangue);
+  if (window.MutationObserver) {
+    new window.MutationObserver(suivreLangue).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang']
+    });
+  }
+
+  peindre();
+
+  document.dispatchEvent(new CustomEvent('pro:module-ready', {
+    detail: { module: 'timeline', slot: '#slot-timeline' }
+  }));
 })();

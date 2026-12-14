@@ -2157,6 +2157,30 @@ html.is-locked {
   }
 }
 
+/* La gouttière droite de la bande d'actions sous 354 px, et seulement quand la
+   barre de navigation flottante est là.
+   Cette barre occupe le coin bas droit : 46 px de large plus deux fois son
+   retrait (--nav-inset, 10 px), soit 56 px, à partir de x = 264 sur un écran
+   de 320. Le commutateur de langue finit à 298 : il ne reste que 22 px de
+   gouttière, et le bouton actif reste couvert par la pastille sur 67 à 70 %
+   de sa surface quand la bande d'actions défile dans la bande basse. Aucune
+   position de la pastille ne peut tenir une cible de 44 px dans 22 px : la
+   cause est la gouttière, pas le module, et la correction est ici.
+   La marge rend à la bande les 56 px de la pastille plus 8 px de respiration.
+   Les boutons passent à la ligne suivante plutôt que de grandir : la cible de
+   44 px est conservée, aucun débordement horizontal n'apparaît (scrollWidth
+   reste égal à la largeur de l'écran), et le document gagne 52 px dans cet
+   état seulement. Sous 354 px sans JavaScript il n'y a pas de pastille, donc
+   pas de collision : la condition évite de déplacer l'en-tête pour rien, et un
+   moteur sans :has() retombe sur la présentation d'avant, c'est-à-dire sur le
+   défaut documenté et non sur une page cassée. Au delà de 354 px la gouttière
+   dépasse 56 px et la marge serait inutile. */
+@media (max-width: 353.98px) {
+  body:has(#slot-nav .nav-dock) .switch-lang {
+    margin-right: calc(46px + 2 * 10px + 8px);
+  }
+}
+
 /* ------------------------------------------------------- mouvements doux */
 
 @media (prefers-reduced-motion: reduce) {

@@ -6,8 +6,19 @@
 
    Le slot est en display: contents (voir pro/pro.css) : la frise est un bloc
    qui suit le flux de la section, et c'est la seule boite que ce fichier
-   declare. Toute regle vise #slot-timeline et ses descendants, sauf une, dite
-   plus bas : le masquage des deux listes d'origine.
+   declare.
+
+   Portee reelle de la feuille, sans arrondi : sur les 31 blocs de regles
+   de ce fichier, trois sont ancres, deux sur #slot-timeline .fr-frise (la
+   geometrie de la frise et le palier des 600 px) et un sur
+   #parcours .fr-source-off, la seule regle qui sort du slot, ecrite pour
+   masquer les deux listes d'origine. Les 28 autres partent d'une classe,
+   parfois avec un attribut, jamais d'un id : ils ne peuvent pas deborder du
+   module, parce que toutes les classes qu'ils visent sont prefixees fr- et
+   qu'aucune n'y est une classe ni un selecteur ailleurs dans le depot. Les
+   seules occurrences de ces mots hors d'ici sont le data-fr-label de
+   stats.html, le segment de langue fr-fr des URL Microsoft, et .fr-only de
+   pro.css, qui ne partage aucun de ces noms.
 
    Le site est servi par GitHub Pages, sans build : chemins relatifs, polices
    de pro/fonts/ seulement (var(--face) et var(--mono)), deux graisses
@@ -130,6 +141,27 @@
   margin: .18rem 0 0;
   font-size: .99rem;
   line-height: 1.3;
+}
+
+/* Le repere de genre : un texte lu et jamais peint, present sur les seuls
+   diplomes, place dans l'intitule pour qu'une navigation par titres l'annonce.
+   C'est le libelle du sous-titre d'origine, que timeline.js n'affiche plus : la
+   frontiere entre emplois et diplomes reste donc dite, sans un pixel de plus. */
+.fr-kind {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fr-frise[data-lang="fr"] .fr-kind-en,
+.fr-frise[data-lang="en"] .fr-kind-fr {
+  display: none;
 }
 
 /* Le titre entier est le bouton qui ouvre le detail : la cible est large, le

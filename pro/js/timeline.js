@@ -28,6 +28,10 @@
   var expListe = section.querySelector('ol.timeline');
   var formListe = section.querySelector('ul.timeline-form');
   var sousTitre = section.querySelector('.sub-title');
+  /* Le libelle du sous-titre est lu ici, avant que la frise ne le retire de
+     l'affichage : c'est le seul texte du document qui nomme les diplomes, et il
+     resservira de repere lu sur leurs deux entrees. */
+  var etiquetteFormation = null;
 
   /* ------------------------------------------------------- lire le document */
 
@@ -110,9 +114,27 @@
     return enveloppe;
   }
 
+  /* Le repere de genre : le libelle du sous-titre, dans les deux langues, dans
+     un span que la feuille masque a l'oeil sans le retirer de l'arbre. Il est
+     place dans l'intitule, donc une navigation par titres l'annonce. */
+  function repereMasque(texte) {
+    var enveloppe = noeud('span', 'fr-kind');
+    var fr = noeud('span', 'fr-kind-fr');
+    fr.lang = 'fr';
+    fr.textContent = texte.fr;
+    var en = noeud('span', 'fr-kind-en');
+    en.lang = 'en';
+    en.textContent = texte.en;
+    enveloppe.appendChild(fr);
+    enveloppe.appendChild(en);
+    return enveloppe;
+  }
+
   function langue() {
     return document.documentElement.lang === 'en' ? 'en' : 'fr';
   }
+
+  etiquetteFormation = sousTitre ? paire(sousTitre) : null;
 
   var racine = noeud('div', 'fr-frise');
   racine.setAttribute('data-lang', langue());
@@ -138,6 +160,10 @@
 
     var corps = noeud('div', 'fr-body');
     var titre = noeud('h3', 'fr-title');
+
+    if (etape.genre === 'formation' && etiquetteFormation) {
+      titre.appendChild(repereMasque(etiquetteFormation));
+    }
 
     if (etape.perimetre) {
       /* Le titre entier est le bouton : un seul arret de tabulation par etape,
@@ -193,9 +219,24 @@
   slot.appendChild(racine);
 
   /* Les listes d'origine sortent de l'affichage maintenant que la frise les
-     reprend. Le sous-titre "Formation" part avec elles : la frise est une seule
-     colonne chronologique, donc un titre de section au milieu d'elle serait
-     faux, et chaque diplome nomme deja son ecole. */
+     reprend. Le sous-titre "Formation" part avec elles, pour deux raisons qui ne
+     dependent pas du contenu du jour :
+
+     1. c'etait un h3 de regroupement au meme niveau que les intitules qu'il
+        regroupait, donc il n'annotait rien a un niveau a lui, et une navigation
+        par titres le comptait comme une entree de plus ;
+     2. la frise est une seule colonne chronologique : un titre de regroupement
+        y serait un separateur au milieu d'elle, et les deux diplomes sont des
+        entrees de cette colonne comme les autres.
+
+     Aujourd'hui les deux diplomes ferment la frise, apres les cinq emplois, et
+     le seul millesime qu'ils partagent avec un emploi est 2014-2017, l'emploi
+     etant liste en premier. C'est un fait du modele, pas une garantie du
+     module : il lit ce que le document lui donne, et une entree ajoutee entre
+     les deux rendrait un titre de groupe faux.
+
+     Son texte n'est pas perdu : il devient le repere lu des deux entrees de
+     formation (voir repereMasque plus bas). */
   [expListe, formListe, sousTitre].forEach(function (el) {
     if (el) {
       el.classList.add(SOURCE_OFF);
@@ -280,6 +321,18 @@
     ev.preventDefault();
     basculer(bouton, false);
     bouton.focus();
+  });
+
+  /* La hauteur de la frise change pendant que le detail s'ouvre ou se ferme :
+     la premiere image de la transition mesure donc une hauteur qui n'est pas
+     encore la sienne, et le remplissage resterait une quinzaine de pixels trop
+     haut (ou trop bas) jusqu'au defilement suivant. On repasse une fois la
+     transition finie, pour que la valeur posee soit celle de la geometrie
+     finale et pas celle du premier centieme de seconde. */
+  listeFrise.addEventListener('transitionend', function (ev) {
+    if (ev.target && ev.target.classList && ev.target.classList.contains('fr-detail')) {
+      redemander();
+    }
   });
 
   window.addEventListener('scroll', redemander, { passive: true });

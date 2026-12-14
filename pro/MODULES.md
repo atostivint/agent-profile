@@ -64,12 +64,13 @@ qui réordonne une fois, après les six lots.
 | #32 | frise Parcours verticale | `css/timeline.css`, `js/timeline.js` | `#slot-timeline` | fin de `<section id="parcours">`, après les sources : le `<ol class="timeline">` reste la source des entrées |
 | #33 | repères animés, cartes de certifications, fenêtre Coco | `css/certs-coco.css`, `js/certs-coco.js` | `#slot-reperes`, `#slot-certs`, `#slot-coco` | fin de `<section id="reperes">`, fin de `<section id="certifications">`, pied juste après `<p class="coco">` |
 | #34 | visuels et animations dans l'explorateur | `css/explorer-anim.css`, `js/explorer-anim.js` | `#slot-explorer-anim` | dernier enfant de `.explorer`, après `.explorer-preview` : les enfants ajoutés comptent dans la grille de `.explorer` |
+| #39 | registre de compétences et fiche partagée | `css/skills-registry.css`, `js/skills-registry.js` | `#slot-skills-parcours`, `#slot-skills-projets` | fin de `<section id="parcours">`, après `#slot-timeline` ; fin de `<section id="projets">`, après le `xray-note` qui cite `data/projects.json` |
 | #6 | pop-up et démarrage Windows XP | `css/retro-boot.css`, `js/retro-boot.js` | `#slot-retro-boot` | fin de `<body>`, juste avant `.boot-veil` |
 
 ## Chargement, événements, empilement
 
-Les six CSS sont liés dans le `<head>` après `pro.css` et avant le garde-fou inline, dernière feuille
-lue ; les six JS en `defer`, après `pro.js`, dans l'ordre de la table. Un slot absent ne casse rien :
+Les sept CSS sont liés dans le `<head>` après `pro.css` et avant le garde-fou inline, dernière feuille
+lue ; les sept JS en `defer`, après `pro.js`, dans l'ordre de la table. Un slot absent ne casse rien :
 chaque fichier sort sans bruit si l'un de ses slots manque. Entre modules, un seul événement,
 `pro:module-ready`, dispatché sur `document` à la fin d'une init, avec `detail = { module: 'nav', slot:
 '#slot-nav' }`. Personne ne l'annule, personne ne dépend de l'ordre, aucun module ne lit le DOM d'un autre.
@@ -113,6 +114,71 @@ touche `X` ne fait rien quand `.uac-overlay` (40) et `.cc-veil` (25) sont ouvert
 garde du module en phase de capture avale la touche avant le gestionnaire de `pro.js`. Cet état n'est pas
 atteignable au pointeur, le voile de l'UAC couvrant le déclencheur ; il est donc documenté plutôt que codé,
 et `Échap` ferme alors le voile du dessus.
+
+## Le registre de compétences (#39)
+
+Une compétence n'a qu'une définition, et elle vit dans `data/content-model.json`,
+sous `competences.registre` : une entrée par compétence, `cle` stable, `libelle`
+et `definition` en paires fr/en, `definition: null` quand aucune phrase du dépôt
+ne la définit. Les trois sections citent cette clé, jamais un texte :
+`competences.entrees[].tags[].competence` pour #domaines,
+`parcours.experiences[].competences` et `parcours.formation[].competences` pour
+Parcours, `projetsOpenSource.entrees[].competences` pour Projets. Le dixième
+contrôle de `tests/model-gate.mjs`, `registre_competences`, tient cinq règles :
+clés uniques, aucune définition en double, aucune référence morte, aucune
+compétence du registre que personne n'affiche, et la page qui ne dit pas autre
+chose que le registre. Ce dernier point compare huit choses, une par une : le
+nombre de puces de `#domaines` égal au nombre d'étiquettes du modèle, un
+`data-skill` sur chaque puce, aucune clé de puce absente du registre, le libellé
+du corps entier de la puce, infobulle retirée, le texte de cette infobulle,
+aucune infobulle sur une puce dont la définition est nulle, aucune clé définie
+sans infobulle, et le nombre d'éléments `.tag-tip-text` égal au nombre de clés
+définies. Deux règles de composition s'y ajoutent, apprises en revue : une puce
+ne porte qu'une infobulle, et pour une clé citée deux fois c'est la première
+puce de cette clé, dans l'ordre du document, qui porte la sienne. Sans elles,
+trois casses passaient au vert : une deuxième infobulle dans une puce déjà
+servie, une puce retirée compensée par une autre doublée, et une infobulle
+déplacée sur la puce soeur. Les trois sont des mutants du banc, qui les fait
+tourner sur une copie de `pro/index.html` que le gate lit par la variable
+`MODEL_GATE_PAGE` : la page du dépôt n'est jamais touchée.
+
+Les deux figures du registre (116 entrées, 86 sans définition) vivent dans
+`meta.compteurs` ; `SCALAIRES` les lit au lieu de les écrire, comme les quatre
+figures que la carte #37 y a déplacées.
+
+Conséquence de lecture, écrite ici parce qu'elle surprend : les vingt-neuf
+infobulles de `#domaines` **restent** dans `pro/index.html`, et le panneau de
+#28 n'est **pas** alimenté par le registre. `pro/js/domains.js` ne lit pas
+`data/content-model.json` : à sa propre initialisation, il décide qu'une puce est
+un bouton et ce qu'elle dit en lisant les `.tag-tip-text` de la page, qu'il clone.
+Les retirer laisserait ses vingt-neuf puces muettes et son panneau sur son invite,
+mesuré : 0 puce bouton, 100 libellés plats, et l'annonce `0 compétence affichée
+sur 0` au premier filtrage. Le gate interdit donc la divergence au lieu de
+déplacer le texte : la définition est en double, 29 fois, à l'identique, soit
+6 511 caractères français et anglais recopiés dans la page, et
+`registre_competences` rougit à la première virgule qui diffère, dans l'une ou
+l'autre langue. Le registre est la source de ce que le module affiche ; la page
+en garde une copie conforme, sous contrôle.
+
+Trois puces de `#domaines` partagent une définition sans porter d'infobulle
+propre : IAM dans Sécurité et gouvernance, Lambda dans Serverless et
+événementiel, Well-Architected dans FinOps et conseil disent la même chose que
+leur puce soeur du premier domaine. La page ne leur publie aucun texte, et le
+module n'en invente pas : elles restent des libellés, et le compte est écrit par
+le gate (3, à ce jour) plutôt que promis ici.
+
+Le module tient un panneau par section servie, avec une région vivante par
+panneau, vide au chargement, et une annonce qui ne se répète jamais : deux
+gestes qui donnent la même phrase n'écrivent qu'une fois. La page porte neuf
+`role="status"`, donc neuf régions vivantes, et quatre d'entre elles annoncent
+une définition : les deux de ce module dans Parcours et Projets, et les deux que
+#28 tient dans Domaines.
+
+Un panneau unique pour les deux sections obligerait à lire une définition à
+l'autre bout de la page : le panneau de Parcours reste donc dans Parcours, celui
+de Projets dans Projets, et #domaines garde le sien, celui de #28, que ce module
+ne touche ni en lecture ni en écriture. Le premier élément actif affiche sa fiche
+dès le chargement : c'est ce qui dit qu'une puce se lit.
 
 `tests.html` charge `/index.html`, la page rétro, et **aucun fichier de `pro/`** : une porte verte y prouve
 la non-régression de l'autre page, jamais le comportement d'un module. Tant que la carte #42 n'a pas livré

@@ -10,7 +10,9 @@
       "preuves": 4,
       "experiences": 5,
       "formations": 2,
-      "liensContact": 5
+      "liensContact": 5,
+      "registre": 116,
+      "registreSansDefinition": 86
     },
     "sources": [
       {
@@ -296,6 +298,7 @@
           {
             "cle": "IAM",
             "label": {"fr": "IAM", "en": "IAM"},
+            "competence": "iam",
             "tip": {
               "fr": "IAM dans les landing zones AWS multi-comptes : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, chez DoiT International de 2020 à 2025.",
               "en": "IAM in multi-account AWS landing zones: Security Hub, Inspector and IAM Access Analyzer as the starting controls, at DoiT International 2020 to 2025."
@@ -304,6 +307,7 @@
           {
             "cle": "Organizations",
             "label": {"fr": "Organizations", "en": "Organizations"},
+            "competence": "organizations",
             "tip": {
               "fr": "Organizations : la structure multi-comptes des landing zones AWS chez DoiT International, de 2020 à 2025.",
               "en": "Organizations: the multi-account structure of the AWS landing zones at DoiT International, 2020 to 2025."
@@ -312,36 +316,43 @@
           {
             "cle": "EC2",
             "label": {"fr": "EC2", "en": "EC2"},
+            "competence": "ec2",
             "tip": null
           },
           {
             "cle": "ECS",
             "label": {"fr": "ECS", "en": "ECS"},
+            "competence": "ecs",
             "tip": null
           },
           {
             "cle": "RDS",
             "label": {"fr": "RDS", "en": "RDS"},
+            "competence": "rds",
             "tip": null
           },
           {
             "cle": "ELB/ALB",
             "label": {"fr": "ELB/ALB", "en": "ELB/ALB"},
+            "competence": "elb-alb",
             "tip": null
           },
           {
             "cle": "S3",
             "label": {"fr": "S3", "en": "S3"},
+            "competence": "s3",
             "tip": null
           },
           {
             "cle": "DynamoDB",
             "label": {"fr": "DynamoDB", "en": "DynamoDB"},
+            "competence": "dynamodb",
             "tip": null
           },
           {
             "cle": "Lambda",
             "label": {"fr": "Lambda", "en": "Lambda"},
+            "competence": "lambda",
             "tip": {
               "fr": "Lambda : automatisation de la gouvernance avec Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.",
               "en": "Lambda: governance automation with Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach."
@@ -350,6 +361,7 @@
           {
             "cle": "Systems Manager",
             "label": {"fr": "Systems Manager", "en": "Systems Manager"},
+            "competence": "systems-manager",
             "tip": {
               "fr": "Systems Manager : automatisation de la gouvernance avec Lambda, Step Functions et Okta sur une landing zone AWS chez Cloudreach.",
               "en": "Systems Manager: governance automation with Lambda, Step Functions and Okta on an AWS landing zone at Cloudreach."
@@ -358,6 +370,7 @@
           {
             "cle": "Bedrock",
             "label": {"fr": "Bedrock", "en": "Bedrock"},
+            "competence": "bedrock",
             "tip": null
           }
         ],
@@ -375,36 +388,43 @@
           {
             "cle": "Entra ID",
             "label": {"fr": "Entra ID", "en": "Entra ID"},
+            "competence": "entra-id",
             "tip": null
           },
           {
             "cle": "App Service",
             "label": {"fr": "App Service", "en": "App Service"},
+            "competence": "app-service",
             "tip": null
           },
           {
             "cle": "Cosmos DB",
             "label": {"fr": "Cosmos DB", "en": "Cosmos DB"},
+            "competence": "cosmos-db",
             "tip": null
           },
           {
             "cle": "Static Web Apps",
             "label": {"fr": "Static Web Apps", "en": "Static Web Apps"},
+            "competence": "static-web-apps",
             "tip": null
           },
           {
             "cle": "Azure SQL",
             "label": {"fr": "Azure SQL", "en": "Azure SQL"},
+            "competence": "azure-sql",
             "tip": null
           },
           {
             "cle": "Key Vault",
             "label": {"fr": "Key Vault", "en": "Key Vault"},
+            "competence": "key-vault",
             "tip": null
           },
           {
             "cle": "Azure AI",
             "label": {"fr": "Azure AI", "en": "Azure AI"},
+            "competence": "azure-ai",
             "tip": null
           }
         ],
@@ -422,31 +442,37 @@
           {
             "cle": "Cloud IAM",
             "label": {"fr": "Cloud IAM", "en": "Cloud IAM"},
+            "competence": "cloud-iam",
             "tip": null
           },
           {
             "cle": "Compute Engine",
             "label": {"fr": "Compute Engine", "en": "Compute Engine"},
+            "competence": "compute-engine",
             "tip": null
           },
           {
             "cle": "Cloud Storage",
             "label": {"fr": "Cloud Storage", "en": "Cloud Storage"},
+            "competence": "cloud-storage",
             "tip": null
           },
           {
             "cle": "Cloud SQL",
             "label": {"fr": "Cloud SQL", "en": "Cloud SQL"},
+            "competence": "cloud-sql",
             "tip": null
           },
           {
             "cle": "Cloud Run",
             "label": {"fr": "Cloud Run", "en": "Cloud Run"},
+            "competence": "cloud-run",
             "tip": null
           },
           {
             "cle": "GKE",
             "label": {"fr": "GKE", "en": "GKE"},
+            "competence": "gke",
             "tip": {
               "fr": "GKE a hébergé la plateforme CI/CD Jenkins que j'ai conçue et livrée chez Cloudreach, de 2017 à 2020.",
               "en": "GKE hosted the Jenkins CI/CD platform I designed and delivered at Cloudreach, 2017 to 2020."
@@ -455,6 +481,7 @@
           {
             "cle": "Cloud Functions",
             "label": {"fr": "Cloud Functions", "en": "Cloud Functions"},
+            "competence": "cloud-functions",
             "tip": null
           }
         ],
@@ -472,11 +499,13 @@
           {
             "cle": "multi-cloud",
             "label": {"fr": "multi-cloud", "en": "multi-cloud"},
+            "competence": "multi-cloud",
             "tip": null
           },
           {
             "cle": "landing zones",
             "label": {"fr": "landing zones", "en": "landing zones"},
+            "competence": "landing-zones",
             "tip": {
               "fr": "Landing zones AWS multi-comptes chez DoiT International, de 2020 à 2025, et au sein d'une équipe de 4 personnes pour un client multinational chez Cloudreach.",
               "en": "Multi-account AWS landing zones at DoiT International, 2020 to 2025, and inside a 4-person team for a multinational client at Cloudreach."
@@ -485,26 +514,31 @@
           {
             "cle": "datalakes",
             "label": {"fr": "datalakes", "en": "datalakes"},
+            "competence": "datalakes",
             "tip": null
           },
           {
             "cle": "scalability",
             "label": {"fr": "scalabilité", "en": "scalability"},
+            "competence": "scalabilite",
             "tip": null
           },
           {
             "cle": "high availability",
             "label": {"fr": "haute disponibilité", "en": "high availability"},
+            "competence": "haute-disponibilite",
             "tip": null
           },
           {
             "cle": "disaster recovery",
             "label": {"fr": "reprise après sinistre", "en": "disaster recovery"},
+            "competence": "reprise-apres-sinistre",
             "tip": null
           },
           {
             "cle": "FinOps",
             "label": {"fr": "FinOps", "en": "FinOps"},
+            "competence": "finops",
             "tip": {
               "fr": "FinOps : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients chez DoiT International.",
               "en": "FinOps: TCO modelling, cost optimisation, technical workshops and customer enablement at DoiT International."
@@ -513,6 +547,7 @@
           {
             "cle": "Well-Architected",
             "label": {"fr": "Well-Architected", "en": "Well-Architected"},
+            "competence": "well-architected",
             "tip": {
               "fr": "10+ revues AWS Well-Architected dans la zone EMEA chez DoiT International, avec des constats transformés en plans de remédiation.",
               "en": "10+ AWS Well-Architected Reviews across EMEA at DoiT International, with findings turned into remediation plans."
@@ -533,41 +568,49 @@
           {
             "cle": "IAM",
             "label": {"fr": "IAM", "en": "IAM"},
+            "competence": "iam",
             "tip": null
           },
           {
             "cle": "hardening",
             "label": {"fr": "durcissement", "en": "hardening"},
+            "competence": "durcissement",
             "tip": null
           },
           {
             "cle": "secrets management",
             "label": {"fr": "gestion des secrets", "en": "secrets management"},
+            "competence": "gestion-des-secrets",
             "tip": null
           },
           {
             "cle": "encryption",
             "label": {"fr": "chiffrement", "en": "encryption"},
+            "competence": "chiffrement",
             "tip": null
           },
           {
             "cle": "CSPM",
             "label": {"fr": "CSPM", "en": "CSPM"},
+            "competence": "cspm",
             "tip": null
           },
           {
             "cle": "audit",
             "label": {"fr": "audit", "en": "audit"},
+            "competence": "audit",
             "tip": null
           },
           {
             "cle": "incident response",
             "label": {"fr": "réponse à incident", "en": "incident response"},
+            "competence": "reponse-a-incident",
             "tip": null
           },
           {
             "cle": "disaster recovery",
             "label": {"fr": "reprise après sinistre", "en": "disaster recovery"},
+            "competence": "reprise-apres-sinistre",
             "tip": null
           }
         ],
@@ -585,6 +628,7 @@
           {
             "cle": "TCO modelling",
             "label": {"fr": "modélisation TCO", "en": "TCO modelling"},
+            "competence": "modelisation-tco",
             "tip": {
               "fr": "La modélisation TCO dans le travail FinOps et conseil chez DoiT International.",
               "en": "TCO modelling in the FinOps and cost advisory work at DoiT International."
@@ -593,6 +637,7 @@
           {
             "cle": "cost optimisation",
             "label": {"fr": "optimisation des coûts", "en": "cost optimisation"},
+            "competence": "optimisation-des-couts",
             "tip": {
               "fr": "L'optimisation des coûts dans le conseil FinOps et dans la remédiation Well-Architected chez DoiT International.",
               "en": "Cost optimisation in the FinOps advisory work and in Well-Architected remediation at DoiT International."
@@ -601,11 +646,13 @@
           {
             "cle": "Well-Architected",
             "label": {"fr": "Well-Architected", "en": "Well-Architected"},
+            "competence": "well-architected",
             "tip": null
           },
           {
             "cle": "migration strategy",
             "label": {"fr": "stratégie de migration", "en": "migration strategy"},
+            "competence": "strategie-de-migration",
             "tip": {
               "fr": "Stratégie de migration : le séquencement décidé avant que la première charge de travail n'arrive, sur des sorties de datacenters clients.",
               "en": "Migration strategy: sequencing decided before the first workload lands, on moves out of customer datacentres."
@@ -614,11 +661,13 @@
           {
             "cle": "POCs",
             "label": {"fr": "POC", "en": "POCs"},
+            "competence": "poc",
             "tip": null
           },
           {
             "cle": "technical workshops",
             "label": {"fr": "ateliers techniques", "en": "technical workshops"},
+            "competence": "ateliers-techniques",
             "tip": {
               "fr": "Ateliers techniques animés avec les équipes commerciales chez DoiT International.",
               "en": "Technical workshops run with Sales at DoiT International."
@@ -627,6 +676,7 @@
           {
             "cle": "customer enablement",
             "label": {"fr": "accompagnement des clients", "en": "customer enablement"},
+            "competence": "accompagnement-des-clients",
             "tip": null
           }
         ],
@@ -644,31 +694,37 @@
           {
             "cle": "VPC/VNet design",
             "label": {"fr": "conception VPC/VNet", "en": "VPC/VNet design"},
+            "competence": "conception-vpc-vnet",
             "tip": null
           },
           {
             "cle": "routing",
             "label": {"fr": "routage", "en": "routing"},
+            "competence": "routage",
             "tip": null
           },
           {
             "cle": "firewalls",
             "label": {"fr": "pare-feu", "en": "firewalls"},
+            "competence": "pare-feu",
             "tip": null
           },
           {
             "cle": "VPN",
             "label": {"fr": "VPN", "en": "VPN"},
+            "competence": "vpn",
             "tip": null
           },
           {
             "cle": "Direct Connect",
             "label": {"fr": "Direct Connect", "en": "Direct Connect"},
+            "competence": "direct-connect",
             "tip": null
           },
           {
             "cle": "Transit Gateway",
             "label": {"fr": "Transit Gateway", "en": "Transit Gateway"},
+            "competence": "transit-gateway",
             "tip": {
               "fr": "Transit Gateway : le réseau multi-VPC d'entreprise, dans le travail de landing zone AWS livré chez Cloudreach et sur les environnements clients de DoiT International, de 2020 à 2025.",
               "en": "Transit Gateway: multi-VPC enterprise networking, in the AWS Landing Zone work delivered at Cloudreach and across the DoiT International customer environments, 2020 to 2025."
@@ -677,11 +733,13 @@
           {
             "cle": "NAT",
             "label": {"fr": "NAT", "en": "NAT"},
+            "competence": "nat",
             "tip": null
           },
           {
             "cle": "Route 53",
             "label": {"fr": "Route 53", "en": "Route 53"},
+            "competence": "route-53",
             "tip": null
           }
         ],
@@ -699,6 +757,7 @@
           {
             "cle": "Terraform",
             "label": {"fr": "Terraform", "en": "Terraform"},
+            "competence": "terraform",
             "tip": {
               "fr": "Terraform pour le DNS, AWS SES et Proxmox sur ma propre plateforme, et l'autoscaling géré par Terraform sur le pipeline GKE chez Cloudreach.",
               "en": "Terraform for DNS, AWS SES and Proxmox on my own platform, and Terraform-managed autoscaling on the GKE pipeline at Cloudreach."
@@ -707,11 +766,13 @@
           {
             "cle": "CloudFormation",
             "label": {"fr": "CloudFormation", "en": "CloudFormation"},
+            "competence": "cloudformation",
             "tip": null
           },
           {
             "cle": "CDK",
             "label": {"fr": "CDK", "en": "CDK"},
+            "competence": "cdk",
             "tip": {
               "fr": "Python CDK dans le travail CI/CD chez DoiT International, avec Terraform, Pulumi et GitHub Actions.",
               "en": "Python CDK in the CI/CD work at DoiT International, with Terraform, Pulumi and GitHub Actions."
@@ -720,6 +781,7 @@
           {
             "cle": "Ansible",
             "label": {"fr": "Ansible", "en": "Ansible"},
+            "competence": "ansible",
             "tip": {
               "fr": "Ansible gère mon cluster k3s comme code, avec Terraform et GitHub Actions, depuis mai 2025.",
               "en": "Ansible manages my k3s cluster as code, with Terraform and GitHub Actions, since May 2025."
@@ -728,6 +790,7 @@
           {
             "cle": "Azure ARM",
             "label": {"fr": "Azure ARM", "en": "Azure ARM"},
+            "competence": "azure-arm",
             "tip": null
           }
         ],
@@ -745,6 +808,7 @@
           {
             "cle": "Kubernetes (EKS, GKE)",
             "label": {"fr": "Kubernetes (EKS, GKE)", "en": "Kubernetes (EKS, GKE)"},
+            "competence": "kubernetes-eks-gke",
             "tip": {
               "fr": "Kubernetes sur GKE pour la plateforme CI/CD chez Cloudreach, et sur k3s avec Helm sur mon propre cluster depuis mai 2025.",
               "en": "Kubernetes on GKE for the CI/CD platform at Cloudreach, and on k3s with Helm on my own cluster since May 2025."
@@ -753,6 +817,7 @@
           {
             "cle": "Docker",
             "label": {"fr": "Docker", "en": "Docker"},
+            "competence": "docker",
             "tip": {
               "fr": "Images Docker construites et livrées vers Google Cloud Repository depuis le pipeline GKE chez Cloudreach.",
               "en": "Docker images built and delivered to Google Cloud Repository from the GKE pipeline at Cloudreach."
@@ -761,11 +826,13 @@
           {
             "cle": "Helm",
             "label": {"fr": "Helm", "en": "Helm"},
+            "competence": "helm",
             "tip": null
           },
           {
             "cle": "k3s",
             "label": {"fr": "k3s", "en": "k3s"},
+            "competence": "k3s",
             "tip": {
               "fr": "Un cluster k3s multi-noeuds avec Helm, Flux, PostgreSQL et des serveurs MCP, depuis mai 2025, supervisé avec Grafana.",
               "en": "A multi-node k3s cluster with Helm, Flux, PostgreSQL and MCP servers, run since May 2025 and monitored with Grafana."
@@ -774,6 +841,7 @@
           {
             "cle": "cluster troubleshooting",
             "label": {"fr": "dépannage de clusters", "en": "cluster troubleshooting"},
+            "competence": "depannage-de-clusters",
             "tip": null
           }
         ],
@@ -791,16 +859,19 @@
           {
             "cle": "Lambda",
             "label": {"fr": "Lambda", "en": "Lambda"},
+            "competence": "lambda",
             "tip": null
           },
           {
             "cle": "SNS/SQS",
             "label": {"fr": "SNS/SQS", "en": "SNS/SQS"},
+            "competence": "sns-sqs",
             "tip": null
           },
           {
             "cle": "Step Functions",
             "label": {"fr": "Step Functions", "en": "Step Functions"},
+            "competence": "step-functions",
             "tip": {
               "fr": "Step Functions : automatisation de la gouvernance avec Lambda, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.",
               "en": "Step Functions: governance automation with Lambda, Systems Manager and Okta on an AWS landing zone at Cloudreach."
@@ -809,16 +880,19 @@
           {
             "cle": "EventBridge",
             "label": {"fr": "EventBridge", "en": "EventBridge"},
+            "competence": "eventbridge",
             "tip": null
           },
           {
             "cle": "Cloud Functions",
             "label": {"fr": "Cloud Functions", "en": "Cloud Functions"},
+            "competence": "cloud-functions",
             "tip": null
           },
           {
             "cle": "event-driven platforms",
             "label": {"fr": "plateformes événementielles", "en": "event-driven platforms"},
+            "competence": "plateformes-evenementielles",
             "tip": null
           }
         ],
@@ -836,21 +910,25 @@
           {
             "cle": "CloudWatch",
             "label": {"fr": "CloudWatch", "en": "CloudWatch"},
+            "competence": "cloudwatch",
             "tip": null
           },
           {
             "cle": "X-Ray",
             "label": {"fr": "X-Ray", "en": "X-Ray"},
+            "competence": "x-ray",
             "tip": null
           },
           {
             "cle": "Datadog",
             "label": {"fr": "Datadog", "en": "Datadog"},
+            "competence": "datadog",
             "tip": null
           },
           {
             "cle": "Grafana",
             "label": {"fr": "Grafana", "en": "Grafana"},
+            "competence": "grafana",
             "tip": {
               "fr": "Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025.",
               "en": "Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025."
@@ -859,16 +937,19 @@
           {
             "cle": "alerting",
             "label": {"fr": "alerting", "en": "alerting"},
+            "competence": "alerting",
             "tip": null
           },
           {
             "cle": "on-call",
             "label": {"fr": "astreinte", "en": "on-call"},
+            "competence": "astreinte",
             "tip": null
           },
           {
             "cle": "RCA",
             "label": {"fr": "RCA", "en": "RCA"},
+            "competence": "rca",
             "tip": {
               "fr": "RCA : l'analyse de cause racine sur les incidents de production des environnements clients que j'ai suivis chez DoiT International, de 2020 à 2025.",
               "en": "RCA: root cause analysis on production incidents in the customer environments I worked across at DoiT International, 2020 to 2025."
@@ -877,6 +958,7 @@
           {
             "cle": "runbooks",
             "label": {"fr": "runbooks", "en": "runbooks"},
+            "competence": "runbooks",
             "tip": null
           }
         ],
@@ -894,6 +976,7 @@
           {
             "cle": "Flux CD",
             "label": {"fr": "Flux CD", "en": "Flux CD"},
+            "competence": "flux-cd",
             "tip": {
               "fr": "GitOps via Flux sur le cluster k3s que je fais tourner depuis mai 2025.",
               "en": "GitOps through Flux on the k3s cluster I have run since May 2025."
@@ -902,6 +985,7 @@
           {
             "cle": "GitHub Actions",
             "label": {"fr": "GitHub Actions", "en": "GitHub Actions"},
+            "competence": "github-actions",
             "tip": {
               "fr": "GitHub Actions fait tourner le pipeline de ma propre plateforme avec Ansible et Terraform, et faisait partie de la CI/CD chez DoiT.",
               "en": "GitHub Actions runs the pipeline for my own platform with Ansible and Terraform, and was part of the CI/CD at DoiT."
@@ -910,6 +994,7 @@
           {
             "cle": "Azure DevOps",
             "label": {"fr": "Azure DevOps", "en": "Azure DevOps"},
+            "competence": "azure-devops",
             "tip": {
               "fr": "Certification Azure DevOps Engineer Expert, de février 2020 à février 2027, et le travail CI/CD qu'elle adosse.",
               "en": "Azure DevOps Engineer Expert certification, February 2020 to February 2027, and the CI/CD work it backs."
@@ -918,6 +1003,7 @@
           {
             "cle": "Jenkins",
             "label": {"fr": "Jenkins", "en": "Jenkins"},
+            "competence": "jenkins",
             "tip": {
               "fr": "La plateforme CI/CD basée sur Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, avec authentification SAML pour l'accès aux pipelines.",
               "en": "The Jenkins-based CI/CD platform on GKE I designed and delivered at Cloudreach, with SAML authentication for pipeline access."
@@ -926,11 +1012,13 @@
           {
             "cle": "CodePipeline",
             "label": {"fr": "CodePipeline", "en": "CodePipeline"},
+            "competence": "codepipeline",
             "tip": null
           },
           {
             "cle": "CodeBuild",
             "label": {"fr": "CodeBuild", "en": "CodeBuild"},
+            "competence": "codebuild",
             "tip": null
           }
         ],
@@ -948,6 +1036,7 @@
           {
             "cle": "MCP servers",
             "label": {"fr": "serveurs MCP", "en": "MCP servers"},
+            "competence": "serveurs-mcp",
             "tip": {
               "fr": "Des serveurs MCP pour agents IA sur mon cluster k3s, et le serveur MCP livré avec tronic-printer-app.",
               "en": "MCP servers for AI agents on my k3s cluster, and the MCP server shipped with tronic-printer-app."
@@ -956,31 +1045,37 @@
           {
             "cle": "agent harnesses",
             "label": {"fr": "harnais d'agents", "en": "agent harnesses"},
+            "competence": "harnais-d-agents",
             "tip": null
           },
           {
             "cle": "LLMOps",
             "label": {"fr": "LLMOps", "en": "LLMOps"},
+            "competence": "llmops",
             "tip": null
           },
           {
             "cle": "RAG",
             "label": {"fr": "RAG", "en": "RAG"},
+            "competence": "rag",
             "tip": null
           },
           {
             "cle": "AI governance & cost",
             "label": {"fr": "gouvernance et coûts de l'IA", "en": "AI governance & cost"},
+            "competence": "gouvernance-et-couts-de-l-ia",
             "tip": null
           },
           {
             "cle": "Azure OpenAI",
             "label": {"fr": "Azure OpenAI", "en": "Azure OpenAI"},
+            "competence": "azure-openai",
             "tip": null
           },
           {
             "cle": "Bedrock",
             "label": {"fr": "Bedrock", "en": "Bedrock"},
+            "competence": "bedrock",
             "tip": null
           }
         ],
@@ -998,6 +1093,7 @@
           {
             "cle": "Python",
             "label": {"fr": "Python", "en": "Python"},
+            "competence": "python",
             "tip": {
               "fr": "Python dans la CI/CD en CDK chez DoiT International, et dans bc250-gateway, memedl et ha-carel-pcoweb.",
               "en": "Python in the CDK CI/CD at DoiT International, and in bc250-gateway, memedl and ha-carel-pcoweb."
@@ -1006,31 +1102,37 @@
           {
             "cle": "Bash",
             "label": {"fr": "Bash", "en": "Bash"},
+            "competence": "bash",
             "tip": null
           },
           {
             "cle": "PowerShell",
             "label": {"fr": "PowerShell", "en": "PowerShell"},
+            "competence": "powershell",
             "tip": null
           },
           {
             "cle": "Rust",
             "label": {"fr": "Rust", "en": "Rust"},
+            "competence": "rust",
             "tip": null
           },
           {
             "cle": "Linux",
             "label": {"fr": "Linux", "en": "Linux"},
+            "competence": "linux",
             "tip": null
           },
           {
             "cle": "Windows",
             "label": {"fr": "Windows", "en": "Windows"},
+            "competence": "windows",
             "tip": null
           },
           {
             "cle": "Active Directory",
             "label": {"fr": "Active Directory", "en": "Active Directory"},
+            "competence": "active-directory",
             "tip": {
               "fr": "Active Directory et Windows Server sur AWS Workspaces, sur la landing zone livrée chez Cloudreach.",
               "en": "Active Directory and Windows Server on AWS Workspaces, on the landing zone delivered at Cloudreach."
@@ -1038,6 +1140,678 @@
           }
         ],
         "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+      }
+    ],
+    "registre": [
+      {
+        "cle": "iam",
+        "libelle": {"fr": "IAM", "en": "IAM"},
+        "definition": {
+          "fr": "IAM dans les landing zones AWS multi-comptes : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, chez DoiT International de 2020 à 2025.",
+          "en": "IAM in multi-account AWS landing zones: Security Hub, Inspector and IAM Access Analyzer as the starting controls, at DoiT International 2020 to 2025."
+        }
+      },
+      {
+        "cle": "organizations",
+        "libelle": {"fr": "Organizations", "en": "Organizations"},
+        "definition": {
+          "fr": "Organizations : la structure multi-comptes des landing zones AWS chez DoiT International, de 2020 à 2025.",
+          "en": "Organizations: the multi-account structure of the AWS landing zones at DoiT International, 2020 to 2025."
+        }
+      },
+      {
+        "cle": "ec2",
+        "libelle": {"fr": "EC2", "en": "EC2"},
+        "definition": null
+      },
+      {
+        "cle": "ecs",
+        "libelle": {"fr": "ECS", "en": "ECS"},
+        "definition": null
+      },
+      {
+        "cle": "rds",
+        "libelle": {"fr": "RDS", "en": "RDS"},
+        "definition": null
+      },
+      {
+        "cle": "elb-alb",
+        "libelle": {"fr": "ELB/ALB", "en": "ELB/ALB"},
+        "definition": null
+      },
+      {
+        "cle": "s3",
+        "libelle": {"fr": "S3", "en": "S3"},
+        "definition": null
+      },
+      {
+        "cle": "dynamodb",
+        "libelle": {"fr": "DynamoDB", "en": "DynamoDB"},
+        "definition": null
+      },
+      {
+        "cle": "lambda",
+        "libelle": {"fr": "Lambda", "en": "Lambda"},
+        "definition": {
+          "fr": "Lambda : automatisation de la gouvernance avec Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.",
+          "en": "Lambda: governance automation with Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach."
+        }
+      },
+      {
+        "cle": "systems-manager",
+        "libelle": {"fr": "Systems Manager", "en": "Systems Manager"},
+        "definition": {
+          "fr": "Systems Manager : automatisation de la gouvernance avec Lambda, Step Functions et Okta sur une landing zone AWS chez Cloudreach.",
+          "en": "Systems Manager: governance automation with Lambda, Step Functions and Okta on an AWS landing zone at Cloudreach."
+        }
+      },
+      {
+        "cle": "bedrock",
+        "libelle": {"fr": "Bedrock", "en": "Bedrock"},
+        "definition": null
+      },
+      {
+        "cle": "entra-id",
+        "libelle": {"fr": "Entra ID", "en": "Entra ID"},
+        "definition": null
+      },
+      {
+        "cle": "app-service",
+        "libelle": {"fr": "App Service", "en": "App Service"},
+        "definition": null
+      },
+      {
+        "cle": "cosmos-db",
+        "libelle": {"fr": "Cosmos DB", "en": "Cosmos DB"},
+        "definition": null
+      },
+      {
+        "cle": "static-web-apps",
+        "libelle": {"fr": "Static Web Apps", "en": "Static Web Apps"},
+        "definition": null
+      },
+      {
+        "cle": "azure-sql",
+        "libelle": {"fr": "Azure SQL", "en": "Azure SQL"},
+        "definition": null
+      },
+      {
+        "cle": "key-vault",
+        "libelle": {"fr": "Key Vault", "en": "Key Vault"},
+        "definition": null
+      },
+      {
+        "cle": "azure-ai",
+        "libelle": {"fr": "Azure AI", "en": "Azure AI"},
+        "definition": null
+      },
+      {
+        "cle": "cloud-iam",
+        "libelle": {"fr": "Cloud IAM", "en": "Cloud IAM"},
+        "definition": null
+      },
+      {
+        "cle": "compute-engine",
+        "libelle": {"fr": "Compute Engine", "en": "Compute Engine"},
+        "definition": null
+      },
+      {
+        "cle": "cloud-storage",
+        "libelle": {"fr": "Cloud Storage", "en": "Cloud Storage"},
+        "definition": null
+      },
+      {
+        "cle": "cloud-sql",
+        "libelle": {"fr": "Cloud SQL", "en": "Cloud SQL"},
+        "definition": null
+      },
+      {
+        "cle": "cloud-run",
+        "libelle": {"fr": "Cloud Run", "en": "Cloud Run"},
+        "definition": null
+      },
+      {
+        "cle": "gke",
+        "libelle": {"fr": "GKE", "en": "GKE"},
+        "definition": {
+          "fr": "GKE a hébergé la plateforme CI/CD Jenkins que j'ai conçue et livrée chez Cloudreach, de 2017 à 2020.",
+          "en": "GKE hosted the Jenkins CI/CD platform I designed and delivered at Cloudreach, 2017 to 2020."
+        }
+      },
+      {
+        "cle": "cloud-functions",
+        "libelle": {"fr": "Cloud Functions", "en": "Cloud Functions"},
+        "definition": null
+      },
+      {
+        "cle": "multi-cloud",
+        "libelle": {"fr": "multi-cloud", "en": "multi-cloud"},
+        "definition": null
+      },
+      {
+        "cle": "landing-zones",
+        "libelle": {"fr": "landing zones", "en": "landing zones"},
+        "definition": {
+          "fr": "Landing zones AWS multi-comptes chez DoiT International, de 2020 à 2025, et au sein d'une équipe de 4 personnes pour un client multinational chez Cloudreach.",
+          "en": "Multi-account AWS landing zones at DoiT International, 2020 to 2025, and inside a 4-person team for a multinational client at Cloudreach."
+        }
+      },
+      {
+        "cle": "datalakes",
+        "libelle": {"fr": "datalakes", "en": "datalakes"},
+        "definition": null
+      },
+      {
+        "cle": "scalabilite",
+        "libelle": {"fr": "scalabilité", "en": "scalability"},
+        "definition": null
+      },
+      {
+        "cle": "haute-disponibilite",
+        "libelle": {"fr": "haute disponibilité", "en": "high availability"},
+        "definition": null
+      },
+      {
+        "cle": "reprise-apres-sinistre",
+        "libelle": {"fr": "reprise après sinistre", "en": "disaster recovery"},
+        "definition": null
+      },
+      {
+        "cle": "finops",
+        "libelle": {"fr": "FinOps", "en": "FinOps"},
+        "definition": {
+          "fr": "FinOps : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients chez DoiT International.",
+          "en": "FinOps: TCO modelling, cost optimisation, technical workshops and customer enablement at DoiT International."
+        }
+      },
+      {
+        "cle": "well-architected",
+        "libelle": {"fr": "Well-Architected", "en": "Well-Architected"},
+        "definition": {
+          "fr": "10+ revues AWS Well-Architected dans la zone EMEA chez DoiT International, avec des constats transformés en plans de remédiation.",
+          "en": "10+ AWS Well-Architected Reviews across EMEA at DoiT International, with findings turned into remediation plans."
+        }
+      },
+      {
+        "cle": "durcissement",
+        "libelle": {"fr": "durcissement", "en": "hardening"},
+        "definition": null
+      },
+      {
+        "cle": "gestion-des-secrets",
+        "libelle": {"fr": "gestion des secrets", "en": "secrets management"},
+        "definition": null
+      },
+      {
+        "cle": "chiffrement",
+        "libelle": {"fr": "chiffrement", "en": "encryption"},
+        "definition": null
+      },
+      {
+        "cle": "cspm",
+        "libelle": {"fr": "CSPM", "en": "CSPM"},
+        "definition": null
+      },
+      {
+        "cle": "audit",
+        "libelle": {"fr": "audit", "en": "audit"},
+        "definition": null
+      },
+      {
+        "cle": "reponse-a-incident",
+        "libelle": {"fr": "réponse à incident", "en": "incident response"},
+        "definition": null
+      },
+      {
+        "cle": "modelisation-tco",
+        "libelle": {"fr": "modélisation TCO", "en": "TCO modelling"},
+        "definition": {
+          "fr": "La modélisation TCO dans le travail FinOps et conseil chez DoiT International.",
+          "en": "TCO modelling in the FinOps and cost advisory work at DoiT International."
+        }
+      },
+      {
+        "cle": "optimisation-des-couts",
+        "libelle": {"fr": "optimisation des coûts", "en": "cost optimisation"},
+        "definition": {
+          "fr": "L'optimisation des coûts dans le conseil FinOps et dans la remédiation Well-Architected chez DoiT International.",
+          "en": "Cost optimisation in the FinOps advisory work and in Well-Architected remediation at DoiT International."
+        }
+      },
+      {
+        "cle": "strategie-de-migration",
+        "libelle": {"fr": "stratégie de migration", "en": "migration strategy"},
+        "definition": {
+          "fr": "Stratégie de migration : le séquencement décidé avant que la première charge de travail n'arrive, sur des sorties de datacenters clients.",
+          "en": "Migration strategy: sequencing decided before the first workload lands, on moves out of customer datacentres."
+        }
+      },
+      {
+        "cle": "poc",
+        "libelle": {"fr": "POC", "en": "POCs"},
+        "definition": null
+      },
+      {
+        "cle": "ateliers-techniques",
+        "libelle": {"fr": "ateliers techniques", "en": "technical workshops"},
+        "definition": {
+          "fr": "Ateliers techniques animés avec les équipes commerciales chez DoiT International.",
+          "en": "Technical workshops run with Sales at DoiT International."
+        }
+      },
+      {
+        "cle": "accompagnement-des-clients",
+        "libelle": {"fr": "accompagnement des clients", "en": "customer enablement"},
+        "definition": null
+      },
+      {
+        "cle": "conception-vpc-vnet",
+        "libelle": {"fr": "conception VPC/VNet", "en": "VPC/VNet design"},
+        "definition": null
+      },
+      {
+        "cle": "routage",
+        "libelle": {"fr": "routage", "en": "routing"},
+        "definition": null
+      },
+      {
+        "cle": "pare-feu",
+        "libelle": {"fr": "pare-feu", "en": "firewalls"},
+        "definition": null
+      },
+      {
+        "cle": "vpn",
+        "libelle": {"fr": "VPN", "en": "VPN"},
+        "definition": null
+      },
+      {
+        "cle": "direct-connect",
+        "libelle": {"fr": "Direct Connect", "en": "Direct Connect"},
+        "definition": null
+      },
+      {
+        "cle": "transit-gateway",
+        "libelle": {"fr": "Transit Gateway", "en": "Transit Gateway"},
+        "definition": {
+          "fr": "Transit Gateway : le réseau multi-VPC d'entreprise, dans le travail de landing zone AWS livré chez Cloudreach et sur les environnements clients de DoiT International, de 2020 à 2025.",
+          "en": "Transit Gateway: multi-VPC enterprise networking, in the AWS Landing Zone work delivered at Cloudreach and across the DoiT International customer environments, 2020 to 2025."
+        }
+      },
+      {
+        "cle": "nat",
+        "libelle": {"fr": "NAT", "en": "NAT"},
+        "definition": null
+      },
+      {
+        "cle": "route-53",
+        "libelle": {"fr": "Route 53", "en": "Route 53"},
+        "definition": null
+      },
+      {
+        "cle": "terraform",
+        "libelle": {"fr": "Terraform", "en": "Terraform"},
+        "definition": {
+          "fr": "Terraform pour le DNS, AWS SES et Proxmox sur ma propre plateforme, et l'autoscaling géré par Terraform sur le pipeline GKE chez Cloudreach.",
+          "en": "Terraform for DNS, AWS SES and Proxmox on my own platform, and Terraform-managed autoscaling on the GKE pipeline at Cloudreach."
+        }
+      },
+      {
+        "cle": "cloudformation",
+        "libelle": {"fr": "CloudFormation", "en": "CloudFormation"},
+        "definition": null
+      },
+      {
+        "cle": "cdk",
+        "libelle": {"fr": "CDK", "en": "CDK"},
+        "definition": {
+          "fr": "Python CDK dans le travail CI/CD chez DoiT International, avec Terraform, Pulumi et GitHub Actions.",
+          "en": "Python CDK in the CI/CD work at DoiT International, with Terraform, Pulumi and GitHub Actions."
+        }
+      },
+      {
+        "cle": "ansible",
+        "libelle": {"fr": "Ansible", "en": "Ansible"},
+        "definition": {
+          "fr": "Ansible gère mon cluster k3s comme code, avec Terraform et GitHub Actions, depuis mai 2025.",
+          "en": "Ansible manages my k3s cluster as code, with Terraform and GitHub Actions, since May 2025."
+        }
+      },
+      {
+        "cle": "azure-arm",
+        "libelle": {"fr": "Azure ARM", "en": "Azure ARM"},
+        "definition": null
+      },
+      {
+        "cle": "kubernetes-eks-gke",
+        "libelle": {"fr": "Kubernetes (EKS, GKE)", "en": "Kubernetes (EKS, GKE)"},
+        "definition": {
+          "fr": "Kubernetes sur GKE pour la plateforme CI/CD chez Cloudreach, et sur k3s avec Helm sur mon propre cluster depuis mai 2025.",
+          "en": "Kubernetes on GKE for the CI/CD platform at Cloudreach, and on k3s with Helm on my own cluster since May 2025."
+        }
+      },
+      {
+        "cle": "docker",
+        "libelle": {"fr": "Docker", "en": "Docker"},
+        "definition": {
+          "fr": "Images Docker construites et livrées vers Google Cloud Repository depuis le pipeline GKE chez Cloudreach.",
+          "en": "Docker images built and delivered to Google Cloud Repository from the GKE pipeline at Cloudreach."
+        }
+      },
+      {
+        "cle": "helm",
+        "libelle": {"fr": "Helm", "en": "Helm"},
+        "definition": null
+      },
+      {
+        "cle": "k3s",
+        "libelle": {"fr": "k3s", "en": "k3s"},
+        "definition": {
+          "fr": "Un cluster k3s multi-noeuds avec Helm, Flux, PostgreSQL et des serveurs MCP, depuis mai 2025, supervisé avec Grafana.",
+          "en": "A multi-node k3s cluster with Helm, Flux, PostgreSQL and MCP servers, run since May 2025 and monitored with Grafana."
+        }
+      },
+      {
+        "cle": "depannage-de-clusters",
+        "libelle": {"fr": "dépannage de clusters", "en": "cluster troubleshooting"},
+        "definition": null
+      },
+      {
+        "cle": "sns-sqs",
+        "libelle": {"fr": "SNS/SQS", "en": "SNS/SQS"},
+        "definition": null
+      },
+      {
+        "cle": "step-functions",
+        "libelle": {"fr": "Step Functions", "en": "Step Functions"},
+        "definition": {
+          "fr": "Step Functions : automatisation de la gouvernance avec Lambda, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.",
+          "en": "Step Functions: governance automation with Lambda, Systems Manager and Okta on an AWS landing zone at Cloudreach."
+        }
+      },
+      {
+        "cle": "eventbridge",
+        "libelle": {"fr": "EventBridge", "en": "EventBridge"},
+        "definition": null
+      },
+      {
+        "cle": "plateformes-evenementielles",
+        "libelle": {"fr": "plateformes événementielles", "en": "event-driven platforms"},
+        "definition": null
+      },
+      {
+        "cle": "cloudwatch",
+        "libelle": {"fr": "CloudWatch", "en": "CloudWatch"},
+        "definition": null
+      },
+      {
+        "cle": "x-ray",
+        "libelle": {"fr": "X-Ray", "en": "X-Ray"},
+        "definition": null
+      },
+      {
+        "cle": "datadog",
+        "libelle": {"fr": "Datadog", "en": "Datadog"},
+        "definition": null
+      },
+      {
+        "cle": "grafana",
+        "libelle": {"fr": "Grafana", "en": "Grafana"},
+        "definition": {
+          "fr": "Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025.",
+          "en": "Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025."
+        }
+      },
+      {
+        "cle": "alerting",
+        "libelle": {"fr": "alerting", "en": "alerting"},
+        "definition": null
+      },
+      {
+        "cle": "astreinte",
+        "libelle": {"fr": "astreinte", "en": "on-call"},
+        "definition": null
+      },
+      {
+        "cle": "rca",
+        "libelle": {"fr": "RCA", "en": "RCA"},
+        "definition": {
+          "fr": "RCA : l'analyse de cause racine sur les incidents de production des environnements clients que j'ai suivis chez DoiT International, de 2020 à 2025.",
+          "en": "RCA: root cause analysis on production incidents in the customer environments I worked across at DoiT International, 2020 to 2025."
+        }
+      },
+      {
+        "cle": "runbooks",
+        "libelle": {"fr": "runbooks", "en": "runbooks"},
+        "definition": null
+      },
+      {
+        "cle": "flux-cd",
+        "libelle": {"fr": "Flux CD", "en": "Flux CD"},
+        "definition": {
+          "fr": "GitOps via Flux sur le cluster k3s que je fais tourner depuis mai 2025.",
+          "en": "GitOps through Flux on the k3s cluster I have run since May 2025."
+        }
+      },
+      {
+        "cle": "github-actions",
+        "libelle": {"fr": "GitHub Actions", "en": "GitHub Actions"},
+        "definition": {
+          "fr": "GitHub Actions fait tourner le pipeline de ma propre plateforme avec Ansible et Terraform, et faisait partie de la CI/CD chez DoiT.",
+          "en": "GitHub Actions runs the pipeline for my own platform with Ansible and Terraform, and was part of the CI/CD at DoiT."
+        }
+      },
+      {
+        "cle": "azure-devops",
+        "libelle": {"fr": "Azure DevOps", "en": "Azure DevOps"},
+        "definition": {
+          "fr": "Certification Azure DevOps Engineer Expert, de février 2020 à février 2027, et le travail CI/CD qu'elle adosse.",
+          "en": "Azure DevOps Engineer Expert certification, February 2020 to February 2027, and the CI/CD work it backs."
+        }
+      },
+      {
+        "cle": "jenkins",
+        "libelle": {"fr": "Jenkins", "en": "Jenkins"},
+        "definition": {
+          "fr": "La plateforme CI/CD basée sur Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, avec authentification SAML pour l'accès aux pipelines.",
+          "en": "The Jenkins-based CI/CD platform on GKE I designed and delivered at Cloudreach, with SAML authentication for pipeline access."
+        }
+      },
+      {
+        "cle": "codepipeline",
+        "libelle": {"fr": "CodePipeline", "en": "CodePipeline"},
+        "definition": null
+      },
+      {
+        "cle": "codebuild",
+        "libelle": {"fr": "CodeBuild", "en": "CodeBuild"},
+        "definition": null
+      },
+      {
+        "cle": "serveurs-mcp",
+        "libelle": {"fr": "serveurs MCP", "en": "MCP servers"},
+        "definition": {
+          "fr": "Des serveurs MCP pour agents IA sur mon cluster k3s, et le serveur MCP livré avec tronic-printer-app.",
+          "en": "MCP servers for AI agents on my k3s cluster, and the MCP server shipped with tronic-printer-app."
+        }
+      },
+      {
+        "cle": "harnais-d-agents",
+        "libelle": {"fr": "harnais d'agents", "en": "agent harnesses"},
+        "definition": null
+      },
+      {
+        "cle": "llmops",
+        "libelle": {"fr": "LLMOps", "en": "LLMOps"},
+        "definition": null
+      },
+      {
+        "cle": "rag",
+        "libelle": {"fr": "RAG", "en": "RAG"},
+        "definition": null
+      },
+      {
+        "cle": "gouvernance-et-couts-de-l-ia",
+        "libelle": {"fr": "gouvernance et coûts de l'IA", "en": "AI governance & cost"},
+        "definition": null
+      },
+      {
+        "cle": "azure-openai",
+        "libelle": {"fr": "Azure OpenAI", "en": "Azure OpenAI"},
+        "definition": null
+      },
+      {
+        "cle": "python",
+        "libelle": {"fr": "Python", "en": "Python"},
+        "definition": {
+          "fr": "Python dans la CI/CD en CDK chez DoiT International, et dans bc250-gateway, memedl et ha-carel-pcoweb.",
+          "en": "Python in the CDK CI/CD at DoiT International, and in bc250-gateway, memedl and ha-carel-pcoweb."
+        }
+      },
+      {
+        "cle": "bash",
+        "libelle": {"fr": "Bash", "en": "Bash"},
+        "definition": null
+      },
+      {
+        "cle": "powershell",
+        "libelle": {"fr": "PowerShell", "en": "PowerShell"},
+        "definition": null
+      },
+      {
+        "cle": "rust",
+        "libelle": {"fr": "Rust", "en": "Rust"},
+        "definition": null
+      },
+      {
+        "cle": "linux",
+        "libelle": {"fr": "Linux", "en": "Linux"},
+        "definition": null
+      },
+      {
+        "cle": "windows",
+        "libelle": {"fr": "Windows", "en": "Windows"},
+        "definition": null
+      },
+      {
+        "cle": "active-directory",
+        "libelle": {"fr": "Active Directory", "en": "Active Directory"},
+        "definition": {
+          "fr": "Active Directory et Windows Server sur AWS Workspaces, sur la landing zone livrée chez Cloudreach.",
+          "en": "Active Directory and Windows Server on AWS Workspaces, on the landing zone delivered at Cloudreach."
+        }
+      },
+      {
+        "cle": "reseau",
+        "libelle": {"fr": "réseau", "en": "networking"},
+        "definition": null
+      },
+      {
+        "cle": "stockage",
+        "libelle": {"fr": "stockage", "en": "storage"},
+        "definition": null
+      },
+      {
+        "cle": "automatisation",
+        "libelle": {"fr": "automatisation", "en": "automation"},
+        "definition": null
+      },
+      {
+        "cle": "gouvernance",
+        "libelle": {"fr": "gouvernance", "en": "governance"},
+        "definition": null
+      },
+      {
+        "cle": "migrations",
+        "libelle": {"fr": "migrations", "en": "migrations"},
+        "definition": null
+      },
+      {
+        "cle": "observabilite",
+        "libelle": {"fr": "observabilité", "en": "observability"},
+        "definition": null
+      },
+      {
+        "cle": "ci-cd",
+        "libelle": {"fr": "CI/CD", "en": "CI/CD"},
+        "definition": null
+      },
+      {
+        "cle": "integration-reseau",
+        "libelle": {"fr": "intégration réseau", "en": "network integration"},
+        "definition": null
+      },
+      {
+        "cle": "sans-fil",
+        "libelle": {"fr": "sans-fil", "en": "wireless"},
+        "definition": null
+      },
+      {
+        "cle": "avant-vente",
+        "libelle": {"fr": "avant-vente", "en": "pre-sales"},
+        "definition": null
+      },
+      {
+        "cle": "reseaux-et-telecommunications",
+        "libelle": {"fr": "réseaux et télécommunications", "en": "networks and telecommunications"},
+        "definition": null
+      },
+      {
+        "cle": "informatique-multimedia",
+        "libelle": {"fr": "informatique multimédia", "en": "multimedia computing"},
+        "definition": null
+      },
+      {
+        "cle": "fastapi",
+        "libelle": {"fr": "FastAPI", "en": "FastAPI"},
+        "definition": null
+      },
+      {
+        "cle": "kubernetes",
+        "libelle": {"fr": "Kubernetes", "en": "Kubernetes"},
+        "definition": null
+      },
+      {
+        "cle": "wake-on-lan",
+        "libelle": {"fr": "wake-on-LAN", "en": "wake-on-LAN"},
+        "definition": null
+      },
+      {
+        "cle": "home-assistant-hacs",
+        "libelle": {"fr": "Home Assistant (HACS)", "en": "Home Assistant (HACS)"},
+        "definition": {
+          "fr": "Intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb",
+          "en": "Read-only Home Assistant integration for a Dimplex heat pump on a Carel pCOWeb controller"
+        }
+      },
+      {
+        "cle": "javascript",
+        "libelle": {"fr": "JavaScript", "en": "JavaScript"},
+        "definition": null
+      },
+      {
+        "cle": "rune",
+        "libelle": {"fr": "Rune", "en": "Rune"},
+        "definition": null
+      },
+      {
+        "cle": "shell",
+        "libelle": {"fr": "Shell", "en": "Shell"},
+        "definition": null
+      },
+      {
+        "cle": "jinja",
+        "libelle": {"fr": "Jinja", "en": "Jinja"},
+        "definition": null
+      },
+      {
+        "cle": "typescript",
+        "libelle": {"fr": "TypeScript", "en": "TypeScript"},
+        "definition": null
+      },
+      {
+        "cle": "on-device-app",
+        "libelle": {"fr": "on-device app", "en": "on-device app"},
+        "definition": null
       }
     ]
   },
@@ -1206,6 +1980,7 @@
     "entrees": [
       {
         "id": "bc250-gateway",
+        "competences": ["python", "fastapi", "kubernetes", "wake-on-lan"],
         "nom": {"fr": "bc250-gateway", "en": "bc250-gateway"},
         "categorie": "standalone",
         "description": {
@@ -1225,6 +2000,7 @@
       },
       {
         "id": "memedl",
+        "competences": ["python"],
         "nom": {"fr": "memedl", "en": "memedl"},
         "categorie": "standalone",
         "description": {
@@ -1244,6 +2020,7 @@
       },
       {
         "id": "ha-carel-pcoweb",
+        "competences": ["python", "home-assistant-hacs"],
         "nom": {"fr": "ha-carel-pcoweb", "en": "ha-carel-pcoweb"},
         "categorie": "homeassistant",
         "description": {
@@ -1263,6 +2040,7 @@
       },
       {
         "id": "hermes-adaptive-effort",
+        "competences": ["python"],
         "nom": {"fr": "Hermes Adaptive Effort", "en": "Hermes Adaptive Effort"},
         "categorie": "hermes",
         "description": {
@@ -1291,6 +2069,7 @@
       },
       {
         "id": "hermes-vitals-light",
+        "competences": ["javascript"],
         "nom": {"fr": "Hermes Vitals Light", "en": "Hermes Vitals Light"},
         "categorie": "hermes",
         "description": {"fr": "L'état du serveur dans la barre d'état de Hermes Desktop", "en": "Server health in the Hermes Desktop status bar"},
@@ -1316,6 +2095,7 @@
       },
       {
         "id": "hermes-whoami",
+        "competences": ["javascript"],
         "nom": {"fr": "whoami", "en": "whoami"},
         "categorie": "hermes",
         "description": {"fr": "Affiche le profil que la prochaine session utilisera", "en": "Shows which profile the next session will use"},
@@ -1341,6 +2121,7 @@
       },
       {
         "id": "hermes-compute-priority",
+        "competences": ["python"],
         "nom": {"fr": "Hermes Compute Priority", "en": "Hermes Compute Priority"},
         "categorie": "hermes",
         "description": {
@@ -1369,6 +2150,7 @@
       },
       {
         "id": "hermes-hindsight-plus",
+        "competences": ["python"],
         "nom": {"fr": "Hermes Hindsight Plus", "en": "Hermes Hindsight Plus"},
         "categorie": "hermes",
         "description": {
@@ -1388,6 +2170,7 @@
       },
       {
         "id": "tronic-printer-app",
+        "competences": ["rust", "rune", "serveurs-mcp"],
         "nom": {"fr": "tronic-printer-app", "en": "tronic-printer-app"},
         "categorie": "standalone",
         "description": {
@@ -1412,6 +2195,7 @@
       },
       {
         "id": "opencode-new-session",
+        "competences": ["javascript"],
         "nom": {"fr": "opencode-new-session", "en": "opencode-new-session"},
         "categorie": "opencode",
         "description": {
@@ -1431,6 +2215,7 @@
       },
       {
         "id": "bc250-ansible",
+        "competences": ["python", "shell", "jinja"],
         "nom": {"fr": "bc250-ansible", "en": "bc250-ansible"},
         "categorie": "standalone",
         "description": {
@@ -1453,6 +2238,7 @@
       },
       {
         "id": "hermes-model-presets",
+        "competences": ["python"],
         "nom": {"fr": "Hermes Model Presets", "en": "Hermes Model Presets"},
         "categorie": "hermes",
         "description": {
@@ -1472,6 +2258,7 @@
       },
       {
         "id": "opencode-model-presets",
+        "competences": ["javascript"],
         "nom": {"fr": "opencode-model-presets", "en": "opencode-model-presets"},
         "categorie": "opencode",
         "description": {
@@ -1491,6 +2278,7 @@
       },
       {
         "id": "hermes-plugin-lanes",
+        "competences": ["python"],
         "nom": {"fr": "Hermes Plugin Lanes", "en": "Hermes Plugin Lanes"},
         "categorie": "hermes",
         "description": {
@@ -1510,6 +2298,7 @@
       },
       {
         "id": "opencode-a2a",
+        "competences": ["typescript"],
         "nom": {"fr": "opencode-a2a", "en": "opencode-a2a"},
         "categorie": "opencode",
         "description": {
@@ -1529,6 +2318,7 @@
       },
       {
         "id": "offpeak",
+        "competences": ["javascript"],
         "nom": {"fr": "offpeak", "en": "offpeak"},
         "categorie": "hermes",
         "description": {
@@ -1554,6 +2344,7 @@
       },
       {
         "id": "busybar-apps-dev",
+        "competences": ["python"],
         "nom": {"fr": "busybar-apps-dev", "en": "busybar-apps-dev"},
         "categorie": "busybar",
         "description": {
@@ -1579,6 +2370,7 @@
       },
       {
         "id": "busybar-halloween-clock",
+        "competences": ["python", "javascript", "on-device-app"],
         "nom": {"fr": "busybar-halloween-clock", "en": "busybar-halloween-clock"},
         "categorie": "busybar",
         "description": {
@@ -1602,6 +2394,7 @@
     "experiences": [
       {
         "id": "secteur-public",
+        "competences": ["reseau", "stockage", "automatisation"],
         "periode": {"fr": "nov. 2026 à aujourd'hui", "en": "Nov 2026 to Present"},
         "poste": {"fr": "Architecte Cloud Souverain", "en": "Sovereign Cloud Architect"},
         "organisation": {"fr": "Mission confidentielle - secteur public", "en": "Confidential engagement - public sector"},
@@ -1610,6 +2403,7 @@
       },
       {
         "id": "independant",
+        "competences": ["k3s", "flux-cd", "serveurs-mcp", "observabilite"],
         "periode": {"fr": "mai 2025 - nov. 2026", "en": "May 2025 - Nov 2026"},
         "poste": {"fr": "Pause carrière : plateforme, k3s, Flux CD, agents IA", "en": "Career break: platform engineering, k3s, Flux CD, AI agents"},
         "organisation": {"fr": "Indépendant", "en": "Independent"},
@@ -1618,6 +2412,7 @@
       },
       {
         "id": "doit-international",
+        "competences": ["landing-zones", "gouvernance", "finops", "migrations"],
         "periode": {"fr": "nov. 2020 - mai 2025", "en": "Nov 2020 - May 2025"},
         "poste": {"fr": "Cloud Architect, puis Senior Cloud Architect (à partir de 2022)", "en": "Cloud Architect, then Senior Cloud Architect (from 2022)"},
         "organisation": {"fr": "DoiT International, France (télétravail)", "en": "DoiT International, France (remote)"},
@@ -1626,6 +2421,7 @@
       },
       {
         "id": "cloudreach",
+        "competences": ["ci-cd", "gke", "landing-zones", "datalakes"],
         "periode": {"fr": "oct. 2017 - nov. 2020", "en": "Oct 2017 - Nov 2020"},
         "poste": {"fr": "Cloud Systems Developer", "en": "Cloud Systems Developer"},
         "organisation": {"fr": "Cloudreach, Paris (hybride)", "en": "Cloudreach, Paris (hybrid)"},
@@ -1634,6 +2430,7 @@
       },
       {
         "id": "exaprobe-econocom",
+        "competences": ["integration-reseau", "sans-fil", "avant-vente"],
         "periode": {"fr": "2014 - 2017", "en": "2014 - 2017"},
         "poste": {"fr": "Ingénieur intégration (apprenti)", "en": "Integration Engineer (apprentice)"},
         "organisation": {"fr": "Exaprobe-Econocom, Rennes", "en": "Exaprobe-Econocom, Rennes"},
@@ -1644,6 +2441,7 @@
     "formation": [
       {
         "id": "enssat",
+        "competences": ["informatique-multimedia", "reseau"],
         "periode": {"fr": "2014 - 2017", "en": "2014 - 2017"},
         "diplome": {
           "fr": "Diplôme d'ingénieur (apprentissage), informatique multimédia et réseau",
@@ -1657,6 +2455,7 @@
       },
       {
         "id": "iut-saint-malo",
+        "competences": ["reseaux-et-telecommunications"],
         "periode": {"fr": "2012 - 2014", "en": "2012 - 2014"},
         "diplome": {"fr": "DUT réseaux et télécommunications", "en": "University diploma in technology (DUT), networks and telecommunications"},
         "etablissement": {"fr": "Institut universitaire de technologie de Saint-Malo", "en": "Institut Universitaire Technologique de Saint-Malo"},

@@ -185,20 +185,71 @@
 
 /* Sous 44rem, la barre se replie en pastille : six libelles ne tiennent pas en
    une ligne lisible a 360 px, et une cible tactile de 44 px par entree vaut
-   mieux qu'une rangee de mots de 50 px de large. */
+   mieux qu'une rangee de mots de 50 px de large.
+
+   Carte #47, points 1 et 4. La pastille de #27 mesurait de 119,84 a 135,45 px
+   selon le libelle de la section, et son coin bas droit a 0,7 rem de la gouttiere
+   la posait sur le bouton de langue de l'entete : a 320 x 720, defilement 100 px,
+   le clic a 80 % de la largeur du bouton EN atteignait la pastille et ouvrait le
+   panneau. Deux proprietes sont donc tenues ici, et elles se mesurent.
+
+   La largeur ne depend plus du libelle. Repliee, la boite fait 46 px : 44 px de
+   cible tactile plus les deux bordures. C'est la meme valeur pixel a chaque
+   defilement, pour les six sections. Le libelle de section ne tient pas dans ces
+   44 px et ne s'affiche donc que dans le panneau ouvert, dont la largeur est
+   elle aussi fixe : le libelle ne peut plus deplacer le bord gauche de la boite.
+   L'echo reste dans le document et reste aria-hidden (voir nav.js) : la section
+   courante se lit dans la liste, ou l'entree porte aria-current.
+
+   Le coin bas droit est garde, mais la boite y tient dans 46 px et le retrait est
+   celui du module (--nav-inset, 10 px) au lieu de 0,7 rem : a 320 px, son bord
+   gauche est a 264 px, alors que la revue mesure le bord droit du bouton EN a
+   253,5 px, dix pixels devant. Le placement importait moins que l'empreinte : une
+   barre fixe survole le flux par construction, la seule marge de manoeuvre d'un
+   module est donc de reduire la surface qui vole le clic, et de laisser le talon
+   rendre le bas de page au contenu. Mesure des trois placements possibles, au
+   meme protocole : a 320 px, sur tout le defilement, le coin droit couvre 19
+   controles en francais et 22 en anglais, le coin gauche 35 et 31, le centre 34
+   et 33. Le coin droit est garde, et c'est la reduction d'empreinte qui fait le
+   travail, pas le cote. */
 @media (max-width: 43.99em) {
   .nav-dock {
     left: auto;
-    right: .7rem;
+    right: var(--nav-inset);
     margin-inline: 0;
     flex-direction: column-reverse;
     align-items: stretch;
+    width: calc(var(--nav-h) + 2px);
+    padding: 0;
+    border-radius: 999px;
+  }
+
+  .nav-dock[data-open="true"] {
+    width: min(17rem, calc(100vw - 2 * var(--nav-inset)));
     padding: var(--nav-pad);
     border-radius: 16px;
   }
 
   .nav-toggle {
     display: flex;
+    width: 100%;
+    padding-inline: 0;
+    justify-content: center;
+  }
+
+  /* Repliee, la pastille ne montre que le glyphe et le chevron : c'est ce qui lui
+     donne sa largeur stable, et c'est aussi ce qui laisse passer le clic sur le
+     bouton de langue qui defile derriere elle. */
+  .nav-dock:not([data-open="true"]) .nav-tgl-now {
+    display: none;
+  }
+
+  /* Ouvert, le libelle entre dans une boite de largeur fixe : il se coupe au lieu
+     de pousser la bordure. */
+  .nav-tgl-now {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .nav-list {

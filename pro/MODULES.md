@@ -195,10 +195,55 @@ ne touche ni en lecture ni en écriture. Le premier élément actif affiche sa f
 dès le chargement : c'est ce qui dit qu'une puce se lit.
 
 `tests.html` charge `/index.html`, la page rétro, et **aucun fichier de `pro/`** : une porte verte y prouve
-la non-régression de l'autre page, jamais le comportement d'un module. Tant que la carte #42 n'a pas livré
-sa porte, chaque PROOF de module porte ses propres mesures.
+la non-régression de l'autre page, jamais le comportement d'un module. C'est pourquoi `pro/` a la sienne.
 
-Dette : `pro/tools/README.md` dit que les vingt-cinq prises de référence ne changent aucun pixel, vrai
-tant que les slots sont vides ; la première carte qui peint refait ce manifeste et corrige cette phrase.
-Quatre cartes ont peint depuis (#32, #28, #27, #33), donc le manifeste et cette phrase sont périmés, et la
-carte #42 les reprend avec la porte de `pro/`.
+## Porte
+
+```
+node tests/pro-gate.mjs
+```
+
+Elle couvre, mesuré sur `pro/index.html` servi en local : tous les slots que la page porte, leur
+`data-slot`, leur `display: contents` quand ils sont vides, les enfants exacts de chacun, et la feuille qui
+pose une boîte quand un slot rempli en porte une ; un
+`pro:module-ready` par module qui peint et aucun pour une coquille ; l'idempotence du rejeu de chaque
+`pro/js/<nom>.js` de la table de ce fichier ; l'absence de `.l-fr`, `.l-en`, `.fr-only`, `.en-only` dans le
+CSSOM de toutes les feuilles de module, et la langue de ce qu'un module écrit après la bascule ; l'échelle
+d'empilement ; les neuf codepoints interdits ; la page sans JavaScript, comparée à la référence sans
+JavaScript ; l'invariance au pixel hors des slots peints, à hauteur égale (la référence est la page servie
+sans les paires de modules, code et feuilles, tout le reste actif).
+
+La référence du contrôle sans JavaScript n'est plus un commit figé : la porte lit `git rev-parse HEAD^`,
+c'est-à-dire HEAD privé des fichiers de la carte, et l'affiche en entête. Une carte livre un commit qui ne
+touche que ses propres fichiers, donc ce parent est l'état juste avant elle, et la constante ne se périme
+plus à chaque fusion. Si un besoin de comparaison ponctuel se présente, `PRO_GATE_REF=<commit>` remplace la
+référence sans toucher au fichier. Une carte qui change le rendu sans JavaScript hors de son périmètre ne
+se contente pas de déplacer un SHA : elle casse sa propre porte au contrôle 8, et c'est là qu'il faut lire
+la ligne, pas dans une constante.
+
+Le contrôle 1 sépare deux choses que le contrat distingue : un slot vide reste en `display: contents`
+et ne crée aucune boîte ; un slot rempli peut porter une boîte, mais seulement si la règle qui la pose
+vient de `pro/css/<module>.css`, la feuille du module que son `data-slot` nomme. La porte lit la feuille
+gagnante dans le CSSOM, pas la valeur calculée seule, et refuse une boîte posée par `pro.css` ou par la
+feuille d'un autre. Un enfant de slot masqué volontairement (attribut `hidden`, ou `display: none`
+calculé) est exempté de la règle de peinture et cité dans le résumé du contrôle ; il reste soumis à la
+déclaration dans `RACINES`, sinon la porte ne saurait pas dire ce qu'elle n'a pas mesuré.
+
+Les marqueurs du contrôle 8 (`#copy-profile`, `.cc-card`, `.sr-root`, `ul.bars` et leurs voisins) ne sont
+pas jugés légitimes par une liste écrite à la main : chacun est compté dans la page et dans la référence
+sans JavaScript, et seul un écart est une trace. Sans ça, la carte #38 qui a posé `#copy-profile` en HTML
+statique faisait refuser la page pour une raison qui n'a rien à voir avec les modules.
+
+Elle ne couvre pas : le rendu d'une section qu'un module repeint (elle porte un slot peint, la porte
+l'écarte et le dit), les images rasterisées (masquées de la comparaison, leurs boîtes restent comparées),
+les gestes, le clavier et le focus, ni l'accessibilité au-delà de ce que les contrôles nomment. Le banc
+`node tests/pro-gate.mjs --mutants` casse une règle par contrôle dans une copie temporaire hors du dépôt
+et exige une porte rouge qui la nomme.
+
+Un module nouveau est une ligne dans la table de ce fichier et, si sa racine est inconnue de la porte, une
+ligne dans `RACINES` de `tests/pro-gate.mjs` : même friction que la table des scalaires de
+`tests/model-gate.mjs`, et c'est elle qui empêche un slot de changer de forme sans que personne le voie.
+
+Le manifeste de `pro/tools/captures-manifest.json` a été refait sur l'état de la carte #42, et la phrase
+de `pro/tools/README.md` qui disait que les vingt-cinq prises ne bougeaient aucun pixel est corrigée : elle
+était vraie slots vides, fausse dès la première carte qui peint.

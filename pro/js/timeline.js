@@ -24,6 +24,16 @@
     return;
   }
 
+  /* Rejouer ce fichier ne doit rien faire. Un second passage relirait les deux
+     listes sources, encore la dans le document, et peindrait une deuxieme frise
+     dans le meme slot : deux racines, un evenement de plus, une page plus haute
+     de 518 px. La garde est la meme que celle de domains.js, et pro/MODULES.md
+     demande l idempotence a chaque module. Mesure par la porte de #42
+     (tests/pro-gate.mjs, controle idempotence) sur ce fichier precis. */
+  if (slot.querySelector('.fr-frise')) {
+    return;
+  }
+
   var SOURCE_OFF = 'fr-source-off';
   var expListe = section.querySelector('ol.timeline');
   var formListe = section.querySelector('ul.timeline-form');

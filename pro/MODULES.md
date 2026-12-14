@@ -25,7 +25,16 @@ avec `bubbles: false` : un auditeur posé sur `window` ne reçoit rien. La carte
 dans `pro.js`, parce que la page ne le faisait pas : c'est une réparation de contrat, faite une fois, et
 pas un droit d'entrée dans `pro.js`.
 
-Une exception, et une seule, close par la liste sous la table : un module peut retirer du document un
+Écrire hors de son slot est permis dans trois cas, et trois seulement. Un module pose une **classe d'état
+sur sa propre section** pour masquer l'ancienne présentation, sans `:has()` : un moteur qui rejette ce
+sélecteur afficherait les deux présentations au lieu de retomber sur l'ancienne, et #28 l'a mesuré sur six
+règles, 2 684 px devenus 4 839 en Humain et 9 531 en Administrateur. Il peut poser une **classe d'état ou
+un style transitoire sur l'élément racine** quand sa fonction l'exige, et il les retire en fermant : #33
+pose `scroll-behavior: auto` sur `<html>` le temps de son voile, et l'attribut `style` a disparu quand la
+fenêtre est refermée. Et il peut **retirer du document un élément de sa section**, close par la liste sous
+la table.
+
+Le retrait, donc. Un module peut retirer du document un
 élément de sa section **si et seulement si cet élément figure dans cette liste**. Le déclencheur n'est
 pas ce que la carte affirme, c'est une ligne de la liste, écrite ici par l'intégrateur : un retrait
 nouveau s'y ajoute avant d'être codé, comme un ancrage qui ne convient pas se demande. Quatre
@@ -34,9 +43,7 @@ les deux langues** (`l-fr` et `l-en`, comme le reste de la page), et la cible du
 l'arbre d'accessibilité** : un compteur lisible à l'œil et annonçable. Le retrait se fait **après la
 peinture**, jamais avant. Et **rejouer le module ne doit rien changer** : la garde d'idempotence est
 dans le fichier, pas dans la clause. Sans JavaScript le retrait n'a pas lieu : le repli garde tout, et
-c'est la feuille qui masque l'ancienne présentation, sous une classe d'état que le module pose sur sa
-propre section. Pas de `:has()` pour ce masquage : un moteur qui rejette ce sélecteur afficherait les
-deux présentations à la fois au lieu de retomber sur l'ancienne.
+c'est la feuille qui masque l'ancienne présentation, sous la classe d'état de la phrase précédente.
 
 Retraits autorisés, et il n'y en a qu'un :
 
@@ -68,9 +75,42 @@ chaque fichier sort sans bruit si l'un de ses slots manque. Entre modules, un se
 '#slot-nav' }`. Personne ne l'annule, personne ne dépend de l'ordre, aucun module ne lit le DOM d'un autre.
 
 Empilement, valeurs posées dans `pro.css` : `.skip` 10, `.uac-overlay` 40, `.boot-veil` 60, tous en
-`fixed` sauf le lien d'évitement. `#slot-nav` se place à 20 et `#slot-retro-boot` à 30 : la modale gagne
-sur les deux, parce qu'elle piège le focus, le voile gagne sur tout, et aucun module ne passe devant
-`.uac-overlay`.
+`fixed` sauf le lien d'évitement. `#slot-nav` se place à 20, le voile d'un module à 25 et
+`#slot-retro-boot` à 30 : la modale gagne sur les trois, parce qu'elle piège le focus, le voile gagne sur
+tout, et aucun module ne passe devant `.uac-overlay`. Un module pose son voile **au-dessus de
+`#slot-nav` et sous `#slot-retro-boot`**, jamais devant les deux suivants, et la règle ne dépend pas de la
+présence de la barre : un voile sous une barre fixe laisse le clic traverser, or une modale dont le clic
+traverse n'est plus une modale, le piège de focus ne tenant plus contre la souris alors qu'il tient contre
+le clavier. La carte #33 a mesuré les deux : à 15, `elementFromPoint` au point de la barre rend la barre,
+le clic l'atteint et la fenêtre reste ouverte ; à 25, le clic atteint le voile et la fenêtre se ferme.
+
+Le défilement d'une page sous une modale ne se verrouille pas avec `overflow: hidden`. Mesuré sur #33 :
+la feuille tient alors le contenu en flux, mais pas les éléments `fixed`, et la barre de #27 se décale de
+7,50 px à chaque ouverture ; `scrollbar-gutter: stable` corrige ce décalage et en crée un autre, une couche
+`fixed` ne peint rien dans la gouttière réservée (`elementFromPoint` y rend `null`), donc le bord droit de
+la page cesse d'être assombri. La seule voie qui tienne est de ne pas toucher à la géométrie et de
+verrouiller les gestes : molette, clavier, glisser de la barre et rappel d'une position programmée, puis de
+rendre la main à la fermeture. C'est ce que fait #33, et le retour du focus sur le déclencheur, lui,
+déplace la page, ce qui est le comportement attendu.
+
+Prouver une non-régression au pixel demande de comparer **à hauteur de page égale**. Le fond du `body`
+porte un `radial-gradient` ancré en pourcentage de la hauteur du document : un module qui ajoute 78 px de
+talon (#27) ou 178 px de cartes (#33) déplace ce dégradé et produit des différences d'un cran sur 255 sur
+une bande entière. Mesuré : 79 899 pixels pour #27, 55 255 pour #33, tous à delta 1, aucun déplacement de
+texte. Une cale de même hauteur ajoutée à la référence, ou la neige de hauteur neutralisée, ramène la
+comparaison à zéro.
+
+Une région vivante, si un module en pose une, est **vide au chargement** (aucune annonce gratuite), vit
+dans son slot, et se réécrit dans la langue courante à `profile-langchange` **seulement si une annonce a
+déjà eu lieu**. Une seule région parle par geste : ne mettez pas une invite dans la région qui annonce le
+résultat, sinon un même geste fait dire deux choses. Sur une bascule de langue, plusieurs régions de la
+page parlent ensemble ; c'est le cas depuis #28 et ce n'est pas à un module de le résoudre.
+
+`tests.html` charge `/index.html`, la page rétro, et **aucun fichier de `pro/`** : une porte verte y prouve
+la non-régression de l'autre page, jamais le comportement d'un module. Tant que la carte #42 n'a pas livré
+sa porte, chaque PROOF de module porte ses propres mesures.
 
 Dette : `pro/tools/README.md` dit que les vingt-cinq prises de référence ne changent aucun pixel, vrai
 tant que les slots sont vides ; la première carte qui peint refait ce manifeste et corrige cette phrase.
+Quatre cartes ont peint depuis (#32, #28, #27, #33), donc le manifeste et cette phrase sont périmés, et la
+carte #42 les reprend avec la porte de `pro/`.

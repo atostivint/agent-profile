@@ -22,9 +22,30 @@
    Navigation : des ancres natives, pas de defilement en JavaScript. pro.css
    porte deja scroll-behavior: smooth et le desactive sous
    prefers-reduced-motion ; l'ancre pose le fragment, ce qui donne un lien
-   profond partageable et un historique correct, sans intercepter le clic. */
+   profond partageable et un historique correct, sans intercepter le clic.
+
+   Carte #47, quatre finitions de la barre, toutes mesurees dans son PROOF :
+   - la pastille mobile ne fait plus que 46 px de large (44 px de cible plus les
+     bordures) et ne peint pas le libelle de section ; sa geometrie ne depend
+     donc plus du libelle, et son empreinte ne recouvre plus le bouton de langue
+     de l'entete (CSS) ;
+   - le nom accessible du bouton reste "Sommaire"/"Contents" : l'echo de section
+     est aria-hidden, il sort du calcul du nom ;
+   - Alt+K atteint la barre depuis n'importe ou, et la combinaison est declaree
+     en aria-keyshortcuts. Les 67 arrets de tabulation qui precedent la barre
+     restent le prix du slot fige en fin de <body> : le commentaire du
+     gestionnaire de touches dit pourquoi un lien d'evitement n'y changerait
+     rien.
+   Aucune region vivante dans ce module : un geste ne fait donc parler personne,
+   et la barre n'ajoute pas de seconde voix a cote de celles de la page. */
 (function () {
   'use strict';
+
+  /* Le raccourci qui mene a la barre, declare une seule fois : il est pose en
+     aria-keyshortcuts sur le bouton et sur la premiere entree, et lu par le
+     gestionnaire de touches plus bas. Voir le commentaire du gestionnaire pour
+     le choix de la combinaison. */
+  var RACCOURCI = 'Alt+K';
 
   var slot = document.getElementById('slot-nav');
   if (!slot || slot.getAttribute('data-nav-ready') === '1') { return; }
@@ -90,14 +111,24 @@
   toggle.type = 'button';
   toggle.setAttribute('aria-expanded', 'false');
   toggle.setAttribute('aria-controls', 'nav-liste');
+  toggle.setAttribute('aria-keyshortcuts', RACCOURCI);
 
   var toggleLbl = element('span', 'nav-tgl-lbl');
   toggleLbl.appendChild(libelle('Sommaire', 'Contents'));
 
   /* Echo de la section courante : les deux span de langue sont clones depuis
-     l'entree active, donc les mots n'ont qu'une source. */
+     l'entree active, donc les mots n'ont qu'une source.
+
+     Carte #47, point 3 : le nom accessible du bouton ne doit pas suivre le
+     defilement. Sans cet aria-hidden, le bouton s'appelait "Sommaire Profil"
+     puis "Sommaire Domaines" au fil des sections, et un lecteur d'ecran qui
+     relit le controle entend un nom qui a change tout seul. L'echo sort donc du
+     calcul du nom : le controle garde "Sommaire", dans les deux langues. Rien
+     n'est perdu pour l'auditeur, la section courante se lit dans la liste, ou
+     l'entree porte aria-current="location". */
   var toggleNow = element('span', 'nav-tgl-now');
   toggleNow.setAttribute('data-nav-now', '');
+  toggleNow.setAttribute('aria-hidden', 'true');
 
   var chev = element('span', 'nav-chev');
   chev.setAttribute('aria-hidden', 'true');
@@ -127,6 +158,9 @@
     var lien = element('a', 'nav-a');
     lien.href = '#' + entree.cle;
     lien.setAttribute('data-nav', entree.cle);
+    /* La combinaison est declaree sur le noeud qu'elle atteint : la premiere
+       entree quand la liste est visible, le bouton quand elle est repliee. */
+    if (i === 0) { lien.setAttribute('aria-keyshortcuts', RACCOURCI); }
     var num = element('span', 'nav-num');
     num.setAttribute('aria-hidden', 'true');
     num.textContent = entree.num;
@@ -323,6 +357,69 @@
     if (!ouvert()) { return; }
     if (dock.contains(ev.target)) { return; }
     replier(false);
+  });
+
+  /* ------------------------------------ atteindre la barre depuis le clavier */
+
+  /* Carte #47, point 2. Le slot est en fin de <body>, et le contrat le fige :
+     les six entrees sont donc les derniers arrets de tabulation du document, le
+     68e et les suivants, sans aucun raccourci. Le compte exact est dans le PROOF
+     de la carte, avec la liste des arrets qui precedent. Deux voies etaient
+     ouvertes : un lien d'evitement propre au module, ou une combinaison
+     documentee. Le lien d'evitement est ecarte, et pour une raison mesurable :
+     place dans ce slot, il serait lui aussi le 68e arret du document, donc il
+     n'eviterait rien. Une combinaison, elle, ne depend pas de l'ordre du
+     document : elle atteint la barre depuis n'importe ou dans la page.
+
+     Le prix du contrat reste ecrit ici : sans connaitre la combinaison, un
+     visiteur qui tabule depuis le haut du document traverse 67 arrets avant
+     d'entrer dans la barre. Ce module ne peut pas reduire ce nombre sans
+     deplacer son slot, et deplacer le slot est une decision d'integrateur, pas
+     une decision de module. La combinaison est donc le seul levier disponible,
+     et elle est declaree en aria-keyshortcuts pour qu'un lecteur d'ecran
+     l'annonce sur le bouton et sur la premiere entree.
+
+     Modificateur obligatoire, et pas une touche seule : pro.js tient deja une
+     touche nue (X bascule le mode) et ignore les evenements qui portent Alt,
+     Ctrl ou Meta, donc Alt+K ne peut pas entrer en collision avec lui. Un texte
+     en cours de saisie garde ses touches, et une fenetre modale ouverte garde son
+     piege de focus : la barre est derriere, on ne va pas y envoyer le focus. */
+  function champDeSaisie(el) {
+    if (!el || !el.closest) { return false; }
+    if (el.closest('input, textarea, select')) { return true; }
+    var editable = el.closest('[contenteditable]');
+    return !!(editable && editable.getAttribute('contenteditable') !== 'false');
+  }
+
+  /* Une modale ouverte porte aria-modal, ou est un dialog ouvert : c'est du
+     balisage generique, pas le DOM d'un autre module. */
+  function modaleOuverte() {
+    var noeuds = document.querySelectorAll('[aria-modal="true"], dialog[open]');
+    for (var k = 0; k < noeuds.length; k++) {
+      var n = noeuds[k];
+      if (n === dock || dock.contains(n)) { continue; }
+      if (n.getClientRects().length) { return true; }
+    }
+    return false;
+  }
+
+  function atteindre() {
+    /* Repliee, la barre ouvre son panneau avant de donner le focus : sinon la
+       premiere entree serait display:none et focus() ne ferait rien. Le test
+       porte sur la liste elle-meme, pas sur une largeur recopiee du CSS. */
+    if (window.getComputedStyle(liste).display === 'none') { deplier(); }
+    var cible = liens.length ? liens[0] : toggle;
+    if (cible && cible.focus) { cible.focus(); }
+  }
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.defaultPrevented) { return; }
+    if (!ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) { return; }
+    if (ev.key !== 'k' && ev.key !== 'K') { return; }
+    if (champDeSaisie(ev.target)) { return; }
+    if (modaleOuverte()) { return; }
+    ev.preventDefault();
+    atteindre();
   });
 
   /* --------------------------------------------------------------- annonce */

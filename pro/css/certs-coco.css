@@ -1,11 +1,373 @@
 /* Module certs-coco : reperes animes, cartes de certifications, fenetre Coco.
-   Carte #33, et elle seule. Trois slots, un seul proprietaire :
-   #slot-reperes en fin de <section id="reperes">, #slot-certs en fin de
-   <section id="certifications">, #slot-coco dans le pied, apres <p class="coco">.
-   Ce fichier est une coquille : aucune regle, donc aucun pixel ne bouge tant que
-   le ticket #33 n'a rien ecrit. Toute regle ajoutee ici vise ces trois slots et
-   leurs descendants, jamais un autre slot ni une classe globale de pro.css.
-   Les slots sont en display: contents (voir pro/pro.css). Le site est servi par
-   GitHub Pages, sans build : chemins relatifs, polices de pro/fonts/ seulement,
-   deux graisses monospace au maximum par police, font-variant-ligatures: none
-   herite de pro.css. */
+   Carte #33, et elle seule. Feuille chargee par pro/index.html, quatrieme des
+   six modules, donc apres pro.css et avant le garde-fou de langue inline qui
+   reste la derniere feuille lue.
+
+   Cette feuille ne style ni .l-fr, ni .l-en, ni .fr-only, ni .en-only : les
+   paires de libelles que le module ecrit dans ses slots restent au garde-fou
+   inline, seule autorite sur la langue. Elle n'ajoute aucune police : les
+   trois faces du depot sont dans pro/fonts/ et il n'y en a pas d'autre.
+
+   Empilement, l'echelle du contrat : .skip 10, #slot-nav 20, voile de module
+   25, #slot-retro-boot 30, .uac-overlay 40, .boot-veil 60. Le voile de la
+   mini-fenetre Coco vit a 25 : au-dessus de la barre de navigation rapide, sous
+   le pop-up de demarrage, et sous les deux couches du dessus. C'est le seul
+   intervalle entre la barre et le pop-up, et la regle ne depend pas de la
+   presence de la barre. Pose a 15, ce voile laissait le clic traverser une barre
+   fixe : or une modale dont le clic traverse n'est plus une modale, le piege de
+   focus ne tenant plus contre la souris alors qu'il tient contre le clavier.
+
+   Les couleurs de TEXTE viennent des jetons de pro.css, qui portent deja les
+   trois rendus (Humain clair, Humain sombre, Administrateur). Aucune couleur de
+   texte n'est posee en rgba ni sous une opacite d'ancetre : le contraste se
+   mesure alors sur la seule composition des fonds, et il tient AA dans les
+   trois rendus. Deux FONDS sont en dur, faute de jeton pour un voile de modale :
+   le scrim du voile reprend exactement celui de .uac-overlay (rgba(5, 9, 13,
+   .6)) et l'ombre de la fenetre reprend celle de .uac, pour que les deux
+   modales de la page se ressemblent au lieu de se contredire.
+
+   Aucune regle de cette feuille ne sort de #slot-reperes, #slot-certs et
+   #slot-coco : pas une seule ligne ne vise <html>, et rien n'est pose sur
+   l'element racine, ni classe ni style. Le verrou de defilement sous la modale
+   est donc tenu par le script seul, qui ne touche a <html> que le temps de la
+   fenetre (scroll-behavior: auto, retire a la fermeture), et la barre de
+   defilement reste visible. Le pourquoi est mesure dans le commentaire du voile,
+   plus bas. */
+
+/* ------------------------------------------- cartes de certifications */
+
+/* Le module pose cette classe d'etat sur la section qui porte son slot, et
+   c'est la feuille qui masque l'ancienne presentation : sans JavaScript la
+   classe n'existe pas, la liste d'origine reste entiere. Meme mecanisme que
+   la carte #28 pour ul.bars, sans retrait du DOM et sans :has(). */
+#certifications.cc-cards-on > ul.certs {
+  display: none;
+}
+
+.cc-certs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .85rem;
+  margin-block: 1.3rem 0;
+}
+
+@media (min-width: 620px) {
+  .cc-certs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cc-card {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  align-items: start;
+  gap: .15rem .8rem;
+  padding: .95rem 1rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+/* Le logo est un repere de lecture, pas une information : l'emetteur est ecrit
+   en toutes lettres juste a cote, donc l'image est decorative (alt vide) et le
+   nom accessible de la carte vient de son titre. */
+.cc-logo {
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: .3rem;
+  border: 1px solid var(--rule-soft);
+  border-radius: 4px;
+  background: var(--veil-1);
+  object-fit: contain;
+}
+
+/* La colonne de texte est une pile : le lien de verification tombe en bas de la
+   carte, donc les liens de deux cartes de la meme rangee s'alignent, quelle que
+   soit la longueur du nom. */
+.cc-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.cc-emetteur {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cc-nom {
+  margin: .1rem 0 .25rem;
+  font-size: .95rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.cc-meta {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .72rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* Le statut est la reponse a la seule question qu'on se pose devant une
+   certification : est-elle encore valable, et a quelle date. Il se lit comme
+   une pastille, dans la teinte d'accent de la page, sans couleur nouvelle. */
+.cc-statut {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin: .45rem 0 0;
+  padding: .12rem .5rem .16rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.4;
+  color: var(--accent);
+  background: var(--veil-1);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+.cc-statut::before {
+  content: "";
+  width: .35rem;
+  height: .35rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Le lien de verification est le seul geste de la carte, et la carte n'en a pas
+   d'autre : son anneau de focus vient de pro.css (:focus-visible), et son
+   soulignement est la cible elle-meme, pas une decoration. */
+.cc-lien {
+  display: inline-block;
+  margin-block: auto 0;
+  padding-block-start: .45rem;
+  font-family: var(--mono);
+  font-size: .74rem;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.cc-lien:hover {
+  border-bottom-width: 2px;
+}
+
+.cc-lien-fleche {
+  padding-inline-start: .15rem;
+  font-size: .8em;
+}
+
+/* ------------------------------------------------ clin d'oeil du pied */
+
+.cc-oeil {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  margin: .1rem 0 1rem;
+}
+
+.cc-open {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .18rem .72rem .22rem;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--veil-1);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cc-open:hover {
+  background: var(--veil-2);
+  border-color: var(--accent);
+}
+
+.cc-open-ic {
+  display: inline-block;
+  width: .95rem;
+  height: .95rem;
+  flex: none;
+}
+
+.cc-open-ic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* La mini-fenetre : un voile plein ecran et une boite a barre de titre, comme
+   une fenetre du systeme. Fixed, donc hors du flux du pied, et 25 sur l'echelle
+   d'empilement du contrat : au-dessus de #slot-nav (20) pour que le clic ne
+   traverse pas la barre, sous #slot-retro-boot (30), et sous les deux couches
+   qui gagnent sur tout (.uac-overlay 40, .boot-veil 60). Voir l'entete. */
+.cc-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(5, 9, 13, .6);
+}
+
+.cc-veil[hidden] {
+  display: none;
+}
+
+/* Le fond ne defile pas sous la modale, mais il ne defile pas non plus par une
+   feuille : ce fichier ne pose aucune regle hors de ses slots. Le verrou est
+   tenu par le script (molette, gestes tactiles, touches de defilement, et
+   rappel de la position si elle bouge malgre tout), et la barre de defilement
+   reste en place.
+
+   Pourquoi pas la voie ordinaire, overflow: hidden sur <html> ? Mesure dans une
+   vraie fenetre, 1424 x 749, barre classique de 15 px : la barre disparait, le
+   viewport s'elargit de sa largeur, et les elements FIXES se recentrent de
+   7,50 px sous un scrim a 60 % qui les laisse voir. Un padding sur <html> ne
+   regle que le contenu en flux. La gouttiere reservee (scrollbar-gutter: stable)
+   gardait bien les trois zones a 0,00, mais elle ouvre un trou que rien ne peut
+   combler : le bloc conteneur des fixes vaut alors le clientWidth moins la
+   gouttiere, et le compositeur n'y peint plus rien. Mesure : un div fixed force
+   a 2000 px s'arrete net a x = 1409, elementFromPoint(1414) rend null, et la
+   bande de 15 px reste au fond de page. Le voile ne peut donc pas couvrir la
+   bande, quelle que soit sa largeur. Entre une barre visible et une bande de
+   page qu'aucune couche ne peut assombrir, la barre est le moindre ecart : elle
+   se lit comme une barre, la bande comme un oubli. */
+
+/* L'annonce d'ouverture et de fermeture pour les lecteurs d'ecran : lue par la
+   synthese vocale, invisible a l'oeil, et jamais dans le flux. Meme technique que
+   .dm-sr de la carte #28, chez moi, sans dependre de .sr-only de pro.css. */
+.cc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* La fenetre porte aussi l'attribut hidden, comme la boite du mode : la
+   convention de la page est que le noeud du dialogue dit lui-meme s'il est
+   ouvert, et le voile suit. Le [hidden] du navigateur suffit ici, cette regle
+   ne fait que le redire a cote de la mise en page. */
+.cc-win[hidden] {
+  display: none;
+}
+
+.cc-win {
+  width: min(23rem, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  /* Meme rayon et meme ombre que la boite .uac de pro.css : deux modales qui se
+     ressemblent, une seule facon de poser une fenetre sur cette page. */
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(4, 8, 12, .38);
+}
+
+.cc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .3rem .35rem .3rem .75rem;
+  background: var(--winbar);
+  border-bottom: 1px solid var(--rule);
+}
+
+.cc-titre {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.cc-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.cc-close:hover {
+  background: var(--veil-2);
+  border-color: var(--rule);
+}
+
+.cc-corps {
+  padding: .6rem;
+}
+
+.cc-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+/* Le seul mouvement du module : l'ouverture de la fenetre, et il est coupe
+   quand la personne a demande moins de mouvement. Les compteurs de la section
+   Reperes ne sont pas animes par cette feuille : c'est le JavaScript qui les
+   pose a leur valeur finale d'emblee dans ce cas. */
+@media (prefers-reduced-motion: no-preference) {
+  .cc-veil:not([hidden]) .cc-win {
+    animation: cc-pop .16s ease-out both;
+  }
+}
+
+@keyframes cc-pop {
+  from {
+    opacity: 0;
+    transform: scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Sur un ecran tres etroit, la carte passe sur une colonne et le logo reste
+   dans son coin : la grille tient sans deborder, le texte se replie. */
+@media (max-width: 360px) {
+  .cc-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cc-logo {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}

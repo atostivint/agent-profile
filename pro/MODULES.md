@@ -174,6 +174,20 @@ gestes qui donnent la même phrase n'écrivent qu'une fois. La page porte neuf
 une définition : les deux de ce module dans Parcours et Projets, et les deux que
 #28 tient dans Domaines.
 
+Ce module peint dans deux slots et n'annonce pourtant qu'une fois : la règle de
+la table vaut pour un module, pas pour un slot. Le `detail` garde ses deux clés,
+`module` et `slot`, et `slot` porte le premier slot peint dans l'ordre du
+document, `#slot-skills-projets` aujourd'hui, calculé par
+`compareDocumentPosition` et non supposé par l'ordre du tableau : dans cette page
+la section Projets précède la section Parcours. Il n'y a pas de liste des slots,
+et c'est une décision, pas un oubli : le contrat dit qu'aucun module ne lit le
+DOM d'un autre, donc aucun consommateur n'a besoin de savoir que l'écriture est
+allée dans deux slots, et une liste ouvrirait une forme que personne ne lit en
+laissant croire qu'on peut s'y fier. Le jour où un consommateur en aura besoin,
+ce sera une décision de contrat, avec sa porte. Même raison pour le `title` des
+puces inertes : un `title` n'accepte pas de paire fr/en, donc il est réécrit à
+chaque bascule de langue, et pas seulement au chargement.
+
 Un panneau unique pour les deux sections obligerait à lire une définition à
 l'autre bout de la page : le panneau de Parcours reste donc dans Parcours, celui
 de Projets dans Projets, et #domaines garde le sien, celui de #28, que ce module

@@ -16,7 +16,8 @@
       dans un seul panneau par section, avec une seule region vivante, vide au
       chargement. La fiche du premier element actif est deja visible : c'est ce
       qui dit que les puces se lisent.
-   4. Il previent la page avec pro:module-ready.
+   4. Il previent la page avec pro:module-ready, une seule fois, meme quand il
+      peint deux slots : la porte de pro/ compte les emissions par module.
 
    Ce qu'il ne fait pas : il n'ecrit aucun texte de profil, ne touche a aucune
    autre section, ne lit ni ne style les classes .l-fr / .l-en, ni les slots d'un
@@ -269,15 +270,19 @@
 
     return {
       racine: racineModule,
-      /* Repeindre la fiche et l'annonce deja faite dans la langue neuve. Le nom
-         et le texte sont ecrits a plat : les paires de libelles basculent
-         seules, la fiche non. */
+      /* Repeindre la fiche, l'annonce deja faite et le title des puces inertes
+         dans la langue neuve. Le nom et le texte sont ecrits a plat : les paires
+         de libelles basculent seules, la fiche non, et un title n'accepte pas de
+         paire : il se reecrit, sinon il reste dans la langue du chargement. */
       relire: function () {
         var actif = racineModule.querySelector('.sr-chip.is-active');
         var fiche = actif ? registre[actif.getAttribute('data-skill')] : null;
         var texte = fiche ? ficheDe(fiche) : { nom: '', definition: mot('vide') };
         ficheNom.textContent = texte.nom;
         ficheTexte.textContent = texte.definition;
+        racineModule.querySelectorAll('.sr-chip-static').forEach(function (puce) {
+          puce.title = mot('sansDefinition');
+        });
         if (derniereAnnonce) {
           derniereAnnonce = texte.nom + ' : ' + texte.definition;
           vivant.textContent = derniereAnnonce;
@@ -312,14 +317,33 @@
     var registre = lireRegistre(modele);
     var cles = Object.keys(registre);
     if (!cles.length) { return; }
+    var peints = [];
     slots.forEach(function (cible) {
       var entrees = lireEntrees(modele, cible.desc.source);
       if (!entrees.length) { return; }
       etats.push(peindre(cible.slot, registre, entrees, cible.desc));
-      document.dispatchEvent(new CustomEvent('pro:module-ready', {
-        detail: { module: 'skills-registry', slot: '#' + cible.desc.id }
-      }));
+      peints.push(cible.slot);
     });
+    if (!peints.length) { return; }
+    /* Un module, un evenement, deux cles : la porte de pro/ refuse deux
+       annonces et toute cle de plus que module et slot. Ce module peint deux
+       slots ; il annonce une fois, avec le premier slot dans l'ordre du
+       document, calcule par compareDocumentPosition et non suppose par l'ordre
+       du tableau. Pas de liste des slots : le contrat dit qu'aucun module ne
+       lit le DOM d'un autre, donc aucun consommateur n'a besoin de savoir que
+       l'ecriture est allee dans deux slots, et une liste ouvrirait une forme que
+       personne ne lit en laissant croire qu'on peut s'y fier. Le jour ou un
+       consommateur en aura besoin, ce sera une decision de contrat, avec sa
+       porte. */
+    var premier = peints[0];
+    peints.forEach(function (noeud) {
+      if (noeud !== premier && (premier.compareDocumentPosition(noeud) & Node.DOCUMENT_POSITION_PRECEDING)) {
+        premier = noeud;
+      }
+    });
+    document.dispatchEvent(new CustomEvent('pro:module-ready', {
+      detail: { module: 'skills-registry', slot: '#' + premier.id }
+    }));
   }
 
   /* Le registre est un fichier a part : il arrive apres la peinture du

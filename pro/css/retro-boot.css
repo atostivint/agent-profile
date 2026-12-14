@@ -1,0 +1,9 @@
+/* Module retro-boot : pop-up et demarrage Windows XP. Carte #6, et elle seule.
+   Slot : #slot-retro-boot, place en fin de <body>, juste avant .boot-veil.
+   Ce fichier est une coquille : aucune regle, donc aucun pixel ne bouge tant que
+   le ticket #6 n'a rien ecrit. Toute regle ajoutee ici vise #slot-retro-boot et
+   ses descendants, jamais .boot-veil, ni .uac-overlay, ni un autre slot.
+   Le slot est en display: contents (voir pro/pro.css) : un pop-up ou un voile
+   se declare ici, il ne sort pas du slot. Le site est servi par GitHub Pages,
+   sans build : chemins relatifs, polices de pro/fonts/ seulement, deux graisses
+   monospace au maximum par police, font-variant-ligatures: none herite. */

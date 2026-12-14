@@ -58,17 +58,32 @@ window.__TESTS.push(
         if (sbPanel) sbPanel.scrollTop = y;
         else w().scrollTo(0, y);
       };
-      scrollToPanel(sbPanel ? Math.round((sbPanel.scrollHeight - sbPanel.clientHeight) / 2)
-                            : Math.round((d().documentElement.scrollHeight - w().innerHeight) / 2));
-      await sleep(150);
-      const midTxt = (sbPos || {}).textContent || '';
+      /* AT-TESTS-FLAKE-1: the cell is what follows the scroll, so the cell is
+         what the test waits on. Each of the three reads below used to be taken
+         150 ms after the scroll was set, which on a loaded machine lands
+         before the panel has laid out and before the scroll has reached the
+         cell: the cell still said "0 %" and desktop_and_projects failed on a
+         scroll that was coming. The scroll is repeated until the cell shows
+         it, and the three figures the assertion keeps are the same. */
+      const scrollCell = async (y, accept) => {
+        const start = Date.now();
+        let txt = '';
+        for (;;) {
+          scrollToPanel(y);
+          await sleep(60);
+          txt = (sbPos || {}).textContent || '';
+          if (accept(parseInt(txt, 10)) || Date.now() - start > 2000) return txt;
+        }
+      };
+      const midTxt = await scrollCell(
+        sbPanel ? Math.round((sbPanel.scrollHeight - sbPanel.clientHeight) / 2)
+                : Math.round((d().documentElement.scrollHeight - w().innerHeight) / 2),
+        pct => pct >= 40 && pct <= 60);
       const midPct = parseInt(midTxt, 10);
-      scrollToPanel(sbPanel ? sbPanel.scrollHeight : d().documentElement.scrollHeight);
-      await sleep(150);
-      const endPct = parseInt((sbPos || {}).textContent || '', 10);
-      scrollToPanel(0);
-      await sleep(150);
-      const topTxt = (sbPos || {}).textContent || '';
+      const endPct = parseInt(await scrollCell(
+        sbPanel ? sbPanel.scrollHeight : d().documentElement.scrollHeight,
+        pct => pct === 100), 10);
+      const topTxt = await scrollCell(0, pct => pct === 0);
       const sbScrollOk = /^\d+ %$/.test(midTxt) && midPct >= 40 && midPct <= 60 &&
                          endPct === 100 && topTxt === '0 %';
       const sbXpOk = sbVisible && sbInfo.length > 0 && !!sbPos && sbGripOk && sbScrollOk &&

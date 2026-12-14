@@ -411,14 +411,29 @@ window.__TESTS.push(
            natural width is read. */
         const cocoWinBefore = !!q('#coco-win') && q('#coco-win').hidden &&
                               hidden(q('#coco-win')) && qa('#coco-win').length === 1;
+        /* AT-TESTS-FLAKE-1: every step of this mini-window used to be read
+           140 ms after the click that starts it, which on a loaded machine is
+           before the dialog has painted, before the focus has moved or before
+           the drag has been applied: language_switch then failed on a window
+           that was doing what the page asked. Each step now waits for the
+           state it is about to assert, and the assertions keep their own
+           figures. */
+        const waitCoco = (predicate, budget) => waitFor(predicate, budget || 2000);
         cocoBtn.click();
-        await sleep(140);
+        await waitCoco(() => {
+          const win = q('#coco-win');
+          return !!win && !win.hidden && visible(win) && d().activeElement === q('#coco-close');
+        });
         const cocoWin = q('#coco-win');
+        /* AT-TESTS-FLAKE-1: the photo is lazy, so its own load is what the
+           test waits for instead of a fixed 1.6 s of polling. The dialog is on
+           screen, so the browser fetches it on its own: language_switch failed
+           here once with every other figure of the window right, on a photo
+           that was still on the wire. The eager flip of the loop this
+           replaces also wrote the loading attribute the assertion below reads
+           as lazy, which could not end well. */
         const cocoPhotoEl = q('#coco-photo');
-        for (let i = 0; i < 20 && cocoPhotoEl && !cocoPhotoEl.naturalWidth; i++) {
-          cocoPhotoEl.loading = 'eager';
-          await sleep(80);
-        }
+        await waitFor(() => !!cocoPhotoEl && cocoPhotoEl.naturalWidth > 0, 5000);
         const cocoOpenOk = !cocoWin.hidden && visible(cocoWin) &&
                            cocoWin.getAttribute('role') === 'dialog' &&
                            cocoWin.getAttribute('aria-labelledby') === 'coco-title' &&
@@ -440,22 +455,27 @@ window.__TESTS.push(
         pointerOn(q('#coco-drag'), 'pointerdown', cBefore.left + 40, cBefore.top + 12);
         pointerOn(d().documentElement, 'pointermove', cBefore.left + 120, cBefore.top + 62);
         pointerOn(d().documentElement, 'pointerup', cBefore.left + 120, cBefore.top + 62);
-        await sleep(140);
+        await waitCoco(() => cocoWin.classList.contains('is-moved'));
         const cAfter = cocoWin.getBoundingClientRect();
         const cocoDragOk = cocoWin.classList.contains('is-moved') &&
                            Math.abs(cAfter.left - (cBefore.left + 80)) <= 3 &&
                            Math.abs(cAfter.top - (cBefore.top + 50)) <= 3;
         d().dispatchEvent(new (w().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true }));
-        await sleep(140);
+        await waitCoco(() => q('#coco-win').hidden && d().activeElement === cocoBtn);
         const cocoEscOk = q('#coco-win').hidden && hidden(q('#coco-win')) &&
                           cocoBtn.getAttribute('aria-expanded') === 'false' &&
                           d().activeElement === cocoBtn;
         cocoBtn.click();
-        await sleep(140);
+        await waitCoco(() => {
+          const win = q('#coco-win');
+          return !!win && !win.hidden &&
+                 Math.abs(win.getBoundingClientRect().left -
+                          (w().innerWidth - win.offsetWidth) / 2) <= 3;
+        });
         const cocoRecentred = Math.abs(q('#coco-win').getBoundingClientRect().left -
                                        (w().innerWidth - q('#coco-win').offsetWidth) / 2) <= 3;
         click('#coco-close');
-        await sleep(140);
+        await waitCoco(() => q('#coco-win').hidden && d().activeElement === cocoBtn);
         const cocoCloseOk = q('#coco-win').hidden && hidden(q('#coco-win')) &&
                             cocoBtn.getAttribute('aria-expanded') === 'false' &&
                             d().activeElement === cocoBtn;
@@ -486,6 +506,9 @@ window.__TESTS.push(
                   ', skills=' + [tagsBefore, found, none, cleared, tagClick].join('/') +
                   ', contact=' + [boxes, mail, chat, fitOk, contactOk].join('/') +
                   ', coco=' + [cocoOk, cocoWindowOk].join('/') +
+                  ' [open=' + cocoOpenOk + ',img=' + cocoImgOk + ',drag=' + cocoDragOk +
+                  ',esc=' + cocoEscOk + ',recentre=' + cocoRecentred + ',close=' + cocoCloseOk +
+                  ',before=' + cocoWinBefore + ']' +
                   ', noise=' + noiseGone
         };
       })();

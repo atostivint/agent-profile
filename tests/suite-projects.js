@@ -401,14 +401,34 @@ window.__PROJECTS_CHECKS = async () => {
          straddle the breakpoint one pixel apart. An assertion that only read a
          viewport of 597 could not tell a sheet left at 600 from one at 599. */
       const frameBorders = () => Math.max(0, frame.offsetWidth - frame.clientWidth);
+      /* AT-TESTS-FLAKE-1: a width written on the frame is not a layout yet.
+         The samples below used to read the folder 240 ms after the resize,
+         which on a loaded machine lands before the frame has its new width,
+         before the media query has flipped, before the sheets are applied and
+         before js/projects-explorer.js has crossed the breakpoint: band599
+         then read two panes at a width that asks for one, and
+         desktop_and_projects failed on a layout that was coming. The wait is
+         every state the samples depend on, and the geometry the assertion
+         keeps is untouched. */
+      const sheetsApplied = () => {
+        const links = [...d().querySelectorAll('link[rel~="stylesheet"][href]')];
+        return links.every(link => { try { return !!link.sheet; } catch (e) { return false; } });
+      };
+      const settleFrame = width => waitFor(() => {
+        const win = q('#proj-win');
+        const mob = w().matchMedia('(max-width: 599px)').matches;
+        return w().innerWidth === width && sheetsApplied() && mob === (width < 600) &&
+               !!win && win.classList.contains('is-mob') === (width < 600);
+      }, 3000);
       const bandAt = async width => {
         const borders = frameBorders();
         frame.style.width = (width + borders) + 'px';
         frame.style.height = '700px';
-        await sleep(240);
+        await settleFrame(width);
         const n = q('#proj-win .proj-nav');
         const p = q('#proj-detail');
-        if (!n || !p) return { vw: 0, agree: false, side: false };
+        if (!n || !p) return { vw: 0, agree: false, side: false, mob: false,
+                              row: false, sheet: sheetsApplied(), list: false, pane: false };
         const nb = n.getBoundingClientRect();
         const pb = p.getBoundingClientRect();
         const cs = w().getComputedStyle(q('#proj-win .proj-body'));
@@ -422,7 +442,8 @@ window.__PROJECTS_CHECKS = async () => {
         /* one screen at a time: the list fills the window, the pane is away */
         const single = !row && mob && visible(n) && hidden(p);
         const agree = vw >= 600 ? (side && !mob) : (single && mob);
-        return { vw, mob, side, single, agree };
+        return { vw, mob, side, single, agree, row, sheet: sheetsApplied(),
+                 list: visible(n), pane: visible(p) };
       };
       const band620 = await bandAt(620);
       const band600 = await bandAt(600);
@@ -432,7 +453,7 @@ window.__PROJECTS_CHECKS = async () => {
                      band600.side && band599.single;
       frame.style.width = '1000px';
       frame.style.height = '700px';
-      await sleep(240);
+      await settleFrame(1000);
       /* AT-PROJ-MOBILE-RICH-1: under 600px the folder is one screen at a time,
          not two panes side by side. The list fills the window; a tap opens the
          detail of that project, which carries the back button of its head; the
@@ -442,7 +463,7 @@ window.__PROJECTS_CHECKS = async () => {
          under the 24px a finger needs. */
       frame.style.width = '390px';
       frame.style.height = '760px';
-      await sleep(260);
+      await settleFrame(390);
       const winEl = q('#proj-win');
       const navEl = q('#proj-win .proj-nav');
       const rootEl = d().documentElement;
@@ -692,6 +713,9 @@ window.__PROJECTS_CHECKS = async () => {
                           ', xp=' + frameOk + '/' + barOk + '/' + barIcoOk + '/' + barIcoSingle + '/' + closeOk + '/' + winStatusOk + '/' + panelOk +
                           ', chip=' + chipOk + '/' + chipGoneOk + ' (' + chipLabel + '/' + chipIco.path + '/' + chipServed + ')' +
                           ', band=' + bandOk + ' (' + band620.vw + '=' + band620.side + ', ' + band600.vw + '=' + band600.side + ', ' + band599.vw + '=' + band599.single + ')' +
+                          ' [' + [band620, band600, band599].map(b => b.vw + ':mob=' + b.mob +
+                            ',row=' + b.row + ',sheet=' + b.sheet + ',list=' + b.list +
+                            ',pane=' + b.pane).join(' ') + ']' +
                           ', pick=' + swapped + '/' + selOk + '/' + titleOk + '/' + statusOk + '/' + btnsOk +
                           ', pbtn=' + btnIconsOk + ' (' + ghIco.w + 'x' + ghIco.h + '/' + ghIcoServed +
                           ' ' + mkIco.w + 'x' + mkIco.h + '/' + mkIcoServed + ')' +

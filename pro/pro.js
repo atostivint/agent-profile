@@ -171,7 +171,22 @@
   var declencheurMode = document.getElementById('mode-trigger');
   var voile = document.getElementById('uac-overlay');
   var boite = document.getElementById('uac');
+  var depliant = document.getElementById('uac-det');
+  var details = document.getElementById('uac-details');
   var focusAvant = null;
+
+  /* Le depliant des details de la boite : il montre ce que le mode
+     Administrateur revele, et il revient ferme a chaque ouverture, comme dans
+     le vrai Controle de compte d'utilisateur. Aucun texte n'est ecrit ici : les
+     deux libelles sont dans la page, dans les deux langues, et la feuille
+     choisit celui de l'etat courant sur aria-expanded. */
+  function reglerDetails(ouvert) {
+    if (!depliant || !details) {
+      return;
+    }
+    depliant.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    details.hidden = !ouvert;
+  }
 
   /* L'aide du declencheur dit ce que le clic fait, et il ne fait pas la meme
      chose selon le mode : en Humain il ouvre la boite, en Administrateur il
@@ -286,6 +301,7 @@
     focusAvant = document.activeElement;
     voile.hidden = false;
     root.classList.add('is-locked');
+    reglerDetails(false);
     if (declencheurMode) {
       declencheurMode.setAttribute('aria-expanded', 'true');
     }
@@ -300,6 +316,10 @@
     }
     voile.hidden = true;
     root.classList.remove('is-locked');
+    /* Le depliant se referme avec la boite : aria-expanded ne survit pas a un
+       element redevenu masque, sinon la prochaine ouverture annoncerait un
+       depliant ouvert qui ne peint rien. */
+    reglerDetails(false);
     if (declencheurMode) {
       declencheurMode.setAttribute('aria-expanded', 'false');
     }
@@ -342,6 +362,14 @@
         fermerBoite();
       });
     });
+
+    /* Le depliant des details bascule sur aria-expanded, qui est aussi la cle
+       de la feuille : un seul etat, une seule source. */
+    if (depliant && details) {
+      depliant.addEventListener('click', function () {
+        reglerDetails(depliant.getAttribute('aria-expanded') !== 'true');
+      });
+    }
 
     /* Piege de focus : tant que la boite est ouverte, la tabulation fait le
        tour de ses seuls controles. Echap et X la ferment, et X ne bascule plus

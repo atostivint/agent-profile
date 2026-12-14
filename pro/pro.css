@@ -679,26 +679,25 @@ html[data-ray="xray"] .copy-profile {
   font-weight: 600;
 }
 
-/* ------------------------------------------- boite de dialogue du mode UAC */
+/* --------------------- le Controle de compte d'utilisateur, editeur verifie */
 
 /* Une fausse fenetre systeme est un objet a double tranchant. Ici : une vraie
    modale, un seul bouton de bascule, aucun champ de saisie, aucune demande
    d'identifiants. La difference avec un exercice de harponnage tient a cela.
 
-   Habillage Windows XP classique, et volontairement etranger aux jetons du
-   site : barre de titre bleue en degrade, corps creme, boutons XP, bouclier.
-   C'est le but de la carte, pas un oubli. Consequence utile : ces couleurs sont
-   ecrites en dur, donc le contraste ne depend ni du rendu clair, ni du rendu
-   sombre, ni du mode Administrateur, et il se mesure une fois.
+   Le dessin est celui du vrai Controle de compte d'utilisateur de Windows Vista
+   et de Windows 7, variante editeur verifie, et il ne prend rien d'autre :
+   cadre clair bleu-gris a liseret blanc, barre de titre avec le nom de la
+   fenetre et sa croix rouge, bandeau bleu petrole avec le bouclier quatre
+   quadrants et la question en blanc, corps blanc de trois lignes alignees en
+   deux colonnes, pied gris clair a filet superieur avec le depliant des details
+   a gauche et les deux boutons a droite. Aucun element qui n'existe pas dans ce
+   dialogue : pas d'onglet, pas de champ de mot de passe, pas de lien.
 
-   Mesures sur les pixels peints (voir le PROOF de la carte), pire cas retenu :
-   le titre est blanc a 5.36:1, sur le pixel le plus clair de la barre,
-   rgb(36,104,203) ; les deux textes du corps sont a 17.21:1 et 14.27:1 ; sous
-   les glyphes des deux boutons le fond descend a 16.33:1, et a 14.4:1 au bas
-   du degrade ; le glyphe du bouton de fermeture est a 5.31:1 ; le bouclier bleu
-   sur creme a 7.1:1. Les anneaux de focus sont bleu XP sur creme (5.09:1) et,
-   sur le bouton de fermeture, un anneau blanc double d'un halo bleu nuit
-   (8.57:1 contre le halo, 7.02:1 pour le halo contre le creme). */
+   Ces couleurs sont ecrites en dur, pas en jetons du site : le contraste ne
+   depend donc ni du rendu clair, ni du rendu sombre, ni du mode Administrateur,
+   et il se mesure une fois. Les valeurs mesurees, pire cas sur le pixel peint,
+   sont dans le PROOF de la carte et resumees regle par regle ci-dessous. */
 
 .uac-overlay {
   position: fixed;
@@ -714,19 +713,39 @@ html[data-ray="xray"] .copy-profile {
   display: none;
 }
 
+/* Les jetons de la boite. Ils ne servent qu'ici, et aucune valeur n'est reprise
+   du reste de la page : la boite est un objet etranger, y compris sous
+   prefers-color-scheme: dark. */
 .uac {
+  --uac-bord: #8fa3ba;
+  --uac-bord-clair: #d7e1ec;
+  --uac-titre-1: #f8fbfe;
+  --uac-titre-2: #dbe7f2;
+  --uac-encre: #16222e;
+  --uac-bande-1: #0d5c8c;
+  --uac-bande-2: #0f7a9c;
+  --uac-rouge-1: #c33a22;
+  --uac-rouge-2: #b02a12;
+  --uac-rouge-3: #8f1d08;
+  --uac-pied: #f0f0f0;
+  --uac-filet: #d9d9d9;
+  --uac-anneau: #0054e3;
+
+  display: flex;
+  flex-direction: column;
   width: min(30rem, 100%);
   max-height: calc(100dvh - 2rem);
   overflow: auto;
-  /* Le cadre bleu de Luna, tel qu'il entoure la fenetre entiere. */
-  border: 3px solid #0831d9;
-  border-radius: 8px 8px 0 0;
-  background: #ece9d8;
-  color: #000;
-  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+  border: 1px solid var(--uac-bord);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--uac-encre);
+  font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
   font-size: 12px;
-  line-height: 1.5;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
+  line-height: 1.45;
+  box-shadow:
+    inset 0 0 0 1px var(--uac-bord-clair),
+    0 18px 48px rgba(0, 0, 0, .5);
 }
 
 /* Le focus programmatique du dialogue (a l'ouverture) ne porte pas d'anneau :
@@ -736,194 +755,373 @@ html[data-ray="xray"] .copy-profile {
 }
 
 .uac:focus-visible {
-  outline: 2px solid #0054e3;
+  outline: 2px solid var(--uac-anneau);
   outline-offset: 3px;
 }
 
+/* La barre de titre Aero : un degrade clair, un filet, le nom de la fenetre a
+   gauche et la croix a droite. L'encre est sombre, donc mesuree sur le pixel le
+   plus clair du degrade et non sur le plus fonce. */
 .uac-titlebar {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: .5rem;
-  min-height: 26px;
-  padding: 3px 3px 3px .6rem;
+  min-height: 30px;
+  padding: 4px 4px 4px .7rem;
+  border-bottom: 1px solid #c3cfdc;
   background: linear-gradient(180deg,
-    #1a5cbe 0%,
-    #2468cc 10%,
-    #1d5bb8 45%,
-    #14428f 88%,
-    #0f3a80 100%);
+    var(--uac-titre-1) 0%,
+    #eef4fa 45%,
+    var(--uac-titre-2) 100%);
 }
 
 .uac-titre {
   flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.4;
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, .45);
+  color: var(--uac-encre);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-/* Le bouton de fermeture, en haut a droite de la barre de titre, comme dans
-   une fenetre XP. Sa boite visible fait 21 sur 21 : le pseudoelement ::after
-   etend la zone cliquable sans rien peindre. Mesure au balayage de
-   elementFromPoint : la zone reellement atteignable fait 35 sur 36, et non
-   45 sur 45, parce que le debordement de 12 px est rogne par les 3 px de
-   padding de la barre et les 3 px de bordure de la fenetre (2 px a droite,
-   4 en haut, 11 a gauche, 10 en bas). 35 sur 36 passe le 24 sur 24 de WCAG 2.2
-   AA ; elargir encore voudrait dire grossir la barre de titre, c'est-a-dire
-   defaire ce que cette carte est venue faire. Le chiffre est donc corrige, pas
-   la geometrie. */
+/* La croix rouge, comme dans le vrai dialogue : un carre arrondi, un glyphe
+   blanc, un rouge qui descend du clair au fonce. Le glyphe est mesure sur
+   l'arret le plus clair, qui est le pire cas. Le pseudoelement ::after etend la
+   zone cliquable sans rien peindre, mais il ne deborde jamais du padding de la
+   barre : un debordement rogne ne serait pas atteignable, et un debordement non
+   rogne ferait defiler la boite de six pixels. Trois pixels de chaque cote font
+   donc une cible de 28 sur 28 ici, sept en pointage grossier font les 44
+   exiges, et c'est mesure au balayage de elementFromPoint plutot que deduit de
+   la boite : une zone qu'on croit atteignable et qui ne l'est pas ne compte
+   pas. */
 .uac-close {
   position: relative;
   flex: 0 0 auto;
-  width: 21px;
-  height: 21px;
+  width: 22px;
+  height: 22px;
   padding: 0;
   border: 1px solid #7a1607;
   border-radius: 3px;
-  /* Mesure : le rouge clair d'avant donnait 3.16:1 au blanc du glyphe, sous le
-     seuil AA de 4.5. Ces trois arrets donnent 5.31:1 au plus clair. */
-  background: linear-gradient(180deg, #c33a22 0%, #b02a12 52%, #8f1d08 100%);
+  background: linear-gradient(180deg,
+    var(--uac-rouge-1) 0%,
+    var(--uac-rouge-2) 55%,
+    var(--uac-rouge-3) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
   color: #ffffff;
-  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
-  font-size: 13px;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 17px;
+  line-height: 18px;
   cursor: pointer;
 }
 
 .uac-close::after {
   content: "";
   position: absolute;
-  inset: -12px;
+  inset: -3px;
 }
 
 .uac-close:hover {
-  background: linear-gradient(180deg, #d24a30 0%, #bd3419 52%, #9a2209 100%);
+  background: linear-gradient(180deg, #d24a30 0%, #bd3419 55%, #9a2209 100%);
 }
 
-.uac-body {
+/* Le bandeau bleu petrole : le bouclier a gauche, la question en blanc a
+   droite. Le texte est gras et fait quinze pixels, comme dans le vrai
+   dialogue ; l'ombre portee d'un pixel ne porte pas le contraste, la mesure se
+   fait sur le degrade nu. */
+.uac-bande {
   display: grid;
-  grid-template-columns: 48px 1fr;
-  align-items: start;
-  gap: .35rem .85rem;
-  padding: .95rem 1rem 1.05rem;
+  flex: 0 0 auto;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: .4rem .9rem;
+  padding: .85rem 1rem .95rem;
+  background: linear-gradient(180deg,
+    var(--uac-bande-1) 0%,
+    #0e6b95 55%,
+    var(--uac-bande-2) 100%);
 }
 
-/* Deux classes : la regle generique .i, plus bas dans cette feuille, impose
-   1em et l'emporte a specificite egale. */
-.uac-body .uac-shield {
+/* Le bouclier du Controle de compte d'utilisateur : quatre quadrants, bleu et
+   or, dans un liseret clair. Ce qui fait lire la forme sur le bandeau, c'est le
+   liseret, a 4,34:1 contre le petrole le plus clair ; les quatre quadrants se
+   separent par le contraste du bleu et de l'or, 4,23:1 ; l'or tient 3,13:1
+   contre le petrole. Le bleu, lui, ne pese que 1,35:1 contre le bandeau, et
+   c'est assume plutot que corrige : l'icone est decorative et aria-hidden,
+   elle ne porte aucune information, et un bleu assez clair pour passer 3:1
+   contre le petrole tomberait a 1,0:1 contre l'or, donc les quatre quadrants
+   ne se liraient plus. Un dessin ou l'on ne distingue plus quatre quadrants
+   n'est plus le bouclier du Controle de compte d'utilisateur. */
+.uac-bande .uac-shield {
   grid-column: 1;
-  grid-row: 1;
-  width: 48px;
-  height: 48px;
-  color: #12489b;
-}
-
-/* Le bouclier du Controle de compte d'utilisateur : bleu sur or. Les deux tons
-   passent 3:1 sur le creme (bleu 6.5:1, or 3.78:1), donc la forme reste
-   lisible comme un objet graphique, pas comme une tache. */
-.uac-body .uac-shield .i-veil {
-  fill: #a06a00;
-  opacity: 1;
-}
-
-.uac-texte {
-  grid-column: 2;
-  grid-row: 1;
-  min-width: 0;
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .45));
 }
 
 .uac-desc {
-  margin: 0 0 .6rem;
-  color: #000000;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.uac-editeur {
+  grid-column: 2;
+  min-width: 0;
   margin: 0;
-  color: #1a1a1a;
-  font-size: 12px;
-  line-height: 1.5;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .45);
 }
 
-.uac-editeur strong {
+/* Le corps blanc : le portrait du programme a gauche, les trois lignes a
+   droite. La grille de la liste est en max-content pour que les deux points
+   des etiquettes s'alignent, et la colonne des valeurs peut se replier : c'est
+   elle qui cede a 320 px, pas le dialogue. */
+.uac-body {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: .2rem .9rem;
+  padding: .95rem 1rem 1rem;
+  background: #ffffff;
+}
+
+.uac-portrait {
+  grid-column: 1;
+  grid-row: 1;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border: 1px solid var(--uac-bord);
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.uac-faits {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: .15rem .55rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.uac-faits dt {
+  margin: 0;
+  color: #1f2b38;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.uac-faits dd {
+  min-width: 0;
+  margin: 0;
+  color: #16222e;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.uac-faits dd strong {
   color: #000000;
   font-weight: 700;
 }
 
-/* Deux boutons, centres, comme dans la vraie boite. */
-.uac-actions {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .55rem;
-  margin-block-start: .35rem;
+/* Sous 380 px, la colonne des valeurs devient trop etroite pour le nom de
+   domaine, et un mot coupe au milieu se lit mal : les paires s'empilent, le
+   libelle au-dessus de sa valeur. A 414 px les deux colonnes tiennent encore,
+   et c'est mesure : la colonne des valeurs y fait 164 px pour un mot de 118. */
+@media (max-width: 380px) {
+  .uac-faits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .uac-faits dd {
+    margin-block-end: .3rem;
+    padding-inline-start: .55rem;
+  }
+
+  .uac-faits dd:last-child {
+    margin-block-end: 0;
+  }
 }
 
-.uac-btn {
-  min-width: 5.5rem;
-  min-height: 34px;
-  padding: .25rem 1rem;
-  border: 1px solid #003c74;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f3ec 45%, #e6e2d6 88%, #dbd6c7 100%);
-  color: #000000;
-  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+/* Le depliant des details, ferme au chargement et a chaque ouverture. Il vit
+   dans le corps, sous les trois lignes, et ne peint rien quand il est ferme. */
+.uac-details {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-block-start: .6rem;
+  padding-block-start: .55rem;
+  border-top: 1px solid #e3e3e3;
+}
+
+.uac-details[hidden] {
+  display: none;
+}
+
+.uac-details .uac-faits {
+  grid-column: 1 / -1;
+  grid-row: auto;
+}
+
+/* Le pied gris clair : le depliant a gauche, les deux boutons a droite. A 320
+   px il se replie sur deux lignes, les boutons passant sous le depliant plutot
+   que de deborder. */
+.uac-foot {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem .75rem;
+  padding: .6rem .8rem;
+  border-top: 1px solid var(--uac-filet);
+  background: var(--uac-pied);
+}
+
+/* Le depliant est un bouton sans boite, comme dans le vrai dialogue : un
+   chevron et deux mots. Le libelle est une paire l-fr / l-en, et le choix entre
+   "afficher" et "masquer" se fait sur mes deux enveloppes, jamais sur les
+   classes de langue : une regle qui masquerait .l-fr ici batterait la feuille
+   qui decide de la langue. */
+.uac-det {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 24px;
+  padding: .1rem .2rem;
+  border: 0;
+  background: none;
+  color: #1f2b38;
+  font-family: inherit;
   font-size: 12px;
   line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.uac-det-chevron {
+  display: inline-flex;
+  flex: 0 0 auto;
+  transition: transform .15s ease;
+}
+
+.uac-det-chevron svg {
+  display: block;
+  width: 9px;
+  height: 9px;
+}
+
+.uac-det[aria-expanded="true"] .uac-det-chevron {
+  transform: rotate(180deg);
+}
+
+.uac-det-moins {
+  display: none;
+}
+
+.uac-det[aria-expanded="true"] .uac-det-plus {
+  display: none;
+}
+
+.uac-det[aria-expanded="true"] .uac-det-moins {
+  display: inline;
+}
+
+.uac-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-inline-start: auto;
+}
+
+/* Les boutons Aero : un degrade tres clair, un liseret gris bleute, un filet
+   blanc en haut. Le texte est mesure sur l'arret le plus proche de son glyphe,
+   et le bouton par defaut est celui de la boite, donc Oui, avec un contour
+   bleu. */
+.uac-btn {
+  min-width: 5.5rem;
+  min-height: 30px;
+  padding: .18rem 1rem;
+  border: 1px solid #8d9aa8;
+  border-radius: 3px;
+  background: linear-gradient(180deg,
+    #fdfdfd 0%,
+    #f2f2f2 45%,
+    #e4e4e4 88%,
+    #d5d5d5 100%);
+  box-shadow: inset 0 1px 0 #ffffff;
+  color: #1a1a1a;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.3;
   cursor: pointer;
   transition: border-color .18s ease, background-color .18s ease;
 }
 
 .uac-btn:hover {
-  border-color: #e08a00;
-  background: linear-gradient(180deg, #fffdf3 0%, #fff3cd 45%, #f7e3ac 100%);
+  border-color: #3c7fb1;
+  background: linear-gradient(180deg, #ffffff 0%, #f6fafe 45%, #e8f2fb 100%);
 }
 
-/* Le bouton par defaut de la boite : Oui. Meme dessin, bordure plus franche et
-   un liseré interieur, comme le bouton actif de XP. */
+/* Le bouton par defaut de la boite : Oui. Meme dessin, contour bleu, comme le
+   bouton actif du vrai dialogue. */
 .uac-yes {
-  border-color: #003c74;
-  box-shadow: inset 0 0 0 1px #f9c45c;
-}
-
-@media (pointer: coarse) {
-  /* Une main, pas une souris : la boite garde son dessin, les cibles grandissent. */
-  .uac-btn {
-    min-height: 44px;
-  }
+  border-color: #2c6c9c;
+  box-shadow: inset 0 0 0 1px #93bede, inset 0 1px 0 #ffffff;
 }
 
 /* Un anneau de focus net, et seulement au clavier : un clic souris ne laisse
-   pas de contour sur ces boutons. */
+   pas de contour sur ces controles. Un seul ton suffit maintenant que les trois
+   fonds voisins sont clairs : 5,10:1 sur la barre de titre, 5,45:1 sur le pied
+   gris. */
 .uac-btn:focus,
-.uac-close:focus {
+.uac-close:focus,
+.uac-det:focus {
   outline: none;
 }
 
-.uac-btn:focus-visible {
-  outline: 2px solid #0054e3;
+.uac-btn:focus-visible,
+.uac-close:focus-visible,
+.uac-det:focus-visible {
+  outline: 2px solid var(--uac-anneau);
   outline-offset: 2px;
   border-radius: 3px;
 }
 
-/* Deux tons, et ce n'est pas un gout : aucun anneau d'une seule couleur ne
-   passe 3:1 a la fois sur le bleu de la barre de titre (L 0.114) et sur le creme
-   du corps (L 0.811), il faudrait etre a la fois sous 0.24 et au-dessus de 0.44.
-   Donc un anneau blanc colle au bouton (8.57:1 mesure contre le halo bleu nuit
-   qu'il borde, 6.5:1 contre le rouge du bouton) et un halo bleu nuit a
-   l'exterieur (7.02:1 mesure contre le creme sous le bouton, 1.26 contre la
-   barre de titre, ou c'est l'anneau blanc qui porte le contraste). Chaque bord
-   porte un contraste, et le chiffre de chaque bord est mesure. */
-.uac-close:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 0;
-  border-radius: 3px;
-  box-shadow: 0 0 0 4px #0831d9;
+/* Une main, pas une souris : la boite garde son dessin, les cibles grandissent.
+   Trente-deux pixels de boite plus six de debordement de chaque cote font les
+   quarante-quatre exiges, et le padding de la barre les laisse atteignables :
+   c'est mesure au balayage de elementFromPoint, pas deduit. */
+@media (pointer: coarse) {
+  .uac-titlebar {
+    min-height: 48px;
+    padding: 7px 8px 7px .7rem;
+  }
+
+  .uac-close {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .uac-close::after {
+    inset: -7px;
+  }
+
+  .uac-btn {
+    min-height: 46px;
+  }
+
+  .uac-det {
+    min-height: 46px;
+    padding-inline: .3rem;
+  }
 }
 
 /* Effet de boot : un balayage de scan, rien de plus. Il ne dure qu'une
@@ -2200,7 +2398,8 @@ html.is-locked {
   .copy-profile,
   .switch-btn,
   .uac-btn,
-  .uac-close {
+  .uac-close,
+  .uac-det-chevron {
     transition: none;
   }
 

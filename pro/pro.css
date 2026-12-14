@@ -474,10 +474,10 @@ html[lang="en"] .fr-only {
 
 /* ------------------------------------------------- le declencheur du mode */
 
-/* Le switch a deux pilules a disparu. A sa place, un bouton qui ouvre la boite
-   de dialogue facon Windows, et qui affiche le mode courant. Sans JavaScript,
-   le bouton n'existe pas : le style le masque, il n'y a donc pas de commande
-   morte. */
+/* Le switch a deux pilules a disparu. A sa place, un bouton qui dit ce qu'il
+   fait : Executer en tant qu'administrateur, ou Quitter le mode administrateur
+   quand le mode est actif. Sans JavaScript, le bouton n'existe pas : le style
+   le masque, il n'y a donc pas de commande morte. */
 
 .switches {
   display: flex;
@@ -491,6 +491,7 @@ html[lang="en"] .fr-only {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
+  max-width: 100%;
   min-height: 44px;
   padding: .3rem .85rem .3rem .7rem;
   border: 1px solid var(--rule);
@@ -499,6 +500,8 @@ html[lang="en"] .fr-only {
   color: var(--ink-2);
   font: inherit;
   font-size: .82rem;
+  line-height: 1.3;
+  text-align: start;
   cursor: pointer;
   transition: border-color .18s ease, color .18s ease, background-color .18s ease;
 }
@@ -509,22 +512,15 @@ html[lang="en"] .fr-only {
 }
 
 .mode-trigger .i {
+  flex: 0 0 auto;
   width: 1.1rem;
   height: 1.1rem;
   color: var(--accent);
 }
 
-.mode-role {
-  font-family: var(--mono);
-  font-size: .67rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-/* Une seule source pour le nom du mode : les deux noms sont dans le HTML, la
-   feuille de style montre celui du mode courant. pro.js lit le meme noeud pour
-   l'annonce, donc le libelle et l'annonce ne peuvent pas diverger. */
+/* Le libelle du bouton est une paire l-fr / l-en, et une paire par etat : la
+   feuille montre celle du mode courant, exactement comme avant pour le nom du
+   mode. Aucune des deux n'est ecrite ici. */
 .mode-val {
   display: none;
   font-weight: 600;
@@ -539,8 +535,116 @@ html[data-ray="xray"] .mode-val[data-mode="xray"] {
   display: inline;
 }
 
-html:not(.js) .mode-trigger {
+/* Le nom de l'etat, lu par pro.js pour l'annonce vocale : il ne peint rien et
+   ne porte aucun nom accessible. L'attribut hidden le retire de l'arbre, et
+   textContent reste lisible, donc la source de l'annonce ne depend pas du
+   rendu. */
+.mode-etat {
   display: none;
+}
+
+html:not(.js) .mode-trigger,
+html:not(.js) .copy-profile {
+  display: none;
+}
+
+/* ------------------------------------ le profil brut, pour un agent qui passe */
+
+/* Visible au seul mode Administrateur : c'est la couche machine qui donne envie
+   de repartir avec le texte. Trois libelles, un par etat, tous des paires
+   l-fr / l-en ; la feuille montre le seul etat courant et pro.js ne fait que
+   poser la classe. Le retour visuel est court et la region de statut qui
+   l'annonce est distincte, donc rien ne depend de la peinture. */
+
+.copy-profile {
+  display: none;
+  align-items: center;
+  gap: .5rem;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .3rem .85rem .3rem .7rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: .82rem;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+}
+
+/* Une grille, pas un flex : les trois libelles occupent la meme cellule, donc
+   la largeur du bouton est celle du plus long et ne bouge pas quand le retour
+   visuel passe de Copier le profil a Copie. Rien ne saute dans la bande. */
+html[data-ray="xray"] .copy-profile {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: .5rem;
+}
+
+.copy-profile:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.copy-profile .i {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--accent);
+}
+
+.copy-profile.is-copie {
+  border-color: var(--accent);
+}
+
+.copy-libelle,
+.copy-fait,
+.copy-echec {
+  grid-area: 1 / 2 / 2 / 3;
+  justify-self: start;
+}
+
+/* visibility plutot que display : le libelle cache ne peint rien et sort de
+   l'arbre d'accessibilite (donc du nom du bouton), mais il garde sa place, et
+   c'est ce qui fige la largeur. */
+.copy-fait,
+.copy-echec {
+  visibility: hidden;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.copy-profile.is-copie .copy-libelle,
+.copy-profile.is-echec .copy-libelle {
+  visibility: hidden;
+}
+
+.copy-profile.is-copie .copy-fait {
+  visibility: visible;
+}
+
+.copy-profile.is-echec .copy-echec {
+  visibility: visible;
+}
+
+/* Focus de la bande : l'anneau est celui du clavier. Au clic souris, aucun
+   contour ne reste sur le declencheur, le bouton de copie ou FR / EN. */
+.mode-trigger:focus,
+.copy-profile:focus,
+.switch-btn:focus {
+  outline: none;
+}
+
+.mode-trigger:focus-visible,
+.copy-profile:focus-visible,
+.switch-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 .switch-lang {
@@ -579,7 +683,22 @@ html:not(.js) .mode-trigger {
 
 /* Une fausse fenetre systeme est un objet a double tranchant. Ici : une vraie
    modale, un seul bouton de bascule, aucun champ de saisie, aucune demande
-   d'identifiants. La difference avec un exercice de harponnage tient a cela. */
+   d'identifiants. La difference avec un exercice de harponnage tient a cela.
+
+   Habillage Windows XP classique, et volontairement etranger aux jetons du
+   site : barre de titre bleue en degrade, corps creme, boutons XP, bouclier.
+   C'est le but de la carte, pas un oubli. Consequence utile : ces couleurs sont
+   ecrites en dur, donc le contraste ne depend ni du rendu clair, ni du rendu
+   sombre, ni du mode Administrateur, et il se mesure une fois.
+
+   Mesures sur les pixels peints (voir le PROOF de la carte), pire cas retenu :
+   le titre est blanc a 5.36:1, sur le pixel le plus clair de la barre,
+   rgb(36,104,203) ; les deux textes du corps sont a 17.21:1 et 14.27:1 ; sous
+   les glyphes des deux boutons le fond descend a 16.33:1, et a 14.4:1 au bas
+   du degrade ; le glyphe du bouton de fermeture est a 5.31:1 ; le bouclier bleu
+   sur creme a 7.1:1. Les anneaux de focus sont bleu XP sur creme (5.09:1) et,
+   sur le bouton de fermeture, un anneau blanc double d'un halo bleu nuit
+   (8.57:1 contre le halo, 7.02:1 pour le halo contre le creme). */
 
 .uac-overlay {
   position: fixed;
@@ -588,7 +707,7 @@ html:not(.js) .mode-trigger {
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgba(5, 9, 13, .6);
+  background: rgba(0, 0, 0, .55);
 }
 
 .uac-overlay[hidden] {
@@ -599,134 +718,212 @@ html:not(.js) .mode-trigger {
   width: min(30rem, 100%);
   max-height: calc(100dvh - 2rem);
   overflow: auto;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  background: var(--panel);
-  color: var(--ink);
-  box-shadow: 0 24px 60px rgba(4, 8, 12, .38);
+  /* Le cadre bleu de Luna, tel qu'il entoure la fenetre entiere. */
+  border: 3px solid #0831d9;
+  border-radius: 8px 8px 0 0;
+  background: #ece9d8;
+  color: #000;
+  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
 }
 
+/* Le focus programmatique du dialogue (a l'ouverture) ne porte pas d'anneau :
+   il n'est pas la pour ca. S'il devient focus-visible, il en porte un. */
 .uac:focus {
   outline: none;
 }
 
 .uac:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid #0054e3;
   outline-offset: 3px;
 }
 
 .uac-titlebar {
   display: flex;
   align-items: center;
-  gap: .6rem;
-  padding: .8rem .9rem .7rem;
-  border-bottom: 1px solid var(--rule-soft);
+  gap: .5rem;
+  min-height: 26px;
+  padding: 3px 3px 3px .6rem;
+  background: linear-gradient(180deg,
+    #1a5cbe 0%,
+    #2468cc 10%,
+    #1d5bb8 45%,
+    #14428f 88%,
+    #0f3a80 100%);
 }
 
 .uac-titre {
+  flex: 1 1 auto;
   margin: 0;
-  font-size: .96rem;
-  font-weight: 620;
-  line-height: 1.3;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, .45);
 }
 
-.uac-shield {
-  flex: 0 0 auto;
-  width: 1.7rem;
-  height: 1.7rem;
-  color: var(--accent);
-}
-
-.uac-body {
-  padding: .85rem .95rem 1rem;
-}
-
-.uac-editeur {
-  margin: 0 0 .7rem;
-  font-family: var(--mono);
-  font-size: .74rem;
-  letter-spacing: .02em;
-  color: var(--ink-3);
-}
-
-.uac-editeur strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.uac-desc {
-  margin: 0 0 .7rem;
-  font-size: .92rem;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-
-.uac-note {
-  margin: 0;
-  padding-left: .7rem;
-  border-left: 2px solid var(--accent);
-  font-size: .84rem;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
-.uac-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem;
-  margin-block-start: 1rem;
-  padding-block-start: .85rem;
-  border-top: 1px solid var(--rule-soft);
-}
-
-.uac-btn {
-  min-height: 44px;
-  min-width: 5.5rem;
-  padding: .35rem 1rem;
-  border: 1px solid var(--rule);
-  border-radius: 5px;
-  background: var(--bg);
-  color: var(--ink);
-  font: inherit;
-  font-size: .88rem;
-  cursor: pointer;
-  transition: border-color .18s ease, background-color .18s ease, color .18s ease;
-}
-
-.uac-btn:hover {
-  border-color: var(--accent);
-}
-
-.uac-yes {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-}
-
-.uac-yes:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
+/* Le bouton de fermeture, en haut a droite de la barre de titre, comme dans
+   une fenetre XP. Sa boite visible fait 21 sur 21 : le pseudoelement ::after
+   etend la zone cliquable sans rien peindre. Mesure au balayage de
+   elementFromPoint : la zone reellement atteignable fait 35 sur 36, et non
+   45 sur 45, parce que le debordement de 12 px est rogne par les 3 px de
+   padding de la barre et les 3 px de bordure de la fenetre (2 px a droite,
+   4 en haut, 11 a gauche, 10 en bas). 35 sur 36 passe le 24 sur 24 de WCAG 2.2
+   AA ; elargir encore voudrait dire grossir la barre de titre, c'est-a-dire
+   defaire ce que cette carte est venue faire. Le chiffre est donc corrige, pas
+   la geometrie. */
 .uac-close {
-  margin-inline-start: auto;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--rule);
-  border-radius: 5px;
-  background: var(--bg);
-  color: var(--ink-2);
-  font-family: var(--mono);
-  font-size: .95rem;
-  line-height: 1;
+  position: relative;
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 1px solid #7a1607;
+  border-radius: 3px;
+  /* Mesure : le rouge clair d'avant donnait 3.16:1 au blanc du glyphe, sous le
+     seuil AA de 4.5. Ces trois arrets donnent 5.31:1 au plus clair. */
+  background: linear-gradient(180deg, #c33a22 0%, #b02a12 52%, #8f1d08 100%);
+  color: #ffffff;
+  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
   cursor: pointer;
+}
+
+.uac-close::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
 }
 
 .uac-close:hover {
-  color: var(--ink);
-  border-color: var(--accent);
+  background: linear-gradient(180deg, #d24a30 0%, #bd3419 52%, #9a2209 100%);
+}
+
+.uac-body {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: start;
+  gap: .35rem .85rem;
+  padding: .95rem 1rem 1.05rem;
+}
+
+/* Deux classes : la regle generique .i, plus bas dans cette feuille, impose
+   1em et l'emporte a specificite egale. */
+.uac-body .uac-shield {
+  grid-column: 1;
+  grid-row: 1;
+  width: 48px;
+  height: 48px;
+  color: #12489b;
+}
+
+/* Le bouclier du Controle de compte d'utilisateur : bleu sur or. Les deux tons
+   passent 3:1 sur le creme (bleu 6.5:1, or 3.78:1), donc la forme reste
+   lisible comme un objet graphique, pas comme une tache. */
+.uac-body .uac-shield .i-veil {
+  fill: #a06a00;
+  opacity: 1;
+}
+
+.uac-texte {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.uac-desc {
+  margin: 0 0 .6rem;
+  color: #000000;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.uac-editeur {
+  margin: 0;
+  color: #1a1a1a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.uac-editeur strong {
+  color: #000000;
+  font-weight: 700;
+}
+
+/* Deux boutons, centres, comme dans la vraie boite. */
+.uac-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55rem;
+  margin-block-start: .35rem;
+}
+
+.uac-btn {
+  min-width: 5.5rem;
+  min-height: 34px;
+  padding: .25rem 1rem;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f3ec 45%, #e6e2d6 88%, #dbd6c7 100%);
+  color: #000000;
+  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+
+.uac-btn:hover {
+  border-color: #e08a00;
+  background: linear-gradient(180deg, #fffdf3 0%, #fff3cd 45%, #f7e3ac 100%);
+}
+
+/* Le bouton par defaut de la boite : Oui. Meme dessin, bordure plus franche et
+   un liseré interieur, comme le bouton actif de XP. */
+.uac-yes {
+  border-color: #003c74;
+  box-shadow: inset 0 0 0 1px #f9c45c;
+}
+
+@media (pointer: coarse) {
+  /* Une main, pas une souris : la boite garde son dessin, les cibles grandissent. */
+  .uac-btn {
+    min-height: 44px;
+  }
+}
+
+/* Un anneau de focus net, et seulement au clavier : un clic souris ne laisse
+   pas de contour sur ces boutons. */
+.uac-btn:focus,
+.uac-close:focus {
+  outline: none;
+}
+
+.uac-btn:focus-visible {
+  outline: 2px solid #0054e3;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Deux tons, et ce n'est pas un gout : aucun anneau d'une seule couleur ne
+   passe 3:1 a la fois sur le bleu de la barre de titre (L 0.114) et sur le creme
+   du corps (L 0.811), il faudrait etre a la fois sous 0.24 et au-dessus de 0.44.
+   Donc un anneau blanc colle au bouton (8.57:1 mesure contre le halo bleu nuit
+   qu'il borde, 6.5:1 contre le rouge du bouton) et un halo bleu nuit a
+   l'exterieur (7.02:1 mesure contre le creme sous le bouton, 1.26 contre la
+   barre de titre, ou c'est l'anneau blanc qui porte le contraste). Chaque bord
+   porte un contraste, et le chiffre de chaque bord est mesure. */
+.uac-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 4px #0831d9;
 }
 
 /* Effet de boot : un balayage de scan, rien de plus. Il ne dure qu'une
@@ -1973,6 +2170,16 @@ html.is-locked {
     display: none;
   }
 
+  /* Les transitions de la bande et de la boite du mode passent a none, pas a
+     une duree nulle : l'etat change d'un coup, sans interpolation. */
+  .mode-trigger,
+  .copy-profile,
+  .switch-btn,
+  .uac-btn,
+  .uac-close {
+    transition: none;
+  }
+
   html.is-booting .boot-veil {
     animation: none;
   }
@@ -1993,6 +2200,7 @@ html.is-locked {
   }
 
   .mode-trigger,
+  .copy-profile,
   .explorer-list,
   .skip,
   .uac-overlay,

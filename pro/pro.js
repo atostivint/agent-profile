@@ -4,23 +4,40 @@
       langues sont déjà dans la page ; ici on ne change que la langue du
       document, donc la feuille de style, le titre et la description. Sans
       stockage disponible, la page reste en français.
-   2. Le mode Humain / Administrateur (mode avancé), au clic et à la touche X,
-      avec mémoire locale. Sans stockage disponible, le mode par défaut reste
-      Humain. Le clic ouvre la boîte de dialogue façon Windows, dont le Oui
-      bascule et dont le Non ferme sans rien changer.
+   2. Le mode Humain / Administrateur, au clic et à la touche X, avec mémoire
+      locale. Sans stockage disponible, le mode par défaut reste Humain. En mode
+      Humain le clic ouvre la boîte de dialogue façon Windows, dont le Oui
+      bascule et dont le Non referme la fenetre sans changer le mode ; en mode
+      Administrateur le même clic repasse directement en Humain, sans boîte. La
+      touche X bascule dans les deux sens.
    2 bis. La boîte de dialogue elle-même : focus déplacé dedans à l'ouverture,
-      focus piégé tant qu'elle est ouverte, Échap et la touche X la ferment en
-      rendant le focus au déclencheur.
-   3. L'explorateur de projets : sélection unique, focus visible, flèches,
+      focus piégé tant qu'elle est ouverte, Échap, le bouton de fermeture de la
+      barre de titre et la touche X la ferment en rendant le focus au
+      déclencheur.
+   3. Le bouton de copie du profil, visible au seul mode Administrateur : un clic
+      lit index.md et copie son texte brut dans le presse-papiers, par
+      navigator.clipboard puis par un repli par sélection, et l'annonce.
+   4. L'explorateur de projets : sélection unique, focus visible, flèches,
       Home, End, Échap, annonce du projet affiché.
 
-   Aucune requête réseau. Aucune dépendance. Le HTML reste lisible et complet
-   sans ce fichier : le déclencheur du mode est alors masqué par la feuille de
-   style, la vue par défaut est entière, et seule la sélection dans
-   l'explorateur perd son interactivité. */
+   Une seule requête réseau, et seulement sur un clic du bouton de copie :
+   index.md. Aucune dépendance. Le HTML reste lisible et complet sans ce
+   fichier : le déclencheur du mode et le bouton de copie sont alors masqués par
+   la feuille de style, la vue par défaut est entière, et seule la sélection
+   dans l'explorateur perd son interactivité. */
 
 (function () {
   'use strict';
+
+  /* Rejouer ce fichier ne doit rien empiler, et ici c'est plus qu'une
+     precaution : le raccourci X et le piege de focus sont poses sur document,
+     donc deux exemplaires de ce fichier basculeraient le mode deux fois par
+     frappe, c'est a dire pas du tout. Le garde-fou est en tete, il couvre tout
+     le fichier. */
+  if (window.__apPro) {
+    return;
+  }
+  window.__apPro = true;
 
   var root = document.documentElement;
   var MODE_STORE = 'ap-pro-mode';
@@ -150,20 +167,51 @@
      et sont lus dans le DOM, donc ils ne peuvent pas diverger. */
 
   var annonceMode = document.getElementById('mode-annonce');
-  var libelleMode = document.getElementById('mode-libelle');
+  var sourceEtat = document.getElementById('mode-etat');
   var declencheurMode = document.getElementById('mode-trigger');
   var voile = document.getElementById('uac-overlay');
   var boite = document.getElementById('uac');
   var focusAvant = null;
 
+  /* L'aide du declencheur dit ce que le clic fait, et il ne fait pas la meme
+     chose selon le mode : en Humain il ouvre la boite, en Administrateur il
+     repasse en Humain sans rien ouvrir. Les deux bulles sont dans le document,
+     dans les deux langues, et le mode choisit la paire ; sans cela l'aide
+     promettait une fenetre que le clic n'ouvre pas. */
+  function poserBulle(mode) {
+    if (!declencheurMode || !sourceEtat) {
+      return;
+    }
+    var courant = sourceEtat.querySelector('[data-mode="' + mode + '"]');
+    if (!courant) {
+      return;
+    }
+    var fr = courant.getAttribute('data-bulle-fr');
+    var en = courant.getAttribute('data-bulle-en');
+    if (fr) {
+      declencheurMode.setAttribute('data-tooltip-fr', fr);
+    }
+    if (en) {
+      declencheurMode.setAttribute('data-tooltip-en', en);
+    }
+    /* appliquerLibelles relit ces attributs : la bulle suit donc la langue
+       comme les autres, sans deuxieme source. */
+    appliquerLibelles(langueActuelle());
+  }
+
   function modeActuel() {
     return root.getAttribute('data-ray') === 'xray' ? 'xray' : 'humain';
   }
 
-  /* Le nom du mode courant, dans la langue du document : c'est le meme noeud
-     que celui que la feuille de style affiche dans le declencheur. */
+  /* Le nom de l'etat, et l'etat seul : le bouton dit l'action (Executer en tant
+     qu'administrateur, ou Quitter le mode administrateur), cette source cachee
+     dit l'etat (Mode administrateur). Les deux contenus sont dans le document,
+     dans les deux langues ; aucun n'est ecrit ici. */
   function nomDuMode(mode) {
-    return document.querySelector('.mode-val[data-mode="' + mode + '"]');
+    if (!sourceEtat) {
+      return null;
+    }
+    return sourceEtat.querySelector('[data-mode="' + mode + '"]');
   }
 
   function mouvementReduit() {
@@ -195,11 +243,24 @@
       /* stockage refusé : le mode reste appliqué pour cette visite */
     }
 
+    if (declencheurMode) {
+      /* Le bouton ouvre une boite en mode Humain et bascule sans boite en mode
+         Administrateur : aria-haspopup ne dit vrai que dans le premier cas.
+         aria-expanded reste faux, puisqu'aucune boite n'est ouverte par ce
+         bouton quand le mode est actif. */
+      if (mode === 'xray') {
+        declencheurMode.removeAttribute('aria-haspopup');
+      } else {
+        declencheurMode.setAttribute('aria-haspopup', 'dialog');
+      }
+      declencheurMode.setAttribute('aria-expanded', 'false');
+      poserBulle(mode);
+    }
+
     if (annoncer && annonceMode) {
-      /* Le libelle du groupe et le nom du mode viennent tous deux du HTML, dans
-         la langue affichée. Rien à traduire ici, et pas de deuxieme source. */
-      annonceMode.textContent =
-        (textePaire(libelleMode) + ' ' + textePaire(nomDuMode(mode))).trim();
+      /* Le nom de l'etat vient du HTML, dans la langue affichée. Rien à traduire
+         ici, et pas de deuxieme source. */
+      annonceMode.textContent = textePaire(nomDuMode(mode));
     }
   }
 
@@ -250,7 +311,18 @@
   }
 
   if (declencheurMode && voile) {
-    declencheurMode.addEventListener('click', ouvrirBoite);
+    /* Le piege a corriger : le clic ouvrait la boite quel que soit le mode, donc
+       en mode Administrateur il rouvrait la fenetre au lieu de sortir du mode.
+       Un clic en mode Administrateur repasse maintenant en Humain tout de
+       suite, sans boite ; un clic en mode Humain ouvre la boite. Les deux sens
+       restent accessibles a la souris, la touche X n'est plus le seul retour. */
+    declencheurMode.addEventListener('click', function () {
+      if (modeActuel() === 'xray') {
+        appliquer('humain', true);
+        return;
+      }
+      ouvrirBoite();
+    });
 
     /* Clic sur l'ecran assombri, hors de la boite : fermeture. */
     voile.addEventListener('click', function (ev) {
@@ -343,6 +415,147 @@
     ev.preventDefault();
     appliquer(modeActuel() === 'xray' ? 'humain' : 'xray', true);
   });
+
+  /* ------------------------------------ le profil brut, pour un agent qui passe */
+
+  /* Un clic copie le texte brut de index.md, le fichier que les agents lisent
+     a la racine du site (identique a AGENTS.md), pas le HTML de la page. La
+     copie demande une API qui n'existe pas partout : hors contexte securise
+     (file:// et http:// qui n'est pas localhost), navigator.clipboard est
+     absent ou refuse l'ecriture. Deux voies, dans cet ordre :
+
+     1. navigator.clipboard.writeText, la voie normale.
+     2. un repli par selection : un textarea hors ecran recoit le texte, est
+        selectionne, et document.execCommand('copy') demande la copie. Une
+        selection seule ne copie rien, il faut la commande.
+
+     Si les deux echouent, il n'y a pas de troisieme voie : le bouton affiche
+     qu'il ne peut pas copier ici, et la region de statut l'annonce. Un bouton
+     qui echoue en silence serait pire que pas de bouton. */
+
+  var boutonCopie = document.getElementById('copy-profile');
+  var annonceCopie = document.getElementById('copie-annonce');
+  var SOURCE_PROFIL = '../index.md';
+
+  if (boutonCopie) {
+    var etatCopie = '';
+    var minuteurCopie = 0;
+    var copieEnCours = false;
+
+    function paireCopie(etat) {
+      return boutonCopie.querySelector(etat === 'copie' ? '.copy-fait' : '.copy-echec');
+    }
+
+    function peindreEtat(etat) {
+      etatCopie = etat;
+      boutonCopie.classList.toggle('is-copie', etat === 'copie');
+      boutonCopie.classList.toggle('is-echec', etat === 'echec');
+      if (annonceCopie) {
+        /* La meme paire que celle que la feuille vient de montrer : une seule
+           source, dans la langue du document. */
+        annonceCopie.textContent = etat ? textePaire(paireCopie(etat)) : '';
+      }
+    }
+
+    function signalerCopie(etat) {
+      peindreEtat(etat);
+      if (minuteurCopie) {
+        window.clearTimeout(minuteurCopie);
+        minuteurCopie = 0;
+      }
+      /* Le succes est un retour court : deux secondes, puis le libelle normal
+         revient. Un echec reste affiche, lui, jusqu'au clic suivant : c'est une
+         explication, pas un scintillement. L'annonce ne s'efface pas non plus,
+         elle ne peint rien et la bascule de langue la reecrit. */
+      if (etat === 'copie') {
+        minuteurCopie = window.setTimeout(function () {
+          boutonCopie.classList.remove('is-copie', 'is-echec');
+        }, 2000);
+      }
+    }
+
+    function lireProfil() {
+      if (typeof window.fetch !== 'function') {
+        return Promise.reject(new Error('fetch absent'));
+      }
+      return window.fetch(SOURCE_PROFIL, { cache: 'no-store' }).then(function (reponse) {
+        if (!reponse.ok) {
+          throw new Error('index.md : ' + reponse.status);
+        }
+        return reponse.text();
+      });
+    }
+
+    function repliSelection(texte) {
+      return new Promise(function (resoudre, rejeter) {
+        if (typeof document.execCommand !== 'function') {
+          rejeter(new Error('execCommand absent'));
+          return;
+        }
+        var zone = document.createElement('textarea');
+        zone.value = texte;
+        zone.setAttribute('readonly', '');
+        zone.setAttribute('aria-hidden', 'true');
+        zone.tabIndex = -1;
+        zone.className = 'sr-only';
+        document.body.appendChild(zone);
+        var selection = document.getSelection();
+        var garde = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+        var copie = false;
+        try {
+          zone.select();
+          copie = document.execCommand('copy');
+        } catch (err) {
+          copie = false;
+        }
+        document.body.removeChild(zone);
+        if (garde && selection) {
+          selection.removeAllRanges();
+          selection.addRange(garde);
+        }
+        if (copie) {
+          resoudre();
+        } else {
+          rejeter(new Error('copie refusee'));
+        }
+      });
+    }
+
+    function ecrirePressePapier(texte) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(texte).catch(function () {
+          return repliSelection(texte);
+        });
+      }
+      return repliSelection(texte);
+    }
+
+    boutonCopie.addEventListener('click', function () {
+      if (copieEnCours) {
+        return;
+      }
+      copieEnCours = true;
+      lireProfil()
+        .then(ecrirePressePapier)
+        .then(function () {
+          copieEnCours = false;
+          signalerCopie('copie');
+        })
+        .catch(function () {
+          copieEnCours = false;
+          signalerCopie('echec');
+        });
+    });
+
+    /* Contrat des modules : profile-langchange tombe a chaque application de la
+       langue. Ici il ne sert qu'a reecrire une annonce deja faite dans la langue
+       courante. Si aucune annonce n'a eu lieu, la region reste vide. */
+    document.addEventListener('profile-langchange', function () {
+      if (etatCopie && annonceCopie) {
+        annonceCopie.textContent = textePaire(paireCopie(etatCopie));
+      }
+    });
+  }
 
   /* -------------------------------------------------- explorateur de projets */
 

@@ -105,13 +105,38 @@ html[lang="en"] .fr-only { display: none; }
   <button type="button" class="mode-trigger" id="mode-trigger"
           aria-haspopup="dialog" aria-controls="uac" aria-expanded="false"
           aria-keyshortcuts="X"
-          title="Mode avancé, exécution en tant qu'administrateur. Ouvre la fenêtre de bascule ; la touche X bascule directement"
-          data-tooltip-fr="Mode avancé, exécution en tant qu'administrateur. Ouvre la fenêtre de bascule ; la touche X bascule directement"
-          data-tooltip-en="Advanced mode, running as administrator. Opens the switch dialog; the X key toggles directly">
+          title="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
+          data-tooltip-fr="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
+          data-tooltip-en="Opens the User Account Control window. The X key toggles directly.">
     <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
-    <span class="mode-role" id="mode-libelle"><span class="l-fr" lang="fr">Mode</span><span class="l-en" lang="en">Mode</span></span>
-    <span class="mode-val" data-mode="humain"><span class="l-fr" lang="fr">Humain</span><span class="l-en" lang="en">Human</span></span>
-    <span class="mode-val" data-mode="xray"><span class="l-fr" lang="fr">Administrateur</span><span class="l-en" lang="en">Administrator</span></span>
+    <span class="mode-val" data-mode="humain"><span class="l-fr" lang="fr">Exécuter en tant qu'administrateur</span><span class="l-en" lang="en">Run as administrator</span></span>
+    <span class="mode-val" data-mode="xray"><span class="l-fr" lang="fr">Quitter le mode administrateur</span><span class="l-en" lang="en">Leave administrator mode</span></span>
+  </button>
+  <!-- Le nom de l'etat, pour l'annonce vocale et pour elle seule : il ne peint
+       rien et ne porte aucun nom accessible. Le bouton dit l'action, cette
+       source dit l'etat, et les deux sont dans le document.
+
+       Le bouton de copie suit, visible au seul mode Administrateur : c'est la
+       que le profil brut a un sens (la couche machine, ce que lit un agent).
+       Ses trois libelles sont des paires l-fr / l-en, et la feuille de style
+       montre le seul etat courant. La region de statut qui annonce le resultat
+       est vide au chargement. -->
+  <span class="mode-etat" id="mode-etat" hidden>
+    <span data-mode="humain"
+          data-bulle-fr="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
+          data-bulle-en="Opens the User Account Control window. The X key toggles directly."><span class="l-fr" lang="fr">Mode humain</span><span class="l-en" lang="en">Human mode</span></span>
+    <span data-mode="xray"
+          data-bulle-fr="Repasse en mode Humain sans ouvrir de fenêtre. La touche X bascule directement."
+          data-bulle-en="Switches back to Human mode without opening a window. The X key toggles directly."><span class="l-fr" lang="fr">Mode administrateur</span><span class="l-en" lang="en">Administrator mode</span></span>
+  </span>
+  <button type="button" class="copy-profile" id="copy-profile"
+          title="Copie le texte brut de index.md, le fichier que les agents lisent"
+          data-tooltip-fr="Copie le texte brut de index.md, le fichier que les agents lisent"
+          data-tooltip-en="Copies the plain text of index.md, the file agents read">
+    <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,40H88a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V48A8,8,0,0,0,216,40Zm-8,168H96V56h112Z" class="i-veil"/><path d="M184,168v32a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V80A16,16,0,0,1,48,64H80a8,8,0,0,1,0,16H48V200H168V168a8,8,0,0,1,16,0ZM216,32H80a16,16,0,0,0-16,16V184a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V48A16,16,0,0,0,216,32Zm0,152H80V48H216Z"/></svg>
+    <span class="copy-libelle"><span class="l-fr" lang="fr">Copier le profil pour mon agent</span><span class="l-en" lang="en">Copy the profile for my agent</span></span>
+    <span class="copy-fait"><span class="l-fr" lang="fr">Copié</span><span class="l-en" lang="en">Copied</span></span>
+    <span class="copy-echec"><span class="l-fr" lang="fr">Copie impossible ici</span><span class="l-en" lang="en">Cannot copy here</span></span>
   </button>
   <div class="switch-lang" role="group" aria-label="Langue de la page" data-label-fr="Langue de la page" data-label-en="Page language">
     <button type="button" class="switch-btn" data-lang-set="fr" aria-pressed="true" lang="fr" title="Français">FR</button>
@@ -119,6 +144,7 @@ html[lang="en"] .fr-only { display: none; }
   </div>
 </div>
   <p class="sr-only" role="status" id="mode-annonce"></p>
+  <p class="sr-only" role="status" id="copie-annonce"></p>
   <p class="sr-only" role="status" id="langue-annonce"></p>
 </header>
 
@@ -1360,27 +1386,37 @@ html[lang="en"] .fr-only { display: none; }
 <!-- Une fausse fenetre systeme, mais une vraie modale : role dialog, focus
      deplace dedans, piege de focus, Echap et le bouton de fermeture rendent le
      focus au declencheur. Aucun champ de saisie, aucune demande d'identifiants:
-     c'est un bouton de bascule deguise, pas un formulaire. Sans JavaScript la
-     boite n'existe pas et la vue par defaut reste complete. -->
+     c'est un bouton de bascule deguise, pas un formulaire.
+
+     Habillage Windows XP classique assume, et volontairement etranger au reste
+     de la page : barre de titre bleue en degrade, corps creme #ece9d8, boutons
+     XP, bouclier. Les couleurs de cette boite sont ecrites en dur, pas en
+     jetons du site : le contraste ne depend donc ni du rendu clair, ni du rendu
+     sombre, ni du mode Administrateur, et il se mesure une fois.
+
+     Le contenu est celui d'un vrai Controle de compte d'utilisateur : un titre,
+     un editeur verifie, une phrase de consequence, deux boutons. Rien qui
+     explique ce que la personne voit. -->
 <div class="uac-overlay" id="uac-overlay" hidden>
   <div class="uac" id="uac" role="dialog" aria-modal="true"
        aria-labelledby="uac-titre" aria-describedby="uac-desc" tabindex="-1">
     <div class="uac-titlebar">
-      <svg class="i uac-shield" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
       <p class="uac-titre" id="uac-titre"><span class="l-fr" lang="fr">Contrôle de compte d'utilisateur</span><span class="l-en" lang="en">User Account Control</span></p>
+      <button type="button" class="uac-close" data-uac="non"
+              aria-label="Fermer la fenêtre"
+              data-label-fr="Fermer la fenêtre" data-label-en="Close the window"
+              data-tooltip-fr="Fermer la fenêtre" data-tooltip-en="Close the window"
+              title="Fermer la fenêtre">&#215;</button>
     </div>
     <div class="uac-body">
-      <p class="uac-editeur"><span class="l-fr" lang="fr">Éditeur vérifié :</span><span class="l-en" lang="en">Verified publisher:</span> <strong>Alexandre Tostivint</strong></p>
-      <p class="uac-desc" id="uac-desc"><span class="l-fr" lang="fr">Cette fenêtre bascule la vue de la page, pas vos droits. Elle change l'habillage du profil et montre la couche machine.</span><span class="l-en" lang="en">This window switches the view of the page, not your rights. It changes the skin of the profile and reveals the machine layer.</span></p>
-      <p class="uac-note"><span class="l-fr" lang="fr">Aucun identifiant n'est demandé, rien n'est envoyé, rien n'est installé. Non ferme la fenêtre sans rien changer.</span><span class="l-en" lang="en">No credentials are asked for, nothing is sent, nothing is installed. No closes the window without changing anything.</span></p>
+      <svg class="i uac-shield" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
+      <div class="uac-texte">
+        <p class="uac-desc" id="uac-desc"><span class="l-fr" lang="fr">Voulez-vous autoriser cette page à passer en mode administrateur ?</span><span class="l-en" lang="en">Do you want to allow this page to switch to administrator mode?</span></p>
+        <p class="uac-editeur"><span class="l-fr" lang="fr">Éditeur vérifié :</span><span class="l-en" lang="en">Verified publisher:</span> <strong>Alexandre Tostivint</strong></p>
+      </div>
       <div class="uac-actions">
         <button type="button" class="uac-btn uac-yes" data-uac="oui"><span class="l-fr" lang="fr">Oui</span><span class="l-en" lang="en">Yes</span></button>
         <button type="button" class="uac-btn" data-uac="non"><span class="l-fr" lang="fr">Non</span><span class="l-en" lang="en">No</span></button>
-        <button type="button" class="uac-close" data-uac="non"
-                aria-label="Fermer la fenêtre"
-                data-label-fr="Fermer la fenêtre" data-label-en="Close the window"
-                data-tooltip-fr="Fermer la fenêtre" data-tooltip-en="Close the window"
-                title="Fermer la fenêtre">x</button>
       </div>
     </div>
   </div>

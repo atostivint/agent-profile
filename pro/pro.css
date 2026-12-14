@@ -768,7 +768,8 @@ html.is-booting .boot-veil {
 
 /* ---------------------------------------------------------------- icones */
 
-/* Phosphor Duotone, SVG inline locaux. La couche de fond de l'icone est un
+/* Phosphor Duotone, SVG inline locaux, licence MIT jointe dans
+   pro/PHOSPHOR-MIT.txt. La couche de fond de l'icone est un
    lavis a faible opacite : c'est la couche pleine qui porte le contraste, et
    elle est mesuree. Toutes ces icones doublent un libelle visible, donc elles
    sont muettes pour un lecteur d'ecran. */

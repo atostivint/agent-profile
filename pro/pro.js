@@ -312,6 +312,13 @@
   }
 
   document.addEventListener('keydown', function (ev) {
+    /* Si un autre gestionnaire a deja traite cette touche, le raccourci ne fait
+       rien. C'est ce qui garantit, sans dependre de l'ordre d'inscription des
+       deux ecouteurs sur ce meme noeud, que X ferme la boite au lieu de
+       basculer le mode. */
+    if (ev.defaultPrevented) {
+      return;
+    }
     if (ev.ctrlKey || ev.metaKey || ev.altKey) {
       return;
     }

@@ -1,0 +1,259 @@
+{
+ "commit": "bf4703f",
+ "branche": "vibe/skinpro-visual-pass",
+ "page": "pro/index.html",
+ "outil": "pro/tools/captures.mjs",
+ "note": "Captures prises sur les octets de bf4703f, apres document.fonts.ready, les trois faces chargees verifiees a chaque prise. Les corrections du commit suivant ne changent aucun pixel de ces vues: elles portent sur des attributs d'accessibilite du bouton de fermeture d'une boite masquee au repos, et sur des fichiers de licence et d'outillage.",
+ "prises": [
+  {
+   "name": "skinpro-hero-fr-1440-clair",
+   "bytes": 93761,
+   "sha256": "0bbd10a27a88f4826702723f7d1d246bc086bdce220c76549e48b633c810598a",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-hero-fr-360-clair",
+   "bytes": 70038,
+   "sha256": "f3a5db4e28157ececf8db533ae2f0a441ab512d53462d0e0949f6b0a7d9984fe",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-page-fr-1440-clair",
+   "bytes": 1351793,
+   "sha256": "9281cb6ada16573d8bf6cbd89f90cfca5df728d1c347e33a64238b416bca17f6",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-page-en-1440-clair",
+   "bytes": 1363594,
+   "sha256": "223a2f076967c6f2271d785b4bdf8dde189578d49b2c189a61ff73de3526fd4f",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-page-fr-360-clair",
+   "bytes": 1190035,
+   "sha256": "e0bc7f17f8675192c97ae47280d90bcb6dbcf00a32b1f03d9e3a105cabc17129",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-page-en-360-clair",
+   "bytes": 1169435,
+   "sha256": "36fd4d9c14f06d7d37042314ff630b23182f7c63083a8f0b8e9e5b79aa27c385",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-page-fr-1440-sombre",
+   "bytes": 1360568,
+   "sha256": "85e2f99dab93e1f75b33175f0d5a2521371cda702ab8803e436276d63245caf7",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-page-en-1440-sombre",
+   "bytes": 1371247,
+   "sha256": "655580dacd5d7dcd05f920697e3f636950674662120104abba4a992fc36d080a",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-page-fr-360-sombre",
+   "bytes": 1197418,
+   "sha256": "53f2a7e780d9420a71dd0d9a76e8a170a4dc4e75675a0803f45a5dd7154b0d6b",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-page-en-360-sombre",
+   "bytes": 1173030,
+   "sha256": "61ac58998c00f3b8b3ad81511c32e8fd21481163e0b1d1710541a1c24fa72a30",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-modale-uac-fr-1440-sombre",
+   "bytes": 145620,
+   "sha256": "c684dbf124f7f82fb39628d7ba044fb03b48f72a94ccc0c00f797d2109cade3e",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-modale-uac-fr-360-clair",
+   "bytes": 71670,
+   "sha256": "636b25af1390ee7593d367de81470111683b8a81f2ad64f802011f63cf5266fd",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-modale-uac-en-1440-clair",
+   "bytes": 139815,
+   "sha256": "8b9e4db42aa2b240fe2d4f4a2b3572122eb9e917e1d7d2bf58f1fe2303e63e1e",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-modale-uac-fr-detail",
+   "bytes": 34193,
+   "sha256": "13116c61eae7050e00e8b975f5ad08387838176e1bbf8d32c0a71c67c2e25e16",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-modale-uac-en-360-detail",
+   "bytes": 70965,
+   "sha256": "e0419bddfa813d479dcec807308d6a35ed03672b280f62cfbf3f51553d64d2e2",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-admin-fr-1440",
+   "bytes": 2282923,
+   "sha256": "96919da9bd15a6808192d2c57577191ed7c0cd255f5ce94dd5b2d10d9a9f3072",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-admin-en-1440",
+   "bytes": 2292421,
+   "sha256": "55829f506d7003b68024bd090659ad6b29301a06cd60a8187ac8a47bfd369153",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-admin-fr-360",
+   "bytes": 1857818,
+   "sha256": "0f54d3ed76d1a8358453ed77cf9e68bbc151aaf2a71694e13e89e3228535215d",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-explorateur-fr-1440",
+   "bytes": 92473,
+   "sha256": "33c66e3167085689521121cb66be5e5a7efd8afebed40713088c88840a7c88c7",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-explorateur-en-360-clair",
+   "bytes": 91123,
+   "sha256": "5f39783dba07c481ab31f336ee89f4a6ecde56a62f35071e63146ba7a2c43821",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-explorateur-fr-1440-admin",
+   "bytes": 93160,
+   "sha256": "8ade20e7ffa9c91d0508747aff55f88190b9aac14599f2046ffbddfa059864f3",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-explorateur-fr-768-clair",
+   "bytes": 92574,
+   "sha256": "3cc2430c87ed19925fd06efa0b1184d24ae45a0ef46c0c896b945bc010b42524",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-hero-fr-1440-sombre",
+   "bytes": 94212,
+   "sha256": "b93449b7785dfbcf3c2b5580fff85495dbad3c00925a6fa4726df7f3895b1dfa",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-hero-fr-1440-admin",
+   "bytes": 111615,
+   "sha256": "d0d99da823c04cfd9106a39e88bb201325ec2ee185d4f701f82878eaa7aa3ac6",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  },
+  {
+   "name": "skinpro-hero-en-360-sombre",
+   "bytes": 90250,
+   "sha256": "99df20391ee6680afca6601325a46120480ad5bb8c80224dfcbd39238e0fb241",
+   "fonts": [
+    "Space Grotesk 300 700",
+    "OpenMono 400",
+    "OpenMono 600"
+   ]
+  }
+ ]
+}

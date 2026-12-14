@@ -164,17 +164,22 @@
     const alumni = list('alumniOf');
     const owns = list('owns');
     const sameAs = list('sameAs');
-    /* AT-TESTS-FLAKE-1: the nine links the graph claims are not in the served
-       markup at all. They are rendered by js/projects-explorer.js from
-       data/projects.json, after the load event this harness already waited
-       for, so the comparison has to wait for the links themselves. A frame
-       whose file never arrives still fails the owns row below, and every
-       figure of it stays the same: nine SoftwareSourceCode nodes whose URL is
-       a link of the page. */
+    /* AT-TESTS-FLAKE-1: the URLs the graph claims as its own are not in the
+       served markup: they appear once, in the ld+json, and
+       js/projects-explorer.js creates the links from data/projects.json. That
+       script is deferred, so its fetch does not hold the load event back: the
+       links land around it, a few milliseconds before or after, and the 160 ms
+       this harness waits after load covers them. Under contention the response
+       comes back past that grace, which is how owns came back false with
+       nothing else wrong in the same table. The wait below therefore waits for
+       the links themselves, with the 4000 ms budget of the other recoveries,
+       and a frame whose file never arrives still fails the owns row. The
+       count is read from the graph, so a file that declares a tenth project
+       waits for ten links instead of burning the budget on a ninth. */
     const ownsUrls = owns.map(o => o && o.url).filter(Boolean);
     await waitFor(() => {
       const now = new Set(qa('a[href]').map(a => a.getAttribute('href')));
-      return ownsUrls.length === 9 && ownsUrls.every(url => now.has(url));
+      return ownsUrls.length === owns.length && ownsUrls.every(url => now.has(url));
     }, 4000);
     const hrefs = new Set(qa('a[href]').map(a => a.getAttribute('href')));
     const identity = ['https://www.linkedin.com/in/alexandretostivint/',
@@ -203,9 +208,16 @@
       o['@type'] === 'SoftwareSourceCode' && !!o.name && !!o.url && hrefs.has(o.url));
     /* AT-TESTS-FLAKE-1: the failing row is named. chrome_and_removals failed
        once in a contended run with owns=9/false and nothing else wrong, and a
-       bare false cannot tell a missing link from a missing field. */
-    const ownsOff = owns.filter(o => !o || o['@type'] !== 'SoftwareSourceCode' ||
-      !o.name || !o.url || !hrefs.has(o.url)).map(o => (o && o.name) || '?');
+       bare false cannot tell a missing link from a missing field. A failure of
+       the count has no faulty node to name, so the count itself is printed
+       with what the graph declares: a row can no longer come back empty. */
+    const ownsNoLink = ownsUrls.filter(url => !hrefs.has(url)).map(url => url.split('/').pop());
+    const ownsBadNode = owns.filter(o => !o || o['@type'] !== 'SoftwareSourceCode' ||
+      !o.name || !o.url).map(o => (o && o.name) || '?');
+    const ownsOff = [owns.length + ' declared',
+                     ownsNoLink.length ? 'no link for ' + ownsNoLink.join('|') : '',
+                     ownsBadNode.length ? 'bad node ' + ownsBadNode.join('|') : '']
+      .filter(Boolean);
     const sameAsOk = sameAs.length === identity.length && identity.every(u => sameAs.indexOf(u) >= 0);
     /* The graph date is the one the footer prints in each language layer:
        same string, so the markup cannot claim a fresher page than the page. */

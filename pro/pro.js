@@ -1,18 +1,23 @@
 /* Skin Pro "Convergence" : comportements de la page.
-   Trois responsabilités, et rien d'autre.
+   Quatre responsabilités, et rien d'autre.
    1. La bascule de langue FR / EN, au clic, avec mémoire locale. Les deux
       langues sont déjà dans la page ; ici on ne change que la langue du
       document, donc la feuille de style, le titre et la description. Sans
       stockage disponible, la page reste en français.
-   2. Le switch Humain / Administrateur (mode avancé), au clic et à la touche
-      X, avec mémoire locale. Sans stockage disponible, le mode par défaut
-      reste Humain.
+   2. Le mode Humain / Administrateur (mode avancé), au clic et à la touche X,
+      avec mémoire locale. Sans stockage disponible, le mode par défaut reste
+      Humain. Le clic ouvre la boîte de dialogue façon Windows, dont le Oui
+      bascule et dont le Non ferme sans rien changer.
+   2 bis. La boîte de dialogue elle-même : focus déplacé dedans à l'ouverture,
+      focus piégé tant qu'elle est ouverte, Échap et la touche X la ferment en
+      rendant le focus au déclencheur.
    3. L'explorateur de projets : sélection unique, focus visible, flèches,
       Home, End, Échap, annonce du projet affiché.
 
    Aucune requête réseau. Aucune dépendance. Le HTML reste lisible et complet
-   sans ce fichier : seuls les deux switchs et l'aperçu perdent leur
-   interactivité. */
+   sans ce fichier : le déclencheur du mode est alors masqué par la feuille de
+   style, la vue par défaut est entière, et seule la sélection dans
+   l'explorateur perd son interactivité. */
 
 (function () {
   'use strict';
@@ -129,14 +134,44 @@
 
   /* -------------------------------------------------------- mode d'affichage */
 
-  var boutons = Array.prototype.slice.call(
-    document.querySelectorAll('[data-ray-set]')
-  );
+  /* Le switch a deux pilules a laisse la place a un declencheur et a une boite
+     de dialogue. Trois responsabilites ici : appliquer le mode, ouvrir et
+     fermer la boite, et garder le focus prisonnier tant qu'elle est ouverte.
+     Aucune chaine de texte : le nom du mode et son annonce vivent dans le HTML
+     et sont lus dans le DOM, donc ils ne peuvent pas diverger. */
+
   var annonceMode = document.getElementById('mode-annonce');
   var libelleMode = document.getElementById('mode-libelle');
+  var declencheurMode = document.getElementById('mode-trigger');
+  var voile = document.getElementById('uac-overlay');
+  var boite = document.getElementById('uac');
+  var focusAvant = null;
 
   function modeActuel() {
     return root.getAttribute('data-ray') === 'xray' ? 'xray' : 'humain';
+  }
+
+  /* Le nom du mode courant, dans la langue du document : c'est le meme noeud
+     que celui que la feuille de style affiche dans le declencheur. */
+  function nomDuMode(mode) {
+    return document.querySelector('.mode-val[data-mode="' + mode + '"]');
+  }
+
+  function mouvementReduit() {
+    return !!(window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  /* Effet de boot : un balayage de scan d'une demi-seconde. Coupe si la
+     personne a demande moins de mouvement, et le mode bascule alors d'un coup. */
+  function boot() {
+    if (mouvementReduit()) {
+      return;
+    }
+    root.classList.add('is-booting');
+    window.setTimeout(function () {
+      root.classList.remove('is-booting');
+    }, 540);
   }
 
   function appliquer(mode, annoncer) {
@@ -145,10 +180,6 @@
     }
     root.setAttribute('data-ray', mode);
 
-    boutons.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-ray-set') === mode ? 'true' : 'false');
-    });
-
     try {
       localStorage.setItem(MODE_STORE, mode);
     } catch (err) {
@@ -156,23 +187,118 @@
     }
 
     if (annoncer && annonceMode) {
-      /* Une seule source pour le libellé et l'annonce : le nom du groupe et le
-         libellé du bouton qui vient d'être pressé, tous deux dans le HTML et
-         dans la langue affichée. Rien à traduire ici. */
-      var actif = boutons.filter(function (b) {
-        return b.getAttribute('data-ray-set') === mode;
-      })[0];
-      annonceMode.textContent = (textePaire(libelleMode) + ' ' + textePaire(actif)).trim();
+      /* Le libelle du groupe et le nom du mode viennent tous deux du HTML, dans
+         la langue affichée. Rien à traduire ici, et pas de deuxieme source. */
+      annonceMode.textContent =
+        (textePaire(libelleMode) + ' ' + textePaire(nomDuMode(mode))).trim();
     }
   }
 
   appliquer(modeActuel(), false);
 
-  boutons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      appliquer(b.getAttribute('data-ray-set'), true);
+  /* ------------------------------------------------- la boite du mode UAC */
+
+  function focusables() {
+    if (!boite) {
+      return [];
+    }
+    return Array.prototype.slice
+      .call(boite.querySelectorAll('button, [href], input, select, textarea, [tabindex]'))
+      .filter(function (el) {
+        return el.tabIndex >= 0 && !el.disabled && el.offsetParent !== null;
+      });
+  }
+
+  function ouvrirBoite() {
+    if (!voile || !boite || !voile.hidden) {
+      return;
+    }
+    focusAvant = document.activeElement;
+    voile.hidden = false;
+    root.classList.add('is-locked');
+    if (declencheurMode) {
+      declencheurMode.setAttribute('aria-expanded', 'true');
+    }
+    /* Le focus entre dans la boite : le lecteur d'ecran annonce le titre et la
+       description avant d'arriver sur les deux boutons. */
+    boite.focus();
+  }
+
+  function fermerBoite() {
+    if (!voile || voile.hidden) {
+      return;
+    }
+    voile.hidden = true;
+    root.classList.remove('is-locked');
+    if (declencheurMode) {
+      declencheurMode.setAttribute('aria-expanded', 'false');
+    }
+    /* Le focus revient a l'endroit d'ou la boite a ete ouverte. */
+    var cible = focusAvant && focusAvant.focus ? focusAvant : declencheurMode;
+    if (cible && cible.focus) {
+      cible.focus();
+    }
+  }
+
+  if (declencheurMode && voile) {
+    declencheurMode.addEventListener('click', ouvrirBoite);
+
+    /* Clic sur l'ecran assombri, hors de la boite : fermeture. */
+    voile.addEventListener('click', function (ev) {
+      if (ev.target === voile) {
+        fermerBoite();
+      }
     });
-  });
+
+    var action = boite.querySelectorAll('[data-uac]');
+    Array.prototype.forEach.call(action, function (b) {
+      b.addEventListener('click', function () {
+        var choix = b.getAttribute('data-uac');
+        if (choix === 'oui') {
+          appliquer('xray', true);
+          boot();
+        }
+        fermerBoite();
+      });
+    });
+
+    /* Piege de focus : tant que la boite est ouverte, la tabulation fait le
+       tour de ses seuls controles. Echap et X la ferment, et X ne bascule plus
+       le mode tant qu'elle est ouverte. */
+    document.addEventListener('keydown', function (ev) {
+      if (voile.hidden) {
+        return;
+      }
+      if (ev.key === 'Escape' || ev.key === 'x' || ev.key === 'X') {
+        /* stopImmediatePropagation : le raccourci X global est pose sur le meme
+           noeud, juste apres. Sans cela, fermer la boite avec X basculerait
+           aussi le mode, ce qui n'est pas ce que la touche fait ici. */
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        fermerBoite();
+        return;
+      }
+      if (ev.key !== 'Tab') {
+        return;
+      }
+      var liste = focusables();
+      if (!liste.length) {
+        ev.preventDefault();
+        boite.focus();
+        return;
+      }
+      var premier = liste[0];
+      var dernier = liste[liste.length - 1];
+      var actif = document.activeElement;
+      if (ev.shiftKey && (actif === premier || actif === boite)) {
+        ev.preventDefault();
+        dernier.focus();
+      } else if (!ev.shiftKey && actif === dernier) {
+        ev.preventDefault();
+        premier.focus();
+      }
+    });
+  }
 
   function champDeSaisie(el) {
     if (!el || !el.closest) {
@@ -186,6 +312,13 @@
   }
 
   document.addEventListener('keydown', function (ev) {
+    /* Si un autre gestionnaire a deja traite cette touche, le raccourci ne fait
+       rien. C'est ce qui garantit, sans dependre de l'ordre d'inscription des
+       deux ecouteurs sur ce meme noeud, que X ferme la boite au lieu de
+       basculer le mode. */
+    if (ev.defaultPrevented) {
+      return;
+    }
     if (ev.ctrlKey || ev.metaKey || ev.altKey) {
       return;
     }
@@ -193,6 +326,9 @@
       return;
     }
     if (champDeSaisie(ev.target)) {
+      return;
+    }
+    if (voile && !voile.hidden) {
       return;
     }
     ev.preventDefault();

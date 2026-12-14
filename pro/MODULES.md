@@ -106,6 +106,14 @@ déjà eu lieu**. Une seule région parle par geste : ne mettez pas une invite d
 résultat, sinon un même geste fait dire deux choses. Sur une bascule de langue, plusieurs régions de la
 page parlent ensemble ; c'est le cas depuis #28 et ce n'est pas à un module de le résoudre.
 
+Un garde de touche, du type "la touche `X` ne fait rien tant que mon voile est ouvert", ne vaut que pour
+**son propre voile**, et il se pose à l'ouverture puis se retire à la fermeture. Deux voiles ouverts, c'est
+le plus haut qui gagne, et l'état n'a pas à être couvert : mesuré sur l'arbre de fusion de #38 et #33, la
+touche `X` ne fait rien quand `.uac-overlay` (40) et `.cc-veil` (25) sont ouverts ensemble, parce que le
+garde du module en phase de capture avale la touche avant le gestionnaire de `pro.js`. Cet état n'est pas
+atteignable au pointeur, le voile de l'UAC couvrant le déclencheur ; il est donc documenté plutôt que codé,
+et `Échap` ferme alors le voile du dessus.
+
 `tests.html` charge `/index.html`, la page rétro, et **aucun fichier de `pro/`** : une porte verte y prouve
 la non-régression de l'autre page, jamais le comportement d'un module. Tant que la carte #42 n'a pas livré
 sa porte, chaque PROOF de module porte ses propres mesures.

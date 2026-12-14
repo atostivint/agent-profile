@@ -265,6 +265,13 @@ html #slot-domains [hidden] {
   overflow-wrap: anywhere;
 }
 
+/* La region vivante du panneau : le nom et l'explication seulement. L'invite
+   est a cote, dans la meme boite mais hors de la region, pour qu'un filtrage ne
+   fasse pas parler deux annonces a la fois. */
+#slot-domains .dm-detail-live {
+  display: block;
+}
+
 #slot-domains .dm-detail-name {
   display: block;
   margin-block-end: .3rem;

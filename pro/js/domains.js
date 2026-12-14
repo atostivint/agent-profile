@@ -7,9 +7,11 @@
       leurs etiquettes et les vingt-neuf .tag-tip-text) et n'ecrit aucune phrase
       sur Alexandre : les noms, les compteurs et les explications sont des
       clones des noeuds du document, paire de langues comprise.
-   2. Il dessine dans son slot un donut SVG a quatre parts egales, decale de
-      -100,4 degres pour qu'aucune limite ne tombe sur 0, 90, 180 ou 270, et
-      des boutons reels pour les quatre domaines.
+   2. Il dessine dans son slot un donut SVG a quatre parts egales : rotation de
+      depart a -100,4 degres, bouts d'arcs arrondis et 18,8 degres de trou, si
+      bien qu'aucune limite peinte ne tombe sur les axes 0, 90, 180 et 270 (les
+      extremites des traces sont a 1 degre des axes, la limite peinte a 8,5).
+      Quatre boutons reels commandent les quatre domaines.
    3. Il affiche l'explication d'une competence au survol, au focus clavier et
       au tap, dans un panneau qui grandit au lieu de couper.
    4. Il previent la page avec pro:module-ready.
@@ -29,6 +31,12 @@
 
   var section = document.getElementById('domaines');
   if (!section) { return; }
+
+  /* Rejouer ce fichier ne doit rien faire : le premier passage a clone les
+     compteurs dans la legende et retire les barres, un second passage
+     peindrait un donut sans compteur. La garde rend le module idempotent, ce
+     que la clause de retrait de pro/MODULES.md exige. */
+  if (slot.querySelector('.dm-root')) { return; }
 
   var sources = Array.prototype.slice.call(section.querySelectorAll('.domain-group'));
   if (!sources.length) { return; }
@@ -146,6 +154,14 @@
      chaque part couvre 71,2 degres et les quatre couvrent 284,8 degres. */
   var TROU = 18.8;
   var SPAN = 90 - TROU;
+
+  /* Aire peinte par part, pour que le prochain relecteur n'ait pas a la
+     refaire : le secteur annulaire sur 71,2 degres vaut 2 * theta * R * h, soit
+     2 296,4623 unites carrees, et chaque bout arrondi ajoute un demi-disque de
+     pi * h * h / 2, soit 380,1327 pour les deux. Une part = 2 676,5951 unites
+     carrees, et les quatre sont identiques : la rotation ne change pas l'aire.
+     (Mon premier chiffre, 2 780,54, traitait les bouts ronds comme des coins de
+     7,5 degres, un secteur sur 86,2 degres : +3,88 %.) */
 
   function point(angle) {
     var r = angle * Math.PI / 180;
@@ -267,15 +283,22 @@
 
   /* --------------------------------------------------- panneau d'explication */
 
+  /* Deux regions vivantes dans le module, mais jamais deux voix dans le meme
+     geste. Celle-ci dit ce qui est LU : le nom et l'explication d'une
+     competence. L'invite "Choisissez une competence" est posee a cote, hors de
+     la region : sans ca, revenir a l'invite apres un filtrage parlerait en
+     meme temps que le compte des competences affichees. */
   var panneau = h('p', 'dm-detail');
-  panneau.setAttribute('role', 'status');
+  var panneauVivant = h('span', 'dm-detail-live');
+  panneauVivant.setAttribute('role', 'status');
   var panneauNom = h('span', 'dm-detail-name');
   var panneauDit = h('span', 'dm-detail-text');
   var panneauVide = h('span', 'dm-detail-empty');
   panneauNom.hidden = true;
   panneauDit.hidden = true;
-  panneau.appendChild(panneauNom);
-  panneau.appendChild(panneauDit);
+  panneauVivant.appendChild(panneauNom);
+  panneauVivant.appendChild(panneauDit);
+  panneau.appendChild(panneauVivant);
   panneau.appendChild(panneauVide);
 
   /* ------------------------------------------------------------- la liste */
@@ -508,6 +531,13 @@
     titreSvg.textContent = mot('figure');
     legende.setAttribute('aria-label', mot('groupe'));
     retour.textContent = mot('retour');
+    /* Une annonce deja faite est reecrite dans la langue neuve : la garder dans
+       l'autre langue serait exactement le defaut que cette carte a corrige
+       ailleurs. Muette tant que rien n'a ete annonce, donc aucun bavardage au
+       chargement. */
+    if (annonceVue.textContent) {
+      annoncerVue();
+    }
     if (etat.chip) {
       montrer(etat.chip);
     } else {
@@ -559,7 +589,8 @@
   /* L'ancienne presentation est masquee par la feuille sous cette classe
      d'etat, posee sur ma propre section. Elle remplace six selecteurs :has() :
      un moteur qui ne connait pas :has() affichait l'ancienne et la nouvelle
-     presentation a la fois, 4 839 px au lieu de 2 684. La classe arrive apres
+     presentation a la fois, 4 839 px au lieu de 2 752 (2 684 avant la ligne
+     d'egalite ajoutee en revue 2). La classe arrive apres
      la peinture du donut, dans le meme tour, donc jamais sur une section a
      moitie peinte ; sans JavaScript elle n'existe pas et rien n'est masque. */
   section.classList.add('dm-on');

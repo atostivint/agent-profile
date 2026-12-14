@@ -16,18 +16,33 @@ Un worker remplit ses slots depuis son JS, les style depuis son CSS, et ne touch
 `pro.js`, ni les slots d'un autre, ni un texte. Il ne style jamais `.l-fr`, `.l-en`, `.fr-only`,
 `.en-only` : `#slot-certs .l-en { display: inline }` battrait par spécificité la feuille inline qui
 masque la mauvaise langue. Pour un état de langue, lire `document.documentElement.lang`, écouter
-`profile-langchange` (`detail.lang`), et styler ses propres classes. Cet événement part de `pro.js` à
-chaque bascule, y compris la bascule en session : un module qui écrit un nom accessible ou une annonce
-en JavaScript n'a pas d'autre source. La carte #28 l'y a ajouté, parce que la page ne le dispatchait
-pas : c'est une réparation de contrat, faite une fois, et pas un droit d'entrée dans `pro.js`.
+`profile-langchange` (`detail.lang`), et styler ses propres classes. Cet événement part de `pro.js`
+**à chaque application de la langue**, pas à chaque bascule : il tombe aussi à l'initialisation de la
+page et sur un clic de la langue déjà active. Conséquence pour tout auditeur : il est **idempotent** et
+compare `detail.lang` à sa propre valeur avant d'agir, sinon il annoncera une bascule qui n'a pas eu
+lieu ou se mordra la queue en écrivant `lang` pendant le dispatch. Il est dispatché sur `document`,
+avec `bubbles: false` : un auditeur posé sur `window` ne reçoit rien. La carte #28 a ajouté ce dispatch
+dans `pro.js`, parce que la page ne le faisait pas : c'est une réparation de contrat, faite une fois, et
+pas un droit d'entrée dans `pro.js`.
 
-Une exception, et une seule : quand la carte exige qu'un élément de la section ne subsiste plus (la
-carte #28 et ses barres de progression), le module peut le retirer du document à condition de cloner
-d'abord l'information qu'il porte là où elle reste lisible, de le faire après la peinture, et de le
-commenter dans son fichier. Sans JavaScript le retrait n'a pas lieu : le repli garde tout, et c'est la
-feuille qui masque l'ancienne présentation, sous une classe d'état que le module pose sur sa propre
-section. Pas de `:has()` pour ce masquage : un moteur qui rejette ce sélecteur afficherait les deux
-présentations à la fois au lieu de retomber sur l'ancienne.
+Une exception, et une seule, close par la liste sous la table : un module peut retirer du document un
+élément de sa section **si et seulement si cet élément figure dans cette liste**. Le déclencheur n'est
+pas ce que la carte affirme, c'est une ligne de la liste, écrite ici par l'intégrateur : un retrait
+nouveau s'y ajoute avant d'être codé, comme un ancrage qui ne convient pas se demande. Quatre
+conditions l'accompagnent. L'information portée par l'élément est clonée **avant** le retrait, **dans
+les deux langues** (`l-fr` et `l-en`, comme le reste de la page), et la cible du clone reste **dans
+l'arbre d'accessibilité** : un compteur lisible à l'œil et annonçable. Le retrait se fait **après la
+peinture**, jamais avant. Et **rejouer le module ne doit rien changer** : la garde d'idempotence est
+dans le fichier, pas dans la clause. Sans JavaScript le retrait n'a pas lieu : le repli garde tout, et
+c'est la feuille qui masque l'ancienne présentation, sous une classe d'état que le module pose sur sa
+propre section. Pas de `:has()` pour ce masquage : un moteur qui rejette ce sélecteur afficherait les
+deux présentations à la fois au lieu de retomber sur l'ancienne.
+
+Retraits autorisés, et il n'y en a qu'un :
+
+| Carte | Élément retiré | Cloné où | Pourquoi |
+| ----- | -------------- | -------- | -------- |
+| #28 | `ul.bars` de `#domaines` | les quatre compteurs, dans les touches de légende (`#slot-domains`) | la carte demande qu'aucune barre de progression ne subsiste |
 
 Les lignes de slot de `pro/index.html` sont figées : #35 les a posées là où chaque carte en a besoin, et
 six tickets sur ce fichier sont six conflits. Un ancrage qui ne convient pas se demande à l'intégrateur,

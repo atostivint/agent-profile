@@ -1,11 +1,290 @@
 /* Module timeline : frise Parcours verticale. Carte #32, et elle seule.
    Slot : #slot-timeline, place en fin de <section id="parcours">, apres les
-   sources de la couche machine. Le <ol class="timeline"> existant reste la
-   source des entrees : ce module le lit, il ne le reecrit pas.
-   Ce fichier est une coquille : aucune regle, donc aucun pixel ne bouge tant que
-   le ticket #32 n'a rien ecrit. Toute regle ajoutee ici vise #slot-timeline et
-   ses descendants, jamais un autre slot ni une classe globale de pro.css.
-   Le slot est en display: contents (voir pro/pro.css). Le site est servi par
-   GitHub Pages, sans build : chemins relatifs, polices de pro/fonts/ seulement,
-   deux graisses monospace au maximum par police, font-variant-ligatures: none
-   herite de pro.css. */
+   sources de la couche machine. Le <ol class="timeline"> et le
+   <ul class="timeline-form"> de la section restent la source des entrees :
+   timeline.js les lit et les laisse en place.
+
+   Le slot est en display: contents (voir pro/pro.css) : la frise est un bloc
+   qui suit le flux de la section, et c'est la seule boite que ce fichier
+   declare.
+
+   Portee reelle de la feuille, sans arrondi : sur les 31 blocs de regles
+   de ce fichier, trois sont ancres, deux sur #slot-timeline .fr-frise (la
+   geometrie de la frise et le palier des 600 px) et un sur
+   #parcours .fr-source-off, la seule regle qui sort du slot, ecrite pour
+   masquer les deux listes d'origine. Les 28 autres partent d'une classe,
+   parfois avec un attribut, jamais d'un id : ils ne peuvent pas deborder du
+   module, parce que toutes les classes qu'ils visent sont prefixees fr- et
+   qu'aucune n'y est une classe ni un selecteur ailleurs dans le depot. Les
+   seules occurrences de ces mots hors d'ici sont le data-fr-label de
+   stats.html, le segment de langue fr-fr des URL Microsoft, et .fr-only de
+   pro.css, qui ne partage aucun de ces noms.
+
+   Le site est servi par GitHub Pages, sans build : chemins relatifs, polices
+   de pro/fonts/ seulement (var(--face) et var(--mono)), deux graisses
+   monospace au maximum par police, font-variant-ligatures: none heritee de
+   pro.css. Aucune couleur nouvelle : les jetons de pro.css portent deja les
+   trois rendus, et le contraste se mesure sur les couleurs composees.
+
+   Sans JavaScript, ce fichier ne masque rien : la classe fr-source-off n'est
+   posee que par timeline.js, donc les deux listes d'origine restent la section
+   complete et lisible. */
+
+/* La seule regle hors du slot : les deux listes d'origine et le sous-titre
+   "Formation" sortent de l'affichage quand, et seulement quand, la frise les a
+   remplaces. Le selecteur est ancre sur #parcours, donc il ne touche aucune
+   autre section et ne bat aucune classe globale de pro.css en dehors d'elle. */
+#parcours .fr-source-off {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ la frise */
+
+#slot-timeline .fr-frise {
+  /* Geometrie de la frise, en un seul endroit : la colonne du rail, l'abscisse
+     de son axe, la colonne des dates et l'ecart entre colonnes. Les marqueurs
+     se calent sur --fr-rail-x, donc l'axe et les points ne peuvent pas
+     diverger. */
+  --fr-rail-x: .62rem;
+  --fr-rail-w: 1.3rem;
+  --fr-date-w: 9.4rem;
+  --fr-gap: .9rem;
+  position: relative;
+  margin-block-start: 1.35rem;
+}
+
+/* Le rail : une piste discrete sur toute la hauteur de la frise, et un
+   remplissage bleu signature dont la hauteur suit la progression. Le
+   remplissage demarre a 0 et timeline.js pose son echelle : sans script, le
+   rail reste une piste, ce qui ne ment pas sur une progression. */
+.fr-track {
+  position: absolute;
+  inset-block: .35rem .2rem;
+  inset-inline-start: calc(var(--fr-rail-x) - 1px);
+  inline-size: 2px;
+  border-radius: 1px;
+  background: var(--rule);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fr-fill {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform .5s cubic-bezier(.22, .61, .36, 1);
+}
+
+/* Une etape : trois colonnes, le rail, les dates, le texte. Le gabarit est
+   redit sur chaque etape, donc les trois colonnes s'alignent d'une etape a
+   l'autre sans subgrid et sans mesure en JavaScript. */
+.fr-list {
+  display: block;
+}
+
+.fr-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--fr-rail-w) minmax(0, var(--fr-date-w)) minmax(0, 1fr);
+  column-gap: var(--fr-gap);
+  padding-block: 0 1.1rem;
+}
+
+.fr-step:last-child {
+  padding-block-end: 0;
+}
+
+.fr-node {
+  grid-column: 1;
+  justify-self: start;
+  margin-inline-start: calc(var(--fr-rail-x) - 5px);
+  margin-block-start: .42rem;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Une formation se reconnait a sa pastille creuse, sans un mot de plus : la
+   frise melange les emplois et les diplomes, et ce repere suffit a les
+   distinguer sans un libelle invente. */
+.fr-step[data-kind="formation"] .fr-node {
+  margin-inline-start: calc(var(--fr-rail-x) - 5.5px);
+  inline-size: 11px;
+  block-size: 11px;
+  border: 2px solid var(--ink-3);
+  background: var(--bg);
+}
+
+/* Les dates : une colonne a elles, jamais dans le titre. Colonne monospace,
+   alignee a gauche, qui se lit comme une marge de sommaire. */
+.fr-date {
+  grid-column: 2;
+  margin: .28rem 0 0;
+  font-family: var(--mono);
+  font-size: .72rem;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.fr-body {
+  grid-column: 3;
+  min-inline-size: 0;
+}
+
+.fr-title {
+  margin: .18rem 0 0;
+  font-size: .99rem;
+  line-height: 1.3;
+}
+
+/* Le repere de genre : un texte lu et jamais peint, present sur les seuls
+   diplomes, place dans l'intitule pour qu'une navigation par titres l'annonce.
+   C'est le libelle du sous-titre d'origine, que timeline.js n'affiche plus : la
+   frontiere entre emplois et diplomes reste donc dite, sans un pixel de plus. */
+.fr-kind {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fr-frise[data-lang="fr"] .fr-kind-en,
+.fr-frise[data-lang="en"] .fr-kind-fr {
+  display: none;
+}
+
+/* Le titre entier est le bouton qui ouvre le detail : la cible est large, le
+   nom accessible est le titre lui-meme, et l'anneau de focus vient de la regle
+   :focus-visible de pro.css. Le chevron est decoratif. */
+.fr-toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .55rem;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.fr-toggle:hover .fr-label {
+  text-decoration: underline;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .18em;
+}
+
+.fr-step:hover .fr-chev {
+  border-color: var(--accent);
+}
+
+.fr-chev {
+  flex: 0 0 auto;
+  margin-block-start: .36rem;
+  inline-size: .46rem;
+  block-size: .46rem;
+  border-inline-end: 2px solid var(--ink-3);
+  border-block-end: 2px solid var(--ink-3);
+  transform: rotate(45deg);
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.fr-step[data-open="true"] .fr-chev {
+  border-color: var(--accent);
+  transform: rotate(225deg);
+}
+
+.fr-org {
+  margin: .18rem 0 0;
+  font-size: .89rem;
+  color: var(--ink-2);
+}
+
+.fr-scope {
+  margin: 0;
+  padding-block-start: .45rem;
+  font-size: .85rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+/* Le detail s'ouvre et se ferme sur grid-template-rows, de 0fr a 1fr : la
+   hauteur reelle est animee, sans hauteur mesuree en JavaScript et sans
+   max-height arbitraire. visibility accompagne la transition pour que le texte
+   replie sorte de l'arbre d'accessibilite et de la recherche dans la page. */
+.fr-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .34s cubic-bezier(.22, .61, .36, 1),
+              visibility 0s linear .34s;
+}
+
+.fr-detail-in {
+  overflow: hidden;
+  min-block-size: 0;
+}
+
+.fr-step[data-open="true"] .fr-detail {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows .34s cubic-bezier(.22, .61, .36, 1),
+              visibility 0s linear 0s;
+}
+
+/* ---------------------------------------------------------------- la langue */
+
+/* Deux langues, deux couches, comme le document : la frise rend chaque texte
+   en paire, et c'est cette feuille qui decide laquelle s'affiche. Les classes
+   .l-fr / .l-en du document ne sont jamais visees ici : le masquage de langue
+   reste au garde-fou inline, que ce fichier ne peut pas battre. */
+.fr-frise[data-lang="fr"] .fr-en {
+  display: none;
+}
+
+.fr-frise[data-lang="en"] .fr-fr {
+  display: none;
+}
+
+/* --------------------------------------------------------------- paliers */
+
+/* A 360 px la colonne des dates se resserre mais reste une colonne sur le
+   cote : les dates ne descendent jamais dans le titre, ni au-dessus de lui. */
+@media (max-width: 600px) {
+  #slot-timeline .fr-frise {
+    --fr-rail-w: 1.05rem;
+    --fr-date-w: 5.1rem;
+    --fr-gap: .6rem;
+  }
+
+  .fr-date {
+    font-size: .66rem;
+  }
+}
+
+/* Moins de mouvement : plus aucune transition, donc plus aucune animation a
+   neutraliser. Le rail et le detail changent d'etat d'un coup. */
+@media (prefers-reduced-motion: reduce) {
+  .fr-fill,
+  .fr-chev,
+  .fr-detail,
+  .fr-step[data-open="true"] .fr-detail {
+    transition: none;
+  }
+}

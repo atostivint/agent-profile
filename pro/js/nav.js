@@ -1,10 +1,333 @@
 /* Module nav : navigation rapide flottante. Carte #27, et elle seule.
-   Slot : #slot-nav. Charge par pro/index.html en defer, apres pro.js, donc le
-   document est deja pret et pro.js a fini d'habiller la page.
-   Coquille : le module ne fait rien tant que le ticket #27 n'a rien ecrit. Il ne
-   lit et ne modifie que son slot, et sort sans bruit si le slot est absent. */
+   Slot : #slot-nav, place en fin de <body>, hors du flux de lecture.
+   Charge par pro/index.html en defer, apres pro.js, donc le document est pret.
+
+   Ce que le module peint : une barre basse et discrete qui liste six sections
+   (Profil, Reperes, Domaines, Projets, Parcours, Contact), surligne celle qu'on
+   lit, et se replie en pastille sur les ecrans etroits. Aucune sidebar : le
+   composant est une boite flottante, pas une colonne.
+
+   Trois regles tenues ici, et pas ailleurs :
+   - il n'ecrit que dans son slot, ne lit aucun autre module, ne touche ni
+     pro.css, ni pro.js, ni index.html, ni un texte du document ;
+   - les libelles vivent en paires l-fr / l-en dans le slot, et la feuille
+     inline de langue decide laquelle s'affiche : le module ne style jamais
+     .l-fr, .l-en, .fr-only, .en-only. Le seul nom accessible ecrit en
+     JavaScript (l'aria-label du landmark) est repose sur
+     profile-langchange, avec comparaison a sa propre valeur : cet evenement
+     part aussi a l'initialisation et sur un clic de la langue deja active ;
+   - il est idempotent : une garde en deuxieme instruction, et le rejeu ne
+     change rien.
+
+   Navigation : des ancres natives, pas de defilement en JavaScript. pro.css
+   porte deja scroll-behavior: smooth et le desactive sous
+   prefers-reduced-motion ; l'ancre pose le fragment, ce qui donne un lien
+   profond partageable et un historique correct, sans intercepter le clic. */
 (function () {
   'use strict';
+
   var slot = document.getElementById('slot-nav');
-  if (!slot) { return; }
+  if (!slot || slot.getAttribute('data-nav-ready') === '1') { return; }
+  slot.setAttribute('data-nav-ready', '1');
+
+  /* Les six entrees. Le numero est celui du label de la section dans la page
+     (00, 01, 02, 05, 06, 09) : il sert de repere visuel, il est aria-hidden.
+     La cle "top" ne vise aucun element : le fragment top est le debut du
+     document, ce que le HTML definit sans qu'un id existe. */
+  var ENTREES = [
+    { cle: 'top', cible: '', num: '00', fr: 'Profil', en: 'Profile' },
+    { cle: 'reperes', cible: 'reperes', num: '01', fr: 'Repères', en: 'Highlights' },
+    { cle: 'domaines', cible: 'domaines', num: '02', fr: 'Domaines', en: 'Domains' },
+    { cle: 'projets', cible: 'projets', num: '05', fr: 'Projets', en: 'Projects' },
+    { cle: 'parcours', cible: 'parcours', num: '06', fr: 'Parcours', en: 'Career' },
+    { cle: 'contact', cible: 'contact', num: '09', fr: 'Contact', en: 'Contact' }
+  ];
+
+  /* Un id absent ne casse rien : on retire l'entree plutot que de laisser une
+     ancre morte. "top" reste, il n'a pas besoin d'element. */
+  var entrees = [];
+  var i;
+  for (i = 0; i < ENTREES.length; i++) {
+    var e = ENTREES[i];
+    var noeud = e.cible ? document.getElementById(e.cible) : null;
+    if (e.cible && !noeud) { continue; }
+    entrees.push({ cle: e.cle, noeud: noeud, num: e.num, fr: e.fr, en: e.en });
+  }
+  if (entrees.length < 2) { return; }
+
+  function element(nom, classe) {
+    var n = document.createElement(nom);
+    if (classe) { n.className = classe; }
+    return n;
+  }
+
+  /* Un libelle bilingue : deux span, chacun dans sa langue, et la feuille
+     inline de la page masque le mauvais. Aucun style de langue ici. */
+  function libelle(fr, en) {
+    var boite = element('span', 'nav-lbl');
+    var f = element('span', 'l-fr');
+    f.lang = 'fr';
+    f.textContent = fr;
+    var a = element('span', 'l-en');
+    a.lang = 'en';
+    a.textContent = en;
+    boite.appendChild(f);
+    boite.appendChild(a);
+    return boite;
+  }
+
+  /* --------------------------------------------------------------- peinture */
+
+  var gap = element('div', 'nav-gap');
+  gap.setAttribute('aria-hidden', 'true');
+
+  var dock = element('nav', 'nav-dock');
+  dock.setAttribute('data-label-fr', 'Navigation rapide par sections');
+  dock.setAttribute('data-label-en', 'Quick navigation by section');
+  dock.setAttribute('data-open', 'false');
+
+  var toggle = element('button', 'nav-toggle');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', 'nav-liste');
+
+  var toggleLbl = element('span', 'nav-tgl-lbl');
+  toggleLbl.appendChild(libelle('Sommaire', 'Contents'));
+
+  /* Echo de la section courante : les deux span de langue sont clones depuis
+     l'entree active, donc les mots n'ont qu'une source. */
+  var toggleNow = element('span', 'nav-tgl-now');
+  toggleNow.setAttribute('data-nav-now', '');
+
+  var chev = element('span', 'nav-chev');
+  chev.setAttribute('aria-hidden', 'true');
+
+  /* Le glyphe de sommaire, dessine en CSS (trois traits), aria-hidden : le nom
+     du bouton reste le texte, pas une image. */
+  var ico = element('span', 'nav-ico');
+  ico.setAttribute('aria-hidden', 'true');
+
+  /* "Sommaire" reste le nom du bouton mais se lit sans s'afficher : la
+     pastille montre la section courante, et le mot en clair la rendrait trop
+     large a 360 px. Il est dans les deux langues, comme le reste. */
+  toggleLbl.className = 'nav-tgl-lbl nav-off';
+
+  toggle.appendChild(ico);
+  toggle.appendChild(toggleLbl);
+  toggle.appendChild(toggleNow);
+  toggle.appendChild(chev);
+
+  var liste = element('ol', 'nav-list');
+  liste.id = 'nav-liste';
+
+  var liens = [];
+  for (i = 0; i < entrees.length; i++) {
+    var entree = entrees[i];
+    var li = element('li', 'nav-item');
+    var lien = element('a', 'nav-a');
+    lien.href = '#' + entree.cle;
+    lien.setAttribute('data-nav', entree.cle);
+    var num = element('span', 'nav-num');
+    num.setAttribute('aria-hidden', 'true');
+    num.textContent = entree.num;
+    lien.appendChild(num);
+    lien.appendChild(libelle(entree.fr, entree.en));
+    li.appendChild(lien);
+    liste.appendChild(li);
+    liens.push(lien);
+  }
+
+  dock.appendChild(toggle);
+  dock.appendChild(liste);
+
+  var fragment = document.createDocumentFragment();
+  fragment.appendChild(gap);
+  fragment.appendChild(dock);
+  slot.appendChild(fragment);
+
+  /* --------------------------------------------------------------- langue */
+
+  var langue = document.documentElement.lang === 'en' ? 'en' : 'fr';
+
+  function nommer() {
+    var nom = dock.getAttribute(langue === 'en' ? 'data-label-en' : 'data-label-fr');
+    if (nom) { dock.setAttribute('aria-label', nom); }
+  }
+
+  function appliquerLangue(voulue) {
+    var suivante = voulue === 'en' ? 'en' : 'fr';
+    /* L'evenement part aussi quand rien ne change : on compare avant d'agir,
+       on n'ecrit pas document.lang, et on ne renvoie rien. */
+    if (suivante === langue) { return; }
+    langue = suivante;
+    nommer();
+  }
+
+  nommer();
+
+  document.addEventListener('profile-langchange', function (ev) {
+    var voulue = ev && ev.detail ? ev.detail.lang : null;
+    appliquerLangue(voulue);
+  });
+
+  /* ------------------------------------------------------- section courante */
+
+  /* La ligne de lecture : 46% de la hauteur du viewport. L'IntersectionObserver
+     observe une bande etroite juste au-dessus (45% a 46%) : une section entre
+     dans la bande quand son haut atteint 45%, donc elle a deja franchi la ligne
+     au moment ou l'observateur parle, et le calcul ne peut pas accuser un tour
+     de retard. Le calcul lui-meme est deterministe et ne depend pas de l'ordre
+     des notifications : la section courante est la derniere entree dont le haut
+     a franchi la ligne, donc une section hors liste (Missions, Realisations,
+     Certifications) laisse la derniere entree listee en place au lieu
+     d'effacer le repere. */
+  var SEUIL = 0.46;
+  var actif = null;
+  var io = null;
+
+  function cleCourante() {
+    /* Le debut du document n'a pas de section : c'est l'entree Profil, celle
+       dont le fragment est top. Sans ce cas, la premiere section visible des
+       le chargement volerait le repere des le premier pixel. */
+    if (window.pageYOffset <= 2) { return entrees[0].cle; }
+    var seuil = window.innerHeight * SEUIL;
+    var cle = entrees[0].cle;
+    for (var k = 0; k < entrees.length; k++) {
+      var n = entrees[k].noeud;
+      if (n && n.getBoundingClientRect().top <= seuil) { cle = entrees[k].cle; }
+    }
+    /* Tout en bas, la derniere section est celle qu'on lit, meme si sa hauteur
+       ne suffit pas a atteindre la ligne. */
+    if (window.innerHeight + window.pageYOffset >=
+        document.documentElement.scrollHeight - 2) {
+      cle = entrees[entrees.length - 1].cle;
+    }
+    return cle;
+  }
+
+  function echo(cle) {
+    var source = null;
+    for (var k = 0; k < liens.length; k++) {
+      if (liens[k].getAttribute('data-nav') === cle) { source = liens[k]; }
+    }
+    toggleNow.textContent = '';
+    if (!source) { return; }
+    var lbl = source.querySelector('.nav-lbl');
+    if (!lbl) { return; }
+    for (var j = 0; j < lbl.children.length; j++) {
+      toggleNow.appendChild(lbl.children[j].cloneNode(true));
+    }
+  }
+
+  function appliquer(cle) {
+    if (cle === actif) { return; }
+    actif = cle;
+    for (var k = 0; k < liens.length; k++) {
+      var l = liens[k];
+      if (l.getAttribute('data-nav') === cle) {
+        l.setAttribute('aria-current', 'location');
+        l.classList.add('is-actif');
+      } else {
+        l.removeAttribute('aria-current');
+        l.classList.remove('is-actif');
+      }
+    }
+    echo(cle);
+  }
+
+  function mesurer() { appliquer(cleCourante()); }
+
+  /* Un seul calcul par image, quelle que soit la source du mouvement. */
+  var attente = 0;
+  function planifier() {
+    if (attente) { return; }
+    attente = window.requestAnimationFrame(function () {
+      attente = 0;
+      mesurer();
+    });
+  }
+
+  if (typeof IntersectionObserver === 'function') {
+    io = new IntersectionObserver(planifier, {
+      root: null,
+      rootMargin: '-45% 0px -54% 0px',
+      threshold: [0]
+    });
+    for (i = 0; i < entrees.length; i++) {
+      if (entrees[i].noeud) { io.observe(entrees[i].noeud); }
+    }
+  }
+
+  /* L'IntersectionObserver compare des instantanes : un saut qui part et arrive
+     hors de la bande, comme une ancre ou un defilement instantane, ne change
+     aucune intersection et ne produit donc aucune notification. Le defilement
+     comble ce trou, et le calcul reste le meme. */
+  window.addEventListener('scroll', planifier, { passive: true });
+  window.addEventListener('resize', planifier);
+
+  mesurer();
+
+  /* La mise en page bouge encore apres le premier calcul : les fontes arrivent,
+     et un saut par ancre se pose avant elles. On remesure sans rien deplacer. */
+  window.addEventListener('load', mesurer);
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(mesurer);
+  }
+
+  /* --------------------------------------------------------------- repli mobile */
+
+  function ouvert() { return dock.getAttribute('data-open') === 'true'; }
+
+  function replier(rendreFocus) {
+    dock.setAttribute('data-open', 'false');
+    toggle.setAttribute('aria-expanded', 'false');
+    if (rendreFocus) { toggle.focus(); }
+  }
+
+  function deplier() {
+    dock.setAttribute('data-open', 'true');
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+
+  toggle.addEventListener('click', function () {
+    if (ouvert()) { replier(false); } else { deplier(); }
+  });
+
+  /* Un choix ferme la liste : on vient de partir ailleurs. */
+  liste.addEventListener('click', function (ev) {
+    var cible = ev.target;
+    while (cible && cible !== liste) {
+      if (cible.tagName === 'A') { replier(false); return; }
+      cible = cible.parentNode;
+    }
+  });
+
+  dock.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' || ev.key === 'Esc') {
+      if (ouvert()) {
+        ev.preventDefault();
+        replier(true);
+      }
+    }
+  });
+
+  document.addEventListener('pointerdown', function (ev) {
+    if (!ouvert()) { return; }
+    if (dock.contains(ev.target)) { return; }
+    replier(false);
+  });
+
+  /* Un echappement au clavier depuis la barre : on rend le focus au bouton. */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape' && ev.key !== 'Esc') { return; }
+    if (!ouvert()) { return; }
+    if (dock.contains(ev.target)) { return; }
+    replier(false);
+  });
+
+  /* --------------------------------------------------------------- annonce */
+
+  document.dispatchEvent(new CustomEvent('pro:module-ready', {
+    detail: { module: 'nav', slot: '#slot-nav' }
+  }));
 })();

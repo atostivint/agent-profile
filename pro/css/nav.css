@@ -1,9 +1,241 @@
 /* Module nav : navigation rapide flottante. Carte #27, et elle seule.
    Slot : #slot-nav, place en fin de <body>, hors du flux de lecture.
-   Ce fichier est une coquille : aucune regle, donc aucun pixel ne bouge tant
-   que le ticket #27 n'a rien ecrit. Toute regle ajoutee ici vise #slot-nav et
-   ses descendants, jamais un autre slot ni une classe globale de pro.css.
-   Le slot lui-meme est en display: contents (voir pro/pro.css) : un module qui
-   veut une boite la declare ici. Le site est servi par GitHub Pages, sans build :
-   chemins relatifs, polices de pro/fonts/ seulement, deux graisses monospace au
-   maximum par police, font-variant-ligatures: none herite de pro.css. */
+   Toute regle d'ici vise #slot-nav et ses descendants, jamais un autre slot ni
+   une classe globale de pro.css. Le slot lui-meme reste en display: contents
+   (pro/pro.css) : il ne peint rien, et sans JavaScript il reste vide, donc
+   invisible. Le module n'existe pas du tout sans script : c'est le repli
+   choisi, la page garde ses ancres et son lien d'evitement.
+
+   Empilement du contrat (pro/MODULES.md) : cette barre tient la place 20, sous
+   .uac-overlay (40) et sous .boot-veil (60). La modale UAC piege le focus,
+   elle doit rester devant et au-dessus : rien ici ne monte plus haut.
+
+   La barre survole le bas du viewport, donc elle ne doit rien masquer pour de
+   bon : le module pose un talon (.nav-gap) dans le flux, a la fin du document,
+   de la hauteur de la barre plus sa marge basse. Au defilement maximal, le
+   dernier texte de la page s'arrete au-dessus de la barre au lieu de passer
+   dessous. */
+
+.nav-gap,
+.nav-dock {
+  --nav-h: 44px;
+  --nav-inset: 10px;
+  --nav-pad: 4px;
+}
+
+/* Le talon : la place rendue au contenu que la barre survole. */
+.nav-gap {
+  height: calc(var(--nav-h) + 2 * var(--nav-pad) + 2 * var(--nav-inset) + 6px);
+}
+
+/* ---------------------------------------------------------------- la barre */
+
+.nav-dock {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: var(--nav-inset);
+  width: max-content;
+  max-width: calc(100vw - 1.25rem);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--nav-pad);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px -10px var(--glow);
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+}
+
+/* ---------------------------------------------------------------- les liens */
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-item {
+  display: flex;
+}
+
+.nav-a {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  min-height: var(--nav-h);
+  padding-inline: .68rem;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: .8rem;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .16s ease, color .16s ease;
+}
+
+.nav-a:hover {
+  color: var(--ink);
+  background: var(--sel);
+}
+
+/* La section qu'on lit. aria-current porte l'information, la classe ne fait
+   que la peindre : les deux viennent du meme calcul. */
+.nav-a[aria-current="location"] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.nav-num {
+  color: var(--ink-3);
+  font-size: .68rem;
+  letter-spacing: .04em;
+}
+
+.nav-a[aria-current="location"] .nav-num {
+  color: inherit;
+}
+
+/* Le nom accessible du landmark est le seul texte ecrit en JavaScript (les
+   libelles visibles sont dans le slot, en paires de langue) ; voir nav.js. */
+
+/* ------------------------------------------------------ la pastille mobile */
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: .5rem;
+  min-width: var(--nav-h);
+  min-height: var(--nav-h);
+  padding-inline: .8rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: .8rem;
+  line-height: 1.1;
+  letter-spacing: .01em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-toggle:hover {
+  background: var(--sel);
+}
+
+/* Trois traits dessines, pas une image : le glyphe de sommaire. */
+.nav-ico {
+  flex: none;
+  width: 15px;
+  height: 11px;
+  background-image: linear-gradient(
+    to bottom,
+    currentColor 0 2px,
+    transparent 2px 4.5px,
+    currentColor 4.5px 6.5px,
+    transparent 6.5px 9px,
+    currentColor 9px 11px
+  );
+}
+
+/* Le mot du bouton se lit sans s'afficher : la pastille reste etroite a 360 px
+   et le nom accessible garde les deux langues. */
+.nav-off {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nav-tgl-now {
+  color: var(--ink-3);
+}
+
+.nav-tgl-now:empty {
+  display: none;
+}
+
+.nav-chev {
+  width: .5em;
+  height: .5em;
+  margin-block-start: -.2em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .18s ease;
+}
+
+.nav-dock[data-open="true"] .nav-chev {
+  margin-block-start: .2em;
+  transform: rotate(-135deg);
+}
+
+/* Sous 44rem, la barre se replie en pastille : six libelles ne tiennent pas en
+   une ligne lisible a 360 px, et une cible tactile de 44 px par entree vaut
+   mieux qu'une rangee de mots de 50 px de large. */
+@media (max-width: 43.99em) {
+  .nav-dock {
+    left: auto;
+    right: .7rem;
+    margin-inline: 0;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: var(--nav-pad);
+    border-radius: 16px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-list {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    margin-block-end: 2px;
+    max-height: min(56vh, 22rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .nav-dock[data-open="true"] .nav-list {
+    display: flex;
+  }
+
+  .nav-a {
+    min-height: var(--nav-h);
+    padding-inline: .85rem;
+    border-radius: 12px;
+  }
+}
+
+/* Le mouvement ne porte aucune information : il disparait. Le defilement des
+   ancres est deja instantane sous ce reglage, pro.css s'en charge. */
+@media (prefers-reduced-motion: reduce) {
+  .nav-a,
+  .nav-chev {
+    transition: none;
+  }
+}
+
+/* Une barre flottante n'a rien a faire sur du papier. */
+@media print {
+  .nav-dock,
+  .nav-gap {
+    display: none;
+  }
+}

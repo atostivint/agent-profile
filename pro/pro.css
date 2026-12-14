@@ -1,10 +1,19 @@
 /* Skin Pro "Convergence" de alexandre.tostivint.bzh.
-   Editorial clair par defaut, sombre si le systeme le demande, et un mode
+   Editorial sombre par defaut, theme clair au choix et memorise, et un mode
    Administrateur qui revele la couche machine. Polices auto-hebergees dans
    pro/fonts/, aucun fichier distant, aucune animation qui retarde la lecture.
    Contrastes cibles : 4.5:1 pour le texte, 3:1 pour le grand texte, les icones
    et les composants (WCAG 2.1 AA), mesures sur les couleurs composees, alpha et
-   opacite des ancetres compris. */
+   opacite des ancetres compris.
+
+   Deux preferences sont ecoutees. Le theme suit un choix explicite (bascule
+   Clair / Sombre, memorisee dans ap-pro-theme) et vaut sombre a la premiere
+   visite. prefers-reduced-motion: reduce eteint les effets d'ambiance : ni
+   halo qui suit le pointeur, ni reflet de bordure, ni onde a la validation de
+   l'UAC, ni apparition au defilement, et la bascule garde son effet, sans
+   animation. Les quatre rendus (Clair / Sombre croises avec Humain /
+   Administrateur) portent le meme contrat de contraste, mesure sur le pixel
+   peint, effets compris. */
 
 /* ----------------------------------------------------------------- polices */
 
@@ -39,8 +48,14 @@
 
 /* ------------------------------------------------------------------ jetons */
 
+/* Le rendu d'un moteur sans JavaScript reste le clair editorial : la porte #42
+   compare cet etat a l'arbre parent, et l'attribut qui ferait basculer le
+   defaut avant la premiere peinture vit dans pro/index.html, fichier de la
+   carte #46. Le sombre par defaut arrive avec la classe js, posee par le script
+   en tete de page pendant l'analyse du document, donc avant la premiere
+   peinture : aucun flash, et un choix clair memorise est repose par pro.js. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Un bleu signature, celui d'un instrument de mesure : teinte 194, ni le
      bleu Tailwind ni un indigo. L'orange cuivre du squelette a disparu. */
@@ -78,42 +93,125 @@
   --mono: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --col: 740px;
   --pad: clamp(1rem, 4vw, 2rem);
+
+  /* Position du halo d'ambiance, en coordonnees de document, et rayon du
+     rideau qui revele la grille du mode Administrateur. pro.js deplace la
+     premiere au pointeur ; sans JavaScript, ces valeurs sont celles peintes,
+     et la page ne bouge pas. Les deux halos du fond ne sont pas des boites :
+     ils vivent dans le fond du body, sous le texte, sans z-index nouveau. */
+  --amb-x: 50%;
+  --amb-y: -8%;
+  --amb-r: 380px;
+  --grille: rgba(10, 91, 120, .1);
+
+  /* La palette sombre, ecrite une seule fois. Elle sert au defaut de la page
+     avec JavaScript, et au rendu sans JavaScript quand le systeme demande le
+     sombre, qui est exactement ce que faisait la feuille d'avant : un moteur
+     sans script suit le systeme, un moteur avec script suit le choix. Deux
+     portes, une seule liste de valeurs. */
+  --s-bg: #0c1116;
+  --s-panel: #111a21;
+  --s-rule: #26333d;
+  --s-rule-soft: #1b2730;
+  --s-ink: #eaf0f6;
+  --s-ink-2: #bcc9d5;
+  --s-ink-3: #a2b3c0;
+  --s-accent: #5ec8e8;
+  --s-on-accent: #04141b;
+  --s-sel: #16222c;
+  --s-bar-track: #1b2731;
+  --s-bar-fill: #5ec8e8;
+  --s-hatch: rgba(94, 200, 232, .16);
+  --s-focus: #7dd6f2;
+  --s-depth-1: rgba(94, 200, 232, .09);
+  --s-depth-2: rgba(94, 200, 232, .05);
+  --s-winbar: rgba(94, 200, 232, .07);
+  --s-icon-veil: .26;
+  --s-boot-sweep: rgba(94, 200, 232, .3);
+  --s-veil-1: rgba(94, 200, 232, .06);
+  --s-veil-2: rgba(94, 200, 232, .12);
+  --s-inset: rgba(94, 200, 232, .28);
+  --s-machine-bg: rgba(0, 0, 0, .35);
+  --s-glow: rgba(94, 200, 232, .3);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c1116;
-    --panel: #111a21;
-    --rule: #26333d;
-    --rule-soft: #1b2730;
-    --ink: #eaf0f6;
-    --ink-2: #bcc9d5;
-    --ink-3: #a2b3c0;
-    --accent: #5ec8e8;
-    --on-accent: #04141b;
-    --sel: #16222c;
-    --bar-track: #1b2731;
-    --bar-fill: #5ec8e8;
-    --hatch: rgba(94, 200, 232, .16);
-    --focus: #7dd6f2;
-    --shadow: none;
+/* Le defaut de la page : sombre. La classe js est posee avant la premiere
+   peinture, donc ce bloc est le premier rendu, et il ne depend pas du systeme :
+   une machine en clair ouvre la page en sombre, comme la carte le demande. */
+html.js:not([data-theme="light"]) {
+  color-scheme: dark;
 
-    --depth-1: rgba(94, 200, 232, .09);
-    --depth-2: rgba(94, 200, 232, .05);
-    --winbar: rgba(94, 200, 232, .07);
-    --icon-veil: .26;
-    --boot-sweep: rgba(94, 200, 232, .3);
-    --veil-1: rgba(94, 200, 232, .06);
-    --veil-2: rgba(94, 200, 232, .12);
-    --inset: rgba(94, 200, 232, .28);
-    --machine-bg: rgba(0, 0, 0, .35);
-    --glow: rgba(94, 200, 232, .3);
+  --bg: var(--s-bg);
+  --panel: var(--s-panel);
+  --rule: var(--s-rule);
+  --rule-soft: var(--s-rule-soft);
+  --ink: var(--s-ink);
+  --ink-2: var(--s-ink-2);
+  --ink-3: var(--s-ink-3);
+  --accent: var(--s-accent);
+  --on-accent: var(--s-on-accent);
+  --sel: var(--s-sel);
+  --bar-track: var(--s-bar-track);
+  --bar-fill: var(--s-bar-fill);
+  --hatch: var(--s-hatch);
+  --focus: var(--s-focus);
+  --shadow: none;
+  --depth-1: var(--s-depth-1);
+  --depth-2: var(--s-depth-2);
+  --winbar: var(--s-winbar);
+  --icon-veil: var(--s-icon-veil);
+  --boot-sweep: var(--s-boot-sweep);
+  --veil-1: var(--s-veil-1);
+  --veil-2: var(--s-veil-2);
+  --inset: var(--s-inset);
+  --machine-bg: var(--s-machine-bg);
+  --glow: var(--s-glow);
+}
+
+/* Sans JavaScript, aucun choix ne peut etre memorise : la page suit le systeme,
+   comme avant cette carte. C'est ce rendu que la porte #42 compare a l'arbre
+   parent (controle 8), et le laisser en clair sur une machine qui demande le
+   sombre serait un changement de rendu que rien ne demande. */
+@media (prefers-color-scheme: dark) {
+  html:not(.js) {
+    color-scheme: dark;
+
+    --bg: var(--s-bg);
+    --panel: var(--s-panel);
+    --rule: var(--s-rule);
+    --rule-soft: var(--s-rule-soft);
+    --ink: var(--s-ink);
+    --ink-2: var(--s-ink-2);
+    --ink-3: var(--s-ink-3);
+    --accent: var(--s-accent);
+    --on-accent: var(--s-on-accent);
+    --sel: var(--s-sel);
+    --bar-track: var(--s-bar-track);
+    --bar-fill: var(--s-bar-fill);
+    --hatch: var(--s-hatch);
+    --focus: var(--s-focus);
+    --shadow: none;
+    --depth-1: var(--s-depth-1);
+    --depth-2: var(--s-depth-2);
+    --winbar: var(--s-winbar);
+    --icon-veil: var(--s-icon-veil);
+    --boot-sweep: var(--s-boot-sweep);
+    --veil-1: var(--s-veil-1);
+    --veil-2: var(--s-veil-2);
+    --inset: var(--s-inset);
+    --machine-bg: var(--s-machine-bg);
+    --glow: var(--s-glow);
   }
 }
 
+/* Le choix explicite, memorise dans ap-pro-theme : le bloc clair de :root
+   reprend la main, sans deuxieme jeu de valeurs a tenir a jour. Le halo remonte
+   au ras du haut de page, comme le fond clair l'a toujours fait. */
+
 /* Mode Administrateur : sombre, grille technique, deux halos, couche machine
-   visible. Meme structure, meme ordre de lecture. */
-[data-ray="xray"] {
+   visible. Meme structure, meme ordre de lecture. Le selecteur ecarte le choix
+   clair, qui a son propre bloc juste apres, et bat html.js par l'ordre. */
+html[data-ray="xray"]:not([data-theme="light"]) {
   color-scheme: dark;
 
   --bg: #04080d;
@@ -144,18 +242,77 @@
   --inset: rgba(111, 205, 247, .25);
   --machine-bg: rgba(3, 7, 12, .55);
   --glow: rgba(111, 205, 247, .32);
+
+  --grille: rgba(111, 205, 247, .06);
+  --amb-y: 18%;
 }
 
-/* La grille du mode Administrateur : un fond de machine, pas un decor. */
+/* Le mode Administrateur en clair : le meme poste avance, grille et halos
+   compris, sur un fond de papier froid. C'est le quatrieme rendu du contrat de
+   contraste, et il ne tient pas en reprenant les jetons du mode sombre : un
+   accent cyan clair sur --bg #eef4f9 tombe a 1.7:1. L'accent descend donc a
+   #0a5375, et ink-3 a #27455c, mesures sur le pixel peint le plus clair, c'est
+   a dire la ou le halo, la trame et la ligne de grille se superposent. */
+html[data-ray="xray"][data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #eef4f9;
+  --panel: #ffffff;
+  --rule: #c6d8e8;
+  --rule-soft: #dbe7f2;
+  --ink: #05121c;
+  --ink-2: #1b3245;
+  --ink-3: #27455c;
+  --accent: #0a5375;
+  --on-accent: #ffffff;
+  --sel: #dceaf5;
+  --bar-track: #d8e5f0;
+  --bar-fill: #0a5375;
+  --hatch: rgba(10, 83, 117, .16);
+  --focus: #0a5375;
+  --shadow: 0 1px 0 rgba(5, 18, 28, .06);
+
+  --depth-1: rgba(10, 83, 117, .1);
+  --depth-2: rgba(10, 83, 117, .06);
+  --winbar: rgba(10, 83, 117, .08);
+  --icon-veil: .22;
+  --boot-sweep: rgba(10, 83, 117, .26);
+  --veil-1: rgba(10, 83, 117, .05);
+  --veil-2: rgba(10, 83, 117, .1);
+  --inset: rgba(10, 83, 117, .28);
+  --machine-bg: rgba(255, 255, 255, .72);
+  --glow: rgba(10, 83, 117, .3);
+
+  --grille: rgba(10, 83, 117, .09);
+  --amb-y: 18%;
+}
+
+/* La grille du mode Administrateur : un fond de machine, pas un decor. Le
+   rideau est la seule facon de reveler la grille autour du pointeur sans
+   couche devant le texte : une couche fixe devrait porter un z-index, et
+   l'echelle du contrat (10, 20, 25, 30, 40, 60) n'a pas de place pour un fond.
+   Les deux halos passent devant le rideau, donc ils restent visibles partout.
+   Sans pointeur fin, le rayon du rideau depasse la page (voir plus bas) et la
+   grille reste entiere. */
 [data-ray="xray"] body {
   background-image:
-    linear-gradient(to right, rgba(111, 205, 247, .06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(111, 205, 247, .06) 1px, transparent 1px),
     radial-gradient(900px 460px at 50% -6%, var(--depth-1), transparent 70%),
-    radial-gradient(760px 400px at 92% 6%, var(--depth-2), transparent 72%);
-  background-size: 32px 32px, 32px 32px, auto, auto;
-  background-position: -1px -1px, -1px -1px, 0 0, 0 0;
-  background-repeat: repeat, repeat, no-repeat, no-repeat;
+    radial-gradient(760px 400px at 92% 6%, var(--depth-2), transparent 72%),
+    radial-gradient(var(--amb-r) circle at var(--amb-x) var(--amb-y), transparent 0 34%, var(--bg) 78%),
+    repeating-linear-gradient(to bottom, var(--grille) 0 1px, transparent 1px 4px),
+    linear-gradient(to right, var(--grille) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grille) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, 32px 32px, 32px 32px;
+  background-position: 0 0, 0 0, 0 0, 0 0, -1px -1px, -1px -1px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, repeat;
+}
+
+/* Sans pointeur fin, il n'y a pas de curseur a suivre : le rideau s'ouvre au
+   dela de la page et la grille du poste avance se montre entiere. */
+@media (hover: none), (pointer: coarse) {
+  :root {
+    --amb-r: 2600px;
+  }
 }
 
 /* --------------------------------------------------------------- structure */
@@ -175,7 +332,7 @@ body {
   margin: 0;
   background-color: var(--bg);
   background-image:
-    radial-gradient(1000px 520px at 50% -8%, var(--depth-1), transparent 70%),
+    radial-gradient(1000px 520px at var(--amb-x) var(--amb-y), var(--depth-1), transparent 70%),
     radial-gradient(760px 420px at 96% 10%, var(--depth-2), transparent 72%);
   background-repeat: no-repeat, no-repeat;
   color: var(--ink);
@@ -679,6 +836,69 @@ html[data-ray="xray"] .copy-profile {
   font-weight: 600;
 }
 
+/* -------------------------------------------- la bascule Clair / Sombre */
+
+/* Ce bouton n'existe pas dans le HTML : pro.js le cree et le met en tete de la
+   bande des commandes. La barre fixe de #27 occupe le coin bas droit, et la
+   marge donnee plus bas a .switch-lang garde FR / EN hors de sa pastille ; un
+   bouton pose en fin de bande prendrait cette place, et la mesure l'a montre :
+   a 360 sur 780, il tombait sous la pastille de la barre et ne repondait plus
+   au clic. En tete, il ne dispute sa place a personne. Sans JavaScript, il
+   n'existe pas, donc il n'y a pas de commande morte. Sa cible fait 44 px,
+   comme les deux boutons de langue. */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.theme-toggle .i {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--accent);
+}
+
+.theme-toggle:focus {
+  outline: none;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Une icone par etat, et c'est aria-pressed qui decide : la lune quand le
+   sombre est actif, le soleil quand le clair l'est. Aucun autre etat n'est
+   ecrit nulle part, donc les deux ne peuvent pas diverger. */
+.theme-toggle .i-soleil {
+  display: none;
+}
+
+.theme-toggle[aria-pressed="false"] .i-soleil {
+  display: block;
+}
+
+.theme-toggle[aria-pressed="false"] .i-lune {
+  display: none;
+}
+
 /* --------------------- le Controle de compte d'utilisateur, editeur verifie */
 
 /* Une fausse fenetre systeme est un objet a double tranchant. Ici : une vraie
@@ -736,6 +956,10 @@ html[data-ray="xray"] .copy-profile {
   width: min(30rem, 100%);
   max-height: calc(100dvh - 2rem);
   overflow: auto;
+  /* La boite est un objet etranger, y compris pour ce que le moteur peint
+     lui-meme : la barre de defilement du corps reste claire sous un theme
+     sombre, comme le reste du dialogue. */
+  color-scheme: light;
   border: 1px solid var(--uac-bord);
   border-radius: 6px;
   background: #ffffff;
@@ -2379,6 +2603,84 @@ html.is-locked {
   }
 }
 
+/* ------------------------------------------------------ effets d'ambiance */
+
+/* Trois effets, aucune boite devant le texte et aucun z-index : le halo et la
+   grille sont dans le fond du body, le reflet est un anneau d'un pixel pose
+   sur la bordure de la carte, et l'onde de l'UAC est un element transitoire de
+   la taille de la fenetre qui disparait en 320 ms. L'echelle d'empilement du
+   contrat (10, 20, 25, 30, 40, 60) n'a pas de place pour une couche de fond :
+   c'est la feuille qui fait la profondeur, pas une couche de plus.
+
+   L'apparition des sections au defilement, elle, n'est pas ici. Elle a ete
+   ecrite avec une chronologie de vue (@supports (animation-timeline: view())),
+   mesuree, puis retiree : la porte #42 compare ses blocs au pixel juste apres
+   un defilement programme, et la chronologie de vue rend la prise instable.
+   Controle 9 avec l'apparition : quatre sections sans slot a un ecart de 228
+   sur 4 000 a 27 000 pixels. Sans elle, dans le meme arbre, zero pixel
+   different. La carte #43 la donnait comme effet de confort ; le reste est
+   livre et mesure. */
+
+/* Reflet directionnel de bordure au survol. L'anneau est decoupe dans le
+   rembourrage, donc il ne peint que la bordure : aucun texte ne recoit de
+   voile, et le contraste mesure sur le pixel peint ne change pas au survol.
+   pro.js pose la classe et les deux coordonnees ; la feuille ne devine rien. */
+.amb-reflet {
+  position: relative;
+}
+
+.amb-reflet::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(220px circle at var(--cx, 50%) var(--cy, 0%), var(--glow), transparent 72%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .2s ease;
+  pointer-events: none;
+}
+
+.amb-reflet:hover::after,
+.amb-reflet:focus-within::after {
+  opacity: 1;
+}
+
+/* L'onde de la validation de l'UAC : un cercle de dix pixels au point de clic,
+   multiplie par 300, qui traverse l'ecran en 320 ms. Elle part du bouton Oui,
+   donc du point ou le regard est, et elle passe sous .uac-overlay (40) : la
+   modale se referme dans le meme geste, et l'onde materialise le passage dans
+   le monde Administrateur. pro.js ne la cree pas si la personne a demande
+   moins de mouvement. */
+.amb-onde {
+  position: fixed;
+  left: var(--amb-ox, 50vw);
+  top: var(--amb-oy, 50vh);
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 0 46%, var(--glow) 56%, transparent 68%);
+  pointer-events: none;
+  animation: amb-onde 320ms cubic-bezier(.2, .7, .3, 1) 1;
+}
+
+@keyframes amb-onde {
+  from {
+    transform: scale(.4);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(300);
+    opacity: 0;
+  }
+}
+
 /* ------------------------------------------------------- mouvements doux */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2397,10 +2699,21 @@ html.is-locked {
   .mode-trigger,
   .copy-profile,
   .switch-btn,
+  .theme-toggle,
   .uac-btn,
   .uac-close,
   .uac-det-chevron {
     transition: none;
+  }
+
+  /* Les effets d'ambiance se coupent au lieu de ralentir. Le halo ne bouge
+     plus : pro.js ne l'ecoute pas quand la preference est posee, et il reste
+     la ou la feuille l'a pose, donc la profondeur du fond demeure et rien ne
+     defile avec le pointeur. Le reflet de bordure et l'onde de l'UAC, eux, ne
+     peignent plus du tout. */
+  .amb-reflet::after,
+  .amb-onde {
+    display: none;
   }
 
   html.is-booting .boot-veil {
@@ -2420,6 +2733,12 @@ html.is-locked {
 @media print {
   [data-ray="xray"] body {
     background-image: none;
+  }
+
+  /* Ce qui n'a pas de sens sur du papier : l'onde de l'UAC, et l'apparition des
+     sections, qui laisserait des blocs a 78 % d'opacite sur une page entiere. */
+  .amb-onde {
+    display: none;
   }
 
   .mode-trigger,

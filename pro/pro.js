@@ -19,6 +19,14 @@
       navigator.clipboard puis par un repli par sélection, et l'annonce.
    4. L'explorateur de projets : sélection unique, focus visible, flèches,
       Home, End, Échap, annonce du projet affiché.
+   5. La bascule Clair / Sombre, mémorisée, avec sombre par défaut. Le défaut
+      est porté par la feuille (html.js, posée avant la première peinture) et
+      ne demande donc rien ici ; seul le choix clair mémorisé pose un attribut,
+      au premier statement de ce fichier.
+   6. Les effets d'ambiance : le halo du fond qui suit le pointeur, le reflet de
+      bordure des cartes survolées et l'onde de la validation de l'UAC. Tous
+      s'éteignent sous prefers-reduced-motion: reduce, et aucun ne pose de
+      z-index ni ne peint devant le texte.
 
    Une seule requête réseau, et seulement sur un clic du bouton de copie :
    index.md. Aucune dépendance. Le HTML reste lisible et complet sans ce
@@ -42,6 +50,25 @@
   var root = document.documentElement;
   var MODE_STORE = 'ap-pro-mode';
   var LANG_STORE = 'ap-pro-lang';
+  var THEME_STORE = 'ap-pro-theme';
+
+  /* Le thème sombre est le défaut de la feuille, donc il tient déjà, même sans
+     JavaScript et avant la première peinture. Seul un choix clair mémorisé
+     demande une pose d'attribut, et elle est faite ici, au premier statement
+     utile du fichier : ce script est différé, il s'exécute avant la première
+     peinture sur une page dont les feuilles sont locales, et l'attribut est en
+     place quand le corps est construit. Le script en tête de pro/index.html
+     ferait mieux encore, mais il lit les deux autres clés et ce fichier
+     appartient à la carte #46. */
+  (function lireTheme() {
+    try {
+      if (localStorage.getItem(THEME_STORE) === 'light') {
+        root.setAttribute('data-theme', 'light');
+      }
+    } catch (err) {
+      /* stockage refusé : le défaut sombre de la feuille reste */
+    }
+  })();
 
   /* ------------------------------------------------------------ la langue */
 
@@ -281,6 +308,170 @@
 
   appliquer(modeActuel(), false);
 
+  /* ------------------------------------------------ le theme Clair / Sombre */
+
+  /* Une commande, un etat, une memoire. L'etat est l'attribut data-theme de
+     <html> : la feuille en tire les quatre rendus, et aria-pressed le dit a la
+     voix. Le bouton est construit ici parce que pro/index.html appartient a la
+     carte #46 ; ses deux libelles vivent donc dans ce fichier, ce que la regle
+     de la maison demande d'eviter, et c'est le seul endroit possible tant que
+     la page ne porte pas la commande. */
+
+  var basculeTheme = null;
+
+  function themeActuel() {
+    return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function poserEtatTheme() {
+    if (basculeTheme) {
+      basculeTheme.setAttribute('aria-pressed', themeActuel() === 'dark' ? 'true' : 'false');
+    }
+  }
+
+  function appliquerTheme(theme, memoriser) {
+    var valeur = theme === 'light' ? 'light' : 'dark';
+    root.setAttribute('data-theme', valeur);
+    if (memoriser) {
+      try {
+        localStorage.setItem(THEME_STORE, valeur);
+      } catch (err) {
+        /* stockage refuse : le theme reste applique pour cette visite */
+      }
+    }
+    poserEtatTheme();
+  }
+
+  (function poserBasculeTheme() {
+    var bande = document.querySelector('.switch-lang');
+    if (!bande || !bande.parentElement) {
+      return;
+    }
+
+    var bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.id = 'theme-toggle';
+    bouton.className = 'theme-toggle';
+    /* Deux icones Phosphor regular (MIT, pro/PHOSPHOR-MIT.txt), lune et soleil,
+       dans le meme cartouche 256 que les autres icones de la page. La feuille
+       montre celle de l'etat courant, aria-pressed le dit, et aucune des deux
+       n'est un nom accessible : les deux SVG sont aria-hidden. */
+    bouton.innerHTML =
+      '<svg class="i i-lune" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg>'
+      + '<svg class="i i-soleil" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>';
+    bouton.setAttribute('data-label-fr', 'Thème sombre');
+    bouton.setAttribute('data-label-en', 'Dark theme');
+    bouton.setAttribute('data-tooltip-fr', 'Bascule entre le thème clair et le thème sombre');
+    bouton.setAttribute('data-tooltip-en', 'Switches between the light and the dark theme');
+    bouton.addEventListener('click', function () {
+      appliquerTheme(themeActuel() === 'dark' ? 'light' : 'dark', true);
+    });
+
+    /* En tete de la bande, avant le declencheur du mode : la barre fixe de #27
+       occupe le coin bas droit, et la marge que pro.css donne a .switch-lang
+       protege FR / EN. Un bouton pose en fin de bande prendrait cette place :
+       mesure a 360 sur 780, il tombait sur la pastille de la barre et n'etait
+       plus cliquable. En tete, il ne dispute sa place a personne. */
+    bande.parentElement.insertBefore(bouton, bande.parentElement.firstElementChild);
+    basculeTheme = bouton;
+    attributs.push(bouton);
+    appliquerLibelles(langueActuelle());
+    poserEtatTheme();
+  })();
+
+  /* ---------------------------------------------------- effets d'ambiance */
+
+  /* Trois effets, aucun z-index, aucune boite devant le texte. Le halo est une
+     variable posee sur <html> que la feuille lit dans le fond du body ; le
+     reflet est un anneau d'un pixel sur la bordure de la carte ; l'onde de
+     l'UAC est un element de la taille de la fenetre qui se retire seul. Tous
+     sont eteints quand la personne a demande moins de mouvement. */
+
+  function pointeurFin() {
+    return !!(window.matchMedia &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  }
+
+  /* L'onde part du bouton Oui, donc du point ou le regard est, et 320 ms plus
+     tard il n'y a plus rien dans le document. Sans animation, elle n'existe
+     pas : getAnimations() ne rend rien, et rien ne clignote. */
+  function ondeUac(cible) {
+    if (mouvementReduit() || !document.body) {
+      return;
+    }
+    var cadre = cible && cible.getBoundingClientRect ? cible.getBoundingClientRect() : null;
+    var onde = document.createElement('div');
+    onde.className = 'amb-onde';
+    onde.setAttribute('aria-hidden', 'true');
+    if (cadre) {
+      onde.style.setProperty('--amb-ox', (cadre.left + cadre.width / 2) + 'px');
+      onde.style.setProperty('--amb-oy', (cadre.top + cadre.height / 2) + 'px');
+    }
+    document.body.appendChild(onde);
+
+    var retirer = function () {
+      if (onde.parentNode) {
+        onde.parentNode.removeChild(onde);
+      }
+    };
+    onde.addEventListener('animationend', retirer);
+    /* Le retrait ne depend pas de l'evenement : un moteur qui ne l'envoie pas
+       laisserait une couche fixe de 300 fois 10 px dans la page. */
+    window.setTimeout(retirer, 700);
+  }
+
+  (function ambiance() {
+    if (mouvementReduit() || !pointeurFin()) {
+      return;
+    }
+
+    /* Le halo : deux coordonnees de document, posees au plus une fois par
+       image, et seulement quand le pointeur a bouge de plus de six pixels. */
+    var haloX = 0;
+    var haloY = 0;
+    var haloAttente = false;
+
+    function poserHalo() {
+      haloAttente = false;
+      root.style.setProperty('--amb-x', haloX + 'px');
+      root.style.setProperty('--amb-y', haloY + 'px');
+    }
+
+    /* Les cartes qui recoivent un reflet : celles de Reperes et l'explorateur,
+       que cette feuille peint. Les cartes de certifications visibles sont
+       peintes par le module #33 dans son slot, et pro.css ne style pas le DOM
+       d'un module : leur reflet n'est pas de ce fichier. */
+    Array.prototype.forEach.call(
+      document.querySelectorAll('#reperes .facts > li, .explorer'),
+      function (carte) {
+        carte.classList.add('amb-reflet');
+      }
+    );
+
+    document.addEventListener('pointermove', function (ev) {
+      var saut = Math.abs(ev.pageX - haloX) + Math.abs(ev.pageY - haloY);
+      haloX = ev.pageX;
+      haloY = ev.pageY;
+      if (saut > 6 && !haloAttente) {
+        haloAttente = true;
+        if (window.requestAnimationFrame) {
+          window.requestAnimationFrame(poserHalo);
+        } else {
+          poserHalo();
+        }
+      }
+
+      /* Reflet directionnel : les deux coordonnees de la carte survolee, en
+         pixels de sa boite. Aucune carte sous le pointeur, rien n'est ecrit. */
+      var carte = ev.target && ev.target.closest ? ev.target.closest('.amb-reflet') : null;
+      if (carte) {
+        var cadre = carte.getBoundingClientRect();
+        carte.style.setProperty('--cx', (ev.clientX - cadre.left) + 'px');
+        carte.style.setProperty('--cy', (ev.clientY - cadre.top) + 'px');
+      }
+    }, { passive: true });
+  })();
+
   /* ------------------------------------------------- la boite du mode UAC */
 
   function focusables() {
@@ -356,6 +547,9 @@
       b.addEventListener('click', function () {
         var choix = b.getAttribute('data-uac');
         if (choix === 'oui') {
+          /* L'onde part d'abord : elle se mesure sur la boite du bouton, encore
+             peinte, puis la modale se referme et le mode bascule dessous. */
+          ondeUac(b);
           appliquer('xray', true);
           boot();
         }

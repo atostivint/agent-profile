@@ -83,7 +83,10 @@ const SCALAIRES = [
   { chemin: "competences.entrees[].domaine", formes: ["string"], occurrences: 14 },
   { chemin: "competences.entrees[].id", formes: ["string"], occurrences: 14 },
   { chemin: "competences.entrees[].tags[].cle", formes: ["string"], occurrences: 100 },
+  { chemin: "competences.entrees[].tags[].competence", formes: ["string"], occurrences: 100 },
   { chemin: "competences.entrees[].tags[].tip", formes: ["null"], occurrences: 71 },
+  { chemin: "competences.registre[].cle", formes: ["string"], occurrences: { compteur: "registre" } },
+  { chemin: "competences.registre[].definition", formes: ["null"], occurrences: { compteur: "registreSansDefinition" } },
   { chemin: "contact.appels[].cle", formes: ["string"], occurrences: 2 },
   { chemin: "contact.email", formes: ["string"], occurrences: 1 },
   { chemin: "contact.liens[].cle", formes: ["string"], occurrences: 5 },
@@ -94,6 +97,8 @@ const SCALAIRES = [
   { chemin: "meta.compteurs.experiences", formes: ["number"], occurrences: 1 },
   { chemin: "meta.compteurs.formations", formes: ["number"], occurrences: 1 },
   { chemin: "meta.compteurs.liensContact", formes: ["number"], occurrences: 1 },
+  { chemin: "meta.compteurs.registre", formes: ["number"], occurrences: 1 },
+  { chemin: "meta.compteurs.registreSansDefinition", formes: ["number"], occurrences: 1 },
   { chemin: "meta.compteurs.preuves", formes: ["number"], occurrences: 1 },
   { chemin: "meta.dateGeneration", formes: ["string"], occurrences: 1 },
   { chemin: "meta.langueParDefaut", formes: ["string"], occurrences: 1 },
@@ -173,6 +178,11 @@ const COMPTEURS = [
   { cle: 'experiences', chemin: 'parcours.experiences' },
   { cle: 'formations', chemin: 'parcours.formation' },
   { cle: 'liensContact', chemin: 'contact.liens' },
+  { cle: 'registre', chemin: 'competences.registre' },
+  /* La seule figure du modele qui ne soit pas la longueur d une liste : le
+     nombre d entrees du registre sans definition. Elle se declare et se derive
+     ici, jamais dans SCALAIRES, pour la meme raison que les quatre autres. */
+  { cle: 'registreSansDefinition', lire: m => m.competences.registre.filter(entree => entree && entree.definition === null).length },
 ];
 
 /* French and English number words the prose announcements use. A number the
@@ -416,12 +426,29 @@ function executerControles() {
        by a pair left nothing to judge: the address, the handshake token and the
        model version could go without a word while every pair stayed valid. A
        declared path is now owed its occurrences. */
+    /* The expected figure of a path is either the number written here, for a
+       shape the model never counts, or a figure the model declares in
+       meta.compteurs, for a block whose size is content. A path whose counter
+       the model does not declare is a finding, not a silent zero. */
+    const figureAttendue = ligne => {
+      if (typeof ligne.occurrences === 'number') return { valeur: ligne.occurrences };
+      const declares = (modele.meta && modele.meta.compteurs) || {};
+      const nom = ligne.occurrences && ligne.occurrences.compteur;
+      const valeur = declares[nom];
+      if (typeof valeur !== 'number') return { erreur: nom };
+      return { valeur };
+    };
     for (const ligne of SCALAIRES) {
       const vu = compte.vus.get(ligne.chemin) || 0;
+      const figure = figureAttendue(ligne);
+      if (figure.erreur) {
+        constats.push('chemin ' + ligne.chemin + ' : sa figure attendue vient de meta.compteurs.' + figure.erreur + ', absent du modele ou pas un nombre. Une figure de contenu se declare dans le modele, jamais dans ce fichier');
+        continue;
+      }
       if (!vu) {
         constats.push('chemin declare muet : ' + ligne.chemin + ' est declare dans SCALAIRES et n apparait nulle part : le champ a disparu, ou il porte une paire la ou un scalaire est declare');
-      } else if (vu < ligne.occurrences) {
-        constats.push('chemin declare incomplet : ' + ligne.chemin + ' vu ' + vu + ' fois, ' + ligne.occurrences + ' attendues');
+      } else if (vu < figure.valeur) {
+        constats.push('chemin declare incomplet : ' + ligne.chemin + ' vu ' + vu + ' fois, ' + figure.valeur + ' attendues');
       }
     }
     if (constats.length) return '';
@@ -589,15 +616,20 @@ function executerControles() {
         constats.push('compteur meta.compteurs.' + ligne.cle + ' = ' + JSON.stringify(annonce) + ' au lieu d un entier positif : un compteur se declare en nombre, jamais en prose ni en paire fr/en');
         continue;
       }
-      const resolu = resoudre(modele, ligne.chemin);
-      const noeud = resolu.echec ? null : resolu.noeuds[0];
-      if (!noeud || !Array.isArray(noeud.valeur)) {
-        constats.push('compteur meta.compteurs.' + ligne.cle + ' incomparable : ' + ligne.chemin + (resolu.echec ? ' ne resout pas, segment "' + resolu.echec + '" introuvable' : ' n est pas une liste'));
-        continue;
+      let reel;
+      if (typeof ligne.lire === 'function') {
+        reel = ligne.lire(modele);
+      } else {
+        const resolu = resoudre(modele, ligne.chemin);
+        const noeud = resolu.echec ? null : resolu.noeuds[0];
+        if (!noeud || !Array.isArray(noeud.valeur)) {
+          constats.push('compteur meta.compteurs.' + ligne.cle + ' incomparable : ' + ligne.chemin + (resolu.echec ? ' ne resout pas, segment "' + resolu.echec + '" introuvable' : ' n est pas une liste'));
+          continue;
+        }
+        reel = noeud.valeur.length;
       }
-      const reel = noeud.valeur.length;
       if (annonce !== reel) {
-        constats.push('compteur meta.compteurs.' + ligne.cle + ' annonce ' + annonce + ', ' + ligne.chemin + ' en contient ' + reel + '. La figure du modele ne dit plus la verite : corriger meta.compteurs, ou corriger le bloc, jamais ce gate');
+        constats.push('compteur meta.compteurs.' + ligne.cle + ' annonce ' + annonce + ((typeof ligne.lire === 'function') ? ', la lecture derivee de ce gate en trouve ' : ', ' + ligne.chemin + ' en contient ') + reel + '. La figure du modele ne dit plus la verite : corriger meta.compteurs, ou corriger le bloc, jamais ce gate');
       }
     }
     for (const cle of Object.keys(declares)) {
@@ -757,6 +789,331 @@ function executerControles() {
     if (constats.length) return '';
     return champs.size + ' champs copieDepuis, tous declares dans todoHumain et identiques dans les deux langues';
   });
+  /* 10. Le registre de competences (carte #39) : une definition par competence et
+     une seule, des cles stables et uniques, des references qui resolvent, et une
+     page qui ne dit pas autre chose que le registre. C'est ce dernier point qui
+     remplace le retrait des vingt-neuf infobulles : le module #28 les lit a
+     l'initialisation de la page, donc elles restent dans pro/index.html, et ce
+     controle interdit qu'elles divergent du registre. Une definition qui ne
+     s'affiche pas, ou qui s'affiche autrement dans une section, est une faute,
+     pas un detail de rendu. */
+  verifier('registre_competences', constats => {
+    const registre = modele.competences && modele.competences.registre;
+    if (!Array.isArray(registre) || !registre.length) {
+      constats.push("competences.registre absent, vide ou pas un tableau : plus aucune competence n a de definition partagee");
+      return '';
+    }
+    const parCle = new Map();
+    const empreintes = new Map();
+    for (const [i, entree] of registre.entries()) {
+      const ou = 'competences.registre[' + i + ']';
+      if (!estObjet(entree)) {
+        constats.push(ou + ' : ' + (entree === null ? 'null' : typeof entree) + ' au lieu d un objet');
+        continue;
+      }
+      const cle = entree.cle;
+      if (typeof cle !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(cle)) {
+        constats.push(ou + '.cle = ' + JSON.stringify(cle) + ' : une cle stable ne porte que minuscules, chiffres et tirets');
+        continue;
+      }
+      if (parCle.has(cle)) {
+        constats.push(ou + '.cle = ' + cle + ' : cle deja prise plus haut dans le registre, deux entrees pour une competence');
+        continue;
+      }
+      parCle.set(cle, entree);
+      const definition = entree.definition;
+      if (definition === null) continue;
+      if (!estObjet(definition) || typeof definition.fr !== 'string' || typeof definition.en !== 'string') {
+        continue; /* la forme de la paire est jugee par paires_fr_en */
+      }
+      const empreinte = definition.fr + '@@' + definition.en;
+      if (empreintes.has(empreinte)) {
+        constats.push('definition en double : ' + cle + ' dit mot pour mot ce que dit ' + empreintes.get(empreinte) +
+          '. Une competence, une definition : la deuxieme cite la premiere, elle ne la recopie pas');
+      } else {
+        empreintes.set(empreinte, cle);
+      }
+    }
+
+    /* Les references : Domaines par tags[].competence, Parcours et Projets par une
+       liste de cles. Une cle citee deux fois dans la meme liste, une cle inconnue
+       et une competence jamais citee sont trois fautes distinctes. */
+    const citees = new Map();
+    const citer = (cle, ou) => {
+      if (!citees.has(cle)) citees.set(cle, []);
+      citees.get(cle).push(ou);
+    };
+    const lireListe = (liste, ou) => {
+      if (liste === undefined) {
+        constats.push(ou + ' : absent, alors que la section cite des competences');
+        return;
+      }
+      if (!Array.isArray(liste)) {
+        constats.push(ou + ' : ' + (liste === null ? 'null' : typeof liste) + ' au lieu d une liste de cles');
+        return;
+      }
+      const vues = new Set();
+      for (const cle of liste) {
+        if (typeof cle !== 'string' || !cle.trim()) {
+          constats.push(ou + ' : cle vide ou pas une chaine');
+          continue;
+        }
+        if (vues.has(cle)) {
+          constats.push(ou + ' : cle ' + cle + ' citee deux fois dans la meme liste');
+          continue;
+        }
+        vues.add(cle);
+        if (!parCle.has(cle)) {
+          constats.push(ou + ' : cle ' + cle + ' absente du registre, elle ne renvoie a aucune definition');
+          continue;
+        }
+        citer(cle, ou);
+      }
+    };
+
+    (modele.competences.entrees || []).forEach((entree, i) => {
+      if (!estObjet(entree)) return;
+      (entree.tags || []).forEach((tag, j) => {
+        if (!estObjet(tag)) return;
+        const ou = 'competences.entrees[' + i + '].tags[' + j + ']';
+        if (typeof tag.competence !== 'string') {
+          constats.push(ou + '.competence absent : chaque etiquette de #domaines nomme sa competence');
+          return;
+        }
+        const fiche = parCle.get(tag.competence);
+        if (!fiche) {
+          constats.push(ou + '.competence = ' + tag.competence + ' : cette cle n existe pas dans le registre');
+          return;
+        }
+        if (estObjet(tag.label) && estObjet(fiche.libelle) && !egalProfond(tag.label, fiche.libelle)) {
+          constats.push(ou + '.label ' + JSON.stringify(tag.label) + ' ne dit pas ce que dit le registre pour ' +
+            tag.competence + ' : ' + JSON.stringify(fiche.libelle) + ', donc deux libelles pour une competence');
+        }
+        citer(tag.competence, ou);
+      });
+    });
+    ((modele.parcours || {}).experiences || []).forEach((entree, i) => {
+      if (estObjet(entree)) lireListe(entree.competences, 'parcours.experiences[' + i + '].competences');
+    });
+    ((modele.parcours || {}).formation || []).forEach((entree, i) => {
+      if (estObjet(entree)) lireListe(entree.competences, 'parcours.formation[' + i + '].competences');
+    });
+    ((modele.projetsOpenSource || {}).entrees || []).forEach((entree, i) => {
+      if (estObjet(entree)) lireListe(entree.competences, 'projetsOpenSource.entrees[' + i + '].competences');
+    });
+    for (const cle of parCle.keys()) {
+      if (!citees.has(cle)) {
+        constats.push('competence jamais citee : ' + cle + ' est dans le registre et aucune section ne l affiche, donc sa definition ne peut pas etre vue');
+      }
+    }
+
+    /* La page, et pas seulement les puces qui se presentent bien. Ce controle
+       compare huit choses : le nombre de puces, data-skill sur chacune, un
+       data-skill que le registre ne connait pas, le libelle du corps de la
+       puce, le texte de l infobulle, une infobulle sur une puce sans
+       definition, une cle definie sans infobulle, et le nombre d elements
+       .tag-tip-text de la section. Deux regles de composition s y ajoutent,
+       apprises en revue : une puce ne porte qu une infobulle, et le compte des
+       puces par cle est celui des etiquettes du modele, occurrence par
+       occurrence. Sans elles, trois casses passaient au vert : une deuxieme
+       infobulle dans une puce deja servie, une puce retiree compensee par une
+       autre doublee, et une infobulle deplacee sur la puce soeur d une cle
+       citee deux fois. */
+    /* Le banc de mutants eprouve ce controle sur une page mutee, qui vit dans
+       un dossier temporaire : MODEL_GATE_PAGE dit quelle page lire, et rien
+       d autre ne pose cette variable. La ligne de succes nomme la page lue des
+       qu elle est posee, pour que le rapport dise laquelle a ete comparee. */
+    const pageSurchargee = process.env.MODEL_GATE_PAGE;
+    const page = pageSurchargee ? path.resolve(pageSurchargee) : path.resolve(RACINE, 'pro', 'index.html');
+    if (!fs.existsSync(page)) {
+      constats.push('pro/index.html introuvable : la page et le registre ne peuvent plus etre compares');
+      return '';
+    }
+    const html = fs.readFileSync(page, 'utf8');
+    const decoder = texte => texte
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+    const depouiller = texte => decoder(String(texte).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    const paireDe = bloc => {
+      const trouve = bloc.match(/<span class="l-fr" lang="fr">([\s\S]*?)<\/span>\s*<span class="l-en" lang="en">([\s\S]*?)<\/span>/);
+      if (trouve) return { fr: depouiller(trouve[1]), en: depouiller(trouve[2]), paire: true };
+      const texte = depouiller(bloc);
+      return { fr: texte, en: texte, paire: false };
+    };
+    const debutSection = html.indexOf('<section id="domaines"');
+    const finSection = html.indexOf('<section id="missions"');
+    if (debutSection < 0 || finSection <= debutSection) {
+      constats.push('pro/index.html : la section #domaines est introuvable, donc la comparaison entre la page et le registre ne peut pas avoir lieu');
+      return '';
+    }
+    const section = html.slice(debutSection, finSection);
+    const puces = [...section.matchAll(/<li class="([^"]*)"([^>]*)>/g)].map(trouve => {
+      const debut = trouve.index + trouve[0].length;
+      const fin = section.indexOf('</li>', debut);
+      return { classes: trouve[1], attributs: trouve[2], corps: section.slice(debut, fin < 0 ? section.length : fin) };
+    });
+    /* Le corps d une puce se coupe a la fermeture de son infobulle, comptee par
+       profondeur : l infobulle porte deux paires de langue, donc deux </span>,
+       et s arreter au premier laisserait la moitie du texte dans le libelle. */
+    const couperBulle = corps => {
+      const debut = corps.indexOf('<span class="tag-tip-text">');
+      const bulles = (corps.match(/class="tag-tip-text"/g) || []).length;
+      if (debut < 0) return { avant: corps, bulle: '', apres: '', bulles };
+      let profondeur = 0;
+      const motif = /<span\b|<\/span>/g;
+      motif.lastIndex = debut;
+      let trouve;
+      while ((trouve = motif.exec(corps))) {
+        if (trouve[0] === '<span') {
+          profondeur += 1;
+        } else {
+          profondeur -= 1;
+          if (profondeur <= 0) {
+            const fin = trouve.index + '</span>'.length;
+            return { avant: corps.slice(0, debut), bulle: corps.slice(debut, fin), apres: corps.slice(fin), bulles };
+          }
+        }
+      }
+      return { avant: corps.slice(0, debut), bulle: corps.slice(debut), apres: '', bulles };
+    };
+    const releve = puces.map((puce, rang) => {
+      const coupe = couperBulle(puce.corps);
+      return {
+        rang,
+        classes: puce.classes,
+        cle: (puce.attributs.match(/data-skill="([^"]+)"/) || [])[1] || null,
+        corpsSansBulle: coupe.avant + coupe.apres,
+        bulle: coupe.bulle,
+        bulles: coupe.bulles,
+        texte: depouiller(puce.corps).slice(0, 48),
+      };
+    });
+    const tagsModele = (modele.competences.entrees || [])
+      .reduce((n, entree) => n + ((estObjet(entree) && Array.isArray(entree.tags)) ? entree.tags.length : 0), 0);
+    const clesTagDefinies = new Set();
+    const etiquettesParCle = new Map();
+    (modele.competences.entrees || []).forEach(entree => {
+      if (!estObjet(entree)) return;
+      (entree.tags || []).forEach(tag => {
+        if (!estObjet(tag) || typeof tag.competence !== 'string') return;
+        etiquettesParCle.set(tag.competence, (etiquettesParCle.get(tag.competence) || 0) + 1);
+        const fiche = parCle.get(tag.competence);
+        if (fiche && fiche.definition !== null) clesTagDefinies.add(tag.competence);
+      });
+    });
+    if (releve.length !== tagsModele) {
+      constats.push('pro/index.html : ' + releve.length + ' puces de #domaines pour ' + tagsModele +
+        ' etiquettes dans le modele. Une puce a disparu, ou une etiquette a ete ajoutee sans sa puce');
+    }
+    let bullesVues = 0;
+    let sansBulle = 0;
+    const clesAvecBulle = new Set();
+    const porteurs = new Map();
+    const premiers = new Map();
+    for (const puce of releve) {
+      if (!puce.cle) {
+        constats.push('pro/index.html : une puce de #domaines ne porte pas data-skill, donc elle ne nomme aucune competence, et la place ' +
+          (puce.rang + 1) + ' n est plus rattachee a rien. Classes "' + puce.classes + '", texte "' + puce.texte + '"');
+        continue;
+      }
+      if (!premiers.has(puce.cle)) premiers.set(puce.cle, puce.rang);
+      const fiche = parCle.get(puce.cle);
+      if (!fiche) {
+        constats.push('pro/index.html : data-skill="' + puce.cle + '" ne correspond a aucune cle du registre');
+        continue;
+      }
+      if (puce.bulles > 1) {
+        constats.push('pro/index.html : la puce ' + puce.cle + ' (place ' + (puce.rang + 1) + ') porte ' +
+          puce.bulles + ' infobulles. Une puce, une infobulle : la phrase en trop n a pas de source dans le registre et elle est rendue quand meme');
+      }
+      const nom = paireDe(puce.corpsSansBulle);
+      if (nom.fr !== fiche.libelle.fr.trim() || nom.en !== fiche.libelle.en.trim()) {
+        constats.push('pro/index.html : le libelle de la puce ' + puce.cle + ' ne suit pas le registre. Page : ' +
+          JSON.stringify([nom.fr, nom.en]) + ' / Registre : ' + JSON.stringify([fiche.libelle.fr, fiche.libelle.en]) +
+          '. Un libelle, une source : corriger la page ou le registre, pas les deux. Le texte compare est le corps entier de la puce, infobulle retiree');
+      }
+      if (!puce.bulle) {
+        if (fiche.definition !== null) sansBulle += 1;
+        continue;
+      }
+      bullesVues += 1;
+      clesAvecBulle.add(puce.cle);
+      if (!porteurs.has(puce.cle)) porteurs.set(puce.cle, []);
+      porteurs.get(puce.cle).push(puce.rang);
+      const bulle = paireDe(puce.bulle);
+      if (fiche.definition === null) {
+        constats.push('pro/index.html : la puce ' + puce.cle + ' porte une infobulle que le registre ne connait pas (definition: null)');
+        continue;
+      }
+      if (bulle.fr !== fiche.definition.fr.trim() || bulle.en !== fiche.definition.en.trim()) {
+        constats.push('pro/index.html : l infobulle de ' + puce.cle + ' ne dit pas ce que dit le registre. Page : ' +
+          JSON.stringify(bulle.fr.slice(0, 60)) + ' / Registre : ' + JSON.stringify(fiche.definition.fr.slice(0, 60)) +
+          '. Une competence, une definition : corriger l un des deux');
+      }
+    }
+
+    /* Le compte des puces n est pas la composition. Une puce retiree et une
+       autre doublee laissent le meme total, les memes infobulles et les memes
+       boutons : le compte par cle, occurrence par occurrence, est le seul qui
+       voie qu une competence du modele n est plus affichee nulle part pendant
+       qu une autre l est deux fois. */
+    const pucesParCle = new Map();
+    for (const puce of releve) {
+      if (!puce.cle) continue;
+      pucesParCle.set(puce.cle, (pucesParCle.get(puce.cle) || 0) + 1);
+    }
+    for (const [cle, attendu] of etiquettesParCle) {
+      const vu = pucesParCle.get(cle) || 0;
+      if (vu !== attendu) {
+        constats.push('pro/index.html : la cle ' + cle + ' est citee ' + attendu +
+          ' fois dans competences.entrees[].tags et ' + vu + ' fois dans #domaines. Chaque etiquette a sa puce, une pour une, et le compte total ne le dit pas');
+      }
+    }
+    for (const [cle, vu] of pucesParCle) {
+      if (!etiquettesParCle.has(cle)) {
+        constats.push('pro/index.html : la puce ' + cle + ' ne correspond a aucune etiquette du modele, et ' + vu + ' puce(s) la portent');
+      }
+    }
+
+    /* L infobulle orpheline. Une cle citee deux fois n a qu une premiere puce :
+       c est elle que #28 transforme en bouton et qui porte la fiche. Deplacer
+       l infobulle sur la puce soeur laisse tous les comptes identiques et rend
+       pourtant la fiche a la deuxieme puce seulement, donc la phrase du contrat
+       qui nomme les puces sans infobulle propre devient fausse en silence. */
+    for (const cle of clesTagDefinies) {
+      const rangs = porteurs.get(cle) || [];
+      if (!rangs.length) continue;
+      if (rangs.length > 1) {
+        constats.push('pro/index.html : la cle ' + cle + ' porte ' + rangs.length + ' infobulles, aux places ' +
+          rangs.map(rang => rang + 1).join(' et ') + '. Une definition s ecrit une fois en page');
+        continue;
+      }
+      if (rangs[0] !== premiers.get(cle)) {
+        constats.push('pro/index.html : l infobulle de ' + cle + ' est sur la puce de la place ' + (rangs[0] + 1) +
+          ' alors que la premiere puce de cette cle est la place ' + (premiers.get(cle) + 1) +
+          '. C est la premiere puce qui fait le bouton de #28, donc cette infobulle retire la fiche a la puce que le lecteur voit d abord');
+      }
+    }
+    for (const cle of clesTagDefinies) {
+      if (!clesAvecBulle.has(cle)) {
+        constats.push('pro/index.html : la competence ' + cle + ' a une definition dans le registre et aucune infobulle en page. La fiche de #domaines ne peut plus la dire');
+      }
+    }
+    /* Le total, compte sur les elements .tag-tip-text eux-memes et non sur les
+       puces qui en portent un : deux infobulles dans une seule puce font une
+       phrase rendue de plus, et un compte des puces ne la voit pas. */
+    const bullesEnPage = (section.match(/class="tag-tip-text"/g) || []).length;
+    if (bullesEnPage !== clesTagDefinies.size) {
+      constats.push('pro/index.html : ' + bullesEnPage + ' elements .tag-tip-text dans #domaines pour ' + clesTagDefinies.size +
+        ' competences qui portent une definition. Le nombre attendu est celui des cles definies, pas un chiffre ecrit ici');
+    }
+    if (constats.length) return '';
+    return parCle.size + ' competences, ' + empreintes.size + ' definitions uniques, ' +
+      puces.length + ' puces de #domaines dont ' + bullesVues + ' portent une infobulle identique au registre' +
+      (sansBulle ? ', ' + sansBulle + ' puces qui partagent une definition sans infobulle propre' : '') +
+      ', ' + clesTagDefinies.size + ' cles definies toutes presentes en page, toutes les references resolvent' +
+      (pageSurchargee ? ' (page lue dans ' + page + ')' : '');
+  });
 }
 
 /* Report: one line per control, its findings indented underneath, then the
@@ -815,6 +1172,46 @@ function inspecter(cheminModele) {
    because an exception was swallowed and nothing was mutated, the other
    because the file written was not the file read. */
 const MUTANTS = [
+  /* Les quatre mutants du registre de competences (#39) : le controle qui
+     remplace le retrait des vingt-neuf infobulles doit savoir rougir, sinon il
+     ne prouve rien sur les trois sections. */
+  {
+    nom: 'definition dupliquee dans le registre',
+    appliquer: m => { m.competences.registre[2].definition = m.competences.registre[0].definition; },
+    constat: m => 'registre[2] et registre[0] portent la meme definition : ' +
+      (JSON.stringify(m.competences.registre[2].definition) === JSON.stringify(m.competences.registre[0].definition)),
+    controle: 'registre_competences',
+    marqueur: 'definition en double',
+  },
+  {
+    nom: 'reference a une competence que le registre ne connait pas',
+    appliquer: m => { m.projetsOpenSource.entrees[0].competences.push('cle-fantome'); },
+    constat: m => 'projetsOpenSource.entrees[0].competences = ' + JSON.stringify(m.projetsOpenSource.entrees[0].competences),
+    controle: 'registre_competences',
+    marqueur: 'cle-fantome',
+  },
+  {
+    nom: 'definition du registre qui ne suit plus l infobulle de la page',
+    appliquer: m => { m.competences.registre[0].definition.fr = m.competences.registre[0].definition.fr + ' (variante)'; },
+    constat: m => 'registre[0].definition.fr finit par : ' + JSON.stringify(m.competences.registre[0].definition.fr.slice(-12)),
+    controle: 'registre_competences',
+    marqueur: 'ne dit pas ce que dit le registre',
+  },
+  {
+    nom: 'libelle d une etiquette qui ne suit plus le registre',
+    appliquer: m => { m.competences.entrees[0].tags[0].label.fr = 'AWS ' + m.competences.entrees[0].tags[0].label.fr; },
+    constat: m => 'tags[0].label.fr = ' + JSON.stringify(m.competences.entrees[0].tags[0].label.fr),
+    controle: 'registre_competences',
+    marqueur: 'deux libelles pour une competence',
+  },
+  {
+    nom: 'competence du registre que personne n affiche',
+    appliquer: m => { m.competences.registre.push({ cle: 'competence-orpheline', libelle: { fr: 'orpheline', en: 'orphan' }, definition: null }); },
+    constat: m => 'registre = ' + m.competences.registre.length + ' entrees, la derniere : ' +
+      m.competences.registre[m.competences.registre.length - 1].cle,
+    controle: 'registre_competences',
+    marqueur: 'competence jamais citee : competence-orpheline',
+  },
   {
     nom: "paire fr/en vide d'un cote",
     appliquer: m => { m.hero.titre.en = ''; },
@@ -1056,6 +1453,80 @@ const MUTANTS = [
     controle: 'compteurs_declares',
     marqueur: m => 'compteur meta.compteurs.liensContact annonce ' + m.meta.compteurs.liensContact + ', contact.liens en contient ' + (m.contact.liens.length - 1),
   },
+  /* Les deux figures que la carte #39 ajoute a meta.compteurs, une par forme :
+     la longueur d une liste, et la seule figure derivee du bloc. */
+  {
+    nom: 'compteur du registre, une competence de plus',
+    appliquer: m => {
+      m.competences.registre.push({
+        cle: 'competence-ajoutee-par-le-mutant',
+        libelle: { fr: 'Competence ajoutee par le mutant', en: 'Skill added by the mutant' },
+        definition: null,
+      });
+    },
+    constat: m => 'competences.registre = ' + m.competences.registre.length,
+    controle: 'compteurs_declares',
+    marqueur: m => 'compteur meta.compteurs.registre annonce ' + m.meta.compteurs.registre + ', competences.registre en contient ' + (m.competences.registre.length + 1),
+  },
+  {
+    nom: 'compteur du registre sans definition, une definition publiee',
+    appliquer: m => {
+      const entree = m.competences.registre.find(e => e.definition === null);
+      entree.definition = { fr: 'Definition ajoutee par le mutant', en: 'Definition added by the mutant' };
+    },
+    constat: m => 'competences.registre sans definition = ' + m.competences.registre.filter(e => e.definition === null).length,
+    controle: 'compteurs_declares',
+    marqueur: m => 'compteur meta.compteurs.registreSansDefinition annonce ' + m.meta.compteurs.registreSansDefinition + ', la lecture derivee de ce gate en trouve ' + (m.competences.registre.filter(e => e.definition === null).length - 1),
+  },
+  /* Les trois casses de page que la revue du tour 2 a trouvees vertes. Elles ne
+     touchent pas le modele : elles touchent pro/index.html, que le dixieme
+     controle compare au registre, et le banc les fait tourner sur une copie. */
+  {
+    nom: 'une deuxieme infobulle dans une puce qui en porte deja une',
+    page: html => html.replace(
+      '<li class="tag tag-tip" data-skill="lambda"><span class="tag-name">Lambda</span><span class="tag-tip-text">',
+      '<li class="tag tag-tip" data-skill="lambda"><span class="tag-name">Lambda</span><span class="tag-tip-text"><span class="l-fr" lang="fr">Lambda : une phrase inventee par le mutant.</span><span class="l-en" lang="en">Lambda: a sentence invented by the mutant.</span></span><span class="tag-tip-text">'),
+    constatPage: html => (html.match(/class="tag-tip-text"/g) || []).length + ' elements .tag-tip-text',
+    controle: 'registre_competences',
+    marqueur: 'porte 2 infobulles',
+  },
+  {
+    nom: 'une puce retiree et une autre doublee, le meme total',
+    page: html => html
+      .replace('<li class="tag" data-skill="ec2">EC2</li>', '')
+      .replace('<li class="tag" data-skill="nat">NAT</li>',
+        '<li class="tag" data-skill="nat">NAT</li><li class="tag" data-skill="nat">NAT</li>'),
+    constatPage: html => (html.match(/data-skill="nat"/g) || []).length + ' puces nat, ' +
+      (html.match(/data-skill="ec2"/g) || []).length + ' puces ec2, ' +
+      (html.match(/data-skill="/g) || []).length + ' puces nommees',
+    controle: 'registre_competences',
+    marqueur: 'la cle nat est citee 1 fois dans competences.entrees[].tags et 2 fois dans #domaines',
+  },
+  {
+    nom: 'l infobulle d une cle citee deux fois deplacee sur la puce soeur',
+    page: html => {
+      const debut = html.indexOf('<li class="tag tag-tip" data-skill="iam">');
+      const fin = html.indexOf('</li>', debut);
+      const premier = html.slice(debut, fin);
+      const debutBulle = premier.indexOf('<span class="tag-tip-text">');
+      const bulle = premier.slice(debutBulle);
+      return html
+        .replace(premier, premier.slice(0, debutBulle))
+        .replace('<li class="tag" data-skill="iam">IAM</li>',
+          '<li class="tag" data-skill="iam">IAM' + bulle + '</li>');
+    },
+    /* Le constat lit le contenu de la premiere puce iam, pas sa classe : la
+       mutation laisse la classe tag-tip en place, elle ne retire que le
+       texte de l infobulle, et seule une lecture du contenu voit la
+       difference. */
+    constatPage: html => {
+      const debut = html.indexOf('<li class="tag tag-tip" data-skill="iam">');
+      const fin = html.indexOf('</li>', debut);
+      return 'infobulle dans la premiere puce iam : ' + html.slice(debut, fin).includes('tag-tip-text');
+    },
+    controle: 'registre_competences',
+    marqueur: 'l infobulle de iam est sur la puce de la place',
+  },
 ];
 
 /* The command line is a control too: a flag nobody knows must not silently
@@ -1105,27 +1576,45 @@ function lancerMutants() {
          crash: the bench exists to report, and a stack trace would hide the
          nineteen other answers. The repository already lost a mutation bench
          to an exception that was swallowed; this one reports it. */
+      /* Deux familles de mutants : ceux qui cassent le modele, et ceux qui
+         cassent la page que le dixieme controle lui compare. Un mutant de page
+         ecrit son html dans le dossier temporaire et le gate le lit par
+         MODEL_GATE_PAGE, donc la page du depot n est jamais touchee et la
+         mutation est relue sur le disque comme celle du modele. */
+      const surLaPage = typeof mutant.page === 'function';
+      const fichierPage = surLaPage ? path.join(dossier, 'mutant-' + (i + 1) + '.html') : null;
+      let avant = '';
+      let apres = '';
       try {
-        mutant.appliquer(copie);
+        if (surLaPage) {
+          const html = fs.readFileSync(path.resolve(RACINE, 'pro', 'index.html'), 'utf8');
+          avant = mutant.constatPage(html);
+          fs.writeFileSync(fichierPage, mutant.page(html), 'utf8');
+          apres = mutant.constatPage(fs.readFileSync(fichierPage, 'utf8'));
+        } else {
+          mutant.appliquer(copie);
+          avant = mutant.constat(base);
+          apres = mutant.constat(copie);
+        }
       } catch (erreur) {
+        apres = avant;
         constats.push('mutation impossible : ' + erreur.message);
       }
-      const avant = mutant.constat(base);
-      const apres = constats.length ? avant : mutant.constat(copie);
       if (!constats.length && avant === apres) {
         constats.push("mutation sans effet : la valeur avant et apres est identique (" + avant + ")");
       }
       const fichier = path.join(dossier, 'mutant-' + (i + 1) + '.json');
-      fs.writeFileSync(fichier, JSON.stringify(copie, null, 2) + '\n', 'utf8');
+      fs.writeFileSync(fichier, JSON.stringify(copie, null, 2) + String.fromCharCode(10), 'utf8');
       /* The proof, and the trap the repository already fell into: the file on
-         disk is read back and parsed, so a gate run on this path cannot be
-         reading the healthy model by accident. */
+         disk is read back, so a gate run on this path cannot be reading the
+         healthy model, or the healthy page, by accident. */
       const relu = JSON.parse(fs.readFileSync(fichier, 'utf8'));
-      const preuve = mutant.constat(relu);
+      const preuve = surLaPage ? mutant.constatPage(fs.readFileSync(fichierPage, 'utf8')) : mutant.constat(relu);
       if (preuve !== apres) {
         constats.push('mutation non relue : le fichier ecrit ne porte pas la mutation, relu = ' + preuve);
       }
-      const enfant = spawnSync(process.execPath, [ICI, fichier], { encoding: 'utf8' });
+      const env = fichierPage ? Object.assign({}, process.env, { MODEL_GATE_PAGE: fichierPage }) : process.env;
+      const enfant = spawnSync(process.execPath, [ICI, fichier], { encoding: 'utf8', env });
       const sortie = (enfant.stdout || '') + (enfant.stderr || '');
       const bloc = blocKo(sortie, mutant.controle);
       if (enfant.status !== 1) {

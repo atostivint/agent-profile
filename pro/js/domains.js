@@ -381,6 +381,14 @@
 
   var dernier = null;
 
+  /* Le comparateur du dernier texte annonce : un survol suivi d'un clic passe
+     deux fois par ici avec la meme phrase, et deux ecritures dans une region
+     vivante font deux annonces pour qui ecoute. Le panneau EST la region ici,
+     donc la garde porte sur ses deux spans, pas sur une troisieme voix. Le
+     reste du corps de montrer continue de tourner : l'etat courant (chip lu,
+     langue du panneau) n'est pas une annonce. */
+  var derniereAnnonce = '';
+
   function montrer(chip) {
     if (!chip) { return; }
     var li = chip.parentNode;
@@ -388,8 +396,14 @@
     if (!bulle) { return; }
     /* Le nom dans la langue du document : le bouton porte la paire de spans,
        on lit celui qui est affiche, on n'ecrit jamais les deux. */
-    panneauNom.textContent = texte(chip);
-    panneauDit.textContent = texte(bulle);
+    var nomDit = texte(chip);
+    var explication = texte(bulle);
+    var phrase = nomDit + ' : ' + explication;
+    if (phrase !== derniereAnnonce) {
+      panneauNom.textContent = nomDit;
+      panneauDit.textContent = explication;
+      derniereAnnonce = phrase;
+    }
     panneau.setAttribute('lang', langue());
     panneauNom.hidden = false;
     panneauDit.hidden = false;
@@ -408,6 +422,11 @@
     panneauDit.hidden = true;
     panneauVide.hidden = false;
     panneau.removeAttribute('lang');
+    /* Le panneau est vide : plus rien n'est annonce, donc la meme phrase peut
+       de nouveau parler au prochain survol. Sans cette remise a zero, le
+       comparateur croirait la phrase encore affichee et laisserait la region
+       muette devant un panneau plein. */
+    derniereAnnonce = '';
     if (etat.chip) {
       etat.chip.classList.remove('is-lu');
       etat.chip = null;
@@ -539,6 +558,10 @@
       annoncerVue();
     }
     if (etat.chip) {
+      /* La phrase change de langue : elle n'a pas encore ete dite dans celle-ci.
+         La remise a zero la fait parler une fois, meme si le nom et
+         l'explication s'ecrivent pareil dans les deux langues. */
+      derniereAnnonce = '';
       montrer(etat.chip);
     } else {
       viderPanneau();

@@ -1,9 +1,328 @@
 /* Module retro-boot : pop-up et demarrage Windows XP. Carte #6, et elle seule.
    Slot : #slot-retro-boot, place en fin de <body>, juste avant .boot-veil.
-   Ce fichier est une coquille : aucune regle, donc aucun pixel ne bouge tant que
-   le ticket #6 n'a rien ecrit. Toute regle ajoutee ici vise #slot-retro-boot et
-   ses descendants, jamais .boot-veil, ni .uac-overlay, ni un autre slot.
-   Le slot est en display: contents (voir pro/pro.css) : un pop-up ou un voile
-   se declare ici, il ne sort pas du slot. Le site est servi par GitHub Pages,
-   sans build : chemins relatifs, polices de pro/fonts/ seulement, deux graisses
-   monospace au maximum par police, font-variant-ligatures: none herite. */
+
+   Ce que le module peint : une ligne discrete en fin de document, apres le
+   pied de page, qui mene a la page retro, et la sequence de demarrage que ce
+   lien declenche. Aucune regle de ce fichier ne vise #slot-retro-boot lui-meme
+   ni aucun element que le HTML porte deja : tout ce qui suit vise des classes
+   que le module fabrique. Sans JavaScript le slot reste vide, aucune de ces
+   regles ne s'applique, et la page de pro/ est identique au pixel a celle du
+   commit de reference.
+
+   Empilement : l'ecran de demarrage est fixed et prend z-index 30, la valeur du
+   slot dans pro/MODULES.md. Il passe devant #slot-nav (20) et devant le voile
+   d'un module (25), et reste derriere .uac-overlay (40) et .boot-veil (60).
+   Aucune autre valeur d'empilement n'est ecrite ici.
+
+   Les couleurs de la sequence sont ecrites en dur, pas en jetons du site :
+   l'ecran de demarrage ne depend donc ni du rendu clair, ni du rendu sombre, ni
+   du mode Administrateur, et son contraste se mesure une fois. Le declencheur,
+   lui, prend les jetons : il vit dans le flux du document, il doit suivre le
+   theme et le mode.
+
+   Polices : celles du depot, deja chargees par pro.css, Space Grotesk par
+   var(--face) et OpenMono par var(--mono). Aucun fichier ni binaire ajoute. */
+
+/* ------------------------------------------------- le declencheur, en fin de page */
+
+/* Le point d'entree reste discret, et il reste dans le flux : pas de bouton
+   flottant, pas de barre fixe, donc rien a cacher au clavier et aucun recouvrement
+   avec la barre de navigation (#27, fixe, en bas de l'ecran).
+
+   Le talon de 5.5rem sous la pastille n'est pas decoratif : le slot du module est
+   le dernier element en flux du document, apres le talon de 78 px de la barre de
+   navigation, donc la pastille tombe dans la bande que la barre fixe occupe.
+
+   Contre-epreuve, et non etat commite : talon neutralise a 0 et page defilee au
+   fond, a 1440 sur 900. La pastille occupe alors de 865,9 a 900,4, la barre de 836
+   a 890, le recouvrement vaut 64,4 px, et elementFromPoint au centre de la
+   pastille rend nav-item, donc le clic part dans la barre. A 360 la barre se
+   replie a droite, de 229 a 349, donc le centre du lien echappe au recouvrement
+   meme sans talon : c'est a 1440 que la contre-epreuve est decisive.
+
+   Avec le talon tel qu'il est commite, a 1440, la pastille s'arrete a 812 et la
+   barre commence a 836 ; a 360, elle s'arrete a 692 et la barre commence a 716.
+   Soit 24 px d'ecart dans les deux cas, et elementFromPoint rend le texte du lien,
+   dans les deux themes. */
+
+#slot-retro-boot .rb-lance {
+  margin: 0;
+  padding: 0 var(--pad) 5.5rem;
+  text-align: center;
+}
+
+/* Le lien reste un lien : souligne comme ceux du pied de page, dans la couleur
+   du texte courant. Le lisere de la pastille ne porte pas l'identification, il ne
+   fait que cadrer, et c'est le soulignement qui dit que c'est cliquable, pas la
+   seule couleur (WCAG 1.4.1). Le lisere vaut 1.29 de contraste en clair et 1.47
+   en sombre, donc il ne pourrait pas la porter de toute facon ; le texte du lien,
+   lui, se mesure sur le pixel peint : 6.95 en clair, 8.8 en sombre. */
+#slot-retro-boot .rb-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: .8125rem;
+  line-height: 1.4;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .18em;
+  transition: border-color .15s ease, color .15s ease;
+}
+
+#slot-retro-boot .rb-lien:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+#slot-retro-boot .rb-lien:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Le drapeau en quatre pixels : douze pixels de cote, quatre aplats, aucune
+   image et aucun fichier de plus. */
+#slot-retro-boot .rb-drapeau {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background-image:
+    linear-gradient(#e8482a, #e8482a),
+    linear-gradient(#7db700, #7db700),
+    linear-gradient(#0b6db7, #0b6db7),
+    linear-gradient(#ffb900, #ffb900);
+  background-size: 6px 6px;
+  background-position: 0 0, 6px 0, 0 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* ------------------------------------------------------------ l'ecran de demarrage */
+
+#slot-retro-boot .rb-ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.25rem 5rem;
+  background: #000000;
+  color: #eef4fa;
+  font-family: var(--face);
+  text-align: center;
+}
+
+/* L'attribut hidden doit gagner sur le display ci-dessus : sans cette regle, un
+   ecran ferme resterait peint et couvrirait la page. */
+#slot-retro-boot .rb-ecran[hidden] {
+  display: none;
+}
+
+#slot-retro-boot .rb-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 34rem;
+  min-height: 12rem;
+}
+
+#slot-retro-boot .rb-etape {
+  display: none;
+}
+
+#slot-retro-boot .rb-ecran[data-etape="barre"] .rb-etape-barre {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+}
+
+#slot-retro-boot .rb-ecran[data-etape="logo"] .rb-etape-logo {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+  animation: rb-apparait .45s ease-out 1;
+}
+
+/* La barre de demarrage de Windows XP : une barre creuse, et des blocs bleus
+   qui defilent sans fin tant que ca charge. Le defilement est une translation,
+   pas une largeur animee : le telephone ne recalcule pas de mise en page. */
+#slot-retro-boot .rb-barre {
+  position: relative;
+  width: min(18rem, 64vw);
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid #2c6ea8;
+  border-radius: 3px;
+  background: #05122b;
+}
+
+#slot-retro-boot .rb-barre span {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 0;
+  width: 300%;
+  background-image: repeating-linear-gradient(90deg,
+    #4aa3e8 0 12px,
+    transparent 12px 20px);
+  animation: rb-balaie 1.4s linear infinite;
+}
+
+@keyframes rb-balaie {
+  from {
+    transform: translateX(-33.3333%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Le logo, dessine en SVG dans le JS : quatre quartiers, une vague, et un cadre
+   qui se retrecit vers la droite comme le drapeau de l'epoque. */
+#slot-retro-boot .rb-logo {
+  width: min(11rem, 42vw);
+  height: auto;
+  filter: drop-shadow(0 2px 10px rgba(74, 163, 232, .35));
+}
+
+@keyframes rb-apparait {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Les deux libelles de la scene sont decoratifs : l'ecran porte son nom par le
+   titre du dialogue et son message par la region vivante. Ils suivent quand
+   meme la langue, par la paire l-fr / l-en que le module pose. */
+#slot-retro-boot .rb-legende {
+  margin: 0;
+  color: #9fb2c4;
+  font-family: var(--mono);
+  font-size: .75rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+#slot-retro-boot .rb-bienvenue {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--face);
+  font-size: clamp(1.5rem, 5vw, 2.125rem);
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+
+/* ---------------------------------------------------------------- les commandes */
+
+/* Passer et Son, centres en bas de l'ecran. Deux cibles de 32 px de haut au
+   minimum, atteignables au pouce comme a la souris. */
+#slot-retro-boot .rb-commandes {
+  position: absolute;
+  right: 0;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+#slot-retro-boot .rb-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 32px;
+  padding: .35rem .85rem;
+  border: 1px solid #5c6875;
+  border-radius: 4px;
+  background: #101820;
+  color: #eef4fa;
+  font-family: var(--mono);
+  font-size: .8125rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+#slot-retro-boot .rb-bouton:hover {
+  border-color: #9fb2c4;
+  background: #1b2733;
+}
+
+#slot-retro-boot .rb-bouton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+#slot-retro-boot .rb-bouton[hidden] {
+  display: none;
+}
+
+#slot-retro-boot .rb-touche {
+  padding: 0 .3rem;
+  border: 1px solid #5c6875;
+  border-radius: 3px;
+  color: #cdd9e4;
+  font-family: var(--mono);
+  font-size: .75rem;
+}
+
+/* La region vivante du module ne se voit pas : elle annonce, elle ne peint pas.
+   Elle est vide au chargement, donc elle n'annonce rien gratis. */
+#slot-retro-boot .rb-annonce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------- mouvement reduit */
+
+/* Sous reduce, la sequence n'est pas jouee du tout : le JS laisse le lien faire
+   son travail et n'ouvre jamais l'ecran. Ces regles sont la ceinture de ce
+   bretelles-la : si l'ecran s'ouvrait quand meme, rien n'y bougerait, et
+   getAnimations() rendrait une liste vide. */
+@media (prefers-reduced-motion: reduce) {
+  #slot-retro-boot .rb-lien {
+    transition: none;
+  }
+
+  #slot-retro-boot .rb-barre span,
+  #slot-retro-boot .rb-ecran[data-etape="logo"] .rb-etape-logo {
+    animation: none;
+  }
+
+  #slot-retro-boot .rb-barre span {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- cas particuliers */
+
+/* Une impression depuis le skin Pro ne doit sortir ni une page noire, ni une
+   pastille qui ne mene nulle part : sur le papier, un lien vers une sequence
+   animee n'existe pas. Les deux disparaissent, le reste de la page s'imprime. */
+@media print {
+  #slot-retro-boot .rb-ecran,
+  #slot-retro-boot .rb-lance {
+    display: none;
+  }
+}

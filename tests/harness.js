@@ -120,12 +120,6 @@
      asserts must be a link in the page, and the counts must match the content,
      so the markup cannot drift away from what is displayed. */
   const metadataChecks = async () => {
-    /* AT-TESTS-FLAKE-1: the graph is parsed from the head and the links it is
-       compared with are read from the body, so the two are only compared once
-       the document is parsed. A read taken while the parser was still walking
-       the body saw the graph and a short link set, which is how owns came back
-       false once with nothing else wrong in the same table. */
-    await waitFor(() => { try { return d().readyState === 'complete'; } catch (e) { return false; } }, 4000);
     const head = d().head;
     const meta = (attr, name) => {
       const el = head.querySelector('meta[' + attr + '="' + name + '"]');
@@ -164,13 +158,25 @@
     const profileOk = meta('property', 'profile:first_name') === 'Alexandre' &&
                       meta('property', 'profile:last_name') === 'Tostivint' &&
                       meta('property', 'profile:username') === 'atostivint';
-    const hrefs = new Set(qa('a[href]').map(a => a.getAttribute('href')));
     const list = key => person && Array.isArray(person[key]) ? person[key] : [];
     const knows = list('knowsAbout');
     const credentials = list('hasCredential');
     const alumni = list('alumniOf');
     const owns = list('owns');
     const sameAs = list('sameAs');
+    /* AT-TESTS-FLAKE-1: the nine links the graph claims are not in the served
+       markup at all. They are rendered by js/projects-explorer.js from
+       data/projects.json, after the load event this harness already waited
+       for, so the comparison has to wait for the links themselves. A frame
+       whose file never arrives still fails the owns row below, and every
+       figure of it stays the same: nine SoftwareSourceCode nodes whose URL is
+       a link of the page. */
+    const ownsUrls = owns.map(o => o && o.url).filter(Boolean);
+    await waitFor(() => {
+      const now = new Set(qa('a[href]').map(a => a.getAttribute('href')));
+      return ownsUrls.length === 9 && ownsUrls.every(url => now.has(url));
+    }, 4000);
+    const hrefs = new Set(qa('a[href]').map(a => a.getAttribute('href')));
     const identity = ['https://www.linkedin.com/in/alexandretostivint/',
                       'https://x.com/atostivint',
                       'https://github.com/atostivint',

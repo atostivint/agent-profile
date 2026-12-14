@@ -2009,9 +2009,13 @@ html.is-locked {
 /* Slots des modules du skin. Un slot est un point d'ancrage stable, rempli par
    un seul ticket du board (table dans pro/MODULES.md). Vide, il ne doit exister
    dans aucune mise en page : display: contents ne cree aucune boite, donc aucun
-   pixel ne bouge tant que le module reste une coquille, et un slot rempli
-   laisse ses enfants participer au flux de son parent. Un module qui a besoin
-   d'une boite la declare dans son propre fichier, plus loin dans la cascade. */
+   pixel ne bouge tant que le module reste une coquille. Un slot rempli laisse
+   ses enfants participer au flux de son parent, et compter comme items de sa
+   grille si le parent en a une. Il ne disparait pas pour autant de l'arbre
+   d'accessibilite : les huit slots y sont des noeuds generic, sans nom, non
+   ignores. Ce qui est vrai est plus etroit : un slot vide n'annonce rien. Un
+   module qui a besoin d'une boite la declare dans son propre fichier, plus loin
+   dans la cascade. */
 .pro-slot {
   display: contents;
 }

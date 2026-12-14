@@ -4,7 +4,8 @@
    Ce fichier est une coquille : aucune regle, donc aucun pixel ne bouge tant que
    le ticket #34 n'a rien ecrit. Toute regle ajoutee ici vise #slot-explorer-anim
    et ses descendants, jamais l'arbre .tree, ni .projet, ni un autre slot.
-   Le slot est en display: contents (voir pro/pro.css) : il ne cree pas d'item
-   dans la grille de .explorer. Le site est servi par GitHub Pages, sans build :
+   Le slot est en display: contents (voir pro/pro.css) : tant qu'il est vide, il ne
+   cree aucun item dans la grille de .explorer ; ses enfants ajoutes, eux, en sont
+   des items, sur une nouvelle rangee. Le site est servi par GitHub Pages, sans build :
    chemins relatifs, polices de pro/fonts/ seulement, deux graisses monospace au
    maximum par police, font-variant-ligatures: none herite de pro.css. */

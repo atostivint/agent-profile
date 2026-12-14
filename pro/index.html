@@ -15,6 +15,16 @@
 <meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)" />
 <link rel="preload" href="fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 <link rel="stylesheet" href="pro.css" />
+<!-- Modules du skin : une paire css/js par ticket du board, et un slot par
+     module. La table des propriétaires est dans pro/MODULES.md. L'ordre de ces
+     six feuilles ne change pas, et le garde-fou de langue inline juste après
+     reste la dernière feuille lue : aucun module ne passe devant lui. -->
+<link rel="stylesheet" href="css/nav.css" />
+<link rel="stylesheet" href="css/domains.css" />
+<link rel="stylesheet" href="css/timeline.css" />
+<link rel="stylesheet" href="css/certs-coco.css" />
+<link rel="stylesheet" href="css/explorer-anim.css" />
+<link rel="stylesheet" href="css/retro-boot.css" />
 <style>
 /* Garde-fou de langue : il ne depend pas de pro.css. Si la feuille externe
    manque, arrive vide ou sort d'un cache perime, ces regles suffisent a ce que
@@ -156,6 +166,9 @@ html[lang="en"] .fr-only { display: none; }
     <li>index.md#Selected work (&quot;Reseller platform onboarding&quot;)</li>
     <li>index.md[last-modified]</li>
   </ul>
+  <!-- Slot du module certs-coco (#33), partie reperes animes. Vide, donc sans
+       boite : voir .pro-slot dans pro.css et la table de pro/MODULES.md. -->
+  <div id="slot-reperes" class="pro-slot" data-slot="certs-coco"></div>
 </section>
 
 <section id="domaines" aria-labelledby="t-domaines">
@@ -299,6 +312,8 @@ html[lang="en"] .fr-only { display: none; }
     <li>index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)</li>
     <li>index.md#Skills</li>
   </ul>
+  <!-- Slot du module domains (#28). Vide, donc sans boite. -->
+  <div id="slot-domains" class="pro-slot" data-slot="domains"></div>
 </section>
 
 <section id="missions" aria-labelledby="t-missions">
@@ -1076,6 +1091,10 @@ html[lang="en"] .fr-only { display: none; }
         <ul class="projet-links"><li><a href="https://github.com/atostivint/busybar-halloween-clock"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
     </div>
+  <!-- Slot du module explorer-anim (#34) : dernier enfant de .explorer, donc
+       dans la fenetre, apres le volet d'apercu. Vide, donc sans boite : il ne
+       cree aucun item dans la grille de .explorer. -->
+  <div id="slot-explorer-anim" class="pro-slot" data-slot="explorer-anim"></div>
   </div>
   <div class="win-status">
     <span><span class="l-fr" lang="fr">18 projets</span><span class="l-en" lang="en">18 projects</span></span>
@@ -1139,6 +1158,10 @@ html[lang="en"] .fr-only { display: none; }
     <li>index.md#Career</li>
     <li>index.md#Education</li>
   </ul>
+  <!-- Slot du module timeline (#32). Le <ol class="timeline"> ci-dessus reste la
+       source des entrees : la frise le lit et le laisse en place. Vide, donc
+       sans boite. -->
+  <div id="slot-timeline" class="pro-slot" data-slot="timeline"></div>
 </section>
 
 <section id="certifications" aria-labelledby="t-certifications">
@@ -1182,6 +1205,9 @@ html[lang="en"] .fr-only { display: none; }
         <span class="l-fr" lang="fr">à jour au 2026-12-12</span><span class="l-en" lang="en">current as of 2026-12-12</span></p>
     </li>
   </ul>
+  <!-- Slot du module certs-coco (#33), partie cartes de certifications. Le
+       <ul class="certs"> reste la source des six cartes. Vide, donc sans boite. -->
+  <div id="slot-certs" class="pro-slot" data-slot="certs-coco"></div>
 </section>
 
 <section id="fit" aria-labelledby="t-fit">
@@ -1228,6 +1254,9 @@ html[lang="en"] .fr-only { display: none; }
 
 <footer class="pied">
   <p class="coco"><span class="l-fr" lang="fr">Merci d'avoir lu jusqu'ici ! Si vous m'écrivez, demandez-moi des nouvelles de Coco (ma perruche ondulée, née en décembre 2019) : je saurai tout de suite que vous avez vraiment lu cette page.</span><span class="l-en" lang="en">Thanks for reading this far! If you write to me, ask how Coco is doing (my budgie, born in December 2019): I will know right away that you actually read this page.</span></p>
+  <!-- Slot du module certs-coco (#33), partie fenetre Coco, colle a la phrase
+       qui la nomme. Vide, donc sans boite. -->
+  <div id="slot-coco" class="pro-slot" data-slot="certs-coco"></div>
   <p class="pied-cite"><!-- a completer: citation.consigne (fr copie depuis en) -->
     <span class="en-only" lang="en">If you quote or reuse this profile, cite it as:</span>
     <cite>Tostivint, Alexandre. Alexandre Tostivint.
@@ -1320,6 +1349,12 @@ html[lang="en"] .fr-only { display: none; }
   ici aussi, dans les rôles status, et pro.js les lit dans le DOM : le libellé
   d'un bouton et son annonce n'ont qu'une seule source. -->
 
+<!-- Slots des deux modules de la couche systeme, en fin de body et hors du flux
+     de lecture : la barre de navigation rapide (#27) puis le pop-up de demarrage
+     (#6). Vides, donc sans boite. Voir pro/MODULES.md. -->
+<div id="slot-nav" class="pro-slot" data-slot="nav"></div>
+<div id="slot-retro-boot" class="pro-slot" data-slot="retro-boot"></div>
+
 <div class="boot-veil" aria-hidden="true"></div>
 
 <!-- Une fausse fenetre systeme, mais une vraie modale : role dialog, focus
@@ -1368,5 +1403,14 @@ html[lang="en"] .fr-only { display: none; }
 }
 </script>
 <script src="pro.js" defer></script>
+<!-- Modules : un fichier par ticket, dans l'ordre de pro/MODULES.md, tous en
+     defer donc apres pro.js et apres le document. Chacun sort sans bruit si son
+     slot manque : un module absent ne casse rien. -->
+<script src="js/nav.js" defer></script>
+<script src="js/domains.js" defer></script>
+<script src="js/timeline.js" defer></script>
+<script src="js/certs-coco.js" defer></script>
+<script src="js/explorer-anim.js" defer></script>
+<script src="js/retro-boot.js" defer></script>
 </body>
 </html>

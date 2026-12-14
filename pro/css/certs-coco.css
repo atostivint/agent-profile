@@ -1,0 +1,11 @@
+/* Module certs-coco : reperes animes, cartes de certifications, fenetre Coco.
+   Carte #33, et elle seule. Trois slots, un seul proprietaire :
+   #slot-reperes en fin de <section id="reperes">, #slot-certs en fin de
+   <section id="certifications">, #slot-coco dans le pied, apres <p class="coco">.
+   Ce fichier est une coquille : aucune regle, donc aucun pixel ne bouge tant que
+   le ticket #33 n'a rien ecrit. Toute regle ajoutee ici vise ces trois slots et
+   leurs descendants, jamais un autre slot ni une classe globale de pro.css.
+   Les slots sont en display: contents (voir pro/pro.css). Le site est servi par
+   GitHub Pages, sans build : chemins relatifs, polices de pro/fonts/ seulement,
+   deux graisses monospace au maximum par police, font-variant-ligatures: none
+   herite de pro.css. */

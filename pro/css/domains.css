@@ -1,0 +1,10 @@
+/* Module domains : donut equilibre et liste a survol. Carte #28, et elle seule.
+   Slot : #slot-domains, place en fin de <section id="domaines">, apres les
+   sources de la couche machine.
+   Ce fichier est une coquille : aucune regle, donc aucun pixel ne bouge tant que
+   le ticket #28 n'a rien ecrit. Toute regle ajoutee ici vise #slot-domains et
+   ses descendants, jamais un autre slot ni une classe globale de pro.css.
+   Le slot est en display: contents (voir pro/pro.css) : un module qui veut une
+   boite la declare ici. Le site est servi par GitHub Pages, sans build : chemins
+   relatifs, polices de pro/fonts/ seulement, deux graisses monospace au maximum
+   par police, font-variant-ligatures: none herite de pro.css. */

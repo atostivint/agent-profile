@@ -346,38 +346,93 @@ html[lang="en"] .fr-only { display: none; }
 <section id="missions" aria-labelledby="t-missions">
   <p class="label"><span aria-hidden="true">03</span> Missions</p>
   <h2 id="t-missions"><span class="l-fr" lang="fr">Ce sur quoi je peux aider</span><span class="l-en" lang="en">What I can help with</span></h2>
-  <!-- missions[kubernetes-gitops].description : la mention "decrite dans
-       l'onglet suivant" du modele est retiree ici, cette page n'a pas d'onglet. -->
+  <!-- Carte #46 : cinq missions au lieu de six, une phrase chacune. La
+       cinquieme absorbe "Architecture IA et systemes agentiques", dont le
+       paragraphe redisait le profil et dont le lien ejectait le visiteur vers
+       ../index.html. Ce que ce lien montrait vit maintenant dans le bloc
+       "Comment je travaille avec l'IA", plus bas, en clair dans cette page.
+       Les details de mission qui redisaient Domaines ou Realisations sont
+       tombes : ils sont deja dans ces deux sections, sans le detour. -->
   <ul class="missions">
     <li>
       <h3><span class="l-fr" lang="fr">Revue Well-Architected et remédiation</span><span class="l-en" lang="en">Well-Architected and remediation</span></h3>
-      <p><span class="l-fr" lang="fr">Plus de 10 revues en EMEA, avec des constats de sécurité et de gouvernance transformés en plans de remédiation.</span><span class="l-en" lang="en">10+ reviews across EMEA, with security and governance findings turned into remediation plans.</span></p>
+      <p><span class="l-fr" lang="fr">Plus de 10 revues en EMEA, des constats de sécurité et de gouvernance transformés en plans de remédiation.</span><span class="l-en" lang="en">10+ reviews across EMEA, with security and governance findings turned into remediation plans.</span></p>
     </li>
     <li>
       <h3><span class="l-fr" lang="fr">Landing zone AWS multi-comptes</span><span class="l-en" lang="en">Multi-account AWS landing zone</span></h3>
-      <p><span class="l-fr" lang="fr">Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, avec des contrôles de politique globaux et des vérifications de conformité.</span><span class="l-en" lang="en">Security Hub, Inspector and IAM Access Analyzer as the starting controls, with global policy controls and compliance checks.</span></p>
+      <p><span class="l-fr" lang="fr">Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, plus des contrôles de politique globaux et des vérifications de conformité.</span><span class="l-en" lang="en">Security Hub, Inspector and IAM Access Analyzer as the starting controls, plus global policy controls and compliance checks.</span></p>
     </li>
     <li>
       <h3><span class="l-fr" lang="fr">Migration d'un datacenter vers AWS</span><span class="l-en" lang="en">On-premises to AWS migration</span></h3>
-      <p><span class="l-fr" lang="fr">Architecture, gouvernance et optimisation des coûts, avec un séquencement décidé avant l'arrivée de la première charge.</span><span class="l-en" lang="en">Architecture, governance and cost optimisation, with the sequencing decided before the first workload lands.</span></p>
+      <p><span class="l-fr" lang="fr">Architecture, gouvernance et coûts, avec un séquencement décidé avant l'arrivée de la première charge.</span><span class="l-en" lang="en">Architecture, governance and cost, with the sequencing decided before the first workload lands.</span></p>
     </li>
     <li>
       <h3><span class="l-fr" lang="fr">FinOps et conseil sur les coûts</span><span class="l-en" lang="en">FinOps and cost advisory</span></h3>
-      <p><span class="l-fr" lang="fr">Modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement client.</span><span class="l-en" lang="en">TCO modelling, cost optimisation, technical workshops and customer enablement.</span></p>
+      <p><span class="l-fr" lang="fr">Modélisation TCO, optimisation, ateliers techniques et accompagnement client.</span><span class="l-en" lang="en">TCO modelling, optimisation, technical workshops and customer enablement.</span></p>
     </li>
     <li>
-      <h3><span class="l-fr" lang="fr">Kubernetes, GitOps et plateformes cloud</span><span class="l-en" lang="en">Kubernetes, GitOps and cloud platforms</span></h3>
-      <p><span class="l-fr" lang="fr">k3s sur mon propre cluster et EKS ou GKE chez des clients, Flux CD pour le GitOps, et les pipelines CI/CD autour : la plateforme personnelle et, avant elle, la plateforme Jenkins sur GKE livrée chez Cloudreach.</span><span class="l-en" lang="en">k3s on my own cluster and EKS or GKE at clients, Flux CD for GitOps, and the CI/CD pipelines around them: the self-directed platform and, before it, the Jenkins platform on GKE delivered at Cloudreach.</span></p>
-    </li>
-    <li>
-      <h3><span class="l-fr" lang="fr">Architecture IA et systèmes agentiques</span><span class="l-en" lang="en">AI architecture and agentic systems</span></h3>
-      <p><span class="l-fr" lang="fr">Sélection et intégration de modèles, orchestration d'agents (agent harnesses) sur serveurs MCP, RAG et mémoire, sécurité et gouvernance de l'IA, et LLMOps avec le versant coûts de l'exploitation des modèles. C'est le travail sur les systèmes agentiques et le développement assisté par IA du profil, sur la plateforme personnelle et avec Azure OpenAI et Bedrock.</span><span class="l-en" lang="en">Model selection and integration, agent harnesses on MCP servers, RAG and memory, AI security and AI governance, and LLMOps with the cost side of running models. This is the agentic systems and AI-assisted development work of the profile, on the self-directed platform and with Azure OpenAI and Bedrock.</span></p>
-      <p class="mission-cta"><a href="../index.html"><span class="l-fr" lang="fr">Voir comment je travaille avec l'IA (Propriétés du projet)</span><span class="l-en" lang="en">See how I work with AI (Project Properties)</span></a></p>
+      <h3><span class="l-fr" lang="fr">Kubernetes, GitOps et systèmes agentiques</span><span class="l-en" lang="en">Kubernetes, GitOps and agentic systems</span></h3>
+      <p><span class="l-fr" lang="fr">k3s sur mon propre cluster, EKS ou GKE chez des clients, Flux CD pour le GitOps et les pipelines autour ; côté IA, sélection et intégration de modèles, serveurs MCP, RAG et mémoire, sécurité, gouvernance et coûts de l'exploitation.</span><span class="l-en" lang="en">k3s on my own cluster, EKS or GKE at clients, Flux CD for GitOps and the pipelines around them; on the AI side, model selection and integration, MCP servers, RAG and memory, security, governance and the cost side of running models.</span></p>
     </li>
   </ul>
+
+  <!-- Carte #46 : bloc "Comment je travaille avec l'IA", repris de
+       stats.html, le panneau Propriétés du skin rétro, et rendu ici dans la
+       page Pro. Aucun chiffre nouveau : chaque valeur est celle de
+       l'instantané publié, avec sa période, sa source et sa note d'origine.
+       Le bloc vit dans la section Missions parce que la mission qui parlait
+       d'IA y vivait, et parce qu'une section numérotée de plus aurait demandé
+       de renuméroter les sections suivantes, hors du périmètre de la carte. -->
+  <h3 class="sub-title"><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></h3>
+  <p class="lede"><span class="l-fr" lang="fr">Ce bloc montre comment je travaille avec l'IA : quels prompts, quels modèles, quels outils et quelle mémoire de projet. Il décrit une période passée et précise, pas un état qui suit la visite.</span><span class="l-en" lang="en">This block shows how I work with AI: prompts, models, tools and project memory. It describes a fixed past period, not a state that follows the visit.</span></p>
+  <ul class="facts">
+    <li>
+      <p class="fact-num">138</p>
+      <p class="fact-label"><span class="l-fr" lang="fr">sessions ouvertes</span><span class="l-en" lang="en">sessions opened</span></p>
+      <p class="fact-meta"><span class="l-fr" lang="fr">opencode.db, du 2026-11-16 au 2026-12-12</span><span class="l-en" lang="en">opencode.db, 2026-11-16 to 2026-12-12</span></p>
+    </li>
+    <li>
+      <p class="fact-num">386</p>
+      <p class="fact-label"><span class="l-fr" lang="fr">messages utilisateur, les prompts</span><span class="l-en" lang="en">user messages, the prompts</span></p>
+      <p class="fact-meta"><span class="l-fr" lang="fr">données arrêtées au 2026-12-13</span><span class="l-en" lang="en">data cut off on 2026-12-13</span></p>
+    </li>
+    <li>
+      <p class="fact-num">1 221 247 470</p>
+      <p class="fact-label"><span class="l-fr" lang="fr">tokens lus en cache</span><span class="l-en" lang="en">tokens read from cache</span></p>
+      <p class="fact-meta"><span class="l-fr" lang="fr">la lecture du cache domine le volume de tokens</span><span class="l-en" lang="en">cache read dominates the token volume</span></p>
+    </li>
+    <li>
+      <p class="fact-num">20</p>
+      <p class="fact-label"><span class="l-fr" lang="fr">pages de mémoire de projet</span><span class="l-en" lang="en">project memory pages</span></p>
+      <p class="fact-meta"><span class="l-fr" lang="fr">221 documents de conversation, 0 diff git indexé</span><span class="l-en" lang="en">221 conversation documents, 0 indexed git diffs</span></p>
+    </li>
+  </ul>
+  <p class="fact-note"><span class="l-fr" lang="fr">Instantané figé : les chiffres ne bougent pas avec la visite. Coût interne du volume publié : 0,48. Ce n'est pas un tarif.</span><span class="l-en" lang="en">Fixed snapshot: the figures do not change when you visit. Internal cost of the published volume: 0,48. It is not a price.</span></p>
+  <p class="fact-note"><span class="l-fr" lang="fr">La banque cv-suite est partagée entre plusieurs projets : les chiffres de mémoire de projet ne sont donc pas propres à ce dépôt. La banque est synchronisée, 0 diff est matérialisé.</span><span class="l-en" lang="en">The cv-suite bank is shared across several projects, so the project memory figures are not specific to this repository. The bank is synchronized, 0 diff is materialized.</span></p>
+
+  <h4 class="sub-title"><span class="l-fr" lang="fr">Sessions par agent</span><span class="l-en" lang="en">Sessions per agent</span></h4>
+  <ul class="tags"><li class="tag">worker 75</li><li class="tag">reviewer 43</li><li class="tag">explore 15</li><li class="tag">build 3</li><li class="tag">orchestrator 2</li></ul>
+  <p class="fact-note"><span class="l-fr" lang="fr">Les agents sont les rôles d'orchestration de cet instantané, rien d'autre : l'historique des outils ne porte aucune répartition par application, donc aucune n'est dessinée.</span><span class="l-en" lang="en">Agents are the orchestration roles of this snapshot, nothing else: the tool history carries no per-application split, so none is drawn.</span></p>
+
+  <h4 class="sub-title"><span class="l-fr" lang="fr">Appels par outil</span><span class="l-en" lang="en">Calls per tool</span></h4>
+  <ul class="tags"><li class="tag">shell 1631</li><li class="tag">execute 1660</li><li class="tag">read 693</li><li class="tag">edit 548</li><li class="tag">grep 217</li><li class="tag">subagent 162</li><li class="tag">hindsight_search_pages 147</li><li class="tag">write 72</li><li class="tag">question 68</li><li class="tag">todowrite 62</li></ul>
+  <p class="fact-note"><span class="l-fr" lang="fr">Les dix nombres d'appels se comparent entre eux, le plus grand servant de référence. Aucun total n'est publié, donc aucun n'est avancé ici.</span><span class="l-en" lang="en">The ten call counts compare with each other, the largest serving as the reference. No total is published, so none is claimed here.</span></p>
+
+  <h4 class="sub-title"><span class="l-fr" lang="fr">Sessions par modèle</span><span class="l-en" lang="en">Sessions per model</span></h4>
+  <ul class="tags"><li class="tag">deepseek-v4.1-flash 50</li><li class="tag">hy4-flash-free 51</li><li class="tag">glm-5.3 13</li><li class="tag">gemini-4-argon 7</li><li class="tag">mistral-large-4 4</li><li class="tag">deepseek-v4-pro 3</li><li class="tag">gpt-6-luna 3</li><li class="tag">zai-glm-5-3 2</li><li class="tag">mistral-large-4-0-3 2</li><li class="tag">subq-savant-1.4-free 1</li><li class="tag">kimi-k3.1-pro 1</li><li class="tag">hy4-flash 1</li></ul>
+
+  <h4 class="sub-title"><span class="l-fr" lang="fr">Sources de sessions</span><span class="l-en" lang="en">Session sources</span></h4>
+  <ul class="tags">
+    <li class="tag"><span class="l-fr" lang="fr">opencode.db, 138 sessions, du 2026-11-16 au 2026-12-12</span><span class="l-en" lang="en">opencode.db, 138 sessions, 2026-11-16 to 2026-12-12</span></li>
+    <li class="tag"><span class="l-fr" lang="fr">Antigravity, 31 fichiers de conversation, du 2026-07-10 au 2026-12-06</span><span class="l-en" lang="en">Antigravity, 31 conversation files, 2026-07-10 to 2026-12-06</span></li>
+    <li class="tag"><span class="l-fr" lang="fr">Vibe, 158 dossiers de session, dont 140 sessions et 18 sous-sessions, du 2026-11-18 au 2026-12-06</span><span class="l-en" lang="en">Vibe, 158 session folders, of which 140 sessions and 18 child sessions, 2026-11-18 to 2026-12-06</span></li>
+  </ul>
+  <p class="fact-note"><span class="l-fr" lang="fr">Agrégats uniquement : aucun contenu de conversation, aucun titre, aucun prompt ni message n'est lu ni affiché. Chaque compte porte sa source et sa période, et les trois sources ne sont jamais additionnées. Les recomptes sont datés du 2026-12-13 et restent séparés de l'instantané figé.</span><span class="l-en" lang="en">Aggregates only: no conversation content, no title, no prompt and no message is read or displayed. Each count carries its source and its period, and the three sources are never added together. The recounts are dated 2026-12-13 and stay apart from the frozen snapshot.</span></p>
+
   <ul class="xray-sources" aria-label="Sources du bloc Missions" data-label-fr="Sources du bloc Missions" data-label-en="Missions block sources">
     <li>index.html[.retro-table]</li>
     <li>index.md#Missions</li>
+    <li>stats.html</li>
   </ul>
 </section>
 

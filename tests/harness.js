@@ -43,16 +43,33 @@
     if (!el) return false;
     const url = w().getComputedStyle(el).backgroundImage.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
     if (!url || new URL(url).origin !== w().location.origin) return false;
+    /* AT-TESTS-FLAKE-1: the bitmap is waited for, then decoded, then read.
+       The three steps used to be one 2000 ms race: decode() against a
+       naturalWidth poll. A sheet still on the wire after two seconds made that
+       race say "no sprite" about a sprite the pet was painting, which is how
+       xp_context_menu failed once in seven passes on a loaded machine. The
+       wait is now the load itself, with the 4000 ms headroom the other
+       recovery budgets of this harness take, and the assertion is unchanged:
+       same origin, the real 576x936 sheet, and it has to decode. */
     const img = new (w().Image)();
+    const settled = new Promise(resolve => {
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+    });
     img.src = url;
-    const decoded = await Promise.race([
-      img.decode().then(() => true, () => false),
-      new Promise(resolve => { const start = Date.now(); const poll = () => {
-        if (img.naturalWidth) resolve(true);
-        else if (Date.now() - start > 2000) resolve(false);
-        else setTimeout(poll, 40);
-      }; poll(); })
+    const loaded = img.complete && img.naturalWidth > 0 ? true : await Promise.race([
+      settled,
+      (async () => {
+        const start = Date.now();
+        while (Date.now() - start < 4000) {
+          if (img.naturalWidth) return true;
+          await sleep(40);
+        }
+        return false;
+      })()
     ]);
+    if (!loaded) return false;
+    const decoded = await img.decode().then(() => true, () => false);
     return decoded && img.naturalWidth === 576 && img.naturalHeight === 936;
   };
   const visible = el => {
@@ -103,6 +120,12 @@
      asserts must be a link in the page, and the counts must match the content,
      so the markup cannot drift away from what is displayed. */
   const metadataChecks = async () => {
+    /* AT-TESTS-FLAKE-1: the graph is parsed from the head and the links it is
+       compared with are read from the body, so the two are only compared once
+       the document is parsed. A read taken while the parser was still walking
+       the body saw the graph and a short link set, which is how owns came back
+       false once with nothing else wrong in the same table. */
+    await waitFor(() => { try { return d().readyState === 'complete'; } catch (e) { return false; } }, 4000);
     const head = d().head;
     const meta = (attr, name) => {
       const el = head.querySelector('meta[' + attr + '="' + name + '"]');
@@ -172,6 +195,11 @@
                      alumni.every(a => /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(a.sameAs || ''));
     const ownsOk = owns.length === 9 && owns.every(o =>
       o['@type'] === 'SoftwareSourceCode' && !!o.name && !!o.url && hrefs.has(o.url));
+    /* AT-TESTS-FLAKE-1: the failing row is named. chrome_and_removals failed
+       once in a contended run with owns=9/false and nothing else wrong, and a
+       bare false cannot tell a missing link from a missing field. */
+    const ownsOff = owns.filter(o => !o || o['@type'] !== 'SoftwareSourceCode' ||
+      !o.name || !o.url || !hrefs.has(o.url)).map(o => (o && o.name) || '?');
     const sameAsOk = sameAs.length === identity.length && identity.every(u => sameAs.indexOf(u) >= 0);
     /* The graph date is the one the footer prints in each language layer:
        same string, so the markup cannot claim a fresher page than the page. */
@@ -410,6 +438,7 @@
                      ', creds=' + credentials.length + '/' + credentialsOk +
                      ', alumni=' + alumni.length + '/' + alumniOk +
                      ', owns=' + owns.length + '/' + ownsOk +
+                     (ownsOk ? '' : ' [' + ownsOff.join('|') + ']') +
                      ', sameAs=' + sameAs.length + '/' + sameAsOk +
                      ', date=' + dateModified + '/' + dateOk +
                      ', stats=' + statsOk + ' (' + stats.length + ')' +
@@ -681,11 +710,19 @@
        mobile layout and the rule hides the box, like the status bar and the
        Recycle Bin. The frame draws a border around the page, so it is sized
        that much wider for the page itself to measure the width under test. */
+    /* AT-TESTS-FLAKE-1: the sweep used to read the box 220 ms after the
+       resize, and the one contention run that failed did it at 600 and 390
+       with the frame still laid out at the width it had before: the box then
+       read visible where the phone rule hides it. The wait is the frame's own
+       viewport and the query that drops the page to one column, and the
+       expected sequence below is unchanged. */
     const frameChrome = frame.offsetWidth - w().innerWidth;
     const widths = [];
     for (const width of [1370, 901, 900, 601, 600, 390]) {
       frame.style.width = (width + frameChrome) + 'px';
-      await sleep(220);
+      await waitFor(() =>
+        w().innerWidth === width &&
+        w().matchMedia('(max-width: 600px)').matches === (width <= 600), 3000);
       const t = probe();
       const shown = !!t && visible(t.el);
       widths.push(width + ':' + shown);

@@ -16,7 +16,18 @@ Un worker remplit ses slots depuis son JS, les style depuis son CSS, et ne touch
 `pro.js`, ni les slots d'un autre, ni un texte. Il ne style jamais `.l-fr`, `.l-en`, `.fr-only`,
 `.en-only` : `#slot-certs .l-en { display: inline }` battrait par spécificité la feuille inline qui
 masque la mauvaise langue. Pour un état de langue, lire `document.documentElement.lang`, écouter
-`profile-langchange` (`detail.lang`), et styler ses propres classes.
+`profile-langchange` (`detail.lang`), et styler ses propres classes. Cet événement part de `pro.js` à
+chaque bascule, y compris la bascule en session : un module qui écrit un nom accessible ou une annonce
+en JavaScript n'a pas d'autre source. La carte #28 l'y a ajouté, parce que la page ne le dispatchait
+pas : c'est une réparation de contrat, faite une fois, et pas un droit d'entrée dans `pro.js`.
+
+Une exception, et une seule : quand la carte exige qu'un élément de la section ne subsiste plus (la
+carte #28 et ses barres de progression), le module peut le retirer du document à condition de cloner
+d'abord l'information qu'il porte là où elle reste lisible, de le faire après la peinture, et de le
+commenter dans son fichier. Sans JavaScript le retrait n'a pas lieu : le repli garde tout, et c'est la
+feuille qui masque l'ancienne présentation, sous une classe d'état que le module pose sur sa propre
+section. Pas de `:has()` pour ce masquage : un moteur qui rejette ce sélecteur afficherait les deux
+présentations à la fois au lieu de retomber sur l'ancienne.
 
 Les lignes de slot de `pro/index.html` sont figées : #35 les a posées là où chaque carte en a besoin, et
 six tickets sur ce fichier sont six conflits. Un ancrage qui ne convient pas se demande à l'intégrateur,

@@ -9,30 +9,32 @@
    L'ancienne presentation (les quatre barres, les quatre blocs de competences
    et la note de methode qui explique la longueur des barres) est masquee par
    les premieres regles ci-dessous, sous la seule condition que ce module ait
-   peint son donut dans le slot. Sans JavaScript, le slot reste vide, aucune de
-   ces conditions ne se verifie, et la section garde exactement ce qu'elle
-   avait : rien ne disparait, aucun trou. */
+   peint son donut : la classe d'etat dm-on, posee par mon JS sur ma section.
+   Pas de :has() : un moteur qui rejette ce selecteur affichait l'ancienne et la
+   nouvelle presentation a la fois. Sans JavaScript la classe n'existe pas,
+   aucune de ces conditions ne se verifie, et la section garde exactement ce
+   qu'elle avait : rien ne disparait, aucun trou. */
 
 /* --------------------------------------------------- l'ancienne presentation */
 
-#domaines:has(#slot-domains .dm-root) {
+#domaines.dm-on {
   display: flex;
   flex-direction: column;
 }
 
-#domaines:has(#slot-domains .dm-root) .bars,
-#domaines:has(#slot-domains .dm-root) .domain-group,
-#domaines:has(#slot-domains .dm-root) .xray-only {
+#domaines.dm-on .bars,
+#domaines.dm-on .domain-group,
+#domaines.dm-on .xray-only {
   display: none;
 }
 
 /* Le compteur de couche machine ("Somme publiee") et ses sources suivent le
    donut dans l'ordre de lecture, au lieu de le preceder. */
-#domaines:has(#slot-domains .dm-root) > .xray-note {
+#domaines.dm-on > .xray-note {
   order: 2;
 }
 
-#domaines:has(#slot-domains .dm-root) > .xray-sources {
+#domaines.dm-on > .xray-sources {
   order: 3;
 }
 
@@ -217,6 +219,32 @@ html #slot-domains [hidden] {
 #slot-domains .dm-reset:hover {
   color: var(--ink);
   border-color: var(--accent);
+}
+
+/* La ligne d'egalite, sous le donut et la legende : la part est egale par
+   choix d'affichage, pas par equivalence de poids. Elle occupe les deux
+   colonnes de la figure. */
+#slot-domains .dm-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-block-start: .65rem;
+  border-top: 1px dashed var(--rule);
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* L'annonce de la vue : dite, pas montree. */
+#slot-domains .dm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* -------------------------------------------------------- panneau de detail */

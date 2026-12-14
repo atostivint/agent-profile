@@ -120,6 +120,15 @@
     if (annoncer && annonceLangue) {
       annonceLangue.textContent = langue === 'en' ? 'English' : 'Français';
     }
+
+    /* Contrat des modules (pro/MODULES.md) : la page annonce le changement de
+       langue sur document. Sans cet evenement, un module qui ecrit en
+       JavaScript un libelle, un nom accessible ou une annonce garde la langue
+       du chargement alors que la page a bascule. Il est dispatche ici, apres
+       que la page a fini son propre travail. */
+    document.dispatchEvent(new CustomEvent('profile-langchange', {
+      detail: { lang: langue }
+    }));
   }
 
   /* L'état initial vient du script en tête de page, qui a déjà lu le stockage

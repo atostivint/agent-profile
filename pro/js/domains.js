@@ -40,16 +40,24 @@
      langues. Le contenu, lui, vient du document. */
   var MOTS = {
     fr: {
-      figure: 'Quatre domaines, à parts égales',
+      figure: "Quatre domaines, à parts égales : un choix d'affichage",
       groupe: 'Choisir un domaine',
       retour: 'Vue complète',
-      vide: 'Choisissez une compétence pour lire son détail.'
+      vide: 'Choisissez une compétence pour lire son détail.',
+      egalite: "Parts égales par choix d'affichage, pas par équivalence de poids : les compteurs disent le nombre d'étiquettes publiées.",
+      vuePluriel: 'compétences affichées sur',
+      vueSingulier: 'compétence affichée sur',
+      vueToutes: 'compétences affichées.'
     },
     en: {
-      figure: 'Four domains, in equal parts',
+      figure: 'Four domains, in equal parts: a display choice',
       groupe: 'Choose a domain',
       retour: 'Full view',
-      vide: 'Pick a skill to read its detail.'
+      vide: 'Pick a skill to read its detail.',
+      egalite: 'Equal parts by display choice, not by equivalence of weight: the counters give the number of published labels.',
+      vuePluriel: 'skills shown out of',
+      vueSingulier: 'skill shown out of',
+      vueToutes: 'skills shown.'
     }
   };
 
@@ -127,7 +135,11 @@
   var CX = 120;
   var CY = 120;
   var RAYON = 84;
-  var DEPART = -100.4;  /* rotation de depart, a 10,4 degres de l'axe vertical */
+  /* Rotation de depart. Les extremites des traces tombent a -91, -1, 89 et 179
+     degres, donc a 1 degre des axes 0 et 90 : ce sont les bouts arrondis, qui
+     debordent de 7,5 degres, qui ecartent la limite peinte a 8,5 degres de
+     l'axe. Aucune limite visible ne tombe sur 0, 90, 180 ou 270. */
+  var DEPART = -100.4;
   /* Le trait fait 22 unites d'epaisseur (pro/css/domains.css). Un bout arrondi
      deborde donc de 11 unites a chaque extremite, soit 11 / 84 radian, 7,5
      degres. Deux bouts plus 3,8 degres d'air font un trou de 18,8 degres :
@@ -225,13 +237,33 @@
   retour.hidden = true;
   retour.addEventListener('click', function () {
     etat.sel = null;
-    appliquer();
+    appliquer(true);
     if (cles.length) { cles[0].focus(); }
   });
   legende.appendChild(retour);
 
   figure.appendChild(cadre);
   figure.appendChild(legende);
+
+  /* La ligne qui dit ce que le dessin ne dit pas : l'egalite des parts est un
+     choix d'affichage, pas une equivalence de poids. Sans elle, le nom
+     accessible de la figure ("Quatre domaines, a parts egales") laisse croire
+     que 7 etiquettes pesent autant que 53, alors que les compteurs sont juste a
+     cote. C'est une precision sur l'affichage, dans les deux langues. */
+  var note = h('p', 'dm-note');
+  [['fr', MOTS.fr.egalite], ['en', MOTS.en.egalite]].forEach(function (paire) {
+    var span = h('span', 'l-' + paire[0]);
+    span.setAttribute('lang', paire[0]);
+    span.textContent = paire[1];
+    note.appendChild(span);
+  });
+  figure.appendChild(note);
+
+  /* L'annonce de la vue, pour les lecteurs d'ecran : quatre boutons filtrent la
+     liste et rien ne le disait. Le texte est ecrit a chaque changement, jamais
+     au chargement. */
+  var annonceVue = h('p', 'dm-sr');
+  annonceVue.setAttribute('role', 'status');
 
   /* --------------------------------------------------- panneau d'explication */
 
@@ -403,10 +435,26 @@
 
   function choisir(i) {
     etat.sel = etat.sel === i ? null : i;
-    appliquer();
+    appliquer(true);
   }
 
-  function appliquer() {
+  /* Le nombre de competences reellement affichees, compte dans le DOM et non
+     declare : c'est le nombre de puces cliquables qui ont une boite. */
+  function annoncerVue() {
+    var toutes = conteneur.querySelectorAll('.dm-chip').length;
+    var vues = Array.prototype.filter.call(
+      conteneur.querySelectorAll('.dm-chip'),
+      function (c) { return c.getClientRects().length > 0; }
+    ).length;
+    if (etat.sel === null) {
+      annonceVue.textContent = toutes + ' ' + mot('vueToutes');
+    } else {
+      annonceVue.textContent = vues + ' ' + mot(vues > 1 ? 'vuePluriel' : 'vueSingulier') +
+        ' ' + toutes + '.';
+    }
+  }
+
+  function appliquer(dire) {
     cles.forEach(function (b, i) {
       b.setAttribute('aria-pressed', etat.sel === i ? 'true' : 'false');
     });
@@ -430,6 +478,8 @@
       dernier = null;
     }
 
+    if (dire) { annoncerVue(); }
+
     noyau.textContent = '';
     if (etat.sel !== null) {
       var d = domaines[etat.sel];
@@ -448,8 +498,13 @@
   }
 
   /* La langue change : les paires de spans basculent seules, les attributs et
-     le panneau se remettent a jour ici. */
+     le panneau se remettent a jour ici. La garde evite le double travail quand
+     l'evenement et l'observateur signalent la meme bascule. */
+  var derniereLangue = langue();
+
   function relire() {
+    if (langue() === derniereLangue) { return; }
+    derniereLangue = langue();
     titreSvg.textContent = mot('figure');
     legende.setAttribute('aria-label', mot('groupe'));
     retour.textContent = mot('retour');
@@ -460,13 +515,23 @@
     }
   }
 
+  /* L'evenement est le contrat, et pro.js le dispatch depuis la carte #28.
+     L'attribut lang du document reste une seconde source, pas chere : c'est
+     exactement le defaut que cette carte a corrige, une page qui change de
+     langue sans le dire a ses modules. */
   document.addEventListener('profile-langchange', relire);
+  if (window.MutationObserver) {
+    new window.MutationObserver(relire).observe(racine, {
+      attributes: true,
+      attributeFilter: ['lang']
+    });
+  }
 
   racineModule.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Escape') { return; }
     if (etat.sel === null) { return; }
     etat.sel = null;
-    appliquer();
+    appliquer(true);
   });
 
   /* ------------------------------------------------------------- montage */
@@ -486,9 +551,18 @@
   racineModule.appendChild(figure);
   racineModule.appendChild(panneau);
   racineModule.appendChild(conteneur);
+  racineModule.appendChild(annonceVue);
   slot.appendChild(racineModule);
 
   appliquer();
+
+  /* L'ancienne presentation est masquee par la feuille sous cette classe
+     d'etat, posee sur ma propre section. Elle remplace six selecteurs :has() :
+     un moteur qui ne connait pas :has() affichait l'ancienne et la nouvelle
+     presentation a la fois, 4 839 px au lieu de 2 684. La classe arrive apres
+     la peinture du donut, dans le meme tour, donc jamais sur une section a
+     moitie peinte ; sans JavaScript elle n'existe pas et rien n'est masque. */
+  section.classList.add('dm-on');
 
   /* Les quatre barres de progression quittent le document. La carte demande
      qu'il n'en subsiste aucune dans 02 Domaines, et pas seulement qu'elles

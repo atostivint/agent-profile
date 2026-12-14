@@ -6,6 +6,12 @@
     "langueParDefaut": "fr",
     "langues": ["fr", "en"],
     "sentinelle": "TODO-humain",
+    "compteurs": {
+      "preuves": 4,
+      "experiences": 5,
+      "formations": 2,
+      "liensContact": 5
+    },
     "sources": [
       {
         "bloc": "index.md",
@@ -60,8 +66,8 @@
       "todoHumain": ["data/content-model.json[todoHumain]"]
     },
     "schema": {
-      "fr": "Deux natures de chaîne. Contenu du profil : tout texte lisible par un humain est un objet {fr, en}, y compris les listes de phrases (paire de tableaux). Citations techniques, non traduites : identifiants, URL, dates ISO, booléens, nombres, codes de langue, chemins de source (*.source[], meta.correspondanceBlocs), et libellés d'étiquette repris du produit (tags[].cle). Marqueur de trou : copieDepuis liste, sur l'objet qui les porte, les champs dont la valeur française est une copie de l'anglais faute de source française ; chacun a sa ligne dans todoHumain. Un champ que les sources ne portent pas du tout reçoit la sentinelle TODO-humain. null signifie que la source ne publie rien pour ce champ, et n'est pas un engagement. Les chiffres gardent leur période. Aucun tarif, salaire, TJM, téléphone ni date de disponibilité : sur demande.",
-      "en": "Two kinds of string. Profile content: every human-readable text is a {fr, en} object, sentence lists included (a pair of arrays). Technical citations, never translated: ids, URLs, ISO dates, booleans, numbers, language codes, source paths (*.source[], meta.correspondanceBlocs), and tag labels taken from the product (tags[].cle). Hole marker: copieDepuis lists, on the object that carries them, the fields whose French value is a copy of the English one for lack of a French source; each has its row in todoHumain. A field the sources do not carry at all gets the TODO-humain sentinel. null means the source publishes nothing for that field, and is not a commitment. Figures keep their timeframe. No rate, salary, day rate, phone number or availability date: on request."
+      "fr": "Deux natures de chaîne. Contenu du profil : tout texte lisible par un humain est un objet {fr, en}, y compris les listes de phrases (paire de tableaux). Citations techniques, non traduites : identifiants, URL, dates ISO, booléens, nombres, codes de langue, chemins de source (*.source[], meta.correspondanceBlocs), et libellés d'étiquette repris du produit (tags[].cle). Marqueur de trou : copieDepuis liste, sur l'objet qui les porte, les champs dont la valeur française est une copie de l'anglais faute de source française ; chacun a sa ligne dans todoHumain. Un champ que les sources ne portent pas du tout reçoit la sentinelle TODO-humain. null signifie que la source ne publie rien pour ce champ, et n'est pas un engagement. Les chiffres gardent leur période. Aucun tarif, salaire, TJM, téléphone ni date de disponibilité : sur demande. Les quatre chiffres de meta.compteurs sont de la seconde nature : preuves, experiences, formations et liensContact comptent chacun les entrees que le modele porte, et le gate compare chaque figure a son bloc a chaque passage. Une figure qui ne correspond plus a son bloc est un modele faux, pas un gate a ajuster.",
+      "en": "Two kinds of string. Profile content: every human-readable text is a {fr, en} object, sentence lists included (a pair of arrays). Technical citations, never translated: ids, URLs, ISO dates, booleans, numbers, language codes, source paths (*.source[], meta.correspondanceBlocs), and tag labels taken from the product (tags[].cle). Hole marker: copieDepuis lists, on the object that carries them, the fields whose French value is a copy of the English one for lack of a French source; each has its row in todoHumain. A field the sources do not carry at all gets the TODO-humain sentinel. null means the source publishes nothing for that field, and is not a commitment. Figures keep their timeframe. No rate, salary, day rate, phone number or availability date: on request. The four figures of meta.compteurs belong to the second kind: preuves, experiences, formations and liensContact each count the entries the model carries, and the gate compares every figure with its block on every run. A figure that no longer matches its block is a false model, not a gate to adjust."
     },
     "notes": [
       {

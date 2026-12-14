@@ -595,9 +595,63 @@ window.__TESTS.push(
       const widths = [];
       const opens = [];
       const trashStates = [];
+      /* AT-TESTS-FLAKE-45: a width written on the frame is not a layout. The
+         samples below used to be taken 120, 180, 220 and 250 ms after the
+         write, which is how long a page that has followed takes, not a state:
+         on a machine that applies the frame resize late, the read landed on the
+         width before and this entry reported the Recycle Bin of 390 at 360, or a
+         window of 1368 px at 390. The waits below are the state instead of a
+         duration, and they stop at the mechanism: the viewport of the page under
+         test, the breakpoint it has crossed and the resize event the page itself
+         received. The measured outcome (scrollWidth, the width of .win, the
+         bubble in view) is still read once, after the wait, and still decides:
+         waiting on it would make the assertion unfalsifiable. The frame draws a
+         border, so the viewport it leaves for the page is two pixels narrower
+         than the width written on it: that viewport is what the wait asks for,
+         so the samples keep the geometry they had and the breakpoint they cross
+         is the one the page really sees. */
+      const frameBorders = () => Math.max(0, frame.offsetWidth - frame.clientWidth);
+      const pageViewport = width => w().innerWidth === width - frameBorders() &&
+        w().matchMedia('(max-width: 600px)').matches === (width <= 600);
+      /* The resize listeners of the page run in the same dispatch as this one,
+         and js/window-resize.js registered first, so a count here says they have
+         run. Only events dispatched after this call are counted, which is what
+         tells the event of this write from one still in flight. */
+      const armResize = () => {
+        let seen = 0;
+        const onResize = () => { seen += 1; };
+        w().addEventListener('resize', onResize);
+        return { seen: () => seen, stop: () => w().removeEventListener('resize', onResize) };
+      };
+      const ready = [];
+      const widthTo = async width => {
+        const before = w().innerWidth;
+        const view = width - frameBorders();
+        const arm = armResize();
+        try {
+          frame.style.width = width + 'px';
+          const ok = await waitFor(() => pageViewport(width) &&
+            (before === view || arm.seen() > 0), 3000);
+          ready.push(width + '@' + w().innerWidth + ':' + ok);
+          return ok;
+        } finally { arm.stop(); }
+      };
+      /* Back to the width of the stylesheet: it is not a number this test names,
+         so the wait is the resize event plus a viewport that matches the room
+         the frame gives its document. */
+      const naturalWidth = async () => {
+        const was = frame.style.width;
+        const arm = armResize();
+        try {
+          frame.style.width = '';
+          const ok = (was === '' || await waitFor(() => arm.seen() > 0, 3000)) &&
+                     await waitFor(() => w().innerWidth === frame.clientWidth, 3000);
+          ready.push('natural:' + ok);
+          return ok;
+        } finally { arm.stop(); }
+      };
       for (const width of [360, 390, 756, 1370]) {
-        frame.style.width = width + 'px';
-        await sleep(180);
+        await widthTo(width);
         const root = d().documentElement;
         const rect = q('#minos-assistant').getBoundingClientRect();
         const bubbleInside = rect.left >= -1 && rect.right <= root.clientWidth + 1;
@@ -613,8 +667,7 @@ window.__TESTS.push(
       /* AT-RESIZE-1: a size dragged on the desktop is dropped under 601px, so
          the mobile layout keeps its full width window, hidden resize handles
          and no horizontal overflow. */
-      frame.style.width = '1000px';
-      await sleep(220);
+      await widthTo(1000);
       const rzEl = q('.win');
       const rzBefore = rzEl.getBoundingClientRect();
       const rzSend = (el, type, x, y) => el.dispatchEvent(new (w().PointerEvent)(type, {
@@ -624,13 +677,37 @@ window.__TESTS.push(
       rzSend(rzEl.querySelector('.rz-se'), 'pointerdown', rzBefore.right - 4, rzBefore.bottom - 4);
       rzSend(d().body, 'pointermove', rzBefore.right - 240, rzBefore.bottom - 240);
       rzSend(d().body, 'pointerup', rzBefore.right - 240, rzBefore.bottom - 240);
-      await sleep(120);
+      /* The three pointer events are handled synchronously, so what is waited
+         for is the state the gesture leaves: a size pinned on the window.
+         Whether the drag really shrank it stays the assertion below. */
+      const pinned = await waitFor(() => rzEl.classList.contains('is-sized') &&
+                                        !!rzEl.style.width, 800);
       const rzSized = rzEl.classList.contains('is-sized') &&
                       rzEl.getBoundingClientRect().width < rzBefore.width - 20;
-      frame.style.width = '390px';
-      await sleep(250);
+      await widthTo(390);
+      /* AT-MOBILE-FILL-45: under 600 px css/mobile.css gives .win
+         `margin: 8px 0 24px; max-width: none` inside `main { padding: 0 8px }`,
+         so the window fills the column of main exactly: 372 px at this 390 px
+         frame, 342 px at 360. That, not a bare number, is what "full width
+         window" means, so the column is measured. The 350 floor of AT-MOBILE-*
+         stays where it was and is not moved: it catches a window left at its
+         320 px minimum, it leaves 22 px of margin at 390 px here, and the 7 px
+         the review of #32 measured is that same window on a browser whose
+         scrollbar takes 15 px of the viewport (372 - 15 = 357). The margin is
+         printed in the detail, so a slide under it is seen instead of silent. */
+      const columnFill = () => {
+        const host = q('main');
+        if (!host) return { ok: false, room: 0, win: 0, floor: 0 };
+        const cs = w().getComputedStyle(host);
+        const room = host.clientWidth - (parseFloat(cs.paddingLeft) || 0) -
+                     (parseFloat(cs.paddingRight) || 0);
+        const winW = q('.win').getBoundingClientRect().width;
+        return { ok: winW >= room - 1, room: Math.round(room), win: Math.round(winW),
+                 floor: Math.round(winW) - 350 };
+      };
+      const rzFill = columnFill();
       const rzMobile = rzSized && !rzEl.classList.contains('is-sized') && !rzEl.style.width &&
-                       q('.win').getBoundingClientRect().width >= 350 &&
+                       q('.win').getBoundingClientRect().width >= 350 && rzFill.ok &&
                        d().documentElement.scrollWidth === d().documentElement.clientWidth &&
                        qa('.win .rz').every(h => hidden(h));
       /* Mobile mode (<= 600 px): full-width window, 1-row XP toolbar, and no
@@ -638,10 +715,10 @@ window.__TESTS.push(
          its hamburger and its backdrop, so nothing is pinned over the top of
          the one column layout any more and the window keeps the full width.
          The shell is a single track here, not two. */
-      frame.style.width = '390px';
-      await sleep(180);
+      await widthTo(390);
       const root = d().documentElement;
-      const winFull = q('.win').getBoundingClientRect().width >= 350;
+      const winFill = columnFill();
+      const winFull = q('.win').getBoundingClientRect().width >= 350 && winFill.ok;
       const xpToolbarSingleRow = q('.xp-toolbar').getBoundingClientRect().height <= 76;
       const shellMobile = w().getComputedStyle(q('.shell')).gridTemplateColumns;
       const railGoneMobile = !q('#site-rail') && !q('.rail') && !q('#rail-toggle') &&
@@ -831,8 +908,7 @@ window.__TESTS.push(
          reload. It ends off and with no preference left, because the harness
          has to pass twice in a row. */
       await setTheme('xp');
-      frame.style.width = '1370px';
-      await sleep(220);
+      await widthTo(1370);
       try { w().localStorage.removeItem('profile-reading'); } catch (e) {}
       await reloadFrame();
       const read = () => d().documentElement.getAttribute('data-reading');
@@ -920,8 +996,7 @@ window.__TESTS.push(
                           q('#xp-reading-toggle').getAttribute('aria-checked') === 'true';
       /* 390 px: the one column sheet keeps its window and never overflows, and
          the bar and its button stay inside the viewport. */
-      frame.style.width = '390px';
-      await sleep(240);
+      await widthTo(390);
       const exitMobile = q('#readmode-exit') ? q('#readmode-exit').getBoundingClientRect() : null;
       /* The probe keeps the halves of the next assertion readable in the
          report: the state, the document, the sheet, the bar, the button. */
@@ -969,8 +1044,7 @@ window.__TESTS.push(
                             taskbarBack() && !w().localStorage.getItem('profile-reading');
       d().body.dispatchEvent(new (w().MouseEvent)('click', { bubbles: true, cancelable: true }));
       await waitFor(() => hidden(q('#xp-menu')), 600);
-      frame.style.width = '';
-      await sleep(180);
+      await naturalWidth();
       const readingOk = readingOff && readLabelEn === 'Readability mode' &&
                         readLabelFr === 'Affichage épuré' && readingOn && readingNoOverflow &&
                         readingKept && readingMobile && readingRestored &&
@@ -983,8 +1057,7 @@ window.__TESTS.push(
          the width rule the four tabs inherit: at 390px the tab strip may
          scroll inside itself, the document may not, and every panel opens on
          that width without widening the page. */
-      frame.style.width = '390px';
-      await sleep(220);
+      await widthTo(390);
       const tabsAt390 = [];
       /* The ids exist twice, so the strip of the layer on screen is the one
          driven here: a bare id would drive the hidden English layer. */
@@ -1002,10 +1075,12 @@ window.__TESTS.push(
                        '/' + (!!strip && strip.getBoundingClientRect().width <= root390.clientWidth + 1));
       }
       const tabsOk = tabsAt390.every(x => x.endsWith(':true/true/true'));
-      frame.style.width = '';
-      await sleep(180);
+      await naturalWidth();
       click('#tab-accueil' + sfx390);
-      await sleep(120);
+      await waitFor(() => {
+        const v = q('#view-accueil' + sfx390);
+        return !!v && !v.hasAttribute('hidden') && visible(v);
+      }, 800);
       return { ok: baguetteOff && assistantOpen && opens.every(x => x.endsWith(':true')) &&
                    results.every(x => x.endsWith('true')) && bubbles.every(x => x.endsWith('true')) &&
                    trashStates.every(x => x.endsWith(':true')) &&
@@ -1028,6 +1103,10 @@ window.__TESTS.push(
                        ', mobile=' + [winFull, xpToolbarSingleRow, railGoneMobile, shellMobile,
                          mobileScrolls].join('/') +
                        ', resizeMobile=' + rzMobile +
+                       ', resizeDrag=' + pinned + '/' + rzSized + ', mobileFill=' +
+                         [winFill.win, winFill.room, 'marge+' + winFill.floor, winFill.ok].join('/') +
+                       ', rzFill=' + [rzFill.win, rzFill.room, 'marge+' + rzFill.floor,
+                         rzFill.ok].join('/') + ', ready=' + ready.join(', ') +
                        ', coarse=' + coarse +
                        ', touch=' + [pressClass, pressNoSelect, shortTapNoMenu, movedNoMenu,
                          longPressOpen, ariaOpen, pressClassCleared, contextSuppressed, menuInView,

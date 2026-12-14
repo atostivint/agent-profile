@@ -623,17 +623,49 @@ window.__TESTS.push(
         w().addEventListener('resize', onResize);
         return { seen: () => seen, stop: () => w().removeEventListener('resize', onResize) };
       };
+      /* AT-FILET-53: the 3000 ms budget below used to be a print. `ok` was
+         pushed into `ready`, `ready` only reached the detail, and no assertion
+         read it, so a frame that never followed a width made this entry last 41
+         seconds and then fail on something else: the samples of the loop were
+         read at the width before, and the Recycle Bin, the resize and the
+         column said so in place of the net. Measured with a Proxy over the
+         style of the frame that delivers the width write 3400 ms after the
+         call, past the budget: 35.8 s, FAIL, and the detail carried
+         ready=360@998:false, 390@358:false, 756@388:false, with nothing naming
+         the net. The budget is the assertion now: the first width that is not
+         reached throws, and the message names the width asked for, the width
+         the page really has, the time the budget took and the widths already
+         reached, so the entry fails in about three seconds and says why. A
+         frame that follows late stays green, because the waits are the state
+         and not a duration (AT-TESTS-FLAKE-45): the 260 ms Proxy of the review
+         of #45 leaves this entry green, 11782 ms before this change and 11833
+         ms after, so it tells a late frame from a frame that never follows and
+         is not the trigger of the hole. */
+      const netMs = 3000;
       const ready = [];
+      const reached = [];
+      const net = (quoi, vu, ok, ms) => {
+        ready.push(quoi + '@' + vu + ':' + ok + '/' + ms + 'ms');
+        reached.push({ quoi: quoi, vu: vu, ok: ok });
+        if (!ok) {
+          const deja = reached.filter(x => x.ok).map(x => x.quoi + '@' + x.vu);
+          throw new Error('le filet de ' + netMs + ' ms a expire : ' + quoi +
+            ' non atteinte apres ' + ms + ' ms (la page a ' + vu + ' px de large, ' +
+            'le cadre ' + frame.clientWidth + ', deja atteintes : ' +
+            (deja.length ? deja.join(', ') : 'aucune') + ')');
+        }
+        return ok;
+      };
       const widthTo = async width => {
         const before = w().innerWidth;
         const view = width - frameBorders();
         const arm = armResize();
+        const depart = Date.now();
         try {
           frame.style.width = width + 'px';
           const ok = await waitFor(() => pageViewport(width) &&
-            (before === view || arm.seen() > 0), 3000);
-          ready.push(width + '@' + w().innerWidth + ':' + ok);
-          return ok;
+            (before === view || arm.seen() > 0), netMs);
+          return net('largeur ' + width, w().innerWidth, ok, Date.now() - depart);
         } finally { arm.stop(); }
       };
       /* Back to the width of the stylesheet: it is not a number this test names,
@@ -642,12 +674,12 @@ window.__TESTS.push(
       const naturalWidth = async () => {
         const was = frame.style.width;
         const arm = armResize();
+        const depart = Date.now();
         try {
           frame.style.width = '';
-          const ok = (was === '' || await waitFor(() => arm.seen() > 0, 3000)) &&
-                     await waitFor(() => w().innerWidth === frame.clientWidth, 3000);
-          ready.push('natural:' + ok);
-          return ok;
+          const ok = (was === '' || await waitFor(() => arm.seen() > 0, netMs)) &&
+                     await waitFor(() => w().innerWidth === frame.clientWidth, netMs);
+          return net('largeur naturelle', w().innerWidth, ok, Date.now() - depart);
         } finally { arm.stop(); }
       };
       for (const width of [360, 390, 756, 1370]) {
@@ -694,16 +726,28 @@ window.__TESTS.push(
          320 px minimum, it leaves 22 px of margin at 390 px here, and the 7 px
          the review of #32 measured is that same window on a browser whose
          scrollbar takes 15 px of the viewport (372 - 15 = 357). The margin is
-         printed in the detail, so a slide under it is seen instead of silent. */
+         printed in the detail, so a slide under it is seen instead of silent.
+         AT-COLONNE-53: the sub criterion used to be one sided, `winW >= room
+         - 1`, so it only saw a window too narrow. A window wider than the
+         column passed it: the review of #45 read mobileFill=468/372/true on a
+         pinned window, that is 96 px of overflow told as a fill, and the
+         overflow was caught elsewhere or not at all. Both deviations are
+         refused now, with the gap printed next to the two widths, so the
+         detail of a refusal reads ecart+96 instead of true. The tolerance is
+         one pixel, in both directions: `clientWidth` of main is an integer
+         rounded down while `.win` is read from getBoundingClientRect, which
+         keeps the fractional layout width, so a fill that is right can differ
+         by a fraction of a pixel, and nothing else in the layout is expected
+         to move a full pixel. */
       const columnFill = () => {
         const host = q('main');
-        if (!host) return { ok: false, room: 0, win: 0, floor: 0 };
+        if (!host) return { ok: false, room: 0, win: 0, floor: 0, ecart: 0 };
         const cs = w().getComputedStyle(host);
         const room = host.clientWidth - (parseFloat(cs.paddingLeft) || 0) -
                      (parseFloat(cs.paddingRight) || 0);
         const winW = q('.win').getBoundingClientRect().width;
-        return { ok: winW >= room - 1, room: Math.round(room), win: Math.round(winW),
-                 floor: Math.round(winW) - 350 };
+        return { ok: Math.abs(winW - room) <= 1, room: Math.round(room), win: Math.round(winW),
+                 floor: Math.round(winW) - 350, ecart: Math.round(winW - room) };
       };
       const rzFill = columnFill();
       const rzMobile = rzSized && !rzEl.classList.contains('is-sized') && !rzEl.style.width &&
@@ -1104,9 +1148,10 @@ window.__TESTS.push(
                          mobileScrolls].join('/') +
                        ', resizeMobile=' + rzMobile +
                        ', resizeDrag=' + pinned + '/' + rzSized + ', mobileFill=' +
-                         [winFill.win, winFill.room, 'marge+' + winFill.floor, winFill.ok].join('/') +
+                         [winFill.win, winFill.room, 'marge+' + winFill.floor,
+                          'ecart' + winFill.ecart, winFill.ok].join('/') +
                        ', rzFill=' + [rzFill.win, rzFill.room, 'marge+' + rzFill.floor,
-                         rzFill.ok].join('/') + ', ready=' + ready.join(', ') +
+                         'ecart' + rzFill.ecart, rzFill.ok].join('/') + ', ready=' + ready.join(', ') +
                        ', coarse=' + coarse +
                        ', touch=' + [pressClass, pressNoSelect, shortTapNoMenu, movedNoMenu,
                          longPressOpen, ariaOpen, pressClassCleared, contextSuppressed, menuInView,

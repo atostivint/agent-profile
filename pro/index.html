@@ -13,6 +13,7 @@
 <meta name="author" content="Alexandre Tostivint" />
 <meta name="theme-color" content="#fbf9f6" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)" />
+<link rel="preload" href="fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 <link rel="stylesheet" href="pro.css" />
 <style>
 /* Garde-fou de langue : il ne depend pas de pro.css. Si la feuille externe
@@ -74,30 +75,35 @@ html[lang="en"] .fr-only { display: none; }
   <p class="hero-lead hero-posture en-only" lang="en">Senior Cloud Architect, hands-on and client-facing, based in Rennes, France.</p>
 
   <ul class="hero-links">
-    <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
-    <li><a href="https://github.com/atostivint">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li>
+    <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,88H152V32Z" class="i-veil"/><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>CV (PDF)</a></li>
+    <li><a href="https://github.com/atostivint"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,104v8a48,48,0,0,1-48,48H136a32,32,0,0,1,32,32v40H104V192a32,32,0,0,1,32-32H112a48,48,0,0,1-48-48v-8a49.28,49.28,0,0,1,8.51-27.3A51.92,51.92,0,0,1,76,32a52,52,0,0,1,43.83,24h32.34A52,52,0,0,1,196,32a51.92,51.92,0,0,1,3.49,44.7A49.28,49.28,0,0,1,208,104Z" class="i-veil"/><path d="M208.3,75.68A59.74,59.74,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58,58,0,0,0,208.3,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.76,41.76,0,0,1,200,104Z"/></svg>GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/alexandretostivint/"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,40V216a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8H216A8,8,0,0,1,224,40Z" class="i-veil"/><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>LinkedIn</a></li>
   </ul>
 
   <p class="status">
     <span class="status-dot" aria-hidden="true"></span>
-    <span><span class="l-fr" lang="fr">sur demande</span><span class="l-en" lang="en">on request</span></span>
+    <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" class="i-veil"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg><span class="l-fr" lang="fr">sur demande</span><span class="l-en" lang="en">on request</span></span>
     <span class="status-sep" aria-hidden="true">/</span>
-    <span><span class="l-fr" lang="fr">Rennes / Paris / Télétravail UE</span><span class="l-en" lang="en">Rennes / Paris / Remote EU</span></span>
+    <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z" class="i-veil"/><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg><span class="l-fr" lang="fr">Rennes / Paris / Télétravail UE</span><span class="l-en" lang="en">Rennes / Paris / Remote EU</span></span>
     <span class="status-sep" aria-hidden="true">/</span>
-    <span><span class="l-fr" lang="fr">français et anglais</span><span class="l-en" lang="en">French and English</span></span>
+    <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,184H144l40-80ZM96,127.56h0A95.78,95.78,0,0,0,128,56H64A95.78,95.78,0,0,0,96,127.56Z" class="i-veil"/><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.7,87.7,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></svg><span class="l-fr" lang="fr">français et anglais</span><span class="l-en" lang="en">French and English</span></span>
   </p>
   <!-- a completer: hero.langues[0].niveau (fr copie depuis en ; non rendu dans
        les deux langues : doublon de la ligne d'etat ci-dessus) -->
 
   <div class="switches">
-  <div class="switch" role="group" aria-labelledby="mode-libelle">
-    <span class="switch-label" id="mode-libelle">Mode</span>
-    <button type="button" class="switch-btn" data-ray-set="humain" aria-pressed="true"><span class="l-fr" lang="fr">Humain</span><span class="l-en" lang="en">Human</span></button>
-    <button type="button" class="switch-btn" data-ray-set="xray" aria-pressed="false"
-            aria-keyshortcuts="X" title="Mode avancé, exécution en tant qu'administrateur. Bascule aussi avec la touche X" data-tooltip-fr="Mode avancé, exécution en tant qu'administrateur. Bascule aussi avec la touche X" data-tooltip-en="Advanced mode, running as administrator. Also toggles with the X key"><span class="l-fr" lang="fr">Administrateur</span><span class="l-en" lang="en">Administrator</span></button>
-  </div>
-  <div class="switch switch-lang" role="group" aria-label="Langue de la page" data-label-fr="Langue de la page" data-label-en="Page language">
+  <button type="button" class="mode-trigger" id="mode-trigger"
+          aria-haspopup="dialog" aria-controls="uac" aria-expanded="false"
+          aria-keyshortcuts="X"
+          title="Mode avancé, exécution en tant qu'administrateur. Ouvre la fenêtre de bascule ; la touche X bascule directement"
+          data-tooltip-fr="Mode avancé, exécution en tant qu'administrateur. Ouvre la fenêtre de bascule ; la touche X bascule directement"
+          data-tooltip-en="Advanced mode, running as administrator. Opens the switch dialog; the X key toggles directly">
+    <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
+    <span class="mode-role" id="mode-libelle"><span class="l-fr" lang="fr">Mode</span><span class="l-en" lang="en">Mode</span></span>
+    <span class="mode-val" data-mode="humain"><span class="l-fr" lang="fr">Humain</span><span class="l-en" lang="en">Human</span></span>
+    <span class="mode-val" data-mode="xray"><span class="l-fr" lang="fr">Administrateur</span><span class="l-en" lang="en">Administrator</span></span>
+  </button>
+  <div class="switch-lang" role="group" aria-label="Langue de la page" data-label-fr="Langue de la page" data-label-en="Page language">
     <button type="button" class="switch-btn" data-lang-set="fr" aria-pressed="true" lang="fr" title="Français">FR</button>
     <button type="button" class="switch-btn" data-lang-set="en" aria-pressed="false" lang="en" title="English">EN</button>
   </div>
@@ -387,9 +393,17 @@ html[lang="en"] .fr-only { display: none; }
   <p class="label"><span aria-hidden="true">05</span> <span class="l-fr" lang="fr">Projets open source</span><span class="l-en" lang="en">Open-source projects</span></p>
   <h2 id="t-projets"><span class="l-fr" lang="fr">L'explorateur</span><span class="l-en" lang="en">The explorer</span></h2>
   <p class="lede"><span class="l-fr" lang="fr">18 dépôts, relevés le 2026-12-07.</span><span class="l-en" lang="en">18 repositories, surveyed on 2026-12-07.</span></p>
-  <div class="explorer">
+  <div class="win">
+    <div class="win-bar" aria-hidden="true">
+      <span class="win-title"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,88V200.89a7.11,7.11,0,0,1-7.11,7.11H40a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H93.33a8,8,0,0,1,4.8,1.6L128,80h88A8,8,0,0,1,224,88Z" class="i-veil"/><path d="M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z"/></svg>C:\alexandre\projets\</span>
+      <span class="win-btns"><span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn">x</span></span>
+    </div>
+    <div class="win-addr" aria-hidden="true">
+      <span class="win-addr-field"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,88V200.89a7.11,7.11,0,0,1-7.11,7.11H40a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H93.33a8,8,0,0,1,4.8,1.6L128,80h88A8,8,0,0,1,224,88Z" class="i-veil"/><path d="M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z"/></svg>C:\alexandre\projets\</span>
+    </div>
+    <div class="explorer">
     <div class="explorer-list">
-      <p class="explorer-head" aria-hidden="true"><span class="l-fr" lang="fr">Dossiers </span><span class="l-en" lang="en">Folders </span><span><span class="l-fr" lang="fr">et fichiers</span><span class="l-en" lang="en">and files</span></span></p>
+      <p class="explorer-head"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232,80v88.89a7.11,7.11,0,0,1-7.11,7.11H200V112a8,8,0,0,0-8-8H120L90.13,81.6a8,8,0,0,0-4.8-1.6H64V56a8,8,0,0,1,8-8h45.33a8,8,0,0,1,4.8,1.6L152,72h72A8,8,0,0,1,232,80Z" class="i-veil"/><path d="M224,64H154.67L126.93,43.2a16.12,16.12,0,0,0-9.6-3.2H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H192.89A15.13,15.13,0,0,0,208,200.89V184h16.89A15.13,15.13,0,0,0,240,168.89V80A16,16,0,0,0,224,64ZM192,200H40V88H85.33l29.87,22.4A8,8,0,0,0,120,112h72Zm32-32H208V112a16,16,0,0,0-16-16H122.67L94.93,75.2a16.12,16.12,0,0,0-9.6-3.2H72V56h45.33L147.2,78.4A8,8,0,0,0,152,80h72Z"/></svg><span class="l-fr" lang="fr">Catégories</span><span class="l-en" lang="en">Categories</span></p>
       <ul class="tree" role="tree" aria-label="Projets open source par catégorie" data-label-fr="Projets open source par catégorie" data-label-en="Open-source projects by category">
       <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
           tabindex="-1" aria-labelledby="dossier-hermes" data-label-fr="Hermes Agent 8" data-label-en="Hermes Agent 8">
@@ -501,7 +515,7 @@ html[lang="en"] .fr-only { display: none; }
       </ul>
     </div>
     <div class="explorer-preview">
-      <p class="explorer-head" aria-hidden="true"><span class="l-fr" lang="fr">Aperçu</span><span class="l-en" lang="en">Preview</span></p>
+      <p class="explorer-head"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Zm0,112a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" class="i-veil"/><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg><span class="l-fr" lang="fr">Aperçu</span><span class="l-en" lang="en">Preview</span></p>
       <p class="sr-only" role="status" id="apercu-annonce"></p>
       <p class="sr-only" id="apercu-modele"><span class="l-fr" lang="fr">projet {n} sur {total}</span><span class="l-en" lang="en">project {n} of {total}</span></p>
       <article class="projet is-visible" data-projet="hermes-adaptive-effort">
@@ -515,7 +529,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-05</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes" data-label-fr="Schéma technique : 2 modules reliés, catégorie hermes" data-label-en="Technical diagram: 2 linked modules, hermes category"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/hermes-adaptive-effort</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">Hermes Agent</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-adaptive-effort"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></a></li></ul>
       </article>
       <article class="projet" data-projet="hermes-vitals-light">
@@ -529,7 +560,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes" data-label-fr="Schéma technique : 2 modules reliés, catégorie hermes" data-label-en="Technical diagram: 2 linked modules, hermes category"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/hermes-vitals-light</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">Hermes Agent</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-vitals-light"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-vitals-light"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></a></li></ul>
       </article>
       <article class="projet" data-projet="hermes-whoami">
@@ -543,7 +591,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes" data-label-fr="Schéma technique : 2 modules reliés, catégorie hermes" data-label-en="Technical diagram: 2 linked modules, hermes category"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/hermes-whoami</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">Hermes Agent</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-whoami"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/whoami"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></a></li></ul>
       </article>
       <article class="projet" data-projet="hermes-compute-priority">
@@ -557,7 +622,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes" data-label-fr="Schéma technique : 2 modules reliés, catégorie hermes" data-label-en="Technical diagram: 2 linked modules, hermes category"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/hermes-compute-priority</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">Hermes Agent</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-compute-priority"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></a></li></ul>
       </article>
       <article class="projet" data-projet="hermes-hindsight-plus">
@@ -571,7 +653,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Expérimental, pas prêt pour une version finale (non archivé)</span><span class="l-en" lang="en">Experimental, not release-ready (not archived)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes" data-label-fr="Schéma technique : 2 modules reliés, catégorie hermes" data-label-en="Technical diagram: 2 linked modules, hermes category"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/hermes-hindsight-plus</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">Hermes Agent</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-hindsight-plus"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="hermes-model-presets">
@@ -585,7 +684,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-05</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes" data-label-fr="Schéma technique : 2 modules reliés, catégorie hermes" data-label-en="Technical diagram: 2 linked modules, hermes category"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/hermes-model-presets</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">Hermes Agent</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-model-presets"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="hermes-plugin-lanes">
@@ -599,7 +715,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-07</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes" data-label-fr="Schéma technique : 2 modules reliés, catégorie hermes" data-label-en="Technical diagram: 2 linked modules, hermes category"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/hermes-plugin-lanes</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">Hermes Agent</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-plugin-lanes"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="offpeak">
@@ -613,7 +746,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-29</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie hermes" data-label-fr="Schéma technique : 2 modules reliés, catégorie hermes" data-label-en="Technical diagram: 2 linked modules, hermes category"><circle cx="120" cy="62" r="16" /><line x1="120" y1="62" x2="74.3" y2="35.0" class="lien" /><circle cx="74.3" cy="35.0" r="5" /><line x1="120" y1="62" x2="74.3" y2="89.0" class="lien" /><circle cx="74.3" cy="89.0" r="5" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/offpeak</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">Hermes Agent</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/offpeak"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="ha-carel-pcoweb">
@@ -627,7 +777,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-05</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie homeassistant" data-label-fr="Schéma technique : 2 modules reliés, catégorie homeassistant" data-label-en="Technical diagram: 2 linked modules, homeassistant category"><path d="M96 78 v-24 l24 -16 l24 16 v24 z" /><circle cx="120" cy="52" r="7" /><line x1="120" y1="78" x2="46" y2="104" class="lien" /><circle cx="46" cy="104" r="4.5" /><line x1="120" y1="78" x2="194" y2="104" class="lien" /><circle cx="194" cy="104" r="4.5" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/ha-carel-pcoweb</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">Home Assistant</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/ha-carel-pcoweb"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="bc250-gateway">
@@ -641,7 +808,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-05</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 4 modules reliés, catégorie standalone" data-label-fr="Schéma technique : 4 modules reliés, catégorie standalone" data-label-en="Technical diagram: 4 linked modules, standalone category"><line x1="40" y1="20" x2="40" y2="102" /><line x1="40" y1="24.0" x2="70" y2="24.0" class="lien" /><circle cx="40" cy="24.0" r="4" /><rect x="70" y="16.0" width="132" height="16" rx="3" /><line x1="40" y1="48.7" x2="70" y2="48.7" class="lien" /><circle cx="40" cy="48.7" r="4" /><rect x="70" y="40.7" width="132" height="16" rx="3" /><line x1="40" y1="73.3" x2="70" y2="73.3" class="lien" /><circle cx="40" cy="73.3" r="4" /><rect x="70" y="65.3" width="132" height="16" rx="3" /><line x1="40" y1="98.0" x2="70" y2="98.0" class="lien" /><circle cx="40" cy="98.0" r="4" /><rect x="70" y="90.0" width="132" height="16" rx="3" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/bc250-gateway</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Autonome</span><span class="l-en" lang="en">Standalone</span></span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/bc250-gateway"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="memedl">
@@ -655,7 +839,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie standalone" data-label-fr="Schéma technique : 2 modules reliés, catégorie standalone" data-label-en="Technical diagram: 2 linked modules, standalone category"><line x1="40" y1="20" x2="40" y2="102" /><line x1="40" y1="24.0" x2="70" y2="24.0" class="lien" /><circle cx="40" cy="24.0" r="4" /><rect x="70" y="16.0" width="132" height="16" rx="3" /><line x1="40" y1="98.0" x2="70" y2="98.0" class="lien" /><circle cx="40" cy="98.0" r="4" /><rect x="70" y="90.0" width="132" height="16" rx="3" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/memedl</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Autonome</span><span class="l-en" lang="en">Standalone</span></span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/memedl"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="tronic-printer-app">
@@ -668,7 +869,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 3 modules reliés, catégorie standalone" data-label-fr="Schéma technique : 3 modules reliés, catégorie standalone" data-label-en="Technical diagram: 3 linked modules, standalone category"><line x1="40" y1="20" x2="40" y2="102" /><line x1="40" y1="24.0" x2="70" y2="24.0" class="lien" /><circle cx="40" cy="24.0" r="4" /><rect x="70" y="16.0" width="132" height="16" rx="3" /><line x1="40" y1="61.0" x2="70" y2="61.0" class="lien" /><circle cx="40" cy="61.0" r="4" /><rect x="70" y="53.0" width="132" height="16" rx="3" /><line x1="40" y1="98.0" x2="70" y2="98.0" class="lien" /><circle cx="40" cy="98.0" r="4" /><rect x="70" y="90.0" width="132" height="16" rx="3" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/tronic-printer-app</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Autonome</span><span class="l-en" lang="en">Standalone</span></span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/tronic-printer-app"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="bc250-ansible">
@@ -682,7 +900,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-07</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 3 modules reliés, catégorie standalone" data-label-fr="Schéma technique : 3 modules reliés, catégorie standalone" data-label-en="Technical diagram: 3 linked modules, standalone category"><line x1="40" y1="20" x2="40" y2="102" /><line x1="40" y1="24.0" x2="70" y2="24.0" class="lien" /><circle cx="40" cy="24.0" r="4" /><rect x="70" y="16.0" width="132" height="16" rx="3" /><line x1="40" y1="61.0" x2="70" y2="61.0" class="lien" /><circle cx="40" cy="61.0" r="4" /><rect x="70" y="53.0" width="132" height="16" rx="3" /><line x1="40" y1="98.0" x2="70" y2="98.0" class="lien" /><circle cx="40" cy="98.0" r="4" /><rect x="70" y="90.0" width="132" height="16" rx="3" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/bc250-ansible</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Autonome</span><span class="l-en" lang="en">Standalone</span></span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/bc250-ansible"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="opencode-new-session">
@@ -696,7 +931,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-04</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie opencode" data-label-fr="Schéma technique : 2 modules reliés, catégorie opencode" data-label-en="Technical diagram: 2 linked modules, opencode category"><rect x="74" y="34" width="40" height="48" rx="6" /><rect x="126" y="34" width="40" height="48" rx="6" /><line x1="114" y1="46" x2="126" y2="46" class="lien" /><line x1="114" y1="60" x2="126" y2="60" class="lien" /><line x1="44" y1="90" x2="44" y2="100" class="lien" /><circle cx="44" cy="104" r="4" /><line x1="196" y1="90" x2="196" y2="100" class="lien" /><circle cx="196" cy="104" r="4" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/opencode-new-session</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">OpenCode</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/opencode-new-session"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="opencode-model-presets">
@@ -710,7 +962,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-05</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie opencode" data-label-fr="Schéma technique : 2 modules reliés, catégorie opencode" data-label-en="Technical diagram: 2 linked modules, opencode category"><rect x="74" y="34" width="40" height="48" rx="6" /><rect x="126" y="34" width="40" height="48" rx="6" /><line x1="114" y1="46" x2="126" y2="46" class="lien" /><line x1="114" y1="60" x2="126" y2="60" class="lien" /><line x1="44" y1="90" x2="44" y2="100" class="lien" /><circle cx="44" cy="104" r="4" /><line x1="196" y1="90" x2="196" y2="100" class="lien" /><circle cx="196" cy="104" r="4" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/opencode-model-presets</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">OpenCode</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/opencode-model-presets"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="opencode-a2a">
@@ -724,7 +993,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-07</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie opencode" data-label-fr="Schéma technique : 2 modules reliés, catégorie opencode" data-label-en="Technical diagram: 2 linked modules, opencode category"><rect x="74" y="34" width="40" height="48" rx="6" /><rect x="126" y="34" width="40" height="48" rx="6" /><line x1="114" y1="46" x2="126" y2="46" class="lien" /><line x1="114" y1="60" x2="126" y2="60" class="lien" /><line x1="44" y1="90" x2="44" y2="100" class="lien" /><circle cx="44" cy="104" r="4" /><line x1="196" y1="90" x2="196" y2="100" class="lien" /><circle cx="196" cy="104" r="4" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/opencode-a2a</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">OpenCode</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/opencode-a2a"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="busybar-apps-dev">
@@ -738,7 +1024,24 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-06</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie busybar" data-label-fr="Schéma technique : 2 modules reliés, catégorie busybar" data-label-en="Technical diagram: 2 linked modules, busybar category"><rect x="36" y="48" width="168" height="28" rx="4" /><rect x="44" y="56" width="8" height="8" rx="1" /><rect x="58" y="56" width="8" height="8" rx="1" /><rect x="72" y="56" width="8" height="8" rx="1" /><rect x="86" y="56" width="8" height="8" rx="1" /><rect x="100" y="56" width="8" height="8" rx="1" /><rect x="114" y="56" width="8" height="8" rx="1" /><line x1="120" y1="20" x2="120" y2="40" class="lien" /><circle cx="120" cy="16" r="4" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/busybar-apps-dev</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">BUSY Bar</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/busybar-apps-dev"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
       <article class="projet" data-projet="busybar-halloween-clock">
@@ -752,10 +1055,32 @@ html[lang="en"] .fr-only { display: none; }
           <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-10-31</dd>
         </dl>
-        <div class="projet-schema"><svg class="schema" viewBox="0 0 240 124" role="img" aria-label="Schéma technique : 2 modules reliés, catégorie busybar" data-label-fr="Schéma technique : 2 modules reliés, catégorie busybar" data-label-en="Technical diagram: 2 linked modules, busybar category"><rect x="36" y="48" width="168" height="28" rx="4" /><rect x="44" y="56" width="8" height="8" rx="1" /><rect x="58" y="56" width="8" height="8" rx="1" /><rect x="72" y="56" width="8" height="8" rx="1" /><rect x="86" y="56" width="8" height="8" rx="1" /><rect x="100" y="56" width="8" height="8" rx="1" /><rect x="114" y="56" width="8" height="8" rx="1" /><line x1="120" y1="20" x2="120" y2="40" class="lien" /><circle cx="120" cy="16" r="4" /></svg></div>
+        <div class="projet-flux">
+          <div class="flux">
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Entrée</span><span class="l-en" lang="en">Input</span></span>
+              <span class="flux-val">atostivint/busybar-halloween-clock</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Composant</span><span class="l-en" lang="en">Component</span></span>
+              <span class="flux-val">BUSY Bar</span>
+            </div>
+            <svg class="flux-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 10.5 8 5.5 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="flux-node">
+              <span class="flux-role"><span class="l-fr" lang="fr">Sortie</span><span class="l-en" lang="en">Output</span></span>
+              <span class="flux-val"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></span>
+            </div>
+          </div>
+        </div>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/busybar-halloween-clock"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
     </div>
+  </div>
+  <div class="win-status">
+    <span><span class="l-fr" lang="fr">18 projets</span><span class="l-en" lang="en">18 projects</span></span>
+    <span><span class="l-fr" lang="fr">5 catégories</span><span class="l-en" lang="en">5 categories</span></span>
+  </div>
   </div>
   <p class="xray-note"><span class="l-fr" lang="fr">Source : data/projects.json</span><span class="l-en" lang="en">Source: data/projects.json</span></p>
 </section>
@@ -994,6 +1319,36 @@ html[lang="en"] .fr-only { display: none; }
   machine, et les deux bascules. Les phrases d'annonce du lecteur d'écran vivent
   ici aussi, dans les rôles status, et pro.js les lit dans le DOM : le libellé
   d'un bouton et son annonce n'ont qu'une seule source. -->
+
+<div class="boot-veil" aria-hidden="true"></div>
+
+<!-- Une fausse fenetre systeme, mais une vraie modale : role dialog, focus
+     deplace dedans, piege de focus, Echap et le bouton de fermeture rendent le
+     focus au declencheur. Aucun champ de saisie, aucune demande d'identifiants:
+     c'est un bouton de bascule deguise, pas un formulaire. Sans JavaScript la
+     boite n'existe pas et la vue par defaut reste complete. -->
+<div class="uac-overlay" id="uac-overlay" hidden>
+  <div class="uac" id="uac" role="dialog" aria-modal="true"
+       aria-labelledby="uac-titre" aria-describedby="uac-desc" tabindex="-1">
+    <div class="uac-titlebar">
+      <svg class="i uac-shield" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
+      <p class="uac-titre" id="uac-titre"><span class="l-fr" lang="fr">Contrôle de compte d'utilisateur</span><span class="l-en" lang="en">User Account Control</span></p>
+    </div>
+    <div class="uac-body">
+      <p class="uac-editeur"><span class="l-fr" lang="fr">Éditeur vérifié :</span><span class="l-en" lang="en">Verified publisher:</span> <strong>Alexandre Tostivint</strong></p>
+      <p class="uac-desc" id="uac-desc"><span class="l-fr" lang="fr">Cette fenêtre bascule la vue de la page, pas vos droits. Elle change l'habillage du profil et montre la couche machine.</span><span class="l-en" lang="en">This window switches the view of the page, not your rights. It changes the skin of the profile and reveals the machine layer.</span></p>
+      <p class="uac-note"><span class="l-fr" lang="fr">Aucun identifiant n'est demandé, rien n'est envoyé, rien n'est installé. Non ferme la fenêtre sans rien changer.</span><span class="l-en" lang="en">No credentials are asked for, nothing is sent, nothing is installed. No closes the window without changing anything.</span></p>
+      <div class="uac-actions">
+        <button type="button" class="uac-btn uac-yes" data-uac="oui"><span class="l-fr" lang="fr">Oui</span><span class="l-en" lang="en">Yes</span></button>
+        <button type="button" class="uac-btn" data-uac="non"><span class="l-fr" lang="fr">Non</span><span class="l-en" lang="en">No</span></button>
+        <button type="button" class="uac-close" data-uac="non"
+                aria-label="Fermer" data-label-fr="Fermer la fenetre" data-label-en="Close the window"
+                title="Fermer">x</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

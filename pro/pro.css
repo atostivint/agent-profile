@@ -1,85 +1,161 @@
 /* Skin Pro "Convergence" de alexandre.tostivint.bzh.
-   Éditorial clair par défaut, sombre si le système le demande, et un mode
-   mode avancé qui révèle la couche machine. Aucune ressource tierce : polices
-   système, aucun fichier distant, aucune animation qui retarde la lecture.
-   Contrastes ciblés : 4.5:1 pour le texte, 3:1 pour le grand texte et les
-   composants (WCAG 2.1 AA). */
+   Editorial clair par defaut, sombre si le systeme le demande, et un mode
+   Administrateur qui revele la couche machine. Polices auto-hebergees dans
+   pro/fonts/, aucun fichier distant, aucune animation qui retarde la lecture.
+   Contrastes cibles : 4.5:1 pour le texte, 3:1 pour le grand texte, les icones
+   et les composants (WCAG 2.1 AA), mesures sur les couleurs composees, alpha et
+   opacite des ancetres compris. */
+
+/* ----------------------------------------------------------------- polices */
+
+/* Space Grotesk en une seule fonte variable de 300 a 700 : trois fichiers de
+   graisse auraient triple le poids pour le meme dessin. OpenMono en deux
+   graisses, le plafond de la carte. Sous-ensembles latin de 191 caracteres,
+   sans la ponctuation typographique, et les deux licences OFL jointes. */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/SpaceGrotesk-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("fonts/OpenMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("fonts/OpenMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ------------------------------------------------------------------ jetons */
 
 :root {
   color-scheme: light dark;
 
-  --bg: #fbf9f6;
-  --panel: #fffefb;
-  --rule: #e0dad0;
-  --rule-soft: #efebe3;
-  --ink: #191817;
-  --ink-2: #48443e;
-  --ink-3: #675f55;
-  --accent: #9a3412;
-  --on-accent: #fffaf6;
-  --sel: #f3ece1;
-  --bar-track: #ece6da;
-  --bar-fill: #9a3412;
-  --hatch: rgba(154, 52, 18, .16);
-  --focus: #9a3412;
-  --shadow: 0 1px 0 rgba(25, 24, 23, .04);
+  /* Un bleu signature, celui d'un instrument de mesure : teinte 194, ni le
+     bleu Tailwind ni un indigo. L'orange cuivre du squelette a disparu. */
+  --bg: #f4f7fa;
+  --panel: #ffffff;
+  --rule: #d3dce5;
+  --rule-soft: #e4ebf2;
+  --ink: #0e141a;
+  --ink-2: #38434e;
+  --ink-3: #4c5661;
+  --accent: #0a5b78;
+  --on-accent: #ffffff;
+  --sel: #e4eef6;
+  --bar-track: #dde6ee;
+  --bar-fill: #0a5b78;
+  --hatch: rgba(10, 91, 120, .14);
+  --focus: #0a5b78;
+  --shadow: 0 1px 0 rgba(14, 20, 26, .05);
 
-  --face: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  /* Profondeur du fond. Mode Humain : une lueur froide unique, tres basse,
+     derriere le haut de page. Le mode Administrateur la remplace par une
+     grille et deux halos. */
+  --depth-1: rgba(10, 91, 120, .06);
+  --depth-2: rgba(10, 91, 120, .04);
+  --winbar: rgba(10, 91, 120, .05);
+  --icon-veil: .2;
+  --boot-sweep: rgba(10, 91, 120, .22);
+  --veil-1: rgba(10, 91, 120, .05);
+  --veil-2: rgba(10, 91, 120, .09);
+  --inset: rgba(10, 91, 120, .25);
+  --machine-bg: rgba(255, 255, 255, .55);
+  --glow: rgba(10, 91, 120, .28);
+
+  --face: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --col: 740px;
   --pad: clamp(1rem, 4vw, 2rem);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14130f;
-    --panel: #191813;
-    --rule: #332f28;
-    --rule-soft: #262420;
-    --ink: #f2eee6;
-    --ink-2: #ccc5b8;
-    --ink-3: #a09889;
-    --accent: #f0a06a;
-    --on-accent: #1b1208;
-    --sel: #241f18;
-    --bar-track: #2a2620;
-    --bar-fill: #f0a06a;
-    --hatch: rgba(240, 160, 106, .22);
-    --focus: #f0a06a;
+    --bg: #0c1116;
+    --panel: #111a21;
+    --rule: #26333d;
+    --rule-soft: #1b2730;
+    --ink: #eaf0f6;
+    --ink-2: #bcc9d5;
+    --ink-3: #a2b3c0;
+    --accent: #5ec8e8;
+    --on-accent: #04141b;
+    --sel: #16222c;
+    --bar-track: #1b2731;
+    --bar-fill: #5ec8e8;
+    --hatch: rgba(94, 200, 232, .16);
+    --focus: #7dd6f2;
     --shadow: none;
+
+    --depth-1: rgba(94, 200, 232, .09);
+    --depth-2: rgba(94, 200, 232, .05);
+    --winbar: rgba(94, 200, 232, .07);
+    --icon-veil: .26;
+    --boot-sweep: rgba(94, 200, 232, .3);
+    --veil-1: rgba(94, 200, 232, .06);
+    --veil-2: rgba(94, 200, 232, .12);
+    --inset: rgba(94, 200, 232, .28);
+    --machine-bg: rgba(0, 0, 0, .35);
+    --glow: rgba(94, 200, 232, .3);
   }
 }
 
-/* Mode avancé : sombre, grille technique bleu électrique, couche machine
-   visible. Même structure, même ordre de lecture. */
+/* Mode Administrateur : sombre, grille technique, deux halos, couche machine
+   visible. Meme structure, meme ordre de lecture. */
 [data-ray="xray"] {
   color-scheme: dark;
 
-  --bg: #05080f;
-  --panel: #080f1b;
-  --rule: #17324f;
-  --rule-soft: #0d2137;
-  --ink: #e8f3ff;
-  --ink-2: #b1c9e0;
-  --ink-3: #8ba8c4;
-  --accent: #63c6ff;
-  --on-accent: #04101c;
-  --sel: #0b2038;
-  --bar-track: #0b1a2b;
-  --bar-fill: #63c6ff;
-  --hatch: rgba(99, 198, 255, .28);
-  --focus: #8fd8ff;
+  --bg: #04080d;
+  --panel: #071019;
+  --rule: #16334b;
+  --rule-soft: #0c2033;
+  --ink: #e9f4ff;
+  --ink-2: #c4d7e9;
+  --ink-3: #aec4d8;
+  --accent: #6fcdf7;
+  --on-accent: #03101a;
+  --sel: #0a1f33;
+  --bar-track: #0a1c2e;
+  --bar-fill: #6fcdf7;
+  --hatch: rgba(111, 205, 247, .18);
+  --focus: #9ce0ff;
   --shadow: none;
+
+  --depth-1: rgba(111, 205, 247, .14);
+  --depth-2: rgba(111, 205, 247, .08);
+  --winbar: rgba(111, 205, 247, .1);
+  --icon-veil: .3;
+  --boot-sweep: rgba(111, 205, 247, .34);
+
+  /* Lavis et ombres du mode Administrateur, dans la meme teinte que l'accent. */
+  --veil-1: rgba(111, 205, 247, .05);
+  --veil-2: rgba(111, 205, 247, .1);
+  --inset: rgba(111, 205, 247, .25);
+  --machine-bg: rgba(3, 7, 12, .55);
+  --glow: rgba(111, 205, 247, .32);
 }
 
+/* La grille du mode Administrateur : un fond de machine, pas un decor. */
 [data-ray="xray"] body {
   background-image:
-    linear-gradient(to right, rgba(99, 198, 255, .10) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 198, 255, .10) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: -1px -1px;
+    linear-gradient(to right, rgba(111, 205, 247, .06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(111, 205, 247, .06) 1px, transparent 1px),
+    radial-gradient(900px 460px at 50% -6%, var(--depth-1), transparent 70%),
+    radial-gradient(760px 400px at 92% 6%, var(--depth-2), transparent 72%);
+  background-size: 32px 32px, 32px 32px, auto, auto;
+  background-position: -1px -1px, -1px -1px, 0 0, 0 0;
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
 }
 
 /* --------------------------------------------------------------- structure */
@@ -98,12 +174,26 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
+  background-image:
+    radial-gradient(1000px 520px at 50% -8%, var(--depth-1), transparent 70%),
+    radial-gradient(760px 420px at 96% 10%, var(--depth-2), transparent 72%);
+  background-repeat: no-repeat, no-repeat;
   color: var(--ink);
   font-family: var(--face);
   font-size: clamp(1rem, .96rem + .2vw, 1.0625rem);
   line-height: 1.66;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
+  /* OpenMono active ses ligatures par defaut : un "=>" devient un glyphe
+     unique, ce qui est un piege dans un libelle de navigation. Coupees
+     partout, rendues au seul code, ou elles servent. */
+  font-variant-ligatures: none;
+}
+
+code,
+pre,
+.machine-json {
+  font-variant-ligatures: common-ligatures;
 }
 
 header.hero,
@@ -382,60 +472,13 @@ html[lang="en"] .fr-only {
   color: var(--ink-3);
 }
 
-/* ------------------------------------------------------------ le switch */
+/* ------------------------------------------------- le declencheur du mode */
 
-.switch {
-  display: inline-flex;
-  align-items: center;
-  gap: .15rem;
-  margin-block: 1.5rem 0;
-  padding: .2rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--panel);
-}
+/* Le switch a deux pilules a disparu. A sa place, un bouton qui ouvre la boite
+   de dialogue facon Windows, et qui affiche le mode courant. Sans JavaScript,
+   le bouton n'existe pas : le style le masque, il n'y a donc pas de commande
+   morte. */
 
-.switch-label {
-  padding-inline: .7rem .35rem;
-  font-family: var(--mono);
-  font-size: .7rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.switch-btn {
-  appearance: none;
-  border: 0;
-  border-radius: 999px;
-  min-height: 36px;
-  padding: .35rem .9rem;
-  background: transparent;
-  color: var(--ink-2);
-  font: inherit;
-  font-size: .84rem;
-  cursor: pointer;
-  transition: background-color .18s ease, color .18s ease;
-}
-
-.switch-btn:hover {
-  color: var(--ink);
-  background: var(--sel);
-}
-
-.switch-btn[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-}
-
-.switch-btn[aria-pressed="true"]:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-/* Les deux bascules, mode et langue, sur une seule ligne qui se replie avant
-   de déborder aux 360 px. */
 .switches {
   display: flex;
   flex-wrap: wrap;
@@ -444,15 +487,314 @@ html[lang="en"] .fr-only {
   margin-block-start: 1.5rem;
 }
 
-.switches .switch {
-  margin-block-start: 0;
+.mode-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .3rem .85rem .3rem .7rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background-color .18s ease;
 }
 
-.switch-lang .switch-btn {
-  min-width: 44px;
-  padding-inline: .7rem;
+.mode-trigger:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.mode-trigger .i {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--accent);
+}
+
+.mode-role {
   font-family: var(--mono);
+  font-size: .67rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Une seule source pour le nom du mode : les deux noms sont dans le HTML, la
+   feuille de style montre celui du mode courant. pro.js lit le meme noeud pour
+   l'annonce, donc le libelle et l'annonce ne peuvent pas diverger. */
+.mode-val {
+  display: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+html[data-ray="humain"] .mode-val[data-mode="humain"] {
+  display: inline;
+}
+
+html[data-ray="xray"] .mode-val[data-mode="xray"] {
+  display: inline;
+}
+
+html:not(.js) .mode-trigger {
+  display: none;
+}
+
+.switch-lang {
+  display: inline-flex;
+  gap: .25rem;
+}
+
+.switch-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: .7rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: .82rem;
   letter-spacing: .06em;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.switch-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.switch-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+/* ------------------------------------------- boite de dialogue du mode UAC */
+
+/* Une fausse fenetre systeme est un objet a double tranchant. Ici : une vraie
+   modale, un seul bouton de bascule, aucun champ de saisie, aucune demande
+   d'identifiants. La difference avec un exercice de harponnage tient a cela. */
+
+.uac-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(5, 9, 13, .6);
+}
+
+.uac-overlay[hidden] {
+  display: none;
+}
+
+.uac {
+  width: min(30rem, 100%);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(4, 8, 12, .38);
+}
+
+.uac:focus {
+  outline: none;
+}
+
+.uac:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.uac-titlebar {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .8rem .9rem .7rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.uac-titre {
+  margin: 0;
+  font-size: .96rem;
+  font-weight: 620;
+  line-height: 1.3;
+}
+
+.uac-shield {
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  color: var(--accent);
+}
+
+.uac-body {
+  padding: .85rem .95rem 1rem;
+}
+
+.uac-editeur {
+  margin: 0 0 .7rem;
+  font-family: var(--mono);
+  font-size: .74rem;
+  letter-spacing: .02em;
+  color: var(--ink-3);
+}
+
+.uac-editeur strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.uac-desc {
+  margin: 0 0 .7rem;
+  font-size: .92rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.uac-note {
+  margin: 0;
+  padding-left: .7rem;
+  border-left: 2px solid var(--accent);
+  font-size: .84rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.uac-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block-start: 1rem;
+  padding-block-start: .85rem;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.uac-btn {
+  min-height: 44px;
+  min-width: 5.5rem;
+  padding: .35rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease;
+}
+
+.uac-btn:hover {
+  border-color: var(--accent);
+}
+
+.uac-yes {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.uac-yes:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.uac-close {
+  margin-inline-start: auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: .95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.uac-close:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+/* Effet de boot : un balayage de scan, rien de plus. Il ne dure qu'une
+   demi-seconde et ne change jamais l'opacite du contenu. */
+.boot-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  background-image: linear-gradient(to bottom,
+    transparent 0 44%,
+    var(--boot-sweep) 50%,
+    transparent 56% 100%);
+  background-size: 100% 260%;
+  background-repeat: no-repeat;
+  background-position: 0 -130%;
+}
+
+html.is-booting .boot-veil {
+  animation: boot-sweep .52s ease-out 1;
+}
+
+@keyframes boot-sweep {
+  0% {
+    opacity: 0;
+    background-position: 0 -130%;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    background-position: 0 130%;
+  }
+}
+
+/* ---------------------------------------------------------------- icones */
+
+/* Phosphor Duotone, SVG inline locaux. La couche de fond de l'icone est un
+   lavis a faible opacite : c'est la couche pleine qui porte le contraste, et
+   elle est mesuree. Toutes ces icones doublent un libelle visible, donc elles
+   sont muettes pour un lecteur d'ecran. */
+.i {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.14em;
+  fill: currentColor;
+}
+
+.i-veil {
+  opacity: var(--icon-veil);
+}
+
+/* Les icones qui doublent un lien ou une information de la ligne d'etat. */
+.hero-links a .i,
+.status .i {
+  margin-inline-end: .3rem;
+  color: var(--accent);
+}
+
+/* La boite ouverte prend la molette de la page : rien ne defile derriere. */
+html.is-locked {
+  overflow: hidden;
 }
 
 /* --------------------------------------------------------------- reperes */
@@ -737,14 +1079,98 @@ html[lang="en"] .fr-only {
 
 /* ----------------------------------------------------- explorateur projets */
 
+/* Une fausse fenetre Windows, assumee comme un habillage : barre de titre a
+   trois boutons decoratifs, barre d'adresse, volet des categories, volet de
+   l'apercu, barre d'etat. Les boutons de la barre de titre sont muets et hors
+   tabulation cote HTML : ils n'annoncent pas des fonctions qui n'existent pas. */
+
+.win {
+  margin-block: 1.2rem 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: var(--shadow), 0 10px 30px rgba(6, 12, 18, .07);
+  overflow: hidden;
+}
+
+.win-bar {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .3rem .45rem .3rem .7rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--winbar);
+}
+
+.win-title {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.win-title .i {
+  color: var(--accent);
+}
+
+.win-btns {
+  display: flex;
+  gap: .1rem;
+  margin-inline-start: auto;
+}
+
+.win-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 22px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: .74rem;
+  line-height: 1;
+  color: var(--ink-2);
+}
+
+.win-addr {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem .7rem;
+  border-bottom: 1px solid var(--rule-soft);
+  background: var(--bg);
+}
+
+.win-addr-field {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: .2rem .5rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.win-addr-field .i {
+  color: var(--ink-3);
+}
+
 .explorer {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin-block: 1.2rem 0;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
   background: var(--panel);
-  overflow: hidden;
 }
 
 .explorer-list,
@@ -758,7 +1184,12 @@ html[lang="en"] .fr-only {
   background: var(--bg);
 }
 
+/* Le seul libelle de ce volet : ce sont des categories, pas des dossiers et
+   des fichiers. Court, juste, et sans le complement qui ne voulait rien dire. */
 .explorer-head {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
   margin: 0 0 .6rem;
   padding-bottom: .4rem;
   border-bottom: 1px solid var(--rule-soft);
@@ -769,11 +1200,20 @@ html[lang="en"] .fr-only {
   color: var(--ink-2);
 }
 
-/* B1 : aucune opacite sur du texte. Le libelle secondaire garde son role par
-   la couleur seule : ink-2 pour l'en-tete, ink-3 pour le complement, tous deux
-   au-dessus de 4.5:1. Une opacite rendait ce complement illisible a 3.83:1. */
-.explorer-head span {
-  color: var(--ink-3);
+.explorer-head .i {
+  color: var(--accent);
+}
+
+.win-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .9rem;
+  padding: .35rem .7rem;
+  border-top: 1px solid var(--rule-soft);
+  background: var(--winbar);
+  font-family: var(--mono);
+  font-size: .7rem;
+  color: var(--ink-2);
 }
 
 .tree {
@@ -921,36 +1361,72 @@ html[lang="en"] .fr-only {
   color: var(--ink-2);
 }
 
-.projet-schema {
+/* Le schema filaire a trois cercles et deux pointilles ne disait rien : il
+   suggerait une architecture qui n'existe pas. Remplace par trois cases
+   libellees, dans l'ordre du modele : le depot d'ou vient le code, la categorie
+   qui le range, l'endroit ou il se prend. Les fleches sont decoratives. */
+.projet-flux {
   margin-block: .9rem .1rem;
   padding-block-start: .8rem;
   border-top: 1px dashed var(--rule);
+  container-type: inline-size;
 }
 
-.schema {
+/* Par defaut les trois cases s'empilent, fleches tournees vers le bas: dans un
+   volet etroit, une rangee de trois cases ne tiendrait pas. Des qu'il y a la
+   place, elles passent sur une ligne. */
+.flux {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .3rem;
+}
+
+.flux-arrow {
+  align-self: center;
+  justify-self: center;
+  width: .85rem;
+  height: .85rem;
+  color: var(--ink-3);
+  transform: rotate(90deg);
+}
+
+@container (min-width: 21rem) {
+  .flux {
+    grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .flux-arrow {
+    transform: none;
+  }
+}
+
+.flux-node {
+  min-width: 0;
+  padding: .45rem .55rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.flux-role {
   display: block;
-  width: 100%;
-  max-width: 18rem;
-  height: auto;
-  color: var(--accent);
+  font-family: var(--mono);
+  font-size: .64rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
-.schema * {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  opacity: .9;
+.flux-val {
+  display: block;
+  margin-block-start: .15rem;
+  font-size: .82rem;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
-/* Les liaisons du schema sont pointillees : le dessin reste un croquis
-   technique, jamais une illustration. */
-.schema .lien {
-  stroke-dasharray: 3 3;
-  opacity: .55;
-}
 
 .projet-links {
   display: flex;
@@ -1250,7 +1726,7 @@ html[lang="en"] .fr-only {
   padding: 1rem;
   border: 1px solid var(--rule);
   border-radius: 4px;
-  background: rgba(99, 198, 255, .05);
+  background: var(--veil-1);
   font-family: var(--mono);
   font-size: .76rem;
   line-height: 1.6;
@@ -1272,7 +1748,7 @@ html[lang="en"] .fr-only {
 }
 
 .machine-dl dt {
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .machine-dl dd {
@@ -1283,7 +1759,7 @@ html[lang="en"] .fr-only {
 .machine code {
   font-family: var(--mono);
   color: var(--ink);
-  background: rgba(99, 198, 255, .1);
+  background: var(--veil-2);
   padding: 0 .25rem;
   border-radius: 2px;
 }
@@ -1293,7 +1769,7 @@ html[lang="en"] .fr-only {
   font-size: .7rem;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .machine-sources {
@@ -1313,7 +1789,7 @@ html[lang="en"] .fr-only {
   overflow-wrap: anywhere;
   border: 1px solid var(--rule-soft);
   border-radius: 3px;
-  background: rgba(4, 8, 15, .5);
+  background: var(--machine-bg);
   font-size: .72rem;
   line-height: 1.5;
   color: var(--ink-2);
@@ -1355,14 +1831,14 @@ html[lang="en"] .fr-only {
 
 /* Le mode avancé accentue les repères, jamais la mise en page. */
 [data-ray="xray"] .facts,
-[data-ray="xray"] .explorer,
-[data-ray="xray"] .switch,
+[data-ray="xray"] .win,
+[data-ray="xray"] .mode-trigger,
 [data-ray="xray"] .hero-photo {
   background-color: var(--panel);
 }
 
 [data-ray="xray"] .tag {
-  background: rgba(99, 198, 255, .1);
+  background: var(--veil-2);
   color: var(--ink);
 }
 
@@ -1397,11 +1873,11 @@ html[lang="en"] .fr-only {
 
 [data-ray="xray"] .label span,
 [data-ray="xray"] .fact-num {
-  text-shadow: 0 0 12px rgba(99, 198, 255, .35);
+  text-shadow: 0 0 12px var(--glow);
 }
 
 [data-ray="xray"] .bar {
-  box-shadow: inset 0 0 0 1px rgba(99, 198, 255, .25);
+  box-shadow: inset 0 0 0 1px var(--inset);
 }
 
 /* --------------------------------------------------------------- paliers */
@@ -1426,6 +1902,17 @@ html[lang="en"] .fr-only {
   .hero-id {
     align-items: flex-start;
     gap: .9rem;
+  }
+
+  /* A 360 px la ligne d'etat se replie, et un separateur reste en bout de
+     ligne. Les trois reperes se separent par l'espacement, pas par un signe
+     orphelin. */
+  .status {
+    gap: .3rem .9rem;
+  }
+
+  .status-sep {
+    display: none;
   }
 
   .hero-photo {
@@ -1479,6 +1966,16 @@ html[lang="en"] .fr-only {
     scroll-behavior: auto;
   }
 
+  /* Le balayage de boot et l'assombrissement ne sont pas des informations :
+     ils disparaissent, et la bascule est instantanee. */
+  .boot-veil {
+    display: none;
+  }
+
+  html.is-booting .boot-veil {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {
@@ -1494,9 +1991,11 @@ html[lang="en"] .fr-only {
     background-image: none;
   }
 
-  .switch,
+  .mode-trigger,
   .explorer-list,
-  .skip {
+  .skip,
+  .uac-overlay,
+  .boot-veil {
     display: none;
   }
 

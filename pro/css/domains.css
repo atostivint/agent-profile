@@ -1,21 +1,38 @@
-/* Module domains : donut equilibre et liste a survol. Carte #28, et elle seule.
+/* Module domains : anneau fin a gauche, competences a droite. Carte #55, sur
+   la base posee par la #28 (donut a quatre parts egales, liste a survol).
    Slot : #slot-domains, place en fin de <section id="domaines">, apres les
    sources de la couche machine.
+
    Toute regle vise #slot-domains et ses descendants, ou la section #domaines
    pour masquer l'ancienne presentation quand le module a peint. Aucun autre
    slot, aucune classe globale de pro.css, et jamais .l-fr, .l-en, .fr-only,
    .en-only : la bascule de langue reste au garde-fou inline de la page.
 
-   L'ancienne presentation (les quatre barres, les quatre blocs de competences
-   et la note de methode qui explique la longueur des barres) est masquee par
-   les premieres regles ci-dessous, sous la seule condition que ce module ait
-   peint son donut : la classe d'etat dm-on, posee par mon JS sur ma section.
-   Pas de :has() : un moteur qui rejette ce selecteur affichait l'ancienne et la
-   nouvelle presentation a la fois. Sans JavaScript la classe n'existe pas,
-   aucune de ces conditions ne se verifie, et la section garde exactement ce
-   qu'elle avait : rien ne disparait, aucun trou. */
+   La mise en page tient en une grille de deux colonnes dont les deux pistes
+   sont fluides et bornees : minmax(240px, 300px) pour la colonne de l'anneau,
+   minmax(0, 1fr) pour celle des competences, 1.5rem entre les deux. Elle suit
+   la colonne --col de la page (740 px aujourd'hui, 1080 px quand le ticket
+   #59 arrive) sans une seule valeur ecrite pour une largeur donnee : a 740 px
+   la colonne de gauche prend 300 px et celle des competences le reste, a
+   1080 px la gauche garde ses 300 px et la droite gagne les 340 px de plus.
+
+   Les jetons du module sont ceux du skin, pas une deuxieme palette : --accent
+   pour l'anneau, --focus pour la part choisie, --ink, --ink-2, --ink-3, --rule,
+   --rule-soft, --sel, --veil-1, --panel, --face, --mono. Le clair, le sombre,
+   le mode Administrateur sombre et le mode Administrateur clair sont donc
+   servis par les quatre blocs de pro.css, sans un seul @media ici. Un seul
+   jeton local reste ecrit en dur, --dm-edge : c'est le contour des puces
+   cliquables, et --rule y plafonne a 1,4:1, donc une puce cesserait de se lire
+   comme une puce. */
 
 /* --------------------------------------------------- l'ancienne presentation */
+
+/* Masquee sous la seule condition que ce module ait peint : la classe d'etat
+   dm-on, posee par mon JS sur ma section. Pas de :has() : un moteur qui rejette
+   ce selecteur affichait l'ancienne et la nouvelle presentation a la fois.
+   Sans JavaScript la classe n'existe pas, aucune de ces conditions ne se
+   verifie, et la section garde exactement ce qu'elle avait : rien ne
+   disparait, aucun trou. */
 
 #domaines.dm-on {
   display: flex;
@@ -29,7 +46,7 @@
 }
 
 /* Le compteur de couche machine ("Somme publiee") et ses sources suivent le
-   donut dans l'ordre de lecture, au lieu de le preceder. */
+   module dans l'ordre de lecture, au lieu de le preceder. */
 #domaines.dm-on > .xray-note {
   order: 2;
 }
@@ -40,63 +57,56 @@
 
 /* ------------------------------------------------------------------- jetons */
 
-/* Une seule teinte, celle du site (194), et deux pas par rendu : le bleu du
-   ring et le pas clair de la part choisie. Les quatre parts partagent la meme
-   couleur, parce qu'elles ont la meme surface : la couleur ne doit pas
-   suggerer une hierarchie que la decision a ecartee. */
 #slot-domains .dm-root {
-  --dm-arc: #0a5b78;
-  --dm-hi: #1f8fb0;
-  /* Contour des commandes : 3,53:1 sur le fond de la figure, la ou --rule
-     plafonne a 1,4:1. Un bouton doit se voir comme un bouton, pas seulement
-     par son texte. */
-  --dm-edge: #7d8a96;
+  /* Les quatre parts partagent la meme teinte, parce qu'elles ont la meme
+     surface : la couleur ne doit pas suggerer une hierarchie que la decision a
+     ecartee. La part choisie prend --focus, deja plus lumineux dans les quatre
+     palettes. */
+  --dm-arc: var(--accent);
+  --dm-hi: var(--focus);
+  /* Contour des puces cliquables, mesure sur le fond peint : 3,86:1 sur le
+     fond clair de la page (3,75:1 en Administrateur clair), 4,57:1 sur le fond
+     sombre, la ou --rule plafonne a 1,4:1. Une puce doit se lire comme une
+     puce, pas seulement par son texte, et le seuil non textuel est 3:1. */
+  --dm-edge: #6b7f8f;
   display: grid;
-  gap: 1.15rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
   min-width: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  #slot-domains .dm-root {
-    --dm-arc: #5ec8e8;
-    --dm-hi: #a6e4f8;
-    --dm-edge: #566d80;
-  }
-}
-
-[data-ray="xray"] #slot-domains .dm-root {
-  --dm-arc: #6fcdf7;
-  --dm-hi: #b6e9ff;
-  --dm-edge: #5b7a93;
-}
-
-/* Le prefixe html n'est pas decoratif : #slot-domains [hidden] et
-   #slot-domains .dm-detail-empty ont la meme specificite, et la seconde regle
-   est plus loin dans le fichier. Un element supplementaire devant l'id garde
-   [hidden] gagnant sans recourir a !important. */
+/* Le prefixe html n'est pas decoratif : #slot-domains [hidden] et les regles
+   de boite du module ont la meme specificite, et les secondes sont plus loin
+   dans le fichier. Un element supplementaire devant l'id garde [hidden]
+   gagnant sans recourir a !important. */
 html #slot-domains [hidden] {
   display: none;
 }
 
 /* ------------------------------------------------------------------- figure */
 
+/* La carte de gauche : l'anneau, les quatre domaines, puis la fiche de preuve.
+   Elle est collante en haut de la colonne des competences a partir de 680 px,
+   pour que la fiche reste lisible pendant qu'on descend la liste. */
 #slot-domains .dm-figure {
   margin: 0;
+  align-self: start;
   display: grid;
-  gap: 1.2rem 1.6rem;
-  padding: 1.25rem 1.2rem;
+  gap: .9rem;
+  padding: 1rem;
   border: 1px solid var(--rule);
   border-radius: 10px;
   background: var(--panel);
   box-shadow: var(--shadow);
+  min-width: 0;
 }
 
 #slot-domains .dm-plot {
   position: relative;
-  width: 100%;
-  max-width: 15rem;
-  margin-inline: auto;
+  width: 112px;
+  max-width: 100%;
   aspect-ratio: 1 / 1;
+  margin-inline: auto;
 }
 
 #slot-domains .dm-donut {
@@ -129,7 +139,7 @@ html #slot-domains [hidden] {
 }
 
 /* Le compteur du domaine choisi, au centre du trou. Il tient dans le trou
-   (22 pour cent de retrait de chaque cote) et se tait quand rien n'est
+   (26 pour cent de retrait de chaque cote) et se tait quand rien n'est
    choisi : pas de boite vide, pas de texte invente. */
 #slot-domains .dm-core {
   position: absolute;
@@ -137,11 +147,11 @@ html #slot-domains [hidden] {
   display: grid;
   place-items: center;
   margin: 0;
-  padding-inline: 22%;
+  padding-inline: 26%;
   font-family: var(--mono);
-  font-size: .7rem;
-  line-height: 1.35;
-  letter-spacing: .02em;
+  font-size: .58rem;
+  line-height: 1.3;
+  letter-spacing: .01em;
   text-align: center;
   color: var(--ink-3);
   pointer-events: none;
@@ -153,25 +163,31 @@ html #slot-domains [hidden] {
 
 /* ------------------------------------------------------------------ legende */
 
+/* Les quatre domaines, en filets fins : une ligne par domaine, un filet de
+   --rule au-dessus, aucun cadre, aucun fond. La hauteur de cible reste a
+   44 px pour que le doigt les prenne, mais la boite ne se voit pas : ce qui se
+   voit est le filet et le nom. */
 #slot-domains .dm-legend {
   display: grid;
-  gap: .4rem;
-  align-content: center;
+  align-content: start;
+  min-width: 0;
 }
 
 #slot-domains .dm-key {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: .1rem .8rem;
+  align-items: center;
+  gap: .1rem .6rem;
   min-height: 44px;
-  padding: .45rem .7rem;
-  border: 1px solid var(--dm-edge);
-  border-radius: 6px;
-  background: var(--panel);
+  padding: .35rem .3rem .35rem .45rem;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 2px solid transparent;
+  background: none;
   color: var(--ink-2);
   font: inherit;
-  font-size: .9rem;
+  font-size: .86rem;
+  line-height: 1.35;
   text-align: start;
   cursor: pointer;
   transition: color .18s ease, border-color .18s ease, background-color .18s ease;
@@ -179,63 +195,96 @@ html #slot-domains [hidden] {
 
 #slot-domains .dm-key:hover {
   color: var(--ink);
-  border-color: var(--accent);
+  background: var(--veil-1);
 }
 
 #slot-domains .dm-key[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  border-left-color: var(--accent);
+  background: var(--sel);
+  color: var(--ink);
+}
+
+#slot-domains .dm-key-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 #slot-domains .dm-key-count {
   font-family: var(--mono);
-  font-size: .72rem;
+  font-size: .68rem;
   line-height: 1.5;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-#slot-domains .dm-key[aria-pressed="true"] .dm-key-count {
-  color: var(--on-accent);
-}
-
 #slot-domains .dm-reset {
   justify-self: start;
-  min-height: 38px;
-  margin-block-start: .15rem;
-  padding: .3rem .7rem;
-  border: 1px dashed var(--dm-edge);
-  border-radius: 6px;
+  min-height: 32px;
+  margin-block-start: .45rem;
+  padding: .2rem .1rem;
+  border: 0;
   background: none;
-  color: var(--ink-2);
+  color: var(--ink-3);
   font: inherit;
-  font-size: .8rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: .22em;
   cursor: pointer;
-  transition: color .18s ease, border-color .18s ease;
+  transition: color .18s ease;
 }
 
 #slot-domains .dm-reset:hover {
   color: var(--ink);
-  border-color: var(--accent);
 }
 
-/* La ligne d'egalite, sous le donut et la legende : la part est egale par
-   choix d'affichage, pas par equivalence de poids. Elle occupe les deux
-   colonnes de la figure. */
-#slot-domains .dm-note {
-  grid-column: 1 / -1;
+/* ------------------------------------------------------------------ fiche */
+
+/* La fiche de preuve : le nom de la competence lue et son explication. Elle
+   est pre-remplie des le chargement sur la premiere competence documentee du
+   domaine actif, et elle suit le survol, le focus et le tap ensuite. */
+#slot-domains .dm-detail {
   margin: 0;
-  padding-block-start: .65rem;
-  border-top: 1px dashed var(--rule);
-  font-size: .78rem;
+  min-height: 5.4rem;
+  padding: .7rem .8rem;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--veil-1);
+  color: var(--ink-2);
+  font-size: .86rem;
   line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#slot-domains .dm-nom {
+  display: block;
+  margin-block-end: .25rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.4;
+  letter-spacing: .12em;
+  text-transform: uppercase;
   color: var(--ink-3);
 }
 
-/* L'annonce de la vue : dite, pas montree. */
-#slot-domains .dm-sr {
+#slot-domains .dm-dit {
+  display: block;
+}
+
+#slot-domains .dm-vide {
+  display: block;
+  color: var(--ink-3);
+}
+
+/* Les deux regions vivantes du module, dites et pas montrees : celle qui
+   annonce la vue filtree et celle qui annonce la fiche. Une seule parle par
+   geste : un changement de domaine ecrit la premiere et laisse la seconde
+   muette, un survol ecrit la seconde et ne touche pas la premiere. */
+#slot-domains .dm-sr,
+#slot-domains .dm-detail-live {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -247,65 +296,30 @@ html #slot-domains [hidden] {
   border: 0;
 }
 
-/* -------------------------------------------------------- panneau de detail */
-
-/* Le panneau grandit avec le texte : aucune hauteur maximale, aucun
-   ellipse, aucune coupure. Il reserve trois lignes pour que la liste ne
-   saute pas d'une explication courte a une explication longue. */
-#slot-domains .dm-detail {
-  margin: 0;
-  min-height: 4.6rem;
-  padding: .8rem .95rem;
-  border-left: 2px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  background: var(--veil-1);
-  color: var(--ink-2);
-  font-size: .92rem;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
-}
-
-/* La region vivante du panneau : le nom et l'explication seulement. L'invite
-   est a cote, dans la meme boite mais hors de la region, pour qu'un filtrage ne
-   fasse pas parler deux annonces a la fois. */
-#slot-domains .dm-detail-live {
-  display: block;
-}
-
-#slot-domains .dm-detail-name {
-  display: block;
-  margin-block-end: .3rem;
-  font-family: var(--mono);
-  font-size: .72rem;
-  line-height: 1.4;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-#slot-domains .dm-detail-text {
-  display: block;
-}
-
-#slot-domains .dm-detail-empty {
-  display: block;
-  color: var(--ink-3);
-}
-
 /* -------------------------------------------------------------------- liste */
 
 #slot-domains .dm-groups {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.4rem;
+  align-content: start;
+  min-width: 0;
 }
 
 #slot-domains .dm-group {
-  padding-block-start: 1rem;
-  border-top: 1px solid var(--rule);
+  min-width: 0;
+}
+
+/* Le titre du domaine et sa ligne courte : le nombre d'etiquettes publiees,
+   clone du document. Aucune phrase de methode sous le titre. */
+#slot-domains .dm-group-head {
+  display: grid;
+  gap: .25rem;
+  margin-block-end: 1rem;
+  padding-block-end: .55rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 #slot-domains .dm-group-title {
-  margin-block-end: .9rem;
   font-family: var(--mono);
   font-size: .74rem;
   line-height: 1.5;
@@ -314,9 +328,23 @@ html #slot-domains [hidden] {
   color: var(--ink-3);
 }
 
+#slot-domains .dm-group-meta {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
 #slot-domains .dm-skills {
   display: grid;
-  gap: 1.15rem;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+#slot-domains .dm-skill {
+  min-width: 0;
 }
 
 #slot-domains .dm-skill-name {
@@ -324,10 +352,10 @@ html #slot-domains [hidden] {
 }
 
 #slot-domains .dm-skill-note {
-  margin: .25rem 0 .65rem;
-  max-width: 46ch;
-  font-size: .88rem;
-  line-height: 1.55;
+  margin: .2rem 0 .55rem;
+  max-width: 62ch;
+  font-size: .86rem;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 
@@ -345,22 +373,23 @@ html #slot-domains [hidden] {
   max-width: 100%;
 }
 
-/* Les etiquettes sans explication gardent la pastille d'origine ; celles qui
-   en ont une deviennent un bouton, en creux sur le fond de la page, avec un
-   contour et la hauteur de cible tactile. La difference se voit, et elle est
-   honnete : une pastille claire et contournee, ca se clique. */
+/* Deux sortes de puces, et la difference se voit : les competences qui ont une
+   explication dans la page sont des boutons, cernees d'un filet, precedees d'un
+   point d'accent de 5 px ; les autres restent des etiquettes plates. */
 #slot-domains .dm-label,
 #slot-domains .dm-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
+  max-width: 100%;
+  min-height: 1.9rem;
   padding: .15rem .5rem;
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-radius: 4px;
   font-family: var(--mono);
-  font-size: .74rem;
+  font-size: .72rem;
   line-height: 1.5;
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 #slot-domains .dm-label {
@@ -370,20 +399,30 @@ html #slot-domains [hidden] {
 
 #slot-domains .dm-chip {
   border-color: var(--dm-edge);
-  background: var(--panel);
+  background: none;
   color: var(--ink-2);
   cursor: help;
   transition: background-color .16s ease, color .16s ease, border-color .16s ease;
 }
 
+#slot-domains .dm-chip::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-inline-end: .4rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 #slot-domains .dm-chip:hover {
   border-color: var(--accent);
-  background: var(--sel);
+  background: var(--veil-1);
   color: var(--ink);
 }
 
-/* La competence affichee dans le panneau : contour accent, fond de selection
-   et soulignement, donc pas seulement une couleur. */
+/* La competence affichee dans la fiche : contour accent, fond de selection et
+   soulignement, donc pas seulement une couleur. */
 #slot-domains .dm-chip.is-lu {
   border-color: var(--accent);
   background: var(--sel);
@@ -394,7 +433,7 @@ html #slot-domains [hidden] {
 
 /* En mode Administrateur, les vingt-neuf explications passent sous leur
    competence, comme avant : la couche machine reste lisible d'un coup d'oeil.
-   En mode Humain, elles restent dans le panneau, au survol et au focus. */
+   En mode Humain, elles restent dans la fiche, au survol et au focus. */
 #slot-domains .dm-tip {
   display: none;
 }
@@ -403,7 +442,7 @@ html #slot-domains [hidden] {
   display: block;
   margin-block-start: .3rem;
   padding-block-start: .3rem;
-  max-width: 46ch;
+  max-width: 62ch;
   border-top: 1px dashed var(--rule);
   font-family: var(--face);
   font-size: .78rem;
@@ -413,15 +452,41 @@ html #slot-domains [hidden] {
 
 /* ---------------------------------------------------------------- paliers */
 
-@media (min-width: 620px) {
-  #slot-domains .dm-figure {
-    grid-template-columns: 14rem minmax(0, 1fr);
-    align-items: center;
+/* Deux colonnes des que la colonne de la page en porte deux : la gauche garde
+   ses 240 a 300 px, la droite prend ce qui reste. Le point de bascule est la
+   largeur de la fenetre, pas celle d'une colonne supposee. */
+@media (min-width: 680px) {
+  #slot-domains .dm-root {
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
   }
 
-  #slot-domains .dm-skills {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.15rem 1.6rem;
+  #slot-domains .dm-figure {
+    position: sticky;
+    top: 1.25rem;
+  }
+}
+
+/* Sur un pointeur grossier, toute cible monte a 44 px, dans les deux
+   dimensions : les puces, le bouton de vue complete, les domaines. Un doigt ne
+   vise pas 30 px, et une etiquette de trois lettres large de 31 px ne se prend
+   pas non plus. La puce garde sa hauteur de texte, c'est la boite qui grandit,
+   et son contenu se centre. */
+@media (pointer: coarse) {
+  #slot-domains .dm-chip,
+  #slot-domains .dm-label {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding-block: .45rem;
+  }
+
+  #slot-domains .dm-reset {
+    min-height: 44px;
+    padding-block: .5rem;
+  }
+
+  #slot-domains .dm-key {
+    min-height: 44px;
   }
 }
 

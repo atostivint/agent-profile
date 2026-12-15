@@ -91,7 +91,12 @@
 
   --face: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --col: 740px;
+  /* Largeur utile et largeur de lecture. La colonne desktop passe de 740 a
+     1080 px la ou la place existe, et la prose garde sa mesure : au dela de
+     68ch une ligne fatigue, quelle que soit la largeur de l'ecran. Les deux
+     jetons voyagent ensemble, l'un pour les grilles, l'autre pour le texte. */
+  --col: 1080px;
+  --measure: 68ch;
   --pad: clamp(1rem, 4vw, 2rem);
 
   /* Position du halo d'ambiance, en coordonnees de document, et rayon du
@@ -361,8 +366,24 @@ footer.pied {
   padding-inline: var(--pad);
 }
 
+/* Le rythme des chapitres : chaque section commence par une respiration large,
+   augmentee avec la place disponible. Deux sections ne se touchent jamais, et
+   l'oeil lit une suite de chapitres plutot qu'un mur de texte. */
 main > section {
-  margin-block-start: clamp(2.4rem, 6vw, 3.6rem);
+  margin-block-start: clamp(2.8rem, 6vw, 5rem);
+}
+
+/* Le filet de chapitre : une ligne d'un pixel part du numero d'etiquette et
+   court jusqu'au bord de la colonne. Il ne traverse que la marge de la
+   section, jamais le texte, et il est pose par un pseudo-element pour que
+   l'etiquette garde son contenu et son ordre de lecture. */
+main > section > .label::after {
+  content: "";
+  flex: 1 1 2rem;
+  align-self: center;
+  height: 1px;
+  min-width: 1.5rem;
+  background: var(--rule);
 }
 
 h1,
@@ -506,7 +527,7 @@ html[lang="en"] .fr-only {
   display: flex;
   align-items: baseline;
   gap: .6rem;
-  margin: 0 0 .45rem;
+  margin: 0 0 .7rem;
   font-family: var(--mono);
   font-size: .72rem;
   letter-spacing: .16em;
@@ -522,13 +543,25 @@ html[lang="en"] .fr-only {
   color: var(--ink-2);
   font-size: .95rem;
   margin-block-end: 1.1rem;
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 
 /* ------------------------------------------------------------------- hero */
 
+/* Le hero façon Linktree : qui, deux phrases, puis une rangee de liens fins.
+   En desktop, l'identite tient la colonne de gauche et les phrases celle de
+   droite, ce qui evite la pleine largeur pour une ligne de prose. Sous 880 px
+   les deux colonnes se replient l'une sous l'autre, et l'ordre du document
+   reste celui de la lecture : photo et nom, puis les phrases. */
 .hero {
   padding-block: clamp(2rem, 6vw, 3.5rem) 0;
+}
+
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem 2.6rem;
+  align-items: center;
 }
 
 .hero-id {
@@ -536,6 +569,10 @@ html[lang="en"] .fr-only {
   align-items: center;
   gap: 1.25rem;
   flex-wrap: wrap;
+}
+
+.hero-say {
+  min-width: 0;
 }
 
 .hero-photo {
@@ -562,10 +599,10 @@ html[lang="en"] .fr-only {
 }
 
 .hero-lead {
-  margin-block-start: 1.4rem;
+  margin-block-start: 0;
   margin-block-end: 0;
   font-size: 1.08rem;
-  max-width: 60ch;
+  max-width: var(--measure);
 }
 
 .hero-lead + .hero-lead {
@@ -577,28 +614,72 @@ html[lang="en"] .fr-only {
   margin-block-end: 0;
   color: var(--ink-2);
   font-size: .93rem;
-  max-width: 60ch;
+  max-width: var(--measure);
   padding-left: .85rem;
   border-left: 2px solid var(--rule);
 }
 
+/* La rangee de liens : des pastilles fines, une par destination, qui se
+   replient en plusieurs lignes plutot que de deborder. La cible fait 44 px de
+   haut, comme la bande de commandes, donc le doigt ne rate pas un lien de la
+   ligne. Le bouton du mode garde son dessin et prend la meme forme ici. */
 .hero-links {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem 1.35rem;
-  margin-block: 1.5rem 0;
+  gap: .55rem;
+  margin-block: 1.6rem 0;
   font-family: var(--mono);
-  font-size: .84rem;
+  font-size: .82rem;
 }
 
-.hero-links a {
+.hero-links > li {
+  display: flex;
+  min-width: 0;
+}
+
+.hero-links a,
+.hero-links .mode-trigger {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .35rem .95rem .35rem .85rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
   text-decoration: none;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 1px;
+  line-height: 1.3;
+  transition: border-color .18s ease, color .18s ease, background-color .18s ease;
 }
 
-.hero-links a:hover {
-  border-bottom-width: 2px;
+/* Un lien qui perd son soulignement doit garder sa couleur : c'est elle qui
+   dit qu'on peut cliquer, et le filet de la pastille est trop pale en clair
+   pour porter cette information a lui seul. Le bouton du mode, lui, est un
+   bouton : il garde l'encre du texte et son bouclier a l'accent. */
+.hero-links a {
+  color: var(--accent);
+}
+
+.hero-links a:hover,
+.hero-links .mode-trigger:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--sel);
+}
+
+.hero-links a .i {
+  margin-inline-end: .45rem;
+}
+
+.hero-links .mode-trigger .i {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-inline-end: .45rem;
+}
+
+.hero-top + .hero-links {
+  margin-block-start: 1.7rem;
 }
 
 /* Signature 2 : status line discrète, disponibilité et localisation. */
@@ -1618,7 +1699,7 @@ html.is-locked {
   margin: 0;
   font-size: .94rem;
   color: var(--ink-2);
-  max-width: 64ch;
+  max-width: var(--measure);
 }
 
 .mission-cta {
@@ -1650,6 +1731,7 @@ html.is-locked {
 }
 
 .case-context {
+  max-width: var(--measure);
   font-size: .9rem;
   line-height: 1.55;
   color: var(--ink-2);
@@ -1659,7 +1741,7 @@ html.is-locked {
 
 .case-body {
   font-size: .98rem;
-  max-width: 64ch;
+  max-width: var(--measure);
 }
 
 .case-ask {
@@ -2500,6 +2582,73 @@ html.is-locked {
   box-shadow: inset 0 0 0 1px var(--inset);
 }
 
+/* ---------------------------------------------------------- largeurs larges */
+
+/* Au dela de 860 px la page a la place de deux colonnes, et les chapitres qui
+   n'ont aucun slot s'y etalent : le hero, les missions, le contact. Aucune de
+   ces sections ne porte de slot peint, et toutes leurs boites sont a la page,
+   donc rien ici ne touche le DOM d'un module. Les sections qui portent un slot
+   gardent leur flux vertical : un slot rempli pose ses enfants dans la grille
+   du parent, et une colonne etroite les briserait. */
+@media (min-width: 860px) {
+  .hero-top {
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .missions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.4rem;
+  }
+
+  .missions li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2.6rem;
+    align-items: start;
+  }
+}
+
+/* Au dela de 960 px, les quatre chiffres passent en quatre colonnes, les six
+   certifications en deux rangees de trois, et les trois groupes d'adequation
+   cote a cote. Chaque grille est posee sur un conteneur de la page, jamais sur
+   un slot. */
+@media (min-width: 960px) {
+  #reperes .facts,
+  #missions .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #reperes .facts li,
+  #missions .facts li {
+    padding-inline: 1.2rem;
+  }
+
+  #reperes .facts li:first-child,
+  #missions .facts li:first-child {
+    padding-left: 0;
+  }
+
+  .certs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.4rem;
+    align-content: start;
+  }
+
+  .fit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2.2rem;
+    align-items: start;
+  }
+}
+
 /* --------------------------------------------------------------- paliers */
 
 @media (min-width: 720px) {
@@ -2701,6 +2850,7 @@ html.is-locked {
 
   /* Les transitions de la bande et de la boite du mode passent a none, pas a
      une duree nulle : l'etat change d'un coup, sans interpolation. */
+  .hero-links a,
   .mode-trigger,
   .copy-profile,
   .switch-btn,

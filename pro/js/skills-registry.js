@@ -1,40 +1,51 @@
-/* Module skills-registry : registre de competences et fiche partagee. Carte #39.
-   Slots : #slot-skills-parcours et #slot-skills-projets, places en fin de
-   <section id="parcours"> et de <section id="projets">. Charge par
-   pro/index.html en defer, apres les six modules de la table.
+/* Module skills-registry : registre de competences, une fiche par entree.
+   Carte #39, corrigee par #57. Slots : #slot-skills-parcours et
+   #slot-skills-projets, places en fin de <section id="parcours"> et de
+   <section id="projets">. Charge par pro/index.html en defer, apres les six
+   modules de la table.
 
    Ce que fait ce fichier, et rien d'autre :
    1. Il lit data/content-model.json, et seulement son bloc
       competences.registre : une entree par competence, avec sa cle stable, son
       libelle dans les deux langues et sa definition dans les deux langues
       (definition: null quand aucune phrase n'existe).
-   2. Il peint dans chaque slot une fiche : les competences citees par les
-      entrees de la section, groupees par entree, en puces. Le libelle des puces
-      vient du registre, jamais du document, donc une competence s'ecrit pareil
-      dans les trois sections.
-   3. Il affiche la definition d'une puce au survol, au focus clavier et au tap,
-      dans un seul panneau par section, avec une seule region vivante, vide au
-      chargement. La fiche du premier element actif est deja visible : c'est ce
-      qui dit que les puces se lisent.
-   4. Il previent la page avec pro:module-ready, une seule fois, meme quand il
+   2. Il peint les puces de chaque entree DANS l'entree qu'elles decrivent : dans
+      l'article .projet[data-projet] du projet, sous son bloc langages et outils,
+      et dans l'etape de la frise que #slot-timeline porte, dans son corps. Le
+      libelle des puces vient du registre, jamais du document, donc une
+      competence s'ecrit pareil partout. #57 a retire le bloc "Competences
+      citees" qui les rassemblait en bas de section.
+   3. Le slot de chaque section garde ce qui lui appartient : une ligne d'aide
+      lue et une region vivante, vide au chargement. Aucune puce dans le slot,
+      aucun titre de bloc.
+   4. Il affiche la definition d'une puce au survol, au focus et au tap, sous les
+      puces de son entree, et l'annonce une seule fois par geste dans la region
+      vivante de la section.
+   5. Il previent la page avec pro:module-ready, une seule fois, meme quand il
       peint deux slots : la porte de pro/ compte les emissions par module.
 
    Ce qu'il ne fait pas : il n'ecrit aucun texte de profil, ne touche a aucune
-   autre section, ne lit ni ne style les classes .l-fr / .l-en, ni les slots d'un
-   autre module. Sans JavaScript rien n'est peint et les trois sections gardent
-   exactement ce qu'elles avaient. Rejouer le fichier ne change rien : la garde
-   est le premier test ci-dessous. */
+   autre section, ne lit ni ne style les classes .l-fr / .l-en du document, ni
+   les slots d'un autre module. Une seule dependance assumee, heritee de #57 :
+   les etapes de Parcours sont peintes par #32 dans #slot-timeline, et les deux
+   listes d'origine sont alors hors de l'affichage ; le module pose donc ses
+   puces dans les etapes visibles, sur l'ordre de la frise, et se rabat sur les
+   listes d'origine quand la frise n'a pas peint. Sans JavaScript rien n'est
+   peint et les trois sections gardent exactement ce qu'elles avaient. Rejouer
+   le fichier ne change rien : les deux gardes ci-dessous sont les premieres. */
 
 (function () {
   'use strict';
 
-  var SLOTS = [
-    { id: 'slot-skills-parcours', source: 'parcours', nom: 'parcours' },
-    { id: 'slot-skills-projets', source: 'projetsOpenSource', nom: 'projets' }
+  /* Les deux sections servies, dans l'ordre du document. Un slot absent, ou qui
+     porte deja sa racine, sort de la liste. */
+  var SECTIONS = [
+    { id: 'slot-skills-projets', nom: 'projets' },
+    { id: 'slot-skills-parcours', nom: 'parcours' }
   ];
 
   var slots = [];
-  SLOTS.forEach(function (desc) {
+  SECTIONS.forEach(function (desc) {
     var slot = document.getElementById(desc.id);
     if (!slot) { return; }
     if (slot.querySelector('.sr-root')) { return; }
@@ -49,18 +60,12 @@
      des libelles d'interface. */
   var MOTS = {
     fr: {
-      titre: 'Compétences citées',
-      sousTitreParcours: "Une puce par compétence, dans l'ordre des étapes ci-dessus.",
-      sousTitreProjets: 'Une ligne par projet, avec ses compétences enregistrées.',
-      sansDefinition: 'Aucune définition publiée pour cette compétence',
-      vide: 'Aucune définition disponible'
+      aide: "Une puce par compétence du registre : sa définition s'ouvre au survol, au focus ou au tap.",
+      sansDefinition: 'Aucune définition publiée pour cette compétence'
     },
     en: {
-      titre: 'Skills cited',
-      sousTitreParcours: 'One chip per skill, in the order of the steps above.',
-      sousTitreProjets: 'One row per project, with its registered skills.',
-      sansDefinition: 'No published definition for this skill',
-      vide: 'No definition available'
+      aide: 'One chip per registry skill: its definition opens on hover, on focus or on tap.',
+      sansDefinition: 'No published definition for this skill'
     }
   };
 
@@ -114,124 +119,186 @@
     return parCle;
   }
 
-  /* Les entrees de la section, lues au modele : c'est lui qui porte les cles.
-     L'ordre du modele est l'ordre du document. */
-  function lireEntrees(modele, source) {
-    if (source === 'parcours') {
-      var p = modele.parcours || {};
-      return (p.experiences || []).map(function (e) {
-        return { id: e.id, nom: e.poste, periode: e.periode, cles: e.competences || [] };
-      }).concat((p.formation || []).map(function (e) {
-        return { id: e.id, nom: e.diplome, periode: e.periode, cles: e.competences || [] };
-      }));
-    }
+  /* Les entrees de chaque section, lues au modele : c'est lui qui porte les
+     cles. L'ordre du modele est l'ordre du document, pour les projets comme pour
+     les cinq emplois puis les deux diplomes. */
+  function entreesParcours(modele) {
+    var p = modele.parcours || {};
+    var sortie = [];
+    (p.experiences || []).forEach(function (e) {
+      sortie.push({ id: e.id, genre: 'experience', cles: e.competences || [] });
+    });
+    (p.formation || []).forEach(function (e) {
+      sortie.push({ id: e.id, genre: 'formation', cles: e.competences || [] });
+    });
+    return sortie;
+  }
+
+  function entreesProjets(modele) {
     var os = (modele.projetsOpenSource || {}).entrees || [];
     return os.map(function (e) {
-      return { id: e.id, nom: e.nom, periode: null, cles: e.competences || [] };
+      return { id: e.id, genre: 'projet', cles: e.competences || [] };
     });
+  }
+
+  /* --------------------------------------------------------------- les cibles */
+
+  /* Les cibles de Projets se lisent par data-projet : aucun ordre suppose, un
+     projet renomme dans le modele laisse simplement son article sans puces. */
+  function ciblesProjets(entrees) {
+    var racineProjets = document.getElementById('projets');
+    if (!racineProjets) { return []; }
+    var parId = {};
+    Array.prototype.forEach.call(racineProjets.querySelectorAll('article.projet[data-projet]'), function (article) {
+      parId[article.getAttribute('data-projet')] = article;
+    });
+    return entrees.map(function (entree) {
+      return parId[entree.id] || null;
+    });
+  }
+
+  /* Les cibles de Parcours sont les etapes de la frise de #32, quand elles sont
+     la et en nombre attendu par genre ; sinon les deux listes du document, qui
+     restent visibles quand la frise n'a pas peint. Aucun nombre n'est suppose :
+     un compte qui ne tombe pas juste rend zero cible, et la section se contente
+     alors de sa ligne d'aide plutot que de poser des puces au hasard. */
+  function ciblesParcours(entrees) {
+    var experiences = entrees.filter(function (e) { return e.genre === 'experience'; }).length;
+    var formations = entrees.length - experiences;
+    var etapes = document.querySelectorAll('#slot-timeline li.fr-step');
+    if (etapes.length === entrees.length) {
+      var parGenre = { experience: [], formation: [] };
+      Array.prototype.forEach.call(etapes, function (etape) {
+        var genre = etape.getAttribute('data-kind');
+        if (parGenre[genre]) { parGenre[genre].push(etape); }
+      });
+      if (parGenre.experience.length === experiences && parGenre.formation.length === formations) {
+        return parGenre.experience.concat(parGenre.formation);
+      }
+    }
+    var section = document.getElementById('parcours');
+    if (!section) { return []; }
+    var sortie = [];
+    [section.querySelector('ol.timeline'), section.querySelector('ul.timeline-form')].forEach(function (liste) {
+      if (!liste) { return; }
+      Array.prototype.forEach.call(liste.children, function (item) {
+        if (item.tagName && item.tagName.toLowerCase() === 'li') { sortie.push(item); }
+      });
+    });
+    return sortie.length === entrees.length ? sortie : [];
+  }
+
+  /* L'endroit ou les puces se posent dans l'entree : sous le bloc langages et
+     outils de l'article, dans le corps de l'etape pour la frise, donc visible
+     sans deplier le perimetre. Un article sans bloc de meta recoit les puces a
+     sa fin. */
+  function poser(cible, bloc, genre) {
+    if (genre === 'projet') {
+      var meta = cible.querySelector('.projet-meta');
+      if (meta && meta.parentNode === cible) {
+        cible.insertBefore(bloc, meta.nextSibling);
+        return;
+      }
+      cible.appendChild(bloc);
+      return;
+    }
+    var corps = cible.querySelector('.fr-body');
+    if (corps) {
+      corps.insertBefore(bloc, corps.querySelector('.fr-detail') || null);
+      return;
+    }
+    cible.appendChild(bloc);
   }
 
   /* --------------------------------------------------------------- peinture */
 
-  function peindre(cible, registre, entrees, desc) {
-    var racineModule = h('div', 'sr-root');
-    racineModule.setAttribute('data-source', desc.nom);
-
-    var titre = h('h3', 'sr-title');
-    var titreId = 'sr-titre-' + desc.nom;
-    titre.id = titreId;
-    titre.appendChild(paire({ fr: MOTS.fr.titre, en: MOTS.en.titre }));
-    racineModule.appendChild(titre);
-
-    var chapo = h('p', 'sr-lede');
-    chapo.appendChild(paire({
-      fr: MOTS.fr[desc.nom === 'parcours' ? 'sousTitreParcours' : 'sousTitreProjets'],
-      en: MOTS.en[desc.nom === 'parcours' ? 'sousTitreParcours' : 'sousTitreProjets']
-    }));
-    racineModule.appendChild(chapo);
-
-    /* Le panneau : la fiche visible, et la region vivante a cote. La region est
-       vide au chargement, la fiche du premier element actif est deja peinte. */
-    var panneau = h('div', 'sr-fiche');
-    panneau.setAttribute('aria-labelledby', titreId);
-    var ficheNom = h('p', 'sr-fiche-nom');
-    var ficheTexte = h('p', 'sr-fiche-texte');
-    panneau.appendChild(ficheNom);
-    panneau.appendChild(ficheTexte);
+  function peindre(cible, registre, entrees, cibles, desc) {
+    /* La racine du slot : la ligne d'aide et la region vivante de la section.
+       Elle ne porte aucune puce, c'est la correction de #57. */
+    var racineSlot = h('div', 'sr-root');
+    racineSlot.setAttribute('data-source', desc.nom);
+    var aide = h('p', 'sr-aide');
+    aide.appendChild(paire({ fr: MOTS.fr.aide, en: MOTS.en.aide }));
+    racineSlot.appendChild(aide);
     var vivant = h('p', 'sr-live');
     vivant.setAttribute('role', 'status');
-    panneau.appendChild(vivant);
-    racineModule.appendChild(panneau);
+    racineSlot.appendChild(vivant);
+    cible.appendChild(racineSlot);
 
     /* Le comparateur qui ferme la double annonce : un clic precede d'un
-       pointerenter passait deux fois par ici avec la meme phrase, et deux
-       ecritures dans une region vivante font deux annonces. */
+       pointerenter passe deux fois par ici avec la meme phrase, et deux
+       ecritures dans une region vivante font deux annonces. Une region vivante
+       par section, donc une seule voix par geste. */
     var derniereAnnonce = '';
+    var active = null;
+    var peintes = [];
 
-    function montrer(txt, annoncer) {
-      ficheNom.textContent = txt.nom;
-      ficheTexte.textContent = txt.definition;
-      if (annoncer) {
-        var phrase = txt.nom + ' : ' + txt.definition;
-        if (phrase !== derniereAnnonce) {
-          vivant.textContent = phrase;
-          derniereAnnonce = phrase;
-        }
-      }
+    function annoncer(contenu) {
+      var phrase = contenu.nom + ' : ' + contenu.definition;
+      if (phrase === derniereAnnonce) { return; }
+      derniereAnnonce = phrase;
+      vivant.textContent = phrase;
     }
 
-    function ficheDe(fiche) {
-      return { nom: fiche.libelle[langue()], definition: fiche.definition[langue()] };
-    }
-
-    function attacher(puce, fiche) {
-      function lire() {
-        puces.forEach(function (p) { p.classList.remove('is-active'); });
-        puce.classList.add('is-active');
-        montrer(ficheDe(fiche), true);
-      }
-      puce.addEventListener('pointerenter', lire);
-      puce.addEventListener('focus', lire);
-      puce.addEventListener('click', lire);
-    }
-    var liste = h('div', 'sr-groups');
-    var puces = [];
-    var premierActif = null;
-    var premierePuce = null;
-
-    entrees.forEach(function (entree) {
+    entrees.forEach(function (entree, index) {
+      var cibleEntree = cibles[index];
+      if (!cibleEntree) { return; }
+      if (cibleEntree.querySelector('.sr-entry')) { return; }
       var cles = entree.cles.filter(function (cle) { return !!registre[cle]; });
       if (!cles.length) { return; }
-      var bloc = h('div', 'sr-group');
-      var nom = h('h4', 'sr-group-nom');
-      if (entree.nom && entree.nom.fr && entree.nom.en) {
-        nom.appendChild(paire(entree.nom));
-      } else {
-        nom.textContent = entree.id;
-      }
-      bloc.appendChild(nom);
-      if (entree.periode && entree.periode.fr && entree.periode.en) {
-        var periode = h('p', 'sr-group-periode');
-        periode.appendChild(paire(entree.periode));
-        bloc.appendChild(periode);
+
+      var racineModule = h('div', 'sr-entry');
+      racineModule.setAttribute('data-source', desc.nom);
+      var ul = h('ul', 'sr-chips');
+      var fiche = h('p', 'sr-proof');
+      var nom = h('span', 'sr-proof-nom');
+      var texte = h('span', 'sr-proof-texte');
+      fiche.appendChild(nom);
+      fiche.appendChild(texte);
+
+      var etat = { puce: null, nom: nom, texte: texte };
+
+      function fermer() {
+        if (etat.puce) { etat.puce.classList.remove('is-active'); }
+        etat.puce = null;
+        fiche.classList.remove('is-on');
       }
 
-      var ul = h('ul', 'sr-chips');
+      function ouvrir(puce, competence) {
+        if (etat.puce === puce) { return; }
+        if (active && active !== etat) { active.fermer(); }
+        fermer();
+        active = etat;
+        etat.puce = puce;
+        puce.classList.add('is-active');
+        var contenu = {
+          nom: competence.libelle[langue()],
+          definition: competence.definition[langue()]
+        };
+        nom.textContent = contenu.nom;
+        texte.textContent = contenu.definition;
+        fiche.classList.add('is-on');
+        annoncer(contenu);
+      }
+
+      etat.fermer = fermer;
+
       cles.forEach(function (cle) {
-        var fiche = registre[cle];
-        var li = h('li', 'sr-item');
+        var competence = registre[cle];
+        var item = h('li', 'sr-item');
         var puce;
-        if (fiche.definition) {
+        if (competence.definition) {
           puce = h('button', 'sr-chip');
           puce.type = 'button';
           puce.setAttribute('data-skill', cle);
-          puce.appendChild(paire(fiche.libelle));
-          attacher(puce, fiche);
-          if (!premierActif) { premierActif = fiche; premierePuce = puce; }
+          puce.appendChild(paire(competence.libelle));
+          puce.addEventListener('pointerenter', function () { ouvrir(puce, competence); });
+          puce.addEventListener('focus', function () { ouvrir(puce, competence); });
+          puce.addEventListener('click', function () { ouvrir(puce, competence); });
         } else {
           puce = h('span', 'sr-chip sr-chip-static');
           puce.setAttribute('data-skill', cle);
-          puce.appendChild(paire(fiche.libelle));
+          puce.appendChild(paire(competence.libelle));
           /* Le title ne parle qu'a la souris : l'etat inerte est aussi ecrit
              dans la puce, pour qui ecoute et pour qui lit au clavier. */
           var muet = h('span', 'sr-muet');
@@ -242,51 +309,53 @@
           puce.appendChild(muet);
           puce.title = mot('sansDefinition');
         }
-        puces.push(puce);
-        li.appendChild(puce);
-        ul.appendChild(li);
+        item.appendChild(puce);
+        ul.appendChild(item);
       });
-      bloc.appendChild(ul);
-      liste.appendChild(bloc);
-    });
 
-    panneau.id = 'sr-fiche-' + desc.nom;
-    panneau.setAttribute('tabindex', '-1');
+      racineModule.appendChild(ul);
+      racineModule.appendChild(fiche);
+      poser(cibleEntree, racineModule, entree.genre);
 
-    racineModule.appendChild(liste);
-
-    cible.appendChild(racineModule);
-
-    /* La fiche par defaut : le premier element actif, sans annonce. Une seule
-       puce porte l'etat actif, meme quand la competence est citee par plusieurs
-       entrees : c'est la puce dont la fiche est affichee. */
-    if (premierActif && premierePuce) {
-      premierePuce.classList.add('is-active');
-      montrer(ficheDe(premierActif), false);
-    } else {
-      ficheNom.textContent = '';
-      ficheTexte.textContent = mot('vide');
-    }
-
-    return {
-      racine: racineModule,
-      /* Repeindre la fiche, l'annonce deja faite et le title des puces inertes
-         dans la langue neuve. Le nom et le texte sont ecrits a plat : les paires
-         de libelles basculent seules, la fiche non, et un title n'accepte pas de
-         paire : il se reecrit, sinon il reste dans la langue du chargement. */
-      relire: function () {
-        var actif = racineModule.querySelector('.sr-chip.is-active');
-        var fiche = actif ? registre[actif.getAttribute('data-skill')] : null;
-        var texte = fiche ? ficheDe(fiche) : { nom: '', definition: mot('vide') };
-        ficheNom.textContent = texte.nom;
-        ficheTexte.textContent = texte.definition;
+      /* La fiche ouverte et le title des puces inertes, dans la langue neuve.
+         Le nom et le texte sont ecrits a plat : les paires de libelles basculent
+         seules, la fiche non, et un title n'accepte pas de paire : il se
+         reecrit, sinon il reste dans la langue du chargement. */
+      etat.relire = function () {
+        if (etat.puce) {
+          var competence = registre[etat.puce.getAttribute('data-skill')];
+          if (competence && competence.definition) {
+            nom.textContent = competence.libelle[langue()];
+            texte.textContent = competence.definition[langue()];
+          }
+        }
         racineModule.querySelectorAll('.sr-chip-static').forEach(function (puce) {
           puce.title = mot('sansDefinition');
         });
-        if (derniereAnnonce) {
-          derniereAnnonce = texte.nom + ' : ' + texte.definition;
+      };
+      peintes.push(etat);
+    });
+
+    return {
+      racine: racineSlot,
+      /* La region vivante ne se reecrit que si elle a deja parle : une annonce
+         gratuite au chargement serait du bruit. */
+      relire: function () {
+        var contenu = null;
+        if (active && active.puce) {
+          var competence = registre[active.puce.getAttribute('data-skill')];
+          if (competence && competence.definition) {
+            contenu = {
+              nom: competence.libelle[langue()],
+              definition: competence.definition[langue()]
+            };
+          }
+        }
+        if (derniereAnnonce && contenu) {
+          derniereAnnonce = contenu.nom + ' : ' + contenu.definition;
           vivant.textContent = derniereAnnonce;
         }
+        peintes.forEach(function (etat) { etat.relire(); });
       }
     };
   }
@@ -296,8 +365,8 @@
   var etats = [];
 
   /* Les libelles sont des paires .l-fr / .l-en et la feuille de la page les
-     bascule seule. Reste ce que le module ecrit a plat : la fiche et l'annonce
-     deja faite, que chaque instance repeint dans la langue neuve. */
+     bascule seule. Reste ce que le module ecrit a plat : la fiche de l'entree
+     active, l'annonce deja faite et le title des puces inertes. */
   function langueRelue() {
     etats.forEach(function (etat) {
       etat.racine.setAttribute('data-lang', langue());
@@ -315,13 +384,13 @@
 
   function adopter(modele) {
     var registre = lireRegistre(modele);
-    var cles = Object.keys(registre);
-    if (!cles.length) { return; }
+    if (!Object.keys(registre).length) { return; }
     var peints = [];
     slots.forEach(function (cible) {
-      var entrees = lireEntrees(modele, cible.desc.source);
-      if (!entrees.length) { return; }
-      etats.push(peindre(cible.slot, registre, entrees, cible.desc));
+      var parcours = cible.desc.nom === 'parcours';
+      var entrees = parcours ? entreesParcours(modele) : entreesProjets(modele);
+      var cibles = parcours ? ciblesParcours(entrees) : ciblesProjets(entrees);
+      etats.push(peindre(cible.slot, registre, entrees, cibles, cible.desc));
       peints.push(cible.slot);
     });
     if (!peints.length) { return; }

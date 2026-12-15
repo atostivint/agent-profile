@@ -138,9 +138,12 @@ ne porte qu'une infobulle, et pour une clé citée deux fois c'est la première
 puce de cette clé, dans l'ordre du document, qui porte la sienne. Sans elles,
 trois casses passaient au vert : une deuxième infobulle dans une puce déjà
 servie, une puce retirée compensée par une autre doublée, et une infobulle
-déplacée sur la puce soeur. Les trois sont des mutants du banc, qui les fait
-tourner sur une copie de `pro/index.html` que le gate lit par la variable
-`MODEL_GATE_PAGE` : la page du dépôt n'est jamais touchée.
+déplacée sur la puce soeur. Les trois sont des mutants du banc. Depuis #51, aucune variable
+d'environnement ne désigne la page lue : `MODEL_GATE_PAGE` est refusée, code 2, avec un message qui la
+nomme. Le dixième contrôle lit `pro/index.html` du dépôt, sauf les octets que le banc fait entrer par
+l'entrée standard quand `MODEL_GATE_BANC` porte leur empreinte sha256, donc un jeton ne peut pas nommer
+une page qu'il ne décrit pas. Le rapport imprime `page : <origine>, sha256 <empreinte>` à chaque
+exécution, verte ou rouge, et une page hors dépôt s'y lit au lieu d'y passer inaperçue.
 
 Les deux figures du registre (116 entrées, 86 sans définition) vivent dans
 `meta.compteurs` ; `SCALAIRES` les lit au lieu de les écrire, comme les quatre
@@ -209,17 +212,85 @@ pose une boîte quand un slot rempli en porte une ; un
 `pro:module-ready` par module qui peint et aucun pour une coquille ; l'idempotence du rejeu de chaque
 `pro/js/<nom>.js` de la table de ce fichier ; l'absence de `.l-fr`, `.l-en`, `.fr-only`, `.en-only` dans le
 CSSOM de toutes les feuilles de module, et la langue de ce qu'un module écrit après la bascule ; l'échelle
-d'empilement ; les neuf codepoints interdits ; la page sans JavaScript, comparée à la référence sans
-JavaScript ; l'invariance au pixel hors des slots peints, à hauteur égale (la référence est la page servie
+d'empilement ; les neuf codepoints interdits ; la page sans JavaScript, dont les invariants structurels
+sont mesurés sur toutes les cartes, et comparée à la référence sans JavaScript quand la carte ne change pas
+la page ; l'invariance au pixel hors des slots peints, à hauteur égale (la référence est la page servie
 sans les paires de modules, code et feuilles, tout le reste actif).
 
-La référence du contrôle sans JavaScript n'est plus un commit figé : la porte lit `git rev-parse HEAD^`,
-c'est-à-dire HEAD privé des fichiers de la carte, et l'affiche en entête. Une carte livre un commit qui ne
-touche que ses propres fichiers, donc ce parent est l'état juste avant elle, et la constante ne se périme
-plus à chaque fusion. Si un besoin de comparaison ponctuel se présente, `PRO_GATE_REF=<commit>` remplace la
-référence sans toucher au fichier. Une carte qui change le rendu sans JavaScript hors de son périmètre ne
-se contente pas de déplacer un SHA : elle casse sa propre porte au contrôle 8, et c'est là qu'il faut lire
-la ligne, pas dans une constante.
+La référence du contrôle sans JavaScript n'est pas un commit figé, et ce n'est pas non plus le commit
+parent : c'est la **base de la branche**, lue par `git merge-base <base> <commit mesuré>`, où la base est la
+première branche d'intégration lisible (`main`, puis `origin/main`) et le commit mesuré `HEAD`, ou celui que
+`--commit <sha>` désigne quand la porte mesure un arbre extrait. `PRO_GATE_BASE=<branche>` remplace la base
+pour une intégration qui ne s'appelle pas `main`. Le résultat ne dépend donc pas du nombre de commits de la
+branche : une branche de trois commits se compare à son point de départ, pas à son avant-dernier commit.
+L'entête imprime la référence retenue et son origine (`merge-base de main et <sha>`), donc ce que la porte a
+lu se vérifie sans lire le fichier.
+
+Deux cas dégénérés sont nommés au lieu d'être tus. Si le merge-base est le commit mesuré lui-même, la
+branche n'a plus de divergence avec sa base : il n'y a pas d'état avant, la référence ne compare rien, et le
+contrôle 8 le dit au lieu de rendre un vert qui ne prouve rien. Si aucune branche d'intégration n'est
+lisible, le repli est le commit parent, et l'entête dit que c'en est un.
+
+Le contrôle 8 porte deux assertions, et la carte #54 les a séparées. Les invariants structurels se mesurent
+sur toutes les cartes, contre la page elle-même : aucune trace de module (chaque marqueur compté des deux
+côtés), slots sans enfant, `ul.certs` affichée et non vide, compteur de Réperes à sa valeur finale.
+L'égalité géométrique et au pixel à la référence, elle, ne s'applique qu'à une carte qui ne change pas la
+page. Une carte dont le livrable est du texte ne peut pas la satisfaire : #46 a posé du texte statique dans
+`#missions`, la porte l'a refusée sur `section#missions 676x1718 contre 676x836` alors que le contrôle 9
+rendait 0 pixel, et aucune carte de contenu n'aurait pu passer. La porte lit donc ce que la branche a changé
+dans la page (`git diff --name-only <référence> <commit mesuré>`) et, quand `pro/index.html` est du lot,
+remplace l'égalité par une ligne qui nomme le fichier et rappelle que le contrôle 9 (modules bloqués, 0 pixel)
+reste la preuve que l'ajout est statique. Cette ligne sort aussi en entête, avant les neuf contrôles, pour
+que le contrôle 8 ne puisse pas l'effacer en échouant sur autre chose. Quand la porte mesure un arbre que
+le commit ne décrit pas (`--racine` d'une copie ou d'une extraction, banc de mutants), le signal devient la
+page elle-même, comparée à celle de la référence, fins de ligne mises à part.
+
+Ce que ce choix laisse passer, dit franchement. Un commit qui touche `pro/index.html` n'est plus comparé à la
+référence du tout : y casser le rendu statique, par exemple masquer le titre du header, rend la porte verte
+sur ce point, et le contrôle 9 ne le rattrape pas, puisqu'il ne compare que la page à elle-même modules
+bloqués. Une casse statique dans un commit qui touche la page se lit dans une prise
+(`pro/tools/captures-manifest.json`), dans une passe visuelle, ou dans une revue. Une revue qui veut malgré
+tout l'écart géométrique d'une telle branche force l'égalité : `PRO_GATE_EGALITE=1` la rétablit, et sur la
+branche d'essai de cette carte, titre masqué et page touchée, elle rend `KO 8 header 7375 pixels a delta 241`,
+soit le même chiffre que la comparaison à la base. Ce levier ne peut que durcir le verdict : il n'y a rien à
+y gagner en le posant, et c'est pour ça qu'il n'est pas un tampon.
+
+`PRO_GATE_REF` non plus n'est pas un tampon, mais il ne faut pas lui demander plus qu'il ne peut. Il choisit
+l'arbre de référence, et il ne peut pas empêcher un lanceur de le pointer sur la page qu'il mesure : posé à
+`HEAD`, il fait comparer la page à elle-même. Ce cas est détecté et nommé, l'égalité y est déclarée non
+concluante au lieu d'être verte, mais un lanceur décidé à se tromper a le dernier mot. C'est pour ça que
+l'origine de la référence est imprimée à chaque exécution, et qu'une revue la lit.
+
+La porte prend une minute, pas trente-cinq secondes : 65,8 s au mur sur cette machine, dont 40,0 s dans les
+neuf contrôles, le reste en démarrage de Chromium, chargement des fontes et prises. Un push qui la déclenche
+coûte ce qu'elle coûte, plus l'extraction de l'arbre.
+
+La porte est branchée, et le banc ne l'est pas. Le hook `pre-push` local vit dans `.orchestrator/install-hooks.sh`,
+à côté du `post-commit` du filigrane : un push qui touche `pro/` ou `tests/pro-gate.mjs` paie la porte, un
+push de documentation ne paie rien, et le banc de mutants (16 minutes) reste à la demande. Le hook ne mesure
+pas le checkout : il extrait la **réf poussée** avec `git archive` dans un dossier temporaire et lance la
+porte dessus avec `--commit <sha>`, donc il répond de ce qui part, pas de ce qui traîne. Deux conséquences,
+toutes deux mesurées en revue : une retouche non commitée dans le checkout ne refuse plus un push propre
+(le hook dit qu'il ne la mesure pas), et un push d'une branche pendant qu'une autre est extraite se mesure
+sur la branche poussée, pas sur celle qui est ouverte. Si l'arbre poussé ne peut pas être extrait, le push
+est refusé plutôt que mesuré sur un autre arbre. Les deux hooks se posent séparément (`--install-push`,
+`--install-commit`), donc brancher la porte ne pose pas le filigrane. Ils vivent dans le répertoire git,
+partagé par tous les worktrees : l'installation vaut pour tout le dépôt, un `pre-push` déjà présent est
+conservé en `pre-push.at-pro-gate.prev` et continue de tourner, et le retrait rend l'état d'avant. Le
+contournement existe en deux formes et il est bruyant, parce qu'une porte qu'on ne peut pas franchir en
+connaissance de cause finit contournée en silence : `PRO_GATE_SKIP=1 git push` l'annonce en clair,
+`git push --no-verify` saute le hook sans le dire.
+
+```sh
+./.orchestrator/install-hooks.sh --install-push    # pose le pre-push de la porte, et rien d'autre
+./.orchestrator/install-hooks.sh --status          # ce qui est posé, et ce qui a été conservé
+./.orchestrator/install-hooks.sh --print-push      # le corps du hook, sans rien poser
+./.orchestrator/install-hooks.sh --uninstall-push  # rend l'état d'avant
+node tests/pro-gate.mjs                            # la porte, à la main, une minute
+node tests/pro-gate.mjs --commit <sha>             # la porte sur un commit, HEAD par défaut
+PRO_GATE_EGALITE=1 node tests/pro-gate.mjs         # force l'égalité, ne peut que durcir
+node tests/pro-gate.mjs --mutants                  # le banc, à la demande, 16 min
+```
 
 Le contrôle 1 sépare deux choses que le contrat distingue : un slot vide reste en `display: contents`
 et ne crée aucune boîte ; un slot rempli peut porter une boîte, mais seulement si la règle qui la pose
@@ -234,7 +305,9 @@ pas jugés légitimes par une liste écrite à la main : chacun est compté dans
 sans JavaScript, et seul un écart est une trace. Sans ça, la carte #38 qui a posé `#copy-profile` en HTML
 statique faisait refuser la page pour une raison qui n'a rien à voir avec les modules.
 
-Elle ne couvre pas : le rendu d'une section qu'un module repeint (elle porte un slot peint, la porte
+Elle ne couvre pas : une casse statique introduite dans un commit qui touche `pro/index.html`, puisque
+l'égalité y est remplacée par une ligne (c'est écrit plus haut, et c'est ce qui laisse passer un titre
+masqué) ; le rendu d'une section qu'un module repeint (elle porte un slot peint, la porte
 l'écarte et le dit), les images rasterisées (masquées de la comparaison, leurs boîtes restent comparées),
 les gestes, le clavier et le focus, ni l'accessibilité au-delà de ce que les contrôles nomment. Le banc
 `node tests/pro-gate.mjs --mutants` casse une règle par contrôle dans une copie temporaire hors du dépôt

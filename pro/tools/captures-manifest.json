@@ -1,13 +1,13 @@
 {
- "commit": "ea6cd2a et les fichiers de la carte #42 (porte tests/pro-gate.mjs, correctif d idempotence de pro/js/timeline.js)",
- "branche": "vibe/pro-gate-setup",
+ "commit": "fa1cc94 et les fichiers de la carte #54 (controle 8 scinde en invariants et egalite conditionnelle, reference par merge-base, hook pre-push sur la ref poussee, manifeste)",
+ "branche": "vibe/carte-at-agent-profile-54-porte",
  "page": "pro/index.html",
  "outil": "pro/tools/captures.mjs",
- "note": "Prises refaites sur l arbre de la carte #42 rebase sur ea6cd2a : les vingt-cinq vues du script, apres document.fonts.ready et verification des trois faces a chaque prise, plus une empreinte sha256 de chaque source pour que la prochaine carte sache si cette reference est encore la sienne. Sept modules peignent desormais (#27, #28, #32, #33, #34 par son slot seulement, #39, #6) : la phrase du README qui disait que rien ne bougeait etait vraie slots vides, elle ne l est plus, et les manifestes precedents ne decrivaient plus la page.",
+ "note": "Prises refaites sur l arbre de la carte #54, base fa1cc94 : les vingt-cinq vues du script, apres document.fonts.ready et verification des trois faces a chaque prise, plus une empreinte sha256 de chaque source. Quatre empreintes sur dix-huit ne sont plus celles de la carte #42 : pro/index.html, pro/pro.css et pro/pro.js, deplaces par #49 et #43 puis encore par #63 pour les deux derniers, et pro/js/domains.js par #50. La carte #54 en annoncait trois, la mesure en trouve quatre. Les prises ont ete refaites deux fois, sur 72502b1 puis sur fa1cc94 quand #63 est arrivee sur main, parce qu un manifeste ne vaut que pour l arbre de son commit : une carte fusionnee apres la sienne le perime, et c est le prix d un manifeste qui decrit une page qui bouge. Les prises ne sont pas recopiees : deux d entre elles, le hero 1440 FR en clair et en sombre, sortent identiques octet pour octet depuis #43, qui memorise le theme et le pose en sombre par defaut, alors que les vues pleine page et la modale different encore ; c est dit ici et dans pro/tools/README.md plutot que corrige a la main.",
  "empreintes": {
-  "pro/index.html": "4bc3dd7bceea1db2f487b7c515c21fb846ffb8a242f4a8748defae41d71b31d4",
-  "pro/pro.css": "9f48ef79b662082c4631598dae78b54c0c5792d339a0d9bf72149b9883bbbeb9",
-  "pro/pro.js": "1457446d3e44a2f40a02ac42f549fb4657c383a634e53ef16662ffd3fa5d5db9",
+  "pro/index.html": "7136fb353243bd79a1e6cc61f2964b6e855ff34ba84611662d5e5b24f08517d8",
+  "pro/pro.css": "a7f1be3367234466923c79d790765bd8d513efb0eb132d5329707a80dfe3759d",
+  "pro/pro.js": "2b86a6277f26a5059b296d38988f168cd73f414efff0b9ab4c79c8b8936cb15f",
   "img/profile.jpg": "b782b1fa4ac307845b96eaef6bb0215607523087b83f041fdcf0e6fa7ff7bedf",
   "pro/css/certs-coco.css": "f947a7671a882e6c91301cb695ed2e9e6d24e1cfa46312eabd4acfa07dcf7174",
   "pro/css/domains.css": "59246a674c8e2ee55ee6eb145e19073e84ba14fa76e92983dd036c076fe8a2b5",
@@ -17,7 +17,7 @@
   "pro/css/skills-registry.css": "6718c44fb9215edab33c6f7991adb1469609e0b300e49a50101e4bcf3f6cdea7",
   "pro/css/timeline.css": "cf7670ed135f17b557bc472c243a1a680b942041dbe52c7c13eb4b30cde92aae",
   "pro/js/certs-coco.js": "4e59ecf9446a37c588d79a6a8f084683178b57c2e2eac0ca6273b45bc3e11a98",
-  "pro/js/domains.js": "6d3acfa5d52d1932b3466d13757df28692b56fefc6160b04b8c6d445925b0182",
+  "pro/js/domains.js": "cef668d853d53fdb064239517204256d50583edce68133628316506168fe2440",
   "pro/js/explorer-anim.js": "962763e444d0a7be5a3d4da73d5d9a028f3eb3b08e9a559a7145a9e429374e0f",
   "pro/js/nav.js": "18a67725af4c64d8709d437132e0481d0fe97458be53c8b4dbfae2ed2b8e68ce",
   "pro/js/retro-boot.js": "abae91c40a6347fceb2f4397a216d7e0af152933f888068ba4f673ecc892f7eb",
@@ -27,8 +27,8 @@
  "prises": [
   {
    "name": "skinpro-hero-fr-1440-clair",
-   "bytes": 96001,
-   "sha256": "761f3c06d74605bc4570d8b669e1b62a8af9e5073dc8ee4627a867d34bf7e8a8",
+   "bytes": 96775,
+   "sha256": "59bc5055ca21422e96007013fe1b78d447faf79b81fa085262de0ebd4d7b2d98",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -37,8 +37,8 @@
   },
   {
    "name": "skinpro-hero-fr-360-clair",
-   "bytes": 72710,
-   "sha256": "976c7b3f90197d9d9d1c4a413425467f366cafa0375b227d930f2fa9fe1493e1",
+   "bytes": 74306,
+   "sha256": "d14b9797d7777cc013801edcc80a9438e76a6d33691e9cf9cf879676f5a7cced",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -47,8 +47,8 @@
   },
   {
    "name": "skinpro-hero-fr-1440-sombre",
-   "bytes": 96475,
-   "sha256": "205602682f7ab1ebf8377ad3e6abea2158867b8f759f21ae95cf9cf13f00251b",
+   "bytes": 96775,
+   "sha256": "59bc5055ca21422e96007013fe1b78d447faf79b81fa085262de0ebd4d7b2d98",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -57,8 +57,8 @@
   },
   {
    "name": "skinpro-hero-fr-1440-admin",
-   "bytes": 114950,
-   "sha256": "a90ffb715cee25fba7973fb7c4aae925afc6f134863f1c7e3099cbacc83a3d18",
+   "bytes": 108367,
+   "sha256": "f44d093d27cb4b495c44657036d72862623868646b3ec00ee416e4789440460e",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -67,8 +67,8 @@
   },
   {
    "name": "skinpro-hero-en-360-sombre",
-   "bytes": 93848,
-   "sha256": "e2c065add5392cb08cdb6b64afcb45a820409d4fed8f5c82b53a537af9ada848",
+   "bytes": 94581,
+   "sha256": "2297f21eb6d8fae3c101bb85218f24e064fd6f4ccb54fdcc1b013360ec7b1d68",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -77,8 +77,8 @@
   },
   {
    "name": "skinpro-page-fr-1440-clair",
-   "bytes": 1564328,
-   "sha256": "dfc25555a0f5e05bf0d368eae2f5477461665e742812224a02a6dc50800562b5",
+   "bytes": 1702839,
+   "sha256": "967afdb504e9da3dccdc951d16e5125db8fae68bb4cfaa4e4ac8b136f6c53966",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -87,8 +87,8 @@
   },
   {
    "name": "skinpro-page-en-1440-clair",
-   "bytes": 1576154,
-   "sha256": "100cfd6b648294d9ef06080c5f9104a5947b16574cf841624e8f4c057620f22c",
+   "bytes": 1709194,
+   "sha256": "b01e8a9241de6ada499317213870b420392ec7b650dd9a2bd96eb1870342cc6a",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -97,8 +97,8 @@
   },
   {
    "name": "skinpro-page-fr-360-clair",
-   "bytes": 1356188,
-   "sha256": "5c02537e2a817e2abe1f05382faee21768e1d6f2761a02d63bf6d20a306b102c",
+   "bytes": 1490081,
+   "sha256": "0daaba75867f2c37a2d2e8ac8eeea23311a1e242a405d7cff4d92ab10424a326",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -107,8 +107,8 @@
   },
   {
    "name": "skinpro-page-en-360-clair",
-   "bytes": 1381488,
-   "sha256": "a14adb46f07491318f463c6a22160488d9a87edf144c7c6733658215dc47b77a",
+   "bytes": 1510132,
+   "sha256": "6afa85f617a9a531a1c0c2f469be7ee12d6ddf5e6abfe3c0edb5f5f45820eb41",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -117,8 +117,8 @@
   },
   {
    "name": "skinpro-page-fr-1440-sombre",
-   "bytes": 1580729,
-   "sha256": "068f5c18e903cfeb3915c31b00728fd3cdc47a90688f2c6731fe8855648db6d9",
+   "bytes": 1702208,
+   "sha256": "525ace8a5592398321b670abe4a6351278860fcf024f4e0200fa43eb97068e97",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -127,8 +127,8 @@
   },
   {
    "name": "skinpro-page-en-1440-sombre",
-   "bytes": 1589909,
-   "sha256": "e36e5453f1418c9f4b6fa6f02f4a7ce768d55881ae733f1798525dadaca5af88",
+   "bytes": 1708274,
+   "sha256": "2eb907a82751cc5fbb6a014fa285ab0f04f0704bc63702c536c3cdfdbcdcfb6d",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -137,8 +137,8 @@
   },
   {
    "name": "skinpro-page-fr-360-sombre",
-   "bytes": 1368917,
-   "sha256": "a2e897b09f22f4192bf415311c0d2b5b33246448fbc40d0e1d5c2a35e0ce1387",
+   "bytes": 1489793,
+   "sha256": "bf666c23d448521ed566def876816f41cf2bd31eb27d230b6d3b34122140a73d",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -147,8 +147,8 @@
   },
   {
    "name": "skinpro-page-en-360-sombre",
-   "bytes": 1397084,
-   "sha256": "ca70dfcf7d69d05fa48fced1a591b8b5e78d7447103af50860c7c99b28ee4a0e",
+   "bytes": 1509601,
+   "sha256": "f240c427d9246d8337f7f1c4a5e1df447205ed9ef6cc589875da9608bdd576f5",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -157,8 +157,8 @@
   },
   {
    "name": "skinpro-modale-uac-fr-1440-sombre",
-   "bytes": 131095,
-   "sha256": "48b0d90ece5dc7671aabc4fdaf1798fccef2890e6904cdb6ed7a5aa82c0967ea",
+   "bytes": 230880,
+   "sha256": "1380a30db6c17ce831c9baf83e8706e0bd47c54182c171336cbf439cef1b6233",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -167,8 +167,8 @@
   },
   {
    "name": "skinpro-modale-uac-fr-360-clair",
-   "bytes": 74200,
-   "sha256": "9a23182e9f2898a214b2182d360498b8e96e818761eb3fb5fd04466c27cdef50",
+   "bytes": 83374,
+   "sha256": "3bdacc3dc3e5d9bae41cc86f751baaf504ef4ef89fd4b6c00dcf546e036e759f",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -177,8 +177,8 @@
   },
   {
    "name": "skinpro-modale-uac-en-1440-clair",
-   "bytes": 129789,
-   "sha256": "16500822458ba9d76fec7e74781aacb89758fbeb75f3ac5ffd89f628ccc6500a",
+   "bytes": 205563,
+   "sha256": "a3e19d5ef3be74832c7dab8099072a9a4cce41b9cf0035c09935d5cab244833b",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -187,8 +187,8 @@
   },
   {
    "name": "skinpro-modale-uac-fr-detail",
-   "bytes": 22355,
-   "sha256": "d96d8df708d9c575f24a5d746f5ceabf3f10cf24de6a3d96eb03b22e8df274f5",
+   "bytes": 43005,
+   "sha256": "4f3e743f6b33313374059456acfb39125bc2e987f6d474bd12f5d6a8d57ef3a7",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -197,8 +197,8 @@
   },
   {
    "name": "skinpro-modale-uac-en-360-detail",
-   "bytes": 63341,
-   "sha256": "51a6065661412d6a45c95090f3d5c913b2f2d5c505c76b7a3d9c609acf39a70d",
+   "bytes": 88163,
+   "sha256": "fe063de3aa4fb528751b4fd42827a667c73d75da5f3ef56273ef1c32ad6915c9",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -207,8 +207,8 @@
   },
   {
    "name": "skinpro-admin-fr-1440",
-   "bytes": 2523144,
-   "sha256": "47af94b1db32637e537017894f7b8dc542885a30d502ea285df08dbe270c8ee4",
+   "bytes": 2675793,
+   "sha256": "ab4713615ab201aadbf466b7851ed12e0500b719569ba77b76e3be7cabf62a30",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -217,8 +217,8 @@
   },
   {
    "name": "skinpro-admin-en-1440",
-   "bytes": 2496106,
-   "sha256": "3e983d04885e85e47e38317823def29b6cb0b400e8383bbd7500b918c1bc2c57",
+   "bytes": 2656260,
+   "sha256": "9e969094beccb7422e5e0960e61887f48a4a49fae17bdd9cec842fe4d215c14c",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -227,8 +227,8 @@
   },
   {
    "name": "skinpro-admin-fr-360",
-   "bytes": 2097700,
-   "sha256": "d499f0bb32ee009484abdeade43d497a88f5ee108e0589590abdfa0a531d278e",
+   "bytes": 2396469,
+   "sha256": "9e4e897512833c657261763b60539bf2e707c5a5071ca4f9b31efcc32d70aa5e",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -237,8 +237,8 @@
   },
   {
    "name": "skinpro-explorateur-fr-1440",
-   "bytes": 100177,
-   "sha256": "e1ccf6cd613f1e53f9922fa28cf9d3dd69a702515af16eed51364513b8584ce0",
+   "bytes": 100151,
+   "sha256": "720b76a1311a07f39c34f8304e5e02d3274ec3a2758f08dedd7aa69044aa33b4",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -247,8 +247,8 @@
   },
   {
    "name": "skinpro-explorateur-en-360-clair",
-   "bytes": 93660,
-   "sha256": "d7f79b2a7b3cc73eb1e4c0f8cdd54eabf7fe65be170b51f41e17f10877b3ecac",
+   "bytes": 93186,
+   "sha256": "1f411d40c258cb804090f6b09c3e9abd0e2b73e8dbb80266f40eea327cf5654e",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -257,8 +257,8 @@
   },
   {
    "name": "skinpro-explorateur-fr-1440-admin",
-   "bytes": 100834,
-   "sha256": "2e270f5a57fca54072143f275e71e8d28fa31ea391ba62cdcffa8945fba11f08",
+   "bytes": 102083,
+   "sha256": "e1b3b0bb8fdc6bd8ca531c1de4b28ddd882f51eb30f8d7bf9aff7d99d9c66c3e",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",
@@ -267,8 +267,8 @@
   },
   {
    "name": "skinpro-explorateur-fr-768-clair",
-   "bytes": 100234,
-   "sha256": "6a570b6fe1b5c154f713e1f28d6c4b1f1a422a29eb2f92f4c6cd1483aacf664f",
+   "bytes": 100458,
+   "sha256": "0ecf00946429f1b4549dd4eadf7cbca0799db40ce2e6b6458ef7a7d742103b81",
    "fonts": [
     "Space Grotesk 300 700",
     "OpenMono 400",

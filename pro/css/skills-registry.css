@@ -1,94 +1,56 @@
-/* Module skills-registry : registre de competences et fiche partagee. Carte #39.
-   Slots : #slot-skills-parcours et #slot-skills-projets.
+/* Module skills-registry : registre de competences, une fiche par entree.
+   Carte #39, corrigee par #57. Slots : #slot-skills-parcours et
+   #slot-skills-projets.
 
-   Toute regle vise #slot-skills-parcours, #slot-skills-projets et leurs
-   descendants, et rien d'autre. Ce fichier ne touche ni #domaines, ni
-   #slot-domains, ni aucune feuille d'un autre module : l'affordance du donut et
-   des puces de #28 est chez domains.css, ou elle appartient, et la carte #39 a
-   appris en revue qu'une feuille qui vise les classes d'un autre module gagne la
-   cascade sans que son auteur le sache.
+   Deux familles de regles, et rien d'autre. Celles des slots, ancrees sur
+   #slot-skills-parcours et #slot-skills-projets : la ligne d'aide et la region
+   vivante de chaque section. Celles des puces, ancrees sur les classes du
+   module (.sr-entry, .sr-chip, .sr-proof) : elles vivent maintenant dans
+   l'article du projet et dans l'etape de Parcours, donc hors des slots, et
+   c'est l'unique raison pour laquelle elles ne portent pas de prefixe de slot.
 
-   Jamais .l-fr, .l-en, .fr-only, .en-only : la bascule de langue reste au
-   garde-fou inline de la page. Le module cree ses propres paires .sr-pair et
-   laisse la feuille de la page choisir la langue. */
+   Aucune regle ne vise une classe d'un autre module, ni un element de la page :
+   .projet, .fr-step, .fr-body, .timeline et leurs voisins sont laisses a leurs
+   feuilles. Jamais .l-fr, .l-en, .fr-only, .en-only : la bascule de langue reste
+   au garde-fou inline de la page, et le module cree ses propres paires .sr-pair.
 
-/* ------------------------------------------------------------------- racine */
+   Le gabarit est celui des puces de #domaines : monospace, .74rem, rayon 3 px,
+   min-height 2rem, remplissage leger. C'est ce qui rend la puce lisible sans en
+   faire un bouton, et c'est ce que #57 demande : la meme puce fine partout ou ce
+   module en pose. Les deux cibles tactiles montent a 44 px sous pointer:
+   coarse. */
+
+/* ---------------------------------------------------------------- le slot */
 
 .pro-slot[data-slot='skills-registry'] {
   display: block;
-  margin-block-start: 1.6rem;
+  margin-block-start: .9rem;
 }
 
+/* La racine du slot n'est plus un panneau : c'est une ligne de marge, du meme
+   poids qu'une note de source. Aucun fond, aucune boite, aucun titre. */
 #slot-skills-parcours .sr-root,
 #slot-skills-projets .sr-root {
   display: grid;
-  gap: 1rem;
-  padding: 1.1rem 1.15rem 1.25rem;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--panel);
-  box-shadow: var(--shadow);
+  gap: .15rem;
+  max-width: 68ch;
+  padding-inline-start: .7rem;
+  border-inline-start: 2px solid var(--rule);
 }
 
-#slot-skills-parcours .sr-title,
-#slot-skills-projets .sr-title {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: .74rem;
-  line-height: 1.5;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-#slot-skills-parcours .sr-lede,
-#slot-skills-projets .sr-lede {
-  margin: 0;
-  max-width: 62ch;
-  font-size: .88rem;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-
-/* -------------------------------------------------------------- la fiche */
-
-/* La fiche du premier element actif est deja peinte au chargement : c'est elle
-   qui dit que les puces se lisent. Elle reserve la place de deux lignes pour
-   que la liste ne saute pas d'une definition courte a une definition longue. */
-#slot-skills-parcours .sr-fiche,
-#slot-skills-projets .sr-fiche {
-  display: grid;
-  gap: .35rem;
-  min-height: 4.4rem;
-  padding: .7rem .9rem;
-  border-left: 2px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  background: var(--veil-1);
-}
-
-#slot-skills-parcours .sr-fiche-nom,
-#slot-skills-projets .sr-fiche-nom {
+#slot-skills-parcours .sr-aide,
+#slot-skills-projets .sr-aide {
   margin: 0;
   font-family: var(--mono);
   font-size: .72rem;
-  line-height: 1.4;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-#slot-skills-parcours .sr-fiche-texte,
-#slot-skills-projets .sr-fiche-texte {
-  margin: 0;
-  font-size: .92rem;
   line-height: 1.55;
-  color: var(--ink-2);
+  color: var(--ink-3);
   overflow-wrap: anywhere;
 }
 
-/* La region vivante : elle double la fiche pour qui ecoute, et elle est vide au
-   chargement : aucune annonce gratuite. Le module n'y ecrit jamais deux fois la
-   meme phrase, un clic precede d'un survol passant deux fois par le meme texte. */
+/* La region vivante de la section : vide au chargement, aucune annonce
+   gratuite. Elle double a l'oreille la fiche peinte sous les puces, et le
+   comparateur du module fait qu'un geste ne dit qu'une phrase une fois. */
 #slot-skills-parcours .sr-live,
 #slot-skills-projets .sr-live {
   position: absolute;
@@ -102,140 +64,101 @@
   border: 0;
 }
 
-/* ------------------------------------------------------------ les entrees */
+/* ------------------------------------------------------------- l'entree */
 
-#slot-skills-parcours .sr-groups,
-#slot-skills-projets .sr-groups {
-  display: grid;
-  gap: .95rem;
-}
-
-#slot-skills-projets .sr-groups {
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 1rem 1.4rem;
-}
-
-#slot-skills-parcours .sr-group,
-#slot-skills-projets .sr-group {
+.sr-entry {
   display: grid;
   gap: .2rem;
-  align-content: start;
+  margin-block-start: .55rem;
+  min-inline-size: 0;
 }
 
-/* Le nom du groupe est le poste, le diplome ou le projet : deux etapes peuvent
-   partager une periode, jamais un intitule. La periode suit, en second. */
-#slot-skills-parcours .sr-group-nom,
-#slot-skills-projets .sr-group-nom {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: .78rem;
-  line-height: 1.45;
-  letter-spacing: .02em;
-  color: var(--ink-2);
-}
-
-#slot-skills-parcours .sr-group-periode {
-  margin: 0 0 .15rem;
-  font-family: var(--mono);
-  font-size: .72rem;
-  line-height: 1.4;
-  color: var(--ink-3);
-}
-
-#slot-skills-parcours .sr-chips,
-#slot-skills-projets .sr-chips {
+.sr-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: .35rem;
+  gap: .2rem .3rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-#slot-skills-parcours .sr-item,
-#slot-skills-projets .sr-item {
+.sr-item {
   max-width: 100%;
+  min-inline-size: 0;
 }
 
 /* --------------------------------------------------------------- les puces */
 
-/* Affordance demandee par le retour live du 14 decembre : une puce qui porte une
-   definition se voit. Curseur, relief d'un pixel, contour accent, et un etat
-   actif qui ne tient pas qu'a la couleur (fond, contour et soulignement). Une
-   puce sans definition garde un contour gris et plat : les deux contours
-   depassent le 3:1 de 1.4.11 sur le fond de la fiche, et la difference entre
-   cliquable et inerte ne tient ni a la seule couleur, ni a un title muet pour le
-   doigt et le clavier : la puce inerte dit son etat dans son texte lu. Cible
-   tactile de 44 px, texte de 13 px. */
-#slot-skills-parcours .sr-chip,
-#slot-skills-projets .sr-chip {
+/* Une puce se lit comme une etiquette, pas comme un bouton : monospace, .74rem,
+   rayon 3 px, min-height 2rem. Ce sont exactement les valeurs des puces de
+   #domaines (#slot-domains .dm-chip et .dm-label dans domains.css), reprises ici
+   parce que #57 demande la meme puce partout ou ce module en pose, et que deux
+   gabarits voisins se voient. Aucun relief, aucune ombre.
+
+   Les etats sont ceux de #28, pour la meme raison : la puce sans definition est
+   une pastille pleine et plate, la puce qui porte une definition est en creux
+   avec un contour, celle qu'on lit prend le fond de selection et un
+   soulignement. La difference entre cliquable et inerte ne tient donc ni a la
+   seule couleur, ni a un title muet pour le doigt et le clavier : la puce inerte
+   dit son etat dans son texte lu (.sr-muet). */
+.sr-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  padding: .3rem .6rem;
-  border: 1px solid var(--ink-3);
-  border-radius: 4px;
+  min-height: 2rem;
+  max-width: 100%;
+  padding: .15rem .5rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
   font-family: var(--mono);
-  font-size: .8125rem;
-  line-height: 1.45;
+  font-size: .74rem;
+  line-height: 1.5;
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
-#slot-skills-parcours .sr-chip-static,
-#slot-skills-projets .sr-chip-static {
-  border-color: var(--ink-3);
+.sr-chip-static {
   background: var(--rule-soft);
   color: var(--ink-2);
   cursor: default;
 }
 
-#slot-skills-parcours button.sr-chip,
-#slot-skills-projets button.sr-chip {
-  border-color: var(--accent);
+button.sr-chip {
+  border-color: var(--ink-3);
   background: var(--panel);
   color: var(--accent);
   cursor: help;
-  box-shadow: 0 1px 0 rgba(14, 20, 26, .07), inset 0 1px 0 rgba(255, 255, 255, .35);
-  transition: background-color .16s ease, color .16s ease,
-              box-shadow .16s ease, transform .16s ease;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
 }
 
-#slot-skills-parcours button.sr-chip:hover,
-#slot-skills-projets button.sr-chip:hover {
+button.sr-chip:hover {
+  border-color: var(--accent);
   background: var(--sel);
   color: var(--ink);
-  box-shadow: 0 2px 0 rgba(14, 20, 26, .1), inset 0 1px 0 rgba(255, 255, 255, .45);
-  transform: translateY(-1px);
 }
 
-#slot-skills-parcours button.sr-chip:focus-visible,
-#slot-skills-projets button.sr-chip:focus-visible {
+button.sr-chip:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-/* L'etat de selection : fond, contour et soulignement, donc pas seulement une
+/* L'etat de lecture : fond, contour et soulignement, donc pas seulement une
    couleur. */
-#slot-skills-parcours button.sr-chip.is-active,
-#slot-skills-projets button.sr-chip.is-active {
-  background: var(--accent);
+button.sr-chip.is-active {
   border-color: var(--accent);
-  color: var(--on-accent);
+  background: var(--sel);
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: .18em;
-  box-shadow: 0 2px 0 rgba(14, 20, 26, .12);
 }
 
-#slot-skills-parcours button.sr-chip.is-active:hover,
-#slot-skills-projets button.sr-chip.is-active:hover {
-  background: var(--accent);
-  color: var(--on-accent);
+button.sr-chip.is-active:hover {
+  background: var(--sel);
+  color: var(--ink);
 }
 
 /* L'etat inerte, ecrit dans la puce et lu par qui ecoute : le title ne parle
    qu'a la souris. */
-#slot-skills-parcours .sr-muet,
-#slot-skills-projets .sr-muet {
+.sr-muet {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -247,34 +170,54 @@
   border: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  #slot-skills-parcours button.sr-chip,
-  #slot-skills-projets button.sr-chip,
-  #slot-skills-parcours button.sr-chip:hover,
-  #slot-skills-projets button.sr-chip:hover,
-  #slot-skills-parcours button.sr-chip.is-active,
-  #slot-skills-projets button.sr-chip.is-active {
-    box-shadow: none;
-  }
+/* --------------------------------------------------------------- la fiche */
+
+/* La fiche d'une entree ne peint rien tant qu'aucune de ses puces n'est active :
+   la page reste la page, et la definition s'ouvre la ou on la demande. */
+.sr-proof {
+  display: none;
+  max-width: 62ch;
+  margin: 0;
+  padding-inline-start: .55rem;
+  border-inline-start: 2px solid var(--accent);
 }
 
-/* ------------------------------------------------- paliers et mouvements */
+.sr-proof.is-on {
+  display: grid;
+  gap: .1rem;
+}
 
-@media (min-width: 700px) {
-  #slot-skills-parcours .sr-root,
-  #slot-skills-projets .sr-root {
-    grid-template-columns: minmax(0, 1fr);
+.sr-proof-nom {
+  font-family: var(--mono);
+  font-size: .72rem;
+  line-height: 1.4;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.sr-proof-texte {
+  font-size: .82rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------ les paliers */
+
+/* Sans pointeur fin, la cible se prend au doigt : 44 px de haut comme de large,
+   et le rembourrage suit pour que le libelle reste centre dans la cible. */
+@media (pointer: coarse) {
+  .sr-chip {
+    min-height: 2.75rem;
+    min-inline-size: 2.75rem;
+    padding: .4rem .7rem;
+    justify-content: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #slot-skills-parcours button.sr-chip,
-  #slot-skills-projets button.sr-chip {
+  button.sr-chip {
     transition: none;
-  }
-
-  #slot-skills-parcours button.sr-chip:hover,
-  #slot-skills-projets button.sr-chip:hover {
-    transform: none;
   }
 }

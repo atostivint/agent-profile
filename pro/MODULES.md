@@ -67,6 +67,27 @@ qui réordonne une fois, après les six lots.
 | #39 | registre de compétences et fiche partagée | `css/skills-registry.css`, `js/skills-registry.js` | `#slot-skills-parcours`, `#slot-skills-projets` | fin de `<section id="parcours">`, après `#slot-timeline` ; fin de `<section id="projets">`, après le `xray-note` qui cite `data/projects.json` |
 | #6 | pop-up et démarrage Windows XP | `css/retro-boot.css`, `js/retro-boot.js` | `#slot-retro-boot` | fin de `<body>`, juste avant `.boot-veil` |
 
+## Page hors modules
+
+`pro/ia.html` est une page, pas un module, et elle n'a donc pas de ligne dans la table ci-dessus. Ce
+n'est pas un oubli de classement : la porte lit cette table comme la liste des modules, exige de chaque
+ligne une paire `css/<nom>.css` puis `js/<nom>.js` et au moins un slot, et une ligne qui ne les porte pas
+sort en constat "ligne de table illisible", donc en porte rouge. La page n'a ni JS propre, ni slot : sa
+ligne est ici, à part, et elle porte la même information.
+
+| Carte | Page | CSS | JS | Slots | Emplacement |
+| ----- | ---- | --- | -- | ----- | ----------- |
+| #60, branchée par #75 | `ia.html`, le bloc "Comment je travaille avec l'IA" sorti de Missions | `css/ia.css`, la coquille de la page seulement | aucun, `pro.js` pour la langue et le thème | aucun | page autonome sous `pro/`, ouverte par la pastille du hero de `pro/index.html`, qui ne lie pas `css/ia.css` |
+
+Ce que la page emprunte à la page Pro, et ce qu'elle ne partage pas. Le bloc garde les classes de
+`pro/pro.css` (`.facts`, `.fact-num`, `.fact-label`, `.fact-meta`, `.fact-note`, `.sub-title`, `.tags`,
+`.tag`, `.xray-sources`), donc il se peint comme dans `#missions` sans deuxième définition à tenir à jour :
+`css/ia.css` ne dit que le lien de retour et l'espace du titre. Elle porte la même feuille de garde inline
+que `pro/index.html`, dernière lue, et ne style aucun `.l-fr`, `.l-en`, `.fr-only`, `.en-only` : la règle de
+langue de ce fichier vaut aussi pour elle. La porte de `tests/pro-gate.mjs` mesure `pro/index.html` : elle
+ne voit donc ni cette feuille, ni cette page, et une capture reste la preuve du rendu de la page, comme
+pour toute page qui n'a pas de porte.
+
 ## Chargement, événements, empilement
 
 Les sept CSS sont liés dans le `<head>` après `pro.css` et avant le garde-fou inline, dernière feuille

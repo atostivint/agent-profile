@@ -13,6 +13,9 @@
    fausse, Chromium absent, git absent). Rien n'est ecrit dans le depot.
 
        node tests/pro-gate.mjs --racine <dossier>   autre arbre, pour le banc
+       node tests/pro-gate.mjs --commit <sha>       le commit que cet arbre
+                                                    represente, pour resoudre la
+                                                    reference (HEAD par defaut)
        node tests/pro-gate.mjs --mutants            casse chaque regle et exige
                                                     une porte rouge qui la nomme
 
@@ -33,9 +36,13 @@
      5 langue_ecritures ce qu'un module ecrit suit la bascule FR vers EN
      6 empilement       chaque z-index reste dans l'echelle du contrat
      7 ponctuation      aucune des neuf codepoints interdites dans pro/**
-     8 sans_javascript  sans execution, aucun module ne laisse de trace, l ancienne
-                        presentation est la, et la page egale la reference sans
-                        execution (le commit parent, resolu a l execution)
+     8 sans_javascript  sans execution, aucun module ne laisse de trace et l ancienne
+                        presentation est la : ces invariants se mesurent sur toutes
+                        les cartes. L egalite geometrique a la reference sans
+                        execution (la base de la branche, lue par git merge-base)
+                        ne s applique qu a une carte qui ne change pas la page ;
+                        sinon la porte le dit et nomme le fichier, au lieu de
+                        refuser une carte de contenu par construction
      9 pixels           un module ne deplace rien hors de ses slots : comparaison
                         au pixel, a hauteur egale, entre la page et la meme page
                         modules bloques
@@ -51,6 +58,27 @@
    conviendrait pas : pro.js change legitimement la page (libelle du mode,
    fenetre de l'explorateur), et la comparaison serait rouge sur du travail
    autorise. Le controle 8 garde, lui, la reference "sans execution", structurelle.
+
+   Pourquoi le controle 8 ne compare plus toujours la geometrie. Une carte dont le
+   livrable est du texte ajoute des lignes a une section sans qu aucun module n ait
+   bouge : #46 a pose du texte dans #missions, et la porte l a refusee sur
+   "section#missions 676x1718 contre 676x836", alors que le controle 9 rendait 0
+   pixel. L egalite geometrique n a donc de sens que pour une carte qui ne touche
+   pas la page : la porte lit ce que la branche a change dans la page et, quand
+   elle est du lot, elle remplace l egalite par une ligne qui nomme le fichier et
+   rappelle que le controle 9 reste la preuve que l ajout est statique. Les
+   invariants structurels, eux, se mesurent sur toutes les cartes : aucune trace
+   de module, slots intacts, ul.certs visible, compteur de Reperes a sa valeur
+   finale.
+
+   Ce que ce choix laisse passer, et qu'il faut dire. Un commit qui touche la page
+   n'est plus compare a la reference du tout : casser le rendu statique en y
+   touchant, par exemple masquer un titre, rend la porte verte sur ce point. Le
+   controle 9 ne le rattrape pas, il ne compare que la page a elle-meme modules
+   bloques, donc il ne voit que ce qu'un module deplace hors de ses slots. Une
+   casse statique dans un commit qui touche pro/index.html se lit dans une prise
+   (pro/tools/captures-manifest.json), dans une passe visuelle, ou dans une revue,
+   pas ici.
 
    Pourquoi la comparaison est faite bloc par bloc. Deux arbres de hauteurs
    differentes ne se comparent pas au pixel : le radial-gradient du body s'ancre
@@ -83,28 +111,144 @@ const DEPOT = path.resolve(path.dirname(ICI), '..');
 const PAGE = 'pro/index.html';
 const CONTRAT = 'pro/MODULES.md';
 
-/* L'arbre de reference du controle 8 n'est plus un SHA fige : c'est le commit
-   parent de HEAD, resolu a l'execution. Une carte livre un commit qui ne touche
-   que ses propres fichiers, donc HEAD prive de ces fichiers EST son parent, et
-   la comparaison sans JavaScript porte sur l'etat juste avant la carte. Un SHA
-   ecrit ici se perimait a chaque merge : celui de ce ticket, 49d8807, avait
-   quatre cartes de retard au premier essai d'integration. La resolution est
-   affichee en entete, et PRO_GATE_REF la remplace pour comparer a un autre
-   arbre sans toucher au fichier. */
-function resoudreReference() {
-  const imposee = (process.env.PRO_GATE_REF || '').trim();
-  if (imposee) return { ref: imposee, origine: 'PRO_GATE_REF' };
-  const parent = spawnSync('git', ['rev-parse', '--verify', 'HEAD^'], { cwd: DEPOT, encoding: 'utf8' });
-  if (parent.status === 0) {
-    const sha = (parent.stdout || '').trim();
-    if (/^[0-9a-f]{7,40}$/.test(sha)) return { ref: sha, origine: 'HEAD prive des fichiers de cette carte' };
-  }
-  const tete = spawnSync('git', ['rev-parse', '--verify', 'HEAD'], { cwd: DEPOT, encoding: 'utf8' });
-  if (tete.status === 0) return { ref: (tete.stdout || '').trim(), origine: 'HEAD, faute de parent lisible' };
-  return { ref: null, origine: 'introuvable' };
+/* Les arguments sont lus avant la reference, parce que la reference en depend :
+   --commit dit quel commit l'arbre mesure represente. main() les relit pour
+   refuser un argument inconnu, ce pre-lecture ne decide rien d'autre. */
+const DEMANDES = process.argv.slice(2);
+function valeurDArgument(nom) {
+  const index = DEMANDES.indexOf(nom);
+  return index >= 0 ? (DEMANDES[index + 1] || '').trim() : '';
 }
-const REFERENCE = resoudreReference();
+const COMMIT_DEMANDE = valeurDArgument('--commit');
+
+/* L'arbre de reference du controle 8 est la base de la branche, pas le commit
+   parent. La difference n'est pas cosmetique : sur une branche de deux commits
+   dont le premier touche la page, HEAD^ est le deuxieme commit, qui ne la touche
+   pas, et la porte compare alors une page cassee a elle-meme et rend VERT. Le
+   cycle revue puis correctif produit exactement ce cas.
+
+   La base se lit dans git, une fois : "git merge-base <base> <cible>", ou la
+   cible est le commit mesure (HEAD, ou --commit pour un arbre extrait) et la base
+   la premiere branche d'integration lisible, main puis origin/main. Le
+   resultat ne depend donc pas du nombre de commits de la branche. main est
+   surchargeable par PRO_GATE_BASE pour une integration qui ne s'appelle pas
+   main.
+
+   Deux cas degeneres sont nommes au lieu d'etre tus. Si le merge-base est la
+   cible elle-meme, la branche n'a plus de divergence avec sa base : il n'y a
+   pas d'etat avant, la reference ne compare rien, et le controle 8 le dit. Si
+   aucune branche d'integration n'est lisible, le repli est le commit parent, et
+   l'entete dit que c'est un repli. */
+function resoudreCommit(demande) {
+  const cible = demande || 'HEAD';
+  const vu = spawnSync('git', ['rev-parse', '--verify', '--quiet', cible + '^{commit}'], { cwd: DEPOT, encoding: 'utf8' });
+  if (vu.status !== 0) return null;
+  const sha = String(vu.stdout || '').trim();
+  return /^[0-9a-f]{7,40}$/.test(sha) ? sha : null;
+}
+
+function brancheIntegration() {
+  const imposee = (process.env.PRO_GATE_BASE || '').trim();
+  if (imposee) return { nom: imposee, origine: 'PRO_GATE_BASE' };
+  for (const candidat of ['main', 'origin/main', 'master', 'origin/master']) {
+    const vu = spawnSync('git', ['rev-parse', '--verify', '--quiet', candidat + '^{commit}'], { cwd: DEPOT, encoding: 'utf8' });
+    if (vu.status === 0) return { nom: candidat, origine: 'branche d integration' };
+  }
+  return { nom: null, origine: 'aucune branche d integration lisible' };
+}
+
+function resoudreReference(cible) {
+  const imposee = (process.env.PRO_GATE_REF || '').trim();
+  if (imposee) return { ref: imposee, origine: 'PRO_GATE_REF, imposee', soi: false, cible };
+  if (!cible) return { ref: null, origine: 'introuvable, aucun commit mesurable', soi: false, cible };
+  const base = brancheIntegration();
+  if (base.nom) {
+    const fusion = spawnSync('git', ['merge-base', base.nom, cible], { cwd: DEPOT, encoding: 'utf8' });
+    const sha = String(fusion.stdout || '').trim();
+    if (fusion.status === 0 && /^[0-9a-f]{7,40}$/.test(sha)) {
+      const nomme = 'merge-base de ' + base.nom + ' et ' + cible.slice(0, 12);
+      if (sha === cible) {
+        return { ref: sha, origine: nomme + ', egal au commit mesure : la branche n a plus de divergence avec ' + base.nom + ', donc la reference ne compare rien', soi: true, cible };
+      }
+      return { ref: sha, origine: nomme, soi: false, cible };
+    }
+  }
+  const parent = spawnSync('git', ['rev-parse', '--verify', '--quiet', cible + '^'], { cwd: DEPOT, encoding: 'utf8' });
+  const sha = String(parent.stdout || '').trim();
+  if (parent.status === 0 && /^[0-9a-f]{7,40}$/.test(sha)) {
+    return { ref: sha, origine: 'repli sur le commit parent de ' + cible.slice(0, 12) + ' : ' + base.origine, soi: false, cible };
+  }
+  return { ref: null, origine: 'introuvable (' + base.origine + ')', soi: false, cible };
+}
+const CIBLE = resoudreCommit(COMMIT_DEMANDE);
+const REFERENCE = resoudreReference(CIBLE);
 const REF = REFERENCE.ref;
+
+/* Le controle 8 porte deux assertions, et la carte #54 les separe. Les
+   invariants structurels se mesurent toujours, contre la page elle-meme : aucune
+   trace de module, slots sans enfant, ul.certs visible et non vide, compteur de
+   Reperes a sa valeur finale. L egalite geometrique a la reference, elle, ne vaut
+   que pour une carte qui ne change pas la page : une carte dont le livrable EST
+   du texte deplace ou allonge des blocs par construction, et la refuser la rend
+   impossible a livrer.
+
+   Le signal principal est donc ce que la branche a change dans la page, lu dans
+   git : "git diff --name-only <reference> <commit mesure>". Il porte sur toute la
+   branche, pas sur le dernier commit. Quand la porte mesure un arbre que ce
+   commit ne decrit pas ("--racine" d'une copie, banc de mutants), le signal
+   devient la page elle-meme, comparee a celle de la reference, fins de ligne
+   mises a part.
+
+   Ce que la porte ne pretend pas : rendre PRO_GATE_REF inoffensive. Poser
+   PRO_GATE_REF=<le commit mesure> fait comparer la page a elle-meme. Ce cas est
+   detecte et nomme, l'egalite y est declaree non concluante au lieu d'etre
+   verte, mais un lanceur qui pointe la reference sur un arbre different a
+   toujours le dernier mot : c'est pourquoi l'origine de la reference est
+   imprimee a chaque execution, et pourquoi pro/MODULES.md demande de la lire. */
+function changementDePage(racine) {
+  /* Le seul levier qui va dans l'autre sens : forcer l'egalite. Il ne peut que
+     durcir le verdict, jamais blanchir un defaut, donc il n'y a rien a y gagner
+     en le posant. Il existe pour la revue d'une branche qui touche la page, qui
+     veut malgre tout mesurer l'ecart geometrique a la base. */
+  if ((process.env.PRO_GATE_EGALITE || '').trim() === '1') {
+    return { egale: true, cause: 'egalite forcee par PRO_GATE_EGALITE=1, un levier qui ne peut que durcir' };
+  }
+  if (REFERENCE.soi) {
+    return { egale: false, cause: 'la reference ' + REF + ' est le commit mesure lui-meme, aucune divergence avec la base, donc l egalite geometrique ne compare rien' };
+  }
+  if (racine === DEPOT && REF && CIBLE) {
+    const diff = spawnSync('git', ['diff', '--name-only', REF, CIBLE], { cwd: DEPOT, encoding: 'utf8' });
+    if (diff.status === 0) {
+      const fichiers = String(diff.stdout || '').split('\n').map(ligne => ligne.trim()).filter(Boolean);
+      const nomme = 'git diff --name-only ' + REF.slice(0, 12) + ' ' + CIBLE.slice(0, 12);
+      return fichiers.includes(PAGE)
+        ? { egale: false, cause: nomme + ' nomme ' + PAGE }
+        : { egale: true, cause: nomme + ' ne nomme pas ' + PAGE };
+    }
+  }
+  const pageReference = spawnSync('git', ['show', REF + ':' + PAGE], { cwd: DEPOT, maxBuffer: 64 * 1024 * 1024 });
+  let pageMesuree = null;
+  try { pageMesuree = fs.readFileSync(path.join(racine, PAGE)); } catch (erreur) { pageMesuree = null; }
+  if (pageReference.status !== 0 || !pageMesuree) {
+    return { egale: false, cause: 'page mesuree ou ' + REF + ':' + PAGE + ' illisible' };
+  }
+  /* Ce depot est en core.autocrlf : le blob sort en LF et l'arbre de travail en
+     CRLF, donc une comparaison octet pour octet declarerait la page differente a
+     chaque fois, et l'egalite ne serait plus exigee nulle part. Mesure sur cette
+     carte : le banc de mutants aurait perdu le mutant qui casse la geometrie par
+     une feuille. Les retours chariot sont donc retires des deux cotes, et une
+     page qui n'en differe que par ses fins de ligne est la meme page. */
+  const sansRetour = tampon => {
+    const sortie = Buffer.allocUnsafe(tampon.length);
+    let n = 0;
+    for (const octet of tampon) if (octet !== 13) sortie[n++] = octet;
+    return sortie.subarray(0, n);
+  };
+  if (sansRetour(pageMesuree).equals(sansRetour(pageReference.stdout))) {
+    return { egale: true, cause: 'page mesuree identique a ' + REF + ':' + PAGE + ' a ses fins de ligne pres' };
+  }
+  return { egale: false, cause: 'page mesuree differente de ' + REF + ':' + PAGE + ', fins de ligne mises a part' };
+}
 
 const LARGEUR = 1440;
 const HAUTEUR = 1400;
@@ -519,6 +663,10 @@ const ouverts = [];
 
 async function mesurer(racine, contrat, contexte) {
   const duree = { debut: Date.now() };
+  /* Ce que la porte n a pas mesure, ou n a pas exige, et qui ne doit pas
+     disparaitre quand le controle qui le porte echoue pour une autre raison :
+     ces lignes sortent en entete du rapport, avant les neuf controles. */
+  const mentions = [];
   const modules = contrat.modules || [];
 
   /* ---------------------------------------------------- 7. ponctuation */
@@ -1161,36 +1309,57 @@ async function mesurer(racine, contrat, contexte) {
       constats.push('compteur de Reperes sans execution ' + JSON.stringify(etatN.compteurs) + ' au lieu de '
         + JSON.stringify(etatC.compteurs) + ' (valeur finale attendue)');
     }
+    /* L egalite geometrique n est exigee que d une carte qui ne change pas la
+       page : voir changementDePage. Quand elle ne s applique pas, la porte le dit
+       dans sa ligne, et ailleurs que dans cette ligne si le controle echoue pour
+       une autre raison : une porte qui se tait sur ce qu elle n a pas mesure
+       laisse croire qu elle a tout mesure. */
+    const changement = changementDePage(racine);
+    if (!changement.egale) {
+      mentions.push('controle 8 : egalite geometrique a la reference non exigee ('
+        + changement.cause + '), les invariants structurels restent mesures ; le controle 9 '
+        + '(modules bloques, 0 pixel) reste la preuve que l ajout de cette carte est statique');
+    }
     /* La page sans execution doit egaler celle de l arbre REF, sans execution
        elle aussi : tout ecart est un changement de rendu sans JavaScript, que le
-       contrat interdit a un module. */
+       contrat interdit a un module. La comparaison porte donc sur les cartes qui
+       ne changent pas la page ; une carte de contenu, elle, allonge un bloc sans
+       qu aucun module n ait bouge, et le controle 9 dit deja que rien n a quitte
+       les slots. */
     const etatF = await F.evaluer('(() => ({ hauteur: document.documentElement.scrollHeight }))()');
     const blocs = await N.evaluer(`[...document.querySelectorAll(${JSON.stringify(BLOCS)})]
       .map(el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : ''))`);
     let compares = 0;
-    for (const sel of blocs) {
-      const comparaison = await contexte.comparer(N, F, sel);
-      if (comparaison.constats.length) { for (const constat of comparaison.constats) constats.push(constat); continue; }
-      compares += 1;
-      for (const diff of comparaison.diffs) {
-        if (diff.deltaTrois) {
-          constats.push(sel + ' : ' + diff.deltaTrois + ' pixels a delta ' + diff.deltaMax
-            + ' contre l arbre ' + REF + ' sans execution (tranche ' + (comparaison.diffs.indexOf(diff) + 1) + ')');
+    if (changement.egale) {
+      for (const sel of blocs) {
+        const comparaison = await contexte.comparer(N, F, sel);
+        if (comparaison.constats.length) { for (const constat of comparaison.constats) constats.push(constat); continue; }
+        compares += 1;
+        for (const diff of comparaison.diffs) {
+          if (diff.deltaTrois) {
+            constats.push(sel + ' : ' + diff.deltaTrois + ' pixels a delta ' + diff.deltaMax
+              + ' contre l arbre ' + REF + ' sans execution (tranche ' + (comparaison.diffs.indexOf(diff) + 1) + ')');
+          }
         }
       }
     }
+    const egalite = changement.egale
+      ? compares + ' blocs egaux a la reference ' + REF + ' sans execution (hauteurs '
+        + etatN.hauteur + ' et ' + etatF.hauteur + ' px), egalite exigee car ' + changement.cause
+      : 'egalite geometrique non exigee car ' + changement.cause + ' : le controle 9 (modules bloques, '
+        + '0 pixel) reste la preuve que l ajout de cette carte est statique, ' + blocs.length
+        + ' blocs non compares ici';
     noter(8, 'sans_javascript', constats, 'sans execution, ' + (legitimes.length + absents.length)
       + ' marqueurs mesures contre la reference : ' + legitimes.length + ' deja dans son HTML statique ['
       + legitimes.join(', ') + '], ' + absents.length + ' absents des deux cotes, aucune trace de module, '
       + 'ul.certs affichee ('
       + (etatN.ulCerts ? etatN.ulCerts.lis + ' entrees, ' + etatN.ulCerts.h + ' px' : 'absente')
       + '), compteur de Reperes a sa valeur finale ' + JSON.stringify(etatN.compteurs) + ', '
-      + compares + ' blocs egaux a la reference ' + REF + ' sans execution (hauteurs ' + etatN.hauteur
-      + ' et ' + etatF.hauteur + ' px)');
+      + egalite);
   }
 
   duree.fin = Date.now();
-  return { duree };
+  return { duree, mentions };
 }
 /* --------------------------------------------------------------- rapport */
 
@@ -1549,17 +1718,18 @@ function verifierOutils(racine) {
   const chrome = CHROMES.find(candidat => fs.existsSync(candidat));
   if (!chrome) manques.push('Chromium : aucun des chemins testes n existe (' + CHROMES.join(', ') + ') ; poser CHROME=/chemin/vers/chrome');
   const git = spawnSync('git', ['--version'], { encoding: 'utf8' });
-  if (!REF) manques.push('git : aucune reference lisible (' + REFERENCE.origine + ') ; poser PRO_GATE_REF=<commit>');
+  if (!REF) manques.push('git : aucune reference lisible (' + REFERENCE.origine + ') ; poser PRO_GATE_REF=<commit> ou PRO_GATE_BASE=<branche>');
   else if (git.status !== 0) manques.push('git : introuvable, l arbre de reference ' + REF + ' ne peut pas etre lu');
   else if (spawnSync('git', ['cat-file', '-t', REF], { encoding: 'utf8', cwd: DEPOT }).status !== 0) {
     manques.push('git : le commit de reference ' + REF + ' est absent du depot');
   }
+  if (COMMIT_DEMANDE && !CIBLE) manques.push('git : --commit ' + COMMIT_DEMANDE + ' ne designe aucun commit de ce depot');
   if (!fs.existsSync(path.join(racine, PAGE))) manques.push('page : ' + path.join(racine, PAGE) + ' introuvable');
   return { manques, chrome };
 }
 
 async function main() {
-  const demandes = process.argv.slice(2);
+  const demandes = DEMANDES;
   let racine = DEPOT;
   let mutants = false;
   const inconnus = [];
@@ -1567,11 +1737,12 @@ async function main() {
     const argument = demandes[i];
     if (argument === '--mutants') mutants = true;
     else if (argument === '--racine') { i += 1; racine = path.resolve(demandes[i] || ''); }
+    else if (argument === '--commit') { i += 1; }
     else inconnus.push(argument);
   }
   if (inconnus.length) {
     console.error('pro-gate : argument inconnu ' + inconnus.join(' '));
-    console.error('usage : node tests/pro-gate.mjs [--racine <dossier>] | [--mutants]');
+    console.error('usage : node tests/pro-gate.mjs [--racine <dossier>] [--commit <sha>] | [--mutants]');
     return 2;
   }
   if (!fs.existsSync(racine)) {
@@ -1876,6 +2047,7 @@ async function main() {
 
     const contexte = { page, cadrer, capture, comparer, ancrage };
     const bilan = await mesurer(racine, contrat, contexte);
+    for (const mention of bilan.mentions || []) infos.push(mention);
     return rapporter(racine, contrat, bilan.duree, infos);
   } finally {
     for (const etat of ouverts) {

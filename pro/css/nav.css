@@ -147,8 +147,15 @@
 }
 
 /* Le mot du bouton se lit sans s'afficher : la pastille reste etroite a 360 px
-   et le nom accessible garde les deux langues. */
-.nav-off {
+   et le nom accessible garde les deux langues.
+
+   Carte #52 : .nav-sr suit la meme recette, pour la phrase qui nomme la section
+   courante dans le nom accessible du bouton. Les deux sont hors du flux, donc
+   aucun des deux ne prend de place dans la boite : la pastille garde ses 46 px,
+   et le libelle fige de #47 garde exactement sa position. Ce n'est pas une
+   region vivante, seulement du texte dans le nom. */
+.nav-off,
+.nav-sr {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -199,7 +206,9 @@
    44 px et ne s'affiche donc que dans le panneau ouvert, dont la largeur est
    elle aussi fixe : le libelle ne peut plus deplacer le bord gauche de la boite.
    L'echo reste dans le document et reste aria-hidden (voir nav.js) : la section
-   courante se lit dans la liste, ou l'entree porte aria-current.
+   courante se lit dans la liste, ou l'entree porte aria-current. Repliee, la
+   liste est display: none, donc hors de l'arbre : c'est la phrase sr-only de la
+   carte #52 qui y nomme alors la section, dans le nom du bouton.
 
    Le coin bas droit est garde, mais la boite y tient dans 46 px et le retrait est
    celui du module (--nav-inset, 10 px) au lieu de 0,7 rem : a 320 px, son bord

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr" data-ray="humain"
+      data-title-fr="Comment je travaille avec l'IA | Alexandre Tostivint"
+      data-desc-fr="Ce que montre l'instantané figé du 2026-12-13 : sessions par agent, appels par outil, sessions par modèle et mémoire de projet, chaque valeur avec sa période et sa source."
+      data-title-en="How I work with AI | Alexandre Tostivint"
+      data-desc-en="What the frozen snapshot of 2026-12-13 shows: sessions per agent, calls per tool, sessions per model and project memory, each value with its period and its source.">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Comment je travaille avec l'IA | Alexandre Tostivint</title>
+<meta name="description" content="Ce que montre l'instantané figé du 2026-12-13 : sessions par agent, appels par outil, sessions par modèle et mémoire de projet, chaque valeur avec sa période et sa source." />
+<meta name="robots" content="noindex" />
+<meta name="author" content="Alexandre Tostivint" />
+<meta name="theme-color" content="#fbf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)" />
+<link rel="preload" href="fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="stylesheet" href="pro.css" />
+<!-- Une seule feuille de plus, et elle ne porte que la coquille : le lien de
+     retour et l espace du titre. Le bloc garde les classes de pro.css, donc
+     il se peint comme dans la section Missions de pro/index.html, sans une
+     deuxieme definition a tenir a jour. -->
+<link rel="stylesheet" href="css/ia.css" />
+<style>
+/* Garde-fou de langue : il ne depend pas de pro.css. Si la feuille externe
+   manque, arrive vide ou sort d un cache perime, ces regles suffisent a ce que
+   la page n affiche jamais les deux langues a la fois. Elles redisent les
+   quatre regles de pro.css, mot pour mot, et restent la derniere feuille lue. */
+.l-en { display: none; }
+html[lang="en"] .l-fr { display: none; }
+html[lang="en"] .l-en { display: inline; }
+html[lang="fr"] .l-en { display: none; }
+html[lang="fr"] .en-only { display: none; }
+html[lang="en"] .fr-only { display: none; }
+</style>
+<link rel="icon" href="../favicon.ico" />
+<script>
+/* La langue, le mode et le theme memorises sont poses avant la premiere
+   peinture, comme dans pro/index.html, plus la cle du theme. Le sombre est le
+   defaut de la feuille depuis la carte #43 (html.js, sans attribut), donc seul
+   un choix clair memorise demande une pose, et la poser ici evite un clair
+   qui arriverait apres un premier rendu sombre. pro.js relit la meme cle a son
+   tour, avec la meme valeur : les deux ne peuvent pas diverger. Sans stockage
+   disponible, la page garde ses valeurs par defaut, et les deux langues sont
+   deja dans la page, donc rien ne clignote au chargement. */
+(function () {
+  var racine = document.documentElement;
+  var langue = 'fr';
+  try {
+    var l = localStorage.getItem('ap-pro-lang');
+    if (l === 'fr' || l === 'en') { langue = l; }
+    var m = localStorage.getItem('ap-pro-mode');
+    if (m === 'xray') { racine.setAttribute('data-ray', 'xray'); }
+    var t = localStorage.getItem('ap-pro-theme');
+    if (t === 'light') { racine.setAttribute('data-theme', 'light'); }
+  } catch (err) { /* stockage refuse : valeurs par defaut */ }
+  racine.lang = langue;
+  var titre = langue === 'en' ? racine.dataset.titleEn : racine.dataset.titleFr;
+  var resume = langue === 'en' ? racine.dataset.descEn : racine.dataset.descFr;
+  if (titre) { document.title = titre; }
+  var meta = document.querySelector('meta[name="description"]');
+  if (meta && resume) { meta.setAttribute("content", resume); }
+  racine.classList.add('js');
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenu"><span class="l-fr" lang="fr">Aller au contenu</span><span class="l-en" lang="en">Skip to content</span></a>
+
+<header class="hero ia-tete">
+  <p class="ia-retour"><a href="index.html"><span class="l-fr" lang="fr">Retour au profil</span><span class="l-en" lang="en">Back to the profile</span></a></p>
+  <h1 id="t-ia"><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></h1>
+  <p class="lede"><span class="l-fr" lang="fr">Ce bloc montre comment je travaille avec l'IA : quels prompts, quels modèles, quels outils et quelle mémoire de projet. Il décrit une période passée et précise, pas un état qui suit la visite.</span><span class="l-en" lang="en">This block shows how I work with AI: prompts, models, tools and project memory. It describes a fixed past period, not a state that follows the visit.</span></p>
+  <!-- La bande des commandes est la meme que celle de pro/index.html, moins le
+       declencheur du mode, qui n a pas de section a reveler ici. pro.js pose la
+       bascule Clair / Sombre en tete de cette bande, avec sa cle de memoire,
+       donc le theme suit exactement le meme mecanisme que la page Pro. -->
+  <div class="switches">
+    <div class="switch-lang" role="group" aria-label="Langue de la page" data-label-fr="Langue de la page" data-label-en="Page language">
+      <button type="button" class="switch-btn" data-lang-set="fr" aria-pressed="true" lang="fr" title="Français">FR</button>
+      <button type="button" class="switch-btn" data-lang-set="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+  </div>
+  <p class="sr-only" role="status" id="langue-annonce"></p>
+</header>
+
+<main id="contenu">
+
+<!-- Carte #60 : le bloc "Comment je travaille avec l IA" sort de la section
+     Missions de pro/index.html et devient cette page. Le contenu est repris a
+     l identique, octet pour octet pour chaque fragment de texte : les quatre
+     chiffres, les deux notes qui les suivent, les quatre sous-blocs avec leur
+     puce et leur note, et la liste de sources. Aucun chiffre nouveau, aucun
+     chiffre perdu, aucune phrase reecrite. Seule la hierarchie des titres
+     change, parce qu une page entiere en demande une : le titre du bloc devient
+     le titre de la page, et ses quatre sous-titres montent d un niveau. -->
+<section id="travail-ia" aria-labelledby="t-ia">
+  <ul class="facts">
+    <li>
+      <p class="fact-num">138</p>
+      <p class="fact-label"><span class="l-fr" lang="fr">sessions ouvertes</span><span class="l-en" lang="en">sessions opened</span></p>
+      <p class="fact-meta"><span class="l-fr" lang="fr">opencode.db, du 2026-11-16 au 2026-12-12</span><span class="l-en" lang="en">opencode.db, 2026-11-16 to 2026-12-12</span></p>
+    </li>
+    <li>
+      <p class="fact-num">386</p>
+      <p class="fact-label"><span class="l-fr" lang="fr">messages utilisateur, les prompts</span><span class="l-en" lang="en">user messages, the prompts</span></p>
+      <p class="fact-meta"><span class="l-fr" lang="fr">données arrêtées au 2026-12-13</span><span class="l-en" lang="en">data cut off on 2026-12-13</span></p>
+    </li>
+    <li>
+      <p class="fact-num">1 221 247 470</p>
+      <p class="fact-label"><span class="l-fr" lang="fr">tokens lus en cache</span><span class="l-en" lang="en">tokens read from cache</span></p>
+      <p class="fact-meta"><span class="l-fr" lang="fr">la lecture du cache domine le volume de tokens</span><span class="l-en" lang="en">cache read dominates the token volume</span></p>
+    </li>
+    <li>
+      <p class="fact-num">20</p>
+      <p class="fact-label"><span class="l-fr" lang="fr">pages de mémoire de projet</span><span class="l-en" lang="en">project memory pages</span></p>
+      <p class="fact-meta"><span class="l-fr" lang="fr">221 documents de conversation, 0 diff git indexé</span><span class="l-en" lang="en">221 conversation documents, 0 indexed git diffs</span></p>
+    </li>
+  </ul>
+  <p class="fact-note"><span class="l-fr" lang="fr">Instantané figé : les chiffres ne bougent pas avec la visite. Coût interne du volume publié : 0,48. Ce n'est pas un tarif.</span><span class="l-en" lang="en">Fixed snapshot: the figures do not change when you visit. Internal cost of the published volume: 0,48. It is not a price.</span></p>
+  <p class="fact-note"><span class="l-fr" lang="fr">La banque cv-suite est partagée entre plusieurs projets : les chiffres de mémoire de projet ne sont donc pas propres à ce dépôt. La banque est synchronisée, 0 diff est matérialisé.</span><span class="l-en" lang="en">The cv-suite bank is shared across several projects, so the project memory figures are not specific to this repository. The bank is synchronized, 0 diff is materialized.</span></p>
+
+  <h2 class="sub-title"><span class="l-fr" lang="fr">Sessions par agent</span><span class="l-en" lang="en">Sessions per agent</span></h2>
+  <ul class="tags"><li class="tag">worker 75</li><li class="tag">reviewer 43</li><li class="tag">explore 15</li><li class="tag">build 3</li><li class="tag">orchestrator 2</li></ul>
+  <p class="fact-note"><span class="l-fr" lang="fr">Les agents sont les rôles d'orchestration de cet instantané, rien d'autre : l'historique des outils ne porte aucune répartition par application, donc aucune n'est dessinée.</span><span class="l-en" lang="en">Agents are the orchestration roles of this snapshot, nothing else: the tool history carries no per-application split, so none is drawn.</span></p>
+
+  <h2 class="sub-title"><span class="l-fr" lang="fr">Appels par outil</span><span class="l-en" lang="en">Calls per tool</span></h2>
+  <ul class="tags"><li class="tag">shell 1631</li><li class="tag">execute 1660</li><li class="tag">read 693</li><li class="tag">edit 548</li><li class="tag">grep 217</li><li class="tag">subagent 162</li><li class="tag">hindsight_search_pages 147</li><li class="tag">write 72</li><li class="tag">question 68</li><li class="tag">todowrite 62</li></ul>
+  <p class="fact-note"><span class="l-fr" lang="fr">Les dix nombres d'appels se comparent entre eux, le plus grand servant de référence. Aucun total n'est publié, donc aucun n'est avancé ici.</span><span class="l-en" lang="en">The ten call counts compare with each other, the largest serving as the reference. No total is published, so none is claimed here.</span></p>
+
+  <h2 class="sub-title"><span class="l-fr" lang="fr">Sessions par modèle</span><span class="l-en" lang="en">Sessions per model</span></h2>
+  <ul class="tags"><li class="tag">deepseek-v4.1-flash 50</li><li class="tag">hy4-flash-free 51</li><li class="tag">glm-5.3 13</li><li class="tag">gemini-4-argon 7</li><li class="tag">mistral-large-4 4</li><li class="tag">deepseek-v4-pro 3</li><li class="tag">gpt-6-luna 3</li><li class="tag">zai-glm-5-3 2</li><li class="tag">mistral-large-4-0-3 2</li><li class="tag">subq-savant-1.4-free 1</li><li class="tag">kimi-k3.1-pro 1</li><li class="tag">hy4-flash 1</li></ul>
+
+  <h2 class="sub-title"><span class="l-fr" lang="fr">Sources de sessions</span><span class="l-en" lang="en">Session sources</span></h2>
+  <ul class="tags">
+    <li class="tag"><span class="l-fr" lang="fr">opencode.db, 138 sessions, du 2026-11-16 au 2026-12-12</span><span class="l-en" lang="en">opencode.db, 138 sessions, 2026-11-16 to 2026-12-12</span></li>
+    <li class="tag"><span class="l-fr" lang="fr">Antigravity, 31 fichiers de conversation, du 2026-07-10 au 2026-12-06</span><span class="l-en" lang="en">Antigravity, 31 conversation files, 2026-07-10 to 2026-12-06</span></li>
+    <li class="tag"><span class="l-fr" lang="fr">Vibe, 158 dossiers de session, dont 140 sessions et 18 sous-sessions, du 2026-11-18 au 2026-12-06</span><span class="l-en" lang="en">Vibe, 158 session folders, of which 140 sessions and 18 child sessions, 2026-11-18 to 2026-12-06</span></li>
+  </ul>
+  <p class="fact-note"><span class="l-fr" lang="fr">Agrégats uniquement : aucun contenu de conversation, aucun titre, aucun prompt ni message n'est lu ni affiché. Chaque compte porte sa source et sa période, et les trois sources ne sont jamais additionnées. Les recomptes sont datés du 2026-12-13 et restent séparés de l'instantané figé.</span><span class="l-en" lang="en">Aggregates only: no conversation content, no title, no prompt and no message is read or displayed. Each count carries its source and its period, and the three sources are never added together. The recounts are dated 2026-12-13 and stay apart from the frozen snapshot.</span></p>
+
+  <ul class="xray-sources" aria-label="Sources du bloc Missions" data-label-fr="Sources du bloc Missions" data-label-en="Missions block sources">
+    <li>index.html[.retro-table]</li>
+    <li>index.md#Missions</li>
+    <li>stats.html</li>
+  </ul>
+</section>
+</main>
+
+<footer class="pied">
+  <p class="pied-links">
+    <a href="index.html"><span class="l-fr" lang="fr">Retour au profil</span><span class="l-en" lang="en">Back to the profile</span></a>
+    <span aria-hidden="true">/</span>
+    <a href="../index.md">index.md</a>
+    <span aria-hidden="true">/</span>
+    <a href="../llms.txt">llms.txt</a>
+  </p>
+</footer>
+
+<!-- pro.js porte les gestes de la page : la bascule FR / EN avec sa memoire,
+     la bascule Clair / Sombre posee dans la bande ci-dessus, le raccourci X du
+     mode, et le halo du fond. Il sort sans bruit de ce qu il ne trouve pas :
+     ni declencheur de mode, ni boite, ni bouton de copie, ni explorateur ici,
+     et aucune de ces absences ne peint une commande morte. -->
+<script src="pro.js" defer></script>
+</body>
+</html>

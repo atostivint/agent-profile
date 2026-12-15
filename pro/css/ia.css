@@ -1,0 +1,46 @@
+/* Sous-page /pro/ia.html : la coquille de la page, et rien du bloc.
+
+   Le bloc lui-meme garde les classes de pro/pro.css (.lede, .facts,
+   .fact-num, .fact-label, .fact-meta, .fact-note, .sub-title, .tags, .tag,
+   .xray-sources), plus .hero, .switches et .pied pour la coquille : la page
+   se peint donc comme la page Pro, et ce fichier n'a que deux choses a dire,
+   le lien de retour et l'espace du titre. Aucun style de .l-fr, .l-en,
+   .fr-only ni .en-only ici : la feuille inline de la page reste la seule a
+   decider de la langue peinte (pro/MODULES.md).
+
+   Aucune transition, aucune animation, aucune duree : le bloc ne bouge pas,
+   donc prefers-reduced-motion n'a rien a eteindre de ce cote, et les deux
+   bascules de la bande gardent celles que pro.css leur donne. */
+
+.ia-retour {
+  margin: 0 0 .9rem;
+  font-family: var(--mono);
+  font-size: .8rem;
+}
+
+/* 44 px de haut, comme les deux boutons de langue et la bascule de theme :
+   la cible est la meme au doigt, et le retour ne se distingue pas d'une
+   commande par sa taille. Le dessin est celui de .switch-btn, repris. */
+.ia-retour a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .9rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.ia-retour a:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+/* Le titre du bloc devient le titre de la page. Il prend la taille de h1 de
+   pro.css sans rien redire, et recoit ici les deux marges que .hero-text h1
+   pose dans la page Pro, que cette page n'a pas. */
+.ia-tete h1 {
+  margin-block: .1rem .9rem;
+}

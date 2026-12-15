@@ -19,13 +19,24 @@
    the corrupted value on disk before reading any result, runs the gate on it,
    and demands a red gate with the expected message. A gate that passes on a
    broken model is a decoration, so the mutation bench ships with the gate
-   instead of living in a session log. It also runs the three command-line
-   cases below.
+   instead of living in a session log. It also runs the command-line cases
+   below.
 
-   Exit codes: 0 the model holds, 1 the model does not, 2 the command line is
-   wrong. A relative path is resolved against the repository root, never
-   against the current directory, and this file has to stay one level below the
-   root because RACINE is deduced from its own location.
+   The page of the tenth control is the one in the repository. The bench, and
+   only the bench, hands it another page: it writes the mutant html in its
+   temporary directory, reads those exact bytes back from disk, and pipes them
+   on standard input with their sha256 in MODEL_GATE_BANC. The gate keeps the
+   piped bytes only when the token carries their digest, and it names the origin
+   and the digest of the page it read in every report. Anywhere else the page is
+   pro/index.html. No environment variable names a file any more:
+   MODEL_GATE_PAGE pointed at whatever a launcher wanted, which turned the tenth
+   control into a stamp, so naming a file that way is now refused outright.
+
+   Exit codes: 0 the model holds, 1 the model does not, 2 the invocation is
+   wrong, including an environment that tries to name a page. A relative path is
+   resolved against the repository root, never against the current directory,
+   and this file has to stay one level below the root because RACINE is deduced
+   from its own location.
 
    The gate reads the model and never writes it: data/content-model.json is the
    input and the report is the output. tests.html and tests/suite-*.js are the
@@ -36,6 +47,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -919,17 +931,17 @@ function executerControles() {
        infobulle dans une puce deja servie, une puce retiree compensee par une
        autre doublee, et une infobulle deplacee sur la puce soeur d une cle
        citee deux fois. */
-    /* Le banc de mutants eprouve ce controle sur une page mutee, qui vit dans
-       un dossier temporaire : MODEL_GATE_PAGE dit quelle page lire, et rien
-       d autre ne pose cette variable. La ligne de succes nomme la page lue des
-       qu elle est posee, pour que le rapport dise laquelle a ete comparee. */
-    const pageSurchargee = process.env.MODEL_GATE_PAGE;
-    const page = pageSurchargee ? path.resolve(pageSurchargee) : path.resolve(RACINE, 'pro', 'index.html');
-    if (!fs.existsSync(page)) {
+    /* La page vient du depot, ou de l entree standard quand le banc de mutants
+       y passe ses octets avec leur empreinte : lirePage() dit laquelle des deux
+       et pourquoi l autre a ete refusee. Le controle ne peut donc plus etre
+       pointe sur une page quelconque par l environnement. */
+    const lue = lirePage();
+    for (const refus of lue.refus) constats.push(refus);
+    if (!lue.tampon) {
       constats.push('pro/index.html introuvable : la page et le registre ne peuvent plus etre compares');
       return '';
     }
-    const html = fs.readFileSync(page, 'utf8');
+    const html = lue.tampon.toString('utf8');
     const decoder = texte => texte
       .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
       .replace(/&#39;/g, "'").replace(/&amp;/g, '&');
@@ -1112,8 +1124,68 @@ function executerControles() {
       puces.length + ' puces de #domaines dont ' + bullesVues + ' portent une infobulle identique au registre' +
       (sansBulle ? ', ' + sansBulle + ' puces qui partagent une definition sans infobulle propre' : '') +
       ', ' + clesTagDefinies.size + ' cles definies toutes presentes en page, toutes les references resolvent' +
-      (pageSurchargee ? ' (page lue dans ' + page + ')' : '');
+      ', page lue : ' + lue.origine + ' (sha256 ' + lue.empreinte + ')';
   });
+}
+
+/* La page que le dixieme controle compare au registre, et d ou elle vient.
+
+   Elle est celle du depot, sauf quand le banc de mutants la lui fait entrer par
+   l entree standard. Le banc est alors la seule source possible, et il ne dit
+   pas un chemin : il passe les octets qu il vient d ecrire, avec leur empreinte
+   sha256 dans MODEL_GATE_BANC. Le gate ne garde ces octets que si le jeton
+   porte bien leur empreinte, donc un jeton ne peut pas nommer une page qu il ne
+   decrit pas.
+
+   Ce qui a change, et pourquoi. MODEL_GATE_PAGE portait un chemin, et le
+   dixieme controle le suivait : n importe quel lanceur pouvait lui faire
+   comparer une page trafiquee, et la ligne de succes la nommait sans que rien
+   ne l interdise. Le controle devenait un tampon. Desormais aucune variable
+   d environnement ne nomme de fichier : main() refuse MODEL_GATE_PAGE avec le
+   code 2, et l en-tete du rapport nomme l origine et l empreinte de la page
+   lue a chaque execution. Une page hors depot se lit donc dans la sortie, elle
+   ne peut plus y passer inapercue. Un processus local qui rejoue le protocole
+   du banc, jeton compris, reste possible : c est la limite de tout controle qui
+   tourne sur la meme machine que celui qui l appelle, et l empreinte imprimee
+   dit alors exactement quelle page a ete lue. */
+const PAGE_DEPOT = 'pro/index.html';
+let pageLue = null;
+
+function empreinteDe(tampon) {
+  return createHash('sha256').update(tampon).digest('hex');
+}
+
+function lirePage() {
+  if (pageLue) return pageLue;
+  const jeton = process.env.MODEL_GATE_BANC || '';
+  const refus = [];
+  let tampon = null;
+  let origine = 'depot';
+  if (jeton) {
+    /* Lire l entree standard devant un terminal attendrait la fin de la saisie,
+       donc on refuse avant de lire. Les deux refus tombent dans les constats du
+       dixieme controle : un jeton sans octets ne fabrique pas une page. */
+    if (process.stdin.isTTY) {
+      refus.push('MODEL_GATE_BANC est posee devant un terminal : aucune page n entre par l entree standard, donc le dixieme controle lit ' + PAGE_DEPOT);
+    } else {
+      const entree = fs.readFileSync(0);
+      const empreinteEntree = empreinteDe(entree);
+      if (!entree.length) {
+        refus.push('MODEL_GATE_BANC est posee et l entree standard est vide : aucune page n a ete passee, donc le dixieme controle lit ' + PAGE_DEPOT);
+      } else if (empreinteEntree !== jeton.toLowerCase()) {
+        refus.push('MODEL_GATE_BANC (' + jeton + ') ne porte pas l empreinte sha256 des octets entres par l entree standard (' + empreinteEntree + ') : ces octets sont refuses, donc le dixieme controle lit ' + PAGE_DEPOT);
+      } else {
+        tampon = entree;
+        origine = 'entree standard';
+      }
+    }
+  }
+  if (!tampon) {
+    const chemin = path.resolve(RACINE, PAGE_DEPOT);
+    tampon = fs.existsSync(chemin) ? fs.readFileSync(chemin) : null;
+  }
+  pageLue = { tampon, origine, empreinte: tampon ? empreinteDe(tampon) : null, refus };
+  return pageLue;
 }
 
 /* Report: one line per control, its findings indented underneath, then the
@@ -1121,6 +1193,13 @@ function executerControles() {
 function inspecter(cheminModele) {
   const absolu = path.resolve(RACINE, cheminModele);
   console.log('model-gate : ' + absolu);
+  /* L empreinte de la page lue est imprimee dans tous les rapports, verts comme
+     rouges : un lecteur qui a la page du depot sous la main recompte l empreinte
+     et sait si le dixieme controle a compare la bonne. C est ce qui rend une
+     page hors depot visible au lieu de silencieuse. */
+  const lue = lirePage();
+  console.log('page : ' + lue.origine + (lue.empreinte ? ', sha256 ' + lue.empreinte : ', illisible'));
+  for (const refus of lue.refus) console.error('model-gate : ' + refus);
   console.log('='.repeat(78));
   if (!fs.existsSync(absolu)) {
     console.log('KO   0  lecture : fichier introuvable ' + absolu);
@@ -1538,6 +1617,10 @@ const ARGUMENTS = [
   { nom: 'deux chemins refuses', args: ['data/content-model.json', 'data/content-model.json'], code: 2, marqueur: 'un seul chemin a la fois' },
   { nom: 'dossier en argument, rapport au lieu d une trace', args: ['.'], code: 1, marqueur: 'lecture_du_modele' },
   { nom: 'mutants avec un chemin refuses', args: ['--mutants', 'data/content-model.json'], code: 2, marqueur: 'ne prend pas de chemin' },
+  /* Le trou que cette carte ferme, eprouve comme les autres garde-fous : une
+     variable d environnement qui designe une page ne peut plus faire lire autre
+     chose que la page du depot, pas meme la page du depot elle-meme. */
+  { nom: 'variable d environnement qui designe une page, refusee', args: [], env: { MODEL_GATE_PAGE: 'pro/index.html' }, code: 2, marqueur: 'MODEL_GATE_PAGE ne designe plus de page' },
 ];
 
 function blocKo(sortie, controle) {
@@ -1550,9 +1633,22 @@ function blocKo(sortie, controle) {
   return bloc.join('\n');
 }
 
+/* L environnement des enfants du banc. MODEL_GATE_PAGE en est retiree : le banc
+   ne s en sert plus, et une valeur qui trainerait dans le shell du lanceur
+   ferait repondre code 2 a tous les enfants, donc tuerait les mutants sur un
+   motif qui ne les concerne pas et ferait passer un banc casse pour un banc
+   vert. */
+function envSansPage(base) {
+  const env = Object.assign({}, base);
+  delete env.MODEL_GATE_PAGE;
+  delete env.MODEL_GATE_BANC;
+  return env;
+}
+
 function lancerArguments() {
   return ARGUMENTS.map(cas => {
-    const enfant = spawnSync(process.execPath, [ICI, ...cas.args], { encoding: 'utf8', cwd: RACINE });
+    const env = Object.assign(envSansPage(process.env), cas.env || {});
+    const enfant = spawnSync(process.execPath, [ICI, ...cas.args], { encoding: 'utf8', cwd: RACINE, env });
     const sortie = (enfant.stdout || '') + (enfant.stderr || '');
     const ok = enfant.status === cas.code && sortie.includes(cas.marqueur);
     return { nom: cas.nom, attendu: cas.code, code: enfant.status, marqueur: cas.marqueur, ok };
@@ -1578,11 +1674,14 @@ function lancerMutants() {
          to an exception that was swallowed; this one reports it. */
       /* Deux familles de mutants : ceux qui cassent le modele, et ceux qui
          cassent la page que le dixieme controle lui compare. Un mutant de page
-         ecrit son html dans le dossier temporaire et le gate le lit par
-         MODEL_GATE_PAGE, donc la page du depot n est jamais touchee et la
-         mutation est relue sur le disque comme celle du modele. */
+         ecrit son html dans le dossier temporaire, le relit depuis le disque, et
+         passe ces octets la sur l entree standard avec leur empreinte sha256
+         dans MODEL_GATE_BANC. La page du depot n est donc jamais touchee, et le
+         gate n a plus de chemin a suivre : il garde les octets entres parce que
+         le jeton porte leur empreinte, ou il lit la page du depot. */
       const surLaPage = typeof mutant.page === 'function';
       const fichierPage = surLaPage ? path.join(dossier, 'mutant-' + (i + 1) + '.html') : null;
+      let tamponPage = null;
       let avant = '';
       let apres = '';
       try {
@@ -1590,7 +1689,8 @@ function lancerMutants() {
           const html = fs.readFileSync(path.resolve(RACINE, 'pro', 'index.html'), 'utf8');
           avant = mutant.constatPage(html);
           fs.writeFileSync(fichierPage, mutant.page(html), 'utf8');
-          apres = mutant.constatPage(fs.readFileSync(fichierPage, 'utf8'));
+          tamponPage = fs.readFileSync(fichierPage);
+          apres = mutant.constatPage(tamponPage.toString('utf8'));
         } else {
           mutant.appliquer(copie);
           avant = mutant.constat(base);
@@ -1613,9 +1713,21 @@ function lancerMutants() {
       if (preuve !== apres) {
         constats.push('mutation non relue : le fichier ecrit ne porte pas la mutation, relu = ' + preuve);
       }
-      const env = fichierPage ? Object.assign({}, process.env, { MODEL_GATE_PAGE: fichierPage }) : process.env;
-      const enfant = spawnSync(process.execPath, [ICI, fichier], { encoding: 'utf8', env });
+      const jeton = tamponPage ? empreinteDe(tamponPage) : '';
+      const env = envSansPage(process.env);
+      if (jeton) env.MODEL_GATE_BANC = jeton;
+      const enfant = spawnSync(process.execPath, [ICI, fichier], {
+        encoding: 'utf8', env, input: tamponPage || undefined,
+      });
       const sortie = (enfant.stdout || '') + (enfant.stderr || '');
+      /* Le banc verifie ce que le gate dit avoir lu. Sans cette ligne, une
+         entree standard qui ne partirait pas laisserait l enfant comparer la
+         page du depot : le mutant serait declare survivant, ou tue par un autre
+         controle, sans que personne ne voie que la page n a jamais voyage. */
+      const empreinteLue = (sortie.match(/sha256 ([0-9a-f]{64})/) || [])[1] || null;
+      if (jeton && empreinteLue !== jeton) {
+        constats.push('le gate n a pas lu la page du banc : empreinte ' + empreinteLue + ' au lieu de ' + jeton);
+      }
       const bloc = blocKo(sortie, mutant.controle);
       if (enfant.status !== 1) {
         constats.push('gate vert sur un modele casse : code de sortie ' + enfant.status + ' au lieu de 1');
@@ -1670,6 +1782,17 @@ function lancerMutants() {
    green without proving anything: it is refused with exit 2. A relative path is
    resolved against the repository root, never against the current directory. */
 function main() {
+  /* Aucune variable d environnement ne designe de page. MODEL_GATE_PAGE le
+     faisait, et le dixieme controle suivait ce chemin : un lanceur pouvait lui
+     faire comparer une page trafiquee sans que rien ne l interdise. Le refus est
+     un code 2, celui de l invocation fautive, et il nomme la variable : un gate
+     rouge sur un modele sain serait ambigu, une invocation refusee ne l est pas. */
+  if (process.env.MODEL_GATE_PAGE) {
+    console.error('model-gate : MODEL_GATE_PAGE ne designe plus de page (' + process.env.MODEL_GATE_PAGE + '), elle est ignoree');
+    console.error('model-gate : la page lue est ' + PAGE_DEPOT + ', sauf les octets que --mutants passe par l entree standard avec leur empreinte sha256');
+    console.error('usage : node tests/model-gate.mjs [chemin, depuis la racine du depot] | --mutants');
+    return 2;
+  }
   const demandes = process.argv.slice(2);
   const inconnus = demandes.filter(argument => argument.startsWith('--') && argument !== '--mutants');
   const chemins = demandes.filter(argument => !argument.startsWith('--'));

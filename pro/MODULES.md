@@ -368,10 +368,38 @@ feuille d'un autre. Un enfant de slot masqué volontairement (attribut `hidden`,
 calculé) est exempté de la règle de peinture et cité dans le résumé du contrôle ; il reste soumis à la
 déclaration dans `RACINES`, sinon la porte ne saurait pas dire ce qu'elle n'a pas mesuré.
 
-Les marqueurs du contrôle 8 (`#copy-profile`, `.cc-card`, `.sr-root`, `ul.bars` et leurs voisins) ne sont
-pas jugés légitimes par une liste écrite à la main : chacun est compté dans la page et dans la référence
-sans JavaScript, et seul un écart est une trace. Sans ça, la carte #38 qui a posé `#copy-profile` en HTML
-statique faisait refuser la page pour une raison qui n'a rien à voir avec les modules.
+Les marqueurs du contrôle 8 (`#copy-profile`, `.cc-root-certs`, `.cc-hex`, `.sr-root`, `ul.bars` et leurs
+voisins) ne sont pas jugés légitimes par une liste écrite à la main : chacun est compté dans la page et dans
+la référence sans JavaScript, et seul un écart est une trace. Sans ça, la carte #38 qui a posé
+`#copy-profile` en HTML statique faisait refuser la page pour une raison qui n'a rien à voir avec les
+modules.
+
+Un marqueur vaut par la classe que le module peint, pas par son nom d'origine : compté zéro des deux côtés,
+il sort en "absent des deux côtés" et se lit comme une mesure faite alors qu'il ne surveille rien. La carte
+#84 a corrigé ce cas sur `#slot-certs`, où le marqueur citait `.cc-card`, la carte de la présentation
+d'avant, que la carte #72 remplace par un nid d'hexagones. Le slot porte donc deux marqueurs, un par rang,
+parce qu'une fuite peut prendre l'un ou l'autre : `div.cc-root.cc-root-certs`, la racine, et `.cc-hex`, la
+feuille du nid. Mesuré dans le DOM de l'arbre livré, avec exécution : un élément pour la racine, six pour
+`.cc-hex`, et zéro `li.cc-card`.
+
+Ce que le contrôle 8 compte est la page sans exécution, où ces deux classes valent zéro des deux côtés :
+un marqueur ne s'y allume que si une fuite les écrit dans le HTML statique. C'est un canari de fuite, pas un
+témoin de peinture. La peinture, elle, est tenue par deux contrôles qui ne nomment chacun qu'une des deux
+classes, et la distinction compte : le contrôle 1 déclare l'enfant du slot, `div.cc-root.cc-root-certs` dans
+`RACINES`, donc la racine seule ; le contrôle 3 compte `.cc-root` et `.cc-hex`, donc le garde et la feuille,
+jamais `.cc-root-certs`. Aucun des deux ne nomme les deux.
+
+Le rang de la racine est le seul stable : il est déclaré dans `RACINES`, donc une racine renommée rougit au
+contrôle 1 au lieu de s'éteindre en silence. Le garde d'idempotence du module, lui, est `.cc-root`
+(`pro/js/certs-coco.js:44`), pas `.cc-root-certs` : la racine du slot n'est pas ce qui empêche un rejeu de
+peindre deux fois. La feuille, elle, rougit au contrôle 3 depuis #84, qui refuse désormais une classe
+comptée à zéro avant le rejeu, et c'est ce que le témoin du renommage mesure. Une feuille que personne ne
+compte ne rougit nulle part : c'est pour ça que les deux rangs sont dans la table et non un seul.
+
+Ce que #84 gagne est là, et pas ailleurs : une fuite statique de `.cc-hex` dans le HTML est attrapée par le
+contrôle 8, et le contrôle 3 nomme la feuille réellement peinte au lieu d'une classe morte. Ce n'est pas une
+détection nouvelle du contrôle 3, qui mordait déjà sur le garde : c'est une maille plus fine, et un compte
+qui ne peut plus être vrai à zéro.
 
 Elle ne couvre pas : une casse statique introduite dans un commit qui touche `pro/index.html`, puisque
 l'égalité y est remplacée par une ligne (c'est écrit plus haut, et c'est ce qui laisse passer un titre
@@ -380,6 +408,11 @@ l'écarte et le dit), les images rasterisées (masquées de la comparaison, leur
 les gestes, le clavier et le focus, ni l'accessibilité au-delà de ce que les contrôles nomment. Le banc
 `node tests/pro-gate.mjs --mutants` casse une règle par contrôle dans une copie temporaire hors du dépôt
 et exige une porte rouge qui la nomme.
+
+Le registre des angles morts connus porte, depuis #84, une ligne de plus : `display: none` sur une classe
+marquée ne fait rougir aucun contrôle. Le contrôle 1 exempte un enfant de slot masqué volontairement et le
+cite dans son résumé au lieu de le refuser, et le contrôle 8 lit une page sans exécution où la feuille ne
+crée rien. C'est un choix du contrat, pas un oubli, mais la porte ne le mesure pas.
 
 Un module nouveau est une ligne dans la table de ce fichier et, si sa racine est inconnue de la porte, une
 ligne dans `RACINES` de `tests/pro-gate.mjs` : même friction que la table des scalaires de

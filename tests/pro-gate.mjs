@@ -306,9 +306,36 @@ const BLOCS = 'header.hero, main > section, footer.pied';
    statique et ne prouve rien ; un marqueur absent de la reference et present
    sans JavaScript est une trace de module, ou un oubli du contrat. #38 a pose
    #copy-profile dans le HTML statique : la liste ecrite a la main refusait donc
-   la page pour une raison qui n'a rien a voir avec les modules. */
+   la page pour une raison qui n'a rien a voir avec les modules.
+
+   Un marqueur ne vaut que par la classe que le module peint : nommer une classe
+   que personne ne pose rend le controle muet, puisqu'il compte zero des deux
+   cotes et l'annonce "absent des deux cotes", ce qui se lit comme une mesure
+   faite. #84 a trouve ce trou sur ce slot : le marqueur citait .cc-card, la
+   carte de la presentation d'avant, que #72 remplace par un nid d'hexagones.
+
+   #slot-certs porte donc deux marqueurs, un par rang, parce qu'une fuite peut
+   prendre l'un ou l'autre et qu'un seul des deux rangs ne suffit pas :
+
+   - .cc-root-certs, la racine du module, mesuree dans le DOM de l'arbre livre :
+     #slot-certs > div.cc-root.cc-root-certs, un element. C'est le seul rang
+     stable, il survit au remplacement de #72 : la racine est aussi le garde
+     d'idempotence du module et l'enfant declare de la porte dans RACINES, donc
+     une racine renommee rougit au controle 1, bruyamment. Une feuille renommee
+     ne rougit nulle part ;
+   - .cc-hex, la feuille du nid d'hexagones de #72, mesuree dans le meme DOM :
+     six elements. Sur l'arbre d'avant #72, le module peignait six li.cc-card et
+     aucun .cc-hex, et un marqueur qui ne nomme pas la feuille de l'arbre mesure
+     laisse passer la fuite la plus probable, celle d'une carte ecrite a la main
+     dans le HTML. Les deux rangs sont donc dans la table, et pas un seul.
+
+   Ce que le controle 8 compte, lui, est la page sans execution : ces deux
+   classes y valent zero des deux cotes, et un marqueur ne s'y allume que si une
+   fuite les ecrit dans le HTML statique. C'est un canari de fuite, pas un
+   temoin de peinture : la peinture est mesuree par les controles 1 et 3, qui
+   nomment les deux memes classes. */
 const MARQUEURS = [
-  '#copy-profile', '.cc-card', '.cc-root', '.cc-slots', '.cc-veil', '.nav-dock', '.nav-gap',
+  '#copy-profile', '.cc-root-certs', '.cc-hex', '.cc-root', '.cc-slots', '.cc-veil', '.nav-dock', '.nav-gap',
   '.dm-root', '.fr-frise', '.sr-root', '.rb-lance', '.rb-ecran', '.rb-annonce', 'ul.bars',
 ];
 
@@ -1149,11 +1176,16 @@ async function mesurer(racine, contrat, contexte) {
   /* -------------------------------------------------------- 3. idempotence */
   {
     const constats = [];
+    /* Les boites comptees ici suivent la meme regle que les marqueurs du
+       controle 8 : elles nomment une classe qu'un module peint aujourd'hui. Une
+       classe morte y compte zero avant comme apres le rejeu, donc l egalite est
+       vraie sans rien mesurer. #84 a remplace .cc-card, la carte de l arbre
+       d avant #72, par .cc-hex, la feuille du nid d hexagones. */
     const signature = `(() => {
       const nom = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '')
         + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/).join('.') : '');
       const boites = {};
-      for (const sel of ['.nav-dock', '.nav-gap', '.dm-root', '.fr-frise', '.cc-root', '.cc-card', '.cc-veil']) {
+      for (const sel of ['.nav-dock', '.nav-gap', '.dm-root', '.fr-frise', '.cc-root', '.cc-hex', '.cc-veil']) {
         boites[sel] = document.querySelectorAll(sel).length;
       }
       return {
@@ -1165,6 +1197,17 @@ async function mesurer(racine, contrat, contexte) {
       };
     })()`;
     const avant = await C.evaluer(signature);
+    /* Une classe comptee qui vaut zero avant le rejeu est une egalite vraie qui
+       ne mesure rien : 0 reste 0, et le rejeu passe. C'est le defaut que #84 a
+       trouve sur .cc-card, et la seule facon de le refuser est d'exiger que le
+       compteur regarde quelque chose. Le temoin du renommage de .cc-hex, feuille
+       et feuille de style, ne rougit que par ce constat-ci. */
+    for (const [sel, nombre] of Object.entries(avant.boites)) {
+      if (!nombre) {
+        constats.push(sel + ' compte zero boite avant le rejeu : l egalite au rejeu porte sur une classe que'
+          + ' le module ne peint plus, donc elle ne mesure rien');
+      }
+    }
     /* La liste des fichiers rejoues se deduit de la table du contrat, pas d'une
        liste ecrite ici : une carte ajoute sa ligne a pro/MODULES.md et son
        fichier est rejoue sans que la porte soit touchee. */
@@ -1459,6 +1502,27 @@ const MUTANTS = [
     },
   },
   {
+    nom: 'classe comptee par l idempotence qui ne peint plus rien',
+    controle: 'idempotence',
+    marqueur: 'compte zero boite avant le rejeu',
+    appliquer: racine => {
+      /* Le geste de #72, rejoue : on renomme la feuille dans la feuille de style
+         et dans le script, donc le rendu ne bouge pas d un pixel et le compte
+         des boites tombe a zero des deux cotes du rejeu. Sans le constat du
+         zero, cette casse passait pour une stabilite. */
+      const fichiers = [path.join(racine, 'pro/css/certs-coco.css'), path.join(racine, 'pro/js/certs-coco.js')];
+      let renommees = 0;
+      for (const fichier of fichiers) {
+        const avant = fs.readFileSync(fichier, 'utf8');
+        const apres = avant.replace(/cc-hex(?![-\w])/g, 'cc-hexq');
+        renommees += (avant.match(/cc-hex(?![-\w])/g) || []).length;
+        fs.writeFileSync(fichier, apres);
+      }
+      if (!renommees) throw new Error('aucune classe cc-hex a renommer, mutant non applique');
+      return () => fichiers.every(fichier => !/cc-hex(?![-\w])/.test(fs.readFileSync(fichier, 'utf8')));
+    },
+  },
+  {
     nom: 'garde d idempotence retiree',
     controle: 'idempotence',
     marqueur: 'au rejeu',
@@ -1525,11 +1589,15 @@ const MUTANTS = [
     appliquer: racine => {
       const fichier = path.join(racine, 'pro/index.html');
       const avant = fs.readFileSync(fichier, 'utf8');
+      /* La classe ecrite ici est celle du marqueur de feuille de #slot-certs,
+         .cc-hex, et pas une ancienne : un mutant qui fuiterait une classe que le
+         controle ne compte pas prouverait que la porte ne surveille pas ce que
+         le module peint. */
       const apres = avant.replace('<div id="slot-certs" class="pro-slot" data-slot="certs-coco"></div>',
-        '<div id="slot-certs" class="pro-slot" data-slot="certs-coco"><div class="cc-card"></div></div>');
+        '<div id="slot-certs" class="pro-slot" data-slot="certs-coco"><div class="cc-hex"></div></div>');
       if (apres === avant) throw new Error('le slot certs est introuvable, mutant non applique');
       fs.writeFileSync(fichier, apres);
-      return () => fs.readFileSync(fichier, 'utf8').includes('class="cc-card"');
+      return () => fs.readFileSync(fichier, 'utf8').includes('class="cc-hex"');
     },
   },
   {

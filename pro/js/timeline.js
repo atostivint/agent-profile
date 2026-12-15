@@ -14,7 +14,16 @@
    par elle : le masquage de langue reste au garde-fou inline.
 
    Le module ne lit et ne modifie que son slot et la section qui le porte, et
-   sort sans bruit si l'un des deux manque. */
+   sort sans bruit si l'un des deux manque.
+
+   Depuis la carte #65, la frise publie aussi ce que le vivier de competences
+   (#39) a besoin de savoir, et rien de plus : une accroche vide par etape
+   (div.fr-puces, dans le corps de l'etape), et l'identite de l'etape
+   (data-etape="<id>", l'id que data/content-model.json porte pour cette entree).
+   Le vivier ecrit ses puces dans l'accroche de l'etape que son id nomme, au lieu
+   de deduire la correspondance par l'ordre du document. L'identite n'est
+   publiee que si l'appariement entre le document et le modele est exact ; sinon
+   aucune etape n'est nommee, et le vivier, en echec ferme, n'ecrit rien. */
 (function () {
   'use strict';
 
@@ -156,6 +165,10 @@
 
   var listeFrise = noeud('ol', 'fr-list');
 
+  /* Les etapes peintes, avec l'entree du document dont chacune sort : c'est ce
+     que l'appariement au modele relit plus bas, pour nommer chaque etape. */
+  var reperes = [];
+
   etapes.forEach(function (etape, index) {
     var base = 'fr-etape-' + (index + 1);
     var item = noeud('li', 'fr-step');
@@ -207,6 +220,13 @@
       corps.appendChild(organisation);
     }
 
+    /* L'accroche du vivier de competences (#39) : une boite vide par etape,
+       posee ici avant le detail, a l'endroit ou le vivier insere ses puces. La
+       frise n'y ecrit jamais rien : elle ouvre la place, le vivier la remplit.
+       Vide, elle ne peint rien du tout (voir timeline.css) et la frise garde
+       exactement la hauteur qu'elle avait. */
+    corps.appendChild(noeud('div', 'fr-puces'));
+
     if (etape.perimetre) {
       var detail = noeud('div', 'fr-detail');
       detail.id = base + '-detail';
@@ -222,6 +242,7 @@
     item.appendChild(date);
     item.appendChild(corps);
     listeFrise.appendChild(item);
+    reperes.push({ item: item, etape: etape });
   });
 
   racine.appendChild(rail);
@@ -367,7 +388,120 @@
 
   peindre();
 
-  document.dispatchEvent(new CustomEvent('pro:module-ready', {
-    detail: { module: 'timeline', slot: '#slot-timeline' }
-  }));
+  /* ----------------------------------- l'identite des etapes, pour le vivier */
+
+  /* Le vivier de competences ecrit ses puces dans les accroches ci-dessus, et il
+     lui faut savoir a quelle entree du modele chaque accroche correspond. C'est
+     ce que la frise publie ici, sous la forme data-etape="<id>", l'id que
+     parcours.experiences[] ou parcours.formation[] porte dans
+     data/content-model.json.
+
+     La frise lit ses entrees dans le document, pas dans le modele : elle doit
+     donc les apparier, et l'appariement est strict, parce qu'un id pose sur la
+     mauvaise etape donnerait des puces fausses sans rien casser. Exact veut dire
+     quatre choses ensemble : les deux listes de meme longueur, un titre et une
+     periode qui se lisent pareil dans les deux langues, un id unique de chaque
+     cote, et aucune entree sans vis-a-vis. Le moindre ecart rend null : aucune
+     etape ne recoit d'id, et le vivier n'ecrit alors aucune puce. La frise, elle,
+     garde tout ce qu'elle vient de peindre. */
+  var MODELE = '../data/content-model.json';
+
+  function cle(titre, periode) {
+    return net(titre.fr) + '|' + net(titre.en) + '|' + net(periode.fr) + '|' + net(periode.en);
+  }
+
+  /* Les entrees du modele, telles qu'elles s'apparient : le titre d'un emploi est
+     son poste, celui d'un diplome son intitule, et une seule lecture les nomme. */
+  function entreesModele(modele) {
+    var parcoursModele = (modele && modele.parcours) || {};
+    var sortie = [];
+    [['experiences', 'poste', 'experience'], ['formation', 'diplome', 'formation']].forEach(function (champ) {
+      var liste = parcoursModele[champ[0]];
+      if (!Array.isArray(liste)) {
+        return;
+      }
+      liste.forEach(function (entree) {
+        sortie.push({
+          id: entree && entree.id,
+          genre: champ[2],
+          titre: entree && entree[champ[1]],
+          periode: entree && entree.periode
+        });
+      });
+    });
+    return sortie;
+  }
+
+  /* La carte id -> etape, ou null quand l'appariement n'est pas exact. */
+  function identites(modele) {
+    var entrees = entreesModele(modele);
+    if (!entrees.length || entrees.length !== reperes.length) {
+      return null;
+    }
+    var parCle = {};
+    var index;
+    for (index = 0; index < entrees.length; index += 1) {
+      var entree = entrees[index];
+      if (!entree.id || typeof entree.id !== 'string' || !entree.titre || !entree.periode) {
+        return null;
+      }
+      if (!entree.titre.fr || !entree.titre.en || !entree.periode.fr || !entree.periode.en) {
+        return null;
+      }
+      var k = entree.genre + '|' + cle(entree.titre, entree.periode);
+      if (parCle[k]) {
+        return null;
+      }
+      parCle[k] = entree.id;
+    }
+    var carte = {};
+    var nommees = {};
+    var uniques = 0;
+    for (index = 0; index < reperes.length; index += 1) {
+      var repere = reperes[index];
+      var id = parCle[repere.etape.genre + '|' + cle(repere.etape.titre, repere.etape.date)];
+      if (!id || nommees[id]) {
+        return null;
+      }
+      nommees[id] = true;
+      carte[id] = repere.item;
+      uniques += 1;
+    }
+    return uniques === entrees.length ? carte : null;
+  }
+
+  function publier(modele) {
+    var carte = identites(modele);
+    if (!carte) {
+      return;
+    }
+    Object.keys(carte).forEach(function (id) {
+      carte[id].setAttribute('data-etape', id);
+    });
+  }
+
+  /* La frise annonce une fois, et seulement quand elle a dit ce qu'elle pouvait
+     nommer : l'identite des etapes fait partie de son initialisation, puisque le
+     vivier n'ecrit que dans les etapes nommees. Un modele illisible ne bloque
+     rien : la frise annonce sans identite, et le vivier ne pose aucune puce. */
+  function annoncer() {
+    document.dispatchEvent(new CustomEvent('pro:module-ready', {
+      detail: { module: 'timeline', slot: '#slot-timeline' }
+    }));
+  }
+
+  if (typeof fetch === 'function') {
+    fetch(MODELE, { credentials: 'same-origin' })
+      .then(function (reponse) {
+        if (!reponse.ok) {
+          throw new Error('HTTP ' + reponse.status);
+        }
+        return reponse.json();
+      })
+      .then(publier)
+      .catch(function () { /* modele illisible : aucune identite, aucune casse */ })
+      .then(annoncer);
+  } else {
+    annoncer();
+  }
 })();

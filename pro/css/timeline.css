@@ -224,6 +224,16 @@
   color: var(--ink-3);
 }
 
+/* L'accroche du vivier de competences (#39) : la frise ouvre, dans le corps de
+   chaque etape, une boite que le vivier remplit. Vide, elle ne peint rien, et
+   cette regle est la seule raison pour laquelle la frise n'a pas grandi d'un
+   pixel en ouvrant la place. Remplie, elle n'est qu'un bloc transparent : la
+   mise en forme de ce qu'elle contient reste a la feuille du vivier, et aucune
+   classe d'un autre module n'est visee ici. */
+.fr-puces:empty {
+  display: none;
+}
+
 /* Le detail s'ouvre et se ferme sur grid-template-rows, de 0fr a 1fr : la
    hauteur reelle est animee, sans hauteur mesuree en JavaScript et sans
    max-height arbitraire. visibility accompagne la transition pour que le texte

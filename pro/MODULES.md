@@ -73,7 +73,11 @@ Les sept CSS sont liés dans le `<head>` après `pro.css` et avant le garde-fou 
 lue ; les sept JS en `defer`, après `pro.js`, dans l'ordre de la table. Un slot absent ne casse rien :
 chaque fichier sort sans bruit si l'un de ses slots manque. Entre modules, un seul événement,
 `pro:module-ready`, dispatché sur `document` à la fin d'une init, avec `detail = { module: 'nav', slot:
-'#slot-nav' }`. Personne ne l'annule, personne ne dépend de l'ordre, aucun module ne lit le DOM d'un autre.
+'#slot-nav' }`. Personne ne l'annule, et aucun module ne dépend de l'ordre de chargement des fichiers.
+Une seule lecture croisée est écrite au contrat, celle du vivier de compétences dans les étapes de la
+frise (#65), et elle ne passe que par ce que la frise publie pour lui : l'accroche `div.fr-puces` et
+l'identité `data-etape`, décrites dans la section du registre plus bas. Hors de cette exception écrite,
+aucun module ne lit le DOM d'un autre.
 
 Empilement, valeurs posées dans `pro.css` : `.skip` 10, `.uac-overlay` 40, `.boot-veil` 60, tous en
 `fixed` sauf le lien d'évitement. `#slot-nav` se place à 20, le voile d'un module à 25 et
@@ -170,12 +174,53 @@ leur puce soeur du premier domaine. La page ne leur publie aucun texte, et le
 module n'en invente pas : elles restent des libellés, et le compte est écrit par
 le gate (3, à ce jour) plutôt que promis ici.
 
-Le module tient un panneau par section servie, avec une région vivante par
-panneau, vide au chargement, et une annonce qui ne se répète jamais : deux
-gestes qui donnent la même phrase n'écrivent qu'une fois. La page porte neuf
-`role="status"`, donc neuf régions vivantes, et quatre d'entre elles annoncent
-une définition : les deux de ce module dans Parcours et Projets, et les deux que
-#28 tient dans Domaines.
+Le module ne tient plus de panneau par section : depuis #57, les puces vivent
+dans l'entrée qu'elles décrivent, et la fiche d'une puce s'ouvre sous les puces
+de cette même entrée, dans la même boîte. Le slot de chaque section ne porte donc
+que deux choses, une ligne d'aide lue et une région vivante vide au chargement,
+et l'annonce ne se répète jamais : deux gestes qui donnent la même phrase
+n'écrivent qu'une fois.
+
+La page porte **dix** `role="status"`, donc dix régions vivantes, et **trois**
+d'entre elles annoncent une définition : les deux de ce module, dans Parcours et
+Projets, et celle de #28 dans Domaines. Le compte a été écrit deux fois avant
+d'être juste, alors les voici nommées, une ligne chacune, avec ce que chacune
+annonce, mesuré sur la page servie :
+
+| Région vivante | Où elle vit | Ce qu'elle annonce |
+| -------------- | ----------- | ------------------ |
+| `#mode-annonce` | en-tête de `pro/index.html`, écrite par `pro.js` | le nom du mode appliqué à la bascule, Humain ou Administrateur |
+| `#copie-annonce` | en-tête, écrite par `pro.js` | le résultat de la copie du profil, copié ou copie impossible |
+| `#langue-annonce` | en-tête, écrite par `pro.js` | la langue appliquée, Français ou English |
+| `#apercu-annonce` | aperçu de l'explorateur, écrite par `pro.js` | le projet affiché dans l'aperçu, projet n sur total |
+| `.dm-detail-live` | Domaines, #28 | le nom et la définition de la compétence lue (une définition) |
+| `.dm-sr` | Domaines, #28 | le compte de compétences affichées, après un filtrage |
+| `.sr-live` de Parcours | slot Parcours, #39 | la définition de la puce active de Parcours (une définition) |
+| `.sr-live` de Projets | slot Projets, #39 | la définition de la puce active de Projets (une définition) |
+| `.cc-sr` | fenêtre Coco, #33 | l'ouverture et la fermeture de la fenêtre |
+| `.rb-annonce` | pop-up de démarrage, #6 | l'ouverture de la version rétro |
+
+Depuis #65, le vivier n'écrit plus dans la frise par déduction. La frise ouvre,
+par étape, une accroche vide (`div.fr-puces`, dans le corps de l'étape) et nomme
+l'étape qu'elle a identifiée (`data-etape="<id>"`, l'id que
+`parcours.experiences[]` ou `parcours.formation[]` porte dans le modèle). Le
+vivier écrit les puces dans l'accroche de l'étape que l'id nomme, et nulle part
+ailleurs, donc une étape déplacée dans le document n'emporte plus les puces de sa
+voisine. La frise n'identifie que si l'appariement avec le modèle est exact :
+deux listes de même longueur, un titre et une période qui se lisent pareil dans
+les deux langues, un id unique de chaque côté. Sinon aucune étape n'est nommée,
+et le vivier, en échec fermé, ne pose aucune puce : une étape retirée du document
+laisse la frise entière et zéro puce dans la section, plutôt que vingt puces dont
+quatre au mauvais endroit.
+
+L'identité demande la lecture du modèle, donc elle arrive après la peinture : la
+frise n'annonce son `pro:module-ready` qu'à ce moment-là, une seule fois, dans la
+branche où le modèle se lit comme dans celle où il échoue. Le vivier remplit
+Parcours sur ce signal, ou dès que son propre modèle arrive, et son remplissage
+est rejouable : l'ordre des deux lectures ne déplace aucune puce, et un second
+passage ne double rien. Son propre `pro:module-ready` continue de dire que ses
+deux slots sont servis, pas que chaque puce est peinte, et la porte de `pro/`
+compte les annonces, pas leur heure.
 
 Ce module peint dans deux slots et n'annonce pourtant qu'une fois : la règle de
 la table vaut pour un module, pas pour un slot. Le `detail` garde ses deux clés,
@@ -184,18 +229,20 @@ document, `#slot-skills-projets` aujourd'hui, calculé par
 `compareDocumentPosition` et non supposé par l'ordre du tableau : dans cette page
 la section Projets précède la section Parcours. Il n'y a pas de liste des slots,
 et c'est une décision, pas un oubli : le contrat dit qu'aucun module ne lit le
-DOM d'un autre, donc aucun consommateur n'a besoin de savoir que l'écriture est
-allée dans deux slots, et une liste ouvrirait une forme que personne ne lit en
+DOM d'un autre, hors la lecture écrite de #65, donc aucun consommateur n'a besoin
+de savoir que l'écriture est allée dans deux slots, et une liste ouvrirait une forme que personne ne lit en
 laissant croire qu'on peut s'y fier. Le jour où un consommateur en aura besoin,
 ce sera une décision de contrat, avec sa porte. Même raison pour le `title` des
 puces inertes : un `title` n'accepte pas de paire fr/en, donc il est réécrit à
 chaque bascule de langue, et pas seulement au chargement.
 
-Un panneau unique pour les deux sections obligerait à lire une définition à
-l'autre bout de la page : le panneau de Parcours reste donc dans Parcours, celui
-de Projets dans Projets, et #domaines garde le sien, celui de #28, que ce module
-ne touche ni en lecture ni en écriture. Le premier élément actif affiche sa fiche
-dès le chargement : c'est ce qui dit qu'une puce se lit.
+Une fiche par entrée, et chacune reste dans sa section : lire une définition de
+Projets depuis Parcours obligerait à traverser la page. La fiche de Parcours vit
+sous les puces de l'étape, celle de Projets sous les puces du projet, et
+#domaines garde la sienne, celle de #28, que ce module ne touche ni en lecture ni
+en écriture. Aucune ne s'ouvre au chargement, mesuré : zéro fiche ouverte et zéro
+puce active tant qu'aucun geste n'a eu lieu. C'est le geste qui ouvre la fiche,
+et c'est lui qui dit qu'une puce se lit.
 
 `tests.html` charge `/index.html`, la page rétro, et **aucun fichier de `pro/`** : une porte verte y prouve
 la non-régression de l'autre page, jamais le comportement d'un module. C'est pourquoi `pro/` a la sienne.

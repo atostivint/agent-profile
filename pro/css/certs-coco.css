@@ -1,7 +1,7 @@
-/* Module certs-coco : reperes animes, cartes de certifications, fenetre Coco.
-   Carte #33, et elle seule. Feuille chargee par pro/index.html, quatrieme des
-   six modules, donc apres pro.css et avant le garde-fou de langue inline qui
-   reste la derniere feuille lue.
+/* Module certs-coco : reperes animes, nid d'hexagones de certifications,
+   fenetre Coco. Cartes #33 et #72, et elles seules. Feuille chargee par
+   pro/index.html, quatrieme des six modules, donc apres pro.css et avant le
+   garde-fou de langue inline qui reste la derniere feuille lue.
 
    Cette feuille ne style ni .l-fr, ni .l-en, ni .fr-only, ni .en-only : les
    paires de libelles que le module ecrit dans ses slots restent au garde-fou
@@ -17,27 +17,31 @@
    fixe : or une modale dont le clic traverse n'est plus une modale, le piege de
    focus ne tenant plus contre la souris alors qu'il tient contre le clavier.
 
-   Les couleurs de TEXTE des cartes et du clin d'oeil viennent des jetons de
-   pro.css, qui portent deja les trois rendus (Humain clair, Humain sombre,
-   Administrateur). Aucune couleur de texte n'y est posee en rgba ni sous une
-   opacite d'ancetre : le contraste se mesure alors sur la seule composition des
-   fonds, et il tient AA dans les trois rendus.
+   Les couleurs de TEXTE des hexagones, de la carte HUD et du clin d'oeil
+   viennent des jetons de pro.css, qui portent deja les quatre rendus (Humain
+   clair, Humain sombre, Administrateur clair, Administrateur sombre). Aucune
+   couleur de texte n'y est posee en rgba ni sous une opacite d'ancetre : le
+   contraste se mesure alors sur la seule composition des fonds, et il tient AA
+   dans les quatre rendus.
 
    Deux endroits font exception, et chacun le dit a sa place : la pastille des
-   logos est blanche dans les trois rendus, parce que les PNG du depot sont des
-   traces transparents dont le mot AWS est noir ; et la fenetre Coco est une
-   fenetre Windows XP au sens propre, donc bleu Luna, creme et Tahoma en dur.
-   Ces deux-la ne suivent pas le theme, c'est ce qui les rend lisibles partout.
+   logos est blanche dans tous les rendus, parce que les PNG du depot sont des
+   traces transparents dont le mot AWS est noir (carte #58, mesuree) ; et la
+   fenetre Coco est une fenetre Windows XP au sens propre, donc bleu Luna, creme
+   et Tahoma en dur. Ces deux-la ne suivent pas le theme, c'est ce qui les rend
+   lisibles partout.
 
    Aucune regle de cette feuille ne sort de #slot-reperes, #slot-certs et
-   #slot-coco : pas une seule ligne ne vise <html>, et rien n'est pose sur
+   #slot-coco, et la seule regle qui nomme un noeud du document le fait pour
+   masquer l'ancienne liste sous une classe d'etat que le module pose, jamais
+   pour le styler. Pas une seule ligne ne vise <html>, et rien n'est pose sur
    l'element racine, ni classe ni style. Le verrou de defilement sous la modale
    est donc tenu par le script seul, qui ne touche a <html> que le temps de la
    fenetre (scroll-behavior: auto, retire a la fermeture), et la barre de
    defilement reste visible. Le pourquoi est mesure dans le commentaire du voile,
    plus bas. */
 
-/* ------------------------------------------- cartes de certifications */
+/* ------------------------------------------- certifications : nid d'abeille */
 
 /* Le module pose cette classe d'etat sur la section qui porte son slot, et
    c'est la feuille qui masque l'ancienne presentation : sans JavaScript la
@@ -47,70 +51,272 @@
   display: none;
 }
 
-.cc-certs {
+/* Le bloc du nid d'abeille et de sa carte HUD. Une colonne par defaut, deux des
+   que la place le permet : le nid a gauche, la carte a droite. La bascule est a
+   960 px. Mesure au seuil : a 960 la colonne de contenu vaut 896 px, le nid en
+   occupe 473, la gouttiere 28,8 et la carte 336, soit 838, donc 58 px de marge ;
+   posee a 900, la meme rangee arrivait a 838 pour 821 disponibles et la carte
+   finissait bord a bord avec la section, sans rogner mais sans air. En dessous,
+   la carte passe sous le nid et se cappe a 34 rem, pour qu'elle ne s'etire pas
+   sur les 896 px d'une section de 960. */
+.cc-hc {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: .85rem;
-  margin-block: 1.3rem 0;
+  gap: 1.2rem;
+  margin-block: 1.4rem 0;
+  justify-items: start;
+  justify-content: start;
 }
 
-@media (min-width: 620px) {
-  .cc-certs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 960px) {
+  .cc-hc {
+    grid-template-columns: minmax(0, auto) minmax(18rem, 21rem);
+    align-items: start;
+    gap: 1.8rem;
   }
 }
 
-.cc-card {
-  display: grid;
-  grid-template-columns: 2.2rem minmax(0, 1fr);
-  align-items: start;
-  gap: .15rem .8rem;
-  padding: .95rem 1rem 1rem;
+/* Le nid d'abeille. La geometrie est celle du badge AWS : pointe en haut,
+   largeur w, hauteur w * 2 / racine de 3, soit 1,1547 w. Les trois valeurs
+   vivent en variables pour que les deux rangees et les hexagones ne puissent
+   pas diverger.
+
+   Le dimensionnement suit la largeur de fenetre entre 7,8 rem et 10,5 rem, puis
+   se fige. Mesure a 1440 : la colonne de contenu vaut 1016 px, le nid en occupe
+   623 (trois hexagones de 168, deux gouttieres de 14,4 et la reserve d'un
+   demi-pas de la rangee basse), la carte 336 a partir de 653, et il reste 27 px
+   de marge a droite. A 768, hors deux colonnes, le nid occupe 473 dans 692. */
+.cc-hexes {
+  --cc-hex-w: clamp(7.8rem, 12vw, 10.5rem);
+  --cc-hex-gap: .9rem;
+  --cc-hex-h: calc(var(--cc-hex-w) * 1.1547);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding-block: .2rem .5rem;
+  /* La rangee basse depasse a droite d'un demi-pas : cette reserve lui fait de
+     la place dans la boite, sans deplacer la rangee haute. Sans elle, le nid
+     sortait de sa colonne de 93,5 px a 1440 et la rangee basse repeignait par
+     dessus la carte HUD, qui commencait 60 px trop tot. Mesure de la carte #72 :
+     a 1440, le nid occupe 624 px et la carte commence a 653. */
+  padding-inline-end: calc((var(--cc-hex-w) + var(--cc-hex-gap)) / 2);
+}
+
+.cc-hex-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--cc-hex-gap);
+}
+
+/* L'emboitement, calcule et pas copie a l'oeil. Pour deux hexagones a pointe en
+   haut de largeur w et de hauteur h, l'arete oblique basse du premier a pour
+   normale (1/2, racine de 3 sur 2). Deux hexagones dont le second est decale de
+   (dx, dy) separent leurs aretes obliques de dx / 2 + dy * 0,866 - w / 4 -
+   0,6495 h. Avec dx = (w + g) / 2, cette quantite vaut exactement g quand
+   dy = 0,75 h + 0,866 g : la rangee basse remonte donc de 0,25 h - 0,866 g, la
+   valeur ecrite ci-dessous. Aucune constante arrondie la-dedans, et pas de
+   valeur recopiee d'une maquette : la maquette de reference remontait de 0,22 h
+   avec la meme gouttiere, ce qui serrait les rangees de 3 px de plus que la
+   gouttiere horizontale. Ici les deux gouttieres sont egales, et la carte #72 le
+   mesure a 360, 414, 768 et 1440 px plutot que de le supposer.
+
+   Sous 720 px, la translation et la remontee sont annulees : les deux rangees
+   s'effacent et les six hexagones deviennent six cases d'une grille a deux
+   colonnes, trois rangees de deux, ou rien ne peut depasser a droite. */
+.cc-hex-row-2 {
+  margin-block-start: calc(var(--cc-hex-h) * -.25 + var(--cc-hex-gap) * .866);
+  transform: translateX(calc((var(--cc-hex-w) + var(--cc-hex-gap)) / 2));
+}
+
+/* Un hexagone : un lien vers la verification chez l'emetteur, un SVG de fond et
+   une pile de contenu. La boite est rectangulaire et les coins sortent de
+   l'hexagone peint : c'est la maquette, et la zone cliquable deborde donc
+   legerement du trait. Assumer le rectangle plutot que decouper avec
+   clip-path, qui emporterait le trait de focus avec lui. */
+.cc-hex {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--cc-hex-w);
+  aspect-ratio: 100 / 115.47;
+  color: var(--ink);
+  text-decoration: none;
+  transition: filter .18s ease, transform .18s ease;
+}
+
+.cc-hex-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cc-hex-fond {
+  fill: var(--panel);
+  stroke: var(--rule);
+  stroke-width: 1.4;
+  transition: stroke .18s ease;
+}
+
+.cc-hex-trait {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: .38;
+  stroke-width: 1;
+  transition: stroke-opacity .18s ease;
+}
+
+/* L'hexagone dont la carte HUD est celle qui s'affiche garde le trait d'accent :
+   la carte dit de qui elle parle, et le nid le dit aussi, sans couleur neuve. */
+.cc-hex:hover .cc-hex-fond,
+.cc-hex:focus-visible .cc-hex-fond,
+.cc-hex[aria-expanded="true"] .cc-hex-fond {
+  stroke: var(--accent);
+}
+
+.cc-hex:hover .cc-hex-trait,
+.cc-hex:focus-visible .cc-hex-trait,
+.cc-hex[aria-expanded="true"] .cc-hex-trait {
+  stroke-opacity: .95;
+}
+
+/* Le seul mouvement de cette feuille hors fenetre Coco, et il est coupe quand
+   la personne a demande moins de mouvement. Le survol ne change ni taille ni
+   position de la boite au repos : il leve l'hexagone de 2 px, ce qui ne deplace
+   aucun texte et ne cree aucun chevauchement avec la rangee du dessus. */
+@media (prefers-reduced-motion: no-preference) {
+  .cc-hex:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 6px 14px var(--glow));
+  }
+}
+
+.cc-hex-txt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+  width: 76%;
+  text-align: center;
+}
+
+/* Le grand logo, et la pastille blanche qui le porte.
+
+   La pastille est BLANCHE dans tous les rendus, et ce n'est pas un oubli de
+   jeton. Les deux PNG du depot (img/aws_logo.png, img/azure_logo.png) sont des
+   traces sur fond transparent : le mot AWS est noir, la marque Azure est bleue.
+   Sur le fond sombre de la page, qui est le defaut depuis la carte #43, le mot
+   noir disparaissait dans la pastille et il ne restait que le sourire orange.
+
+   Mesure sur le pixel peint, carte #58 : le mot valait 11,83 a la mesure de la
+   revue et 12,22 au pixel le plus sombre de son releve, l'ecart n'etant que la
+   fenetre de recadrage. Avant, le meme mot sur la pastille sombre valait 1,26,
+   donc invisible. La marque Azure, bleue, valait 9,13 sur le meme blanc.
+
+   La carte #72 a refait la mesure sur le logo agrandi, dans les quatre rendus de
+   la feuille, et la pastille n'a pas bouge d'un canal : fond #ffffff partout,
+   mot AWS #252f3e a 13,51, marque Azure #0078d4 a 4,53. La valeur du mot monte
+   parce que la mesure lit la couleur dominante de la marque la ou #58 lisait son
+   pixel le plus sombre, sur un cadrage plus serre ; l'ecart est la methode, pas
+   la peinture. Un filtre dependrait du rendu et ne vaudrait que pour une image ;
+   la couleur en dur, elle, les aligne tous les quatre. */
+.cc-hex-logo {
+  display: block;
+  width: 38%;
+  aspect-ratio: 1;
+  padding: .24rem;
+  border: 1px solid #c3ccd4;
+  border-radius: 5px;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+.cc-hex-nom {
+  display: block;
+  margin: 0;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.cc-hex-niveau {
+  display: block;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .58rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* A 719 px et moins, le nid passe a deux colonnes propres : les deux rangees du
+   document s'effacent (display: contents) et leurs six hexagones deviennent six
+   cases de la meme grille, trois rangees de deux, sans decalage ni translation.
+   Rien ne peut donc depasser a droite : la colonne fait la moitie de la
+   largeur disponible, et l'hexagone la remplit. La carte HUD se deplie sous le
+   nid au premier geste, et reste masquee jusque-la : a 360 px elle prendrait
+   tout l'ecran pour un hexagone qu'on n'a pas encore choisi. */
+@media (max-width: 719px) {
+  .cc-hexes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    justify-items: center;
+    gap: var(--cc-hex-gap);
+    padding-inline-end: 0;
+  }
+
+  .cc-hex-row {
+    display: contents;
+  }
+
+  .cc-hex-row-2 {
+    margin-block-start: 0;
+    transform: none;
+  }
+
+  .cc-hex {
+    width: 100%;
+    max-width: 11rem;
+  }
+
+  .cc-hc:not([data-cc-hud="ouvert"]) .cc-hud {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------- la carte HUD */
+
+/* Une seule carte, dans le flux, sous le nid a une colonne et a droite du nid
+   des 900 px. Pas de position: fixed et pas de z-index : le contrat n'autorise
+   que 25 dans un slot, et une bulle flottante devrait en plus se replacer a
+   chaque largeur pour ne pas sortir de l'ecran. Une carte dans le flux ne peut
+   pas deborder, ne masque aucun texte et se lit au clavier sans piege. */
+.cc-hud {
+  width: 100%;
+  max-width: 34rem;
+  padding: .95rem 1rem 1.05rem;
   border: 1px solid var(--rule);
   border-radius: 6px;
   background: var(--panel);
   box-shadow: var(--shadow);
 }
 
-/* Le logo est un repere de lecture, pas une information : l'emetteur est ecrit
-   en toutes lettres juste a cote, donc l'image est decorative (alt vide) et le
-   nom accessible de la carte vient de son titre.
-
-   La pastille est BLANCHE dans les trois rendus, et ce n'est pas un oubli de
-   jeton. Les deux PNG du depot (img/aws_logo.png, img/azure_logo.png) sont des
-   traces sur fond transparent : le mot AWS est noir, la marque Azure est bleue.
-   Sur le fond sombre de la page, qui est le defaut depuis la carte #43, le mot
-   noir disparaissait dans la pastille et il ne restait que le sourire orange.
-
-   Mesure sur le pixel peint, et une seule valeur parce que la pastille est la
-   meme dans les trois rendus : le mot vaut 11,83 a la mesure de la revue de la
-   carte, et 12,22 au pixel le plus sombre de mon releve, l ecart n etant que la
-   fenetre de recadrage. Avant, le meme mot sur la pastille sombre valait 1,26,
-   donc invisible. La marque Azure, bleue, vaut 9,13 sur le meme blanc. Les trois
-   rendus donnent le meme couple pastille et mot : la couleur en dur est
-   justement ce qui les aligne. La page racine avait deja tranche la meme
-   question le 2026-11-21 (decisions.md) en posant les logos sur fond clair ;
-   c'est la meme reponse, portee par la carte et pas par un filtre : un filtre
-   dependrait du rendu et ne vaudrait que pour une image. */
-.cc-logo {
-  width: 2.2rem;
-  height: 2.2rem;
-  padding: .3rem;
-  border: 1px solid #c3ccd4;
-  border-radius: 4px;
-  background: #ffffff;
-  object-fit: contain;
-}
-
-/* La colonne de texte est une pile : le lien de verification tombe en bas de la
-   carte, donc les liens de deux cartes de la meme rangee s'alignent, quelle que
-   soit la longueur du nom. */
-.cc-card-body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  align-self: stretch;
-  min-width: 0;
+/* Les pages sont construites une fois, toutes, et seule celle de l'hexagone
+   choisi est visible : changer de choix ne reecrit donc aucun texte, et les
+   pages cachees sortent de l'arbre d'accessibilite et de l'ordre de tabulation
+   par l'attribut hidden, pas par une opacite. */
+.cc-hud-page[hidden] {
+  display: none;
 }
 
 .cc-emetteur {
@@ -165,13 +371,74 @@
   background: currentColor;
 }
 
-/* Le lien de verification est le seul geste de la carte, et la carte n'en a pas
-   d'autre : son anneau de focus vient de pro.css (:focus-visible), et son
-   soulignement est la cible elle-meme, pas une decoration. */
+/* Les puces de competences liees, lues dans le vivier centralise du modele de
+   contenu (competences.registre). Le libelle et la definition viennent de la,
+   jamais d'ici : ce module ne nomme aucune competence en dur.
+
+   Une puce peut n'avoir aucune definition : le modele porte definition: null
+   pour 86 des 116 entrees du registre, et le brief de la carte #72 le dit (65
+   des 94 puces affichees sont dans ce cas). La ligne de remplacement est en
+   --ink-3, mesuree AA sur le fond de la carte dans les quatre rendus, et elle
+   ne remplace pas la puce : le libelle reste, seule la phrase manque. */
+.cc-puces-titre {
+  margin: .9rem 0 .45rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cc-puces {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cc-puce {
+  padding-inline-start: .55rem;
+  border-inline-start: 2px solid var(--rule);
+}
+
+.cc-puce-nom {
+  display: block;
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.cc-puce-def {
+  display: block;
+  margin: .1rem 0 0;
+  font-size: .78rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.cc-puce-vide {
+  display: block;
+  margin: .1rem 0 0;
+  font-family: var(--mono);
+  font-size: .7rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+/* Le lien de verification est le seul geste de la carte. Son anneau de focus
+   vient de pro.css (:focus-visible) et son soulignement est la cible elle-meme,
+   pas une decoration. Sous 720 px il devient un bouton pleine largeur, cible de
+   44 px : c'est le geste que la carte #72 demande sur mobile, ou l'hexagone
+   deplie la carte au lieu de naviguer. */
 .cc-lien {
   display: inline-block;
-  margin-block: auto 0;
-  padding-block-start: .45rem;
+  margin-block-start: .8rem;
+  padding-block-end: .1rem;
   font-family: var(--mono);
   font-size: .74rem;
   color: var(--accent);
@@ -186,6 +453,25 @@
 .cc-lien-fleche {
   padding-inline-start: .15rem;
   font-size: .8em;
+}
+
+@media (max-width: 719px) {
+  .cc-lien {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    margin-block-start: .9rem;
+    padding: .35rem .8rem;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--veil-1);
+  }
+
+  .cc-lien:hover {
+    border-bottom-width: 1px;
+    background: var(--veil-2);
+  }
 }
 
 /* ------------------------------------------------ clin d'oeil du pied */
@@ -322,7 +608,7 @@
    Ses couleurs sont donc en dur, comme celles de l'ecran de demarrage : la
    fenetre ne suit ni le rendu clair, ni le rendu sombre, ni le mode
    Administrateur, et son contraste se mesure une fois. C'est ce qui la rend
-   reconnaissable comme une fenetre XP dans les trois rendus, au lieu d'une
+   reconnaissable comme une fenetre XP dans les quatre rendus, au lieu d'une
    imitation qui s'assombrit avec la page.
 
    Contrastes calcules sur chaque arret du degrade, texte blanc : 4,91 en haut,
@@ -436,10 +722,10 @@
   background: #ffffff;
 }
 
-/* Le seul mouvement du module : l'ouverture de la fenetre, et il est coupe
-   quand la personne a demande moins de mouvement. Les compteurs de la section
-   Reperes ne sont pas animes par cette feuille : c'est le JavaScript qui les
-   pose a leur valeur finale d'emblee dans ce cas. */
+/* Le seul mouvement de la fenetre : son ouverture, et il est coupe quand la
+   personne a demande moins de mouvement. Les compteurs de la section Reperes ne
+   sont pas animes par cette feuille : c'est le JavaScript qui les pose a leur
+   valeur finale d'emblee dans ce cas. */
 @media (prefers-reduced-motion: no-preference) {
   .cc-veil:not([hidden]) .cc-win {
     animation: cc-pop .16s ease-out both;
@@ -458,15 +744,11 @@
   }
 }
 
-/* Sur un ecran tres etroit, la carte passe sur une colonne et le logo reste
-   dans son coin : la grille tient sans deborder, le texte se replie. */
+/* Sur un ecran tres etroit, la pastille du logo garde sa taille relative et les
+   deux colonnes du nid restent deux : la seule chose qui change est la marge de
+   la carte HUD, pour que le texte ne colle pas au bord. */
 @media (max-width: 360px) {
-  .cc-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cc-logo {
-    width: 1.8rem;
-    height: 1.8rem;
+  .cc-hud {
+    padding: .8rem .75rem .9rem;
   }
 }

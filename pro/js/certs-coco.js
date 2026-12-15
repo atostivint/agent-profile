@@ -1,6 +1,6 @@
-/* Module certs-coco : reperes animes, cartes de certifications, fenetre Coco.
-   Carte #33, et elle seule. Slots : #slot-reperes, #slot-certs, #slot-coco.
-   Charge par pro/index.html en defer, apres pro.js.
+/* Module certs-coco : reperes animes, nid d'hexagones de certifications,
+   fenetre Coco. Cartes #33 et #72, et elles seules. Slots : #slot-reperes,
+   #slot-certs, #slot-coco. Charge par pro/index.html en defer, apres pro.js.
 
    Trois responsabilites, et rien d'autre.
    1. Les compteurs de la section Reperes s'incrementent une seule fois, a la
@@ -8,11 +8,13 @@
       Rien n'est rejoue, et rien n'est ajoute a la section : la valeur finale
       est celle du document, reposee a l'octet pres. Moins de mouvement : le
       document n'est jamais touche, donc la valeur finale est la d'emblee.
-   2. Les certifications du modele de contenu deviennent des cartes : nom,
-      emetteur, periode, statut et le lien de verification du modele, avec le
-      logo de l'emetteur deja present dans le depot. Aucune donnee n'est ecrite
-      ici : tout est lu dans data/content-model.json, et a defaut dans la liste
-      de la section, qui vient du meme modele.
+   2. Les certifications du modele de contenu deviennent six hexagones en nid
+      d'abeille (#72) : grand logo de l'emetteur, titre court et niveau dans
+      l'hexagone, et une carte HUD qui donne le titre complet, la periode, le
+      statut, les competences liees du vivier et le lien de verification du
+      modele. Aucune donnee n'est ecrite ici : tout est lu dans
+      data/content-model.json, et a defaut dans la liste de la section, qui
+      vient du meme modele.
    3. Le clin d'oeil du pied devient un bouton qui ouvre une mini-fenetre style
       Windows avec la photo de Coco. Le focus est deplace dedans a l'ouverture,
       piege tant qu'elle est ouverte, et rendu au declencheur a la fermeture.
@@ -231,10 +233,113 @@
     observateur.observe(cible);
   }
 
-  /* ------------------------------------ 2. cartes de certifications */
+  /* ------------------------------- 2. nid d'abeille des certifications */
+
+  /* Les quatre niveaux que portent les noms du modele. Le niveau affiche par un
+     hexagone est le mot du nom de la certification, jamais une table a moi : une
+     certification dont le nom n'en porte aucun n'affiche aucun niveau, et la
+     carte HUD garde alors son seul emetteur. */
+  var NIVEAUX = ['Professional', 'Associate', 'Practitioner', 'Expert'];
+
+  /* Les prefixes commerciaux que les noms du modele portent deja. Ils sont
+     retires du titre court de l'hexagone, ou ils mangeraient la place du grand
+     logo, et jamais du titre complet de la carte HUD, qui est le nom du modele
+     a l'octet pres. */
+  var PREFIXES = [/^AWS Certified\s+/i, /^Microsoft Certified:\s*/i];
+
+  /* Les competences liees a chaque certification, par l'id du modele.
+
+     Ce que le modele ne porte pas, et qu'il faut dire ici : ses six entrees de
+     certifications n'ont que id, nom, emetteur, periode, statut, verification et
+     source. Aucun champ ne relie une certification a une competence ; le vivier
+     (competences.registre) est une liste plate, et ce sont les entrees de
+     parcours et de projets qui portent leurs cles. Le lien ci-dessous est donc
+     une association editoriale de ce module, pas une donnee du modele. Trois
+     garde-fous pour qu'elle ne puisse pas mentir :
+       - une cle absente du registre charge est retiree a l'affichage, donc
+         aucune competence qui n'existe pas dans le vivier ne peut etre peinte ;
+       - le libelle et la definition affiches viennent du registre seul, jamais
+         de cette table ;
+       - si le modele ne se lit pas, la liste est vide et le bloc de puces
+         disparait entierement, plutot que d'afficher des libelles sans source.
+     La piste pour que cette table n'existe plus un jour : un champ
+     certifications[].competences dans data/content-model.json, lu comme le font
+     deja parcours.experiences[].competences. Ce fichier n'est pas a moi. */
+  var LIENS = {
+    'solutions-architect-professional': ['iam', 'organizations', 'landing-zones'],
+    'devops-engineer-professional': ['terraform', 'github-actions', 'ci-cd'],
+    'developer-associate': ['lambda', 'python', 'cdk'],
+    'ai-practitioner': ['bedrock', 'rag', 'llmops'],
+    'azure-devops-engineer-expert': ['azure-devops', 'ci-cd', 'azure-arm'],
+    'azure-security-engineer-associate': ['entra-id', 'key-vault', 'chiffrement']
+  };
+
+  function niveauDe(nom) {
+    for (var i = 0; i < NIVEAUX.length; i += 1) {
+      if (new RegExp('(^|[\\s-])' + NIVEAUX[i] + '\\s*$', 'i').test(nom)) {
+        return NIVEAUX[i];
+      }
+    }
+    return '';
+  }
+
+  /* Le titre court : le nom du modele, moins le prefixe commercial et moins le
+     niveau, qui est deja ecrit sous le titre dans l'hexagone. Un nom qui ne
+     laisse rien apres ces deux retraits garde son nom entier : mieux vaut un
+     titre long qu'un hexagone vide. */
+  function sujetDe(nom, niveau) {
+    var texte = nom;
+    PREFIXES.forEach(function (motif) {
+      texte = texte.replace(motif, '');
+    });
+    if (niveau) {
+      texte = texte.replace(new RegExp('[\\s-]*' + niveau + '\\s*$', 'i'), '');
+    }
+    texte = net(texte);
+    return texte || nom;
+  }
+
+  /* Le vivier centralise, en lecture seule, indexe par sa cle stable. Une entree
+     sans definition dans les deux langues vaut null : c'est l'etat que le brief
+     de la carte #72 decrit, 86 des 116 entrees du registre n'ont aucune phrase,
+     et la puce doit le dire sans disparaitre. */
+  function lireRegistre(modele) {
+    var brut = modele && modele.competences && modele.competences.registre;
+    var parCle = {};
+    if (!Array.isArray(brut)) {
+      return parCle;
+    }
+    brut.forEach(function (entree) {
+      if (!entree || typeof entree.cle !== 'string') {
+        return;
+      }
+      var def = entree.definition;
+      parCle[entree.cle] = {
+        libelle: pairOuMeme(entree.libelle),
+        definition: def && def.fr ? pairOuMeme(def) : null
+      };
+    });
+    return parCle;
+  }
+
+  /* Les puces d'une certification, dans l'ordre de la table, et seulement celles
+     que le vivier connait. Une cle inconnue est retiree sans bruit : la carte
+     n'affiche jamais une competence qu'elle ne peut pas sourcer. */
+  function pucesDe(cle, registre) {
+    var sortie = [];
+    (LIENS[cle] || []).forEach(function (k) {
+      var entree = registre[k];
+      if (!entree) {
+        return;
+      }
+      sortie.push({ nom: entree.libelle, definition: entree.definition });
+    });
+    return sortie;
+  }
 
   function normaliserModele(modele) {
     var liste = (modele && modele.certifications) || [];
+    var registre = lireRegistre(modele);
     var actives = [];
     liste.forEach(function (c) {
       if (!c || !c.verification || !c.nom) {
@@ -246,17 +351,23 @@
       if (/expir|p[ée]rim|obsolet|retir/i.test(statut.fr + ' ' + statut.en)) {
         return;
       }
+      var nom = pairOuMeme(c.nom);
+      var niveau = niveauDe(nom.fr) || niveauDe(nom.en);
       var debut = pairOuMeme(c.periode && c.periode.debut);
       var fin = pairOuMeme(c.periode && c.periode.fin);
       actives.push({
-        nom: pairOuMeme(c.nom),
+        cle: typeof c.id === 'string' ? c.id : '',
+        nom: nom,
         emetteur: pairOuMeme(c.emetteur),
+        niveau: niveau,
+        sujet: { fr: sujetDe(nom.fr, niveau), en: sujetDe(nom.en, niveau) },
         periode: {
           fr: net(debut.fr + ' \u00e0 ' + fin.fr),
           en: net(debut.en + ' to ' + fin.en)
         },
         statut: statut,
-        verification: String(c.verification)
+        verification: String(c.verification),
+        puces: pucesDe(c.id, registre)
       });
     });
     return actives;
@@ -279,9 +390,16 @@
         var nom = net(lien.textContent);
         var paires = meta.querySelectorAll('.l-fr, .l-en');
         var premier = net(meta.firstChild ? meta.firstChild.textContent : '');
+        var niveau = niveauDe(nom);
         sortie.push({
+          /* Sans modele, il n'y a pas de vivier : la carte n'affiche aucune
+             puce plutot que d'en inventer une. Le repli est deja un cas de
+             panne, il ne doit pas en ajouter un second. */
+          cle: '',
           nom: { fr: nom, en: nom },
           emetteur: { fr: premier.replace(/[\/\s]+$/, ''), en: premier.replace(/[\/\s]+$/, '') },
+          niveau: niveau,
+          sujet: { fr: sujetDe(nom, niveau), en: sujetDe(nom, niveau) },
           periode: {
             fr: paires[0] ? net(paires[0].textContent) : '',
             en: paires[1] ? net(paires[1].textContent) : ''
@@ -290,7 +408,8 @@
             fr: paires[2] ? net(paires[2].textContent) : '',
             en: paires[3] ? net(paires[3].textContent) : ''
           },
-          verification: lien.getAttribute('href')
+          verification: lien.getAttribute('href'),
+          puces: []
         });
       }
     );
@@ -306,40 +425,122 @@
     return '';
   }
 
-  function carteCert(cert) {
-    var carte = noeud('li', 'cc-card');
+  /* Le seul SVG du module, ecrit une fois : la geometrie du badge AWS, pointe en
+     haut, dans une boite de 100 sur 115,47 (la largeur fois deux sur racine de
+     trois). Le trait interieur est decale de 5 unites, comme la maquette de
+     reference, et il ne porte aucun texte : il est decoratif et sort de l'arbre
+     d'accessibilite. */
+  var HEX_SVG = '<svg class="cc-hex-svg" viewBox="0 0 100 115.47" aria-hidden="true" focusable="false">' +
+    '<polygon class="cc-hex-fond" points="50,2 98,30 98,85 50,113 2,85 2,30" />' +
+    '<polygon class="cc-hex-trait" points="50,7 93,32 93,83 50,108 7,83 7,32" />' +
+    '</svg>';
 
+  /* Un hexagone : la verification chez l'emetteur, le grand logo de l'emetteur
+     sur sa pastille, le titre court et le niveau. Le lien garde l'adresse du
+     modele telle quelle, comme les six liens de la liste du document, et ne
+     l'ouvre pas dans un onglet neuf : la page ne change pas la facon dont un
+     lien sortant se comporte.
+
+     aria-expanded dit si la carte HUD montre cet hexagone ; sur mobile, ou la
+     carte est repliee, il dit aussi qu'un geste la deplie. */
+  function hexagone(cert, i) {
+    var a = noeud('a', 'cc-hex');
+    a.setAttribute('href', cert.verification);
+    a.setAttribute('aria-controls', 'cc-hud');
+    a.setAttribute('aria-expanded', 'false');
+    a.setAttribute('data-cc-hex', String(i));
+    a.innerHTML = HEX_SVG;
+
+    var txt = noeud('span', 'cc-hex-txt');
+
+    /* Le meme emetteur, le meme PNG, la meme pastille blanche que la carte #58 :
+       le logo n'a pas bouge de nature, il a grandi. */
     var fichier = logoEmetteur(net(cert.emetteur.fr));
     if (fichier) {
-      var logo = noeud('img', 'cc-logo');
+      var logo = noeud('img', 'cc-hex-logo');
       logo.setAttribute('src', fichier);
       logo.setAttribute('alt', '');
       logo.setAttribute('aria-hidden', 'true');
-      /* Ni width ni height : le PNG du depot ne fait pas 35 sur 35, et la boite
-         est tenue par la feuille (2,2rem, object-fit: contain). Ecrire un ratio
-         faux pour un cadre fixe ne servirait a rien. */
       logo.setAttribute('loading', 'lazy');
       logo.setAttribute('decoding', 'async');
-      carte.appendChild(logo);
+      txt.appendChild(logo);
     }
 
-    var corps = noeud('div', 'cc-card-body');
+    var sujet = noeud('span', 'cc-hex-nom');
+    sujet.appendChild(paire(cert.sujet.fr, cert.sujet.en));
+    txt.appendChild(sujet);
+
+    if (cert.niveau) {
+      /* Le niveau est un mot du nom officiel, identique dans les deux langues :
+         il n'a pas de paire, il n'a qu'une orthographe. */
+      var niveau = noeud('span', 'cc-hex-niveau');
+      niveau.textContent = cert.niveau;
+      txt.appendChild(niveau);
+    }
+
+    a.appendChild(txt);
+    return a;
+  }
+
+  /* Une page de carte HUD : ce que l'hexagone ne peut pas dire. Toutes les pages
+     sont construites une fois, et seule celle de l'hexagone choisi est visible,
+     donc changer de choix ne reecrit aucun texte et ne rejoue aucune paire. */
+  function pageHud(cert, i) {
+    var page = noeud('div', 'cc-hud-page');
+    page.setAttribute('data-cc-page', String(i));
+    page.hidden = true;
 
     var emetteur = noeud('p', 'cc-emetteur');
-    emetteur.appendChild(paire(cert.emetteur.fr, cert.emetteur.en));
-    corps.appendChild(emetteur);
+    var suffixe = cert.niveau ? ' / ' + cert.niveau : '';
+    emetteur.appendChild(paire(cert.emetteur.fr + suffixe, cert.emetteur.en + suffixe));
+    page.appendChild(emetteur);
 
     var nom = noeud('h3', 'cc-nom');
     nom.appendChild(paire(cert.nom.fr, cert.nom.en));
-    corps.appendChild(nom);
+    page.appendChild(nom);
 
-    var meta = noeud('p', 'cc-meta');
-    meta.appendChild(paire(cert.periode.fr, cert.periode.en));
-    corps.appendChild(meta);
+    var periode = noeud('p', 'cc-meta');
+    periode.appendChild(paire(cert.periode.fr, cert.periode.en));
+    page.appendChild(periode);
 
-    var statut = noeud('p', 'cc-statut');
-    statut.appendChild(paire(cert.statut.fr, cert.statut.en));
-    corps.appendChild(statut);
+    if (cert.statut.fr || cert.statut.en) {
+      var statut = noeud('p', 'cc-statut');
+      statut.appendChild(paire(cert.statut.fr, cert.statut.en));
+      page.appendChild(statut);
+    }
+
+    /* Les puces du vivier. Le bloc entier disparait quand il n'y a rien a
+       montrer, titre compris : un titre suivi du vide serait une promesse. */
+    if (cert.puces.length) {
+      var titrePuces = noeud('p', 'cc-puces-titre');
+      titrePuces.appendChild(paire('Comp\u00e9tences li\u00e9es', 'Related skills'));
+      page.appendChild(titrePuces);
+
+      var listePuces = noeud('ul', 'cc-puces');
+      cert.puces.forEach(function (puce) {
+        var item = noeud('li', 'cc-puce');
+
+        var libelle = noeud('span', 'cc-puce-nom');
+        libelle.appendChild(paire(puce.nom.fr, puce.nom.en));
+        item.appendChild(libelle);
+
+        /* L'etat sobre : la puce garde son libelle et dit que le vivier n'a pas
+           encore de phrase pour elle. Il n'est pas ecrit ici qu'une definition
+           arrive, seulement qu'il n'y en a pas. */
+        if (puce.definition) {
+          var definition = noeud('span', 'cc-puce-def');
+          definition.appendChild(paire(puce.definition.fr, puce.definition.en));
+          item.appendChild(definition);
+        } else {
+          var vide = noeud('span', 'cc-puce-vide');
+          vide.appendChild(paire('d\u00e9finition \u00e0 venir', 'definition pending'));
+          item.appendChild(vide);
+        }
+
+        listePuces.appendChild(item);
+      });
+      page.appendChild(listePuces);
+    }
 
     var lien = noeud('a', 'cc-lien');
     lien.setAttribute('href', cert.verification);
@@ -354,21 +555,111 @@
     fleche.setAttribute('aria-hidden', 'true');
     fleche.textContent = '\u2197';
     lien.appendChild(fleche);
-    corps.appendChild(lien);
+    page.appendChild(lien);
 
-    carte.appendChild(corps);
-    return carte;
+    return page;
   }
 
-  function dessinerCartes(liste) {
-    var listeCartes = noeud('ul', 'cc-certs');
-    liste.forEach(function (cert) {
-      listeCartes.appendChild(carteCert(cert));
+  /* L'hexagone choisi. Le drapeau ouvrir n'est vrai qu'au geste : au chargement
+     la carte est remplie mais reste repliee sur mobile, ou elle prendrait tout
+     l'ecran pour une certification que personne n'a demandee. Sur desktop, la
+     feuille l'affiche de toute facon. */
+  var hexes = [];
+  var pages = [];
+  var hote = null;
+  var rang = 0;
+  var ouvertParGeste = false;
+
+  /* Le seuil lu ici est celui de la feuille, mot pour mot : au-dessus de 719 px
+     la carte est visible sans geste, en dessous elle attend qu'on la demande. */
+  var petitEcran = window.matchMedia
+    ? window.matchMedia('(max-width: 719px)')
+    : null;
+
+  /* La carte repliee n'est montree a personne : tant qu'aucun geste ne l'a
+     demandee, aucun hexagone ne peut donc annoncer qu'il deplie quelque chose.
+     Le calcul est refait a chaque changement de largeur, sinon un passage de
+     1440 a 360 laisserait un aria-expanded vrai sur une carte invisible. */
+  function etats() {
+    var montre = ouvertParGeste || !(petitEcran && petitEcran.matches);
+    hexes.forEach(function (hex, j) {
+      hex.setAttribute('aria-expanded', montre && j === rang ? 'true' : 'false');
+    });
+  }
+
+  function selectionner(i, ouvrir) {
+    if (!hote) {
+      return;
+    }
+    rang = i;
+    if (ouvrir) {
+      ouvertParGeste = true;
+      hote.setAttribute('data-cc-hud', 'ouvert');
+    }
+    pages.forEach(function (page, j) {
+      page.hidden = j !== i;
+    });
+    etats();
+  }
+
+  if (petitEcran) {
+    if (petitEcran.addEventListener) {
+      petitEcran.addEventListener('change', etats);
+    } else if (petitEcran.addListener) {
+      petitEcran.addListener(etats);
+    }
+  }
+
+  function dessinerHexagones(liste) {
+    var racineCartes = noeud('div', 'cc-root cc-root-certs');
+
+    hote = noeud('div', 'cc-hc');
+    var nid = noeud('div', 'cc-hexes');
+    var rangee1 = noeud('div', 'cc-hex-row cc-hex-row-1');
+    var rangee2 = noeud('div', 'cc-hex-row cc-hex-row-2');
+    var carte = noeud('div', 'cc-hud');
+    carte.id = 'cc-hud';
+
+    /* Trois en haut et trois decales d'un demi-hexagone en dessous, comme la
+       maquette : la coupure est au milieu de la liste du modele, et une liste
+       plus courte laisse simplement la deuxieme rangee vide. */
+    var milieu = Math.ceil(liste.length / 2);
+
+    liste.forEach(function (cert, i) {
+      var hex = hexagone(cert, i);
+      (i < milieu ? rangee1 : rangee2).appendChild(hex);
+      hexes.push(hex);
+      hex.addEventListener('mouseenter', function () {
+        selectionner(i, true);
+      });
+      hex.addEventListener('focus', function () {
+        selectionner(i, true);
+      });
+      /* Le geste : il choisit toujours l'hexagone. Sous 720 px il ne navigue
+         pas, et la carte depliee porte alors le bouton direct ; au-dessus, le
+         clic garde son sens de lien et ouvre la verification. Le seuil est
+         celui de la feuille, lu sur la meme requete, donc les deux ne peuvent
+         pas diverger. */
+      hex.addEventListener('click', function (ev) {
+        selectionner(i, true);
+        if (petitEcran && petitEcran.matches) {
+          ev.preventDefault();
+        }
+      });
+
+      var page = pageHud(cert, i);
+      carte.appendChild(page);
+      pages.push(page);
     });
 
-    var racineCartes = noeud('div', 'cc-root cc-root-certs');
-    racineCartes.appendChild(listeCartes);
+    nid.appendChild(rangee1);
+    nid.appendChild(rangee2);
+    hote.appendChild(nid);
+    hote.appendChild(carte);
+    racineCartes.appendChild(hote);
     slots.certs.appendChild(racineCartes);
+
+    selectionner(0, false);
 
     /* Classe d'etat sur la section qui porte le slot : c'est la feuille du
        module qui masque l'ancienne liste, et sans JavaScript la classe n'existe
@@ -378,8 +669,8 @@
       section.classList.add('cc-cards-on');
     }
 
-    /* Les noms accessibles des liens ont ete ecrits avec les cartes : la passe
-       d'attributs tourne donc une seconde fois, apres elles, dans la langue du
+    /* Les noms accessibles des liens ont ete ecrits avec les hexagones : la passe
+       d'attributs tourne donc une seconde fois, apres eux, dans la langue du
        document a cet instant. */
     poserAttributsLangue();
   }
@@ -437,7 +728,7 @@
       })
       .then(function (liste) {
         if (liste.length) {
-          dessinerCartes(liste);
+          dessinerHexagones(liste);
         }
         annoncerPret();
       })

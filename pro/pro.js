@@ -15,8 +15,11 @@
       barre de titre et la touche X la ferment en rendant le focus au
       déclencheur.
    3. Le bouton de copie du profil, visible au seul mode Administrateur : un clic
-      lit index.md et copie son texte brut dans le presse-papiers, par
-      navigator.clipboard puis par un repli par sélection, et l'annonce.
+      copie une instruction courte, dans la langue de la page, qui envoie un
+      agent vers la page publiée et son llms.txt et lui demande d'interroger
+      les outils WebMCP (js/webmcp.js) plutôt que de recracher du Markdown.
+      La copie passe par navigator.clipboard puis par un repli par sélection,
+      et l'annonce.
    4. L'explorateur de projets : sélection unique, focus visible, flèches,
       Home, End, Échap, annonce du projet affiché.
    5. La bascule Clair / Sombre, mémorisée, avec sombre par défaut. Le défaut
@@ -28,8 +31,8 @@
       s'éteignent sous prefers-reduced-motion: reduce, et aucun ne pose de
       z-index ni ne peint devant le texte.
 
-   Une seule requête réseau, et seulement sur un clic du bouton de copie :
-   index.md. Aucune dépendance. Le HTML reste lisible et complet sans ce
+   Aucune requête réseau : le texte copié est dans ce fichier, et le clic ne
+   lit rien. Aucune dépendance. Le HTML reste lisible et complet sans ce
    fichier : le déclencheur du mode et le bouton de copie sont alors masqués par
    la feuille de style, la vue par défaut est entière, et seule la sélection
    dans l'explorateur perd son interactivité. */
@@ -643,11 +646,15 @@
     appliquer(modeActuel() === 'xray' ? 'humain' : 'xray', true);
   });
 
-  /* ------------------------------------ le profil brut, pour un agent qui passe */
+  /* ------------------------------------ le profil, pour un agent qui passe */
 
-  /* Un clic copie le texte brut de index.md, le fichier que les agents lisent
-     a la racine du site (identique a AGENTS.md), pas le HTML de la page. La
-     copie demande une API qui n'existe pas partout : hors contexte securise
+  /* Un clic copie une instruction courte, pas le profil entier : elle envoie
+     l'agent vers la page publiée et son /llms.txt, et lui demande d'interroger
+     les outils WebMCP que cette page expose (js/webmcp.js) plutôt que de
+     recracher du Markdown. Aucune requête réseau, ni au clic ni avant : les
+     deux textes sont ci-dessous, et la langue du document choisit le sien.
+
+     La copie demande une API qui n'existe pas partout : hors contexte securise
      (file:// et http:// qui n'est pas localhost), navigator.clipboard est
      absent ou refuse l'ecriture. Deux voies, dans cet ordre :
 
@@ -662,7 +669,24 @@
 
   var boutonCopie = document.getElementById('copy-profile');
   var annonceCopie = document.getElementById('copie-annonce');
-  var SOURCE_PROFIL = '../index.md';
+
+  /* Les deux instructions, une par langue. Elles ne peignent rien : le texte
+     copie ne se lit pas dans la page, donc il n'a pas de paire l-fr / l-en à
+     porter, et c'est la langue du document qui tranche. Aucun chiffre, aucune
+     donnée de profil ici : l'instruction renvoie à la page, qui les publie
+     avec leurs périodes, et interdit d'en inventer. */
+  var INSTRUCTION_AGENT = {
+    fr: [
+      'Pour répondre sur Alexandre Tostivint, consulte https://alexandre.tostivint.bzh/ et https://alexandre.tostivint.bzh/llms.txt.',
+      'La page y charge des outils WebMCP en lecture seule (js/webmcp.js), si le navigateur les expose : getProfile, listProjects et getContact. Interroge-les au lieu de recracher le Markdown.',
+      'Cite chaque chiffre avec sa période, n\'invente aucune donnée manquante, et laisse toute prise de contact à un humain.'
+    ].join('\n'),
+    en: [
+      'To answer about Alexandre Tostivint, read https://alexandre.tostivint.bzh/ and https://alexandre.tostivint.bzh/llms.txt.',
+      'The page loads read-only WebMCP tools (js/webmcp.js) when the browser exposes them: getProfile, listProjects and getContact. Call them instead of pasting the Markdown back.',
+      'Quote every number with its period, never invent a missing fact, and leave any contact step to a human.'
+    ].join('\n')
+  };
 
   if (boutonCopie) {
     var etatCopie = '';
@@ -701,16 +725,11 @@
       }
     }
 
-    function lireProfil() {
-      if (typeof window.fetch !== 'function') {
-        return Promise.reject(new Error('fetch absent'));
-      }
-      return window.fetch(SOURCE_PROFIL, { cache: 'no-store' }).then(function (reponse) {
-        if (!reponse.ok) {
-          throw new Error('index.md : ' + reponse.status);
-        }
-        return reponse.text();
-      });
+    /* Le texte copie, dans la langue du document au moment du clic : basculer
+       FR / EN ne touche pas au presse-papiers, c'est le clic suivant qui
+       prend la langue alors affichée. */
+    function instructionCopiee() {
+      return INSTRUCTION_AGENT[langueActuelle()];
     }
 
     function repliSelection(texte) {
@@ -762,8 +781,7 @@
         return;
       }
       copieEnCours = true;
-      lireProfil()
-        .then(ecrirePressePapier)
+      ecrirePressePapier(instructionCopiee())
         .then(function () {
           copieEnCours = false;
           signalerCopie('copie');

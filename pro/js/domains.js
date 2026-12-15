@@ -1,4 +1,5 @@
-/* Module domains : donut equilibre et liste a survol. Carte #28, et elle seule.
+/* Module domains : anneau fin a gauche, competences a droite. Carte #55, sur
+   la base de la #28 (anneau a quatre parts egales, fiche a survol).
    Slot : #slot-domains, place en fin de <section id="domaines">, apres les
    sources de la couche machine. Charge par pro/index.html en defer, apres pro.js.
 
@@ -7,13 +8,17 @@
       leurs etiquettes et les vingt-neuf .tag-tip-text) et n'ecrit aucune phrase
       sur Alexandre : les noms, les compteurs et les explications sont des
       clones des noeuds du document, paire de langues comprise.
-   2. Il dessine dans son slot un donut SVG a quatre parts egales : rotation de
+   2. Il dessine dans son slot un anneau SVG a quatre parts egales : rotation de
       depart a -100,4 degres, bouts d'arcs arrondis et 18,8 degres de trou, si
-      bien qu'aucune limite peinte ne tombe sur les axes 0, 90, 180 et 270 (les
-      extremites des traces sont a 1 degre des axes, la limite peinte a 8,5).
-      Quatre boutons reels commandent les quatre domaines.
-   3. Il affiche l'explication d'une competence au survol, au focus clavier et
-      au tap, dans un panneau qui grandit au lieu de couper.
+      bien qu'aucune limite peinte ne tombe sur les axes 0, 90, 180 et 270. Le
+      dessin mesure 112 px de cote et il est cale a gauche de la mise en page.
+      Quatre commandes de domaine, en filets fins, le commandent.
+   3. Il affiche a droite le domaine actif et ses seules competences, plus une
+      fiche de preuve pre-remplie des le chargement sur la premiere competence
+      documentee de ce domaine, et qui suit ensuite le survol, le focus et le
+      tap. Une puce documentee porte un point d'accent de 5 px ; les autres
+      restent des etiquettes plates, et survoler l'une d'elles ramene la fiche
+      a son defaut au lieu de laisser le texte de la competence precedente.
    4. Il previent la page avec pro:module-ready.
 
    L'ancienne presentation (les barres, les quatre blocs de competences, la
@@ -33,9 +38,9 @@
   if (!section) { return; }
 
   /* Rejouer ce fichier ne doit rien faire : le premier passage a clone les
-     compteurs dans la legende et retire les barres, un second passage
-     peindrait un donut sans compteur. La garde rend le module idempotent, ce
-     que la clause de retrait de pro/MODULES.md exige. */
+     compteurs et retire les barres, un second passage peindrait un anneau sans
+     compteur. La garde rend le module idempotent, ce que la clause de retrait
+     de pro/MODULES.md exige. */
   if (slot.querySelector('.dm-root')) { return; }
 
   var sources = Array.prototype.slice.call(section.querySelectorAll('.domain-group'));
@@ -44,25 +49,25 @@
   var SVG = 'http://www.w3.org/2000/svg';
   var racine = document.documentElement;
 
-  /* Microcopie des commandes du module : quatre libelles, dans les deux
-     langues. Le contenu, lui, vient du document. */
+  /* Microcopie des commandes du module : cinq libelles, dans les deux langues.
+     Le contenu, lui, vient du document. Aucune phrase ne justifie le dessin ni
+     la methode : ce que le module dit de lui-meme tient dans le nom accessible
+     de l'anneau et dans les libelles de ses boutons. */
   var MOTS = {
     fr: {
-      figure: "Quatre domaines, à parts égales : un choix d'affichage",
+      figure: 'Quatre domaines, à parts égales',
       groupe: 'Choisir un domaine',
-      retour: 'Vue complète',
+      tout: 'Tout voir',
       vide: 'Choisissez une compétence pour lire son détail.',
-      egalite: "Parts égales par choix d'affichage, pas par équivalence de poids : les compteurs disent le nombre d'étiquettes publiées.",
       vuePluriel: 'compétences affichées sur',
       vueSingulier: 'compétence affichée sur',
       vueToutes: 'compétences affichées.'
     },
     en: {
-      figure: 'Four domains, in equal parts: a display choice',
+      figure: 'Four domains, in equal parts',
       groupe: 'Choose a domain',
-      retour: 'Full view',
+      tout: 'Show all',
       vide: 'Pick a skill to read its detail.',
-      egalite: 'Equal parts by display choice, not by equivalence of weight: the counters give the number of published labels.',
       vuePluriel: 'skills shown out of',
       vueSingulier: 'skill shown out of',
       vueToutes: 'skills shown.'
@@ -138,15 +143,15 @@
     return { groupe: groupe, titre: titre, compte: trouve ? trouve.compte : null };
   });
 
-  /* ------------------------------------------------------- geometrie du donut */
+  /* ------------------------------------------------------ geometrie de l'anneau */
 
   var CX = 120;
   var CY = 120;
   var RAYON = 84;
   /* Rotation de depart. Les extremites des traces tombent a -91, -1, 89 et 179
      degres, donc a 1 degre des axes 0 et 90 : ce sont les bouts arrondis, qui
-     debordent de 7,5 degres, qui ecartent la limite peinte a 8,5 degres de
-     l'axe. Aucune limite visible ne tombe sur 0, 90, 180 ou 270. */
+     debordent de 7,5 degres, qui ecartent la limite peinte de l'axe. Aucune
+     limite visible ne tombe sur 0, 90, 180 ou 270. */
   var DEPART = -100.4;
   /* Le trait fait 22 unites d'epaisseur (pro/css/domains.css). Un bout arrondi
      deborde donc de 11 unites a chaque extremite, soit 11 / 84 radian, 7,5
@@ -159,9 +164,9 @@
      refaire : le secteur annulaire sur 71,2 degres vaut 2 * theta * R * h, soit
      2 296,4623 unites carrees, et chaque bout arrondi ajoute un demi-disque de
      pi * h * h / 2, soit 380,1327 pour les deux. Une part = 2 676,5951 unites
-     carrees, et les quatre sont identiques : la rotation ne change pas l'aire.
-     (Mon premier chiffre, 2 780,54, traitait les bouts ronds comme des coins de
-     7,5 degres, un secteur sur 86,2 degres : +3,88 %.) */
+     carrees, et les quatre sont identiques : la rotation ne change pas l'aire,
+     et le cote peint (112 px) ne change pas non plus le rapport des quatre
+     parts entre elles. */
 
   function point(angle) {
     var r = angle * Math.PI / 180;
@@ -218,13 +223,18 @@
   cadre.appendChild(noyau);
 
   /* La legende est le vrai poste de commande : quatre boutons nommes, donc
-     quatre cibles clavier, et les parts du donut ne sont qu'un raccourci
+     quatre cibles clavier, et les parts de l'anneau ne sont qu'un raccourci
      pointeur (elles sont dans un role=img, hors de l'arbre de tabulation). */
   var legende = h('div', 'dm-legend');
   legende.setAttribute('role', 'group');
   legende.setAttribute('aria-label', mot('groupe'));
 
-  var etat = { sel: null, chip: null };
+  /* L'etat du module : le domaine actif, et la puce dont la fiche parle. Le
+     domaine 0 est actif au chargement, parce que la carte demande une fiche
+     pre-remplie : sans domaine actif il n'y aurait ni titre a droite ni puce
+     documentee a montrer. null veut dire "tous les domaines", l'etat du bouton
+     de vue complete. */
+  var etat = { sel: 0, lu: null };
 
   var cles = domaines.map(function (d, i) {
     var b = h('button', 'dm-key');
@@ -261,45 +271,37 @@
   figure.appendChild(cadre);
   figure.appendChild(legende);
 
-  /* La ligne qui dit ce que le dessin ne dit pas : l'egalite des parts est un
-     choix d'affichage, pas une equivalence de poids. Sans elle, le nom
-     accessible de la figure ("Quatre domaines, a parts egales") laisse croire
-     que 7 etiquettes pesent autant que 53, alors que les compteurs sont juste a
-     cote. C'est une precision sur l'affichage, dans les deux langues. */
-  var note = h('p', 'dm-note');
-  [['fr', MOTS.fr.egalite], ['en', MOTS.en.egalite]].forEach(function (paire) {
-    var span = h('span', 'l-' + paire[0]);
-    span.setAttribute('lang', paire[0]);
-    span.textContent = paire[1];
-    note.appendChild(span);
-  });
-  figure.appendChild(note);
+  /* ------------------------------------------------------- fiche de preuve */
+
+  /* Le texte visible de la fiche, et la region vivante qui le dit. Les deux
+     sont separes : la fiche est pre-remplie des le chargement, or une region
+     vivante est vide au chargement et ne parle qu'a un geste. Le nom et
+     l'explication visibles vivent donc dans .dm-detail, et la phrase annoncee
+     dans .dm-detail-live, muette tant que rien n'a change. */
+  var panneau = h('div', 'dm-detail');
+  var panneauNom = h('span', 'dm-nom');
+  var panneauDit = h('span', 'dm-dit');
+  var panneauVide = h('span', 'dm-vide');
+  panneau.appendChild(panneauNom);
+  panneau.appendChild(panneauDit);
+  panneau.appendChild(panneauVide);
+
+  /* Deux regions vivantes dans le module, mais jamais deux voix dans le meme
+     geste. Celle-ci dit ce qui est LU : le nom et l'explication d'une
+     competence. L'invite "Choisissez une competence" est posee dans la fiche
+     visible, hors de la region : sans ca, revenir a l'invite apres un filtrage
+     parlerait en meme temps que le compte des competences affichees. */
+  var annonceFiche = h('p', 'dm-detail-live');
+  annonceFiche.setAttribute('role', 'status');
+
+  figure.appendChild(panneau);
+  figure.appendChild(annonceFiche);
 
   /* L'annonce de la vue, pour les lecteurs d'ecran : quatre boutons filtrent la
      liste et rien ne le disait. Le texte est ecrit a chaque changement, jamais
      au chargement. */
   var annonceVue = h('p', 'dm-sr');
   annonceVue.setAttribute('role', 'status');
-
-  /* --------------------------------------------------- panneau d'explication */
-
-  /* Deux regions vivantes dans le module, mais jamais deux voix dans le meme
-     geste. Celle-ci dit ce qui est LU : le nom et l'explication d'une
-     competence. L'invite "Choisissez une competence" est posee a cote, hors de
-     la region : sans ca, revenir a l'invite apres un filtrage parlerait en
-     meme temps que le compte des competences affichees. */
-  var panneau = h('p', 'dm-detail');
-  var panneauVivant = h('span', 'dm-detail-live');
-  panneauVivant.setAttribute('role', 'status');
-  var panneauNom = h('span', 'dm-detail-name');
-  var panneauDit = h('span', 'dm-detail-text');
-  var panneauVide = h('span', 'dm-detail-empty');
-  panneauNom.hidden = true;
-  panneauDit.hidden = true;
-  panneauVivant.appendChild(panneauNom);
-  panneauVivant.appendChild(panneauDit);
-  panneau.appendChild(panneauVivant);
-  panneau.appendChild(panneauVide);
 
   /* ------------------------------------------------------------- la liste */
 
@@ -309,11 +311,20 @@
     var bloc = h('section', 'dm-group');
     bloc.setAttribute('data-domaine', String(i));
 
+    /* Le titre du domaine, et la ligne courte qui le suit : le nombre
+       d'etiquettes publiees, clone du document. Rien d'autre. */
+    var tete = h('div', 'dm-group-head');
     var titre = h('h3', 'dm-group-title');
     titre.id = 'dm-groupe-' + i;
     clonePaire(d.titre).forEach(function (n) { titre.appendChild(n); });
+    tete.appendChild(titre);
+    if (d.compte) {
+      var meta = h('p', 'dm-group-meta');
+      clonePaire(d.compte).forEach(function (n) { meta.appendChild(n); });
+      tete.appendChild(meta);
+    }
     bloc.setAttribute('aria-labelledby', titre.id);
-    bloc.appendChild(titre);
+    bloc.appendChild(tete);
 
     var grille = h('div', 'dm-skills');
     Array.prototype.slice.call(d.groupe.querySelectorAll('.skill')).forEach(function (skill) {
@@ -379,57 +390,75 @@
 
   /* ------------------------------------------------------- survol et focus */
 
-  var dernier = null;
-
   /* Le comparateur du dernier texte annonce : un survol suivi d'un clic passe
      deux fois par ici avec la meme phrase, et deux ecritures dans une region
-     vivante font deux annonces pour qui ecoute. Le panneau EST la region ici,
-     donc la garde porte sur ses deux spans, pas sur une troisieme voix. Le
-     reste du corps de montrer continue de tourner : l'etat courant (chip lu,
-     langue du panneau) n'est pas une annonce. */
-  var derniereAnnonce = '';
+     vivante font deux annonces pour qui ecoute. Le panneau visible, lui, est
+     ecrit a chaque passage ; seule la region vivante est retenue par la garde.
+     Un texte pose sans annonce (le pre-remplissage, un retour muet au defaut)
+     met aussi ce comparateur a jour, pour qu'un geste qui redit la meme phrase
+     ne la fasse pas parler une seconde fois. */
+  var dernierTexte = '';
+  /* Vrai des qu'une annonce a reellement eu lieu : une bascule de langue ne
+     reecrit la region vivante que dans ce cas. */
+  var annonceFaite = false;
 
-  function montrer(chip) {
-    if (!chip) { return; }
+  /* La premiere puce documentee d'un domaine : le seul defaut possible, et il
+     est lu dans le document, pas suppose. */
+  function premierChip(indice) {
+    var bloc = groupes[indice === null || indice === undefined ? 0 : indice];
+    if (!bloc) { return null; }
+    return bloc.querySelector('.dm-chip');
+  }
+
+  function afficher(chip, annoncer) {
+    if (!chip) { return false; }
     var li = chip.parentNode;
     var bulle = li ? li.querySelector('.dm-tip') : null;
-    if (!bulle) { return; }
+    if (!bulle) { return false; }
     /* Le nom dans la langue du document : le bouton porte la paire de spans,
        on lit celui qui est affiche, on n'ecrit jamais les deux. */
     var nomDit = texte(chip);
     var explication = texte(bulle);
     var phrase = nomDit + ' : ' + explication;
-    if (phrase !== derniereAnnonce) {
-      panneauNom.textContent = nomDit;
-      panneauDit.textContent = explication;
-      derniereAnnonce = phrase;
-    }
-    panneau.setAttribute('lang', langue());
-    panneauNom.hidden = false;
-    panneauDit.hidden = false;
+    if (panneauNom.textContent !== nomDit) { panneauNom.textContent = nomDit; }
+    if (panneauDit.textContent !== explication) { panneauDit.textContent = explication; }
     panneauVide.hidden = true;
-    if (etat.chip && etat.chip !== chip) {
-      etat.chip.classList.remove('is-lu');
+    panneau.setAttribute('lang', langue());
+    if (annoncer && phrase !== dernierTexte) {
+      annonceFiche.textContent = phrase;
+      annonceFaite = true;
+    }
+    dernierTexte = phrase;
+    if (etat.lu && etat.lu !== chip) {
+      etat.lu.classList.remove('is-lu');
     }
     chip.classList.add('is-lu');
-    etat.chip = chip;
+    etat.lu = chip;
+    return true;
+  }
+
+  /* Revenir au defaut du domaine actif : c'est ce que fait le chargement, un
+     changement de domaine, et le survol d'une etiquette sans explication. Le
+     dernier cas est le point de la carte : sans lui, la fiche gardait le texte
+     de la competence precedente et paraissait figee. */
+  function afficherDefaut(annoncer) {
+    var chip = premierChip(etat.sel);
+    if (!chip) { viderPanneau(); return; }
+    afficher(chip, annoncer);
   }
 
   function viderPanneau() {
     panneauNom.textContent = '';
     panneauDit.textContent = '';
-    panneauNom.hidden = true;
-    panneauDit.hidden = true;
     panneauVide.hidden = false;
     panneau.removeAttribute('lang');
-    /* Le panneau est vide : plus rien n'est annonce, donc la meme phrase peut
-       de nouveau parler au prochain survol. Sans cette remise a zero, le
-       comparateur croirait la phrase encore affichee et laisserait la region
-       muette devant un panneau plein. */
-    derniereAnnonce = '';
-    if (etat.chip) {
-      etat.chip.classList.remove('is-lu');
-      etat.chip = null;
+    /* La fiche est vide : plus rien n'est annonce, donc la meme phrase peut de
+       nouveau parler au prochain survol. */
+    dernierTexte = '';
+    annonceFiche.textContent = '';
+    if (etat.lu) {
+      etat.lu.classList.remove('is-lu');
+      etat.lu = null;
     }
   }
 
@@ -440,30 +469,31 @@
 
   conteneur.addEventListener('pointerover', function (ev) {
     var chip = chipDe(ev.target);
-    if (chip && chip !== dernier) {
-      dernier = chip;
-      montrer(chip);
+    if (chip) {
+      if (chip !== etat.lu) { afficher(chip, true); }
+      return;
+    }
+    /* Une etiquette sans explication : la fiche revient a son defaut, elle ne
+       garde pas le texte de la competence precedente. */
+    if (ev.target && ev.target.closest && ev.target.closest('.dm-label')) {
+      if (etat.lu !== premierChip(etat.sel)) { afficherDefaut(true); }
     }
   });
 
   conteneur.addEventListener('focusin', function (ev) {
     var chip = chipDe(ev.target);
-    if (chip) {
-      dernier = chip;
-      montrer(chip);
-    }
+    if (chip) { afficher(chip, true); }
   });
 
   conteneur.addEventListener('click', function (ev) {
     var chip = chipDe(ev.target);
-    if (chip) {
-      dernier = chip;
-      montrer(chip);
-    }
+    if (chip) { afficher(chip, true); }
   });
 
+  /* Le pointeur quitte la liste : la fiche revient a son defaut, en silence,
+     parce qu'un pointeur qui s'en va n'est pas une lecture. */
   conteneur.addEventListener('pointerleave', function () {
-    dernier = null;
+    afficherDefaut(false);
   });
 
   /* --------------------------------------------------------------- etat */
@@ -481,11 +511,14 @@
   }
 
   /* Le nombre de competences reellement affichees, compte dans le DOM et non
-     declare : c'est le nombre de puces cliquables qui ont une boite. */
+     declare : c'est le nombre de puces et d'etiquettes qui ont une boite, pas
+     seulement celles qui ouvrent une fiche. La carte #28 ne comptait que les
+     secondes, donc annoncait 10 sur 29 la ou la page montrait 27 puces sur
+     100. */
   function annoncerVue() {
-    var toutes = conteneur.querySelectorAll('.dm-chip').length;
+    var toutes = conteneur.querySelectorAll('.dm-item').length;
     var vues = Array.prototype.filter.call(
-      conteneur.querySelectorAll('.dm-chip'),
+      conteneur.querySelectorAll('.dm-item'),
       function (c) { return c.getClientRects().length > 0; }
     ).length;
     if (etat.sel === null) {
@@ -513,12 +546,10 @@
     });
     retour.hidden = etat.sel === null;
 
-    /* Si la competence affichee appartient a un domaine qu'on vient de
-       masquer, le panneau ne garde pas l'explication d'une ligne invisible. */
-    if (etat.chip && etat.chip.closest('.dm-group[hidden]')) {
-      viderPanneau();
-      dernier = null;
-    }
+    /* La fiche suit le domaine actif. Muette ici : le geste qui change de
+       domaine parle deja par l'annonce de la vue, et deux regions vivantes ne
+       parlent pas du meme geste. */
+    afficherDefaut(false);
 
     if (dire) { annoncerVue(); }
 
@@ -540,7 +571,7 @@
   }
 
   /* La langue change : les paires de spans basculent seules, les attributs et
-     le panneau se remettent a jour ici. La garde evite le double travail quand
+     la fiche se remettent a jour ici. La garde evite le double travail quand
      l'evenement et l'observateur signalent la meme bascule. */
   var derniereLangue = langue();
 
@@ -549,7 +580,7 @@
     derniereLangue = langue();
     titreSvg.textContent = mot('figure');
     legende.setAttribute('aria-label', mot('groupe'));
-    retour.textContent = mot('retour');
+    retour.textContent = mot('tout');
     /* Une annonce deja faite est reecrite dans la langue neuve : la garder dans
        l'autre langue serait exactement le defaut que cette carte a corrige
        ailleurs. Muette tant que rien n'a ete annonce, donc aucun bavardage au
@@ -557,14 +588,15 @@
     if (annonceVue.textContent) {
       annoncerVue();
     }
-    if (etat.chip) {
+    if (etat.lu && etat.lu.getClientRects().length) {
       /* La phrase change de langue : elle n'a pas encore ete dite dans celle-ci.
-         La remise a zero la fait parler une fois, meme si le nom et
-         l'explication s'ecrivent pareil dans les deux langues. */
-      derniereAnnonce = '';
-      montrer(etat.chip);
+         La remise a zero la fait parler une fois, et seulement si une annonce a
+         deja eu lieu. */
+      dernierTexte = '';
+      afficher(etat.lu, annonceFaite);
     } else {
-      viderPanneau();
+      dernierTexte = '';
+      afficherDefaut(false);
     }
   }
 
@@ -598,11 +630,10 @@
   panneauVide.appendChild(videFr);
   panneauVide.appendChild(videEn);
 
-  retour.textContent = mot('retour');
+  retour.textContent = mot('tout');
 
   arcsCliquables();
   racineModule.appendChild(figure);
-  racineModule.appendChild(panneau);
   racineModule.appendChild(conteneur);
   racineModule.appendChild(annonceVue);
   slot.appendChild(racineModule);
@@ -612,20 +643,20 @@
   /* L'ancienne presentation est masquee par la feuille sous cette classe
      d'etat, posee sur ma propre section. Elle remplace six selecteurs :has() :
      un moteur qui ne connait pas :has() affichait l'ancienne et la nouvelle
-     presentation a la fois, 4 839 px au lieu de 2 752 (2 684 avant la ligne
-     d'egalite ajoutee en revue 2). La classe arrive apres
-     la peinture du donut, dans le meme tour, donc jamais sur une section a
-     moitie peinte ; sans JavaScript elle n'existe pas et rien n'est masque. */
+     presentation a la fois. La classe arrive apres la peinture du module, dans
+     le meme tour, donc jamais sur une section a moitie peinte ; sans JavaScript
+     elle n'existe pas et rien n'est masque. */
   section.classList.add('dm-on');
 
   /* Les quatre barres de progression quittent le document. La carte demande
      qu'il n'en subsiste aucune dans 02 Domaines, et pas seulement qu'elles
      soient masquees. Leur seule donnee, les quatre compteurs, a deja ete
-     clonee mot pour mot dans la legende juste au-dessus : rien ne se perd.
-     Le retrait est le dernier geste, apres la peinture : sans JavaScript il
-     n'a pas lieu, et la section garde ses barres et ses quatre compteurs. Les
-     quatre blocs de competences, eux, restent dans le document : ils portent
-     les textes, et la feuille les masque tant que le donut est peint. */
+     clonee mot pour mot dans les commandes et sous les titres de domaine juste
+     au-dessus : rien ne se perd. Le retrait est le dernier geste, apres la
+     peinture : sans JavaScript il n'a pas lieu, et la section garde ses barres
+     et ses quatre compteurs. Les quatre blocs de competences, eux, restent dans
+     le document : ils portent les textes, et la feuille les masque tant que le
+     module est peint. */
   var barres = section.querySelector('.bars');
   if (barres) { barres.parentNode.removeChild(barres); }
 

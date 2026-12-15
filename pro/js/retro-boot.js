@@ -3,13 +3,28 @@
 
    Ce que le module fait : il pose une ligne discrete en fin de document, apres
    le pied de page, qui mene a la page retro. Le clic joue la sequence de
-   demarrage validee le 14 decembre : ecran noir et barre de chargement bleue
-   pendant DEUX SECONDES, puis le logo et le mot de bienvenue pendant 0,9 s. Du
-   geste a l'arrivee, la sequence dure donc PRES DE TROIS SECONDES, et non deux :
-   les deux secondes sont la barre seule. Mesure a moi, sept fois, du pointerdown
-   au pagehide : 2 919, 2 920, 2 921, 2 927, 2 930, 2 931 et 2 963 ms, soit une
-   plage de 2 919 a 2 963 ms. Rien ne s'ouvre au chargement : la page reste
-   lisible, et la sequence ne part que d'un geste.
+   demarrage validee le 14 decembre, et refaite par la carte #58 : ecran noir
+   plein, portrait du depot liseré de bleu, titre Alexandre XP, et la barre de
+   chargement bleue de Windows XP pendant DEUX SECONDES, puis la navigation. Le
+   geste du visiteur n'est jamais perdu : la touche Echap, le bouton Passer et le
+   bouton Son sont la des la premiere image. Rien ne s'ouvre au chargement : la
+   page reste lisible, et la sequence ne part que d'un geste.
+
+   L'ancienne version durait 2,9 s et changeait de scene a mi-chemin : deux
+   secondes de barre, puis un drapeau dessine en SVG et un mot de bienvenue. Ni
+   la maquette du ticket #6 ni sa carte ne demandent ce second temps, et la carte
+   #58 dit explicitement que la sequence ne colle pas a la maquette. La scene est
+   donc unique, ses quatre morceaux sont ceux de la maquette, et la duree est
+   celle qu'elle annonce.
+
+   Deux reserves de la maquette, ecrites ici pour qu'elles ne se perdent pas.
+   Sa prose annonce une sequence d'environ deux secondes, mais son minuteur de
+   prototype, lui, vaut 2 600 ms : c'est la prose, et le commentaire valide du
+   ticket #6, qui font foi, donc 2 000 ms ici, et pas le chiffre du prototype.
+   Son sur-titre, la ligne BIOS puis ALEXANDRE OS, n'est pas repris : la carte
+   #58 enumere la scene, portrait, titre, barre, bouton, son, et une ligne BIOS
+   serait un element d'interface que le systeme reel n'affiche pas a cet instant,
+   ce que la politique de la maison interdit.
 
    Quatre regles tenues ici, et pas ailleurs :
    - il n'ecrit que dans son slot, ne lit le DOM d'aucun autre module, ne touche
@@ -19,8 +34,10 @@
      .l-fr, .l-en, .fr-only, .en-only ;
    - il est idempotent : garde en deuxieme instruction, et pro:module-ready ne
      part qu'une fois ;
-   - il n'ajoute aucun fichier au depot. Le son est fabrique en Web Audio, un
-     accord court, et aucun binaire audio n'est distribue.
+   - il n'ajoute aucun fichier au depot. Le portrait est celui de la page,
+     img/profile.jpg, deja servi a l'accueil et a la boite du mode. Le son est
+     fabrique en Web Audio, un accord court, et aucun binaire audio n'est
+     distribue.
 
    Le son ne demarre qu'au clic de la personne, jamais au chargement, et jamais
    deux fois : l'AudioContext est construit dans le gestionnaire du clic, un
@@ -41,10 +58,11 @@
      retro. Relative a pro/index.html, donc la racine du site. */
   var DESTINATION = '../index.html';
 
-  /* Les deux temps de la sequence, valides le 14 decembre : environ deux
-     secondes de barre, puis le logo et le mot de bienvenue. */
-  var DUREE_BARRE = 2000;
-  var DUREE_LOGO = 900;
+  /* Un seul temps, celui de la maquette du ticket #6 : environ deux secondes,
+     puis la navigation. Son prototype en dit 2 600, la prose et le commentaire
+     valide du ticket disent environ deux secondes : c'est la prose qui fait foi,
+     et l'ecart est explique dans l'entete. */
+  var DUREE_SEQUENCE = 2000;
 
   var requeteReduit = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
@@ -103,70 +121,68 @@
   ecran.setAttribute('role', 'dialog');
   ecran.setAttribute('aria-modal', 'true');
   ecran.setAttribute('aria-labelledby', 'rb-titre');
-  ecran.setAttribute('data-etape', 'barre');
 
   var titre = element('h2', 'sr-only');
   titre.id = 'rb-titre';
   titre.appendChild(libelle('Démarrage de Windows XP', 'Starting Windows XP'));
   ecran.appendChild(titre);
 
+  /* Une seule scene, dans l'ordre de la maquette : le portrait, le titre, la
+     legende, la barre. Elle est decorative d'un bout a l'autre, donc en
+     aria-hidden : l'ecran se nomme par son titre sr-only et parle par sa region
+     vivante, et une image de plus dans l'arbre accessible ne dirait rien de
+     plus. */
   var scene = element('div', 'rb-scene');
   scene.setAttribute('aria-hidden', 'true');
 
-  var etapeBarre = element('div', 'rb-etape rb-etape-barre');
-  var barre = element('div', 'rb-barre');
-  barre.appendChild(element('span', ''));
-  etapeBarre.appendChild(barre);
+  var portrait = element('img', 'rb-portrait');
+  portrait.setAttribute('src', '../img/profile.jpg');
+  portrait.setAttribute('width', '88');
+  portrait.setAttribute('height', '88');
+  portrait.setAttribute('alt', '');
+  portrait.setAttribute('decoding', 'async');
+  scene.appendChild(portrait);
+
+  var marque = element('p', 'rb-titre-boot');
+  /* L'espace est un vrai espace de texte, pas une marge : le titre se copie et
+     s'extrait en deux mots, comme il se lit. */
+  marque.appendChild(document.createTextNode('Alexandre '));
+  var xp = element('span', 'rb-xp');
+  xp.textContent = 'XP';
+  marque.appendChild(xp);
+  scene.appendChild(marque);
+
   var legende = element('p', 'rb-legende');
   legende.appendChild(libelle('Démarrage de Windows XP', 'Starting Windows XP'));
-  etapeBarre.appendChild(legende);
-  scene.appendChild(etapeBarre);
+  scene.appendChild(legende);
 
-  /* Le drapeau, dessine ici : quatre quartiers, une vague sur les bords hauts et
-     bas, et un cote droit plus court, comme le logo de l'epoque. Aucune image,
-     aucun fichier de plus, et rien qui vienne d'un tiers. */
-  var NS = 'http://www.w3.org/2000/svg';
-  var QUARTS = [
-    { d: 'M10 16 Q38 9 62 13 L62 45 Q38 41 10 48 Z', f: '#e8482a' },
-    { d: 'M66 15 Q92 11 112 19 L112 49 Q92 41 66 45 Z', f: '#7db700' },
-    { d: 'M10 52 Q38 45 62 49 L62 81 Q38 77 10 84 Z', f: '#0b6db7' },
-    { d: 'M66 51 Q92 45 112 53 L112 83 Q92 75 66 79 Z', f: '#ffb900' }
-  ];
-  var logo = document.createElementNS(NS, 'svg');
-  logo.setAttribute('class', 'rb-logo');
-  logo.setAttribute('viewBox', '0 0 122 96');
-  logo.setAttribute('focusable', 'false');
-  for (var q = 0; q < QUARTS.length; q++) {
-    var quart = document.createElementNS(NS, 'path');
-    quart.setAttribute('d', QUARTS[q].d);
-    quart.setAttribute('fill', QUARTS[q].f);
-    logo.appendChild(quart);
+  /* La barre : trois blocs, ceux de la maquette. Ils defilent par translation,
+     donc le telephone ne recalcule aucune mise en page. */
+  var barre = element('div', 'rb-barre');
+  var blocs = element('div', 'rb-blocs');
+  for (var b = 0; b < 3; b++) {
+    blocs.appendChild(element('span', 'rb-bloc'));
   }
-
-  var etapeLogo = element('div', 'rb-etape rb-etape-logo');
-  etapeLogo.appendChild(logo);
-  var bienvenue = element('p', 'rb-bienvenue');
-  bienvenue.appendChild(libelle('Bienvenue', 'Welcome'));
-  etapeLogo.appendChild(bienvenue);
-  scene.appendChild(etapeLogo);
+  barre.appendChild(blocs);
+  scene.appendChild(barre);
 
   ecran.appendChild(scene);
 
-  /* Les deux commandes : Passer, qui part tout de suite, et Son, qui n'apparait
-     que si l'accord a vraiment demarre. Aucune invite dans la region vivante :
-     le nom du bouton dit ce qu'il fait, l'annonce dit ou l'on va. */
+  /* Les deux commandes, dans le flux, sous la barre : Passer, qui part tout de
+     suite, et Son, qui n'apparait que si l'accord a vraiment demarre. Aucune
+     invite dans la region vivante : le nom du bouton dit ce qu'il fait, l'annonce
+     dit ou l'on va. */
   var commandes = element('div', 'rb-commandes');
 
   var passer = element('button', 'rb-bouton rb-passer');
   passer.type = 'button';
-  passer.appendChild(libelle('Passer', 'Skip'));
-  /* Le raccourci est dans le bouton pour se lire a l'oeil, mais il sort du nom
-     accessible : le bouton se nomme Passer, pas Passer Echap. Le raccourci reste
-     dans le document pour qui regarde, et Echap marche quand meme. */
-  var touche = element('kbd', 'rb-touche');
-  touche.setAttribute('aria-hidden', 'true');
-  touche.appendChild(libelle('Échap', 'Esc'));
-  passer.appendChild(touche);
+  /* Le texte du bouton est la paire bilingue, et rien d'autre : les crochets de
+     la maquette sont peints par la feuille. Ils entrent donc dans le nom
+     accessible calcule, qui vaut [ Echap / Passer ] crochets compris, mesure
+     dans l'arbre AX de Chrome : c'est le comportement retenu, et le pourquoi est
+     ecrit a cote des deux pseudo-elements, dans retro-boot.css. La touche Echap
+     reste un raccourci reel, et le libelle le dit. */
+  passer.appendChild(libelle('Échap / Passer', 'Esc / Skip'));
   commandes.appendChild(passer);
 
   var boutonSon = element('button', 'rb-bouton rb-son');
@@ -345,10 +361,6 @@
     while (minuteries.length) { window.clearTimeout(minuteries.pop()); }
   }
 
-  function phase(etape) {
-    ecran.setAttribute('data-etape', etape);
-  }
-
   function arriver() {
     viderMinuteries();
     fermerSon();
@@ -392,13 +404,11 @@
   function ouvrir() {
     if (ouvert) { return; }
     ouvert = true;
-    phase('barre');
     ecran.hidden = false;
     dire('depart');
     document.addEventListener('keydown', surTouche, true);
     passer.focus();
-    minuteur(function () { phase('logo'); }, DUREE_BARRE);
-    minuteur(arriver, DUREE_BARRE + DUREE_LOGO);
+    minuteur(arriver, DUREE_SEQUENCE);
     /* Le son en dernier, une fois l'ecran ouvert, annonce, arme et le focus pose :
        l'ecran ne depend plus de l'audio par construction, et pas par un catch de
        plus. Une panne de son ne peut plus emporter la sequence. */
@@ -407,10 +417,10 @@
 
   /* Un retour arriere depuis la page retro ne recharge pas la page : le
      navigateur la restaure avec son etat, donc l'ecran de demarrage resterait
-     ouvert, gele sur le logo, et couvrirait la page. Mesure avant correction :
-     apres Retour, ecran visible, data-etape logo, elementFromPoint au centre de
-     la pastille rend rb-ecran, et le clic suivant est avale. La sequence se
-     remet a zero au retour, et se rejoue au clic suivant. */
+     ouvert, gele, et couvrirait la page. Mesure avant correction : apres Retour,
+     ecran visible, elementFromPoint au centre de la pastille rend rb-ecran, et le
+     clic suivant est avale. La sequence se remet a zero au retour, et se rejoue
+     au clic suivant. */
   function remettreAZero() {
     if (!ouvert) { return; }
     ouvert = false;
@@ -418,7 +428,6 @@
     fermerSon();
     document.removeEventListener('keydown', surTouche, true);
     ecran.hidden = true;
-    phase('barre');
     while (annonce.firstChild) { annonce.removeChild(annonce.firstChild); }
     derniereAnnonce = null;
     /* Le son a eu sa vie : une personne qui clique de nouveau apres un retour

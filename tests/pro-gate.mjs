@@ -285,7 +285,7 @@ const COUCHES = [
 const RACINES = {
   'slot-reperes': [],
   'slot-domains': ['div.dm-root'],
-  'slot-explorer-anim': [],
+  'slot-explorer-anim': ['div.ea-root'],
   'slot-skills-projets': ['div.sr-root'],
   'slot-timeline': ['div.fr-frise'],
   'slot-skills-parcours': ['div.sr-root'],

@@ -2924,3 +2924,89 @@ html.is-locked {
 .pro-slot {
   display: contents;
 }
+
+/* --------------------------------------------- rythme ouvert (carte #74) */
+
+/* Ce bloc est une couche d'ouverture, pas une refonte de la page : chaque regle
+   est sous html[data-rythme="1"], attribut que pro/js/nav.js pose quand il
+   tourne. Sans le module, ou sans JavaScript, aucun de ces selecteurs ne
+   s'applique, et la page garde exactement le rendu de la carte #59 : meme
+   colonne de 1080 px, meme mesure de 68ch, meme respiration de chapitre, tout
+   visible, rien en attente. Le rythme est donc un etat que la page atteint,
+   pas un defaut qu'elle impose.
+
+   La structure ouverte ne bouge pas : aucune boite, aucun cadre, aucune carte
+   autour d'une section. Ce qui change est du vide, et une marque de cinq
+   pixels. */
+
+/* La respiration entre deux chapitres. Le jeton de la carte #59 reste la base
+   (2.8rem a 5rem) et cette couche l'ouvre d'un cran, jusqu'a 104 px, pour que
+   deux chapitres ne se lisent jamais comme un seul bloc. La valeur est un
+   multiple de 16 px : la position du chapitre reste entiere au pixel, donc un
+   demi-pixel de phase ne vient pas changer le rendu d'un texte antialiase. */
+html[data-rythme="1"] main > section {
+  margin-block-start: clamp(3.5rem, 7.5vw, 6.5rem);
+}
+
+/* Le losange de chapitre : cinq pixels tournes, peints dans le blanc qui
+   precede le chapitre, donc hors de la boite de la section. Il ne prend aucune
+   place dans le flux (position: absolute), il ne pousse aucun texte, et il ne
+   peut pas se poser sur le contenu de la section precedente : la marge de
+   chapitre fait au moins 54 px, le losange en occupe 5 et se tient a 41 px du
+   haut. Aucun texte decoratif, aucun faux code : c'est un carre tourne. */
+html[data-rythme="1"] main > section > .label {
+  position: relative;
+}
+
+html[data-rythme="1"] main > section > .label::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2.4rem;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+/* L'ouverture d'un chapitre : 14 px de glissement et un fondu, 360 ms, une
+   seule fois par section. Le chapitre est en attente jusqu'a ce que son haut
+   franchisse le bas de la fenetre, et c'est le module qui decide alors entre
+   l'ouverture (defilement continu) et la pose (saut, ancre, cadrage
+   programme). L'animation n'a pas de fill-mode : quand elle finit, le chapitre
+   reprend ses styles propres, donc aucune transformation ne reste posee, et le
+   referentiel des elements fixes d'un module ne change pas au dela des 360 ms.
+   Sous prefers-reduced-motion, ces deux regles ne s'appliquent pas : tout est
+   visible, a opacity 1, sans translation. */
+@keyframes rythme-ouverture {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-rythme="1"] main > section[data-rythme-etat="attente"] {
+    opacity: 0;
+  }
+
+  html[data-rythme="1"] main > section[data-rythme-etat="entree"] {
+    animation: rythme-ouverture 360ms cubic-bezier(.22, 1, .36, 1) 1;
+  }
+}
+
+/* Sur du papier, un chapitre en attente serait une page blanche : le rythme
+   statique reste, l'attente et l'animation disparaissent. */
+@media print {
+  html[data-rythme="1"] main > section {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

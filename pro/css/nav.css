@@ -14,7 +14,15 @@
    bon : le module pose un talon (.nav-gap) dans le flux, a la fin du document,
    de la hauteur de la barre plus sa marge basse. Au defilement maximal, le
    dernier texte de la page s'arrete au-dessus de la barre au lieu de passer
-   dessous. */
+   dessous.
+
+   Carte #74 : le rail de losanges s'ajoute ici, et il est un enfant de la
+   barre, pas un troisieme enfant du slot, parce que le contrat de #slot-nav
+   fige ses deux enfants. Il reste dans le perimetre de cette feuille : aucune
+   regle d'ici ne vise un noeud d'un autre module ni une classe globale de
+   pro.css. Le rythme d'ouverture des chapitres, lui, n'a rien a faire ici : il
+   vise main > section, il vit dans pro.css sous l'attribut que le module pose,
+   et il ne peint aucune boite. */
 
 .nav-gap,
 .nav-dock {
@@ -283,11 +291,120 @@
   }
 }
 
+/* --------------------------------------------- le rail de losanges (#74) */
+
+/* Le rail n'existe qu'a partir de 1280 px de fenetre, et il n'existe pas avant :
+   sous cette largeur, la marge droite de la colonne ne porte plus rien, et un
+   rail qui mordrait sur le texte couterait plus qu'il n'apporte.
+
+   Il vit dans le DOM de la barre, pas a cote d'elle : le contrat de #slot-nav
+   fige ses deux enfants, et un troisieme serait une faute de contrat. Enfant de
+   la barre, il herite de sa place d'empilement (20) sans z-index nouveau, il
+   disparait avec elle a l'impression, et position: fixed le sort du flux : la
+   barre garde sa largeur, son centrage et son talon au pixel.
+
+   Il se peint sur la marge droite, jamais sur la colonne. Mesure : a 1280 px le
+   bord droit du contenu est a 1180 et le rail occupe 1248 a 1270 ; a 1440 px,
+   1260 contre 1408 a 1430. Il se tient a mi-hauteur, donc il ne passe jamais
+   sous la barre, qui occupe le bas de la fenetre. */
+.nav-rail {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .nav-rail {
+    position: fixed;
+    top: 50%;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transform: translateY(-50%);
+  }
+
+  .nav-rail-a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    text-decoration: none;
+  }
+
+  /* Le losange : un carre de sept pixels tourne a 45 degres. Son filet est en
+     --ink-3, qui tient le 3:1 d'un composant d'interface sur le fond dans les
+     quatre rendus ; le chapitre qu'on lit le remplit en --accent. */
+  .nav-rail-a::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--ink-3);
+    background: transparent;
+    transform: rotate(45deg);
+    transition: background-color .16s ease, border-color .16s ease;
+  }
+
+  .nav-rail-a:hover::before {
+    border-color: var(--ink);
+  }
+
+  .nav-rail-a[aria-current="location"]::before {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  /* Le filet vertical entre deux losanges : un segment d'un pixel pose dans
+     l'ecart du flex, donc il ne traverse jamais un losange et n'a pas besoin
+     d'une couleur de fond pour le masquer. */
+  .nav-rail-a:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 1px;
+    height: 6px;
+    margin-left: -.5px;
+    background: var(--rule);
+  }
+
+  /* Le libelle du chapitre n'est jamais peint en permanence : il s'affiche au
+     survol du losange ou quand le lien prend le focus, a gauche du rail. Il ne
+     prend aucun evenement (pointer-events: none), donc il ne peut pas voler le
+     clic du lien qu'il nomme, ni couvrir un pixel du contenu qu'il survole. */
+  .nav-rail-lbl {
+    position: absolute;
+    right: calc(100% + 8px);
+    top: 50%;
+    padding: 3px 7px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity .16s ease;
+  }
+
+  .nav-rail-a:hover .nav-rail-lbl,
+  .nav-rail-a:focus-visible .nav-rail-lbl {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
 /* Le mouvement ne porte aucune information : il disparait. Le defilement des
    ancres est deja instantane sous ce reglage, pro.css s'en charge. */
 @media (prefers-reduced-motion: reduce) {
   .nav-a,
-  .nav-chev {
+  .nav-chev,
+  .nav-rail-a::before,
+  .nav-rail-lbl {
     transition: none;
   }
 }

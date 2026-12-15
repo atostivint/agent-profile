@@ -1,11 +1,302 @@
 /* Module explorer-anim : visuels et animations cas par cas dans l'explorateur.
    Carte #34, et elle seule. Slot : #slot-explorer-anim, place en fin de
    .explorer, juste apres .explorer-preview, donc dans la fenetre du systeme.
-   Ce fichier est une coquille : aucune regle, donc aucun pixel ne bouge tant que
-   le ticket #34 n'a rien ecrit. Toute regle ajoutee ici vise #slot-explorer-anim
-   et ses descendants, jamais l'arbre .tree, ni .projet, ni un autre slot.
-   Le slot est en display: contents (voir pro/pro.css) : tant qu'il est vide, il ne
-   cree aucun item dans la grille de .explorer ; ses enfants ajoutes, eux, en sont
-   des items, sur une nouvelle rangee. Le site est servi par GitHub Pages, sans build :
-   chemins relatifs, polices de pro/fonts/ seulement, deux graisses monospace au
-   maximum par police, font-variant-ligatures: none herite de pro.css. */
+
+   Ce que le module rend, et rien d'autre : la figure du projet selectionne dans
+   l'explorateur, une seule a la fois. Quatre familles, une par projet, jamais
+   deux visuels empiles : une capture reelle, une icone agrandie, un schema SVG
+   lu dans pro/visuels/, ou la fausse BUSY Bar et son ecran.
+
+   Ce que cette feuille ne fait pas. Elle ne style ni .l-fr ni .l-en, ni
+   .fr-only ni .en-only : le masquage de langue reste au garde-fou inline de
+   pro/index.html, et une regle de module qui y toucherait battrait ce
+   garde-fou par specificite (controle 4 de la porte). Elle ne pose aucun
+   z-index : la figure est dans le flux, elle n'a aucune couche a revendiquer.
+   Elle n'ecrit aucune couleur en dur : les seuls jetons sont ceux de pro.css,
+   qui portent deja les quatre rendus (clair, sombre, Administrateur clair,
+   Administrateur sombre) et leur contrat de contraste.
+
+   Tout ce qui suit vise #slot-explorer-anim et ses descendants. Aucun
+   selecteur nu : cette feuille ne peut pas atteindre l'arbre .tree, ni
+   .projet, ni le slot d'un autre module.
+
+   Le slot lui-meme. Vide, il vaut display: contents par .pro-slot de pro.css :
+   aucune boite, aucun pixel. Rempli, le module lui donne une boite dans sa
+   propre feuille, ce que le contrat autorise (pro/MODULES.md), et il la prend
+   sur les deux colonnes de .explorer. Sans ce grid-column, a partir de 720 px
+   la troisieme rangee tomberait sous l'arbre, dans la colonne de 15 rem, et la
+   figure serait large de 240 px au lieu de la fenetre entiere. La condition
+   :not(:empty) fait tout le travail : sans JavaScript, ou avant le premier
+   rendu, le slot reste en contents et la page ne bouge pas d'un pixel. */
+
+#slot-explorer-anim:not(:empty) {
+  display: block;
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: .8rem .85rem 1rem;
+  border-block-start: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+@media (min-width: 720px) {
+  #slot-explorer-anim:not(:empty) {
+    padding-inline: 1.2rem;
+  }
+}
+
+/* ------------------------------------------------------------- la figure */
+
+#slot-explorer-anim .ea-root {
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--mono);
+}
+
+/* Une figure, une seule, et ses parties dans l'ordre de lecture : le visuel,
+   puis sa legende. La legende vient toujours, meme quand le visuel manque :
+   c'est elle qui dit ce qu'on regarde, et elle tient seule la hauteur de la
+   rangee quand un fichier de pro/visuels/ n'est pas encore la. */
+#slot-explorer-anim .ea-figure {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#slot-explorer-anim .ea-legende {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+/* Les trois visuels qui sont une image : capture, icone, et l'ecran de la
+   fausse barre. Chacun garde son ratio, ne depasse jamais sa colonne, et se
+   pose sur le fond du panneau, cadre d'un trait fin. */
+#slot-explorer-anim .ea-capture {
+  display: block;
+  width: 100%;
+  max-width: 42rem;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+/* L'icone de la famille 2 : 96 x 96 exactement, la taille que la carte fixe,
+   et une icone matricielle reste nette a cette echelle. Les icones du depot
+   sont du pixel art (opencode-a2a.png, hermes-plugin-lanes.png, hermes-whoami
+   .png) : sans image-rendering, l'agrandissement les lisse et ment sur leur
+   dessin. Le module pose data-pixel="1" sur une source .png, et se tait sur
+   une source vectorielle, qui n'en a pas besoin. */
+#slot-explorer-anim .ea-icone {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--bg);
+  object-fit: contain;
+}
+
+#slot-explorer-anim .ea-icone[data-pixel="1"] {
+  image-rendering: pixelated;
+}
+
+/* La famille 3 : le schema SVG. Le fichier est lu par fetch et injecte dans
+   cette boite ; quand il manque, la boite est masquee et la legende reste
+   seule, sans cadre vide qui laisserait croire a une image en cours. Elle
+   reste dans le document, masquee, pour que la figure garde la meme forme
+   dans tous ses etats. */
+#slot-explorer-anim .ea-schema {
+  max-width: 42rem;
+  padding: .6rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+#slot-explorer-anim .ea-schema:empty {
+  display: none;
+}
+
+/* Le contrat fourni aux cartes D1 a D9 : neuf classes, une animation
+   partagee. Ces classes ne valent qu'a l'interieur de la figure : un schema
+   injecte les porte, la feuille les peint, et rien hors du slot ne les voit. */
+
+#slot-explorer-anim .ea-svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+#slot-explorer-anim .ea-fond {
+  fill: var(--bg);
+}
+
+#slot-explorer-anim .ea-noeud {
+  fill: var(--panel);
+  stroke: var(--rule);
+  stroke-width: 1.5;
+}
+
+#slot-explorer-anim .ea-noeud.is-on {
+  fill: var(--sel);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+#slot-explorer-anim .ea-trait {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#slot-explorer-anim .ea-trait.is-retour {
+  stroke: var(--accent);
+  stroke-dasharray: 5 4;
+}
+
+#slot-explorer-anim .ea-lib {
+  fill: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+#slot-explorer-anim .ea-sous {
+  fill: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+/* Le jeton : la seule animation du module, et une seule pour tous les
+   schemas. 6 s lineaires par defaut ; une figure qui veut un autre chemin ou
+   une autre duree pose son offset-path et son animation-duration en style
+   inline, jamais une couleur. Sans offset-path, offset-distance ne deplace
+   rien : le jeton reste pose, et la figure est lisible telle quelle. */
+#slot-explorer-anim .ea-jeton {
+  fill: var(--accent);
+  offset-rotate: 0deg;
+  animation: ea-avance 6s linear infinite;
+}
+
+@keyframes ea-avance {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Mouvement reduit : le jeton disparait, et tout le reste reste visible et
+   immobile. Un schema se lit alors comme une image fixe, ce qu'il est. */
+@media (prefers-reduced-motion: reduce) {
+  #slot-explorer-anim .ea-jeton {
+    display: none;
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------- fausse BUSY Bar */
+
+/* Geometrie relevee sur la documentation du fabricant le 2026-12-15, en
+   pixels de dessin : matrice avant 72 x 16 RGB (rapport 4,5), vitre fumee
+   devant, corps blanc mat a grands rayons. Le corps fait 366 x 150, la vitre
+   306 x 82 posee a 30 px du bord gauche et 34 px du haut, l'ecran 288 x 64 a
+   9 px dans la vitre (72 x 16 en x4). Les commandes tiennent dans la tranche
+   superieure de 26 px.
+
+   Toutes les positions sont des pourcentages du corps, et le corps garde son
+   ratio par aspect-ratio : la barre se reduit sans se deformer, et elle tient
+   dans 320 px de fenetre sans deborder. Le rayon, lui, reste a 24 px, ce qui
+   reste juste jusqu'a la plus petite largeur servie.
+
+   Ce qui n'est pas dessine, et c'est voulu : aucun logo de marque, aucun texte
+   sur le boitier, aucune vis. Le corps suit --panel et non un blanc en dur :
+   une couleur ecrite ici serait une couleur en dur, et le blanc d'un boitier
+   jure avec les deux rendus sombres, qui portent le meme contrat de contraste
+   que le reste. Le "mat" est rendu par l'absence de reflet : ni degrade, ni
+   ombre portee, un seul trait interieur. */
+#slot-explorer-anim .ea-bar {
+  position: relative;
+  width: 100%;
+  max-width: 366px;
+  aspect-ratio: 366 / 150;
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  overflow: hidden;
+}
+
+#slot-explorer-anim .ea-bar-vitre {
+  position: absolute;
+  left: 8.197%;
+  top: 22.667%;
+  width: 83.607%;
+  height: 54.667%;
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--rule-soft);
+}
+
+/* L'ecran est un emplacement, pas une image en dur : une nouvelle horloge
+   pose son fichier et ne redemande pas de code. Une image absente laisse
+   l'emplacement vide, sombre, et la legende dit ce qu'on regarde. */
+#slot-explorer-anim .ea-bar-ecran {
+  position: absolute;
+  left: 10.656%;
+  top: 28.667%;
+  width: 78.689%;
+  height: 42.667%;
+  display: block;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--bg);
+}
+
+#slot-explorer-anim .ea-bar-ecran img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+/* La tranche superieure : les trois commandes en silhouette et la pastille de
+   retour. Le dessin est un seul svg de 366 x 26, etire sur la largeur du
+   corps ; ses formes prennent currentColor, sauf la pastille, qui prend
+   l'accent du theme. */
+#slot-explorer-anim .ea-bar-commandes {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 17.333%;
+  display: block;
+  color: var(--ink-3);
+}
+
+#slot-explorer-anim .ea-bar-commande {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#slot-explorer-anim .ea-bar-plein {
+  fill: currentColor;
+}
+
+#slot-explorer-anim .ea-bar-pastille {
+  fill: var(--accent);
+}

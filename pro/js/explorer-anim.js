@@ -2,10 +2,468 @@
    Carte #34, et elle seule. Slot : #slot-explorer-anim.
    Charge par pro/index.html en defer, apres pro.js, donc la selection de depart
    de l'explorateur est deja posee quand le module demarre.
-   Coquille : le module ne fait rien tant que le ticket #34 n'a rien ecrit. Il ne
-   lit et ne modifie que son slot, et sort sans bruit si le slot est absent. */
+
+   Ce qu'il fait. Il lit la feuille de projet selectionnee dans l'arbre, et rend
+   dans son slot une figure et une seule : une capture reelle, une icone
+   agrandie, un schema SVG lu dans pro/visuels/, ou la fausse BUSY Bar et son
+   ecran. Rejouer ce fichier ne doit rien faire : la garde est en tete, comme
+   dans domains.js et timeline.js, et la porte de #42 la mesure.
+
+   Ce qu'il ne fait pas, et qui n'est pas un oubli. pro.js ne dispatche aucun
+   evenement de selection : le module observe donc le document (click et keyup,
+   qui remontent tous deux), il ne pilote rien, et pro.js ne change pas. Il ne
+   lit et ne modifie que son slot. Il n'ecrit aucun texte hors de la page : les
+   deux langues sont ecrites ensemble, par paires .l-fr / .l-en, et c'est le
+   garde-fou inline de pro/index.html qui decide laquelle s'affiche. Il ne pose
+   aucune couleur et aucun z-index.
+
+   Ce qu'il rend quand le depot n'a pas encore le fichier. pro/visuels/ est
+   ecrit par les cartes D1 a D9, pas par celle-ci. Un 404, une reponse non 2xx
+   ou un reseau muet retirent le visuel et laissent la legende seule : aucune
+   exception, rien de casse dans le reste de la page, et la figure se repare
+   d'elle-meme au prochain clic sur le meme projet. */
 (function () {
   'use strict';
+
   var slot = document.getElementById('slot-explorer-anim');
-  if (!slot) { return; }
+  if (!slot) {
+    return;
+  }
+
+  /* Rejouer ce fichier ne doit rien faire : un second passage poserait une
+     deuxieme racine dans le meme slot, un evenement de plus et une rangee de
+     plus. Meme garde que domains.js, mesuree par le controle idempotence. */
+  if (slot.querySelector('.ea-root')) {
+    return;
+  }
+
+  /* La seule feuille selectionnee. pro.js tient l'unicite de aria-selected sur
+     les dix-huit feuilles, y compris repliees : le premier noeud qui la porte
+     est donc la selection courante, et son data-projet est le nom du projet. */
+  var SELECTEUR = '[role="treeitem"][aria-level="2"][aria-selected="true"]';
+
+  /* Les quatre familles, nommees par ce que le depot porte deja. Les captures
+     sont les quatre images de img/projects/headers/ presentes au depot. Les
+     deux icones sont celles que la carte nomme ; tout projet qui n'a ni
+     capture ni schema tombe dans la meme famille, en repli, parce que
+     data/projects.json donne une icone a chaque projet. Un projet dont le nom
+     commence par busybar- prend la fausse barre : l'ecran est un emplacement,
+     donc une nouvelle horloge ne redemande pas de code. */
+  var CAPTURES = ['hermes-vitals-light', 'hermes-whoami', 'offpeak', 'tronic-printer-app'];
+  var SCHEMAS = {
+    'hermes-adaptive-effort': 'd1-hermes-adaptive-effort',
+    'bc250-gateway': 'd2-bc250-gateway',
+    'memedl': 'd3-memedl',
+    'bc250-ansible': 'd4-bc250-ansible',
+    'hermes-model-presets': 'd5-hermes-model-presets',
+    'opencode-model-presets': 'd6-opencode-model-presets',
+    'hermes-plugin-lanes': 'd7-hermes-plugin-lanes',
+    'opencode-a2a': 'd8-opencode-a2a',
+    'hermes-compute-priority': 'd9-hermes-compute-priority'
+  };
+  var ICONES = ['hermes-hindsight-plus', 'opencode-new-session'];
+  var PROJETS = '../data/projects.json';
+  var VISUELS = 'visuels/';
+
+  var racine = null;
+  var courant = null;
+  var marque = 0;
+  var icones = null;
+
+  function net(texte) {
+    return String(texte || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function familleDe(slug) {
+    if (CAPTURES.indexOf(slug) >= 0) {
+      return 'capture';
+    }
+    if (SCHEMAS[slug]) {
+      return 'schema';
+    }
+    if (slug.indexOf('busybar-') === 0) {
+      return 'busybar';
+    }
+    return 'icone';
+  }
+
+  /* ------------------------------------------------------------- morceaux */
+
+  function paire(classe, langue, texte) {
+    var noeud = document.createElement('span');
+    noeud.className = classe;
+    noeud.setAttribute('lang', langue);
+    noeud.textContent = texte;
+    return noeud;
+  }
+
+  /* La legende est toujours ecrite dans les deux langues, et jamais stylee
+     ici : .l-fr et .l-en restent au garde-fou inline de la page. */
+  function legende(fr, en) {
+    var noeud = document.createElement('figcaption');
+    noeud.className = 'ea-legende';
+    noeud.appendChild(paire('l-fr', 'fr', fr));
+    noeud.appendChild(paire('l-en', 'en', en));
+    return noeud;
+  }
+
+  /* Un visuel absent ne casse rien. L'attribut hidden retire le noeud de la
+     peinture, la legende reste seule, et la racine porte data-degrade : un clic
+     sur le meme projet redessine la figure, donc un fichier qui arrive plus
+     tard, ou un reseau qui revient, se reparent sans recharger la page. */
+  function degrade(noeud) {
+    noeud.hidden = true;
+    if (racine) {
+      racine.setAttribute('data-degrade', '1');
+    }
+  }
+
+  function image(classe, source, largeur, hauteur) {
+    var noeud = document.createElement('img');
+    noeud.className = classe;
+    noeud.alt = '';
+    noeud.decoding = 'async';
+    if (largeur) {
+      noeud.width = largeur;
+    }
+    if (hauteur) {
+      noeud.height = hauteur;
+    }
+    noeud.addEventListener('error', function () {
+      degrade(noeud);
+    });
+    /* Une source vide n'est pas posee : src="" demanderait la page elle-meme,
+       et l'image peindrait le document dans la figure. Un projet sans icone
+       garde son cadre vide plutot qu'une requete absurde. */
+    if (source) {
+      noeud.src = source;
+    }
+    return noeud;
+  }
+
+  /* ------------------------------------------------------- fausse BUSY Bar */
+
+  /* Le corps et la vitre sont dessines par la feuille ; le svg ne porte que la
+     tranche superieure : molette a gauche, Start/Pause au centre, selecteur de
+     mode a droite, et la pastille de retour. Aucun logo, aucun texte, aucune
+     vis, et aucune image en dur dans l'ecran : l'ecran est un emplacement, et
+     son contenu vient de img/projects/anim/<slug>.webp. */
+  function commandes() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'ea-bar-commandes');
+    svg.setAttribute('viewBox', '0 0 366 26');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+
+    function poser(nom, attributs) {
+      var noeud = document.createElementNS(ns, nom);
+      Object.keys(attributs).forEach(function (cle) {
+        noeud.setAttribute(cle, attributs[cle]);
+      });
+      svg.appendChild(noeud);
+      return noeud;
+    }
+
+    /* La molette, a gauche : un cercle, son axe, et son ergot. */
+    poser('circle', { class: 'ea-bar-commande', cx: '42', cy: '13', r: '8.5' });
+    poser('circle', { class: 'ea-bar-plein', cx: '42', cy: '13', r: '3' });
+    poser('path', { class: 'ea-bar-commande', d: 'M42 2.5v3M42 20.5v3' });
+
+    /* Start/Pause, au centre : la touche large, puis ses deux marques. */
+    poser('rect', { class: 'ea-bar-commande', x: '168', y: '6.5', width: '30', height: '13', rx: '6.5' });
+    poser('path', { class: 'ea-bar-plein', d: 'M177 9.2l6 3.8-6 3.8z' });
+    poser('path', { class: 'ea-bar-commande', d: 'M189 9.2v7.6' });
+
+    /* Le selecteur de mode, a droite : meme cercle que la molette, mais deux
+       reperes fixes autour, pour que les deux commandes ne se confondent pas
+       en silhouette. */
+    poser('circle', { class: 'ea-bar-commande', cx: '326', cy: '13', r: '8.5' });
+    poser('circle', { class: 'ea-bar-plein', cx: '326', cy: '13', r: '3' });
+    poser('path', { class: 'ea-bar-commande', d: 'M318 13h-4M334 13h4' });
+
+    /* La pastille de retour, en accent du theme. */
+    poser('ellipse', { class: 'ea-bar-pastille', cx: '258', cy: '13', rx: '7', ry: '3.5' });
+
+    return svg;
+  }
+
+  function fausseBar(slug) {
+    var corps = document.createElement('div');
+    corps.className = 'ea-bar';
+
+    var vitre = document.createElement('div');
+    vitre.className = 'ea-bar-vitre';
+    vitre.setAttribute('aria-hidden', 'true');
+    corps.appendChild(vitre);
+
+    /* prefers-reduced-motion: reduce : l'image animee cede la place a son
+       affiche, par une source de meme nom suffixee -poster. L'affiche reste
+       une image, pas une boucle arretee au hasard de la premiere trame. */
+    var ecran = document.createElement('picture');
+    ecran.className = 'ea-bar-ecran';
+    var affiche = document.createElement('source');
+    affiche.setAttribute('media', '(prefers-reduced-motion: reduce)');
+    affiche.setAttribute('srcset', '../img/projects/anim/' + slug + '-poster.webp');
+    ecran.appendChild(affiche);
+    var vue = image('', '../img/projects/anim/' + slug + '.webp', 288, 64);
+    vue.addEventListener('error', function () {
+      degrade(ecran);
+    });
+    ecran.appendChild(vue);
+    corps.appendChild(ecran);
+
+    corps.appendChild(commandes());
+    return corps;
+  }
+
+  /* --------------------------------------------------------- famille icone */
+
+  /* Les icones viennent de data/projects.json, comme la carte le demande, et
+     non d'une table ecrite ici : dix-huit projets, dix-huit icones, et aucune
+     envie de les recopier. Le fichier est lu une fois, en cache, et seulement
+     quand une icone est demandee. S'il manque, le repli est l'icone que la
+     feuille de l'arbre porte deja pour le meme projet : meme source, meme
+     image, aucun 404 de plus. */
+  function tableIcones() {
+    if (icones) {
+      return icones;
+    }
+    if (typeof fetch !== 'function') {
+      icones = Promise.resolve([]);
+      return icones;
+    }
+    icones = fetch(PROJETS, { credentials: 'same-origin' })
+      .then(function (reponse) {
+        if (!reponse.ok) {
+          throw new Error('HTTP ' + reponse.status);
+        }
+        return reponse.json();
+      })
+      .then(function (donnees) {
+        return donnees && donnees.projects instanceof Array ? donnees.projects : [];
+      })
+      .catch(function () {
+        return [];
+      });
+    return icones;
+  }
+
+  function iconeDe(slug, feuille) {
+    var repli = '';
+    var dansArbre = feuille ? feuille.querySelector('.leaf-icon') : null;
+    if (dansArbre) {
+      repli = dansArbre.getAttribute('src') || '';
+    }
+    var noeud = image('ea-icone', repli, 96, 96);
+    if (glisse(repli)) {
+      noeud.setAttribute('data-pixel', '1');
+    }
+    tableIcones().then(function (projets) {
+      if (courant !== slug) {
+        return;
+      }
+      var trouve = null;
+      for (var i = 0; i < projets.length; i += 1) {
+        if (projets[i] && projets[i].id === slug) {
+          trouve = projets[i];
+          break;
+        }
+      }
+      var source = trouve && trouve.icon ? '../' + String(trouve.icon).replace(/^\.\//, '') : '';
+      if (!source) {
+        return;
+      }
+      if (source === noeud.getAttribute('src')) {
+        return;
+      }
+      noeud.src = source;
+      if (glisse(source)) {
+        noeud.setAttribute('data-pixel', '1');
+      } else {
+        noeud.removeAttribute('data-pixel');
+      }
+    });
+    return noeud;
+  }
+
+  /* Une source matricielle est du pixel art dans ce depot : elle se declare
+     comme telle, et la feuille pose image-rendering: pixelated. Une source
+     vectorielle n'a rien a declarer. */
+  function glisse(source) {
+    return /\.png($|[?#])/i.test(net(source));
+  }
+
+  /* -------------------------------------------------------- famille schema */
+
+  /* Le schema est un fichier ecrit par une autre carte, dans pro/visuels/. Il
+     est lu par fetch, puis injecte. Trois echecs sont prevus et traites de la
+     meme facon : fichier absent (404), reponse en erreur, reseau muet. Dans
+     les trois cas la boite est masquee et la legende reste seule : aucune
+     exception ne remonte, aucune promesse ne reste en suspens, et le reste de
+     la page ne s'en apercoit pas. Le jeton de generation empeche une reponse
+     tardive d'ecraser la figure d'un projet choisi depuis. */
+  function chargerSchema(fichier, boite, generation) {
+    if (typeof fetch !== 'function') {
+      masquer(boite);
+      return;
+    }
+    fetch(VISUELS + fichier + '.svg', { credentials: 'same-origin' })
+      .then(function (reponse) {
+        if (!reponse.ok) {
+          throw new Error('HTTP ' + reponse.status);
+        }
+        return reponse.text();
+      })
+      .then(function (texte) {
+        if (generation !== marque) {
+          return;
+        }
+        var gabarit = document.createElement('template');
+        gabarit.innerHTML = texte;
+        var dessin = gabarit.content.querySelector('svg');
+        if (!dessin) {
+          throw new Error('aucun svg dans le fichier');
+        }
+        /* Aucun fichier de pro/visuels/ n'est execute : les scripts eventuels
+           sont retires avant l'injection, et le dessin est decoratif pour
+           l'arbre d'accessibilite, qui lit la legende. */
+        var scripts = gabarit.content.querySelectorAll('script');
+        for (var i = 0; i < scripts.length; i += 1) {
+          scripts[i].parentNode.removeChild(scripts[i]);
+        }
+        dessin.setAttribute('class', net((dessin.getAttribute('class') || '') + ' ea-svg'));
+        dessin.setAttribute('aria-hidden', 'true');
+        dessin.setAttribute('focusable', 'false');
+        boite.appendChild(document.importNode(dessin, true));
+      })
+      .catch(function () {
+        if (generation === marque) {
+          masquer(boite);
+        }
+      });
+  }
+
+  /* La boite du schema est masquee, jamais retiree : le nombre d'elements du
+     slot reste le meme que le fichier soit la, absent ou en route, donc un
+     lecteur d'ecran et une mesure voient une figure de forme stable. Le clic
+     sur le meme projet la redessine. */
+  function masquer(noeud) {
+    if (noeud) {
+      noeud.hidden = true;
+    }
+    if (racine) {
+      racine.setAttribute('data-degrade', '1');
+    }
+  }
+
+  /* ---------------------------------------------------------------- rendre */
+
+  function rendre(slug, feuille) {
+    courant = slug;
+    marque += 1;
+    var generation = marque;
+    if (!racine) {
+      racine = document.createElement('div');
+      racine.className = 'ea-root';
+      slot.appendChild(racine);
+    }
+    racine.textContent = '';
+    racine.removeAttribute('data-degrade');
+
+    var famille = familleDe(slug);
+    racine.setAttribute('data-famille', famille);
+
+    var figure = document.createElement('figure');
+    figure.className = 'ea-figure';
+
+    if (famille === 'capture') {
+      figure.appendChild(image('ea-capture', '../img/projects/headers/' + slug + '.webp'));
+      figure.appendChild(legende('Capture du produit', 'Product capture'));
+    } else if (famille === 'schema') {
+      var boite = document.createElement('div');
+      boite.className = 'ea-schema';
+      figure.appendChild(boite);
+      figure.appendChild(legende('Schema du projet', 'Project diagram'));
+      chargerSchema(SCHEMAS[slug], boite, generation);
+    } else if (famille === 'busybar') {
+      figure.appendChild(fausseBar(slug));
+      figure.appendChild(legende('Ecran de la BUSY Bar', 'BUSY Bar screen'));
+    } else {
+      figure.appendChild(iconeDe(slug, feuille));
+      figure.appendChild(legende('Icone du projet', 'Project icon'));
+    }
+
+    racine.appendChild(figure);
+  }
+
+  /* ---------------------------------------------------------- lire la page */
+
+  function selection() {
+    var feuille = document.querySelector(SELECTEUR);
+    if (!feuille) {
+      return null;
+    }
+    var slug = net(feuille.getAttribute('data-projet'));
+    if (!slug) {
+      return null;
+    }
+    return { feuille: feuille, slug: slug };
+  }
+
+  /* Le module observe, il ne pilote pas : pro.js ne dispatche aucun evenement
+     de selection et ne change pas. click et keyup remontent tous deux au
+     document, et keyup tombe apres le keydown qui a deplace aria-selected. Un
+     clic sur un dossier ne change pas la selection : rien a redessiner, et la
+     comparaison au projet courant suffit a ne pas repeindre pour rien. Une
+     figure degradee (visuel absent) fait exception : le meme projet la
+     redessine, pour qu'un fichier arrive plus tard se repare sans recharger.
+
+     Le geste doit venir de l'arbre, et de lui seul. La premiere version
+     ecoutait tout le document : un clic sur la bascule de langue redessinait
+     la figure, donc un element du slot disparaissait puis revenait sous le
+     lecteur, et la porte de #42 l'a vu avant moi (controle 5, la bascule
+     comparait deux arbres de formes differentes). Un clic hors de l'arbre ne
+     concerne pas ce module, et ne doit rien lui faire faire. */
+  function dansArbre(cible) {
+    return !!(cible && cible.closest && cible.closest('[role="treeitem"]'));
+  }
+
+  function relire() {
+    var choix = selection();
+    if (!choix) {
+      return;
+    }
+    if (choix.slug === courant && !(racine && racine.hasAttribute('data-degrade'))) {
+      return;
+    }
+    rendre(choix.slug, choix.feuille);
+  }
+
+  document.addEventListener('click', function (ev) {
+    if (dansArbre(ev.target)) {
+      relire();
+    }
+  });
+
+  /* keyup vise l'element qui a le focus : les fleches deplacent le focus sans
+     changer la selection, Entree et Espace selectionnent, et la comparaison au
+     projet courant fait le tri sans rien deviner. */
+  document.addEventListener('keyup', function (ev) {
+    if (dansArbre(ev.target)) {
+      relire();
+    }
+  });
+
+  /* Etat de depart : pro.js a deja pose la selection quand ce fichier arrive,
+     en defer et apres lui. Le module peint donc une premiere figure avant de
+     se declarer pret, une fois, et une seule : la porte exige exactement un
+     pro:module-ready par module qui peint. */
+  var depart = selection();
+  if (depart) {
+    rendre(depart.slug, depart.feuille);
+    document.dispatchEvent(new CustomEvent('pro:module-ready', {
+      detail: { module: 'explorer-anim', slot: '#slot-explorer-anim' }
+    }));
+  }
 })();

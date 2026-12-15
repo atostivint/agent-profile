@@ -300,3 +300,24 @@
 #slot-explorer-anim .ea-bar-pastille {
   fill: var(--accent);
 }
+
+/* ------------------------------------------------- l'attribut hidden gagne */
+
+/* Un visuel absent est masque par l'attribut hidden que pose le module, et
+   cette feuille doit laisser gagner cet attribut. Les regles de dessin
+   ci-dessus posent display: block en dur, et un display d'auteur bat la
+   regle [hidden] de la feuille du navigateur : sans le rappel ci-dessous,
+   une image en 404 gardait sa boite et peignait le glyphe d'image cassee,
+   alors que le module, lui, avait bien pose hidden. La cause est le display
+   en dur, pas l'attribut : les quatre boites qui portent un display sont donc
+   nommees ici, avec la boite du schema pour que les cinq se masquent de la
+   meme facon. Le selecteur ajoute [hidden], donc il bat la regle de dessin
+   par specificite, sans dependre de l'ordre des feuilles. */
+#slot-explorer-anim .ea-capture[hidden],
+#slot-explorer-anim .ea-icone[hidden],
+#slot-explorer-anim .ea-schema[hidden],
+#slot-explorer-anim .ea-bar[hidden],
+#slot-explorer-anim .ea-bar-ecran[hidden],
+#slot-explorer-anim .ea-bar-ecran img[hidden] {
+  display: none;
+}

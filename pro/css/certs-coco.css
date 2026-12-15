@@ -17,14 +17,17 @@
    fixe : or une modale dont le clic traverse n'est plus une modale, le piege de
    focus ne tenant plus contre la souris alors qu'il tient contre le clavier.
 
-   Les couleurs de TEXTE viennent des jetons de pro.css, qui portent deja les
-   trois rendus (Humain clair, Humain sombre, Administrateur). Aucune couleur de
-   texte n'est posee en rgba ni sous une opacite d'ancetre : le contraste se
-   mesure alors sur la seule composition des fonds, et il tient AA dans les
-   trois rendus. Deux FONDS sont en dur, faute de jeton pour un voile de modale :
-   le scrim du voile reprend exactement celui de .uac-overlay (rgba(5, 9, 13,
-   .6)) et l'ombre de la fenetre reprend celle de .uac, pour que les deux
-   modales de la page se ressemblent au lieu de se contredire.
+   Les couleurs de TEXTE des cartes et du clin d'oeil viennent des jetons de
+   pro.css, qui portent deja les trois rendus (Humain clair, Humain sombre,
+   Administrateur). Aucune couleur de texte n'y est posee en rgba ni sous une
+   opacite d'ancetre : le contraste se mesure alors sur la seule composition des
+   fonds, et il tient AA dans les trois rendus.
+
+   Deux endroits font exception, et chacun le dit a sa place : la pastille des
+   logos est blanche dans les trois rendus, parce que les PNG du depot sont des
+   traces transparents dont le mot AWS est noir ; et la fenetre Coco est une
+   fenetre Windows XP au sens propre, donc bleu Luna, creme et Tahoma en dur.
+   Ces deux-la ne suivent pas le theme, c'est ce qui les rend lisibles partout.
 
    Aucune regle de cette feuille ne sort de #slot-reperes, #slot-certs et
    #slot-coco : pas une seule ligne ne vise <html>, et rien n'est pose sur
@@ -71,14 +74,31 @@
 
 /* Le logo est un repere de lecture, pas une information : l'emetteur est ecrit
    en toutes lettres juste a cote, donc l'image est decorative (alt vide) et le
-   nom accessible de la carte vient de son titre. */
+   nom accessible de la carte vient de son titre.
+
+   La pastille est BLANCHE dans les trois rendus, et ce n'est pas un oubli de
+   jeton. Les deux PNG du depot (img/aws_logo.png, img/azure_logo.png) sont des
+   traces sur fond transparent : le mot AWS est noir, la marque Azure est bleue.
+   Sur le fond sombre de la page, qui est le defaut depuis la carte #43, le mot
+   noir disparaissait dans la pastille et il ne restait que le sourire orange.
+
+   Mesure sur le pixel peint, et une seule valeur parce que la pastille est la
+   meme dans les trois rendus : le mot vaut 11,83 a la mesure de la revue de la
+   carte, et 12,22 au pixel le plus sombre de mon releve, l ecart n etant que la
+   fenetre de recadrage. Avant, le meme mot sur la pastille sombre valait 1,26,
+   donc invisible. La marque Azure, bleue, vaut 9,13 sur le meme blanc. Les trois
+   rendus donnent le meme couple pastille et mot : la couleur en dur est
+   justement ce qui les aligne. La page racine avait deja tranche la meme
+   question le 2026-11-21 (decisions.md) en posant les logos sur fond clair ;
+   c'est la meme reponse, portee par la carte et pas par un filtre : un filtre
+   dependrait du rendu et ne vaudrait que pour une image. */
 .cc-logo {
   width: 2.2rem;
   height: 2.2rem;
   padding: .3rem;
-  border: 1px solid var(--rule-soft);
+  border: 1px solid #c3ccd4;
   border-radius: 4px;
-  background: var(--veil-1);
+  background: #ffffff;
   object-fit: contain;
 }
 
@@ -216,7 +236,16 @@
    une fenetre du systeme. Fixed, donc hors du flux du pied, et 25 sur l'echelle
    d'empilement du contrat : au-dessus de #slot-nav (20) pour que le clic ne
    traverse pas la barre, sous #slot-retro-boot (30), et sous les deux couches
-   qui gagnent sur tout (.uac-overlay 40, .boot-veil 60). Voir l'entete. */
+   qui gagnent sur tout (.uac-overlay 40, .boot-veil 60). Voir l'entete.
+
+   Le scrim est plus dense que celui de .uac-overlay, et c'est la seule chose que
+   cette feuille ne partage plus avec lui. La carte #58 a mesure le defaut : a
+   60 % d'opacite, le texte de la page se laissait lire derriere la fenetre et
+   sous ses bords, ce qui est exactement ce qu'un voile de modale doit empecher.
+   Il passe a 84 % : mesure sur un paragraphe de la page laisse libre a gauche de
+   la fenetre, le contraste du texte tombe de 13,0 sans voile a 3,1 a 60 % et
+   1,4 a 84 %. La page ne se lit plus, et la fenetre, qui est claire, se detache
+   nettement du fond. */
 .cc-veil {
   position: fixed;
   inset: 0;
@@ -224,7 +253,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgba(5, 9, 13, .6);
+  background: rgba(3, 7, 11, .84);
 }
 
 .cc-veil[hidden] {
@@ -274,67 +303,137 @@
   display: none;
 }
 
+/* La fenetre est une VRAIE fenetre Windows XP, pas une boite sombre aux coins
+   arrondis : cadre bleu Luna de 3 px, barre de titre en degrade, Tahoma, corps
+   creme #ece9d8. Elle vient du chrome du depot, .props-panel sous
+   html[data-theme="xp"] (css/props-disk.css), et elle en reprend le cadre
+   #0054e3, le creme #ece9d8, la regle bleu nuit #0a246a sous la barre, le rayon
+   et le liseré clair. Elle est recopiee ici, et pas importee, parce que le skin
+   Pro ne charge aucune feuille de la page racine, et que cette feuille n'a le
+   droit d'ecrire que dans ses slots.
+
+   Un ecart assume avec .props-panel, et c'est le seul : le premier arret du
+   degrade de barre. Celui de la page racine est #0997ff, celui du vrai Luna ;
+   ici il est #0a6fd8. Pourquoi : le texte du titre est blanc, et blanc sur
+   #0997ff vaut 3,06, sous AA. #0a6fd8 vaut 4,91. Les quatre autres arrets sont
+   ceux du depot, et l ecart ne se voit pas a l oeil : c est le meme bleu Luna,
+   simplement tenu un cran plus bas la ou les lettres passent.
+
+   Ses couleurs sont donc en dur, comme celles de l'ecran de demarrage : la
+   fenetre ne suit ni le rendu clair, ni le rendu sombre, ni le mode
+   Administrateur, et son contraste se mesure une fois. C'est ce qui la rend
+   reconnaissable comme une fenetre XP dans les trois rendus, au lieu d'une
+   imitation qui s'assombrit avec la page.
+
+   Contrastes calcules sur chaque arret du degrade, texte blanc : 4,91 en haut,
+   6,05 et 6,21 au milieu, 4,83 sur l'avant-dernier, 7,87 en bas. La croix
+   blanche sur le rouge du bouton vaut 4,68 au plus clair, et le corps #ece9d8
+   sous #1b1b1b vaut 14,12. Le pire des trois est donc au-dessus de 4,5, dans
+   les deux themes puisque rien ici ne depend du theme.
+
+   Une seule peinture de la fenetre est sous 4,5, et aucun glyphe ne passe
+   dessus : le liseré clair de 1 px en haut de la barre, 3,77 a la mesure de la
+   revue. Le titre commence 3 px plus bas que ce liseré, et la croix, 13 px de
+   haut dans 26, occupe 19 a 73 pour cent du degrade du bouton, dont tous les
+   arrets tiennent le blanc a 4,68 au repos et 5,33 au survol. Le titre et la
+   croix restent donc AA dans tous les etats. */
 .cc-win {
   width: min(23rem, 100%);
   max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
   overflow: auto;
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  /* Meme rayon et meme ombre que la boite .uac de pro.css : deux modales qui se
-     ressemblent, une seule facon de poser une fenetre sur cette page. */
-  border-radius: 8px;
-  box-shadow: 0 24px 60px rgba(4, 8, 12, .38);
+  background: #ece9d8;
+  border: 3px solid #0054e3;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 14px 34px rgba(4, 10, 24, .55);
+  color: #1b1b1b;
+  font-family: Tahoma, Verdana, sans-serif;
 }
 
+/* La barre de titre : le degrade Luna, la regle bleu nuit de 1 px en dessous, et
+   le liseré clair de 1 px en haut, comme le cadre du depot. Le padding laisse
+   trois pixels au-dessus des lettres, donc aucun glyphe ne touche le liseré. */
 .cc-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .5rem;
-  padding: .3rem .35rem .3rem .75rem;
-  background: var(--winbar);
-  border-bottom: 1px solid var(--rule);
+  padding: 3px 4px 3px 9px;
+  background: linear-gradient(180deg,
+    #0a6fd8 0%,
+    #0053ee 16%,
+    #0050ee 45%,
+    #0066ff 88%,
+    #003dd9 100%);
+  border-bottom: 1px solid #0a246a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
 }
 
 .cc-titre {
-  font-family: var(--mono);
-  font-size: .72rem;
-  letter-spacing: .02em;
-  color: var(--ink);
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .01em;
+  color: #ffffff;
+  text-shadow: 1px 1px 1px #0a246a;
   overflow-wrap: anywhere;
 }
 
+/* Le bouton de fermeture : la pastille rouge de Luna, croix blanche, 26 px de
+   cote, parce que XP en dessine 21 a 96 ppp et que le bouton d'avant en faisait
+   25,6. Le plancher de cible de la page est 44 px, et ce bouton est donc en
+   dessous : c'est assume pour la fidelite du chrome, et deux routes plus larges
+   ferment la meme fenetre, la touche Echap et le clic sur le voile, qui ne
+   demandent aucune precision. Il n'y a pas de bouton reduire ni agrandir : une
+   fenetre qui ne peut ni l'un ni l'autre n'en porte pas, et la politique
+   interdit les boutons qui ne menent a rien. */
 .cc-close {
   display: grid;
   place-items: center;
   flex: none;
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 26px;
+  height: 26px;
   padding: 0;
-  font: inherit;
-  font-size: 1rem;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
   line-height: 1;
-  color: var(--ink);
-  background: transparent;
-  border: 1px solid transparent;
+  color: #ffffff;
+  background: linear-gradient(180deg, #bf5148 0%, #b0403a 48%, #9e2a22 100%);
+  border: 1px solid #7d221a;
   border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
   cursor: pointer;
 }
 
+/* Le survol assombrit la pastille au lieu de l eclaircir. Ce n'est pas un gout :
+   la premiere version eclaircissait le haut du degrade a #d06057, ou le blanc ne
+   vaut que 3,82, et la rangee haute de la croix pouvait y passer. Tous les
+   arrets de ce degrade-ci tiennent la croix a 5,33 ou plus, et l ecart avec le
+   repos se voit quand meme. */
 .cc-close:hover {
-  background: var(--veil-2);
-  border-color: var(--rule);
+  background: linear-gradient(180deg, #b8453d 0%, #a83a33 48%, #93251e 100%);
+}
+
+.cc-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
 }
 
 .cc-corps {
-  padding: .6rem;
+  padding: 6px;
+  background: #ece9d8;
 }
 
+/* La photo est posee dans le creux classique du systeme : filet bleu-gris de
+   1 px sur fond blanc, comme une previsualisation d'image. */
 .cc-photo {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 3px;
+  border: 1px solid #7f9db9;
+  background: #ffffff;
 }
 
 /* Le seul mouvement du module : l'ouverture de la fenetre, et il est coupe

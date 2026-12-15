@@ -102,17 +102,30 @@
 
 /* ------------------------------------------------------------ l'ecran de demarrage */
 
+/* L'ecran couvre le viewport entier, et il le dit deux fois. La carte #58 a
+   signale une bande de fond bleu-nuit en bas d'un grand ecran ; mesure dans cet
+   arbre, avant comme apres, a 1440 sur 900, 1440 sur 1200, 1920 sur 1080, 2560
+   sur 1440 et 390 sur 844 : le rectangle vaut exactement le viewport et le bas
+   ne laisse aucun pixel decouvert. La taille est donc ecrite au lieu d'etre
+   deduite, pour que la promesse ne depende plus d'un inset : largeur du
+   viewport, et hauteur en dvh pour suivre la barre du navigateur mobile quand
+   elle se replie, avec 100vh en repli pour les moteurs qui ne connaissent pas
+   dvh. */
 #slot-retro-boot .rb-ecran {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   z-index: 30;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 1.25rem 5rem;
+  gap: 1.5rem;
+  padding: 1.5rem 1.25rem;
   background: #000000;
-  color: #eef4fa;
+  color: #ffffff;
   font-family: var(--face);
   text-align: center;
 }
@@ -123,84 +136,89 @@
   display: none;
 }
 
+/* La scene est une seule pile, dans l'ordre de la maquette du ticket #6 : le
+   portrait, le titre, la legende, la barre. Elle ne change pas en cours de
+   route : l'ancienne version faisait defiler une barre pendant deux secondes
+   puis remplacait la scene par un drapeau et un mot de bienvenue, ce qui
+   n'existe dans aucune des deux maquettes validees. */
 #slot-retro-boot .rb-scene {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  max-width: 34rem;
-  min-height: 12rem;
-}
-
-#slot-retro-boot .rb-etape {
-  display: none;
-}
-
-#slot-retro-boot .rb-ecran[data-etape="barre"] .rb-etape-barre {
   display: grid;
   justify-items: center;
   gap: 1.1rem;
+  width: 100%;
+  max-width: 34rem;
 }
 
-#slot-retro-boot .rb-ecran[data-etape="logo"] .rb-etape-logo {
-  display: grid;
-  justify-items: center;
-  gap: 1.4rem;
-  animation: rb-apparait .45s ease-out 1;
+/* Le portrait, et son liseré lumineux bleu : deux ombres, une nette de 2 px et
+   une large et diffuse, pour le meme bleu que le XP du titre. Il est decoratif,
+   comme le reste de la scene, qui est en aria-hidden : l'ecran se nomme par son
+   titre sr-only et annonce par sa region vivante. */
+#slot-retro-boot .rb-portrait {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 2px #38bdf8,
+    0 0 22px 6px rgba(56, 189, 248, .45);
 }
 
-/* La barre de demarrage de Windows XP : une barre creuse, et des blocs bleus
-   qui defilent sans fin tant que ca charge. Le defilement est une translation,
-   pas une largeur animee : le telephone ne recalcule pas de mise en page. */
+#slot-retro-boot .rb-titre-boot {
+  margin: 0;
+  font-family: var(--face);
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  color: #ffffff;
+}
+
+/* Le XP du titre, en exposant bleu, exactement comme la maquette. Blanc sur noir
+   vaut 21,0 et ce bleu-la vaut 9,8 : le titre reste AA dans les deux cas. */
+#slot-retro-boot .rb-xp {
+  font-size: .52em;
+  vertical-align: super;
+  color: #38bdf8;
+}
+
+/* La barre de demarrage de Windows XP : un creux de 1 px gris, deux pixels de
+   fond noir, et TROIS blocs bleus qui defilent sans fin tant que ca charge. La
+   maquette en donne les cotes, ils sont repris tels quels : piste de 180 sur 14,
+   blocs de 10 sur 8 espaces de 3. Defiler est une translation, pas une largeur
+   animee : le telephone ne recalcule pas de mise en page. */
 #slot-retro-boot .rb-barre {
-  position: relative;
-  width: min(18rem, 64vw);
-  height: 12px;
+  width: min(180px, 60vw);
+  height: 14px;
+  padding: 2px;
   overflow: hidden;
-  border: 1px solid #2c6ea8;
+  border: 1px solid #6b7280;
   border-radius: 3px;
-  background: #05122b;
+  background: #050505;
 }
 
-#slot-retro-boot .rb-barre span {
-  position: absolute;
-  top: 1px;
-  bottom: 1px;
-  left: 0;
-  width: 300%;
-  background-image: repeating-linear-gradient(90deg,
-    #4aa3e8 0 12px,
-    transparent 12px 20px);
-  animation: rb-balaie 1.4s linear infinite;
+#slot-retro-boot .rb-blocs {
+  display: flex;
+  gap: 3px;
+  height: 100%;
+  animation: rb-defile 1.6s linear infinite;
 }
 
-@keyframes rb-balaie {
+#slot-retro-boot .rb-bloc {
+  flex: none;
+  width: 10px;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #93c5fd 0%, #2563eb 55%, #1d4ed8 100%);
+}
+
+@keyframes rb-defile {
   from {
-    transform: translateX(-33.3333%);
+    transform: translateX(-40px);
   }
 
   to {
-    transform: translateX(0);
-  }
-}
-
-/* Le logo, dessine en SVG dans le JS : quatre quartiers, une vague, et un cadre
-   qui se retrecit vers la droite comme le drapeau de l'epoque. */
-#slot-retro-boot .rb-logo {
-  width: min(11rem, 42vw);
-  height: auto;
-  filter: drop-shadow(0 2px 10px rgba(74, 163, 232, .35));
-}
-
-@keyframes rb-apparait {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
+    transform: translateX(180px);
   }
 }
 
@@ -209,31 +227,22 @@
    meme la langue, par la paire l-fr / l-en que le module pose. */
 #slot-retro-boot .rb-legende {
   margin: 0;
-  color: #9fb2c4;
+  color: #a6b3c1;
   font-family: var(--mono);
   font-size: .75rem;
   letter-spacing: .09em;
   text-transform: uppercase;
 }
 
-#slot-retro-boot .rb-bienvenue {
-  margin: 0;
-  color: #ffffff;
-  font-family: var(--face);
-  font-size: clamp(1.5rem, 5vw, 2.125rem);
-  font-weight: 400;
-  letter-spacing: .01em;
-}
-
 /* ---------------------------------------------------------------- les commandes */
 
-/* Passer et Son, centres en bas de l'ecran. Deux cibles de 32 px de haut au
-   minimum, atteignables au pouce comme a la souris. */
+/* Passer et Son, dans le flux, sous la barre, comme dans la maquette : la
+   sequence n'a qu'une seule scene, donc rien ne recouvre rien. Deux cibles de
+   32 px de haut au minimum, sous le plancher de 44 px que la page demande au
+   doigt : elles le doivent au chrome de la maquette, et la sequence ne les rend
+   pas necessaires, puisque Echap part tout de suite et qu'elle se termine seule
+   au bout de deux secondes. */
 #slot-retro-boot .rb-commandes {
-  position: absolute;
-  right: 0;
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  left: 0;
   display: flex;
   flex-wrap: wrap;
   gap: .75rem;
@@ -271,13 +280,22 @@
   display: none;
 }
 
-#slot-retro-boot .rb-touche {
-  padding: 0 .3rem;
-  border: 1px solid #5c6875;
-  border-radius: 3px;
-  color: #cdd9e4;
-  font-family: var(--mono);
-  font-size: .75rem;
+/* Le libelle de Passer se lit entre crochets dans la maquette, et ces crochets
+   sont peints ici, pas ecrits dans le texte du bouton. Ce que ca implique, et
+   qui a ete mesure dans l'arbre d'accessibilite de Chrome plutot que suppose :
+   les contenus generes entrent dans le nom accessible, donc le nom calcule du
+   bouton vaut [ Echap / Passer ], crochets compris, et non Passer. C'est assume
+   et c'est le choix de la maquette, pas un effet de bord qu'on ignore : le nom
+   reste court, il se lit d'un trait, et le texte du bouton ne porte que la paire
+   bilingue, donc le cote anglais n'entre jamais dans le nom d'une page
+   francaise. Si ce nom doit un jour etre nu, c'est ici qu'on retire les deux
+   pseudo-elements, et pas dans le script. */
+#slot-retro-boot .rb-passer::before {
+  content: "[ ";
+}
+
+#slot-retro-boot .rb-passer::after {
+  content: " ]";
 }
 
 /* La region vivante du module ne se voit pas : elle annonce, elle ne peint pas.
@@ -305,12 +323,8 @@
     transition: none;
   }
 
-  #slot-retro-boot .rb-barre span,
-  #slot-retro-boot .rb-ecran[data-etape="logo"] .rb-etape-logo {
+  #slot-retro-boot .rb-blocs {
     animation: none;
-  }
-
-  #slot-retro-boot .rb-barre span {
     transform: none;
   }
 }

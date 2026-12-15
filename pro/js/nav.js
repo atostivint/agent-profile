@@ -37,7 +37,15 @@
      gestionnaire de touches dit pourquoi un lien d'evitement n'y changerait
      rien.
    Aucune region vivante dans ce module : un geste ne fait donc parler personne,
-   et la barre n'ajoute pas de seconde voix a cote de celles de la page. */
+   et la barre n'ajoute pas de seconde voix a cote de celles de la page.
+
+   Carte #52, une seule chose ajoutee, et elle ne peint rien : la pastille
+   repliee met la liste en display: none, donc la liste sort de l'arbre et plus
+   rien n'y nomme la section courante. Le nom du bouton reste fige (#47), et un
+   texte sr-only entre a sa suite dans le nom accessible : "Sommaire : section
+   Reperes" en francais, "Contents : Highlights section" en anglais, mis a jour
+   au defilement par le calcul qui porte deja aria-current. La boite garde ses
+   46 x 46 et son bord gauche, et le module reste a zero region vivante. */
 (function () {
   'use strict';
 
@@ -123,15 +131,29 @@
      defilement. Sans cet aria-hidden, le bouton s'appelait "Sommaire Profil"
      puis "Sommaire Domaines" au fil des sections, et un lecteur d'ecran qui
      relit le controle entend un nom qui a change tout seul. L'echo sort donc du
-     calcul du nom : le controle garde "Sommaire", dans les deux langues. Rien
-     n'est perdu pour l'auditeur, la section courante se lit dans la liste, ou
-     l'entree porte aria-current="location". */
+     calcul du nom : le controle garde "Sommaire", dans les deux langues.
+     Carte #52 : ce que le #47 laissait perdre est rendu par .nav-sr, une phrase
+     sr-only qui nomme la section courante dans le nom accessible du bouton, et
+     non par cet echo, qui reste une peinture muette. */
   var toggleNow = element('span', 'nav-tgl-now');
   toggleNow.setAttribute('data-nav-now', '');
   toggleNow.setAttribute('aria-hidden', 'true');
 
   var chev = element('span', 'nav-chev');
   chev.setAttribute('aria-hidden', 'true');
+
+  /* Carte #52. La pastille repliee met la liste en display: none : elle sort
+     donc de l'arbre d'accessibilite, et plus rien n'y nomme la section courante.
+     Le nom du bouton, lui, reste fige depuis #47, et c'est ce qui a rendu la
+     geometrie stable aux six sections. Ce texte est donc la compensation
+     promise par la carte : il entre dans le nom accessible, il ne se peint pas
+     (voir .nav-sr), il ne prend aucune place dans la boite, et il est mis a
+     jour par le meme calcul que l'echo, donc les deux ne peuvent pas diverger.
+     Ce n'est pas une region vivante : le module en garde zero, une region
+     ferait parler la barre a chaque section traversee, et un nom accessible
+     relu par l'auditeur dit deja ou l'on est. */
+  var toggleSr = element('span', 'nav-sr');
+  toggleSr.setAttribute('data-nav-sr', '');
 
   /* Le glyphe de sommaire, dessine en CSS (trois traits), aria-hidden : le nom
      du bouton reste le texte, pas une image. */
@@ -145,6 +167,7 @@
 
   toggle.appendChild(ico);
   toggle.appendChild(toggleLbl);
+  toggle.appendChild(toggleSr);
   toggle.appendChild(toggleNow);
   toggle.appendChild(chev);
 
@@ -239,17 +262,40 @@
     return cle;
   }
 
+  /* L'echo visible et le nom de section sr-only viennent de la meme entree, donc
+     du meme libelle : les mots n'ont qu'une source, et les deux langues non plus.
+     Le visible est aria-hidden (nom du bouton fige, carte #47), le second entre
+     dans le nom (carte #52). */
   function echo(cle) {
     var source = null;
     for (var k = 0; k < liens.length; k++) {
       if (liens[k].getAttribute('data-nav') === cle) { source = liens[k]; }
     }
     toggleNow.textContent = '';
+    toggleSr.textContent = '';
     if (!source) { return; }
     var lbl = source.querySelector('.nav-lbl');
     if (!lbl) { return; }
     for (var j = 0; j < lbl.children.length; j++) {
-      toggleNow.appendChild(lbl.children[j].cloneNode(true));
+      var mot = lbl.children[j];
+      var langueDuMot = mot.getAttribute('lang') === 'en' ? 'en' : 'fr';
+      toggleNow.appendChild(mot.cloneNode(true));
+      /* La phrase qui suit le nom du bouton, dans la langue du mot. Un seul mot
+         de section, clone de la liste, donc aucune table de plus a tenir a jour
+         quand un libelle change.
+
+         Le separateur est un deux-points, et pas la virgule de l'exemple de la
+         carte : Chrome joint deux contributions du nom par une espace, donc une
+         phrase qui commencerait par une virgule se lirait "Sommaire , section
+         Reperes". Mesure en CDP, puis corrige. Les deux-points supportent
+         l'espace qui les precede en francais, et la phrase reste une seule
+         unite : "Sommaire : section Reperes", "Contents : Highlights section". */
+      var suite = element('span', mot.className);
+      suite.lang = langueDuMot;
+      suite.textContent = langueDuMot === 'en'
+        ? ': ' + mot.textContent + ' section'
+        : ': section ' + mot.textContent;
+      toggleSr.appendChild(suite);
     }
   }
 

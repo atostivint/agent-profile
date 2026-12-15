@@ -2591,12 +2591,16 @@ html.is-locked {
    La marge rend à la bande les 56 px de la pastille plus 8 px de respiration.
    Les boutons passent à la ligne suivante plutôt que de grandir : la cible de
    44 px est conservée, aucun débordement horizontal n'apparaît (scrollWidth
-   reste égal à la largeur de l'écran), et le document gagne 52 px dans cet
-   état seulement. Sous 354 px sans JavaScript il n'y a pas de pastille, donc
-   pas de collision : la condition évite de déplacer l'en-tête pour rien, et un
-   moteur sans :has() retombe sur la présentation d'avant, c'est-à-dire sur le
-   défaut documenté et non sur une page cassée. Au delà de 354 px la gouttière
-   dépasse 56 px et la marge serait inutile. */
+   reste égal à la largeur de l'écran). Une ligne de plus coûte 52 px de
+   document, et ce n'est pas le prix de ce seuil : la bascule de thème de la
+   carte #43 met la bande sur une ligne de plus bien au delà de 354 px, mesuré
+   à 414 et à 440 en Humain (+52 px), et la bande tient trois lignes jusqu'à
+   380 en Administrateur. Sous 354 px sans JavaScript il n'y a pas de pastille,
+   donc pas de collision : la condition évite de déplacer l'en-tête pour rien,
+   et un moteur sans :has() retombe sur la présentation d'avant, c'est-à-dire
+   sur le défaut documenté et non sur une page cassée. Le seuil, lui, ne
+   concerne que la gouttière : au delà de 354 px elle dépasse 56 px et la marge
+   serait inutile. */
 @media (max-width: 353.98px) {
   body:has(#slot-nav .nav-dock) .switch-lang {
     margin-right: calc(46px + 2 * 10px + 8px);
@@ -2654,8 +2658,9 @@ html.is-locked {
    multiplie par 300, qui traverse l'ecran en 320 ms. Elle part du bouton Oui,
    donc du point ou le regard est, et elle passe sous .uac-overlay (40) : la
    modale se referme dans le meme geste, et l'onde materialise le passage dans
-   le monde Administrateur. pro.js ne la cree pas si la personne a demande
-   moins de mouvement. */
+   le monde Administrateur. pro.js ne la cree ni si la personne a demande moins
+   de mouvement, ni sur un pointeur grossier : c'est la porte de pointeurFin,
+   celle du halo et du reflet, et la carte #63 l'a alignee sur les deux. */
 .amb-onde {
   position: fixed;
   left: var(--amb-ox, 50vw);

@@ -68,27 +68,50 @@ html[lang="en"] .fr-only { display: none; }
 
 
 <header class="hero">
-  <div class="hero-id">
-    <img class="hero-photo" src="../img/profile.jpg" width="104" height="104"
-         alt="Portrait d'Alexandre Tostivint" data-alt-fr="Portrait d'Alexandre Tostivint" data-alt-en="Portrait of Alexandre Tostivint" />
-    <div class="hero-text">
-      <p class="label"><span aria-hidden="true">00</span> <span class="l-fr" lang="fr">Profil</span><span class="l-en" lang="en">Profile</span></p>
-      <h1>Alexandre Tostivint</h1>
-      <p class="hero-role"><span class="l-fr" lang="fr">Architecte cloud senior (AWS, Azure, GCP)</span><span class="l-en" lang="en">Senior Cloud Architect (AWS, Azure, GCP)</span></p>
+  <!-- Deux colonnes en desktop : l'identite a gauche, les phrases a
+       droite. En mobile, elles se suivent dans l'ordre du document. -->
+  <div class="hero-top">
+    <div class="hero-id">
+      <img class="hero-photo" src="../img/profile.jpg" width="104" height="104"
+           alt="Portrait d'Alexandre Tostivint" data-alt-fr="Portrait d'Alexandre Tostivint" data-alt-en="Portrait of Alexandre Tostivint" />
+      <div class="hero-text">
+        <p class="label"><span aria-hidden="true">00</span> <span class="l-fr" lang="fr">Profil</span><span class="l-en" lang="en">Profile</span></p>
+        <h1>Alexandre Tostivint</h1>
+        <p class="hero-role"><span class="l-fr" lang="fr">Architecte cloud senior (AWS, Azure, GCP)</span><span class="l-en" lang="en">Senior Cloud Architect (AWS, Azure, GCP)</span></p>
+      </div>
+    </div>
+    <div class="hero-say">
+      <p class="hero-lead"><span class="l-fr" lang="fr">Plus de 10 ans dans l'IT, dont 8+ ans dans le cloud : AWS d'abord, Azure et GCP là où ils apportent quelque chose. Avant le cloud, j'intégrais des réseaux (Cisco, HP, Aerohive, Meraki) et je lis toujours des captures de paquets. Ouvert aux postes d'architecte senior et de tech lead, et aux missions de conseil.</span><span class="l-en" lang="en">10+ years in IT, 8+ years of them in cloud: AWS first, Azure and GCP where they earn their place. Before cloud I integrated networks (Cisco, HP, Aerohive, Meraki) and I still read packet captures. Open to senior architect and tech lead roles, and to consulting engagements.</span></p>
+      <p class="hero-lead"><span class="l-fr" lang="fr">Mon objectif est d'aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction.</span><span class="l-en" lang="en">My goal is to align business needs and constraints with the right technology so teams can innovate without friction.</span></p>
+      <!-- a completer: hero.objectif (fr copie depuis en) -->
+      <p class="hero-objectif en-only" lang="en">I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</p>
+      <!-- a completer: hero.posture (fr copie depuis en, rendu en anglais seulement) -->
+      <p class="hero-lead hero-posture en-only" lang="en">Senior Cloud Architect, hands-on and client-facing, based in Rennes, France.</p>
     </div>
   </div>
-
-  <p class="hero-lead"><span class="l-fr" lang="fr">Plus de 10 ans dans l'IT, dont 8+ ans dans le cloud : AWS d'abord, Azure et GCP là où ils apportent quelque chose. Avant le cloud, j'intégrais des réseaux (Cisco, HP, Aerohive, Meraki) et je lis toujours des captures de paquets. Ouvert aux postes d'architecte senior et de tech lead, et aux missions de conseil.</span><span class="l-en" lang="en">10+ years in IT, 8+ years of them in cloud: AWS first, Azure and GCP where they earn their place. Before cloud I integrated networks (Cisco, HP, Aerohive, Meraki) and I still read packet captures. Open to senior architect and tech lead roles, and to consulting engagements.</span></p>
-  <p class="hero-lead"><span class="l-fr" lang="fr">Mon objectif est d'aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction.</span><span class="l-en" lang="en">My goal is to align business needs and constraints with the right technology so teams can innovate without friction.</span></p>
-  <!-- a completer: hero.objectif (fr copie depuis en) -->
-  <p class="hero-objectif en-only" lang="en">I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</p>
-  <!-- a completer: hero.posture (fr copie depuis en, rendu en anglais seulement) -->
-  <p class="hero-lead hero-posture en-only" lang="en">Senior Cloud Architect, hands-on and client-facing, based in Rennes, France.</p>
 
   <ul class="hero-links">
     <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,88H152V32Z" class="i-veil"/><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>CV (PDF)</a></li>
     <li><a href="https://github.com/atostivint"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,104v8a48,48,0,0,1-48,48H136a32,32,0,0,1,32,32v40H104V192a32,32,0,0,1,32-32H112a48,48,0,0,1-48-48v-8a49.28,49.28,0,0,1,8.51-27.3A51.92,51.92,0,0,1,76,32a52,52,0,0,1,43.83,24h32.34A52,52,0,0,1,196,32a51.92,51.92,0,0,1,3.49,44.7A49.28,49.28,0,0,1,208,104Z" class="i-veil"/><path d="M208.3,75.68A59.74,59.74,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58,58,0,0,0,208.3,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.76,41.76,0,0,1,200,104Z"/></svg>GitHub</a></li>
     <li><a href="https://www.linkedin.com/in/alexandretostivint/"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,40V216a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8H216A8,8,0,0,1,224,40Z" class="i-veil"/><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>LinkedIn</a></li>
+    <li><a href="#contact"><span class="l-fr" lang="fr">Me joindre</span><span class="l-en" lang="en">Get in touch</span></a></li>
+    <li><a href="#ia"><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></a></li>
+    <!-- Le declencheur du mode prend sa place dans la rangee : la carte #59
+         demande le bouton UAC a cote des liens, pas dans une bande a part.
+         Sans JavaScript il est masque, et la bande des commandes plus bas
+         garde la bascule de theme, la copie du profil et FR / EN. -->
+    <li class="hero-link-uac">
+      <button type="button" class="mode-trigger" id="mode-trigger"
+              aria-haspopup="dialog" aria-controls="uac" aria-expanded="false"
+              aria-keyshortcuts="X"
+              title="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
+              data-tooltip-fr="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
+              data-tooltip-en="Opens the User Account Control window. The X key toggles directly.">
+        <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
+        <span class="mode-val" data-mode="humain"><span class="l-fr" lang="fr">Exécuter en tant qu'administrateur</span><span class="l-en" lang="en">Run as administrator</span></span>
+        <span class="mode-val" data-mode="xray"><span class="l-fr" lang="fr">Quitter le mode administrateur</span><span class="l-en" lang="en">Leave administrator mode</span></span>
+      </button>
+    </li>
   </ul>
 
   <p class="status">
@@ -102,17 +125,9 @@ html[lang="en"] .fr-only { display: none; }
   <!-- a completer: hero.langues[0].niveau (fr copie depuis en ; non rendu dans
        les deux langues : doublon de la ligne d'etat ci-dessus) -->
 
+  <!-- La bande des commandes : bascule de theme posee par pro.js en tete,
+       copie du profil en mode Administrateur, puis FR / EN. -->
   <div class="switches">
-  <button type="button" class="mode-trigger" id="mode-trigger"
-          aria-haspopup="dialog" aria-controls="uac" aria-expanded="false"
-          aria-keyshortcuts="X"
-          title="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
-          data-tooltip-fr="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
-          data-tooltip-en="Opens the User Account Control window. The X key toggles directly.">
-    <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
-    <span class="mode-val" data-mode="humain"><span class="l-fr" lang="fr">Exécuter en tant qu'administrateur</span><span class="l-en" lang="en">Run as administrator</span></span>
-    <span class="mode-val" data-mode="xray"><span class="l-fr" lang="fr">Quitter le mode administrateur</span><span class="l-en" lang="en">Leave administrator mode</span></span>
-  </button>
   <!-- Le nom de l'etat, pour l'annonce vocale et pour elle seule : il ne peint
        rien et ne porte aucun nom accessible. Le bouton dit l'action, cette
        source dit l'etat, et les deux sont dans le document.
@@ -143,7 +158,7 @@ html[lang="en"] .fr-only { display: none; }
     <button type="button" class="switch-btn" data-lang-set="fr" aria-pressed="true" lang="fr" title="Français">FR</button>
     <button type="button" class="switch-btn" data-lang-set="en" aria-pressed="false" lang="en" title="English">EN</button>
   </div>
-</div>
+  </div>
   <p class="sr-only" role="status" id="mode-annonce"></p>
   <p class="sr-only" role="status" id="copie-annonce"></p>
   <p class="sr-only" role="status" id="langue-annonce"></p>
@@ -383,7 +398,7 @@ html[lang="en"] .fr-only { display: none; }
        Le bloc vit dans la section Missions parce que la mission qui parlait
        d'IA y vivait, et parce qu'une section numérotée de plus aurait demandé
        de renuméroter les sections suivantes, hors du périmètre de la carte. -->
-  <h3 class="sub-title"><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></h3>
+  <h3 class="sub-title" id="ia"><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></h3>
   <p class="lede"><span class="l-fr" lang="fr">Ce bloc montre comment je travaille avec l'IA : quels prompts, quels modèles, quels outils et quelle mémoire de projet. Il décrit une période passée et précise, pas un état qui suit la visite.</span><span class="l-en" lang="en">This block shows how I work with AI: prompts, models, tools and project memory. It describes a fixed past period, not a state that follows the visit.</span></p>
   <ul class="facts">
     <li>
@@ -1303,37 +1318,48 @@ html[lang="en"] .fr-only { display: none; }
 <section id="fit" aria-labelledby="t-fit">
   <p class="label"><span aria-hidden="true">08</span> <span class="l-fr" lang="fr">Adéquation</span><span class="l-en" lang="en">Fit</span></p>
   <h2 id="t-fit"><span class="l-fr" lang="fr">Où je suis bon, et où je ne le suis pas</span><span class="l-en" lang="en">Where I am strong, and where I am not</span></h2>
-  <div class="fit-group">
-    <h3><span class="l-fr" lang="fr">Très bon match</span><span class="l-en" lang="en">Strong fit</span></h3>
-    <ul><li><span class="l-fr" lang="fr">Architecte cloud, solution, plateforme ou infrastructure.</span><span class="l-en" lang="en">Cloud architect, solution architect, platform or infrastructure architect.</span></li><li><span class="l-fr" lang="fr">AWS d'abord, multi-cloud ensuite : landing zones, gouvernance, sécurité, FinOps, migration et modernisation.</span><span class="l-en" lang="en">AWS-first, multi-cloud second: landing zones, governance, security, FinOps, migration and modernisation.</span></li><li><span class="l-fr" lang="fr">Des postes d'architecte avec une moitié avant-vente ou orientée client. J'ai mené des ateliers techniques, des modèles de coûts et de la stratégie de solution avec les ventes pendant des années.</span><span class="l-en" lang="en">Architect roles with a pre-sales or customer-facing half. I ran technical workshops, cost models and solution strategy with sales for years.</span></li><li><span class="l-fr" lang="fr">Des postes où quelqu'un doit faire fonctionner Kubernetes, Terraform et la CI/CD ensemble, puis expliquer la facture.</span><span class="l-en" lang="en">Roles where someone has to make Kubernetes, Terraform and CI/CD behave together, and then explain the bill.</span></li><li><span class="l-fr" lang="fr">Des postes d'architecte avec une dimension IA ou plateforme d'agents : infrastructure et gouvernance de systèmes adossés à des modèles, sur AWS, Kubernetes et GitOps.</span><span class="l-en" lang="en">Architect roles with an AI or agent-platform angle: infrastructure and governance for model-backed systems on AWS, Kubernetes and GitOps.</span></li><li><span class="l-fr" lang="fr">Des postes de team lead ou tech lead qui gardent une moitié d'architecture opérationnelle. J'ai participé à des recrutements et à des entretiens techniques, et je suis prêt à évoluer vers le management progressivement plutôt que de commencer par là.</span><span class="l-en" lang="en">Team-lead or tech-lead roles that still keep a hands-on architecture half. I have supported hiring and technical interviews, and I am open to growing into management progressively rather than starting there.</span></li><li><span class="l-fr" lang="fr">Rennes ou Paris, ou télétravail complet dans l'UE. L'hybride à Rennes me va ; un déménagement à Paris est possible si le calendrier s'y prête.</span><span class="l-en" lang="en">Rennes or Paris, or fully remote in the EU. Hybrid in Rennes is fine; a move to Paris is possible if the timing works.</span></li></ul>
-  </div>
-  <div class="fit-group">
-    <h3><span class="l-fr" lang="fr">À discuter</span><span class="l-en" lang="en">Weak fit, argue it honestly</span></h3>
-    <ul><li><span class="l-fr" lang="fr">Des postes orientés Azure en priorité, sans contenu AWS : Azure est mon second cloud.</span><span class="l-en" lang="en">Azure-first roles with no AWS content: Azure is my second cloud.</span></li><li><span class="l-fr" lang="fr">Des postes d'ingénieur intitulés architecte qui sont en réalité de l'implémentation guidée par tickets, sans autorité de conception.</span><span class="l-en" lang="en">Engineering roles titled architect that are really ticket-driven implementation with no design authority.</span></li></ul>
-  </div>
-  <div class="fit-group">
-    <h3><span class="l-fr" lang="fr">Hors scope</span><span class="l-en" lang="en">Not a fit</span></h3>
-    <ul><li><span class="l-fr" lang="fr">Une relocalisation hors de France et hors télétravail dans l'UE.</span><span class="l-en" lang="en">Relocation outside France and outside remote-EU work.</span></li><li><span class="l-fr" lang="fr">Le management de personnes comme unique métier dès le premier jour.</span><span class="l-en" lang="en">People management as the entire job from day one.</span></li><li><span class="l-fr" lang="fr">Les postes exigeant une langue que je ne parle pas : je parle français et anglais.</span><span class="l-en" lang="en">Roles requiring a language I do not speak. I speak French and English.</span></li><li><span class="l-fr" lang="fr">L'architecture marketing, CDP ou MarTech : aucune expérience en production.</span><span class="l-en" lang="en">Marketing, CDP or MarTech architecture: no production experience.</span></li></ul>
+  <div class="fit-grid">
+    <div class="fit-group">
+      <h3><span class="l-fr" lang="fr">Très bon match</span><span class="l-en" lang="en">Strong fit</span></h3>
+      <ul><li><span class="l-fr" lang="fr">Architecte cloud, solution, plateforme ou infrastructure.</span><span class="l-en" lang="en">Cloud architect, solution architect, platform or infrastructure architect.</span></li><li><span class="l-fr" lang="fr">AWS d'abord, multi-cloud ensuite : landing zones, gouvernance, sécurité, FinOps, migration et modernisation.</span><span class="l-en" lang="en">AWS-first, multi-cloud second: landing zones, governance, security, FinOps, migration and modernisation.</span></li><li><span class="l-fr" lang="fr">Des postes d'architecte avec une moitié avant-vente ou orientée client. J'ai mené des ateliers techniques, des modèles de coûts et de la stratégie de solution avec les ventes pendant des années.</span><span class="l-en" lang="en">Architect roles with a pre-sales or customer-facing half. I ran technical workshops, cost models and solution strategy with sales for years.</span></li><li><span class="l-fr" lang="fr">Des postes où quelqu'un doit faire fonctionner Kubernetes, Terraform et la CI/CD ensemble, puis expliquer la facture.</span><span class="l-en" lang="en">Roles where someone has to make Kubernetes, Terraform and CI/CD behave together, and then explain the bill.</span></li><li><span class="l-fr" lang="fr">Des postes d'architecte avec une dimension IA ou plateforme d'agents : infrastructure et gouvernance de systèmes adossés à des modèles, sur AWS, Kubernetes et GitOps.</span><span class="l-en" lang="en">Architect roles with an AI or agent-platform angle: infrastructure and governance for model-backed systems on AWS, Kubernetes and GitOps.</span></li><li><span class="l-fr" lang="fr">Des postes de team lead ou tech lead qui gardent une moitié d'architecture opérationnelle. J'ai participé à des recrutements et à des entretiens techniques, et je suis prêt à évoluer vers le management progressivement plutôt que de commencer par là.</span><span class="l-en" lang="en">Team-lead or tech-lead roles that still keep a hands-on architecture half. I have supported hiring and technical interviews, and I am open to growing into management progressively rather than starting there.</span></li><li><span class="l-fr" lang="fr">Rennes ou Paris, ou télétravail complet dans l'UE. L'hybride à Rennes me va ; un déménagement à Paris est possible si le calendrier s'y prête.</span><span class="l-en" lang="en">Rennes or Paris, or fully remote in the EU. Hybrid in Rennes is fine; a move to Paris is possible if the timing works.</span></li></ul>
+    </div>
+    <div class="fit-group">
+      <h3><span class="l-fr" lang="fr">À discuter</span><span class="l-en" lang="en">Weak fit, argue it honestly</span></h3>
+      <ul><li><span class="l-fr" lang="fr">Des postes orientés Azure en priorité, sans contenu AWS : Azure est mon second cloud.</span><span class="l-en" lang="en">Azure-first roles with no AWS content: Azure is my second cloud.</span></li><li><span class="l-fr" lang="fr">Des postes d'ingénieur intitulés architecte qui sont en réalité de l'implémentation guidée par tickets, sans autorité de conception.</span><span class="l-en" lang="en">Engineering roles titled architect that are really ticket-driven implementation with no design authority.</span></li></ul>
+    </div>
+    <div class="fit-group">
+      <h3><span class="l-fr" lang="fr">Hors scope</span><span class="l-en" lang="en">Not a fit</span></h3>
+      <ul><li><span class="l-fr" lang="fr">Une relocalisation hors de France et hors télétravail dans l'UE.</span><span class="l-en" lang="en">Relocation outside France and outside remote-EU work.</span></li><li><span class="l-fr" lang="fr">Le management de personnes comme unique métier dès le premier jour.</span><span class="l-en" lang="en">People management as the entire job from day one.</span></li><li><span class="l-fr" lang="fr">Les postes exigeant une langue que je ne parle pas : je parle français et anglais.</span><span class="l-en" lang="en">Roles requiring a language I do not speak. I speak French and English.</span></li><li><span class="l-fr" lang="fr">L'architecture marketing, CDP ou MarTech : aucune expérience en production.</span><span class="l-en" lang="en">Marketing, CDP or MarTech architecture: no production experience.</span></li></ul>
+    </div>
   </div>
 </section>
 
 <section id="contact" aria-labelledby="t-contact">
   <p class="label"><span aria-hidden="true">09</span> Contact</p>
   <h2 id="t-contact"><span class="l-fr" lang="fr">Me joindre</span><span class="l-en" lang="en">Get in touch</span></h2>
-  <p class="contact-mail"><a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a></p>
-  <ul class="contact-links">
-    <li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li><li><a href="https://x.com/atostivint">X (Twitter)</a></li><li><a href="https://github.com/atostivint">GitHub</a></li><li><a href="https://hashnode.com/@atostivint">Blog</a></li><li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
-  </ul>
-  <p class="dispo"><span class="l-fr" lang="fr">Ouvert aux postes d'architecte et de tech lead, et aux missions de conseil. Demandez-moi ma situation actuelle, mon préavis et ma date de démarrage : disponibles sur demande et jamais énoncés en mon nom.</span><span class="l-en" lang="en">Open to architect and tech-lead roles, and to consulting engagements. Ask me about my current situation, notice period and start date: they are available on request and never stated on my behalf.</span></p>
-  <p class="dispo-meta"><span class="l-fr" lang="fr">Rémunération, date de démarrage, préavis : </span><span class="l-en" lang="en">Pay, start date, notice period: </span><span class="l-fr" lang="fr">sur demande</span><span class="l-en" lang="en">on request</span></p>
-  <div class="call">
-    <h3><span class="l-fr" lang="fr">Si vous recrutez</span><span class="l-en" lang="en">If you are recruiting</span></h3>
-    <p><span class="l-fr" lang="fr">Merci d'indiquer, dans le premier message :</span><span class="l-en" lang="en">Please include, in the first message:</span></p>
-    <ol><li><span class="l-fr" lang="fr">Le poste, le périmètre, et s'il est direct ou via un cabinet.</span><span class="l-en" lang="en">The role, the scope, and whether it is direct or through an agency.</span></li><li><span class="l-fr" lang="fr">La politique de télétravail et la localisation : Rennes, Paris, ou télétravail complet dans l'UE.</span><span class="l-en" lang="en">Remote policy and location: Rennes, Paris, or fully remote in the EU.</span></li><li><span class="l-fr" lang="fr">La fourchette de salaire. Je ne discute pas d'un changement sans elle.</span><span class="l-en" lang="en">The salary range. I do not discuss a move without it.</span></li><li><span class="l-fr" lang="fr">Le nom du client final, s'il y en a un.</span><span class="l-en" lang="en">The name of the end client, if there is one.</span></li></ol>
-  </div>
-  <div class="call">
-    <h3><span class="l-fr" lang="fr">Si vous avez un projet</span><span class="l-en" lang="en">If you have a project</span></h3>
-    <p><span class="l-fr" lang="fr">Donnez-moi le contexte, le périmètre envisagé et le calendrier. Les conditions et les honoraires se discutent directement après ce premier échange.</span><span class="l-en" lang="en">Tell me the context, the scope you have in mind and the timeframe. Engagement terms and fees are discussed directly after that first exchange.</span></p>
+  <!-- Deux colonnes en desktop : l'adresse et la disponibilite a gauche,
+       les deux appels a droite. Le controle de lecture reste sous la grille,
+       en pleine largeur, dans l'ordre du document. -->
+  <div class="contact-grid">
+    <div class="contact-side">
+      <p class="contact-mail"><a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a></p>
+      <ul class="contact-links">
+        <li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li><li><a href="https://x.com/atostivint">X (Twitter)</a></li><li><a href="https://github.com/atostivint">GitHub</a></li><li><a href="https://hashnode.com/@atostivint">Blog</a></li><li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
+      </ul>
+      <p class="dispo"><span class="l-fr" lang="fr">Ouvert aux postes d'architecte et de tech lead, et aux missions de conseil. Demandez-moi ma situation actuelle, mon préavis et ma date de démarrage : disponibles sur demande et jamais énoncés en mon nom.</span><span class="l-en" lang="en">Open to architect and tech-lead roles, and to consulting engagements. Ask me about my current situation, notice period and start date: they are available on request and never stated on my behalf.</span></p>
+      <p class="dispo-meta"><span class="l-fr" lang="fr">Rémunération, date de démarrage, préavis : </span><span class="l-en" lang="en">Pay, start date, notice period: </span><span class="l-fr" lang="fr">sur demande</span><span class="l-en" lang="en">on request</span></p>
+    </div>
+    <div class="contact-calls">
+      <div class="call">
+        <h3><span class="l-fr" lang="fr">Si vous recrutez</span><span class="l-en" lang="en">If you are recruiting</span></h3>
+        <p><span class="l-fr" lang="fr">Merci d'indiquer, dans le premier message :</span><span class="l-en" lang="en">Please include, in the first message:</span></p>
+        <ol><li><span class="l-fr" lang="fr">Le poste, le périmètre, et s'il est direct ou via un cabinet.</span><span class="l-en" lang="en">The role, the scope, and whether it is direct or through an agency.</span></li><li><span class="l-fr" lang="fr">La politique de télétravail et la localisation : Rennes, Paris, ou télétravail complet dans l'UE.</span><span class="l-en" lang="en">Remote policy and location: Rennes, Paris, or fully remote in the EU.</span></li><li><span class="l-fr" lang="fr">La fourchette de salaire. Je ne discute pas d'un changement sans elle.</span><span class="l-en" lang="en">The salary range. I do not discuss a move without it.</span></li><li><span class="l-fr" lang="fr">Le nom du client final, s'il y en a un.</span><span class="l-en" lang="en">The name of the end client, if there is one.</span></li></ol>
+      </div>
+      <div class="call">
+        <h3><span class="l-fr" lang="fr">Si vous avez un projet</span><span class="l-en" lang="en">If you have a project</span></h3>
+        <p><span class="l-fr" lang="fr">Donnez-moi le contexte, le périmètre envisagé et le calendrier. Les conditions et les honoraires se discutent directement après ce premier échange.</span><span class="l-en" lang="en">Tell me the context, the scope you have in mind and the timeframe. Engagement terms and fees are discussed directly after that first exchange.</span></p>
+      </div>
+    </div>
   </div>
   <!-- a completer: contact.chatDirect (non rendu : le chat Crisp est une ressource tierce) -->
   <!-- a completer: contact.readingCheck (fr copie depuis en) -->

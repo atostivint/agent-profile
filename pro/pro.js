@@ -385,7 +385,9 @@
      variable posee sur <html> que la feuille lit dans le fond du body ; le
      reflet est un anneau d'un pixel sur la bordure de la carte ; l'onde de
      l'UAC est un element de la taille de la fenetre qui se retire seul. Tous
-     sont eteints quand la personne a demande moins de mouvement. */
+     sont eteints quand la personne a demande moins de mouvement, et tous
+     s'eteignent aussi sur un pointeur grossier : une meme porte pour les
+     quatre, celle de pointeurFin. */
 
   function pointeurFin() {
     return !!(window.matchMedia &&
@@ -394,9 +396,12 @@
 
   /* L'onde part du bouton Oui, donc du point ou le regard est, et 320 ms plus
      tard il n'y a plus rien dans le document. Sans animation, elle n'existe
-     pas : getAnimations() ne rend rien, et rien ne clignote. */
+     pas : getAnimations() ne rend rien, et rien ne clignote. Un appui tactile
+     a bien un point, mais l'onde suit la meme porte que le halo et le reflet :
+     sur pointeur grossier le module n'allume aucun de ses effets, et une onde
+     seule au milieu d'un module eteint serait une exception a expliquer. */
   function ondeUac(cible) {
-    if (mouvementReduit() || !document.body) {
+    if (mouvementReduit() || !pointeurFin() || !document.body) {
       return;
     }
     var cadre = cible && cible.getBoundingClientRect ? cible.getBoundingClientRect() : null;

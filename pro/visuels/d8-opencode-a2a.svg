@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
+  <!-- Figure D8 de l'explorateur, carte at-agent-profile#81. Contenu recopie de
+       at-agent-profile#76, noeud par noeud, sur le README de opencode-a2a.
+       Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
+       pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
+       Geometrie seule dans le style inline du jeton, jamais une teinte.
+       Cinq etages, rayon 5, trait 1,5, et un sixieme bloc separe, sans trait :
+       a2a_agents est un outil a part, pas une etape du flux. Aucune fleche de
+       retour : le flux va du send a la reponse texte et ne remonte pas.
+       Le jeton descend un rail lateral a x=12, il ne balaie aucun libelle. -->
+  <title>opencode-a2a : de a2a_send a la reponse texte, par la carte de l'agent et JSON-RPC</title>
+  <desc>Cinq etages, plus un outil a part. a2a_send lit la carte de l'agent sur &lt;url&gt;/.well-known/agent-card.json, prend la premiere entree dont protocolBinding vaut JSONRPC et s'authentifie en Authorization: Bearer. Le dialogue est en JSON-RPC 2.0, et la reponse est un message ou une task. Une tache longue passe par a2a_task, qui rend l'etat et la sortie par identifiant. La reponse texte est rendue dans la session. A part : a2a_agents, la liste des agents configures et de leurs skills.</desc>
+
+  <rect class="ea-fond" x="0" y="0" width="100%" height="100%"/>
+
+  <!-- Etage 1 : l'outil d'envoi, point d'entree du flux. -->
+  <rect class="ea-noeud" x="18" y="6" width="264" height="20" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="20" text-anchor="middle">a2a_send</tspan>
+    <tspan class="l-en" lang="en" x="150" y="20" text-anchor="middle">a2a_send</tspan>
+  </text>
+
+  <!-- Etage 2 : la decouverte de la carte, son entree JSONRPC, et le jeton. -->
+  <rect class="ea-noeud" x="18" y="34" width="264" height="62" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="48" text-anchor="middle">agent card</tspan>
+    <tspan class="l-en" lang="en" x="150" y="48" text-anchor="middle">agent card</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="60" text-anchor="middle">&lt;url&gt;/.well-known/agent-card.json</tspan>
+    <tspan class="l-en" lang="en" x="150" y="60" text-anchor="middle">&lt;url&gt;/.well-known/agent-card.json</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="71" text-anchor="middle">premiere entree dont</tspan>
+    <tspan class="l-en" lang="en" x="150" y="71" text-anchor="middle">first entry whose</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="82" text-anchor="middle">protocolBinding vaut JSONRPC</tspan>
+    <tspan class="l-en" lang="en" x="150" y="82" text-anchor="middle">protocolBinding is JSONRPC</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="93" text-anchor="middle">Authorization: Bearer</tspan>
+    <tspan class="l-en" lang="en" x="150" y="93" text-anchor="middle">Authorization: Bearer</tspan>
+  </text>
+
+  <!-- Etage 3 : le transport, et les deux formes de reponse. -->
+  <rect class="ea-noeud" x="18" y="104" width="264" height="40" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="118" text-anchor="middle">JSON-RPC 2.0</tspan>
+    <tspan class="l-en" lang="en" x="150" y="118" text-anchor="middle">JSON-RPC 2.0</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="130" text-anchor="middle">la reponse est un message</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="141" text-anchor="middle">ou une task</tspan>
+    <tspan class="l-en" lang="en" x="150" y="130" text-anchor="middle">the reply is a message</tspan>
+    <tspan class="l-en" lang="en" x="150" y="141" text-anchor="middle">or a task</tspan>
+  </text>
+
+  <!-- Etage 4 : la tache longue, relue par identifiant. -->
+  <rect class="ea-noeud" x="18" y="152" width="264" height="40" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="166" text-anchor="middle">a2a_task</tspan>
+    <tspan class="l-en" lang="en" x="150" y="166" text-anchor="middle">a2a_task</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="178" text-anchor="middle">tache longue, etat et sortie</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="189" text-anchor="middle">par identifiant</tspan>
+    <tspan class="l-en" lang="en" x="150" y="178" text-anchor="middle">long task, state and output</tspan>
+    <tspan class="l-en" lang="en" x="150" y="189" text-anchor="middle">by id</tspan>
+  </text>
+
+  <!-- Etage 5 : la reponse texte, telle qu'elle arrive dans la session. -->
+  <rect class="ea-noeud" x="18" y="200" width="264" height="32" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="214" text-anchor="middle">reponse texte</tspan>
+    <tspan class="l-en" lang="en" x="150" y="214" text-anchor="middle">text reply</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="226" text-anchor="middle">rendue dans la session</tspan>
+    <tspan class="l-en" lang="en" x="150" y="226" text-anchor="middle">rendered in the session</tspan>
+  </text>
+
+  <!-- A part : le troisieme outil, la liste des agents configures. Aucun trait
+       ne l'atteint : il n'est pas une etape du flux. -->
+  <rect class="ea-noeud" x="18" y="248" width="264" height="40" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="262" text-anchor="middle">a2a_agents</tspan>
+    <tspan class="l-en" lang="en" x="150" y="262" text-anchor="middle">a2a_agents</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="274" text-anchor="middle">a part : la liste des agents</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="285" text-anchor="middle">configures et de leurs skills</tspan>
+    <tspan class="l-en" lang="en" x="150" y="274" text-anchor="middle">apart: the configured agents</tspan>
+    <tspan class="l-en" lang="en" x="150" y="285" text-anchor="middle">and their skills</tspan>
+  </text>
+
+  <!-- La chaine : quatre descentes flechees, du send a la reponse. -->
+  <path class="ea-trait" d="M150 26V31"/>
+  <path class="ea-trait" d="M145 27L150 33L155 27"/>
+
+  <path class="ea-trait" d="M150 96V101"/>
+  <path class="ea-trait" d="M145 97L150 103L155 97"/>
+
+  <path class="ea-trait" d="M150 144V149"/>
+  <path class="ea-trait" d="M145 145L150 151L155 145"/>
+
+  <path class="ea-trait" d="M150 192V197"/>
+  <path class="ea-trait" d="M145 193L150 199L155 193"/>
+
+  <!-- Le jeton : la seule animation, et elle suit un rail lateral, jamais
+       l'axe des libelles. -->
+  <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M12 6V294')"/>
+</svg>

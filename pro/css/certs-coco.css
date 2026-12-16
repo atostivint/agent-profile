@@ -586,10 +586,13 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
 
    Les deux PNG du depot (img/aws_logo.png 512 sur 307, img/azure_logo.png 384
    sur 384) sont des traces sur fond transparent : le mot AWS est noir, la marque
-   Azure est bleue. La carte #58 les posait sur une pastille blanche carree de
-   46 px de cote, dans tous les rendus ; c'est ce carre que la carte #86 enleve,
+   Azure est bleue. La carte #58 les posait sur une pastille blanche carree,
+   dans tous les rendus, dont le cote valait 38 % de la largeur du bloc de texte
+   du nid : mesure a 48,5 px de cote a 1440 (2 352 px carres) et 45,7 px a 360
+   (2 092 px carres), le bloc de texte valant 76 % de la largeur de l'hexagone.
+   C'est ce carre que la carte #86 enleve,
    parce qu'il ne servait qu'a un cas sur quatre et qu'il faisait une tache
-   blanche de 2 116 px carres dans un nid sombre.
+   blanche de plus de 2 000 px carres dans un nid sombre.
 
    Ce que la feuille fait maintenant, et pourquoi :
 
@@ -597,7 +600,8 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
      posee, la largeur vient du rapport du fichier, donc le mot AWS occupe une
      plaque large et basse et la marque Azure une marque carree au ras de son
      trace. Plus de marge blanche au-dessus et au-dessous du mot : la plaque
-     carree de 46 px de cote portait un mot de 30 px de large ;
+     carree de 48,5 px de cote ne laissait au mot que 38,8 px de large, son
+     rembourrage et sa bordure deduits ;
    - aucune plaque dans les rendus clairs : le fond de l'hexagone y vaut
      --panel, c'est a dire #ffffff, et la plaque blanche n'y etait qu'un carre
      cerne de gris (#c3ccd4) sur du blanc. Mesure au pixel sur ces deux rendus :
@@ -788,8 +792,9 @@ html.js:not([data-theme="light"]) .cc-hex-logo--aws {
    n'est pas le compte de cette carte et il n'est pas repris ici.
 
    La carte #86 a retire la phrase d'attente qui occupait cette ligne ("definition
-   a venir" en francais, "definition pending" en anglais, mesuree sur six puces de
-   trois certifications) : une page publique n'annonce pas ce qu'elle n'a pas.
+   a venir" en francais, "definition pending" en anglais, mesuree sur neuf puces
+   de quatre certifications) : une page publique n'annonce pas ce qu'elle n'a
+   pas.
    La puce sans definition garde son nom et rien d'autre, et la ligne de puce
    reste sa marque visuelle, donc la liste ne se vide pas d'un coup. Le libelle
    vient du registre, aucune phrase n'est inventee, et aucune competence n'est

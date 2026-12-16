@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%">
   <title>hermes-adaptive-effort</title>
-  <desc>Schema du plugin hermes-adaptive-effort : ta requete, le scorer System One Jev en 2 s qui juge la tache, la rangee low medium high dont un seul niveau s'allume, puis le modele de conversation qui repond. Le repli lateral porte scoring rate, la requete part inchangee.</desc>
+  <desc><tspan class="l-fr" lang="fr">Schema du plugin hermes-adaptive-effort : ta requete, le scorer System One Jev en 2 s qui juge la tache, la rangee low medium high dont un seul niveau s'allume, puis le modele de conversation qui repond. Le repli lateral porte scoring rate, la requete part inchangee.</tspan><tspan class="l-en" lang="en">Diagram of the hermes-adaptive-effort plugin: your request, the System One Jev scorer judging the task in 2 s, the low medium high row where a single level lights up, then the conversation model answering. The lateral fallback carries scoring rate, the request continues unchanged.</tspan></desc>
 
   <rect class="ea-fond" x="0" y="0" width="300" height="300"></rect>
 

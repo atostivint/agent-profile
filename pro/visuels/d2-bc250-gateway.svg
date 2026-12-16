@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%">
   <title>bc250-gateway</title>
-  <desc>Schema de bc250-gateway : un P0 interactif arrive, la prise passe ON avec N requetes pour un seul reveil, le boot prend 50 s pendant que /health repond et que le SSE porte bc250-waking. Un P2 batch de nuit attend la fenetre off-peak, sinon 503 Retry-After, et la file vide dort en SLEEP. Le retour vers le P0 porte l'arret en 3 temps : shutdown, /health muet, 90 s, prise OFF.</desc>
+  <desc><tspan class="l-fr" lang="fr">Schema de bc250-gateway : un P0 interactif arrive, la prise passe ON avec N requetes pour un seul reveil, le boot prend 50 s pendant que /health repond et que le SSE porte bc250-waking. Un P2 batch de nuit attend la fenetre off-peak, sinon 503 Retry-After, et la file vide dort en SLEEP. Le retour vers le P0 porte l'arret en 3 temps : shutdown, /health muet, 90 s, prise OFF.</tspan><tspan class="l-en" lang="en">Diagram of bc250-gateway: a P0 interactive request arrives, the prise goes ON with N requests for a single wake, the boot takes 50 s while /health answers and the SSE carries bc250-waking. A P2 night batch waits for the off-peak window, otherwise 503 Retry-After, and the empty queue sleeps in SLEEP. The return to P0 carries the three-stage stop: shutdown, /health silent, 90 s, prise OFF.</tspan></desc>
 
   <rect class="ea-fond" x="0" y="0" width="300" height="300"></rect>
 

@@ -45,7 +45,22 @@
    texte sr-only entre a sa suite dans le nom accessible : "Sommaire : section
    Reperes" en francais, "Contents : Highlights section" en anglais, mis a jour
    au defilement par le calcul qui porte deja aria-current. La boite garde ses
-   46 x 46 et son bord gauche, et le module reste a zero region vivante. */
+   46 x 46 et son bord gauche, et le module reste a zero region vivante.
+
+   Carte #74, le rythme de lecture, et deux ajouts qui ne se melangent pas :
+   - le rail de losanges, a partir de 1280 px seulement, dans la barre et non a
+     cote (le contrat de #slot-nav fige ses deux enfants). Il est aria-hidden et
+     ses liens sont hors de l'ordre de tabulation : le sommaire de #27 reste le
+     seul chemin nomme, et le rail n'ajoute ni six noms en double dans l'arbre,
+     ni six arrets apres les 67 du document. Aucun libelle permanent : le mot du
+     chapitre s'affiche au survol, et au survol seulement, clone des libelles de
+     la liste. Hors tabulation, il n'y a pas de focus a couvrir, donc pas de
+     regle de focus dans la feuille : elle serait morte.
+   - l'ouverture des chapitres : deux attributs, data-rythme sur <html> et
+     data-rythme-etat sur chaque section de main > section. Aucun autre noeud
+     n'est ecrit, aucune boite n'est peinte, et sans le module les attributs
+     n'existent pas : la page garde le rendu de la carte #59, tout visible. Le
+     detail des trois sources et du calcul est dans la section du bas. */
 (function () {
   'use strict';
 
@@ -160,6 +175,41 @@
   var ico = element('span', 'nav-ico');
   ico.setAttribute('aria-hidden', 'true');
 
+  /* ----------------------------------------------------------- rail (#74) */
+
+  /* Le rail de losanges vit dans la barre, pas a cote d'elle : le contrat de
+     #slot-nav fige ses deux enfants (le talon et la barre), et un troisieme
+     enfant serait une faute de contrat. Enfant de la barre en position: fixed,
+     il sort du flux (la barre garde sa largeur et son centrage au pixel), il
+     herite de sa place d'empilement 20 sans z-index nouveau, et il disparait
+     avec elle a l'impression et sous 1280 px (voir nav.css).
+
+     Le rail est un doublon du sommaire, pas un second sommaire : il est
+     aria-hidden, ses liens sortent de l'ordre de tabulation (tabindex -1), et
+     aucun libelle n'est peint en permanence. Les mots des chapitres sont des
+     clones des libelles de la liste, donc la feuille de langue de la page les
+     montre dans la bonne langue sans que le module en traduise un seul, et le
+     libelle ne s'affiche qu'au survol : tabindex -1 rend le focus impossible,
+     donc la feuille ne porte pas de regle de focus pour ce rail, elle serait
+     morte. Ce que le rail n'ajoute pas : six noms de plus dans l'arbre
+     d'accessibilite qui doublonneraient ceux du sommaire, ni six arrets de
+     tabulation apres les 67 du document. */
+  var rail = element('div', 'nav-rail');
+  rail.setAttribute('aria-hidden', 'true');
+
+  var railLiens = [];
+  for (i = 0; i < entrees.length; i++) {
+    var entreeRail = entrees[i];
+    var lienRail = element('a', 'nav-rail-a');
+    lienRail.href = '#' + entreeRail.cle;
+    lienRail.tabIndex = -1;
+    var lblRail = libelle(entreeRail.fr, entreeRail.en);
+    lblRail.className = 'nav-lbl nav-rail-lbl';
+    lienRail.appendChild(lblRail);
+    rail.appendChild(lienRail);
+    railLiens.push(lienRail);
+  }
+
   /* "Sommaire" reste le nom du bouton mais se lit sans s'afficher : la
      pastille montre la section courante, et le mot en clair la rendrait trop
      large a 360 px. Il est dans les deux langues, comme le reste. */
@@ -196,6 +246,7 @@
 
   dock.appendChild(toggle);
   dock.appendChild(liste);
+  dock.appendChild(rail);
 
   var fragment = document.createDocumentFragment();
   fragment.appendChild(gap);
@@ -310,6 +361,17 @@
       } else {
         l.removeAttribute('aria-current');
         l.classList.remove('is-actif');
+      }
+    }
+    /* Le rail est peint par le meme calcul, donc il ne peut pas designer un
+       autre chapitre que la liste : les deux lisent la meme cle, et la classe
+       ne fait que la peindre. Le rail reste aria-hidden avec ses liens hors de
+       l'ordre de tabulation : l'information accessible est celle de la liste. */
+    for (var r = 0; r < railLiens.length; r++) {
+      if (railLiens[r].getAttribute('href') === '#' + cle) {
+        railLiens[r].setAttribute('aria-current', 'location');
+      } else {
+        railLiens[r].removeAttribute('aria-current');
       }
     }
     echo(cle);
@@ -467,6 +529,145 @@
     ev.preventDefault();
     atteindre();
   });
+
+  /* ------------------------------------------- rythme de lecture (carte #74) */
+
+  /* L'ouverture des chapitres. Le module pose deux attributs, et rien d'autre :
+     data-rythme sur <html>, qui allume la couche de pro.css (respiration plus
+     large, losange de chapitre, etat d'attente), et data-rythme-etat sur chaque
+     section de main > section. Il ne peint aucune boite, il ne touche ni le
+     contenu d'un slot ni le noeud d'un autre module.
+
+     Sans ce module, ou sans JavaScript, aucun attribut n'existe : pro.css ne
+     s'applique pas, tout est visible, opacity 1, aucune transformation. Le
+     repli est dans la feuille, pas dans ce fichier.
+
+     Trois sources, un seul calcul. L'IntersectionObserver dit qu'un chapitre a
+     franchi le bas de la fenetre ; le defilement dit si le mouvement etait
+     continu ; le ResizeObserver dit que la mise en page a bouge sans
+     defilement. Seul un defilement continu demande une ouverture animee : un
+     saut, c'est a dire un deplacement programme d'un seul coup ou la
+     restauration de position au chargement, pose le chapitre directement. Une
+     ouverture qu'aucun mouvement n'a amenee ne raconte rien de vrai, et une
+     prise faite pendant ces 360 ms mesurerait une image transitoire au lieu du
+     chapitre.
+
+     Ce qu'un saut n'est pas : une ancre. pro.css porte scroll-behavior: smooth,
+     donc un clic sur le sommaire, ou l'arrivee par un #hash, deplace la page
+     par petits pas : chaque evenement de defilement reste sous le seuil, le
+     chapitre cible s'ouvre donc en fondu de 360 ms, et il est au bon endroit
+     des la premiere image du defilement lisse. La pose directe ne s'observe
+     qu'au saut instantane et au chargement. */
+  var chapitres = [];
+  var sections = document.querySelectorAll('main > section');
+  var reduit = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+
+  function mouvementReduit() { return !!(reduit && reduit.matches); }
+
+  if (sections.length) {
+    for (i = 0; i < sections.length; i++) {
+      chapitres.push({ el: sections[i], ouvert: false });
+    }
+    document.documentElement.setAttribute('data-rythme', '1');
+  }
+
+  function poserChapitre(chapitre, mode) {
+    if (chapitre.ouvert) { return; }
+    chapitre.ouvert = true;
+    /* Le chapitre garde l'etat dans lequel il est entre : l'animation ne se
+       rejoue pas, et un attribut qui ne change pas de valeur ne relance aucune
+       animation. */
+    chapitre.el.setAttribute('data-rythme-etat',
+      mode === 'entree' && !mouvementReduit() ? 'entree' : 'pose');
+  }
+
+  /* Un chapitre est ouvert des que son haut a franchi le bas de la fenetre, et
+     celui qui est deja remonte au-dessus l'est aussi : un retour arriere ne doit
+     jamais trouver un chapitre invisible. */
+  function passerChapitres(mode) {
+    var hauteur = window.innerHeight || document.documentElement.clientHeight;
+    for (var k = 0; k < chapitres.length; k++) {
+      if (chapitres[k].ouvert) { continue; }
+      if (chapitres[k].el.getBoundingClientRect().top < hauteur) {
+        poserChapitre(chapitres[k], mode);
+      }
+    }
+  }
+
+  /* Tous les chapitres partent en attente, puis la premiere passe ouvre ceux qui
+     sont deja la. Cette premiere passe est une pose, pas une ouverture : le
+     chapitre deja peint n'a pas a se lever quand on ouvre la page, et le
+     chargement direct sur un #hash trouve le chapitre cible la, visible, sans
+     attendre. Un #hash clique depuis la page, lui, passe par le defilement
+     lisse et s'ouvre en fondu (voir le commentaire des trois sources). */
+  if (chapitres.length) {
+    for (i = 0; i < chapitres.length; i++) {
+      chapitres[i].el.setAttribute('data-rythme-etat', 'attente');
+    }
+    passerChapitres('pose');
+  }
+
+  var attenteChapitre = 0;
+  var modeChapitre = 'pose';
+
+  function planifierChapitres(mode) {
+    /* Un defilement continu l'emporte sur un rattrapage : une ouverture
+       demandee dans la frame n'est pas de faite par l'observateur qui parle
+       juste apres. */
+    if (mode === 'entree') { modeChapitre = 'entree'; }
+    else if (!attenteChapitre) { modeChapitre = 'pose'; }
+    if (attenteChapitre) { return; }
+    attenteChapitre = window.requestAnimationFrame(function () {
+      var voulu = modeChapitre;
+      attenteChapitre = 0;
+      modeChapitre = 'pose';
+      passerChapitres(voulu);
+    });
+  }
+
+  /* Un saut, c'est plus de 60 % de la fenetre dans un seul evenement de
+     defilement : un deplacement programme d'un coup, ou la restauration de
+     position au chargement. En dessous, c'est une molette, un doigt, une barre
+     d'espace, ou le defilement lisse de scroll-behavior: smooth, donc une ancre
+     aussi, et le chapitre s'ouvre. */
+  var dernierY = window.pageYOffset;
+
+  if (chapitres.length) {
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset;
+      var saut = Math.abs(y - dernierY) > (window.innerHeight || 0) * .6;
+      dernierY = y;
+      planifierChapitres(saut ? 'pose' : 'entree');
+    }, { passive: true });
+
+    if (typeof IntersectionObserver === 'function') {
+      var ioChapitres = new IntersectionObserver(function () {
+        planifierChapitres('pose');
+      }, { root: null, rootMargin: '0px', threshold: [0] });
+      for (i = 0; i < chapitres.length; i++) {
+        ioChapitres.observe(chapitres[i].el);
+      }
+    }
+
+    if (typeof ResizeObserver === 'function') {
+      var roChapitres = new ResizeObserver(function () {
+        planifierChapitres('pose');
+      });
+      roChapitres.observe(document.body);
+    }
+
+    /* La mise en page bouge encore apres le premier calcul : les fontes
+       arrivent, les images se decodent, un module remplit son slot. Ce qui entre
+       dans la fenetre a ce moment la est pose et non ouvert : personne n'a
+       defile. */
+    window.addEventListener('load', function () { planifierChapitres('pose'); });
+    window.addEventListener('resize', function () { planifierChapitres('pose'); });
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { planifierChapitres('pose'); });
+    }
+  }
 
   /* --------------------------------------------------------------- annonce */
 

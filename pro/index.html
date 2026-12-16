@@ -99,7 +99,8 @@ html[lang="en"] .fr-only { display: none; }
     <!-- Le declencheur du mode prend sa place dans la rangee : la carte #59
          demande le bouton UAC a cote des liens, pas dans une bande a part.
          Sans JavaScript il est masque, et la bande des commandes plus bas
-         garde la bascule de theme, la copie du profil et FR / EN. -->
+         garde la bascule de theme et FR / EN : la copie du profil a quitte la
+         bande pour le portail Agent & WebMCP, sous elle (carte #89). -->
     <li class="hero-link-uac">
       <button type="button" class="mode-trigger" id="mode-trigger"
               aria-haspopup="dialog" aria-controls="uac" aria-expanded="false"
@@ -153,18 +154,18 @@ html[lang="en"] .fr-only { display: none; }
        Les deux phrases disent ce que la page fait, pas ce qu'elle vendirait. -->
   <aside class="agent-portal" aria-labelledby="t-agent-portal">
     <h2 class="agent-portal-title" id="t-agent-portal"><span class="l-fr" lang="fr">Couche agent et WebMCP</span><span class="l-en" lang="en">Agent and WebMCP layer</span></h2>
-    <p class="agent-portal-lead"><span class="l-fr" lang="fr">Cette page reste volontairement courte pour un humain : le détail vit dans la couche machine, dans <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> et les outils WebMCP que sert <code>js/webmcp.js</code>. Copiez la consigne ci-dessous dans votre agent, ou ouvrez la page qui raconte comment je travaille avec ces modèles.</span><span class="l-en" lang="en">This page stays deliberately short for a human: the detail lives in the machine layer, in <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> and the WebMCP tools served by <code>js/webmcp.js</code>. Copy the instruction below into your agent, or open the page that tells how I work with these models.</span></p>
+    <p class="agent-portal-lead"><span class="l-fr" lang="fr">Cette page reste volontairement courte pour un humain : le détail vit dans la couche machine, dans <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a> depuis la racine du site. Copiez la consigne ci-dessous dans votre agent, ou ouvrez la page qui raconte comment je travaille avec ces modèles.</span><span class="l-en" lang="en">This page stays deliberately short for a human: the detail lives in the machine layer, in <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves from the site root. Copy the instruction below into your agent, or open the page that tells how I work with these models.</span></p>
     <div class="agent-portal-actions">
       <button type="button" class="copy-profile" id="copy-profile"
-              title="Copie une instruction courte pour un agent : la page, son llms.txt et les outils WebMCP servis depuis la racine du site"
-              data-tooltip-fr="Copie une instruction courte pour un agent : la page, son llms.txt et les outils WebMCP servis depuis la racine du site"
-              data-tooltip-en="Copies a short instruction for an agent: the page, its llms.txt and the WebMCP tools served from the site root">
+              title="Copie une instruction courte pour mon agent : la page, son llms.txt et les outils WebMCP servis depuis la racine du site"
+              data-tooltip-fr="Copie une instruction courte pour mon agent : la page, son llms.txt et les outils WebMCP servis depuis la racine du site"
+              data-tooltip-en="Copies a short instruction for my agent: the page, its llms.txt and the WebMCP tools served from the site root">
         <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,40H88a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V48A8,8,0,0,0,216,40Zm-8,168H96V56h112Z" class="i-veil"/><path d="M184,168v32a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V80A16,16,0,0,1,48,64H80a8,8,0,0,1,0,16H48V200H168V168a8,8,0,0,1,16,0ZM216,32H80a16,16,0,0,0-16,16V184a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V48A16,16,0,0,0,216,32Zm0,152H80V48H216Z"/></svg>
         <span class="copy-libelle"><span class="l-fr" lang="fr">Copier l'instruction pour mon agent</span><span class="l-en" lang="en">Copy the instruction for my agent</span></span>
         <span class="copy-fait"><span class="l-fr" lang="fr">Copié</span><span class="l-en" lang="en">Copied</span></span>
         <span class="copy-echec"><span class="l-fr" lang="fr">Copie impossible ici</span><span class="l-en" lang="en">Cannot copy here</span></span>
       </button>
-      <a class="agent-portal-link" href="ia.html"><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></a>
+      <a class="agent-portal-link" href="ia.html"><span class="l-fr" lang="fr">Ouvrir la page IA</span><span class="l-en" lang="en">Open the AI page</span></a>
     </div>
   </aside>
 
@@ -986,7 +987,7 @@ html[lang="en"] .fr-only { display: none; }
     <span aria-hidden="true">/</span>
     <a href="../humans.txt">humans.txt</a>
   </p>
-  <p class="agent-invite"><span class="l-fr" lang="fr">Un point précis à creuser ? Cette page le résume à dessein : votre agent trouvera le détail dans <a href="../llms.txt">llms.txt</a> et les outils WebMCP, et le bouton Exécuter en tant qu'administrateur ouvre la même matière à l'écran.</span><span class="l-en" lang="en">A specific point to dig into? This page summarises it on purpose: your agent will find the detail in <a href="../llms.txt">llms.txt</a> and the WebMCP tools, and the "Run as administrator" button opens the same material on screen.</span></p>
+  <p class="agent-invite"><span class="l-fr" lang="fr">Un point précis à creuser ? Cette page le résume à dessein : votre agent trouvera le détail dans <a href="../llms.txt">llms.txt</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a>, et le bouton Exécuter en tant qu'administrateur ouvre la même matière à l'écran.</span><span class="l-en" lang="en">A specific point to dig into? This page summarises it on purpose: your agent will find the detail in <a href="../llms.txt">llms.txt</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves, and the "Run as administrator" button opens the same material on screen.</span></p>
   <div class="machine">
     <p class="machine-title"><span class="l-fr" lang="fr">Couche machine</span><span class="l-en" lang="en">Machine layer</span></p>
     <dl class="machine-dl">

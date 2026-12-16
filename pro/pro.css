@@ -911,12 +911,6 @@ html[data-ray="xray"] .agent-portal {
   line-height: 1.6;
 }
 
-.agent-portal-lead code {
-  font-family: var(--mono);
-  font-size: .92em;
-  color: var(--ink);
-}
-
 .agent-portal-actions {
   display: flex;
   flex-wrap: wrap;

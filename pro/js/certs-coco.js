@@ -67,17 +67,16 @@
   var CLE_COMPTE = 'data-cc-compte';
   var FICHIER_MODELE = '../data/content-model.json';
 
-  /* Les deux emetteurs du modele, avec le logo du depot qui les nomme. Un
-     emetteur sans logo connu n'en recoit pas : mieux vaut pas d'image qu'une
-     image fausse.
+  /* Les deux emetteurs du modele. Un emetteur sans marque connue n'en recoit
+     pas : mieux vaut pas d'image qu'une image fausse.
 
-     La marque sert de modificateur de classe : le mot AWS est noir dans son
-     PNG, donc illisible sur le fond sombre du nid, et c'est la seule des deux
-     qui recoit une plaque claire dans les rendus sombres. La marque Azure, elle,
-     est bleue et se lit directement sur le fond du nid : aucune plaque, aucun
-     carre blanc. La feuille decide, pas ce fichier. */
+     Azure garde son PNG du depot, pose tel quel : son bleu se lit sur le fond
+     du nid dans les quatre rendus. AWS n'a plus de PNG : le mot et sa fleche
+     sont un SVG transparent local, paint par la feuille en masque rempli de
+     --ink. Un fichier vide ici dit que la marque ne charge aucune image, et le
+     modificateur de classe suffit a la feuille pour choisir le bon trace. */
   var LOGOS = [
-    { motif: /^aws$/i, fichier: '../img/aws_logo.png', marque: 'aws' },
+    { motif: /^aws$/i, fichier: '', marque: 'aws' },
     { motif: /^(microsoft|azure)/i, fichier: '../img/azure_logo.png', marque: 'azure' }
   ];
 
@@ -1028,18 +1027,25 @@
 
     var txt = noeud('span', 'cc-hex-txt');
 
-    /* Le meme emetteur, le meme PNG que la carte #58, mais pose sur sa marque et
-       non sur une plaque carree : la feuille choisit la plaque (rendus sombres,
-       marque AWS seule) et cette fonction ne fait que nommer la marque. */
+    /* Cette fonction ne choisit pas de couleur : elle nomme la marque et pose
+       soit le PNG (Azure), soit un simple emplacement vide (AWS), que la feuille
+       remplit par un masque SVG local. Aucun des deux n'ecrit de texte dans
+       l'arbre d'accessibilite : l'emetteur est deja nomme dans la fiche. */
     var embleme = logoEmetteur(net(cert.emetteur.fr));
     if (embleme) {
-      var logo = noeud('img', 'cc-hex-logo cc-hex-logo--' + embleme.marque);
-      logo.setAttribute('src', embleme.fichier);
-      logo.setAttribute('alt', '');
-      logo.setAttribute('aria-hidden', 'true');
-      logo.setAttribute('loading', 'lazy');
-      logo.setAttribute('decoding', 'async');
-      txt.appendChild(logo);
+      if (!embleme.fichier) {
+        var marque = noeud('span', 'cc-hex-logo cc-hex-logo--' + embleme.marque);
+        marque.setAttribute('aria-hidden', 'true');
+        txt.appendChild(marque);
+      } else {
+        var logo = noeud('img', 'cc-hex-logo cc-hex-logo--' + embleme.marque);
+        logo.setAttribute('src', embleme.fichier);
+        logo.setAttribute('alt', '');
+        logo.setAttribute('aria-hidden', 'true');
+        logo.setAttribute('loading', 'lazy');
+        logo.setAttribute('decoding', 'async');
+        txt.appendChild(logo);
+      }
     }
 
     var sujet = noeud('span', 'cc-hex-nom');
@@ -1150,9 +1156,12 @@
      et le clavier n'etaient pas sur le meme noeud.
 
      La contrepartie est ecrite au commentaire de l'invariant dans
-     pro/css/certs-coco.css, avec la raison de ne pas la "reparer" : le survol
-     d'un autre hexagone eteint le trait de celui qui a le focus, et l'anneau de
-     :focus-visible reste seul a marquer le clavier. */
+      pro/css/certs-coco.css, avec la raison de ne pas la "reparer" : le survol
+      d'un autre hexagone eteint le trait de celui qui a le focus. L'anneau de
+      :focus-visible, lui, vient de la regle globale de pro.css et reste sur
+      l'hexagone focalise quel que soit le choix : le focus et la carte sont deux
+      signaux distincts, l'outline et le stroke, et le clavier ne perd jamais sa
+      marque quand la souris deplace la selection. */
   var hexes = [];
   var pages = [];
   var hote = null;

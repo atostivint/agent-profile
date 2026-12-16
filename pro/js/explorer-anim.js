@@ -43,15 +43,18 @@
   var SELECTEUR = '[role="treeitem"][aria-level="2"][aria-selected="true"]';
 
   /* Les quatre familles, nommees par ce que le depot porte deja. Les captures
-     sont les quatre images de img/projects/headers/ presentes au depot. La
-     famille icone est celle qui reste : les trois projets que la repartition
-     de #34 laisse sans visuel (hermes-hindsight-plus, opencode-new-session,
-     et ha-carel-pcoweb, dont la photo attend le ticket humain), et, en repli,
-     tout projet qui n'a ni capture ni schema, parce que data/projects.json
-     donne une icone a chaque projet. Il n'y a donc pas de table des icones :
-     une troisieme liste ne servirait qu'a recopier ce repli. Un projet dont le
-     nom commence par busybar- prend la fausse barre : l'ecran est un
-     emplacement, donc une nouvelle horloge ne redemande pas de code. */
+     sont quatre des sept images de img/projects/headers/ presentes au depot,
+     et les sept y sont nommees header dans data/projects.json : les trois
+     autres projets portent deja un schema ou la fausse barre, donc un seul
+     visuel chacun, comme la repartition de #34 le demande. La famille icone
+     est celle qui reste : les trois projets laisses sans visuel a ce jour
+     (hermes-hindsight-plus, opencode-new-session, ha-carel-pcoweb), et, en
+     repli, tout projet qui n'a ni capture ni schema, parce que
+     data/projects.json donne une icone a chaque projet. Il n'y a donc pas de
+     table des icones : une troisieme liste ne servirait qu'a recopier ce
+     repli. Un projet dont le nom commence par busybar- prend la fausse barre :
+     l'ecran est un emplacement, donc une nouvelle horloge ne redemande pas de
+     code. */
   var CAPTURES = ['hermes-vitals-light', 'hermes-whoami', 'offpeak', 'tronic-printer-app'];
   var SCHEMAS = {
     'hermes-adaptive-effort': 'd1-hermes-adaptive-effort',
@@ -449,8 +452,11 @@
   });
 
   /* keyup vise l'element qui a le focus : les fleches deplacent le focus sans
-     changer la selection, la touche de validation et Espace selectionnent, et
-     la comparaison au projet courant fait le tri sans rien deviner. */
+     changer la selection, Entree et Espace selectionnent, et la comparaison au
+     projet courant fait le tri sans rien deviner. L'interdit de la carte porte
+     sur le texte rendu, pas sur un commentaire : ce mot est le nom de la
+     touche, et le compter dans les sources ferait passer un commentaire pour
+     un libelle. */
   document.addEventListener('keyup', function (ev) {
     if (dansArbre(ev.target)) {
       relire();

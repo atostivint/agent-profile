@@ -236,16 +236,22 @@
   /* Le cumul de 2 000+ : le meme trace deux fois, une fois en repoussoir et une
      fois dessine par le trait qui se pose. pathLength donne une longueur de
      100 au trace, donc le tiret n'a pas a etre recalcule a la main si un point
-     bouge. Aucun axe, aucune graduation, aucun point date. */
+     bouge. Aucun axe, aucune graduation, aucun point date.
+
+     L'ordonnee descend a chaque pas, 24 puis 19 puis 15 puis 9 puis 4 : a
+     l'ecran cela monte, et c'est ce qu'un cumul fait. La version precedente
+     remontait entre le deuxieme et le troisieme point, donc descendait a
+     l'ecran : une courbe de cumul qui redescend est un dessin faux, meme sans
+     axe pour le dire. */
   function svgCourbe() {
-    var trace = '2,23 16,18 28,19.5 41,10 54,5';
+    var trace = '2,24 15,19 28,15 41,9 54,4';
     return [
       SVG_OUVRANT,
       '<polyline points="' + trace + '" fill="none" stroke="currentColor" stroke-opacity="0.22"'
         + ' stroke-width="1.5" stroke-linejoin="round"/>',
       '<polyline class="cc-rep-trace" points="' + trace + '" pathLength="100" fill="none"'
         + ' stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
-      '<circle class="cc-rep-noeud" cx="54" cy="5" r="2.4" fill="currentColor"/>',
+      '<circle class="cc-rep-noeud" cx="54" cy="4" r="2.4" fill="currentColor"/>',
       '</svg>'
     ].join('');
   }
@@ -511,7 +517,19 @@
       var t = Math.min(1, (temps - depart) / duree);
       var avance = 1 - Math.pow(1 - t, 3);
       numeros.forEach(function (c) {
-        c.noeud.textContent = t < 1 ? formater(c.m.cible * avance, c.m) : c.final;
+        if (t >= 1) {
+          c.noeud.textContent = c.final;
+          return;
+        }
+        /* Le premier pas peint deja 1, jamais 0 : l'ease part de zero, donc la
+           frame d'ouverture d'un decompte ecrivait 0, 0 et 0K. Une frame de
+           zero par compteur, et la phrase de la carte devenait fausse. Le
+           dernier pas, lui, repose la chaine du document a l'octet pres. */
+        var valeur = Math.round(c.m.cible * avance);
+        if (c.m.cible > 0 && valeur < 1) {
+          valeur = 1;
+        }
+        c.noeud.textContent = formater(valeur, c.m);
       });
       if (t < 1) {
         window.requestAnimationFrame(pas);
@@ -614,7 +632,14 @@
         }
       });
 
+      /* Le libelle est peint, jamais annonce : le nom du bouton le porte deja
+         en entier, avec la periode et la note. Deux noeuds pour une phrase,
+         c'est une double annonce, et la carte #73 en avait une : le bouton
+         nommait le libelle et le paragraphe le redisait. aria-hidden dit
+         lequel des deux parle, et le seul qui parle est celui qui prend le
+         focus. */
       var lbl = noeud('p', 'cc-rep-lbl' + bord);
+      lbl.setAttribute('aria-hidden', 'true');
       lbl.setAttribute('style', colonne);
       lbl.appendChild(paire(entree.label.fr, entree.label.en));
       rail.appendChild(lbl);
@@ -625,6 +650,11 @@
          et de panneau sous la bande mobile, donc la periode et la note ne sont
          ecrites qu'une fois par chiffre. */
       var ctx = noeud('div', 'cc-rep-ctx' + bord);
+      /* Meme raison que le libelle : la periode et la note sont dans le nom du
+         bouton, donc la boite les peint sans les redire. Elle reste dans le
+         flux et lisible a l'oeil dans les quatre rendus et sous 900 px ; c'est
+         l'annonce qui ne passe que par le bouton. */
+      ctx.setAttribute('aria-hidden', 'true');
       /* --cc-i sert au mode Administrateur, ou le contexte du chiffre choisi
          se pose dans sa colonne au lieu de flotter. */
       ctx.setAttribute('style', colonne);

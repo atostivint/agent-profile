@@ -59,6 +59,13 @@
    et le panneau sous la bande mobile. Le meme noeud sert aux deux, donc la
    periode et la note ne sont ecrites qu'une fois par chiffre.
 
+   Le libelle et le contexte sont peints deux fois pour l'oeil et annonces une
+   fois : le nom accessible du bouton porte le chiffre, le libelle, la periode
+   et la note, et .cc-rep-lbl comme .cc-rep-ctx portent aria-hidden. Sans cela
+   la meme phrase sortait deux fois, et trois fois de plus infobox ouverte. La
+   feuille ne peut pas poser aria-hidden : c'est le script qui le pose, ici on
+   ne fait que peindre ce qu'il a decide.
+
    Les chiffres prennent la face a chasse fixe du depot, OpenMono, a sa seule
    graisse reelle (600) : demander 700 ferait synthetiser un gras que la fonte
    n'a pas. L'echelle va de 2,375 rem a 2,75 rem, soit 38 a 44 px, et le
@@ -213,8 +220,8 @@
 /* Mode Administrateur : la note de contexte reste sur la surface, comme avant
    la carte, au lieu d'attendre un survol. Le contexte du chiffre choisi se pose
    alors dans sa colonne, en quatrieme rangee, et ne flotte plus. C'est le seul
-   rendu ou la periode et la note sont du texte courant, et il ne perd rien de
-   ce qu'il montrait deja. */
+   rendu ou la periode et la note sont visibles sans geste ; elles restent
+   annoncees par le nom du bouton seul, donc ce rendu ne double pas non plus. */
 html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
   position: static;
   z-index: auto;
@@ -294,8 +301,9 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
      instrument, pas une echelle, et il n'y a ni axe ni graduation ;
    - le nid de 6 s'illumine hexagone par hexagone : six hexagones pour six
      certifications, geometrie du badge AWS, la meme que le nid de #72 ;
-   - la courbe de 2 000+ se trace : un cumul, sans axe, sans graduation et sans
-     point date, donc aucun rythme ne peut s'y lire.
+   - la courbe de 2 000+ se trace : un cumul monotone, dont l'ordonnee descend
+     a chaque pas, donc qui monte a l'ecran comme un cumul monte, sans axe,
+     sans graduation et sans point date, donc aucun rythme ne peut s'y lire.
 
    Sous mouvement reduit, aucune de ces boucles ne tourne, et chaque dessin
    garde son etat lisible : les noeuds sont visibles, les trois cercles sont

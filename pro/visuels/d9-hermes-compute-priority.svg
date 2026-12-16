@@ -11,7 +11,7 @@
        le processus qui sert la connexion.
        Le jeton descend un rail lateral a x=12, il ne balaie aucun libelle. -->
   <title>hermes-compute-priority : la boucle de renice toutes les 2 s, du processus parent au worker</title>
-  <desc><tspan class="l-fr" lang="fr">Cinq etages, et une boucle. Le processus qui sert ta connexion est le parent, a nice -5. Toutes les 2 s, le plugin lit /proc ou psutil et cherche tui_gateway.compute_host, puis pose renice +10 sur chaque worker en sautant ceux deja a +10 ou moins, et ecrit une ligne de log par worker, une seule fois. L'effet revient en pointilles, avec le delai : le worker cede le coeur au processus qui sert ta connexion.</tspan><tspan class="l-en" lang="en">Five stages, and one loop. The process serving your connection is the parent, at nice -5. Every 2 s, the plugin reads /proc or psutil and looks for tui_gateway.compute_host, then sets renice +10 on each worker, skipping those already at +10 or less, and writes one log line per worker, once. The effect comes back dashed, with the delay: the worker yields the core to the process serving your connection.</tspan></desc>
+  <desc><tspan class="l-fr" lang="fr">Cinq étages, et une boucle. Le processus qui sert ta connexion est le parent, à nice -5. Toutes les 2 s, le plugin lit /proc ou psutil et cherche tui_gateway.compute_host, puis pose renice +10 sur chaque worker en sautant ceux déjà à +10 ou moins, et écrit une ligne de log par worker, une seule fois. L'effet revient en pointillés, avec le délai : le worker cède le cœur au processus qui sert ta connexion.</tspan><tspan class="l-en" lang="en">Five stages, and one loop. The process serving your connection is the parent, at nice -5. Every 2 s, the plugin reads /proc or psutil and looks for tui_gateway.compute_host, then sets renice +10 on each worker, skipping those already at +10 or less, and writes one log line per worker, once. The effect comes back dashed, with the delay: the worker yields the core to the process serving your connection.</tspan></desc>
 
   <rect class="ea-fond" x="0" y="0" width="100%" height="100%"/>
 
@@ -47,7 +47,7 @@
   </text>
   <text class="ea-sous">
     <tspan class="l-fr" lang="fr" x="150" y="128" text-anchor="middle">sur chaque worker, en sautant</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="139" text-anchor="middle">ceux deja a +10 ou moins</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="139" text-anchor="middle">ceux déjà à +10 ou moins</tspan>
     <tspan class="l-en" lang="en" x="150" y="128" text-anchor="middle">on each worker, skipping</tspan>
     <tspan class="l-en" lang="en" x="150" y="139" text-anchor="middle">those already at +10 or less</tspan>
   </text>
@@ -66,7 +66,7 @@
   <!-- Etage 5 : l'effet, celui que le bandeau du depot montre deja. -->
   <rect class="ea-noeud" x="18" y="204" width="264" height="46" rx="5"/>
   <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="218" text-anchor="middle">le worker cede le coeur</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="218" text-anchor="middle">le worker cède le cœur</tspan>
     <tspan class="l-en" lang="en" x="150" y="218" text-anchor="middle">the worker yields the core</tspan>
   </text>
   <text class="ea-sous">

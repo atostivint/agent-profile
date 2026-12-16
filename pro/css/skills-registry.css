@@ -3,8 +3,8 @@
    #slot-skills-projets.
 
    Deux familles de regles, et rien d'autre. Celles des slots, ancrees sur
-   #slot-skills-parcours et #slot-skills-projets : la ligne d'aide et la region
-   vivante de chaque section. Celles des puces, ancrees sur les classes du
+   #slot-skills-parcours et #slot-skills-projets : leur region vivante. Celles
+   des puces, ancrees sur les classes du
    module (.sr-entry, .sr-chip, .sr-proof) : elles vivent maintenant dans
    l'article du projet et dans l'etape de Parcours, donc hors des slots, et
    c'est l'unique raison pour laquelle elles ne portent pas de prefixe de slot.
@@ -27,25 +27,14 @@
   margin-block-start: .9rem;
 }
 
-/* La racine du slot n'est plus un panneau : c'est une ligne de marge, du meme
-   poids qu'une note de source. Aucun fond, aucune boite, aucun titre. */
+/* La racine du slot n'est plus un panneau : elle ne porte que la region
+   vivante, invisible, et un filet de separation. Aucun texte, aucun titre. */
 #slot-skills-parcours .sr-root,
 #slot-skills-projets .sr-root {
-  display: grid;
-  gap: .15rem;
+  display: block;
   max-width: 68ch;
-  padding-inline-start: .7rem;
-  border-inline-start: 2px solid var(--rule);
-}
-
-#slot-skills-parcours .sr-aide,
-#slot-skills-projets .sr-aide {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: .72rem;
-  line-height: 1.55;
-  color: var(--ink-3);
-  overflow-wrap: anywhere;
+  padding-block-start: .5rem;
+  border-block-start: 1px solid var(--rule);
 }
 
 /* La region vivante de la section : vide au chargement, aucune annonce

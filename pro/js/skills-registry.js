@@ -16,9 +16,9 @@
       registre, jamais du document, donc une competence s'ecrit pareil partout.
       #57 a retire le bloc "Competences citees" qui les rassemblait en bas de
       section ; #65 a retire la deduction par ordre qui choisissait l'etape.
-   3. Le slot de chaque section garde ce qui lui appartient : une ligne d'aide
-      lue et une region vivante, vide au chargement. Aucune puce dans le slot,
-      aucun titre de bloc.
+   3. Le slot de chaque section garde ce qui lui appartient : sa region
+      vivante, vide au chargement. Aucune puce dans le slot, aucun titre,
+      aucune ligne d'aide.
    4. Il affiche la definition d'une puce au survol, au focus et au tap, sous les
       puces de son entree, et l'annonce une seule fois par geste dans la region
       vivante de la section.
@@ -34,7 +34,7 @@
    l'etape (data-etape), et ce module ecrit ses puces dans l'accroche de l'etape
    que l'id nomme. Aucun ordre n'est suppose : une etape retiree de la frise
    laisse son entree sans cible, et une frise qui n'a rien publie laisse la
-   section a sa seule ligne d'aide. L'echec est ferme des deux cotes, et il n'y a
+   section sans puce, sa region vivante restant vide. L'echec est ferme et il n'y a
    plus de repli sur les listes d'origine, parce que ce repli etait la deduction
    par ordre. Sans JavaScript rien n'est peint et les trois sections gardent
    exactement ce qu'elles avaient. Rejouer le fichier ne change rien : les deux
@@ -66,11 +66,9 @@
      des libelles d'interface. */
   var MOTS = {
     fr: {
-      aide: "Une puce par compétence du registre : sa définition s'ouvre au survol, au focus ou au tap.",
       sansDefinition: 'Aucune définition publiée pour cette compétence'
     },
     en: {
-      aide: 'One chip per registry skill: its definition opens on hover, on focus or on tap.',
       sansDefinition: 'No published definition for this skill'
     }
   };
@@ -168,7 +166,7 @@
      id, jamais la troisieme etape du document. Un compte qui ne tombe pas juste
      ne rend plus zero cible pour tout le monde : chaque entree sans etape reste
      simplement sans puce, et une frise qui n'a publie aucune identite laisse la
-     section a sa ligne d'aide. Aucun ordre n'est suppose, donc une frise
+     section sans puce, sa region vivante vide. Aucun ordre n'est suppose, donc une frise
      reordonnee ne deplace plus les puces. */
   function ciblesParcours(entrees) {
     var parId = {};
@@ -205,13 +203,10 @@
   /* --------------------------------------------------------------- peinture */
 
   function peindre(cible, registre, entrees, cibles, desc) {
-    /* La racine du slot : la ligne d'aide et la region vivante de la section.
-       Elle ne porte aucune puce, c'est la correction de #57. */
+    /* La racine du slot : sa region vivante, et rien d'autre. Elle ne porte
+       aucune puce, c'est la correction de #57. */
     var racineSlot = h('div', 'sr-root');
     racineSlot.setAttribute('data-source', desc.nom);
-    var aide = h('p', 'sr-aide');
-    aide.appendChild(paire({ fr: MOTS.fr.aide, en: MOTS.en.aide }));
-    racineSlot.appendChild(aide);
     var vivant = h('p', 'sr-live');
     vivant.setAttribute('role', 'status');
     racineSlot.appendChild(vivant);

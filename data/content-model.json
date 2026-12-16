@@ -18,7 +18,7 @@
       {
         "bloc": "index.md",
         "chemin": "index.md",
-        "version": {"fr": "non figée, dérivée du dépôt (voir meta.notes[9])", "en": "not pinned, derived from the repository (see meta.notes[9])"},
+        "version": {"fr": "non figée, dérivée du dépôt (voir la note sur la version dérivée)", "en": "not pinned, derived from the repository (see the note on the derived version)"},
         "usage": {
           "fr": "source de vérité du profil : faits, chiffres, missions, compétences, certifications, parcours, contact, règles pour agents. Anglais seulement.",
           "en": "source of truth for the profile: facts, figures, missions, skills, certifications, career, contact, rules for agents. English only."
@@ -36,7 +36,7 @@
       {
         "bloc": "index.html",
         "chemin": "index.html",
-        "version": {"fr": "non figée, dérivée du dépôt (voir meta.notes[9])", "en": "not pinned, derived from the repository (see meta.notes[9])"},
+        "version": {"fr": "non figée, dérivée du dépôt (voir la note sur la version dérivée)", "en": "not pinned, derived from the repository (see the note on the derived version)"},
         "usage": {
           "fr": "page publique bilingue : blocs lang-en et lang-fr, infobulles de catégorie et d'étiquette (data-tip-en, data-tip-fr). Seule source française du récit du profil.",
           "en": "public bilingual page: lang-en and lang-fr blocks, category and tag tooltips (data-tip-en, data-tip-fr). The only French source for the profile narrative."

@@ -1,89 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
-  <!-- Figure D4 de l'explorateur, carte at-agent-profile#79. Contenu recopie de
-       at-agent-profile#76, noeud par noeud, sur le README de bc250-ansible.
-       Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
-       pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
-       Geometrie seule dans le style inline du jeton, jamais une teinte.
-       Cinq etages, 34 px entre deux etages, rayon 5, trait 1,5. C'est une suite,
-       pas une boucle : aucune fleche de retour, donc aucun trait is-retour. -->
-  <title>
-    <tspan class="l-fr" lang="fr">bc250-ansible : la mise en état du nœud, cinq étages</tspan>
-    <tspan class="l-en" lang="en">bc250-ansible: the node setup, five stages</tspan>
-  </title>
-  <desc>
-    <tspan class="l-fr" lang="fr">Une suite, pas une boucle. UMA 512 MiB par bc250_memcfg avec convergence au boot, puis 40 CU et ttm 16 GiB, puis 2000 MHz et 85 C avec gouverneur, courbe de ventilateur et thermal-guard, puis llama-swap et ses 34 presets sur llama.cpp Vulkan, puis la vérification par /v1/models, /v1/chat/completions, /v1/embeddings et /admin/status. Les cinq étages s'enchaînent vers le bas et aucun ne revient en arrière.</tspan>
-    <tspan class="l-en" lang="en">A sequence, not a loop. UMA 512 MiB through bc250_memcfg with convergence at boot, then 40 CU and ttm 16 GiB, then 2000 MHz and 85 C with the governor, the fan curve and thermal-guard, then llama-swap and its 34 presets on llama.cpp Vulkan, then the verification through /v1/models, /v1/chat/completions, /v1/embeddings and /admin/status. The five stages chain downwards and none of them comes back up.</tspan>
-  </desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" class="ea-svg d4-svg" role="img" aria-labelledby="d4-title d4-desc">
+  <title id="d4-title">bc250-ansible - Hardware Tuning and Reproducible Deployment</title>
+  <desc id="d4-desc">CPU, memory, thermal curve, and calibrated models converge through an Ansible playbook onto the BC-250 node.</desc>
+  <style>
+    .d4-svg {
+      font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+      --c-bg: var(--bg, #0c1116);
+      --c-panel: var(--panel, #111a21);
+      --c-rule: var(--rule, #26333d);
+      --c-ink: var(--ink, #eaf0f6);
+      --c-ink3: var(--ink-3, #a2b3c0);
+      --c-acc: var(--accent, #5ec8e8);
+      --c-sel: var(--sel, #16222c);
+    }
+    .d4-bg { fill: var(--c-bg); }
+    .d4-box { fill: var(--c-panel); stroke: var(--c-rule); stroke-width: 1.5; }
+    .d4-hub { fill: var(--c-sel); stroke: var(--c-acc); stroke-width: 1.8; }
+    .d4-rail { fill: none; stroke: var(--c-rule); stroke-width: 1.6; stroke-linecap: round; }
+    .d4-txt { fill: var(--c-ink); font-size: 11px; font-weight: 600; }
+    .d4-sub { fill: var(--c-ink3); font-size: 9px; letter-spacing: .05em; }
 
-  <rect class="ea-fond" x="0" y="0" width="300" height="300"/>
+    .d4-c1 { animation: d4-a1 7.5s ease-in-out infinite; }
+    .d4-c2 { animation: d4-a2 7.5s ease-in-out infinite; }
+    .d4-c3 { animation: d4-a3 7.5s ease-in-out infinite; }
+    .d4-push { fill: none; stroke: var(--c-acc); stroke-width: 2.2; stroke-dasharray: 8 6; animation: d4-flow 1.3s linear infinite; }
+    .d4-node { animation: d4-ok 7.5s ease-in-out infinite; }
+    .d4-led  { fill: var(--c-acc); animation: d4-pulse 2s ease-in-out infinite; }
 
-  <!-- Etage 1 : la memoire unifiee, converged par bc250_memcfg au demarrage. -->
-  <rect class="ea-noeud" x="30" y="9" width="240" height="27" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="21" text-anchor="middle">UMA 512 MiB</tspan>
-    <tspan class="l-en" lang="en" x="150" y="21" text-anchor="middle">UMA 512 MiB</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="31" text-anchor="middle">bc250_memcfg, convergence au boot</tspan>
-    <tspan class="l-en" lang="en" x="150" y="31" text-anchor="middle">bc250_memcfg, converged at boot</tspan>
-  </text>
+    @keyframes d4-a1 { 0%, 28% { fill: var(--c-sel); stroke: var(--c-acc); } 34%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d4-a2 { 0%, 30% { fill: var(--c-panel); stroke: var(--c-rule); } 36%, 62% { fill: var(--c-sel); stroke: var(--c-acc); } 68%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d4-a3 { 0%, 64% { fill: var(--c-panel); stroke: var(--c-rule); } 70%, 96% { fill: var(--c-sel); stroke: var(--c-acc); } 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d4-flow { to { stroke-dashoffset: -28; } }
+    @keyframes d4-ok { 0%, 38% { fill: var(--c-panel); stroke: var(--c-rule); } 50%, 86% { fill: var(--c-sel); stroke: var(--c-acc); } 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d4-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 
-  <!-- Etage 2 : les 40 CU et le pool ttm de 16 GiB. -->
-  <rect class="ea-noeud" x="30" y="70" width="240" height="22" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="84" text-anchor="middle">40 CU, ttm 16 GiB</tspan>
-    <tspan class="l-en" lang="en" x="150" y="84" text-anchor="middle">40 CU, ttm 16 GiB</tspan>
-  </text>
+    @media (prefers-reduced-motion: reduce) {
+      .d4-c1, .d4-c2, .d4-c3, .d4-push, .d4-node, .d4-led { animation: none !important; }
+      .d4-c1, .d4-node { fill: var(--c-sel); stroke: var(--c-acc); }
+      .d4-led { opacity: 1; }
+    }
+  </style>
 
-  <!-- Etage 3 : les frequences, la limite thermique et les trois garde-fous. -->
-  <rect class="ea-noeud" x="30" y="126" width="240" height="36" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="138" text-anchor="middle">2000 MHz, 85 C</tspan>
-    <tspan class="l-en" lang="en" x="150" y="138" text-anchor="middle">2000 MHz, 85 C</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="148" text-anchor="middle">gouverneur, courbe de ventilateur,</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="157" text-anchor="middle">thermal-guard</tspan>
-    <tspan class="l-en" lang="en" x="150" y="148" text-anchor="middle">governor, fan curve, thermal-guard</tspan>
-  </text>
+  <rect class="d4-bg" width="640" height="240" rx="6"/>
+  <text class="d4-sub" x="24" y="24">TUNING</text>
+  <text class="d4-sub" x="252" y="24">AUTOMATION</text>
+  <text class="d4-sub" x="466" y="24">TARGET</text>
 
-  <!-- Etage 4 : la pile d'inference et son catalogue. -->
-  <rect class="ea-noeud" x="30" y="196" width="240" height="27" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="208" text-anchor="middle">llama-swap, 34 presets</tspan>
-    <tspan class="l-en" lang="en" x="150" y="208" text-anchor="middle">llama-swap, 34 presets</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="218" text-anchor="middle">llama.cpp Vulkan</tspan>
-    <tspan class="l-en" lang="en" x="150" y="218" text-anchor="middle">llama.cpp Vulkan</tspan>
-  </text>
+  <!-- Left: 3 tuning pillars -->
+  <rect class="d4-box d4-c1" x="22" y="44" width="160" height="44" rx="6"/>
+  <text class="d4-txt" x="38" y="64">CPU &amp; Memory</text>
+  <text class="d4-sub" x="38" y="79">UMA · 40 CU · VRAM</text>
 
-  <!-- Etage 5 : la verification, dernier etage de la suite. -->
-  <rect class="ea-noeud" x="30" y="257" width="240" height="36" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="269" text-anchor="middle">vérification</tspan>
-    <tspan class="l-en" lang="en" x="150" y="269" text-anchor="middle">verification</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="279" text-anchor="middle">/v1/models, /v1/chat/completions,</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="288" text-anchor="middle">/v1/embeddings, /admin/status</tspan>
-    <tspan class="l-en" lang="en" x="150" y="279" text-anchor="middle">/v1/models, /v1/chat/completions,</tspan>
-    <tspan class="l-en" lang="en" x="150" y="288" text-anchor="middle">/v1/embeddings, /admin/status</tspan>
-  </text>
+  <rect class="d4-box d4-c2" x="22" y="100" width="160" height="44" rx="6"/>
+  <text class="d4-txt" x="38" y="120">Thermal Curve</text>
+  <text class="d4-sub" x="38" y="135">FAN · THERMAL-GUARD</text>
 
-  <!-- La suite : quatre traits fleches vers le bas, et rien qui remonte. -->
-  <path class="ea-trait" d="M150 36V66"/>
-  <path class="ea-trait" d="M145 62L150 68L155 62"/>
+  <rect class="d4-box d4-c3" x="22" y="156" width="160" height="44" rx="6"/>
+  <text class="d4-txt" x="38" y="176">Models</text>
+  <text class="d4-sub" x="38" y="191">TUNED INFERENCE</text>
 
-  <path class="ea-trait" d="M150 92V122"/>
-  <path class="ea-trait" d="M145 118L150 124L155 118"/>
+  <!-- Rails -->
+  <path class="d4-rail" d="M 182 66 C 214 66, 216 122, 250 122"/>
+  <line class="d4-rail" x1="182" y1="122" x2="250" y2="122"/>
+  <path class="d4-rail" d="M 182 178 C 214 178, 216 122, 250 122"/>
 
-  <path class="ea-trait" d="M150 162V192"/>
-  <path class="ea-trait" d="M145 188L150 194L155 188"/>
+  <!-- Center: Ansible -->
+  <rect class="d4-hub" x="250" y="74" width="144" height="96" rx="8"/>
+  <text class="d4-txt" x="322" y="114" text-anchor="middle">Ansible</text>
+  <text class="d4-sub" x="322" y="132" text-anchor="middle">REPRODUCIBLE</text>
+  <text class="d4-sub" x="322" y="148" text-anchor="middle">PORTABLE SETUP</text>
 
-  <path class="ea-trait" d="M150 223V253"/>
-  <path class="ea-trait" d="M145 249L150 255L155 249"/>
+  <!-- Push rail -->
+  <line class="d4-push" x1="394" y1="122" x2="464" y2="122"/>
 
-  <!-- Le jeton : la seule animation, et elle descend la suite. -->
-  <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M150 9V293')"/>
+  <!-- Right: Target -->
+  <rect class="d4-box d4-node" x="464" y="74" width="154" height="96" rx="8"/>
+  <circle class="d4-led" cx="482" cy="96" r="4"/>
+  <text class="d4-txt" x="494" y="100">BC-250</text>
+  <text class="d4-sub" x="482" y="124">llama-swap · Vulkan</text>
+  <text class="d4-sub" x="482" y="142">/health · /v1/models</text>
 </svg>

@@ -5,7 +5,10 @@
    Ce que le module rend, et rien d'autre : la figure du projet selectionne dans
    l'explorateur, une seule a la fois. Quatre familles, une par projet, jamais
    deux visuels empiles : une capture reelle, une icone agrandie, un schema SVG
-   lu dans pro/visuels/, ou la fausse BUSY Bar et son ecran.
+   lu dans pro/visuels/, ou le boitier vectoriel officiel de la BUSY Bar et son
+   ecran. Les SVG injectes portent leur propre feuille <style> scopee : leurs
+   @keyframes, leurs jetons de pro.css et leur repli prefers-reduced-motion
+   vivent dans le fichier, pas ici.
 
    Ce que cette feuille ne fait pas. Elle ne style ni .l-fr ni .l-en, ni
    .fr-only ni .en-only : le masquage de langue reste au garde-fou inline de
@@ -68,7 +71,7 @@
 }
 
 /* Les trois visuels qui sont une image : capture, icone, et l'ecran de la
-   fausse barre. Chacun garde son ratio, ne depasse jamais sa colonne, et se
+   boitier vectoriel. Chacun garde son ratio, ne depasse jamais sa colonne, et se
    pose sur le fond du panneau, cadre d'un trait fin. */
 #slot-explorer-anim .ea-capture {
   display: block;
@@ -117,9 +120,11 @@
   display: none;
 }
 
-/* Le contrat fourni aux cartes D1 a D9 : neuf classes, une animation
-   partagee. Ces classes ne valent qu'a l'interieur de la figure : un schema
-   injecte les porte, la feuille les peint, et rien hors du slot ne les voit. */
+/* Le contrat historique des cartes D1 a D9 : neuf classes, une animation
+   partagee. Seuls les deux schemas encore ecrits sur ce contrat (d3, d8) les
+   portent ; les autres SVG arrivent avec leur propre feuille <style> scopee.
+   Ces classes ne valent qu'a l'interieur de la figure : un schema injecte les
+   porte, la feuille les peint, et rien hors du slot ne les voit. */
 
 #slot-explorer-anim .ea-svg {
   display: block;
@@ -201,55 +206,38 @@
 
 /* --------------------------------------------------------- fausse BUSY Bar */
 
-/* Geometrie relevee sur la documentation du fabricant le 2026-12-15, en
-   pixels de dessin : matrice avant 72 x 16 RGB (rapport 4,5), vitre fumee
-   devant, corps blanc mat a grands rayons. Le corps fait 366 x 150, la vitre
-   306 x 82 posee a 30 px du bord gauche et 34 px du haut, l'ecran 288 x 64 a
-   9 px dans la vitre (72 x 16 en x4). Les commandes tiennent dans la tranche
-   superieure de 26 px.
-
-   Toutes les positions sont des pourcentages du corps, et le corps garde son
-   ratio par aspect-ratio : la barre se reduit sans se deformer, et elle tient
-   dans 320 px de fenetre sans deborder. Le rayon, lui, reste a 24 px, ce qui
-   reste juste jusqu'a la plus petite largeur servie.
-
-   Ce qui n'est pas dessine, et c'est voulu : aucun logo de marque, aucun texte
-   sur le boitier, aucune vis. Le corps suit --panel et non un blanc en dur :
-   une couleur ecrite ici serait une couleur en dur, et le blanc d'un boitier
-   jure avec les deux rendus sombres, qui portent le meme contrat de contraste
-   que le reste. Le "mat" est rendu par l'absence de reflet : ni degrade, ni
-   ombre portee, un seul trait interieur. */
+/* Le boitier n'est plus un cadre CSS : c'est le SVG officiel de busy.app,
+   busybar-device.svg, viewBox 356 -8 1208 392, injecte tel quel avec sa
+   feuille <style> scopee. C'est cette feuille qui porte les @keyframes, les
+   jetons de pro.css et le repli prefers-reduced-motion ; la regle ci-dessous
+   ne fait que donner sa boite au dessin et caler l'emplacement de l'image sur
+   l'ecran 72 x 16 du boitier (1080 x 240 dans le viewBox, soit left 5.30 %,
+   top 23.98 %, largeur 89.40 %, hauteur 61.22 %). Le ratio du viewBox garde
+   le dessin entier a 1440 comme a 360 px, sans debordement. */
 #slot-explorer-anim .ea-bar {
   position: relative;
   width: 100%;
-  max-width: 366px;
-  aspect-ratio: 366 / 150;
-  border-radius: 24px;
-  background: var(--panel);
-  box-shadow: inset 0 0 0 1px var(--rule);
-  overflow: hidden;
+  max-width: 42rem;
+  aspect-ratio: 1208 / 392;
 }
 
-#slot-explorer-anim .ea-bar-vitre {
+#slot-explorer-anim .ea-bar > svg {
   position: absolute;
-  left: 8.197%;
-  top: 22.667%;
-  width: 83.607%;
-  height: 54.667%;
-  border-radius: 10px;
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1px var(--rule-soft);
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* L'ecran est un emplacement, pas une image en dur : une nouvelle horloge
-   pose son fichier et ne redemande pas de code. Une image absente laisse
-   l'emplacement vide, sombre, et la legende dit ce qu'on regarde. */
+   pose son WebP et ne redemande pas de code. Une image absente laisse le
+   scanner de demo du SVG a sa place, et la legende dit ce qu'on regarde. */
 #slot-explorer-anim .ea-bar-ecran {
   position: absolute;
-  left: 10.656%;
-  top: 28.667%;
-  width: 78.689%;
-  height: 42.667%;
+  left: 5.30%;
+  top: 23.98%;
+  width: 89.40%;
+  height: 61.22%;
   display: block;
   overflow: hidden;
   border-radius: 3px;
@@ -264,34 +252,12 @@
   image-rendering: pixelated;
 }
 
-/* La tranche superieure : les trois commandes en silhouette et la pastille de
-   retour. Le dessin est un seul svg de 366 x 26, etire sur la largeur du
-   corps ; ses formes prennent currentColor, sauf la pastille, qui prend
-   l'accent du theme. */
-#slot-explorer-anim .ea-bar-commandes {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 17.333%;
-  display: block;
-  color: var(--ink-3);
-}
-
-#slot-explorer-anim .ea-bar-commande {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-#slot-explorer-anim .ea-bar-plein {
-  fill: currentColor;
-}
-
-#slot-explorer-anim .ea-bar-pastille {
-  fill: var(--accent);
+/* Des qu'un WebP est reellement monte, le module pose data-ecran="1" sur le
+   boitier : les deux bandes du scanner de demo du SVG s'effacent, sans toucher
+   au reste du dessin. En 404, l'etat n'est pas pose et le scanner reste. */
+#slot-explorer-anim .ea-bar[data-ecran="1"] .bb-scan-1,
+#slot-explorer-anim .ea-bar[data-ecran="1"] .bb-scan-2 {
+  display: none;
 }
 
 /* ------------------------------------------------- l'attribut hidden gagne */

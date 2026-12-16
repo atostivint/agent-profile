@@ -1,105 +1,143 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
-  <!-- Figure D9 de l'explorateur, carte at-agent-profile#81. Contenu recopie de
-       at-agent-profile#76, noeud par noeud, sur le README de
-       hermes-compute-priority. Le bandeau du depot montre deja l'effet ; ce
-       schema montre la boucle du plugin.
-       Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
-       pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
-       Geometrie seule dans le style inline du jeton, jamais une teinte.
-       Cinq etages, rayon 5, trait 1,5. C'est une boucle : la fleche de retour
-       est en pointilles, elle porte le delai, et elle se referme sur l'etage 1,
-       le processus qui sert la connexion.
-       Le jeton descend un rail lateral a x=12, il ne balaie aucun libelle. -->
-  <title>hermes-compute-priority : la boucle de renice toutes les 2 s, du processus parent au worker</title>
-  <desc><tspan class="l-fr" lang="fr">Cinq étages, et une boucle. Le processus qui sert ta connexion est le parent, à nice -5. Toutes les 2 s, le plugin lit /proc ou psutil et cherche tui_gateway.compute_host, puis pose renice +10 sur chaque worker en sautant ceux déjà à +10 ou moins, et écrit une ligne de log par worker, une seule fois. L'effet revient en pointillés, avec le délai : le worker cède le cœur au processus qui sert ta connexion.</tspan><tspan class="l-en" lang="en">Five stages, and one loop. The process serving your connection is the parent, at nice -5. Every 2 s, the plugin reads /proc or psutil and looks for tui_gateway.compute_host, then sets renice +10 on each worker, skipping those already at +10 or less, and writes one log line per worker, once. The effect comes back dashed, with the delay: the worker yields the core to the process serving your connection.</tspan></desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" class="ea-svg d9-svg" role="img" aria-labelledby="d9-title d9-desc">
+  <title id="d9-title">hermes-compute-priority - Before vs After on CPU</title>
+  <desc id="d9-desc">Before: Gateway fights heavy workers for CPU time and stalls. After: workers yield at nice +10 so Gateway always gets an immediate CPU slot at nice -5.</desc>
+  <style>
+    .d9-svg {
+      font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+      --c-bg: var(--bg, #0c1116);
+      --c-panel: var(--panel, #111a21);
+      --c-rule: var(--rule, #26333d);
+      --c-rule-soft: var(--rule-soft, #1b2730);
+      --c-ink: var(--ink, #eaf0f6);
+      --c-ink2: var(--ink-2, #bcc9d5);
+      --c-ink3: var(--ink-3, #a2b3c0);
+      --c-acc: var(--accent, #5ec8e8);
+      --c-on-acc: var(--on-accent, #04141b);
+      --c-sel: var(--sel, #16222c);
+      --c-track: var(--bar-track, #1b2731);
+    }
+    .d9-bg     { fill: var(--c-bg); }
+    .d9-card   { fill: var(--c-panel); stroke: var(--c-rule); stroke-width: 1.5; }
+    .d9-card-r { fill: var(--c-panel); stroke: var(--c-acc);  stroke-width: 1.6; }
+    .d9-track  { fill: var(--c-track); stroke: var(--c-rule); stroke-width: 1; }
+    .d9-txt    { fill: var(--c-ink);  font-size: 11px; font-weight: 600; }
+    .d9-sub    { fill: var(--c-ink3); font-size: 9px;  letter-spacing: .06em; }
+    .d9-acc    { fill: var(--c-acc);  font-size: 9.5px; font-weight: 600; letter-spacing: .06em; }
+    .d9-lbl    { fill: var(--c-ink2); font-size: 9px;  font-weight: 600; }
+    .d9-lbl-on { fill: var(--c-on-acc); font-size: 9.5px; font-weight: 700; }
 
-  <rect class="ea-fond" x="0" y="0" width="100%" height="100%"/>
+    /* BEFORE: Workers crowd the CPU bar; Gateway gets squeezed & stalls */
+    .d9-bw1 { fill: var(--c-ink3); opacity: .55; animation: d9-fight-w1 5s ease-in-out infinite; }
+    .d9-bw2 { fill: var(--c-ink3); opacity: .55; animation: d9-fight-w2 5s ease-in-out infinite; }
+    .d9-bgw { fill: var(--c-acc);  animation: d9-fight-gw 5s ease-in-out infinite; }
+    .d9-bwait { fill: var(--c-ink3); opacity: .25; animation: d9-stall 5s ease-in-out infinite; }
 
-  <!-- Etage 1 : le parent, celui qui sert la connexion, et son nice. -->
-  <rect class="ea-noeud" x="18" y="6" width="264" height="34" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="20" text-anchor="middle">le processus qui sert ta connexion</tspan>
-    <tspan class="l-en" lang="en" x="150" y="20" text-anchor="middle">the process serving your connection</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="32" text-anchor="middle">parent, nice -5</tspan>
-    <tspan class="l-en" lang="en" x="150" y="32" text-anchor="middle">parent, nice -5</tspan>
-  </text>
+    /* AFTER: Workers at nice +10 smoothly part/yield whenever Gateway (nice -5) arrives */
+    .d9-aw1 { fill: var(--c-ink3); opacity: .45; transform-origin: 356px 120px; animation: d9-yield-l 5s ease-in-out infinite; }
+    .d9-aw2 { fill: var(--c-ink3); opacity: .45; transform-origin: 598px 120px; animation: d9-yield-r 5s ease-in-out infinite; }
+    .d9-agw { fill: var(--c-acc);  transform-origin: 477px 120px; animation: d9-slot-gw 5s ease-in-out infinite; }
+    .d9-agw-txt { animation: d9-slot-txt 5s ease-in-out infinite; }
 
-  <!-- Etage 2 : le tick de 2 s, et la recherche du worker. -->
-  <rect class="ea-noeud" x="18" y="48" width="264" height="46" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="62" text-anchor="middle">toutes les 2 s</tspan>
-    <tspan class="l-en" lang="en" x="150" y="62" text-anchor="middle">every 2 s</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="74" text-anchor="middle">lecture de /proc ou psutil,</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="85" text-anchor="middle">recherche de tui_gateway.compute_host</tspan>
-    <tspan class="l-en" lang="en" x="150" y="74" text-anchor="middle">reading /proc or psutil,</tspan>
-    <tspan class="l-en" lang="en" x="150" y="85" text-anchor="middle">looking for tui_gateway.compute_host</tspan>
-  </text>
+    @keyframes d9-fight-w1 {
+      0%, 100% { transform: translateX(0); }
+      30%, 55% { transform: translateX(22px); }
+      75%      { transform: translateX(6px); }
+    }
+    @keyframes d9-fight-w2 {
+      0%, 100% { transform: translateX(0); }
+      30%, 55% { transform: translateX(-24px); }
+      75%      { transform: translateX(-8px); }
+    }
+    @keyframes d9-fight-gw {
+      0%, 15%  { opacity: .35; transform: translateX(0) scaleX(1); }
+      30%, 55% { opacity: .75; transform: translateX(2px) scaleX(.42); }
+      72%      { opacity: .45; transform: translateX(-3px) scaleX(.7); }
+      100%     { opacity: .35; transform: translateX(0) scaleX(1); }
+    }
+    @keyframes d9-stall {
+      0%, 24%  { opacity: .2; }
+      35%, 60% { opacity: 1; }
+      75%, 100%{ opacity: .2; }
+    }
 
-  <!-- Etage 3 : le renice, et ceux qu'il saute. -->
-  <rect class="ea-noeud" x="18" y="102" width="264" height="46" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="116" text-anchor="middle">renice +10</tspan>
-    <tspan class="l-en" lang="en" x="150" y="116" text-anchor="middle">renice +10</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="128" text-anchor="middle">sur chaque worker, en sautant</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="139" text-anchor="middle">ceux déjà à +10 ou moins</tspan>
-    <tspan class="l-en" lang="en" x="150" y="128" text-anchor="middle">on each worker, skipping</tspan>
-    <tspan class="l-en" lang="en" x="150" y="139" text-anchor="middle">those already at +10 or less</tspan>
-  </text>
+    @keyframes d9-yield-l {
+      0%, 18%  { transform: scaleX(1); }
+      28%, 70% { transform: scaleX(.52); }
+      84%, 100%{ transform: scaleX(1); }
+    }
+    @keyframes d9-yield-r {
+      0%, 18%  { transform: scaleX(1); }
+      28%, 70% { transform: scaleX(.52); }
+      84%, 100%{ transform: scaleX(1); }
+    }
+    @keyframes d9-slot-gw {
+      0%, 20%  { opacity: 0; transform: scaleX(.1); }
+      30%, 68% { opacity: 1; transform: scaleX(1); }
+      82%, 100%{ opacity: 0; transform: scaleX(.1); }
+    }
+    @keyframes d9-slot-txt {
+      0%, 24%  { opacity: 0; }
+      34%, 64% { opacity: 1; }
+      76%, 100%{ opacity: 0; }
+    }
 
-  <!-- Etage 4 : une ligne de log par worker, une seule fois. -->
-  <rect class="ea-noeud" x="18" y="156" width="264" height="40" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="170" text-anchor="middle">une ligne de log par worker</tspan>
-    <tspan class="l-en" lang="en" x="150" y="170" text-anchor="middle">one log line per worker</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="182" text-anchor="middle">une seule fois</tspan>
-    <tspan class="l-en" lang="en" x="150" y="182" text-anchor="middle">once</tspan>
-  </text>
+    @media (prefers-reduced-motion: reduce) {
+      .d9-bw1, .d9-bw2, .d9-bgw, .d9-bwait,
+      .d9-aw1, .d9-aw2, .d9-agw, .d9-agw-txt { animation: none !important; }
+      .d9-bgw { opacity: .55; transform: scaleX(.5); }
+      .d9-aw1, .d9-aw2 { transform: scaleX(.52); }
+      .d9-agw, .d9-agw-txt { opacity: 1; transform: scaleX(1); }
+    }
+  </style>
 
-  <!-- Etage 5 : l'effet, celui que le bandeau du depot montre deja. -->
-  <rect class="ea-noeud" x="18" y="204" width="264" height="46" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="218" text-anchor="middle">le worker cède le cœur</tspan>
-    <tspan class="l-en" lang="en" x="150" y="218" text-anchor="middle">the worker yields the core</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="230" text-anchor="middle">au processus qui sert</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="241" text-anchor="middle">ta connexion</tspan>
-    <tspan class="l-en" lang="en" x="150" y="230" text-anchor="middle">to the process serving</tspan>
-    <tspan class="l-en" lang="en" x="150" y="241" text-anchor="middle">your connection</tspan>
-  </text>
+  <rect class="d9-bg" width="640" height="240" rx="6"/>
 
-  <!-- La descente : quatre etages qui s'enchainent. -->
-  <path class="ea-trait" d="M150 40V45"/>
-  <path class="ea-trait" d="M145 41L150 47L155 41"/>
+  <!-- LEFT PANEL: BEFORE (Contention) -->
+  <rect class="d9-card" x="20" y="20" width="286" height="198" rx="8"/>
+  <text class="d9-sub" x="38" y="44">BEFORE · SAME PRIORITY</text>
+  <text class="d9-txt" x="38" y="64">Gateway fights workers</text>
 
-  <path class="ea-trait" d="M150 94V99"/>
-  <path class="ea-trait" d="M145 95L150 101L155 95"/>
+  <!-- CPU Core bar (Before) -->
+  <text class="d9-sub" x="38" y="92">CPU CORE</text>
+  <rect class="d9-track" x="38" y="100" width="250" height="40" rx="5"/>
+  <clipPath id="d9-clip-l"><rect x="40" y="102" width="246" height="36" rx="4"/></clipPath>
+  <g clip-path="url(#d9-clip-l)">
+    <rect class="d9-bw1" x="42"  y="104" width="96" height="32" rx="3"/>
+    <rect class="d9-bgw" x="142" y="104" width="42" height="32" rx="3" style="transform-origin:163px 120px"/>
+    <rect class="d9-bw2" x="188" y="104" width="96" height="32" rx="3"/>
+    <text class="d9-lbl" x="80"  y="123" text-anchor="middle">WORKER</text>
+    <text class="d9-lbl" x="242" y="123" text-anchor="middle">WORKER</text>
+  </g>
+  <text class="d9-sub d9-bwait" x="163" y="162" text-anchor="middle">SQUEEZED · STALLS</text>
 
-  <path class="ea-trait" d="M150 148V153"/>
-  <path class="ea-trait" d="M145 149L150 155L155 149"/>
+  <!-- Legend bottom left -->
+  <rect x="38" y="184" width="10" height="10" rx="2" fill="var(--c-acc)"/>
+  <text class="d9-sub" x="54" y="193">Gateway</text>
+  <rect x="128" y="184" width="10" height="10" rx="2" fill="var(--c-ink3)" opacity=".55"/>
+  <text class="d9-sub" x="144" y="193">Workers (nice 0)</text>
 
-  <path class="ea-trait" d="M150 196V201"/>
-  <path class="ea-trait" d="M145 197L150 203L155 197"/>
+  <!-- RIGHT PANEL: AFTER (Instant Reserved Slot) -->
+  <rect class="d9-card-r" x="334" y="20" width="286" height="198" rx="8"/>
+  <text class="d9-acc" x="352" y="44">AFTER · COMPUTE-PRIORITY</text>
+  <text class="d9-txt" x="352" y="64">Workers yield → instant slot</text>
 
-  <!-- La boucle : de l'effet au processus qui sert la connexion, en pointilles,
-       par le bas et le couloir de droite. -->
-  <path class="ea-trait is-retour" d="M150 250V258H292V23H284"/>
+  <!-- CPU Core bar (After) -->
+  <text class="d9-sub" x="352" y="92">CPU CORE</text>
+  <rect class="d9-track" x="352" y="100" width="250" height="40" rx="5"/>
+  <clipPath id="d9-clip-r"><rect x="354" y="102" width="246" height="36" rx="4"/></clipPath>
+  <g clip-path="url(#d9-clip-r)">
+    <!-- Workers part cleanly left & right when Gateway arrives -->
+    <rect class="d9-aw1" x="356" y="104" width="118" height="32" rx="3"/>
+    <rect class="d9-aw2" x="480" y="104" width="118" height="32" rx="3"/>
+    <!-- Gateway takes guaranteed clean slot -->
+    <rect class="d9-agw" x="424" y="104" width="106" height="32" rx="3"/>
+    <text class="d9-lbl-on d9-agw-txt" x="477" y="123" text-anchor="middle">GATEWAY -5</text>
+  </g>
+  <text class="d9-acc" x="477" y="162" text-anchor="middle">ALWAYS HAS A SLOT</text>
 
-  <!-- Le delai que la fleche de retour porte. -->
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="274" text-anchor="middle">toutes les 2 s</tspan>
-    <tspan class="l-en" lang="en" x="150" y="274" text-anchor="middle">every 2 s</tspan>
-  </text>
-
-  <!-- Le jeton : la seule animation, et elle suit un rail lateral, jamais
-       l'axe des libelles. -->
-  <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M12 6V294')"/>
+  <!-- Legend bottom right -->
+  <rect x="352" y="184" width="10" height="10" rx="2" fill="var(--c-acc)"/>
+  <text class="d9-sub" x="368" y="193">Gateway (-5)</text>
+  <rect x="464" y="184" width="10" height="10" rx="2" fill="var(--c-ink3)" opacity=".45"/>
+  <text class="d9-sub" x="480" y="193">Workers (+10)</text>
 </svg>

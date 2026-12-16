@@ -220,11 +220,24 @@
 
    La carte #72 a refait la mesure sur le logo agrandi, dans les quatre rendus de
    la feuille, et la pastille n'a pas bouge d'un canal : fond #ffffff partout,
-   mot AWS #252f3e a 13,51, marque Azure #0078d4 a 4,53. La valeur du mot monte
-   parce que la mesure lit la couleur dominante de la marque la ou #58 lisait son
-   pixel le plus sombre, sur un cadrage plus serre ; l'ecart est la methode, pas
-   la peinture. Un filtre dependrait du rendu et ne vaudrait que pour une image ;
-   la couleur en dur, elle, les aligne tous les quatre. */
+   mot AWS #252f3e a 13,51 dans les quatre.
+
+   Azure demande une phrase de plus, parce que 4,53 ne vaut que pour l'arret
+   dominant du PNG, #0078d4, et qu'il ne faut pas en tirer un aplat conforme. La
+   marque Azure est un degrade : 3,67 pour cent de ses pixels seulement portent
+   cet arret, 49,5 pour cent de ses pixels opaques sont sous 4,5, l'arret clair
+   #3ccbf4 vaut 1,90, et la mediane peinte de la marque tombe entre 3,05 et 3,11
+   (mesure de la revue de la carte #72, dont je reprends les chiffres). C'est un
+   logotype et pas du texte : il releve des logotypes, exemptes par WCAG 1.4.3 et
+   1.4.11, et l'emetteur est redit en toutes lettres dans la fiche, en haut, avant
+   le titre. Le mot AWS, lui, est un mot, c'est pour lui que la pastille blanche
+   existe, et il y vaut 13,51.
+
+   La valeur du mot monte de 11,83 a 13,51 parce que la mesure lit la couleur
+   dominante de la marque la ou #58 lisait son pixel le plus sombre, sur un
+   cadrage plus serre ; l'ecart est la methode, pas la peinture. Un filtre
+   dependrait du rendu et ne vaudrait que pour une image ; la couleur en dur,
+   elle, les aligne tous les quatre. */
 .cc-hex-logo {
   display: block;
   width: 38%;
@@ -376,10 +389,12 @@
    jamais d'ici : ce module ne nomme aucune competence en dur.
 
    Une puce peut n'avoir aucune definition : le modele porte definition: null
-   pour 86 des 116 entrees du registre, et le brief de la carte #72 le dit (65
-   des 94 puces affichees sont dans ce cas). La ligne de remplacement est en
-   --ink-3, mesuree AA sur le fond de la carte dans les quatre rendus, et elle
-   ne remplace pas la puce : le libelle reste, seule la phrase manque. */
+   pour 86 des 116 entrees du registre, dont 9 des 18 puces que ce module peint.
+   Le brief de la carte citait un autre compte, 65 des 94 puces affichees ; ce
+   n'est pas le compte de cette carte et il n'est pas repris ici. La ligne de
+   remplacement est en --ink-3, mesuree AA sur le fond de la carte dans les
+   quatre rendus, et elle ne remplace pas la puce : le libelle reste, seule la
+   phrase manque. */
 .cc-puces-titre {
   margin: .9rem 0 .45rem;
   font-family: var(--mono);

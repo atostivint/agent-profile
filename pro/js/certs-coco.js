@@ -524,9 +524,14 @@
         libelle.appendChild(paire(puce.nom.fr, puce.nom.en));
         item.appendChild(libelle);
 
-        /* L'etat sobre : la puce garde son libelle et dit que le vivier n'a pas
-           encore de phrase pour elle. Il n'est pas ecrit ici qu'une definition
-           arrive, seulement qu'il n'y en a pas. */
+        /* L'etat sobre. La puce garde son libelle, et la ligne visible annonce
+           une definition "a venir" en francais et "pending" en anglais : c'est
+           bien ce que les deux chaines ecrites juste en dessous disent, et c'est
+           le seul endroit du module ou une chose a venir est nommee. Le libelle
+           vient du registre, la phrase qui manque n'est pas inventee, et aucune
+           competence n'est retiree du vivier pour combler le trou. La
+           formulation de ces deux chaines est discutee dans le rapport de la
+           carte, en gaps, et pas ici. */
         if (puce.definition) {
           var definition = noeud('span', 'cc-puce-def');
           definition.appendChild(paire(puce.definition.fr, puce.definition.en));

@@ -13,6 +13,45 @@
   const hostOf = href => {
     try { return new URL(href, location.href).hostname; } catch (e) { return ''; }
   };
+  /* Les donnees vivent a la racine du site ; la page Pro est sous /pro/. */
+  const base = () => location.pathname.indexOf('/pro/') >= 0 ? '../' : '';
+  const donnees = nom => fetch(base() + 'data/' + nom, { cache: 'no-store' });
+  /* Les outils sont synchrones. Sur /pro/, ils ne s'enregistrent qu'une fois
+     le modele la : aucun appel ne peut tomber sur un profil vide. La racine
+     garde l'enregistrement synchrone attendu par le harnais, ses faits
+     venant du JSON-LD et du commentaire machine-signal. */
+  let modele = null;
+  const chargement = donnees('content-model.json')
+    .then(rep => rep.ok ? rep.json() : null)
+    .then(donnees => { modele = donnees; return donnees; })
+    .catch(() => null);
+
+  const langue = () => (document.documentElement.lang || 'en').slice(0, 2);
+  const bi = v => {
+    if (v == null) return '';
+    if (typeof v !== 'object') return clean(v);
+    if (Array.isArray(v)) return v.map(clean).join(' ');
+    return clean(langue() === 'fr' ? v.fr : v.en) || clean(v.en) || clean(v.fr);
+  };
+  const faitsModele = () => {
+    const m = modele;
+    if (!m || !m.hero) return null;
+    const titre = bi(m.hero.titre);
+    const nuages = /\(([^)]+)\)/.exec(titre);
+    const clouds = nuages ? nuages[1].split(',').map(x => x.trim()).filter(Boolean) : [];
+    const endroits = bi(m.hero.localisation).split('/').map(x => x.trim()).filter(Boolean);
+    return {
+      name: bi(m.hero.nom),
+      role: titre,
+      basedIn: endroits[0] || '',
+      locations: endroits,
+      availability: bi(m.hero.disponibilite),
+      availabilityNote: bi(m.disponibilite && m.disponibilite.texte),
+      primaryCloud: clouds[0] || '',
+      secondaryClouds: clouds.slice(1),
+      languages: Array.isArray(m.meta && m.meta.langues) ? m.meta.langues.slice() : []
+    };
+  };
 
   /* The @graph the head already declares. */
   const graph = () => {
@@ -59,23 +98,26 @@
     const person = node('Person') || {};
     const tokens = signal();
     const address = person.address || {};
+    const faits = faitsModele() || {};
     const out = {
       readOnly: true,
-      name: clean(person.name),
-      role: clean(person.jobTitle),
-      basedIn: clean(address.addressLocality),
-      locations: list(tokens.location),
-      availability: clean(tokens.availability),
-      primaryCloud: clean(tokens.primary_cloud),
-      secondaryClouds: list(tokens.secondary_clouds),
-      languages: Array.isArray(person.knowsLanguage) ? person.knowsLanguage.map(clean) : list(tokens.languages),
+      name: clean(person.name) || faits.name || '',
+      role: clean(person.jobTitle) || faits.role || '',
+      basedIn: clean(address.addressLocality) || faits.basedIn || '',
+      locations: list(tokens.location).length ? list(tokens.location) : (faits.locations || []),
+      availability: clean(tokens.availability) || faits.availability || '',
+      primaryCloud: clean(tokens.primary_cloud) || faits.primaryCloud || '',
+      secondaryClouds: list(tokens.secondary_clouds).length ? list(tokens.secondary_clouds) : (faits.secondaryClouds || []),
+      languages: Array.isArray(person.knowsLanguage) ? person.knowsLanguage.map(clean)
+        : (list(tokens.languages).length ? list(tokens.languages) : (faits.languages || [])),
+      realisations: realisations(),
       links: {}
     };
     if (person.url) out.links.home = person.url;
     const md = document.querySelector('a[href$="/index.md"][href^="http"]') ||
                document.querySelector('a[href$="/index.md"]');
     if (md) out.links.indexMd = md.href;
-    const note = paragraphsOf(sectionOf('availability'));
+    const note = paragraphsOf(sectionOf('availability')) || faits.availabilityNote || '';
     if (note) out.availabilityNote = note;
     return out;
   };
@@ -87,7 +129,7 @@
      convention projects.md uses (unknown, not no). */
   const listProjects = async () => {
     try {
-      const res = await fetch('data/projects.json');
+      const res = await donnees('projects.json');
       if (res.ok) {
         const data = await res.json();
         /* Bilingual fields are {en, fr} objects in the JSON: flatten them with
@@ -140,6 +182,83 @@
   }).filter(item => item.name);
   };
 
+  /* Repli synchrone, avant que le modele soit la : cartes deja peintes sur
+     /pro/, ou les trois dossiers deja publies dans #selected-work a la racine.
+     Ce sont des faits ecrits dans la page, rien n'est invente. */
+  const IDS_CAS = {
+    'case-lab': 'k3s-platform',
+    'case-doit': 'doit-international',
+    'case-cloudreach': 'cloudreach'
+  };
+  const depuisLaPage = () => {
+    const cartes = [...document.querySelectorAll('.rl-card')].map(c => c._rlEntree).filter(Boolean);
+    if (cartes.length) return cartes;
+    const trouves = new Map();
+    [...document.querySelectorAll('.retro-case')].forEach(article => {
+      const brut = article.getAttribute('aria-labelledby') || '';
+      const cle = brut.replace(/-fr$/, '');
+      if (!(cle in IDS_CAS)) return;
+      const preferre = (langue() === 'fr') === /-fr$/.test(brut);
+      const deja = trouves.get(cle);
+      if (deja && deja.preferre && !preferre) return;
+      const meta = text(article.querySelector('.retro-meta'));
+      const parts = meta.split(' - ');
+      trouves.set(cle, {
+        preferre: preferre,
+        id: IDS_CAS[cle],
+        titre: text(article.querySelector('h3')),
+        organisation: clean(parts[0]),
+        periode: clean(parts.slice(1).join(' - ')),
+        role: text(article.querySelector('p')),
+        impact: '', resultat: '', tags: []
+      });
+    });
+    return [...trouves.values()];
+  };
+  /* Les realisations viennent de projetsPhares[] du modele, sur les deux
+     pages : la racine n'a pas de #realisations mais lit le meme fichier que
+     les cartes de /pro/. Les cartes deja peintes restent le repli hors ligne. */
+  const realisations = () => {
+    const block = document.getElementById('realisations');
+    const model = block && block._rlModel;
+    const lang = (document.documentElement.lang || 'en').slice(0, 2);
+    const bi = v => {
+      if (v == null) return '';
+      if (typeof v !== 'object') return clean(v);
+      if (Array.isArray(v)) return v.map(clean).join(' ');
+      return clean(lang === 'fr' ? v.fr : v.en) || clean(v.en) || clean(v.fr);
+    };
+    const liste = v => {
+      if (v == null) return [];
+      if (typeof v === 'string') return [clean(v)];
+      const courant = lang === 'fr' ? v.fr : v.en;
+      const a = Array.isArray(courant) ? courant
+        : (Array.isArray(v.en) ? v.en : (Array.isArray(v.fr) ? v.fr : []));
+      return a.map(clean).filter(Boolean);
+    };
+    const sources = Array.isArray(modele && modele.projetsPhares) ? modele.projetsPhares
+      : (Array.isArray(model) ? model : depuisLaPage());
+    return sources.map(p => {
+      const item = {
+        id: clean(p.id),
+        titre: bi(p.titre),
+        organisation: bi(p.organisation),
+        periode: bi(p.periode),
+        impact: bi(p.impact),
+        role: bi(p.role),
+        resultat: bi(p.resultat),
+        tags: liste(p.tags)
+      };
+      const contexte = liste(p.contexte);
+      if (contexte.length) item.contexte = contexte;
+      const detail = liste(p.detail);
+      if (detail.length) item.detail = detail;
+      const question = liste(p.askMeAbout);
+      if (question.length) item.askMeAbout = question;
+      if (typeof p.diagramme === 'string' && p.diagramme.trim()) item.diagramme = clean(p.diagramme);
+      return item;
+    }).filter(item => item.id || item.titre);
+  };
   /* Contact links, classified by host and scheme rather than by label, so the
      tool matches whatever the Contact section publishes. Two paragraphs carry
      meaning and both are read by content rather than by position: `note` stays
@@ -183,7 +302,7 @@
 
   const tools = [{
     name: 'getProfile',
-    description: 'Read only. Returns the profile facts this page publishes: name, role, base city, the locations he is open to, availability wording (never a rate, salary, start date or notice period), primary and secondary clouds, languages, and the canonical links to the page and to its /index.md twin.',
+    description: 'Read only. Returns the profile facts the site publishes: name, role, base city, the locations he is open to, availability wording (never a rate, salary, start date or notice period), primary and secondary clouds, languages, the three selected work entries (from data/content-model.json when loaded, from the cases already published on the root page at first call), and the canonical links. On /pro/ the tools are registered only after the model arrives, so the first call already carries the real facts.',
     annotations: { readOnlyHint: true },
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     execute: getProfile
@@ -201,12 +320,19 @@
     execute: getContact
   }];
 
-  tools.forEach(tool => {
-    try {
-      const pending = context.registerTool(tool);
-      if (pending && typeof pending.catch === 'function') pending.catch(() => {});
-    } catch (e) {
-      /* A build with a different signature must not break the page. */
-    }
-  });
+  const enregistrer = () => {
+    tools.forEach(tool => {
+      try {
+        const pending = context.registerTool(tool);
+        if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+      } catch (e) {
+        /* A build with a different signature must not break the page. */
+      }
+    });
+  };
+  if (location.pathname.indexOf('/pro/') >= 0) {
+    chargement.then(modele => { if (modele) enregistrer(); });
+  } else {
+    enregistrer();
+  }
 })();

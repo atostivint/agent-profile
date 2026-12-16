@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
+  <!-- Figure D4 de l'explorateur, carte at-agent-profile#79. Contenu recopie de
+       at-agent-profile#76, noeud par noeud, sur le README de bc250-ansible.
+       Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
+       pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
+       Geometrie seule dans le style inline du jeton, jamais une teinte.
+       Cinq etages, 34 px entre deux etages, rayon 5, trait 1,5. C'est une suite,
+       pas une boucle : aucune fleche de retour, donc aucun trait is-retour. -->
+  <title>bc250-ansible : la mise en etat du noeud, cinq etages</title>
+  <desc>Une suite, pas une boucle. UMA 512 MiB par bc250_memcfg avec convergence au boot, puis 40 CU et ttm 16 GiB, puis 2000 MHz et 85 C avec gouverneur, courbe de ventilateur et thermal-guard, puis llama-swap et ses 34 presets sur llama.cpp Vulkan, puis la verification par /v1/models, /v1/chat/completions, /v1/embeddings et /admin/status. Les cinq etages s'enchainent vers le bas et aucun ne revient en arriere.</desc>
+
+  <rect class="ea-fond" x="0" y="0" width="300" height="300"/>
+
+  <!-- Etage 1 : la memoire unifiee, converged par bc250_memcfg au demarrage. -->
+  <rect class="ea-noeud" x="30" y="9" width="240" height="27" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="21" text-anchor="middle">UMA 512 MiB</tspan>
+    <tspan class="l-en" lang="en" x="150" y="21" text-anchor="middle">UMA 512 MiB</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="31" text-anchor="middle">bc250_memcfg, convergence au boot</tspan>
+    <tspan class="l-en" lang="en" x="150" y="31" text-anchor="middle">bc250_memcfg, converged at boot</tspan>
+  </text>
+
+  <!-- Etage 2 : les 40 CU et le pool ttm de 16 GiB. -->
+  <rect class="ea-noeud" x="30" y="70" width="240" height="22" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="84" text-anchor="middle">40 CU, ttm 16 GiB</tspan>
+    <tspan class="l-en" lang="en" x="150" y="84" text-anchor="middle">40 CU, ttm 16 GiB</tspan>
+  </text>
+
+  <!-- Etage 3 : les frequences, la limite thermique et les trois garde-fous. -->
+  <rect class="ea-noeud" x="30" y="126" width="240" height="36" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="138" text-anchor="middle">2000 MHz, 85 C</tspan>
+    <tspan class="l-en" lang="en" x="150" y="138" text-anchor="middle">2000 MHz, 85 C</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="148" text-anchor="middle">gouverneur, courbe de ventilateur,</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="157" text-anchor="middle">thermal-guard</tspan>
+    <tspan class="l-en" lang="en" x="150" y="148" text-anchor="middle">governor, fan curve, thermal-guard</tspan>
+  </text>
+
+  <!-- Etage 4 : la pile d'inference et son catalogue. -->
+  <rect class="ea-noeud" x="30" y="196" width="240" height="27" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="208" text-anchor="middle">llama-swap, 34 presets</tspan>
+    <tspan class="l-en" lang="en" x="150" y="208" text-anchor="middle">llama-swap, 34 presets</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="218" text-anchor="middle">llama.cpp Vulkan</tspan>
+    <tspan class="l-en" lang="en" x="150" y="218" text-anchor="middle">llama.cpp Vulkan</tspan>
+  </text>
+
+  <!-- Etage 5 : la verification, dernier etage de la suite. -->
+  <rect class="ea-noeud" x="30" y="257" width="240" height="36" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="269" text-anchor="middle">verification</tspan>
+    <tspan class="l-en" lang="en" x="150" y="269" text-anchor="middle">verification</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="279" text-anchor="middle">/v1/models, /v1/chat/completions,</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="288" text-anchor="middle">/v1/embeddings, /admin/status</tspan>
+    <tspan class="l-en" lang="en" x="150" y="279" text-anchor="middle">/v1/models, /v1/chat/completions,</tspan>
+    <tspan class="l-en" lang="en" x="150" y="288" text-anchor="middle">/v1/embeddings, /admin/status</tspan>
+  </text>
+
+  <!-- La suite : quatre traits fleches vers le bas, et rien qui remonte. -->
+  <path class="ea-trait" d="M150 36V66"/>
+  <path class="ea-trait" d="M145 62L150 68L155 62"/>
+
+  <path class="ea-trait" d="M150 92V122"/>
+  <path class="ea-trait" d="M145 118L150 124L155 118"/>
+
+  <path class="ea-trait" d="M150 162V192"/>
+  <path class="ea-trait" d="M145 188L150 194L155 188"/>
+
+  <path class="ea-trait" d="M150 223V253"/>
+  <path class="ea-trait" d="M145 249L150 255L155 249"/>
+
+  <!-- Le jeton : la seule animation, et elle descend la suite. -->
+  <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M150 9V293')"/>
+</svg>

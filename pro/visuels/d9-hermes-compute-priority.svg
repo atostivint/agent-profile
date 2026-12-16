@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
+  <!-- Figure D9 de l'explorateur, carte at-agent-profile#81. Contenu recopie de
+       at-agent-profile#76, noeud par noeud, sur le README de
+       hermes-compute-priority. Le bandeau du depot montre deja l'effet ; ce
+       schema montre la boucle du plugin.
+       Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
+       pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
+       Geometrie seule dans le style inline du jeton, jamais une teinte.
+       Cinq etages, rayon 5, trait 1,5. C'est une boucle : la fleche de retour
+       est en pointilles, elle porte le delai, et elle se referme sur l'etage 1,
+       le processus qui sert la connexion.
+       Le jeton descend un rail lateral a x=12, il ne balaie aucun libelle. -->
+  <title>hermes-compute-priority : la boucle de renice toutes les 2 s, du processus parent au worker</title>
+  <desc><tspan class="l-fr" lang="fr">Cinq etages, et une boucle. Le processus qui sert ta connexion est le parent, a nice -5. Toutes les 2 s, le plugin lit /proc ou psutil et cherche tui_gateway.compute_host, puis pose renice +10 sur chaque worker en sautant ceux deja a +10 ou moins, et ecrit une ligne de log par worker, une seule fois. L'effet revient en pointilles, avec le delai : le worker cede le coeur au processus qui sert ta connexion.</tspan><tspan class="l-en" lang="en">Five stages, and one loop. The process serving your connection is the parent, at nice -5. Every 2 s, the plugin reads /proc or psutil and looks for tui_gateway.compute_host, then sets renice +10 on each worker, skipping those already at +10 or less, and writes one log line per worker, once. The effect comes back dashed, with the delay: the worker yields the core to the process serving your connection.</tspan></desc>
+
+  <rect class="ea-fond" x="0" y="0" width="100%" height="100%"/>
+
+  <!-- Etage 1 : le parent, celui qui sert la connexion, et son nice. -->
+  <rect class="ea-noeud" x="18" y="6" width="264" height="34" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="20" text-anchor="middle">le processus qui sert ta connexion</tspan>
+    <tspan class="l-en" lang="en" x="150" y="20" text-anchor="middle">the process serving your connection</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="32" text-anchor="middle">parent, nice -5</tspan>
+    <tspan class="l-en" lang="en" x="150" y="32" text-anchor="middle">parent, nice -5</tspan>
+  </text>
+
+  <!-- Etage 2 : le tick de 2 s, et la recherche du worker. -->
+  <rect class="ea-noeud" x="18" y="48" width="264" height="46" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="62" text-anchor="middle">toutes les 2 s</tspan>
+    <tspan class="l-en" lang="en" x="150" y="62" text-anchor="middle">every 2 s</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="74" text-anchor="middle">lecture de /proc ou psutil,</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="85" text-anchor="middle">recherche de tui_gateway.compute_host</tspan>
+    <tspan class="l-en" lang="en" x="150" y="74" text-anchor="middle">reading /proc or psutil,</tspan>
+    <tspan class="l-en" lang="en" x="150" y="85" text-anchor="middle">looking for tui_gateway.compute_host</tspan>
+  </text>
+
+  <!-- Etage 3 : le renice, et ceux qu'il saute. -->
+  <rect class="ea-noeud" x="18" y="102" width="264" height="46" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="116" text-anchor="middle">renice +10</tspan>
+    <tspan class="l-en" lang="en" x="150" y="116" text-anchor="middle">renice +10</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="128" text-anchor="middle">sur chaque worker, en sautant</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="139" text-anchor="middle">ceux deja a +10 ou moins</tspan>
+    <tspan class="l-en" lang="en" x="150" y="128" text-anchor="middle">on each worker, skipping</tspan>
+    <tspan class="l-en" lang="en" x="150" y="139" text-anchor="middle">those already at +10 or less</tspan>
+  </text>
+
+  <!-- Etage 4 : une ligne de log par worker, une seule fois. -->
+  <rect class="ea-noeud" x="18" y="156" width="264" height="40" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="170" text-anchor="middle">une ligne de log par worker</tspan>
+    <tspan class="l-en" lang="en" x="150" y="170" text-anchor="middle">one log line per worker</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="182" text-anchor="middle">une seule fois</tspan>
+    <tspan class="l-en" lang="en" x="150" y="182" text-anchor="middle">once</tspan>
+  </text>
+
+  <!-- Etage 5 : l'effet, celui que le bandeau du depot montre deja. -->
+  <rect class="ea-noeud" x="18" y="204" width="264" height="46" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="218" text-anchor="middle">le worker cede le coeur</tspan>
+    <tspan class="l-en" lang="en" x="150" y="218" text-anchor="middle">the worker yields the core</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="230" text-anchor="middle">au processus qui sert</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="241" text-anchor="middle">ta connexion</tspan>
+    <tspan class="l-en" lang="en" x="150" y="230" text-anchor="middle">to the process serving</tspan>
+    <tspan class="l-en" lang="en" x="150" y="241" text-anchor="middle">your connection</tspan>
+  </text>
+
+  <!-- La descente : quatre etages qui s'enchainent. -->
+  <path class="ea-trait" d="M150 40V45"/>
+  <path class="ea-trait" d="M145 41L150 47L155 41"/>
+
+  <path class="ea-trait" d="M150 94V99"/>
+  <path class="ea-trait" d="M145 95L150 101L155 95"/>
+
+  <path class="ea-trait" d="M150 148V153"/>
+  <path class="ea-trait" d="M145 149L150 155L155 149"/>
+
+  <path class="ea-trait" d="M150 196V201"/>
+  <path class="ea-trait" d="M145 197L150 203L155 197"/>
+
+  <!-- La boucle : de l'effet au processus qui sert la connexion, en pointilles,
+       par le bas et le couloir de droite. -->
+  <path class="ea-trait is-retour" d="M150 250V258H292V23H284"/>
+
+  <!-- Le delai que la fleche de retour porte. -->
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="274" text-anchor="middle">toutes les 2 s</tspan>
+    <tspan class="l-en" lang="en" x="150" y="274" text-anchor="middle">every 2 s</tspan>
+  </text>
+
+  <!-- Le jeton : la seule animation, et elle suit un rail lateral, jamais
+       l'axe des libelles. -->
+  <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M12 6V294')"/>
+</svg>

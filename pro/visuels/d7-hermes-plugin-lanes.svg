@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
+  <!-- Figure D7 de l'explorateur, carte at-agent-profile#81. Contenu recopie de
+       at-agent-profile#76, noeud par noeud, sur le README de hermes-plugin-lanes
+       (le meme flux y est deja publie en ASCII).
+       Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
+       pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
+       Geometrie seule dans le style inline du jeton, jamais une teinte.
+       Cinq etages, rayon 5, trait 1,5. L'etage 5 (status) a trois sorties : ce
+       sont trois traits separes depuis le meme noeud, pas une suite. La claim
+       orpheline de 90 s est la seule fleche de retour, en pointilles, et elle
+       se referme sur l'etage 3, le claim : reclaim_task rend la carte au claim.
+       Le jeton descend un rail lateral a x=12, il ne balaie aucun libelle. -->
+  <title>hermes-plugin-lanes : de la carte assignee a paseo au reclaim de la claim orpheline</title>
+  <desc><tspan class="l-fr" lang="fr">Cinq etages. La carte porte assignee=paseo, donc le dispatcher la saute avec skipped_nonspawnable et rien ne tourne. lanes tick prend le relais, claim_task pose claimer = lanes:lane:host:pid, puis adapter.launch rend le handle de l'agent. Le status de ce handle a trois sorties distinctes : running garde la main, idle vu deux fois donne complete_task, error donne block_task avec capability. Une claim orpheline de plus de 90 s revient en pointilles sur le claim et donne reclaim_task.</tspan><tspan class="l-en" lang="en">Five stages. The card carries assignee=paseo, so the dispatcher skips it with skipped_nonspawnable and nothing runs. lanes tick takes over, claim_task writes claimer = lanes:lane:host:pid, then adapter.launch returns the agent handle. That handle's status has three distinct exits: running keeps the turn, idle seen twice gives complete_task, error gives block_task with capability. An orphaned claim over 90 s comes back dashed to the claim and gives reclaim_task.</tspan></desc>
+
+  <rect class="ea-fond" x="0" y="0" width="100%" height="100%"/>
+
+  <!-- Etage 1 : la carte, et l'assigne qui n'est pas un profil Hermes. -->
+  <rect class="ea-noeud" x="18" y="6" width="264" height="20" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="20" text-anchor="middle">carte, assignee=paseo</tspan>
+    <tspan class="l-en" lang="en" x="150" y="20" text-anchor="middle">card, assignee=paseo</tspan>
+  </text>
+
+  <!-- Etage 2 : le dispatcher saute la carte, et rien ne tourne. -->
+  <rect class="ea-noeud" x="18" y="34" width="264" height="34" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="48" text-anchor="middle">dispatcher, skipped_nonspawnable</tspan>
+    <tspan class="l-en" lang="en" x="150" y="48" text-anchor="middle">dispatcher, skipped_nonspawnable</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="61" text-anchor="middle">rien ne tourne</tspan>
+    <tspan class="l-en" lang="en" x="150" y="61" text-anchor="middle">nothing runs</tspan>
+  </text>
+
+  <!-- Etage 3 : le tick, la claim, et son claimer. C'est ici que le retour
+       de la claim orpheline se referme. -->
+  <rect class="ea-noeud" x="18" y="76" width="264" height="34" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="90" text-anchor="middle">lanes tick puis claim_task</tspan>
+    <tspan class="l-en" lang="en" x="150" y="90" text-anchor="middle">lanes tick then claim_task</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="103" text-anchor="middle">claimer = lanes:lane:host:pid</tspan>
+    <tspan class="l-en" lang="en" x="150" y="103" text-anchor="middle">claimer = lanes:lane:host:pid</tspan>
+  </text>
+
+  <!-- Etage 4 : le lancement de l'agent, et son handle. -->
+  <rect class="ea-noeud" x="18" y="118" width="264" height="34" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="132" text-anchor="middle">adapter.launch</tspan>
+    <tspan class="l-en" lang="en" x="150" y="132" text-anchor="middle">adapter.launch</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="145" text-anchor="middle">puis le handle de l'agent</tspan>
+    <tspan class="l-en" lang="en" x="150" y="145" text-anchor="middle">then the agent handle</tspan>
+  </text>
+
+  <!-- Etage 5 : le status du handle, d'ou partent trois sorties separees. -->
+  <rect class="ea-noeud" x="90" y="160" width="120" height="18" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="173" text-anchor="middle">status</tspan>
+    <tspan class="l-en" lang="en" x="150" y="173" text-anchor="middle">status</tspan>
+  </text>
+
+  <!-- Les trois sorties, une par colonne, chacune avec son propre trait. -->
+  <rect class="ea-noeud" x="18" y="190" width="84" height="54" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="60" y="204" text-anchor="middle">running</tspan>
+    <tspan class="l-en" lang="en" x="60" y="204" text-anchor="middle">running</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="60" y="228" text-anchor="middle">garde la main</tspan>
+    <tspan class="l-en" lang="en" x="60" y="228" text-anchor="middle">keeps the turn</tspan>
+  </text>
+
+  <rect class="ea-noeud" x="108" y="190" width="84" height="54" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="204" text-anchor="middle">idle</tspan>
+    <tspan class="l-en" lang="en" x="150" y="204" text-anchor="middle">idle</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="217" text-anchor="middle">vu deux fois</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="228" text-anchor="middle">donne</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="239" text-anchor="middle">complete_task</tspan>
+    <tspan class="l-en" lang="en" x="150" y="217" text-anchor="middle">seen twice</tspan>
+    <tspan class="l-en" lang="en" x="150" y="228" text-anchor="middle">gives</tspan>
+    <tspan class="l-en" lang="en" x="150" y="239" text-anchor="middle">complete_task</tspan>
+  </text>
+
+  <rect class="ea-noeud" x="198" y="190" width="84" height="54" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="240" y="204" text-anchor="middle">error</tspan>
+    <tspan class="l-en" lang="en" x="240" y="204" text-anchor="middle">error</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="240" y="217" text-anchor="middle">donne</tspan>
+    <tspan class="l-fr" lang="fr" x="240" y="228" text-anchor="middle">block_task,</tspan>
+    <tspan class="l-fr" lang="fr" x="240" y="239" text-anchor="middle">capability</tspan>
+    <tspan class="l-en" lang="en" x="240" y="217" text-anchor="middle">gives</tspan>
+    <tspan class="l-en" lang="en" x="240" y="228" text-anchor="middle">block_task,</tspan>
+    <tspan class="l-en" lang="en" x="240" y="239" text-anchor="middle">capability</tspan>
+  </text>
+
+  <!-- La claim orpheline : elle ne descend pas du statut comme les trois
+       sorties, elle remonte au claim. Seule fleche de retour du schema. -->
+  <rect class="ea-noeud" x="18" y="252" width="264" height="32" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="266" text-anchor="middle">reclaim_task</tspan>
+    <tspan class="l-en" lang="en" x="150" y="266" text-anchor="middle">reclaim_task</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="278" text-anchor="middle">claim orpheline de plus de 90 s</tspan>
+    <tspan class="l-en" lang="en" x="150" y="278" text-anchor="middle">orphaned claim over 90 s</tspan>
+  </text>
+
+  <!-- La chaine : quatre descentes flechees, puis le tronc du statut. -->
+  <path class="ea-trait" d="M150 26V31"/>
+  <path class="ea-trait" d="M145 27L150 33L155 27"/>
+
+  <path class="ea-trait" d="M150 68V73"/>
+  <path class="ea-trait" d="M145 69L150 75L155 69"/>
+
+  <path class="ea-trait" d="M150 110V115"/>
+  <path class="ea-trait" d="M145 111L150 117L155 111"/>
+
+  <path class="ea-trait" d="M150 152V157"/>
+  <path class="ea-trait" d="M145 153L150 159L155 153"/>
+
+  <path class="ea-trait" d="M150 178V184"/>
+  <path class="ea-trait" d="M150 184L60 190"/>
+  <path class="ea-trait" d="M150 184V190"/>
+  <path class="ea-trait" d="M150 184L240 190"/>
+
+  <!-- Le retour : de reclaim_task au claim_task de l'etage 3, en pointilles,
+       par le couloir de droite. -->
+  <path class="ea-trait is-retour" d="M282 268H288V93H284"/>
+
+  <!-- Le jeton : la seule animation, et elle suit un rail lateral, jamais
+       l'axe des libelles. -->
+  <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M12 6V294')"/>
+</svg>

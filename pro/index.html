@@ -145,10 +145,13 @@ html[lang="en"] .fr-only { display: none; }
        une couche Rayon X textuelle : il dit ou vit le detail, et il y mene.
        Le panneau n'existe qu'en mode Administrateur, et le bouton de copie du
        profil y entre pour que la consigne et sa raison soient au meme endroit.
-       Les deux phrases disent ce que la page fait, pas ce qu'elle vendirait. -->
+       La premiere phrase dit pourquoi la page est courte, la deuxieme ou vit
+       le detail, la troisieme demande la copie. Trois phrases qui disent ce que
+       la page fait, pas ce qu'elle vendrait, et le renvoi vers ia.html est
+       porte par le bouton voisin, pas par une quatrieme phrase. -->
   <aside class="agent-portal" aria-labelledby="t-agent-portal">
     <h2 class="agent-portal-title" id="t-agent-portal"><span class="l-fr" lang="fr">Couche agent et WebMCP</span><span class="l-en" lang="en">Agent and WebMCP layer</span></h2>
-    <p class="agent-portal-lead"><span class="l-fr" lang="fr">Le détail vit dans la couche machine : <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a>. Copiez la consigne ci-dessous dans votre agent.</span><span class="l-en" lang="en">The detail lives in the machine layer: <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves. Copy the instruction below into your agent.</span></p>
+    <p class="agent-portal-lead"><span class="l-fr" lang="fr">Cette page reste volontairement courte pour un humain. Le détail vit dans la couche machine : <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a>. Copiez la consigne ci-dessous dans votre agent.</span><span class="l-en" lang="en">This page stays deliberately short for a human. The detail lives in the machine layer: <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves. Copy the instruction below into your agent.</span></p>
     <div class="agent-portal-actions">
       <button type="button" class="copy-profile" id="copy-profile"
               title="Copie une instruction courte pour mon agent : la page, son llms.txt et les outils WebMCP servis depuis la racine du site"
@@ -189,7 +192,7 @@ html[lang="en"] .fr-only { display: none; }
     </li>
     <li>
       <p class="fact-num">6</p>
-      <p class="fact-label"><span class="l-fr" lang="fr">certifications, AWS et Azure</span><span class="l-en" lang="en">certifications, AWS and Azure</span></p>
+      <p class="fact-label"><span class="l-fr" lang="fr">certifications à jour, AWS et Azure</span><span class="l-en" lang="en">current certifications, AWS and Azure</span></p>
       <p class="fact-meta"><span class="l-fr" lang="fr">à jour au 2026-12-12</span><span class="l-en" lang="en">current as of 2026-12-12</span></p>
       <!-- preuves[certifications].note non rendu : phrase redondante
            avec le libelle et la periode de la carte -->
@@ -949,6 +952,7 @@ html[lang="en"] .fr-only { display: none; }
     <span aria-hidden="true">/</span>
     <a href="../humans.txt">humans.txt</a>
   </p>
+  <p class="agent-invite"><span class="l-fr" lang="fr">Un point précis à creuser ? Cette page le résume à dessein : votre agent trouvera le détail dans <a href="../llms.txt">llms.txt</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a>, et le bouton Exécuter en tant qu'administrateur ouvre la même matière à l'écran.</span><span class="l-en" lang="en">A specific point to dig into? This page summarises it on purpose: your agent will find the detail in <a href="../llms.txt">llms.txt</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves, and the "Run as administrator" button opens the same material on screen.</span></p>
   <div class="machine">
     <p class="machine-title"><span class="l-fr" lang="fr">Couche machine</span><span class="l-en" lang="en">Machine layer</span></p>
     <dl class="machine-dl">

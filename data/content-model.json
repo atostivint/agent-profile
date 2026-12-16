@@ -182,7 +182,7 @@
     {
       "id": "certifications",
       "chiffre": {"fr": "6", "en": "6"},
-      "libelle": {"fr": "certifications, AWS et Azure", "en": "certifications, AWS and Azure"},
+      "libelle": {"fr": "certifications à jour, AWS et Azure", "en": "current certifications, AWS and Azure"},
       "periode": {"fr": "à jour au 2026-12-12", "en": "current as of 2026-12-12"},
       "note": {
         "fr": "six, toutes à jour à la date de dernière mise à jour du profil, vérifiables chez l'émetteur.",
@@ -246,8 +246,8 @@
       "id": "kubernetes-gitops",
       "titre": {"fr": "Kubernetes, GitOps et plateformes cloud", "en": "Kubernetes, GitOps and cloud platforms"},
       "description": {
-        "fr": "k3s sur mon propre cluster et EKS ou GKE chez des clients, Flux CD pour le GitOps, et les pipelines CI/CD autour : la plateforme personnelle décrite plus bas et, avant elle, la plateforme Jenkins sur GKE livrée chez Cloudreach.",
-        "en": "k3s on my own cluster and EKS or GKE at clients, Flux CD for GitOps, and the CI/CD pipelines around them: the self-directed platform described below and, before it, the Jenkins platform on GKE delivered at Cloudreach."
+        "fr": "k3s sur mon propre cluster et EKS ou GKE chez des clients, Flux CD pour le GitOps, et les pipelines CI/CD autour : la plateforme personnelle décrite dans l'onglet suivant et, avant elle, la plateforme Jenkins sur GKE livrée chez Cloudreach.",
+        "en": "k3s on my own cluster and EKS or GKE at clients, Flux CD for GitOps, and the CI/CD pipelines around them: the self-directed platform described in the next tab and, before it, the Jenkins platform on GKE delivered at Cloudreach."
       },
       "source": ["index.html[.retro-table]", "index.md#Missions"]
     },
@@ -259,7 +259,7 @@
         "en": "Model selection and integration, agent harnesses on MCP servers, RAG and memory, AI security and AI governance, and LLMOps with the cost side of running models. This is the agentic systems and AI-assisted development work of the profile, on the self-directed platform and with Azure OpenAI and Bedrock."
       },
       "source": ["index.html[.retro-table]", "index.md#Missions"],
-      "cta": {"fr": "Voir comment je travaille avec l'IA", "en": "See how I work with AI"}
+      "cta": {"fr": "Voir comment je travaille avec l'IA (Propriétés du projet)", "en": "See how I work with AI (Project Properties)"}
     }
   ],
   "competences": {

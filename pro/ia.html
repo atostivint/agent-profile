@@ -20,6 +20,9 @@
      il se peint comme dans la section Missions de pro/index.html, sans une
      deuxieme definition a tenir a jour. -->
 <link rel="stylesheet" href="css/ia.css" />
+<!-- La sandbox WebMCP a sa propre feuille, pour ne rien ajouter a ia.css :
+     elle ne porte que la boite de la demonstration et ses boutons. -->
+<link rel="stylesheet" href="css/ia-sandbox.css" />
 <style>
 /* Garde-fou de langue : il ne depend pas de pro.css. Si la feuille externe
    manque, arrive vide ou sort d un cache perime, ces regles suffisent a ce que
@@ -145,6 +148,34 @@ html[lang="en"] .fr-only { display: none; }
     <li>opencode.db</li>
     <li>Antigravity, Vibe</li>
   </ul>
+<!-- Module 03 du labo : la forme seulement, une colonne de boutons a gauche
+     et une reponse en monospace a droite. Les quatre noms de boutons viennent
+     du labo et presentent la forme d une reponse, pas des outils appelables
+     ici : les vrais outils WebMCP sont getProfile, listProjects et getContact,
+     servis par js/webmcp.js sur la page d accueil. Les valeurs du labo etaient
+     ecrites a la main et ne sont pas recopiees : js/ia-sandbox.js reconstruit
+     des exemples depuis data/content-model.json. Le point d entree en un clic
+     existe deja : en mode Administrateur, le bouton "Ouvrir la page IA" de
+     pro/index.html mene a cette page. -->
+<section id="sandbox-webmcp" class="ia-sandbox" aria-labelledby="t-sandbox">
+  <h2 class="sub-title" id="t-sandbox"><span class="l-fr" lang="fr">Sandbox WebMCP : exemples de réponses</span><span class="l-en" lang="en">WebMCP sandbox: example responses</span></h2>
+  <p class="ia-sandbox-intro">
+    <span class="l-fr" lang="fr">Un agent ne scrape pas cette page : il part de <a href="../llms.txt">llms.txt</a>, qui le mène à <a href="../index.md">index.md</a>, la source de vérité. Quand le navigateur les expose, il appelle les outils WebMCP réellement servis par <code>js/webmcp.js</code> : <code>getProfile</code>, <code>listProjects</code> et <code>getContact</code>. La sandbox ci-dessous est une démonstration pédagogique : elle n'appelle aucun outil ici, elle reconstruit des exemples de réponses depuis <code>data/content-model.json</code> ; les quatre noms de boutons décrivent la forme d'une réponse, pas des outils appelables sur cette page.</span>
+    <span class="l-en" lang="en">An agent does not scrape this page: it starts at <a href="../llms.txt">llms.txt</a>, which points to <a href="../index.md">index.md</a>, the source of truth. When the browser exposes them, it calls the WebMCP tools actually served by <code>js/webmcp.js</code>: <code>getProfile</code>, <code>listProjects</code> and <code>getContact</code>. The sandbox below is a teaching demo: it calls no tool here and rebuilds example responses from <code>data/content-model.json</code>; the four button names describe a response shape, not tools callable on this page.</span>
+  </p>
+  <span class="sr-only" id="sandbox-tools-label"><span class="l-fr" lang="fr">Exemples de réponses, aucun outil appelé ici</span><span class="l-en" lang="en">Example responses, no tool called here</span></span>
+  <span class="sr-only" id="sandbox-out-label"><span class="l-fr" lang="fr">Exemple de réponse JSON reconstruite</span><span class="l-en" lang="en">Rebuilt example JSON response</span></span>
+  <div class="mcp-box">
+    <div class="mcp-tools" role="group" aria-labelledby="sandbox-tools-label">
+      <button type="button" class="mcp-tool-btn" data-tool="get_profile" aria-pressed="false"><code>get_profile()</code></button>
+      <button type="button" class="mcp-tool-btn" data-tool="list_certifications" aria-pressed="false"><code>list_certifications()</code></button>
+      <button type="button" class="mcp-tool-btn" data-tool="check_fit" aria-pressed="false"><code>check_fit()</code></button>
+      <button type="button" class="mcp-tool-btn" data-tool="get_agent_rules" aria-pressed="false"><code>get_agent_rules()</code></button>
+    </div>
+    <pre class="mcp-out" id="sandbox-out" aria-labelledby="sandbox-out-label"><span class="l-fr" lang="fr">// Démonstration pédagogique : les réponses sont reconstruites depuis data/content-model.json.</span><span class="l-en" lang="en">// Teaching demo: responses are rebuilt from data/content-model.json.</span></pre>
+  </div>
+  <p class="ia-sandbox-statique"><span class="l-fr" lang="fr">Sans JavaScript, la démonstration n'affiche aucune réponse : les boutons et le panneau sont masqués plutôt que laissés inertes. Les règles pour agents et les faits restent lisibles dans <a href="../index.md">index.md</a> et <a href="../llms.txt">llms.txt</a>.</span><span class="l-en" lang="en">Without JavaScript the demo shows no response: the buttons and panel are hidden rather than left inert. The agent rules and the facts remain readable in <a href="../index.md">index.md</a> and <a href="../llms.txt">llms.txt</a>.</span></p>
+  <p class="sr-only" role="status" id="sandbox-annonce"></p>
 </section>
 </main>
 
@@ -164,5 +195,6 @@ html[lang="en"] .fr-only { display: none; }
      ni declencheur de mode, ni boite, ni bouton de copie, ni explorateur ici,
      et aucune de ces absences ne peint une commande morte. -->
 <script src="pro.js" defer></script>
+<script src="js/ia-sandbox.js" defer></script>
 </body>
 </html>

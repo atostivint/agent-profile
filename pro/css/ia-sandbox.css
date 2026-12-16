@@ -1,0 +1,130 @@
+/* Sous-page /pro/ia.html : la sandbox WebMCP live, et rien d'autre.
+
+   Le module 03 du labo ne donne que la forme : une colonne de boutons, un
+   panneau de reponse en monospace a cote. Aucune de ses valeurs n'est recopiee,
+   puisqu'elles etaient inventees : js/ia-sandbox.js reconstruit les reponses
+   depuis data/content-model.json. Aucun jeton de couleur n'est reinvente, tout
+   passe par les variables de pro/pro.css, donc les quatre rendus (sombre et
+   clair croises avec Humain et Administrateur) tiennent sans regle de plus.
+
+   Aucun style de .l-fr, .l-en, .fr-only ni .en-only ici : la feuille inline de
+   ia.html reste la seule a decider de la langue peinte. Aucune transition non
+   plus : selectionner un outil change du texte, pas un mouvement, et
+   prefers-reduced-motion n'a donc rien a eteindre de ce cote. Le panneau de
+   reponse defile sur son propre axe quand le JSON est long, sans deplacer la
+   page. */
+
+.ia-sandbox {
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.ia-sandbox-intro {
+  max-width: var(--measure);
+  margin: 0 0 1.2rem;
+  color: var(--ink-2);
+}
+
+.mcp-box {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  border: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+.mcp-tools {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  min-width: 0;
+  padding: .85rem;
+  border-right: 1px solid var(--rule);
+}
+
+.mcp-tool-btn {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: .55rem .7rem;
+  text-align: left;
+  background: var(--bg);
+  color: var(--ink-2);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: .78rem;
+  cursor: pointer;
+}
+
+.mcp-tool-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.mcp-tool-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--sel);
+  color: var(--accent);
+}
+
+.mcp-tool-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.mcp-tool-btn code {
+  font: inherit;
+}
+
+.mcp-out {
+  margin: 0;
+  min-width: 0;
+  min-height: 15rem;
+  max-height: 30rem;
+  overflow: auto;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: .76rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .mcp-box {
+    grid-template-columns: 1fr;
+  }
+
+  .mcp-tools {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .mcp-out {
+    min-height: 12rem;
+    max-height: 30rem;
+  }
+}
+
+/* Sans JavaScript, la demonstration n a aucun outil a faire tourner. Le
+   panneau et ses boutons sont masques comme .mode-trigger et .copy-profile
+   dans pro.css, au lieu de rester visibles et inertes, et une phrase
+   statique, deja dans les deux langues dans la page, prend la place :
+   aucun faux chargement ne reste affiche indefiniment. */
+.ia-sandbox-statique {
+  display: none;
+  max-width: var(--measure);
+  margin: 0 0 1.2rem;
+  color: var(--ink-2);
+}
+
+html:not(.js) .mcp-box {
+  display: none;
+}
+
+html:not(.js) .ia-sandbox-statique {
+  display: block;
+}

@@ -59,12 +59,14 @@
    et le panneau sous la bande mobile. Le meme noeud sert aux deux, donc la
    periode et la note ne sont ecrites qu'une fois par chiffre.
 
-   Le libelle et le contexte sont peints deux fois pour l'oeil et annonces une
-   fois : le nom accessible du bouton porte le chiffre, le libelle, la periode
-   et la note, et .cc-rep-lbl comme .cc-rep-ctx portent aria-hidden. Sans cela
-   la meme phrase sortait deux fois, et trois fois de plus infobox ouverte. La
-   feuille ne peut pas poser aria-hidden : c'est le script qui le pose, ici on
-   ne fait que peindre ce qu'il a decide.
+   Le libelle et le contexte sont peints une fois chacun et annonces une fois :
+   ce qui est ecrit deux fois, c'est le document, qui porte les quatre entrees
+   dans ul.facts, et la vue, qui les reprend dans son slot ; le nom accessible
+   du bouton en est une troisieme occurrence, et c'est celle qui parle. Il porte
+   le chiffre, le libelle, la periode et la note, et .cc-rep-lbl comme
+   .cc-rep-ctx portent aria-hidden : l'echo visuel ne peut donc pas etre lu une
+   seconde fois. La feuille ne peut pas poser aria-hidden, c'est le script qui
+   le pose ; ici on ne fait que peindre ce qu'il a decide.
 
    Les chiffres prennent la face a chasse fixe du depot, OpenMono, a sa seule
    graisse reelle (600) : demander 700 ferait synthetiser un gras que la fonte

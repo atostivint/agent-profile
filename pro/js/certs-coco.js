@@ -454,10 +454,14 @@
   /* Le nom accessible du bouton, qui est la phrase entiere du chiffre : le
      chiffre, son libelle, sa periode et son contexte, dans une langue et une
      seule. Il est ecrit en data-cc-label-fr / -en sur le bouton et pose par
-     poserAttributsLangue(), donc un lecteur d'ecran qui tabule entend ce que la
-     souris voit dans l'infobox, sans une seconde annonce a cote : la boite
-     elle-meme reste purement visuelle, sans aria-hidden, et c'est son
-     display:none quand elle est fermee qui la tient hors de l'arbre. */
+     poserAttributsLangue().
+
+     C'est le seul chemin d'annonce, et il l'est devenu par la correction de la
+     revue : le libelle et la boite de contexte portent aria-hidden, donc le
+     lecteur d'ecran qui tabule entend la phrase une fois, par le bouton, et
+     n'a pas a la retrouver dans l'echo visuel. Avant, le paragraphe du libelle
+     la redisait sous le bouton, et la boite en ajoutait une de plus par champ
+     quand elle s'ouvrait. */
   function nomDe(entree, suffixe) {
     var num = entree.num[suffixe] || '';
     var label = entree.label[suffixe] || '';

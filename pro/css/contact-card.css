@@ -41,11 +41,6 @@ html:not(.js) .ccard-block {
   position: relative;
   width: 100%;
   height: 100%;
-  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
-}
-
-.ccard-scene.is-flipped .ccard-card {
-  transform: rotateY(180deg);
 }
 
 .ccard-face {
@@ -58,9 +53,11 @@ html:not(.js) .ccard-block {
   padding: 1.1rem 1.2rem;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
 }
 
 .ccard-fui {
+  transform: rotateY(0deg);
   border: 1px solid #2d4657;
   border-radius: 6px;
   background: linear-gradient(135deg, #101d28 0%, #0b1620 100%);
@@ -76,6 +73,14 @@ html:not(.js) .ccard-block {
   background: #ece9d8;
   color: #1a1a1a;
   font-family: Tahoma, "Segoe UI", sans-serif;
+}
+
+.ccard-scene.is-flipped .ccard-fui {
+  transform: rotateY(-180deg);
+}
+
+.ccard-scene.is-flipped .ccard-xp {
+  transform: rotateY(0deg);
 }
 
 .ccard-mono {
@@ -224,7 +229,7 @@ html:not(.js) .ccard-block {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ccard-card,
+  .ccard-face,
   .ccard-vcf {
     transition: none;
   }

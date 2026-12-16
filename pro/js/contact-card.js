@@ -18,12 +18,12 @@
 
   const LIBELLES = {
     fr: {
-      recto: 'Carte de visite, recto FUI. Appuyez sur Entrée ou Espace pour afficher le verso Windows XP.',
-      verso: 'Carte de visite, verso Windows XP. Appuyez sur Entrée ou Espace pour revenir au recto FUI.',
+      recto: 'Carte de visite Alexandre Tostivint, Architecte Cloud Senior, recto FUI. Appuyez sur Entrée ou Espace pour afficher le verso Windows XP.',
+      verso: 'Carte de visite Alexandre Tostivint, verso Windows XP. Appuyez sur Entrée ou Espace pour revenir au recto FUI.',
     },
     en: {
-      recto: 'Business card, FUI front. Press Enter or Space to show the Windows XP back.',
-      verso: 'Business card, Windows XP back. Press Enter or Space to return to the FUI front.',
+      recto: 'Business card Alexandre Tostivint, Senior Cloud Architect, FUI front. Press Enter or Space to show the Windows XP back.',
+      verso: 'Business card Alexandre Tostivint, Windows XP back. Press Enter or Space to return to the FUI front.',
     },
   };
 

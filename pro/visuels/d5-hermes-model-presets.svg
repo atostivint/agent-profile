@@ -14,8 +14,14 @@
        en contour. Un rail unique a gauche porte les trois etages et redescend
        vers l'union des allow. Les deux langues partagent les memes coordonnees :
        c'est le garde-fou de pro/index.html qui choisit laquelle se peint. -->
-  <title>hermes-model-presets : de la session au grant temporaire</title>
-  <desc>Une session entre dans l'echelle de priorite a trois etages : preset de la conversation, puis preset du projet, puis defaultPreset. Le premier etage qui repond gagne, et il est peint en plein la ou les deux autres restent en contour. Le modele retenu passe le controle de l'union des allow actifs, avec * et ? acceptes, donc un modele autorise par un seul preset actif passe. Hors de l'union, le refus est motive par denyReason et la sortie est la commande /preset NOM. Sinon la demande d'approbation native part en request, preset_request cote agent, et repond approve ou refuse : approve ouvre un grant temporaire de 15m ou 2h, marque T dans /preset ; refuse ramene au refus motive.</desc>
+  <title>
+    <tspan class="l-fr" lang="fr">hermes-model-presets : de la session au grant temporaire</tspan>
+    <tspan class="l-en" lang="en">hermes-model-presets: from the session to the temporary grant</tspan>
+  </title>
+  <desc>
+    <tspan class="l-fr" lang="fr">Une session entre dans l'echelle de priorite a trois etages : preset de la conversation, puis preset du projet, puis defaultPreset. Le premier etage qui repond gagne, et il est peint en plein la ou les deux autres restent en contour. Le modele retenu passe le controle de l'union des allow actifs, avec * et ? acceptes, donc un modele autorise par un seul preset actif passe. Hors de l'union, le refus est motive par denyReason et la sortie est la commande /preset NOM. Sinon la demande d'approbation native part en request, preset_request cote agent, et repond approve ou refuse : approve ouvre un grant temporaire de 15m ou 2h, marque T dans /preset ; refuse ramene au refus motive.</tspan>
+    <tspan class="l-en" lang="en">One session enters the three-stage priority ladder: conversation preset, then project preset, then defaultPreset. The first stage that answers wins, and it is painted solid where the other two stay outlined. The model it holds goes through the check on the union of active allow lists, with * and ? accepted, so a model allowed by a single active preset passes. Outside the union, the refusal is justified by denyReason and the exit is the /preset NOM command. Otherwise the native approval request goes out as request, preset_request on the agent side, and answers approve or refuse: approve opens a temporary grant of 15m or 2h, marked T in /preset; refuse brings back the reasoned refusal.</tspan>
+  </desc>
 
   <rect class="ea-fond" x="0" y="0" width="300" height="300"/>
 

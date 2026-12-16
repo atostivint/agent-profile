@@ -15,8 +15,14 @@
        suivants restent en contour. Les deux langues partagent les memes
        coordonnees : c'est le garde-fou de pro/index.html qui choisit laquelle se
        peint. -->
-  <title>opencode-model-presets : le refus tombe dans execute.before</title>
-  <desc>Une session entre dans l'echelle de priorite a trois etages : session.metadata.modelPresets, puis [projet]/.opencode/model-preset.json, puis defaultPreset. Le premier etage qui repond gagne, et il est peint en plein la ou les deux autres restent en contour. Le modele demande passe la porte execute.before, qui pose la seule question du plugin : est-il dans l'union des allow. Oui, la session continue ; non, le refus est motive puis la sortie est /preset NOM. A part, session.created ramene au default du preset actif une session creee sans modele, ou avec un modele hors preset, par un trait de retour dans la porte. En bas, subagent, task et team_spawn refusent un model explicite avant que la session enfant existe, donc avant toute creation.</desc>
+  <title>
+    <tspan class="l-fr" lang="fr">opencode-model-presets : le refus tombe dans execute.before</tspan>
+    <tspan class="l-en" lang="en">opencode-model-presets: the refusal lands in execute.before</tspan>
+  </title>
+  <desc>
+    <tspan class="l-fr" lang="fr">Une session entre dans l'echelle de priorite a trois etages : session.metadata.modelPresets, puis [projet]/.opencode/model-preset.json, puis defaultPreset. Le premier etage qui repond gagne, et il est peint en plein la ou les deux autres restent en contour. Le modele demande passe la porte execute.before, qui pose la seule question du plugin : est-il dans l'union des allow. Oui, la session continue ; non, le refus est motive puis la sortie est /preset NOM. A part, session.created ramene au default du preset actif une session creee sans modele, ou avec un modele hors preset, par un trait de retour dans la porte. En bas, subagent, task et team_spawn refusent un model explicite avant que la session enfant existe, donc avant toute creation.</tspan>
+    <tspan class="l-en" lang="en">One session enters the three-stage priority ladder: session.metadata.modelPresets, then [project]/.opencode/model-preset.json, then defaultPreset. The first stage that answers wins, and it is painted solid where the other two stay outlined. The requested model goes through the execute.before gate, which asks the only question of the plugin: is it in the union of the allow lists. Yes, the session goes on; no, the refusal is justified and then the exit is /preset NOM. Separately, session.created brings back to the default of the active preset a session created without a model, or with a model off the preset, through a return line into the gate. At the bottom, subagent, task and team_spawn refuse an explicit model before the child session exists, so before any creation.</tspan>
+  </desc>
 
   <rect class="ea-fond" x="0" y="0" width="300" height="300"/>
 

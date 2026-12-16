@@ -815,7 +815,8 @@ html:not(.js) .copy-profile {
 
 /* Une grille, pas un flex : les trois libelles occupent la meme cellule, donc
    la largeur du bouton est celle du plus long et ne bouge pas quand le retour
-   visuel passe de Copier le profil a Copie. Rien ne saute dans la bande. */
+   visuel passe de Copier l'instruction pour mon agent a Copie. Rien ne saute
+   dans le panneau qui le porte depuis #89. */
 html[data-ray="xray"] .copy-profile {
   display: inline-grid;
   grid-template-columns: auto 1fr;
@@ -867,6 +868,105 @@ html[data-ray="xray"] .copy-profile {
 
 .copy-profile.is-echec .copy-echec {
   visibility: visible;
+}
+
+/* ------------------------------ le portail Agent & WebMCP (carte #89) */
+
+/* Ce que le mode Administrateur montre a la place de l'ancienne couche Rayon X
+   textuelle : ou vit le detail, et de quoi repartir. Le panneau n'existe
+   qu'en mode Administrateur ; en mode Humain il ne peint rien, la page reste
+   courte, et le bouton de copie qu'il porte disparait avec lui.
+
+   Les couleurs sont celles des composants voisins, mesurees sur le pixel
+   peint : --ink-2 et --accent sur --panel rendent 10,09:1 et 7,55:1 en clair,
+   10,43:1 et 9,13:1 en sombre. Aucun effet, donc rien a couper sous
+   prefers-reduced-motion. */
+.agent-portal {
+  display: none;
+}
+
+html[data-ray="xray"] .agent-portal {
+  display: block;
+  max-width: var(--measure);
+  margin-block-start: 1.2rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.agent-portal-title {
+  margin: 0 0 .5rem;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.agent-portal-lead {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: .88rem;
+  line-height: 1.6;
+}
+
+.agent-portal-lead code {
+  font-family: var(--mono);
+  font-size: .92em;
+  color: var(--ink);
+}
+
+.agent-portal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block-start: .9rem;
+}
+
+.agent-portal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .3rem .85rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  color: var(--ink-2);
+  font-size: .82rem;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: border-color .18s ease, color .18s ease;
+}
+
+.agent-portal-link:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: .11em;
+}
+
+.agent-portal-link:focus {
+  outline: none;
+}
+
+.agent-portal-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* L'invitation humaine : une phrase discrete en pied de page, et rien en mode
+   Administrateur, ou le panneau dit plus et mieux. */
+.agent-invite {
+  margin-block-start: 1.1rem;
+  max-width: var(--measure);
+  color: var(--ink-2);
+  font-size: .86rem;
+  line-height: 1.6;
+}
+
+html[data-ray="xray"] .agent-invite {
+  display: none;
 }
 
 /* Focus de la bande : l'anneau est celui du clavier. Au clic souris, aucun
@@ -1666,15 +1766,10 @@ html.is-locked {
   display: none;
 }
 
-/* Les justifications de méthode (pourquoi un chiffre, comment une barre est
-   mesurée) ne sont pas de la lecture humaine : mode avancé seulement. */
-.xray-only {
-  display: none;
-}
-
-[data-ray="xray"] .xray-only {
-  display: block;
-}
+/* La carte #89 a retire du document les notes qui portaient ce role : plus de
+   .xray-only, plus de liste .xray-sources dans pro/index.html. La regle qui
+   les montrait au mode avance est donc tombee avec elles, et .xray-sources
+   garde plus bas la sienne, parce que pro/ia.html porte encore la classe. */
 
 /* -------------------------------------------------------------- missions */
 

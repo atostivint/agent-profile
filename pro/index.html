@@ -126,17 +126,12 @@ html[lang="en"] .fr-only { display: none; }
        les deux langues : doublon de la ligne d'etat ci-dessus) -->
 
   <!-- La bande des commandes : bascule de theme posee par pro.js en tete,
-       copie du profil en mode Administrateur, puis FR / EN. -->
+       puis FR / EN. La copie du profil a quitte la bande pour le portail Agent
+       & WebMCP, juste sous elle (carte #89). -->
   <div class="switches">
   <!-- Le nom de l'etat, pour l'annonce vocale et pour elle seule : il ne peint
        rien et ne porte aucun nom accessible. Le bouton dit l'action, cette
-       source dit l'etat, et les deux sont dans le document.
-
-       Le bouton de copie suit, visible au seul mode Administrateur : c'est la
-       que le profil brut a un sens (la couche machine, ce que lit un agent).
-       Ses trois libelles sont des paires l-fr / l-en, et la feuille de style
-       montre le seul etat courant. La region de statut qui annonce le resultat
-       est vide au chargement. -->
+       source dit l'etat, et les deux sont dans le document. -->
   <span class="mode-etat" id="mode-etat" hidden>
     <span data-mode="humain"
           data-bulle-fr="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
@@ -145,20 +140,34 @@ html[lang="en"] .fr-only { display: none; }
           data-bulle-fr="Repasse en mode Humain sans ouvrir de fenêtre. La touche X bascule directement."
           data-bulle-en="Switches back to Human mode without opening a window. The X key toggles directly."><span class="l-fr" lang="fr">Mode administrateur</span><span class="l-en" lang="en">Administrator mode</span></span>
   </span>
-  <button type="button" class="copy-profile" id="copy-profile"
-          title="Copie une instruction courte pour un agent : la page, son llms.txt et les outils WebMCP servis depuis la racine du site"
-          data-tooltip-fr="Copie une instruction courte pour un agent : la page, son llms.txt et les outils WebMCP servis depuis la racine du site"
-          data-tooltip-en="Copies a short instruction for an agent: the page, its llms.txt and the WebMCP tools served from the site root">
-    <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,40H88a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V48A8,8,0,0,0,216,40Zm-8,168H96V56h112Z" class="i-veil"/><path d="M184,168v32a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V80A16,16,0,0,1,48,64H80a8,8,0,0,1,0,16H48V200H168V168a8,8,0,0,1,16,0ZM216,32H80a16,16,0,0,0-16,16V184a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V48A16,16,0,0,0,216,32Zm0,152H80V48H216Z"/></svg>
-    <span class="copy-libelle"><span class="l-fr" lang="fr">Copier le profil pour mon agent</span><span class="l-en" lang="en">Copy the profile for my agent</span></span>
-    <span class="copy-fait"><span class="l-fr" lang="fr">Copié</span><span class="l-en" lang="en">Copied</span></span>
-    <span class="copy-echec"><span class="l-fr" lang="fr">Copie impossible ici</span><span class="l-en" lang="en">Cannot copy here</span></span>
-  </button>
   <div class="switch-lang" role="group" aria-label="Langue de la page" data-label-fr="Langue de la page" data-label-en="Page language">
     <button type="button" class="switch-btn" data-lang-set="fr" aria-pressed="true" lang="fr" title="Français">FR</button>
     <button type="button" class="switch-btn" data-lang-set="en" aria-pressed="false" lang="en" title="English">EN</button>
   </div>
   </div>
+
+  <!-- Portail Agent & WebMCP (carte #89). Le mode Administrateur ne deroule plus
+       une couche Rayon X textuelle : il dit ou vit le detail, et il y mene.
+       Le panneau n'existe qu'en mode Administrateur, et le bouton de copie du
+       profil y entre pour que la consigne et sa raison soient au meme endroit.
+       Les deux phrases disent ce que la page fait, pas ce qu'elle vendirait. -->
+  <aside class="agent-portal" aria-labelledby="t-agent-portal">
+    <h2 class="agent-portal-title" id="t-agent-portal"><span class="l-fr" lang="fr">Couche agent et WebMCP</span><span class="l-en" lang="en">Agent and WebMCP layer</span></h2>
+    <p class="agent-portal-lead"><span class="l-fr" lang="fr">Cette page reste volontairement courte pour un humain : le détail vit dans la couche machine, dans <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> et les outils WebMCP que sert <code>js/webmcp.js</code>. Copiez la consigne ci-dessous dans votre agent, ou ouvrez la page qui raconte comment je travaille avec ces modèles.</span><span class="l-en" lang="en">This page stays deliberately short for a human: the detail lives in the machine layer, in <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> and the WebMCP tools served by <code>js/webmcp.js</code>. Copy the instruction below into your agent, or open the page that tells how I work with these models.</span></p>
+    <div class="agent-portal-actions">
+      <button type="button" class="copy-profile" id="copy-profile"
+              title="Copie une instruction courte pour un agent : la page, son llms.txt et les outils WebMCP servis depuis la racine du site"
+              data-tooltip-fr="Copie une instruction courte pour un agent : la page, son llms.txt et les outils WebMCP servis depuis la racine du site"
+              data-tooltip-en="Copies a short instruction for an agent: the page, its llms.txt and the WebMCP tools served from the site root">
+        <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,40H88a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V48A8,8,0,0,0,216,40Zm-8,168H96V56h112Z" class="i-veil"/><path d="M184,168v32a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V80A16,16,0,0,1,48,64H80a8,8,0,0,1,0,16H48V200H168V168a8,8,0,0,1,16,0ZM216,32H80a16,16,0,0,0-16,16V184a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V48A16,16,0,0,0,216,32Zm0,152H80V48H216Z"/></svg>
+        <span class="copy-libelle"><span class="l-fr" lang="fr">Copier l'instruction pour mon agent</span><span class="l-en" lang="en">Copy the instruction for my agent</span></span>
+        <span class="copy-fait"><span class="l-fr" lang="fr">Copié</span><span class="l-en" lang="en">Copied</span></span>
+        <span class="copy-echec"><span class="l-fr" lang="fr">Copie impossible ici</span><span class="l-en" lang="en">Cannot copy here</span></span>
+      </button>
+      <a class="agent-portal-link" href="ia.html"><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></a>
+    </div>
+  </aside>
+
   <p class="sr-only" role="status" id="mode-annonce"></p>
   <p class="sr-only" role="status" id="copie-annonce"></p>
   <p class="sr-only" role="status" id="langue-annonce"></p>
@@ -174,13 +183,14 @@ html[lang="en"] .fr-only { display: none; }
       <p class="fact-num">300+</p>
       <p class="fact-label"><span class="l-fr" lang="fr">environnements clients chez DoiT International</span><span class="l-en" lang="en">customer environments at DoiT International</span></p>
       <p class="fact-meta"><span class="l-fr" lang="fr">2020 à 2025</span><span class="l-en" lang="en">2020 to 2025</span></p>
-      <p class="fact-note xray-only"><span class="l-fr" lang="fr">base DoiT International 2020-2025 : ce n'est pas un total à ce jour, et ce ne sont pas 300 projets livrés seul.</span><span class="l-en" lang="en">the DoiT International customer base of 2020 to 2025: not a total today, and not 300 projects delivered alone.</span></p>
+      <!-- #89 : la note Rayon X qui répétait la période est tombée. Ce que
+           le chiffre veut dire est dans le libellé et la période ci-dessus, et
+           la même phrase reste dans index.md, que la page cite en pied. -->
     </li>
     <li>
       <p class="fact-num">10+</p>
       <p class="fact-label"><span class="l-fr" lang="fr">revues Well-Architected en EMEA</span><span class="l-en" lang="en">Well-Architected reviews across EMEA</span></p>
       <p class="fact-meta"><span class="l-fr" lang="fr">DoiT International, 2020 à 2025</span><span class="l-en" lang="en">DoiT International, 2020 to 2025</span></p>
-      <p class="fact-note xray-only"><span class="l-fr" lang="fr">revues livrées chez DoiT International, avec des constats de sécurité et de gouvernance transformés en plans de remédiation.</span><span class="l-en" lang="en">delivered at DoiT International, with security and governance findings turned into remediation plans.</span></p>
     </li>
     <li>
       <p class="fact-num">6</p>
@@ -197,17 +207,6 @@ html[lang="en"] .fr-only { display: none; }
            avec le libelle et la periode de la carte -->
     </li>
   </ul>
-  <ul class="xray-sources" aria-label="Sources du bloc Repères" data-label-fr="Sources du bloc Repères" data-label-en="Highlights block sources">
-    <li>index.html[.retro-case]</li>
-    <li>index.html[.retro-facts]</li>
-    <li>index.md#About me</li>
-    <li>index.md#Appendix</li>
-    <li>index.md#Certifications</li>
-    <li>index.md#Missions</li>
-    <li>index.md#Selected work</li>
-    <li>index.md#Selected work (&quot;Reseller platform onboarding&quot;)</li>
-    <li>index.md[last-modified]</li>
-  </ul>
   <!-- Slot du module certs-coco (#33), partie reperes animes. Vide, donc sans
        boite : voir .pro-slot dans pro.css et la table de pro/MODULES.md. -->
   <div id="slot-reperes" class="pro-slot" data-slot="certs-coco"></div>
@@ -216,7 +215,8 @@ html[lang="en"] .fr-only { display: none; }
 <section id="domaines" aria-labelledby="t-domaines">
   <p class="label"><span aria-hidden="true">02</span> <span class="l-fr" lang="fr">Domaines</span><span class="l-en" lang="en">Domains</span></p>
   <h2 id="t-domaines"><span class="l-fr" lang="fr">Ce que je sais faire, et où je l'ai fait</span><span class="l-en" lang="en">What I can do, and where I did it</span></h2>
-  <p class="lede xray-only"><span class="l-fr" lang="fr">La longueur des barres suit le nombre d'étiquettes publiées dans chaque domaine, pas une note de niveau : aucun score n'est inventé.</span><span class="l-en" lang="en">Bar length follows the number of labels published in each domain, not a proficiency score: no score is invented.</span></p>
+  <!-- #89 : la phrase de methode du mode Rayon X est tombee. La longueur des
+       barres se lit dans les compteurs qui suivent, sans note de niveau. -->
   <ul class="bars">
     <li>
       <span class="bar-name"><span class="l-fr" lang="fr">Cloud, architecture et IaC</span><span class="l-en" lang="en">Cloud, architecture and IaC</span></span>
@@ -350,10 +350,6 @@ html[lang="en"] .fr-only { display: none; }
         </ul>
       </div>
   </div>
-  <ul class="xray-sources" aria-label="Sources du bloc Domaines" data-label-fr="Sources du bloc Domaines" data-label-en="Domains block sources">
-    <li>index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)</li>
-    <li>index.md#Skills</li>
-  </ul>
   <!-- Slot du module domains (#28). Vide, donc sans boite. -->
   <div id="slot-domains" class="pro-slot" data-slot="domains"></div>
 </section>
@@ -389,11 +385,6 @@ html[lang="en"] .fr-only { display: none; }
       <h3><span class="l-fr" lang="fr">Kubernetes, GitOps et systèmes agentiques</span><span class="l-en" lang="en">Kubernetes, GitOps and agentic systems</span></h3>
       <p><span class="l-fr" lang="fr">k3s sur mon propre cluster, EKS ou GKE chez des clients, Flux CD pour le GitOps et les pipelines autour ; côté IA, sélection et intégration de modèles, serveurs MCP, RAG et mémoire, sécurité, gouvernance et coûts de l'exploitation.</span><span class="l-en" lang="en">k3s on my own cluster, EKS or GKE at clients, Flux CD for GitOps and the pipelines around them; on the AI side, model selection and integration, MCP servers, RAG and memory, security, governance and the cost side of running models.</span></p>
     </li>
-  </ul>
-
-  <ul class="xray-sources" aria-label="Sources du bloc Missions" data-label-fr="Sources du bloc Missions" data-label-en="Missions block sources">
-    <li>index.html[.retro-table]</li>
-    <li>index.md#Missions</li>
   </ul>
 </section>
 
@@ -437,13 +428,6 @@ html[lang="en"] .fr-only { display: none; }
       <div class="case-ask fr-only" lang="fr"><p class="case-ask-title">À me demander</p><p class="case-ask-note">Ces questions de relance n'existent qu'en anglais ; la formulation française est en attente.</p></div>
       <ul class="tags"><li class="tag">Jenkins</li><li class="tag">Google Kubernetes Engine</li><li class="tag">SAML</li><li class="tag">Terraform</li><li class="tag">Docker</li><li class="tag">Google Cloud Repository</li><li class="tag">Lambda</li><li class="tag">Step Functions</li><li class="tag">Systems Manager</li><li class="tag">Okta</li><li class="tag">AWS Workspaces</li><li class="tag">Windows Server</li><li class="tag">Active Directory</li></ul>
     </li>
-  </ul>
-  <ul class="xray-sources" aria-label="Sources du bloc Réalisations" data-label-fr="Sources du bloc Réalisations" data-label-en="Selected work block sources">
-    <li>index.html[.retro-case]</li>
-    <li>index.md#Selected work (&quot;CI/CD platform on Kubernetes and GCP&quot;, &quot;AWS landing zone and datalake governance&quot;)</li>
-    <li>index.md#Selected work (&quot;Career break&quot;)</li>
-    <li>index.md#Selected work (&quot;Reseller platform onboarding&quot;, &quot;Security and governance at scale&quot;, &quot;On-premises to AWS migration&quot;)</li>
-    <li>index.md#intro</li>
   </ul>
 </section>
 
@@ -875,12 +859,6 @@ html[lang="en"] .fr-only { display: none; }
       <p class="tl-org"><span class="l-fr" lang="fr">Institut universitaire de technologie de Saint-Malo</span><span class="l-en" lang="en">Institut Universitaire Technologique de Saint-Malo</span></p>
     </li>
   </ul>
-  <ul class="xray-sources" aria-label="Sources du bloc Parcours" data-label-fr="Sources du bloc Parcours" data-label-en="Career block sources">
-    <li>index.html[.retro-cv-list]</li>
-    <li>index.html[.retro-tl]</li>
-    <li>index.md#Career</li>
-    <li>index.md#Education</li>
-  </ul>
   <!-- Slot du module timeline (#32). Le <ol class="timeline"> ci-dessus reste la
        source des entrees : la frise le lit et le laisse en place. Vide, donc
        sans boite. -->
@@ -1008,6 +986,7 @@ html[lang="en"] .fr-only { display: none; }
     <span aria-hidden="true">/</span>
     <a href="../humans.txt">humans.txt</a>
   </p>
+  <p class="agent-invite"><span class="l-fr" lang="fr">Un point précis à creuser ? Cette page le résume à dessein : votre agent trouvera le détail dans <a href="../llms.txt">llms.txt</a> et les outils WebMCP, et le bouton Exécuter en tant qu'administrateur ouvre la même matière à l'écran.</span><span class="l-en" lang="en">A specific point to dig into? This page summarises it on purpose: your agent will find the detail in <a href="../llms.txt">llms.txt</a> and the WebMCP tools, and the "Run as administrator" button opens the same material on screen.</span></p>
   <div class="machine">
     <p class="machine-title"><span class="l-fr" lang="fr">Couche machine</span><span class="l-en" lang="en">Machine layer</span></p>
     <dl class="machine-dl">

@@ -368,9 +368,15 @@
   }
 
   /* Le libelle du chapitre n'est jamais peint en permanence : il s'affiche au
-     survol du losange ou quand le lien prend le focus, a gauche du rail. Il ne
-     prend aucun evenement (pointer-events: none), donc il ne peut pas voler le
-     clic du lien qu'il nomme, ni couvrir un pixel du contenu qu'il survole. */
+     survol du losange, a gauche du rail. Il ne prend aucun evenement
+     (pointer-events: none), donc il ne peut pas voler le clic du lien qu'il
+     nomme, ni couvrir un pixel du contenu qu'il survole.
+
+     Pas de regle de focus ici, et c'est voulu : les liens du rail sont en
+     tabindex -1, donc .nav-rail-a ne peut jamais prendre le focus, et un
+     selecteur :focus-visible serait une regle morte qui laisserait croire a un
+     parcours clavier sur le rail. Le parcours clavier est celui du sommaire de
+     #27, qui porte les six liens nommes. */
   .nav-rail-lbl {
     position: absolute;
     right: calc(100% + 8px);
@@ -391,8 +397,7 @@
     transition: opacity .16s ease;
   }
 
-  .nav-rail-a:hover .nav-rail-lbl,
-  .nav-rail-a:focus-visible .nav-rail-lbl {
+  .nav-rail-a:hover .nav-rail-lbl {
     opacity: 1;
     visibility: visible;
   }

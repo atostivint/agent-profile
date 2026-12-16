@@ -2940,10 +2940,19 @@ html.is-locked {
    pixels. */
 
 /* La respiration entre deux chapitres. Le jeton de la carte #59 reste la base
-   (2.8rem a 5rem) et cette couche l'ouvre d'un cran, jusqu'a 104 px, pour que
-   deux chapitres ne se lisent jamais comme un seul bloc. La valeur est un
-   multiple de 16 px : la position du chapitre reste entiere au pixel, donc un
-   demi-pixel de phase ne vient pas changer le rendu d'un texte antialiase. */
+   (2.8rem a 5rem, soit 80 px a 1440) et cette couche l'ouvre d'un cran, jusqu'a
+   104 px, pour que deux chapitres ne se lisent jamais comme un seul bloc.
+
+   Le chiffre qui compte n'est pas 104 mais le pas : 104 moins 80 font 24 px
+   entiers. 104 n'est pas un multiple de 16, il vaut 6,5 x 16, et la position du
+   chapitre reste fractionnaire dans les deux arbres : la revue de la carte a
+   mesure les sommets a 688,578 px pour #reperes, 1067,938 pour #missions et
+   2292,141 pour #projets, dans une fenetre de 1440. Ce qui est entier, c'est
+   l'ecart entre la reference et cette couche, donc la phase sous-pixel d'un
+   chapitre est la meme des deux cotes, et un texte antialiase ne change pas de
+   rendu parce qu'une marge a bouge. Mesure du pre-controle de la carte : avec
+   une marge fractionnaire de 92,15625 px, 14 842 pixels differents sur
+   #missions ; avec ce pas de 24 px, 0. */
 html[data-rythme="1"] main > section {
   margin-block-start: clamp(3.5rem, 7.5vw, 6.5rem);
 }

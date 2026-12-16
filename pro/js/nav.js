@@ -53,7 +53,9 @@
      ses liens sont hors de l'ordre de tabulation : le sommaire de #27 reste le
      seul chemin nomme, et le rail n'ajoute ni six noms en double dans l'arbre,
      ni six arrets apres les 67 du document. Aucun libelle permanent : le mot du
-     chapitre s'affiche au survol ou au focus, clone des libelles de la liste.
+     chapitre s'affiche au survol, et au survol seulement, clone des libelles de
+     la liste. Hors tabulation, il n'y a pas de focus a couvrir, donc pas de
+     regle de focus dans la feuille : elle serait morte.
    - l'ouverture des chapitres : deux attributs, data-rythme sur <html> et
      data-rythme-etat sur chaque section de main > section. Aucun autre noeud
      n'est ecrit, aucune boite n'est peinte, et sans le module les attributs
@@ -187,9 +189,11 @@
      aucun libelle n'est peint en permanence. Les mots des chapitres sont des
      clones des libelles de la liste, donc la feuille de langue de la page les
      montre dans la bonne langue sans que le module en traduise un seul, et le
-     libelle ne s'affiche qu'au survol ou au focus. Ce que le rail n'ajoute pas :
-     six noms de plus dans l'arbre d'accessibilite qui doublonneraient ceux du
-     sommaire, ni six arrets de tabulation apres les 67 du document. */
+     libelle ne s'affiche qu'au survol : tabindex -1 rend le focus impossible,
+     donc la feuille ne porte pas de regle de focus pour ce rail, elle serait
+     morte. Ce que le rail n'ajoute pas : six noms de plus dans l'arbre
+     d'accessibilite qui doublonneraient ceux du sommaire, ni six arrets de
+     tabulation apres les 67 du document. */
   var rail = element('div', 'nav-rail');
   rail.setAttribute('aria-hidden', 'true');
 
@@ -542,10 +546,18 @@
      franchi le bas de la fenetre ; le defilement dit si le mouvement etait
      continu ; le ResizeObserver dit que la mise en page a bouge sans
      defilement. Seul un defilement continu demande une ouverture animee : un
-     saut (ancre, restauration de position, defilement programme) pose le
-     chapitre directement. Une ouverture qu'aucun mouvement n'a amenee ne
-     raconte rien de vrai, et une prise faite pendant ces 360 ms mesurerait une
-     image transitoire au lieu du chapitre. */
+     saut, c'est a dire un deplacement programme d'un seul coup ou la
+     restauration de position au chargement, pose le chapitre directement. Une
+     ouverture qu'aucun mouvement n'a amenee ne raconte rien de vrai, et une
+     prise faite pendant ces 360 ms mesurerait une image transitoire au lieu du
+     chapitre.
+
+     Ce qu'un saut n'est pas : une ancre. pro.css porte scroll-behavior: smooth,
+     donc un clic sur le sommaire, ou l'arrivee par un #hash, deplace la page
+     par petits pas : chaque evenement de defilement reste sous le seuil, le
+     chapitre cible s'ouvre donc en fondu de 360 ms, et il est au bon endroit
+     des la premiere image du defilement lisse. La pose directe ne s'observe
+     qu'au saut instantane et au chargement. */
   var chapitres = [];
   var sections = document.querySelectorAll('main > section');
   var reduit = window.matchMedia
@@ -587,7 +599,9 @@
   /* Tous les chapitres partent en attente, puis la premiere passe ouvre ceux qui
      sont deja la. Cette premiere passe est une pose, pas une ouverture : le
      chapitre deja peint n'a pas a se lever quand on ouvre la page, et le
-     visiteur qui arrive par une ancre trouve son chapitre tout de suite. */
+     chargement direct sur un #hash trouve le chapitre cible la, visible, sans
+     attendre. Un #hash clique depuis la page, lui, passe par le defilement
+     lisse et s'ouvre en fondu (voir le commentaire des trois sources). */
   if (chapitres.length) {
     for (i = 0; i < chapitres.length; i++) {
       chapitres[i].el.setAttribute('data-rythme-etat', 'attente');
@@ -614,8 +628,10 @@
   }
 
   /* Un saut, c'est plus de 60 % de la fenetre dans un seul evenement de
-     defilement : une ancre, une restauration, un cadrage programme. En dessous,
-     c'est une molette, un doigt ou une barre d'espace, et le chapitre s'ouvre. */
+     defilement : un deplacement programme d'un coup, ou la restauration de
+     position au chargement. En dessous, c'est une molette, un doigt, une barre
+     d'espace, ou le defilement lisse de scroll-behavior: smooth, donc une ancre
+     aussi, et le chapitre s'ouvre. */
   var dernierY = window.pageYOffset;
 
   if (chapitres.length) {

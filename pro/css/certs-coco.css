@@ -24,13 +24,12 @@
    contraste se mesure alors sur la seule composition des fonds, et il tient AA
    dans les quatre rendus.
 
-   Deux endroits font exception, et chacun le dit a sa place : la plaque du logo
-   AWS est blanche dans les deux rendus sombres, parce que les PNG du depot sont
-   des traces transparents dont le mot AWS est noir (carte #58, remesuree par la
-   carte #86, qui a retire le carre blanc des autres cas) ; et la fenetre Coco
-   est une fenetre Windows XP au sens propre, donc bleu Luna, creme et Tahoma en
-   dur. Ces deux-la ne suivent pas le theme, c'est ce qui les rend lisibles
-   partout.
+   Un seul endroit fait exception, et il le dit a sa place : la fenetre Coco est
+   une fenetre Windows XP au sens propre, donc bleu Luna, creme et Tahoma en dur.
+   Elle ne suit pas le theme, c'est ce qui la rend reconnaissable dans les quatre
+   rendus. Le logo AWS suit le theme comme le reste du texte : le SVG local est
+   un masque rempli de --ink, blanc sur sombre et noir sur clair, sans plaque ni
+   fond opaque, y compris en Administrateur clair (carte #93).
 
    Aucune regle de cette feuille ne peint hors de #slot-reperes, #slot-certs et
    #slot-coco. Deux regles nomment un noeud du document, et les deux font le
@@ -540,7 +539,6 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
   fill: var(--panel);
   stroke: var(--rule);
   stroke-width: 1.4;
-  transition: stroke .18s ease;
 }
 
 .cc-hex-trait {
@@ -548,7 +546,6 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
   stroke: var(--accent);
   stroke-opacity: .38;
   stroke-width: 1;
-  transition: stroke-opacity .18s ease;
 }
 
 /* L'hexagone dont la carte HUD est celle qui s'affiche garde le trait d'accent :
@@ -581,6 +578,14 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
   stroke-opacity: .95;
 }
 
+/* Les deux traits ci-dessus changent sec, sans transition : sinon l'hexagone
+   quitte pendant 180 ms le cyan alors que la carte affiche deja l'autre
+   certification. L'anneau de focus, lui, vient de la regle globale
+   :focus-visible de pro.css et ne depend pas de aria-expanded : le clavier
+   garde sa marque me me quand la souris deplace le choix sur un autre hexagone.
+   Ce sont deux signaux distincts, l'outline pour le focus, le stroke pour la
+   carte : supprimer l'outline du focus non choisi ferait perdre WCAG 2.4.7. */
+
 /* Le seul mouvement de cette feuille hors fenetre Coco, et il est coupe quand
    la personne a demande moins de mouvement. Le survol ne change ni taille ni
    position de la boite au repos : il leve l'hexagone de 2 px, ce qui ne deplace
@@ -604,50 +609,20 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
 
 /* Le grand logo de l'emetteur, sans carre blanc.
 
-   Les deux PNG du depot (img/aws_logo.png 512 sur 307, img/azure_logo.png 384
-   sur 384) sont des traces sur fond transparent : le mot AWS est noir, la marque
-   Azure est bleue. La carte #58 les posait sur une pastille blanche carree,
-   dans tous les rendus, dont le cote valait 38 % de la largeur du bloc de texte
-   du nid : mesure a 48,5 px de cote a 1440 (2 352 px carres) et 45,7 px a 360
-   (2 092 px carres), le bloc de texte valant 76 % de la largeur de l'hexagone.
-   C'est ce carre que la carte #86 enleve,
-   parce qu'il ne servait qu'a un cas sur quatre et qu'il faisait une tache
-   blanche de plus de 2 000 px carres dans un nid sombre.
+   Les deux marques n'ont plus le meme chemin. Azure reste le PNG du depot,
+   pose tel quel : son degrade bleu se lit directement sur le fond du nid, dans
+   les quatre rendus, sans plaque. AWS vient maintenant de
+   visuels/aws-logo-transparent.svg : un trace sans fond, le mot aws et sa
+   fleche, peint par masque dans la couleur de texte du rendu. La couleur est
+   donc --ink, blanc sur sombre (Humain et Administrateur), noir sur clair,
+   et le contraste suit les quatre etats deja mesures de pro.css, sans une
+   couleur en dur ni un filtre.
 
-   Ce que la feuille fait maintenant, et pourquoi :
-
-   - aucune forme carree : la boite suit le trace de la marque. La hauteur est
-     posee, la largeur vient du rapport du fichier, donc le mot AWS occupe une
-     plaque large et basse et la marque Azure une marque carree au ras de son
-     trace. Plus de marge blanche au-dessus et au-dessous du mot : la plaque
-     carree de 48,5 px de cote ne laissait au mot que 38,8 px de large, son
-     rembourrage et sa bordure deduits ;
-   - aucune plaque dans les rendus clairs : le fond de l'hexagone y vaut
-     --panel, c'est a dire #ffffff, et la plaque blanche n'y etait qu'un carre
-     cerne de gris (#c3ccd4) sur du blanc. Mesure au pixel sur ces deux rendus :
-     le mot #252f3e vaut 13,51 sur le fond de l'hexagone (fond blanc, 63 % des
-     pixels du releve), et la marque Azure n'y perd rien non plus ;
-   - une plaque dans les rendus sombres, pour la seule marque AWS, dont le mot
-     est noir : sur le fond du nid, le mot vaut 1,30 (#111a21, Humain sombre) et
-     1,42 (#071019, Administrateur), donc il disparait. La plaque est blanche
-     dans les deux rendus sombres, parce que c'est le blanc qui rend le mot
-     lisible, pas un jeton de theme : mesure au pixel, le mot y vaut 13,51, la
-     meme valeur que la carte #72 avait relevee ;
-   - jamais de plaque pour la marque Azure, meme en sombre : son degrade bleu se
-     lit directement sur le fond du nid. L'arret dominant #0078d4 vaut 4,53 sur
-     blanc et 3,89 / 4,23 sur le fond du nid ; l'arret clair #3ccbf4, lui, passe
-     de 1,90 sur blanc a 9,25 / 10,06 sur le fond du nid. Le compte est donc
-     melange, et c'est assume : la marque Azure est un logotype, exempte de seuil
-     par WCAG 1.4.3 et 1.4.11, la carte #72 avait deja releve que 3,67 pour cent
-     de ses pixels portent cet arret dominant et que 49,5 pour cent de ses pixels
-     opaques sont sous 4,5 sur blanc, et l'emetteur est redit en toutes lettres
-     dans la fiche, en haut, avant le titre. Le seul mot de ces deux images est
-     le mot AWS, et c'est pour lui que la plaque existe.
-
-   Aucun filtre, aucun SVG invente, aucun appel reseau : les deux fichiers du
-   depot sont servis tels quels et c'est le fond qui change. Le SVG de marque
-   demande par la carte n'existe pas dans le depot ; il est signale en gap
-   plutot que redessine. */
+   Le masque remplace la plaque blanche que la carte #86 avait laissee au seul
+   mot noir du PNG : plus de carre opaque, plus de remplissage, plus de bord,
+   y compris en Administrateur clair. Le SVG est local, servi par le depot comme
+   les autres visuels, et n'ajoute aucun appel reseau. Aucune phrase du module
+   ne change : le nom de l'emetteur reste ecrit en toutes lettres dans la fiche. */
 .cc-hex-logo {
   display: block;
   height: 2.4rem;
@@ -659,12 +634,16 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
   object-fit: contain;
 }
 
-/* La plaque du seul mot noir sur fond sombre. Le rayon et l'air interieur sont
-   ce qui distingue une plaque d'un carre brut ; ils ne s'appliquent qu'ici. */
-html.js:not([data-theme="light"]) .cc-hex-logo--aws {
-  padding: .16rem .34rem .18rem;
-  border-radius: 4px;
-  background: #ffffff;
+/* Le mot et la fleche AWS sont un masque local rempli par --ink : aucune
+   plaque, aucun fond opaque, aucun theme a tester ici. Le rendu clair pose du
+   noir, le rendu sombre du blanc, et l'Administrateur suit le sien. */
+.cc-hex-logo--aws {
+  display: block;
+  width: 4rem;
+  height: 2.4rem;
+  background-color: var(--ink);
+  -webkit-mask: url('../visuels/aws-logo-transparent.svg') center / contain no-repeat;
+  mask: url('../visuels/aws-logo-transparent.svg') center / contain no-repeat;
 }
 
 .cc-hex-nom {

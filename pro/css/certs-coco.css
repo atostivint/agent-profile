@@ -206,11 +206,11 @@
   display: block;
 }
 
-/* #90 reprend cette infobox : elle s'ouvre aujourd'hui au-dessus de sa cellule
-   et reste ouverte au defilement, donc elle peut flotter seule au-dessus des
-   sections suivantes. Le placement est dans placer() du JS, la fermeture dans
-   ouvrirTip() / fermerTip() / planifierFermeture(). Rien a changer ici pour la
-   fermeture, et la regle mobile de la boite de detail est plus bas. */
+/* L'infobox flottante ne reste jamais ouverte pour elle-meme : elle s'ouvre sous
+   sa cellule depuis la carte #90 (le placement vit dans placer(), cote script),
+   et le defilement de la fenetre la referme par fermerTip(), seul point de
+   sortie. Rien ici ne la ferme : une feuille ne lit pas le defilement, et c'est
+   voulu. La regle du panneau mobile est plus bas, dans la requete a 899 px. */
 
 #slot-reperes .cc-rep-per {
   margin: 0;
@@ -289,19 +289,30 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
     max-width: none;
   }
 
+  /* Le cadre de detail du panneau mobile. La carte #90 y a corrige l'asymetrie
+     que la revue de la carte #73 avait vue a 360 px : une boite a filet
+     d'accent collee au bord gauche, avec du fond a droite. La cause est la
+     largeur maximale de l'infobox flottante, heritee de la regle generale,
+     min(19rem, 100vw - 1.5rem), soit 304 px a 360 px pour un rail de 331 px :
+     une boite de bloc plus etroite que son contenant s'aligne a gauche et
+     laisse tout l'ecart d'un seul cote, mesure 0 px a gauche et 27 px a droite.
+
+     Ici la boite n'est plus flottante, elle est dans le flux et occupe sa piste
+     de grille entiere : c'est la largeur maximale qui tombe, et elle seule. Le
+     rembourrage horizontal reste egal de deux cotes, et le filet d'un pixel se
+     paie des deux cotes aussi, parce que css/base.css pose deja
+     * { box-sizing: border-box } sur toute la page : la geometrie mesuree est
+     identique avec et sans une declaration locale, donc il n'y en a pas. La
+     preuve est une mesure, pas une intention : ecarts gauche et droit egaux a
+     360 px. */
   #slot-reperes .cc-rep-ctx.is-selection {
     position: static;
     display: block;
     grid-row: 4;
     grid-column: 1 / -1;
+    max-width: none;
     padding: 0 1rem 1.1rem;
   }
-
-  /* #90 reprend le cadre de detail de ce panneau : la revue de cette carte y a
-     mesure une boite a filet d'accent collee au bord gauche, avec une dizaine de
-     pixels de fond a droite, a 360 px. La cause n'est pas mesuree ici, et la
-     correction se joue dans cette regle ou dans celle de .cc-rep-ctx, pas dans
-     la grille .cc-rep. */
 }
 
 /* ------------------------------------------ les quatre micro-SVG animes */
@@ -552,7 +563,16 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
    qu'un autre avait le focus clavier allumait deux hexagones, mesure a 0,95 de
    opacite de trait sur les deux. Le focus garde son anneau, qui vient de la
    regle globale :focus-visible de pro.css, et cet anneau-la ne peint pas le
-   trait de l'hexagone. */
+   trait de l'hexagone.
+
+   Dette assumee, ecrite ici pour que personne ne la "repare" : le survol eteint
+   le trait d'accent de l'hexagone qui a le focus clavier, parce que la souris
+   posee sur un autre hexagone deplace l'attribut, et que l'attribut est le seul
+   a peindre ce trait. L'anneau de focus, lui, subsiste : le clavier garde donc
+   sa marque, et c'est la consequence inevitable de l'invariant, pas un defaut a
+   corriger. Reposer deux selecteurs, l'un sur le survol et l'autre sur le
+   focus, rallumerait deux hexagones a la fois : exactement ce que la carte #86
+   a eteint. */
 .cc-hex[aria-expanded="true"] .cc-hex-fond {
   stroke: var(--accent);
 }

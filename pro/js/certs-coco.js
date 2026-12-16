@@ -367,13 +367,42 @@
     return !!(sousRail && sousRail.matches);
   }
 
-  /* Le placement de l'infobox : au-dessus de la cellule, et sous elle seulement
-     quand elle ne tient pas en haut.
+  /* Le placement de l'infobox : sous la cellule, a huit pixels de son bas, et
+     recalee dans la fenetre quand elle deborderait a droite ou en bas.
 
-     #90 reprend cette fonction : la boite doit s'ouvrir sous la cellule avec un
-     decalage de 8 px, et se fermer au defilement de la fenetre. La fermeture au
-     scroll n'existe pas encore : rien n'ecoute le defilement hors de la modale
-     Coco, et fermerTip() est le seul point de sortie a appeler. */
+     La carte #90 a renverse le sens d'ouverture, et c'est une mesure qui l'a
+     demande : ouverte au-dessus, la boite recouvrait le micro-SVG de la cellule
+     et le titre de la section a 1440 px. Elle ne s'ouvre donc plus jamais
+     au-dessus, meme quand la place manque en dessous : la branche de repli qui
+     la renvoyait en haut a ete retiree apres la revue, parce qu'elle
+     reintroduisait le defaut pour un geste banal, defiler la section vers le bas
+     puis survoler une puce. Mesure sur une puce a 815-859 dans une fenetre de
+     900 : avant, la boite sortait en 709-807, donc au-dessus, et recouvrait le
+     titre (719-747) et le micro-SVG (769-815) ; apres, elle est ramenee dans la
+     fenetre et sort en 790-888, le titre reste degage.
+
+     Ce que ce choix coute, dit franchement, et mesure. Dans le cas ordinaire, ou
+     la puce est au milieu de la fenetre, la boite ouverte dessous couvre le
+     libelle de la colonne survolee : mesure a 1440 px, une boite de 498 a 596
+     sur un libelle de 490 a 581. C'est le transfert d'occlusion constate en
+     revue, et il est assume : le libelle du chiffre survole n'est plus lisible
+     en entier tant que la boite est ouverte, mais il reste le nom accessible du
+     bouton, donc il est annonce, et la boite dit la periode et la note de ce
+     meme chiffre. Dans le cas extreme, ou la puce est a quarante pixels du bas
+     de la fenetre, aucune position ne peut satisfaire les deux contraintes a la
+     fois : tenir sous la puce demande de commencer a 815, tenir dans la fenetre
+     demande de finir a 888 au plus, et la boite mesure 98 px ; la derniere
+     branche garde donc le bas de la fenetre et le bas du micro-SVG est couvert
+     sur ces vingt-cinq pixels. Le titre, lui, ne l'est jamais, et c'est le
+     critere de la carte : un en-tete de section masque coute plus qu'un dessin
+     dont le chiffre et le libelle restent lisibles. Ce cas ne survit pas au
+     geste : le defilement ferme la boite (voir l'ecouteur pose avec les deux
+     autres gestes, plus bas).
+
+     L'appelant a pose une position provisoire sous l'ancre avant l'affichage :
+     ce n'est qu'une frame, la pose exacte suit. */
+  var ECART_TIP = 8;
+
   function placer(ctx, ancre) {
     var r = ancre.getBoundingClientRect();
     var vw = racine.clientWidth || window.innerWidth;
@@ -382,10 +411,7 @@
     var largeur = ctx.offsetWidth;
     var hauteur = ctx.offsetHeight;
     var gauche = Math.max(marge, Math.min(r.left, vw - largeur - marge));
-    var haut = r.top - hauteur - 10;
-    if (haut < marge) {
-      haut = r.bottom + 10;
-    }
+    var haut = r.bottom + ECART_TIP;
     if (haut + hauteur > vh - marge) {
       haut = Math.max(marge, vh - hauteur - marge);
     }
@@ -406,12 +432,14 @@
       }
     });
     var ctx = vue.ctx[i];
-    /* Une position provisoire sur l'ancre, posee avant l'affichage : la boite
+    /* Une position provisoire sous l'ancre, posee avant l'affichage : la boite
        n'a pas encore de largeur, et une boite qui parait au coin haut gauche
-       pendant une frame se voit. La pose exacte suit, puis une seconde apres la
-       frame suivante, pour une mise en page qui se stabilise. */
+       pendant une frame se voit. Provisoire veut dire du meme cote que la pose
+       finale, sinon la boite saute d'un bord a l'autre d'une frame a l'autre. La
+       pose exacte suit, puis une seconde apres la frame suivante, pour une mise
+       en page qui se stabilise. */
     ctx.style.left = Math.round(r.left) + 'px';
-    ctx.style.top = Math.round(r.top) + 'px';
+    ctx.style.top = Math.round(r.bottom + ECART_TIP) + 'px';
     ctx.classList.add('is-ouvert');
     placer(ctx, ancre);
     if (window.requestAnimationFrame) {
@@ -728,6 +756,16 @@
     vue.rail = rail;
 
     choisirRepere(0);
+
+    /* Le defilement ferme l'infobox, au survol comme au focus, et sans delai :
+       la boite est en position fixed, donc elle resterait peinte a l'ecran par
+       dessus les sections suivantes pendant que la page defile dessous. La revue
+       de la carte #73 l'a mesuree flottant seule au-dessus de 06 Parcours.
+
+       L'ecouteur est passif, pose une fois avec les deux autres gestes, et
+       fermerTip() reste le seul point de sortie : un etat ouvert se ferme par la
+       meme porte, quelle qu'en soit la cause. */
+    window.addEventListener('scroll', fermerTip, { passive: true });
 
     /* Echap referme l'infobox epinglee, et un clic hors de la vue aussi. Les
        deux ecouteurs sont poses une fois, sur document, et ne font rien quand
@@ -1109,7 +1147,12 @@
      Le survol et le focus passent par selectionner(), donc ils ne peuvent pas
      allumer un second hexagone : deux selecteurs qui peignent le meme trait, l'un
      sur le survol et l'autre sur le focus, en allumaient deux des que la souris
-     et le clavier n'etaient pas sur le meme noeud. */
+     et le clavier n'etaient pas sur le meme noeud.
+
+     La contrepartie est ecrite au commentaire de l'invariant dans
+     pro/css/certs-coco.css, avec la raison de ne pas la "reparer" : le survol
+     d'un autre hexagone eteint le trait de celui qui a le focus, et l'anneau de
+     :focus-visible reste seul a marquer le clavier. */
   var hexes = [];
   var pages = [];
   var hote = null;

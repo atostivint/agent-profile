@@ -24,12 +24,13 @@
    contraste se mesure alors sur la seule composition des fonds, et il tient AA
    dans les quatre rendus.
 
-   Deux endroits font exception, et chacun le dit a sa place : la pastille des
-   logos est blanche dans tous les rendus, parce que les PNG du depot sont des
-   traces transparents dont le mot AWS est noir (carte #58, mesuree) ; et la
-   fenetre Coco est une fenetre Windows XP au sens propre, donc bleu Luna, creme
-   et Tahoma en dur. Ces deux-la ne suivent pas le theme, c'est ce qui les rend
-   lisibles partout.
+   Deux endroits font exception, et chacun le dit a sa place : la plaque du logo
+   AWS est blanche dans les deux rendus sombres, parce que les PNG du depot sont
+   des traces transparents dont le mot AWS est noir (carte #58, remesuree par la
+   carte #86, qui a retire le carre blanc des autres cas) ; et la fenetre Coco
+   est une fenetre Windows XP au sens propre, donc bleu Luna, creme et Tahoma en
+   dur. Ces deux-la ne suivent pas le theme, c'est ce qui les rend lisibles
+   partout.
 
    Aucune regle de cette feuille ne peint hors de #slot-reperes, #slot-certs et
    #slot-coco. Deux regles nomment un noeud du document, et les deux font le
@@ -205,6 +206,12 @@
   display: block;
 }
 
+/* #90 reprend cette infobox : elle s'ouvre aujourd'hui au-dessus de sa cellule
+   et reste ouverte au defilement, donc elle peut flotter seule au-dessus des
+   sections suivantes. Le placement est dans placer() du JS, la fermeture dans
+   ouvrirTip() / fermerTip() / planifierFermeture(). Rien a changer ici pour la
+   fermeture, et la regle mobile de la boite de detail est plus bas. */
+
 #slot-reperes .cc-rep-per {
   margin: 0;
   font-family: var(--mono);
@@ -289,6 +296,12 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
     grid-column: 1 / -1;
     padding: 0 1rem 1.1rem;
   }
+
+  /* #90 reprend le cadre de detail de ce panneau : la revue de cette carte y a
+     mesure une boite a filet d'accent collee au bord gauche, avec une dizaine de
+     pixels de fond a droite, a 360 px. La cause n'est pas mesuree ici, et la
+     correction se joue dans cette regle ou dans celle de .cc-rep-ctx, pas dans
+     la grille .cc-rep. */
 }
 
 /* ------------------------------------------ les quatre micro-SVG animes */
@@ -528,15 +541,22 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
 }
 
 /* L'hexagone dont la carte HUD est celle qui s'affiche garde le trait d'accent :
-   la carte dit de qui elle parle, et le nid le dit aussi, sans couleur neuve. */
-.cc-hex:hover .cc-hex-fond,
-.cc-hex:focus-visible .cc-hex-fond,
+   la carte dit de qui elle parle, et le nid le dit aussi, sans couleur neuve.
+
+   UN SEUL hexagone porte cette surbrillance, et c'est l'attribut qui la porte,
+   pas le survol : le script ecrit aria-expanded sur le seul hexagone choisi,
+   donc le survol, le focus et le clic ne peuvent pas en allumer deux a la fois.
+   C'est la correction de la carte #86. Avant, trois selecteurs peignaient le
+   meme trait (:hover, :focus-visible, [aria-expanded="true"]) et deux d'entre
+   eux nommaient des noeuds differents : la souris posee sur un hexagone pendant
+   qu'un autre avait le focus clavier allumait deux hexagones, mesure a 0,95 de
+   opacite de trait sur les deux. Le focus garde son anneau, qui vient de la
+   regle globale :focus-visible de pro.css, et cet anneau-la ne peint pas le
+   trait de l'hexagone. */
 .cc-hex[aria-expanded="true"] .cc-hex-fond {
   stroke: var(--accent);
 }
 
-.cc-hex:hover .cc-hex-trait,
-.cc-hex:focus-visible .cc-hex-trait,
 .cc-hex[aria-expanded="true"] .cc-hex-trait {
   stroke-opacity: .95;
 }
@@ -562,48 +582,65 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
   text-align: center;
 }
 
-/* Le grand logo, et la pastille blanche qui le porte.
+/* Le grand logo de l'emetteur, sans carre blanc.
 
-   La pastille est BLANCHE dans tous les rendus, et ce n'est pas un oubli de
-   jeton. Les deux PNG du depot (img/aws_logo.png, img/azure_logo.png) sont des
-   traces sur fond transparent : le mot AWS est noir, la marque Azure est bleue.
-   Sur le fond sombre de la page, qui est le defaut depuis la carte #43, le mot
-   noir disparaissait dans la pastille et il ne restait que le sourire orange.
+   Les deux PNG du depot (img/aws_logo.png 512 sur 307, img/azure_logo.png 384
+   sur 384) sont des traces sur fond transparent : le mot AWS est noir, la marque
+   Azure est bleue. La carte #58 les posait sur une pastille blanche carree de
+   46 px de cote, dans tous les rendus ; c'est ce carre que la carte #86 enleve,
+   parce qu'il ne servait qu'a un cas sur quatre et qu'il faisait une tache
+   blanche de 2 116 px carres dans un nid sombre.
 
-   Mesure sur le pixel peint, carte #58 : le mot valait 11,83 a la mesure de la
-   revue et 12,22 au pixel le plus sombre de son releve, l'ecart n'etant que la
-   fenetre de recadrage. Avant, le meme mot sur la pastille sombre valait 1,26,
-   donc invisible. La marque Azure, bleue, valait 9,13 sur le meme blanc.
+   Ce que la feuille fait maintenant, et pourquoi :
 
-   La carte #72 a refait la mesure sur le logo agrandi, dans les quatre rendus de
-   la feuille, et la pastille n'a pas bouge d'un canal : fond #ffffff partout,
-   mot AWS #252f3e a 13,51 dans les quatre.
+   - aucune forme carree : la boite suit le trace de la marque. La hauteur est
+     posee, la largeur vient du rapport du fichier, donc le mot AWS occupe une
+     plaque large et basse et la marque Azure une marque carree au ras de son
+     trace. Plus de marge blanche au-dessus et au-dessous du mot : la plaque
+     carree de 46 px de cote portait un mot de 30 px de large ;
+   - aucune plaque dans les rendus clairs : le fond de l'hexagone y vaut
+     --panel, c'est a dire #ffffff, et la plaque blanche n'y etait qu'un carre
+     cerne de gris (#c3ccd4) sur du blanc. Mesure au pixel sur ces deux rendus :
+     le mot #252f3e vaut 13,51 sur le fond de l'hexagone (fond blanc, 63 % des
+     pixels du releve), et la marque Azure n'y perd rien non plus ;
+   - une plaque dans les rendus sombres, pour la seule marque AWS, dont le mot
+     est noir : sur le fond du nid, le mot vaut 1,30 (#111a21, Humain sombre) et
+     1,42 (#071019, Administrateur), donc il disparait. La plaque est blanche
+     dans les deux rendus sombres, parce que c'est le blanc qui rend le mot
+     lisible, pas un jeton de theme : mesure au pixel, le mot y vaut 13,51, la
+     meme valeur que la carte #72 avait relevee ;
+   - jamais de plaque pour la marque Azure, meme en sombre : son degrade bleu se
+     lit directement sur le fond du nid. L'arret dominant #0078d4 vaut 4,53 sur
+     blanc et 3,89 / 4,23 sur le fond du nid ; l'arret clair #3ccbf4, lui, passe
+     de 1,90 sur blanc a 9,25 / 10,06 sur le fond du nid. Le compte est donc
+     melange, et c'est assume : la marque Azure est un logotype, exempte de seuil
+     par WCAG 1.4.3 et 1.4.11, la carte #72 avait deja releve que 3,67 pour cent
+     de ses pixels portent cet arret dominant et que 49,5 pour cent de ses pixels
+     opaques sont sous 4,5 sur blanc, et l'emetteur est redit en toutes lettres
+     dans la fiche, en haut, avant le titre. Le seul mot de ces deux images est
+     le mot AWS, et c'est pour lui que la plaque existe.
 
-   Azure demande une phrase de plus, parce que 4,53 ne vaut que pour l'arret
-   dominant du PNG, #0078d4, et qu'il ne faut pas en tirer un aplat conforme. La
-   marque Azure est un degrade : 3,67 pour cent de ses pixels seulement portent
-   cet arret, 49,5 pour cent de ses pixels opaques sont sous 4,5, l'arret clair
-   #3ccbf4 vaut 1,90, et la mediane peinte de la marque tombe entre 3,05 et 3,11
-   (mesure de la revue de la carte #72, dont je reprends les chiffres). C'est un
-   logotype et pas du texte : il releve des logotypes, exemptes par WCAG 1.4.3 et
-   1.4.11, et l'emetteur est redit en toutes lettres dans la fiche, en haut, avant
-   le titre. Le mot AWS, lui, est un mot, c'est pour lui que la pastille blanche
-   existe, et il y vaut 13,51.
-
-   La valeur du mot monte de 11,83 a 13,51 parce que la mesure lit la couleur
-   dominante de la marque la ou #58 lisait son pixel le plus sombre, sur un
-   cadrage plus serre ; l'ecart est la methode, pas la peinture. Un filtre
-   dependrait du rendu et ne vaudrait que pour une image ; la couleur en dur,
-   elle, les aligne tous les quatre. */
+   Aucun filtre, aucun SVG invente, aucun appel reseau : les deux fichiers du
+   depot sont servis tels quels et c'est le fond qui change. Le SVG de marque
+   demande par la carte n'existe pas dans le depot ; il est signale en gap
+   plutot que redessine. */
 .cc-hex-logo {
   display: block;
-  width: 38%;
-  aspect-ratio: 1;
-  padding: .24rem;
-  border: 1px solid #c3ccd4;
-  border-radius: 5px;
-  background: #ffffff;
+  height: 2.4rem;
+  width: auto;
+  max-width: 88%;
+  border: 0;
+  border-radius: 0;
+  background: none;
   object-fit: contain;
+}
+
+/* La plaque du seul mot noir sur fond sombre. Le rayon et l'air interieur sont
+   ce qui distingue une plaque d'un carre brut ; ils ne s'appliquent qu'ici. */
+html.js:not([data-theme="light"]) .cc-hex-logo--aws {
+  padding: .16rem .34rem .18rem;
+  border-radius: 4px;
+  background: #ffffff;
 }
 
 .cc-hex-nom {
@@ -748,10 +785,15 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
    Une puce peut n'avoir aucune definition : le modele porte definition: null
    pour 86 des 116 entrees du registre, dont 9 des 18 puces que ce module peint.
    Le brief de la carte citait un autre compte, 65 des 94 puces affichees ; ce
-   n'est pas le compte de cette carte et il n'est pas repris ici. La ligne de
-   remplacement est en --ink-3, mesuree AA sur le fond de la carte dans les
-   quatre rendus, et elle ne remplace pas la puce : le libelle reste, seule la
-   phrase manque. */
+   n'est pas le compte de cette carte et il n'est pas repris ici.
+
+   La carte #86 a retire la phrase d'attente qui occupait cette ligne ("definition
+   a venir" en francais, "definition pending" en anglais, mesuree sur six puces de
+   trois certifications) : une page publique n'annonce pas ce qu'elle n'a pas.
+   La puce sans definition garde son nom et rien d'autre, et la ligne de puce
+   reste sa marque visuelle, donc la liste ne se vide pas d'un coup. Le libelle
+   vient du registre, aucune phrase n'est inventee, et aucune competence n'est
+   retiree du vivier pour combler le trou. */
 .cc-puces-titre {
   margin: .9rem 0 .45rem;
   font-family: var(--mono);
@@ -785,21 +827,21 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
   color: var(--accent);
 }
 
+/* La puce sans definition : le nom, et la ligne de puce resserree autour de lui
+   pour que deux noms muets ne flottent pas a la distance d'un paragraphe
+   absent. Le filet passe en --rule-soft, la teinte des separateurs discrets de
+   la page : ce n'est plus une puce qui annonce une suite, c'est un item de
+   liste. Aucune hauteur minimale, aucun faux texte, aucun espace reserve. */
+.cc-puce-nue {
+  border-inline-start-color: var(--rule-soft);
+}
+
 .cc-puce-def {
   display: block;
   margin: .1rem 0 0;
   font-size: .78rem;
   line-height: 1.4;
   color: var(--ink-2);
-}
-
-.cc-puce-vide {
-  display: block;
-  margin: .1rem 0 0;
-  font-family: var(--mono);
-  font-size: .7rem;
-  line-height: 1.4;
-  color: var(--ink-3);
 }
 
 /* Le lien de verification est le seul geste de la carte. Son anneau de focus

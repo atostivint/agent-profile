@@ -69,10 +69,16 @@
 
   /* Les deux emetteurs du modele, avec le logo du depot qui les nomme. Un
      emetteur sans logo connu n'en recoit pas : mieux vaut pas d'image qu'une
-     image fausse. */
+     image fausse.
+
+     La marque sert de modificateur de classe : le mot AWS est noir dans son
+     PNG, donc illisible sur le fond sombre du nid, et c'est la seule des deux
+     qui recoit une plaque claire dans les rendus sombres. La marque Azure, elle,
+     est bleue et se lit directement sur le fond du nid : aucune plaque, aucun
+     carre blanc. La feuille decide, pas ce fichier. */
   var LOGOS = [
-    { motif: /^aws$/i, fichier: '../img/aws_logo.png' },
-    { motif: /^(microsoft|azure)/i, fichier: '../img/azure_logo.png' }
+    { motif: /^aws$/i, fichier: '../img/aws_logo.png', marque: 'aws' },
+    { motif: /^(microsoft|azure)/i, fichier: '../img/azure_logo.png', marque: 'azure' }
   ];
 
   /* --------------------------------------------------------- outils communs */
@@ -361,6 +367,13 @@
     return !!(sousRail && sousRail.matches);
   }
 
+  /* Le placement de l'infobox : au-dessus de la cellule, et sous elle seulement
+     quand elle ne tient pas en haut.
+
+     #90 reprend cette fonction : la boite doit s'ouvrir sous la cellule avec un
+     decalage de 8 px, et se fermer au defilement de la fenetre. La fermeture au
+     scroll n'existe pas encore : rien n'ecoute le defilement hors de la modale
+     Coco, et fermerTip() est le seul point de sortie a appeler. */
   function placer(ctx, ancre) {
     var r = ancre.getBoundingClientRect();
     var vw = racine.clientWidth || window.innerWidth;
@@ -943,10 +956,10 @@
   function logoEmetteur(nom) {
     for (var i = 0; i < LOGOS.length; i += 1) {
       if (LOGOS[i].motif.test(nom)) {
-        return LOGOS[i].fichier;
+        return LOGOS[i];
       }
     }
-    return '';
+    return null;
   }
 
   /* Le seul SVG du module, ecrit une fois : la geometrie du badge AWS, pointe en
@@ -977,12 +990,13 @@
 
     var txt = noeud('span', 'cc-hex-txt');
 
-    /* Le meme emetteur, le meme PNG, la meme pastille blanche que la carte #58 :
-       le logo n'a pas bouge de nature, il a grandi. */
-    var fichier = logoEmetteur(net(cert.emetteur.fr));
-    if (fichier) {
-      var logo = noeud('img', 'cc-hex-logo');
-      logo.setAttribute('src', fichier);
+    /* Le meme emetteur, le meme PNG que la carte #58, mais pose sur sa marque et
+       non sur une plaque carree : la feuille choisit la plaque (rendus sombres,
+       marque AWS seule) et cette fonction ne fait que nommer la marque. */
+    var embleme = logoEmetteur(net(cert.emetteur.fr));
+    if (embleme) {
+      var logo = noeud('img', 'cc-hex-logo cc-hex-logo--' + embleme.marque);
+      logo.setAttribute('src', embleme.fichier);
       logo.setAttribute('alt', '');
       logo.setAttribute('aria-hidden', 'true');
       logo.setAttribute('loading', 'lazy');
@@ -1048,22 +1062,18 @@
         libelle.appendChild(paire(puce.nom.fr, puce.nom.en));
         item.appendChild(libelle);
 
-        /* L'etat sobre. La puce garde son libelle, et la ligne visible annonce
-           une definition "a venir" en francais et "pending" en anglais : c'est
-           bien ce que les deux chaines ecrites juste en dessous disent, et c'est
-           le seul endroit du module ou une chose a venir est nommee. Le libelle
-           vient du registre, la phrase qui manque n'est pas inventee, et aucune
-           competence n'est retiree du vivier pour combler le trou. La
-           formulation de ces deux chaines est discutee dans le rapport de la
-           carte, en gaps, et pas ici. */
+        /* L'etat sobre. La puce sans definition garde son nom et rien d'autre :
+           aucune phrase de remplacement, aucun texte d'attente. Le nom est ecrit
+           une fois, la ligne de puce reste la marque visuelle de l'item, et la
+           classe nue dit a la feuille de resserrer la ligne. Le registre porte
+           definition: null pour une partie de ses entrees, et une competence
+           muette vaut mieux qu'une page qui annonce une chose a venir. */
         if (puce.definition) {
           var definition = noeud('span', 'cc-puce-def');
           definition.appendChild(paire(puce.definition.fr, puce.definition.en));
           item.appendChild(definition);
         } else {
-          var vide = noeud('span', 'cc-puce-vide');
-          vide.appendChild(paire('d\u00e9finition \u00e0 venir', 'definition pending'));
-          item.appendChild(vide);
+          item.className = 'cc-puce cc-puce-nue';
         }
 
         listePuces.appendChild(item);
@@ -1092,7 +1102,14 @@
   /* L'hexagone choisi. Le drapeau ouvrir n'est vrai qu'au geste : au chargement
      la carte est remplie mais reste repliee sur mobile, ou elle prendrait tout
      l'ecran pour une certification que personne n'a demandee. Sur desktop, la
-     feuille l'affiche de toute facon. */
+     feuille l'affiche de toute facon.
+
+     Invariant de la carte #86, a garder : aria-expanded est ecrit sur un seul
+     hexagone, et c'est la seule chose qui allume le trait d'accent de la feuille.
+     Le survol et le focus passent par selectionner(), donc ils ne peuvent pas
+     allumer un second hexagone : deux selecteurs qui peignent le meme trait, l'un
+     sur le survol et l'autre sur le focus, en allumaient deux des que la souris
+     et le clavier n'etaient pas sur le meme noeud. */
   var hexes = [];
   var pages = [];
   var hote = null;

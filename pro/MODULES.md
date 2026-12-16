@@ -25,7 +25,7 @@ avec `bubbles: false` : un auditeur posé sur `window` ne reçoit rien. La carte
 dans `pro.js`, parce que la page ne le faisait pas : c'est une réparation de contrat, faite une fois, et
 pas un droit d'entrée dans `pro.js`.
 
-Écrire hors de son slot est permis dans trois cas, et trois seulement. Un module pose une **classe d'état
+Écrire hors de son slot est permis dans quatre cas. Un module pose une **classe d'état
 sur sa propre section** pour masquer l'ancienne présentation, sans `:has()` : un moteur qui rejette ce
 sélecteur afficherait les deux présentations au lieu de retomber sur l'ancienne, et #28 l'a mesuré sur six
 règles, 2 684 px devenus 4 839 en Humain et 9 531 en Administrateur. Il peut poser une **classe d'état ou

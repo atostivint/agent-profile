@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
   <!-- Figure D5 de l'explorateur, carte at-agent-profile#80. Contenu recopie de
-       at-agent-profile#76, noeud par noeud, sur le README de hermes-model-presets.
+       at-agent-profile#76, noeud par noeud ; README non revérifié à la source,
+       #76 seul (le depot hermes-model-presets n est pas sur cette machine).
        Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
        pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
        Geometrie seule dans le style inline du jeton, jamais une teinte.
@@ -23,7 +24,7 @@
     <tspan class="l-en" lang="en">One session enters the three-stage priority ladder: conversation preset, then project preset, then defaultPreset. The first stage that answers wins, and it is painted solid where the other two stay outlined. The model it holds goes through the check on the union of active allow lists, with * and ? accepted, so a model allowed by a single active preset passes. Outside the union, the refusal is justified by denyReason and the exit is the /preset NOM command. Otherwise the native approval request goes out as request, preset_request on the agent side, and answers approve or refuse: approve opens a temporary grant of 15m or 2h, marked T in /preset; refuse brings back the reasoned refusal.</tspan>
   </desc>
 
-  <rect class="ea-fond" x="0" y="0" width="300" height="300"/>
+  <rect class="ea-fond" x="0" y="0" width="100%" height="100%"/>
 
   <!-- Etage 1 : la session qui demande un modele. -->
   <rect class="ea-noeud" x="56" y="4" width="188" height="22" rx="5"/>
@@ -58,7 +59,7 @@
   </text>
 
   <!-- Etage 3 : l'union des allow des presets actifs. -->
-  <rect class="ea-noeud" x="14" y="150" width="272" height="50" rx="5"/>
+  <rect class="ea-noeud" x="14" y="150" width="272" height="42" rx="5"/>
   <text class="ea-lib">
     <tspan class="l-fr" lang="fr" x="150" y="164" text-anchor="middle">union des allow actifs</tspan>
     <tspan class="l-en" lang="en" x="150" y="164" text-anchor="middle">union of active allow lists</tspan>
@@ -66,46 +67,46 @@
   <text class="ea-sous">
     <tspan class="l-fr" lang="fr" x="150" y="176" text-anchor="middle">avec * et ? acceptes, donc un modele</tspan>
     <tspan class="l-en" lang="en" x="150" y="176" text-anchor="middle">with * and ? accepted, so a model</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="188" text-anchor="middle">autorise par un seul preset actif passe</tspan>
-    <tspan class="l-en" lang="en" x="150" y="188" text-anchor="middle">allowed by one active preset passes</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="187" text-anchor="middle">autorise par un seul preset actif passe</tspan>
+    <tspan class="l-en" lang="en" x="150" y="187" text-anchor="middle">allowed by one active preset passes</tspan>
   </text>
 
   <!-- Etage 4, a gauche : hors de l'union, le refus motive et sa sortie. -->
-  <rect class="ea-noeud" x="14" y="218" width="126" height="40" rx="5"/>
+  <rect class="ea-noeud" x="2" y="214" width="112" height="44" rx="5"/>
   <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="77" y="232" text-anchor="middle">refus motive</tspan>
-    <tspan class="l-en" lang="en" x="77" y="232" text-anchor="middle">reasoned refusal</tspan>
+    <tspan class="l-fr" lang="fr" x="58" y="229" text-anchor="middle">refus motive</tspan>
+    <tspan class="l-en" lang="en" x="58" y="229" text-anchor="middle">reasoned refusal</tspan>
   </text>
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="77" y="244" text-anchor="middle">denyReason</tspan>
-    <tspan class="l-en" lang="en" x="77" y="244" text-anchor="middle">denyReason</tspan>
-    <tspan class="l-fr" lang="fr" x="77" y="254" text-anchor="middle">/preset NOM</tspan>
-    <tspan class="l-en" lang="en" x="77" y="254" text-anchor="middle">/preset NAME</tspan>
+    <tspan class="l-fr" lang="fr" x="58" y="241" text-anchor="middle">denyReason</tspan>
+    <tspan class="l-en" lang="en" x="58" y="241" text-anchor="middle">denyReason</tspan>
+    <tspan class="l-fr" lang="fr" x="58" y="251" text-anchor="middle">/preset NOM</tspan>
+    <tspan class="l-en" lang="en" x="58" y="251" text-anchor="middle">/preset NAME</tspan>
   </text>
 
   <!-- Etage 4, a droite : la demande d'approbation native. C'est elle qui n'existe
        pas chez OpenCode, et c'est la premiere moitie de la difference avec D6. -->
-  <rect class="ea-noeud" x="160" y="218" width="126" height="40" rx="5"/>
+  <rect class="ea-noeud" x="122" y="214" width="176" height="44" rx="5"/>
   <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="223" y="232" text-anchor="middle">request</tspan>
-    <tspan class="l-en" lang="en" x="223" y="232" text-anchor="middle">request</tspan>
+    <tspan class="l-fr" lang="fr" x="210" y="229" text-anchor="middle">request</tspan>
+    <tspan class="l-en" lang="en" x="210" y="229" text-anchor="middle">request</tspan>
   </text>
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="223" y="244" text-anchor="middle">preset_request</tspan>
-    <tspan class="l-en" lang="en" x="223" y="244" text-anchor="middle">preset_request</tspan>
-    <tspan class="l-fr" lang="fr" x="223" y="254" text-anchor="middle">cote agent</tspan>
-    <tspan class="l-en" lang="en" x="223" y="254" text-anchor="middle">agent side</tspan>
+    <tspan class="l-fr" lang="fr" x="210" y="241" text-anchor="middle">preset_request, cote agent</tspan>
+    <tspan class="l-en" lang="en" x="210" y="241" text-anchor="middle">preset_request, agent side</tspan>
+    <tspan class="l-fr" lang="fr" x="210" y="251" text-anchor="middle">approve ou refuse</tspan>
+    <tspan class="l-en" lang="en" x="210" y="251" text-anchor="middle">approve or refuse</tspan>
   </text>
 
   <!-- Etage 5 : le grant temporaire, seconde moitie de la difference avec D6. -->
-  <rect class="ea-noeud" x="50" y="266" width="200" height="30" rx="5"/>
+  <rect class="ea-noeud" x="50" y="266" width="200" height="28" rx="5"/>
   <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="281" text-anchor="middle">grant temporaire</tspan>
-    <tspan class="l-en" lang="en" x="150" y="281" text-anchor="middle">temporary grant</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="278" text-anchor="middle">grant temporaire</tspan>
+    <tspan class="l-en" lang="en" x="150" y="278" text-anchor="middle">temporary grant</tspan>
   </text>
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="292" text-anchor="middle">15m ou 2h, marque T dans /preset</tspan>
-    <tspan class="l-en" lang="en" x="150" y="292" text-anchor="middle">15m or 2h, marked T in /preset</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="289" text-anchor="middle">15m ou 2h, marque T dans /preset</tspan>
+    <tspan class="l-en" lang="en" x="150" y="289" text-anchor="middle">15m or 2h, marked T in /preset</tspan>
   </text>
 
   <!-- Le rail de l'echelle : la session y entre, les trois etages y sont branches
@@ -121,17 +122,24 @@
   <path class="ea-trait" d="M16 115V132H150V144"/>
   <path class="ea-trait" d="M147 145L150 150L153 145"/>
 
-  <!-- L'embranchement sous l'union : le refus a gauche, l'attente d'approbation a
-       droite, et la commande /preset NOM qui ramene au refus. -->
-  <path class="ea-trait" d="M150 200V210"/>
-  <path class="ea-trait" d="M150 210H77V212"/>
-  <path class="ea-trait" d="M74 213L77 218L80 213"/>
-  <path class="ea-trait" d="M150 210H223V212"/>
-  <path class="ea-trait" d="M220 213L223 218L226 213"/>
-  <path class="ea-trait" d="M223 258V262"/>
-  <path class="ea-trait" d="M220 262L223 268L226 262"/>
-  <path class="ea-trait is-retour" d="M160 238H144"/>
-  <path class="ea-trait" d="M148 235L142 238L148 241"/>
+  <!-- L'embranchement a trois issues de #76, entre l'union et l'etage 4 :
+       autorise au centre, refuse a gauche, en attente d'approbation a droite.
+       L'issue autorisee n'a pas de boite : elle sort de la figure, la session
+       continue, et elle est nommee par un libelle seul, entre les deux bras. -->
+  <path class="ea-trait" d="M150 192V195"/>
+  <path class="ea-trait" d="M147 195L150 200L153 195"/>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="209" text-anchor="middle">autorise, la session continue</tspan>
+    <tspan class="l-en" lang="en" x="150" y="209" text-anchor="middle">allowed, the session goes on</tspan>
+  </text>
+  <path class="ea-trait" d="M40 192V208"/>
+  <path class="ea-trait" d="M37 209L40 214L43 209"/>
+  <path class="ea-trait" d="M260 192V208"/>
+  <path class="ea-trait" d="M257 209L260 214L263 209"/>
+  <path class="ea-trait" d="M210 258V260"/>
+  <path class="ea-trait" d="M207 260L210 266L213 260"/>
+  <path class="ea-trait is-retour" d="M122 236H118"/>
+  <path class="ea-trait" d="M120 233L114 236L120 239"/>
 
   <!-- Le jeton : la seule animation, et elle suit la colonne du milieu. -->
   <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M150 15V292')"/>

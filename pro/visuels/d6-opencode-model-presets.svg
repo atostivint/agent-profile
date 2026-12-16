@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
   <!-- Figure D6 de l'explorateur, carte at-agent-profile#80. Contenu recopie de
-       at-agent-profile#76, noeud par noeud, sur le README de opencode-model-presets.
+       at-agent-profile#76, noeud par noeud ; README non revérifié à la source,
+       #76 seul (le depot opencode-model-presets n est pas sur cette machine).
        Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
        pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
        Geometrie seule dans le style inline du jeton, jamais une teinte.
@@ -24,7 +25,7 @@
     <tspan class="l-en" lang="en">One session enters the three-stage priority ladder: session.metadata.modelPresets, then [project]/.opencode/model-preset.json, then defaultPreset. The first stage that answers wins, and it is painted solid where the other two stay outlined. The requested model goes through the execute.before gate, which asks the only question of the plugin: is it in the union of the allow lists. Yes, the session goes on; no, the refusal is justified and then the exit is /preset NOM. Separately, session.created brings back to the default of the active preset a session created without a model, or with a model off the preset, through a return line into the gate. At the bottom, subagent, task and team_spawn refuse an explicit model before the child session exists, so before any creation.</tspan>
   </desc>
 
-  <rect class="ea-fond" x="0" y="0" width="300" height="300"/>
+  <rect class="ea-fond" x="0" y="0" width="100%" height="100%"/>
 
   <!-- Etage 1 : la session qui demande un modele. -->
   <rect class="ea-noeud" x="56" y="4" width="188" height="22" rx="5"/>
@@ -92,7 +93,7 @@
 
   <!-- Etage 4 : les deux reponses de la porte. Oui, la session continue ; non, le
        refus motive puis /preset NOM. -->
-  <rect class="ea-noeud" x="2" y="218" width="146" height="26" rx="5"/>
+  <rect class="ea-noeud" x="2" y="218" width="146" height="28" rx="5"/>
   <text class="ea-lib">
     <tspan class="l-fr" lang="fr" x="75" y="231" text-anchor="middle">la session continue</tspan>
     <tspan class="l-en" lang="en" x="75" y="231" text-anchor="middle">the session goes on</tspan>
@@ -102,7 +103,7 @@
     <tspan class="l-en" lang="en" x="75" y="242" text-anchor="middle">yes</tspan>
   </text>
 
-  <rect class="ea-noeud" x="154" y="218" width="144" height="26" rx="5"/>
+  <rect class="ea-noeud" x="154" y="218" width="144" height="28" rx="5"/>
   <text class="ea-lib">
     <tspan class="l-fr" lang="fr" x="226" y="231" text-anchor="middle">refus motive</tspan>
     <tspan class="l-en" lang="en" x="226" y="231" text-anchor="middle">reasoned refusal</tspan>
@@ -116,14 +117,14 @@
        trois portes qui creent une session enfant. -->
   <rect class="ea-noeud" x="2" y="254" width="296" height="40" rx="5"/>
   <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="268" text-anchor="middle">subagent, task, team_spawn</tspan>
-    <tspan class="l-en" lang="en" x="150" y="268" text-anchor="middle">subagent, task, team_spawn</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="266" text-anchor="middle">subagent, task, team_spawn</tspan>
+    <tspan class="l-en" lang="en" x="150" y="266" text-anchor="middle">subagent, task, team_spawn</tspan>
   </text>
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="280" text-anchor="middle">un model explicite est refuse</tspan>
-    <tspan class="l-en" lang="en" x="150" y="280" text-anchor="middle">an explicit model is refused</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="291" text-anchor="middle">avant que la session enfant existe</tspan>
-    <tspan class="l-en" lang="en" x="150" y="291" text-anchor="middle">before the child session exists</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="278" text-anchor="middle">un model explicite est refuse</tspan>
+    <tspan class="l-en" lang="en" x="150" y="278" text-anchor="middle">an explicit model is refused</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="289" text-anchor="middle">avant que la session enfant existe</tspan>
+    <tspan class="l-en" lang="en" x="150" y="289" text-anchor="middle">before the child session exists</tspan>
   </text>
 
   <!-- Le rail de l'echelle : la session y entre, les trois etages y sont branches
@@ -146,7 +147,7 @@
   <path class="ea-trait" d="M72 213L75 218L78 213"/>
   <path class="ea-trait" d="M110 206V212H226V213"/>
   <path class="ea-trait" d="M223 213L226 218L229 213"/>
-  <path class="ea-trait is-retour" d="M226 244V249"/>
+  <path class="ea-trait is-retour" d="M226 246V249"/>
   <path class="ea-trait" d="M223 249L226 254L229 249"/>
 
   <!-- Le jeton : la seule animation, et elle suit la colonne de la porte. -->

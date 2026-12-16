@@ -372,13 +372,34 @@
 
      La carte #90 a renverse le sens d'ouverture, et c'est une mesure qui l'a
      demande : ouverte au-dessus, la boite recouvrait le micro-SVG de la cellule
-     et le titre de la section a 1440 px. Le dessus n'est plus qu'un repli, et
-     seulement quand la place manque en dessous et qu'il y en a davantage
-     au-dessus ; sinon la boite est ramenee dans la fenetre, la ou elle tient le
-     mieux. Le defilement, lui, ne la laisse plus flotter seule (voir l'ecouteur
-     pose avec les deux autres gestes, plus bas).
+     et le titre de la section a 1440 px. Elle ne s'ouvre donc plus jamais
+     au-dessus, meme quand la place manque en dessous : la branche de repli qui
+     la renvoyait en haut a ete retiree apres la revue, parce qu'elle
+     reintroduisait le defaut pour un geste banal, defiler la section vers le bas
+     puis survoler une puce. Mesure sur une puce a 815-859 dans une fenetre de
+     900 : avant, la boite sortait en 709-807, donc au-dessus, et recouvrait le
+     titre (719-747) et le micro-SVG (769-815) ; apres, elle est ramenee dans la
+     fenetre et sort en 790-888, le titre reste degage.
 
-     L'appelant a pose une position provisoire sur l'ancre avant l'affichage :
+     Ce que ce choix coute, dit franchement, et mesure. Dans le cas ordinaire, ou
+     la puce est au milieu de la fenetre, la boite ouverte dessous couvre le
+     libelle de la colonne survolee : mesure a 1440 px, une boite de 498 a 596
+     sur un libelle de 490 a 581. C'est le transfert d'occlusion constate en
+     revue, et il est assume : le libelle du chiffre survole n'est plus lisible
+     en entier tant que la boite est ouverte, mais il reste le nom accessible du
+     bouton, donc il est annonce, et la boite dit la periode et la note de ce
+     meme chiffre. Dans le cas extreme, ou la puce est a quarante pixels du bas
+     de la fenetre, aucune position ne peut satisfaire les deux contraintes a la
+     fois : tenir sous la puce demande de commencer a 815, tenir dans la fenetre
+     demande de finir a 888 au plus, et la boite mesure 98 px ; la derniere
+     branche garde donc le bas de la fenetre et le bas du micro-SVG est couvert
+     sur ces vingt-cinq pixels. Le titre, lui, ne l'est jamais, et c'est le
+     critere de la carte : un en-tete de section masque coute plus qu'un dessin
+     dont le chiffre et le libelle restent lisibles. Ce cas ne survit pas au
+     geste : le defilement ferme la boite (voir l'ecouteur pose avec les deux
+     autres gestes, plus bas).
+
+     L'appelant a pose une position provisoire sous l'ancre avant l'affichage :
      ce n'est qu'une frame, la pose exacte suit. */
   var ECART_TIP = 8;
 
@@ -390,11 +411,9 @@
     var largeur = ctx.offsetWidth;
     var hauteur = ctx.offsetHeight;
     var gauche = Math.max(marge, Math.min(r.left, vw - largeur - marge));
-    var dessous = r.bottom + ECART_TIP;
-    var haut = dessous;
-    if (dessous + hauteur > vh - marge) {
-      var dessus = r.top - hauteur - ECART_TIP;
-      haut = dessus >= marge ? dessus : Math.max(marge, vh - hauteur - marge);
+    var haut = r.bottom + ECART_TIP;
+    if (haut + hauteur > vh - marge) {
+      haut = Math.max(marge, vh - hauteur - marge);
     }
     ctx.style.left = Math.round(gauche) + 'px';
     ctx.style.top = Math.round(haut) + 'px';

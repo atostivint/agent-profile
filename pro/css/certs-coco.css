@@ -298,16 +298,18 @@ html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
      laisse tout l'ecart d'un seul cote, mesure 0 px a gauche et 27 px a droite.
 
      Ici la boite n'est plus flottante, elle est dans le flux et occupe sa piste
-     de grille entiere : la largeur maximale tombe donc, et le rembourrage
-     horizontal reste egal de deux cotes. box-sizing explicite pour que le filet
-     d'un pixel ne se paie pas d'un cote seulement. La preuve est une mesure,
-     pas une intention : ecarts gauche et droit egaux a 360 px. */
+     de grille entiere : c'est la largeur maximale qui tombe, et elle seule. Le
+     rembourrage horizontal reste egal de deux cotes, et le filet d'un pixel se
+     paie des deux cotes aussi, parce que css/base.css pose deja
+     * { box-sizing: border-box } sur toute la page : la geometrie mesuree est
+     identique avec et sans une declaration locale, donc il n'y en a pas. La
+     preuve est une mesure, pas une intention : ecarts gauche et droit egaux a
+     360 px. */
   #slot-reperes .cc-rep-ctx.is-selection {
     position: static;
     display: block;
     grid-row: 4;
     grid-column: 1 / -1;
-    box-sizing: border-box;
     max-width: none;
     padding: 0 1rem 1.1rem;
   }

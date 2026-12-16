@@ -6,8 +6,14 @@
        Geometrie seule dans le style inline du jeton, jamais une teinte.
        Cinq etages, 34 px entre deux etages, rayon 5, trait 1,5. C'est une suite,
        pas une boucle : aucune fleche de retour, donc aucun trait is-retour. -->
-  <title>bc250-ansible : la mise en etat du noeud, cinq etages</title>
-  <desc>Une suite, pas une boucle. UMA 512 MiB par bc250_memcfg avec convergence au boot, puis 40 CU et ttm 16 GiB, puis 2000 MHz et 85 C avec gouverneur, courbe de ventilateur et thermal-guard, puis llama-swap et ses 34 presets sur llama.cpp Vulkan, puis la verification par /v1/models, /v1/chat/completions, /v1/embeddings et /admin/status. Les cinq etages s'enchainent vers le bas et aucun ne revient en arriere.</desc>
+  <title>
+    <tspan class="l-fr" lang="fr">bc250-ansible : la mise en etat du noeud, cinq etages</tspan>
+    <tspan class="l-en" lang="en">bc250-ansible: the node setup, five stages</tspan>
+  </title>
+  <desc>
+    <tspan class="l-fr" lang="fr">Une suite, pas une boucle. UMA 512 MiB par bc250_memcfg avec convergence au boot, puis 40 CU et ttm 16 GiB, puis 2000 MHz et 85 C avec gouverneur, courbe de ventilateur et thermal-guard, puis llama-swap et ses 34 presets sur llama.cpp Vulkan, puis la verification par /v1/models, /v1/chat/completions, /v1/embeddings et /admin/status. Les cinq etages s'enchainent vers le bas et aucun ne revient en arriere.</tspan>
+    <tspan class="l-en" lang="en">A sequence, not a loop. UMA 512 MiB through bc250_memcfg with convergence at boot, then 40 CU and ttm 16 GiB, then 2000 MHz and 85 C with the governor, the fan curve and thermal-guard, then llama-swap and its 34 presets on llama.cpp Vulkan, then the verification through /v1/models, /v1/chat/completions, /v1/embeddings and /admin/status. The five stages chain downwards and none of them comes back up.</tspan>
+  </desc>
 
   <rect class="ea-fond" x="0" y="0" width="300" height="300"/>
 

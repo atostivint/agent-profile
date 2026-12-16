@@ -7,8 +7,14 @@
        Cinq etages, 34 px entre deux etages, rayon 5, trait 1,5. L'etage 4 est
        l'embranchement a trois : les trois branches partent du meme point et se
        rejoignent, donc la figure ne se lit pas comme une rangee de trois cases. -->
-  <title>memedl : d'un partage X ou Instagram au dossier Memes du NAS</title>
-  <desc>Cinq etages. Le partage X ou Instagram arrive par le topic ntfy, memedl-ntfy en extrait la premiere URL et la poste sur POST /hook, la file serielle prend le relais. Puis trois branches partent du meme point : photo par gallery-dl, video par yt-dlp en bv*+ba, GIF par ffprobe sans audio puis ffmpeg. Les trois branches se rejoignent sur le dossier Memes du NAS, avec renommage atomique.</desc>
+  <title>
+    <tspan class="l-fr" lang="fr">memedl : d'un partage X ou Instagram au dossier Memes du NAS</tspan>
+    <tspan class="l-en" lang="en">memedl: from an X or Instagram share to the Memes folder on the NAS</tspan>
+  </title>
+  <desc>
+    <tspan class="l-fr" lang="fr">Cinq etages. Le partage X ou Instagram arrive par le topic ntfy, memedl-ntfy en extrait la premiere URL et la poste sur POST /hook, la file serielle prend le relais. Puis trois branches partent du meme point : photo par gallery-dl, video par yt-dlp en bv*+ba, GIF par ffprobe sans audio puis ffmpeg. Les trois branches se rejoignent sur le dossier Memes du NAS, avec renommage atomique.</tspan>
+    <tspan class="l-en" lang="en">Five stages. The X or Instagram share arrives on the ntfy topic, memedl-ntfy pulls the first URL out of it and posts it to POST /hook, the serial queue takes over. Then three branches leave the same point: photo through gallery-dl, video through yt-dlp with bv*+ba, GIF through ffprobe with no audio then ffmpeg. The three branches meet again on the Memes folder of the NAS, with an atomic rename.</tspan>
+  </desc>
 
   <rect class="ea-fond" x="0" y="0" width="300" height="300"/>
 

@@ -20,7 +20,9 @@
    et le cadre lui-meme n'est qu'un contour. Les panneaux portent le nom de
    leur domaine, l'icone de ce nom, le losange de leur etat ouvert ou ferme, et
    rien d'autre ; les puces portent leur nom, et un carre d'accent de quatre
-   unites quand le document publie leur definition. */
+   unites quand le document publie leur definition. La seule commande du
+   composant est celle de la vue Essentiels, en bas du panneau ouvert : elle dit
+   ce qu'elle ouvre, avec le compte des puces du panneau. */
 
 /* --------------------------------------------------- l'ancienne presentation */
 
@@ -356,6 +358,65 @@ html #slot-domains [hidden] {
   outline-offset: 2px;
 }
 
+/* ------------------------------------------------- vue Essentiels, le reste */
+
+/* Au chargement, un panneau ne montre que ses puces documentees. Mesure de la
+   carte #85 : le premier panneau peignait 53 puces d'un coup, 750 px de haut
+   sur desktop et 1 240 px sur mobile, et les trois panneaux replies devenaient
+   des colonnes noires vides a cote. Les puces secondaires restent dans le
+   document, pretes : la commande du bas du panneau les revele, et rien n'est
+   perdu. Sans JavaScript la classe n'existe pas, donc rien de plus n'est
+   masque que l'ancienne presentation. */
+#slot-domains .dm-pane:not(.is-tout) .dm-item[data-doc="0"] {
+  display: none;
+}
+
+/* Un groupe sans aucune puce documentee ne garderait qu'un titre au-dessus du
+   vide : Azure et Securite et gouvernance tombaient la, mesures sur la page
+   servie. Le groupe quitte la vue Essentiels et revient avec le reste. */
+#slot-domains .dm-pane:not(.is-tout) .dm-group[data-vide="1"] {
+  display: none;
+}
+
+#slot-domains .dm-pane-foot {
+  display: flex;
+  justify-content: flex-start;
+  margin-block-start: .7rem;
+}
+
+/* La commande est un vrai bouton, discret : filet pointille de --ink-3, texte
+   de --ink-2 sur le fond de page, meme vocabulaire que les puces muettes sans
+   le carre d'accent. Le compte entre parentheses est celui des puces du
+   panneau, lu dans le document construit, pas une promesse ecrite a la main. */
+#slot-domains .dm-all {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .6rem;
+  border: 1px dashed var(--ink-3);
+  background-color: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease,
+    color .16s ease;
+}
+
+#slot-domains .dm-all:hover {
+  border-color: var(--accent);
+  background-color: var(--sel);
+  color: var(--ink);
+}
+
+#slot-domains .dm-all:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 /* En mode Administrateur, les vingt-neuf definitions passent sous leur puce,
    comme avant : la couche machine reste lisible d'un coup d'oeil. En mode
    Humain, la definition vit dans l'infobox flottante, sur demande. */
@@ -512,15 +573,19 @@ html #slot-domains [hidden] {
     padding-block: .45rem;
   }
 
-  #slot-domains .dm-pane-btn {
+  #slot-domains .dm-pane-btn,
+  #slot-domains .dm-all {
+    min-width: 44px;
     min-height: 44px;
+    justify-content: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #slot-domains .dm-pane,
   #slot-domains .dm-pane-pip,
-  #slot-domains .dm-chip {
+  #slot-domains .dm-chip,
+  #slot-domains .dm-all {
     transition: none;
   }
 }

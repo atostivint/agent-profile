@@ -25,14 +25,16 @@ avec `bubbles: false` : un auditeur posé sur `window` ne reçoit rien. La carte
 dans `pro.js`, parce que la page ne le faisait pas : c'est une réparation de contrat, faite une fois, et
 pas un droit d'entrée dans `pro.js`.
 
-Écrire hors de son slot est permis dans trois cas, et trois seulement. Un module pose une **classe d'état
+Écrire hors de son slot est permis dans quatre cas. Un module pose une **classe d'état
 sur sa propre section** pour masquer l'ancienne présentation, sans `:has()` : un moteur qui rejette ce
 sélecteur afficherait les deux présentations au lieu de retomber sur l'ancienne, et #28 l'a mesuré sur six
 règles, 2 684 px devenus 4 839 en Humain et 9 531 en Administrateur. Il peut poser une **classe d'état ou
 un style transitoire sur l'élément racine** quand sa fonction l'exige, et il les retire en fermant : #33
 pose `scroll-behavior: auto` sur `<html>` le temps de son voile, et l'attribut `style` a disparu quand la
 fenêtre est refermée. Et il peut **retirer du document un élément de sa section**, close par la liste sous
-la table.
+la table. Il peut enfin porter un **attribut d'état permanent sur `<html>`** quand la feuille partagée doit
+peindre ce que lui seul sait, `data-rythme="1"` pour le rythme de lecture (#74) et `data-nav="1"` pour le
+retrait d'ancre de la barre (#27) : posé à l'init, jamais retiré, donc lu par `pro.css` sous ce nom.
 
 Le retrait, donc. Un module peut retirer du document un
 élément de sa section **si et seulement si cet élément figure dans cette liste**. Le déclencheur n'est

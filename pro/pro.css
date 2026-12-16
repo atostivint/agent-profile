@@ -3041,3 +3041,16 @@ html[data-rythme="1"] main > section > .label::before {
     animation: none;
   }
 }
+
+/* Le retrait d'ancre de la barre de #27. La barre est fixe en haut, donc une
+   ancre qui pose le haut d'une section au ras de la fenetre en mettrait la
+   premiere ligne derriere elle. Ce n'est pas une regle de la barre : la barre
+   n'a pas le droit de styler une section, c'est un module. L'attribut data-nav
+   est le crochet que nav.js pose sur <html>, exactement comme data-rythme, et
+   pro.css peint le retrait. La barre mesure 45 px, son jeton de hauteur plus le
+   filet d'un pixel : 44 px plus 8 px de respiration font 52, donc 7 px d'air
+   sous le filet. Une barre plus haute demandera ce chiffre-la, et pas un autre.
+   Mesure des deux largeurs : la barre fait 45 px a 360 comme a 1440. */
+html[data-nav="1"] main > section {
+  scroll-margin-top: calc(44px + .5rem);
+}

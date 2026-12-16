@@ -1,70 +1,101 @@
-/* Module nav : navigation rapide flottante. Carte #27, et elle seule.
-   Slot : #slot-nav, place en fin de <body>, hors du flux de lecture.
-   Toute regle d'ici vise #slot-nav et ses descendants, jamais un autre slot ni
-   une classe globale de pro.css. Le slot lui-meme reste en display: contents
-   (pro/pro.css) : il ne peint rien, et sans JavaScript il reste vide, donc
-   invisible. Le module n'existe pas du tout sans script : c'est le repli
-   choisi, la page garde ses ancres et son lien d'evitement.
+/* Module nav : barre de navigation fine, fixee en haut de la fenetre. Carte #27,
+   et elle seule.
+
+   Slot : #slot-nav, place en fin de <body>, hors du flux de lecture. Le slot
+   reste en display: contents (pro/pro.css) : il ne peint rien, et sans
+   JavaScript il reste vide, donc invisible. Le module n'existe pas du tout sans
+   script : c'est le repli choisi, la page garde ses ancres et son lien
+   d'evitement.
+
+   Carte #68 : la pilule flottante du bas disparait. Elle chevauchait le texte
+   qu'on lisait, ses entrees portaient des numeros de section qui ne
+   correspondaient a rien de ce que la page imprime (00, 01, 02, 05, 06, 09), et
+   sa geometrie dependait du libelle. A sa place, une barre d'un seul tenant en
+   haut de la fenetre : fond semi-transparent, flou d'arriere-plan de 8 px, un
+   filet d'un pixel sous la barre. Ce qu'elle montre : les libelles nus, un
+   segment d'accent sous la section qu'on lit, et rien d'autre. Le rail de
+   losanges de #74 est retire avec elle : il repetait la meme information six
+   fois dans la marge droite, et deux reperes pour une seule chose sont un
+   repere de trop.
 
    Empilement du contrat (pro/MODULES.md) : cette barre tient la place 20, sous
-   .uac-overlay (40) et sous .boot-veil (60). La modale UAC piege le focus,
-   elle doit rester devant et au-dessus : rien ici ne monte plus haut.
+   .cc-veil (25), sous #slot-retro-boot (30) et sous .uac-overlay (40). La
+   modale UAC piege le focus, elle doit rester devant et au-dessus : rien ici ne
+   monte plus haut.
 
-   La barre survole le bas du viewport, donc elle ne doit rien masquer pour de
-   bon : le module pose un talon (.nav-gap) dans le flux, a la fin du document,
-   de la hauteur de la barre plus sa marge basse. Au defilement maximal, le
-   dernier texte de la page s'arrete au-dessus de la barre au lieu de passer
-   dessous.
+   La barre survole le haut du flux, donc elle ne doit rien masquer pour de bon,
+   et deux mesures le tiennent. Au ras du haut du document elle s'efface
+   (translateY de sa propre hauteur, voir [data-nav-top] plus bas) : la premiere
+   ligne du hero reste entiere au chargement, et le lien d'evitement, qui vit
+   lui aussi au ras du haut en position absolue avec la place 10 du contrat,
+   n'est jamais recouvert quand il prend le focus. Et scroll-margin-top vit dans
+   pro/pro.css sous l'attribut que ce module pose sur <html> : une ancre arret
+   donc la section visee sous la barre au lieu de derriere elle. Le module ne
+   style aucune section : il pose un attribut, la feuille partagee peint le
+   retrait, exactement comme le rythme des chapitres de #74. */
 
-   Carte #74 : le rail de losanges s'ajoute ici, et il est un enfant de la
-   barre, pas un troisieme enfant du slot, parce que le contrat de #slot-nav
-   fige ses deux enfants. Il reste dans le perimetre de cette feuille : aucune
-   regle d'ici ne vise un noeud d'un autre module ni une classe globale de
-   pro.css. Le rythme d'ouverture des chapitres, lui, n'a rien a faire ici : il
-   vise main > section, il vit dans pro.css sous l'attribut que le module pose,
-   et il ne peint aucune boite. */
+/* Le talon (.nav-gap) reste dans le DOM, masque, et il ne prend donc aucun
+   pixel : il rendait au contenu la hauteur de la pilule basse qui le survolait,
+   et une barre haute ne masque rien a la fin de la page. Il reste parce que le
+   contrat de #slot-nav fige les deux enfants du slot (voir RACINES dans
+   tests/pro-gate.mjs) : un troisieme enfant serait une faute, et un enfant
+   retire en serait une aussi. Masque en display: none et pas laisse a zero
+   hauteur, pour que la porte le cite comme une exemption voulue au lieu de
+   mesurer une boite de 1440 sur 0. */
 
-.nav-gap,
+.nav-gap {
+  display: none;
+}
+
 .nav-dock {
   --nav-h: 44px;
-  --nav-inset: 10px;
-  --nav-pad: 4px;
-}
+  --nav-line: var(--rule);
 
-/* Le talon : la place rendue au contenu que la barre survole. */
-.nav-gap {
-  height: calc(var(--nav-h) + 2 * var(--nav-pad) + 2 * var(--nav-inset) + 6px);
-}
-
-/* ---------------------------------------------------------------- la barre */
-
-.nav-dock {
   position: fixed;
   z-index: 20;
-  left: 0;
-  right: 0;
-  bottom: var(--nav-inset);
-  width: max-content;
-  max-width: calc(100vw - 1.25rem);
-  margin-inline: auto;
+  inset: 0 0 auto 0;
   display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: var(--nav-pad);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--panel);
-  box-shadow: 0 8px 24px -10px var(--glow);
+  align-items: stretch;
+  min-height: var(--nav-h);
+  padding-inline: max(var(--pad), calc((100vw - var(--col)) / 2 + var(--pad)));
+  border-bottom: 1px solid var(--nav-line);
+  /* Le repli opaque sert un moteur sans color-mix ; avec lui, le fond laisse
+     passer ce qui defile dessous, et le flou le rend illisible sans le
+     supprimer. */
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   font-family: var(--mono);
   font-variant-ligatures: none;
+  transform: translateY(0);
+  transition: transform .16s ease;
+}
+
+/* Au ras du haut du document, la barre s'efface. Le hero garde sa premiere
+   ligne entiere, le lien d'evitement garde sa place au-dessus d'elle, et la
+   barre revient au premier pixel de defilement, c'est a dire des qu'il y a du
+   texte a survoler. :focus-within la ramene aussi : un parcours au clavier qui
+   entre dans la barre ne peut pas entrer dans une boite invisible, donc la
+   regle passe apres celle-ci et l'emporte.
+
+   Ce n'est pas une animation gratuite : elle repond a une mesure. A 360 px, le
+   retrait haut du hero vaut 32 px et la barre 44, donc une barre peinte des le
+   chargement couvrirait 12 px de son etiquette ; et le lien d'evitement, qui
+   s'affiche a 8 px du haut quand il prend le focus, passerait derriere elle. */
+.nav-dock[data-nav-top="true"] {
+  transform: translateY(-100%);
+}
+
+.nav-dock[data-nav-top="true"]:focus-within {
+  transform: translateY(0);
 }
 
 /* ---------------------------------------------------------------- les liens */
 
 .nav-list {
   display: flex;
-  align-items: center;
-  gap: 2px;
+  align-items: stretch;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -77,38 +108,48 @@
 .nav-a {
   display: flex;
   align-items: center;
-  gap: .45em;
   min-height: var(--nav-h);
-  padding-inline: .68rem;
-  border-radius: 999px;
+  padding-inline: .7rem;
   color: var(--ink-2);
   font-size: .8rem;
   line-height: 1.1;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color .16s ease, color .16s ease;
+  /* Le segment de la section lue : une ombre interne, donc il ne change pas la
+     hauteur de la boite et ne peut pas faire bouger la barre. */
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: color .16s ease, box-shadow .16s ease;
+}
+
+/* Le premier libelle s'aligne sur le bord de la colonne de texte, pas sur le
+   retrait de sa cible. */
+.nav-list > .nav-item:first-child > .nav-a {
+  padding-inline-start: 0;
 }
 
 .nav-a:hover {
   color: var(--ink);
-  background: var(--sel);
+  box-shadow: inset 0 -2px 0 var(--nav-line);
 }
 
-/* La section qu'on lit. aria-current porte l'information, la classe ne fait
-   que la peindre : les deux viennent du meme calcul. */
+/* La section qu'on lit. aria-current porte l'information ; la couleur et le
+   segment ne font que la peindre, et les trois viennent du meme calcul. */
 .nav-a[aria-current="location"] {
-  color: var(--on-accent);
-  background: var(--accent);
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
-.nav-num {
-  color: var(--ink-3);
-  font-size: .68rem;
-  letter-spacing: .04em;
+.nav-a:focus-visible,
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
 }
 
-.nav-a[aria-current="location"] .nav-num {
-  color: inherit;
+/* Le lien vers la page IA n'est pas une ancre de cette page : un filet le
+   separe des sections, et c'est la seule distinction qu'il recoit. */
+.nav-item-page {
+  margin-inline-start: .25rem;
+  border-inline-start: 1px solid var(--nav-line);
 }
 
 /* Le nom accessible du landmark est le seul texte ecrit en JavaScript (les
@@ -119,24 +160,17 @@
 .nav-toggle {
   display: none;
   align-items: center;
-  gap: .5rem;
-  min-width: var(--nav-h);
+  gap: .55rem;
   min-height: var(--nav-h);
-  padding-inline: .8rem;
+  padding-inline: .35rem;
   border: 0;
-  border-radius: 999px;
   background: transparent;
   color: var(--ink);
   font-family: inherit;
   font-size: .8rem;
   line-height: 1.1;
-  letter-spacing: .01em;
   cursor: pointer;
   white-space: nowrap;
-}
-
-.nav-toggle:hover {
-  background: var(--sel);
 }
 
 /* Trois traits dessines, pas une image : le glyphe de sommaire. */
@@ -154,14 +188,13 @@
   );
 }
 
-/* Le mot du bouton se lit sans s'afficher : la pastille reste etroite a 360 px
-   et le nom accessible garde les deux langues.
+/* Le mot du bouton se lit sans s'afficher : la barre reste etroite a 360 px et
+   le nom accessible garde les deux langues.
 
-   Carte #52 : .nav-sr suit la meme recette, pour la phrase qui nomme la section
-   courante dans le nom accessible du bouton. Les deux sont hors du flux, donc
-   aucun des deux ne prend de place dans la boite : la pastille garde ses 46 px,
-   et le libelle fige de #47 garde exactement sa position. Ce n'est pas une
-   region vivante, seulement du texte dans le nom. */
+   .nav-sr suit la meme recette : la phrase qui nomme la section courante entre
+   dans le nom accessible du bouton, sans prendre un pixel de la boite. Ce n'est
+   pas une region vivante : le module en garde zero, une region ferait parler la
+   barre a chaque section traversee. */
 .nav-off,
 .nav-sr {
   position: absolute;
@@ -176,7 +209,9 @@
 }
 
 .nav-tgl-now {
-  color: var(--ink-3);
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nav-tgl-now:empty {
@@ -184,8 +219,10 @@
 }
 
 .nav-chev {
+  flex: none;
   width: .5em;
   height: .5em;
+  margin-inline-start: auto;
   margin-block-start: -.2em;
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
@@ -198,226 +235,71 @@
   transform: rotate(-135deg);
 }
 
-/* Sous 44rem, la barre se replie en pastille : six libelles ne tiennent pas en
-   une ligne lisible a 360 px, et une cible tactile de 44 px par entree vaut
-   mieux qu'une rangee de mots de 50 px de large.
+/* Sous 44rem, sept libelles ne tiennent pas en une ligne lisible : la barre
+   garde sa hauteur et sa place, mais elle ne peint que le bouton, qui nomme la
+   section courante. Le panneau s'ouvre sous elle, sur toute la largeur, et se
+   referme au choix d'une entree, a Echap ou a un clic dehors (voir nav.js).
 
-   Carte #47, points 1 et 4. La pastille de #27 mesurait de 119,84 a 135,45 px
-   selon le libelle de la section, et son coin bas droit a 0,7 rem de la gouttiere
-   la posait sur le bouton de langue de l'entete : a 320 x 720, defilement 100 px,
-   le clic a 80 % de la largeur du bouton EN atteignait la pastille et ouvrait le
-   panneau. Deux proprietes sont donc tenues ici, et elles se mesurent.
-
-   La largeur ne depend plus du libelle. Repliee, la boite fait 46 px : 44 px de
-   cible tactile plus les deux bordures. C'est la meme valeur pixel a chaque
-   defilement, pour les six sections. Le libelle de section ne tient pas dans ces
-   44 px et ne s'affiche donc que dans le panneau ouvert, dont la largeur est
-   elle aussi fixe : le libelle ne peut plus deplacer le bord gauche de la boite.
-   L'echo reste dans le document et reste aria-hidden (voir nav.js) : la section
-   courante se lit dans la liste, ou l'entree porte aria-current. Repliee, la
-   liste est display: none, donc hors de l'arbre : c'est la phrase sr-only de la
-   carte #52 qui y nomme alors la section, dans le nom du bouton.
-
-   Le coin bas droit est garde, mais la boite y tient dans 46 px et le retrait est
-   celui du module (--nav-inset, 10 px) au lieu de 0,7 rem : a 320 px, son bord
-   gauche est a 264 px, alors que la revue mesure le bord droit du bouton EN a
-   253,5 px, dix pixels devant. Le placement importait moins que l'empreinte : une
-   barre fixe survole le flux par construction, la seule marge de manoeuvre d'un
-   module est donc de reduire la surface qui vole le clic, et de laisser le talon
-   rendre le bas de page au contenu. Mesure des trois placements possibles, au
-   meme protocole : a 320 px, sur tout le defilement, le coin droit couvre 19
-   controles en francais et 22 en anglais, le coin gauche 35 et 31, le centre 34
-   et 33. Le coin droit est garde, et c'est la reduction d'empreinte qui fait le
-   travail, pas le cote. */
+   La boite du bouton occupe toute la barre : la cible tactile fait 44 px de
+   haut sur la largeur de la fenetre, et le libelle de section ne peut donc pas
+   deplacer un bord. */
 @media (max-width: 43.99em) {
   .nav-dock {
-    left: auto;
-    right: var(--nav-inset);
-    margin-inline: 0;
-    flex-direction: column-reverse;
-    align-items: stretch;
-    width: calc(var(--nav-h) + 2px);
-    padding: 0;
-    border-radius: 999px;
-  }
-
-  .nav-dock[data-open="true"] {
-    width: min(17rem, calc(100vw - 2 * var(--nav-inset)));
-    padding: var(--nav-pad);
-    border-radius: 16px;
+    padding-inline: var(--pad);
   }
 
   .nav-toggle {
     display: flex;
-    width: 100%;
-    padding-inline: 0;
-    justify-content: center;
-  }
-
-  /* Repliee, la pastille ne montre que le glyphe et le chevron : c'est ce qui lui
-     donne sa largeur stable, et c'est aussi ce qui laisse passer le clic sur le
-     bouton de langue qui defile derriere elle. */
-  .nav-dock:not([data-open="true"]) .nav-tgl-now {
-    display: none;
-  }
-
-  /* Ouvert, le libelle entre dans une boite de largeur fixe : il se coupe au lieu
-     de pousser la bordure. */
-  .nav-tgl-now {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    flex: 1;
   }
 
   .nav-list {
     display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    margin-block-end: 2px;
-    max-height: min(56vh, 22rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
   }
 
   .nav-dock[data-open="true"] .nav-list {
     display: flex;
+    flex-direction: column;
+    position: absolute;
+    inset: 100% 0 auto 0;
+    max-height: min(60vh, 22rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: .25rem;
+    /* Le panneau est opaque, et il n'a pas de flou : un menu se lit, il ne
+       laisse pas passer le texte qu'il recouvre. Mesure a 360 px : a 94 % le
+       panneau laissait lire le texte de la page en gris sous ses entrees, ce qui
+       donne deux textes superposes au lieu d'un menu. */
+    border-bottom: 1px solid var(--nav-line);
+    background: var(--panel);
   }
 
   .nav-a {
-    min-height: var(--nav-h);
-    padding-inline: .85rem;
-    border-radius: 12px;
-  }
-}
-
-/* --------------------------------------------- le rail de losanges (#74) */
-
-/* Le rail n'existe qu'a partir de 1280 px de fenetre, et il n'existe pas avant :
-   sous cette largeur, la marge droite de la colonne ne porte plus rien, et un
-   rail qui mordrait sur le texte couterait plus qu'il n'apporte.
-
-   Il vit dans le DOM de la barre, pas a cote d'elle : le contrat de #slot-nav
-   fige ses deux enfants, et un troisieme serait une faute de contrat. Enfant de
-   la barre, il herite de sa place d'empilement (20) sans z-index nouveau, il
-   disparait avec elle a l'impression, et position: fixed le sort du flux : la
-   barre garde sa largeur, son centrage et son talon au pixel.
-
-   Il se peint sur la marge droite, jamais sur la colonne. Mesure : a 1280 px le
-   bord droit du contenu est a 1180 et le rail occupe 1248 a 1270 ; a 1440 px,
-   1260 contre 1408 a 1430. Il se tient a mi-hauteur, donc il ne passe jamais
-   sous la barre, qui occupe le bas de la fenetre. */
-.nav-rail {
-  display: none;
-}
-
-@media (min-width: 1280px) {
-  .nav-rail {
-    position: fixed;
-    top: 50%;
-    right: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    transform: translateY(-50%);
+    padding-inline: var(--pad);
+    border-inline-start: 0;
   }
 
-  .nav-rail-a {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    text-decoration: none;
-  }
-
-  /* Le losange : un carre de sept pixels tourne a 45 degres. Son filet est en
-     --ink-3, qui tient le 3:1 d'un composant d'interface sur le fond dans les
-     quatre rendus ; le chapitre qu'on lit le remplit en --accent. */
-  .nav-rail-a::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border: 1px solid var(--ink-3);
-    background: transparent;
-    transform: rotate(45deg);
-    transition: background-color .16s ease, border-color .16s ease;
-  }
-
-  .nav-rail-a:hover::before {
-    border-color: var(--ink);
-  }
-
-  .nav-rail-a[aria-current="location"]::before {
-    border-color: var(--accent);
-    background: var(--accent);
-  }
-
-  /* Le filet vertical entre deux losanges : un segment d'un pixel pose dans
-     l'ecart du flex, donc il ne traverse jamais un losange et n'a pas besoin
-     d'une couleur de fond pour le masquer. */
-  .nav-rail-a:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    width: 1px;
-    height: 6px;
-    margin-left: -.5px;
-    background: var(--rule);
-  }
-
-  /* Le libelle du chapitre n'est jamais peint en permanence : il s'affiche au
-     survol du losange, a gauche du rail. Il ne prend aucun evenement
-     (pointer-events: none), donc il ne peut pas voler le clic du lien qu'il
-     nomme, ni couvrir un pixel du contenu qu'il survole.
-
-     Pas de regle de focus ici, et c'est voulu : les liens du rail sont en
-     tabindex -1, donc .nav-rail-a ne peut jamais prendre le focus, et un
-     selecteur :focus-visible serait une regle morte qui laisserait croire a un
-     parcours clavier sur le rail. Le parcours clavier est celui du sommaire de
-     #27, qui porte les six liens nommes. */
-  .nav-rail-lbl {
-    position: absolute;
-    right: calc(100% + 8px);
-    top: 50%;
-    padding: 3px 7px;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    background: var(--panel);
-    color: var(--ink-2);
-    font-family: var(--mono);
-    font-size: .72rem;
-    letter-spacing: .02em;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-50%);
-    transition: opacity .16s ease;
-  }
-
-  .nav-rail-a:hover .nav-rail-lbl {
-    opacity: 1;
-    visibility: visible;
+  .nav-item-page {
+    margin-block-start: .25rem;
+    margin-inline-start: 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--nav-line);
   }
 }
 
 /* Le mouvement ne porte aucune information : il disparait. Le defilement des
    ancres est deja instantane sous ce reglage, pro.css s'en charge. */
 @media (prefers-reduced-motion: reduce) {
+  .nav-dock,
   .nav-a,
-  .nav-chev,
-  .nav-rail-a::before,
-  .nav-rail-lbl {
+  .nav-chev {
     transition: none;
   }
 }
 
-/* Une barre flottante n'a rien a faire sur du papier. */
+/* Une barre fixe n'a rien a faire sur du papier. */
 @media print {
-  .nav-dock,
-  .nav-gap {
+  .nav-dock {
     display: none;
   }
 }

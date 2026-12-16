@@ -1,21 +1,42 @@
-/* Module nav : navigation rapide flottante. Carte #27, et elle seule.
+/* Module nav : barre de navigation fine, fixee en haut de la fenetre. Carte
+   #27, et elle seule.
    Slot : #slot-nav, place en fin de <body>, hors du flux de lecture.
    Charge par pro/index.html en defer, apres pro.js, donc le document est pret.
 
-   Ce que le module peint : une barre basse et discrete qui liste six sections
-   (Profil, Reperes, Domaines, Projets, Parcours, Contact), surligne celle qu'on
-   lit, et se replie en pastille sur les ecrans etroits. Aucune sidebar : le
-   composant est une boite flottante, pas une colonne.
+   Ce que le module peint : une barre d'un seul tenant en haut de la fenetre qui
+   liste six sections (Profil, Domaines, Projets, Parcours, Certifications,
+   Contact) et le lien vers la page IA, souligne d'un segment d'accent celle
+   qu'on lit, et se replie en bouton sur les ecrans etroits. Aucune sidebar, et
+   aucun numero devant les libelles.
+
+   Carte #68, ce qui a change ici et rien d'autre :
+   - les numeros de section (00, 01, 02, 05, 06, 09) disparaissent des entrees.
+     Ils ne correspondaient a aucune numerotation continue, ils vieillissaient
+     avec la page, et ils ne servaient qu'a distinguer des libelles qui se
+     distinguent tout seuls ;
+   - Reperes quitte la barre : la section est juste sous le hero, donc a un
+     ecran de la premiere entree, et une entree qui mene a ce qu'on voit deja ne
+     fait pas gagner un geste ;
+   - Certifications entre dans la barre, elle qui n'y etait pas alors que six
+     cartes et un titre la structurent ;
+   - le rail de losanges de #74 est retire : six losanges dans la marge droite
+     repetaient la meme information que les six libelles de la barre, et deux
+     reperes pour une seule chose sont un repere de trop ;
+   - la barre s'efface au ras du haut du document et revient au premier pixel de
+     defilement (voir nav.css).
 
    Trois regles tenues ici, et pas ailleurs :
    - il n'ecrit que dans son slot, ne lit aucun autre module, ne touche ni
-     pro.css, ni pro.js, ni index.html, ni un texte du document ;
+     pro.css, ni pro.js, ni index.html, ni un texte du document. Les deux
+     attributs qu'il pose sur <html> (data-rythme, data-nav) sont des crochets
+     de feuille partagee, pas des ecritures de contenu : pro.css peint le
+     retrait d'ancre sous data-nav, et le rythme des chapitres sous data-rythme ;
    - les libelles vivent en paires l-fr / l-en dans le slot, et la feuille
      inline de langue decide laquelle s'affiche : le module ne style jamais
      .l-fr, .l-en, .fr-only, .en-only. Le seul nom accessible ecrit en
-     JavaScript (l'aria-label du landmark) est repose sur
-     profile-langchange, avec comparaison a sa propre valeur : cet evenement
-     part aussi a l'initialisation et sur un clic de la langue deja active ;
+     JavaScript (l'aria-label du landmark) est repose sur profile-langchange,
+     avec comparaison a sa propre valeur : cet evenement part aussi a
+     l'initialisation et sur un clic de la langue deja active ;
    - il est idempotent : une garde en deuxieme instruction, et le rejeu ne
      change rien.
 
@@ -24,43 +45,23 @@
    prefers-reduced-motion ; l'ancre pose le fragment, ce qui donne un lien
    profond partageable et un historique correct, sans intercepter le clic.
 
-   Carte #47, quatre finitions de la barre, toutes mesurees dans son PROOF :
-   - la pastille mobile ne fait plus que 46 px de large (44 px de cible plus les
-     bordures) et ne peint pas le libelle de section ; sa geometrie ne depend
-     donc plus du libelle, et son empreinte ne recouvre plus le bouton de langue
-     de l'entete (CSS) ;
-   - le nom accessible du bouton reste "Sommaire"/"Contents" : l'echo de section
-     est aria-hidden, il sort du calcul du nom ;
+   Accessibilite, ce qui est tenu et ce qui ne l'est pas :
+   - le nom accessible du bouton de repli reste "Sommaire"/"Contents" : l'echo
+     de section est aria-hidden, il sort du calcul du nom, et une phrase
+     sr-only y nomme la section courante ;
    - Alt+K atteint la barre depuis n'importe ou, et la combinaison est declaree
-     en aria-keyshortcuts. Les 67 arrets de tabulation qui precedent la barre
+     en aria-keyshortcuts. Les arrets de tabulation qui precedent la barre
      restent le prix du slot fige en fin de <body> : le commentaire du
      gestionnaire de touches dit pourquoi un lien d'evitement n'y changerait
      rien.
    Aucune region vivante dans ce module : un geste ne fait donc parler personne,
    et la barre n'ajoute pas de seconde voix a cote de celles de la page.
 
-   Carte #52, une seule chose ajoutee, et elle ne peint rien : la pastille
-   repliee met la liste en display: none, donc la liste sort de l'arbre et plus
-   rien n'y nomme la section courante. Le nom du bouton reste fige (#47), et un
-   texte sr-only entre a sa suite dans le nom accessible : "Sommaire : section
-   Reperes" en francais, "Contents : Highlights section" en anglais, mis a jour
-   au defilement par le calcul qui porte deja aria-current. La boite garde ses
-   46 x 46 et son bord gauche, et le module reste a zero region vivante.
-
-   Carte #74, le rythme de lecture, et deux ajouts qui ne se melangent pas :
-   - le rail de losanges, a partir de 1280 px seulement, dans la barre et non a
-     cote (le contrat de #slot-nav fige ses deux enfants). Il est aria-hidden et
-     ses liens sont hors de l'ordre de tabulation : le sommaire de #27 reste le
-     seul chemin nomme, et le rail n'ajoute ni six noms en double dans l'arbre,
-     ni six arrets apres les 67 du document. Aucun libelle permanent : le mot du
-     chapitre s'affiche au survol, et au survol seulement, clone des libelles de
-     la liste. Hors tabulation, il n'y a pas de focus a couvrir, donc pas de
-     regle de focus dans la feuille : elle serait morte.
-   - l'ouverture des chapitres : deux attributs, data-rythme sur <html> et
-     data-rythme-etat sur chaque section de main > section. Aucun autre noeud
-     n'est ecrit, aucune boite n'est peinte, et sans le module les attributs
-     n'existent pas : la page garde le rendu de la carte #59, tout visible. Le
-     detail des trois sources et du calcul est dans la section du bas. */
+   Carte #74, le rythme de lecture : deux attributs, data-rythme sur <html> et
+   data-rythme-etat sur chaque section de main > section. Aucun autre noeud
+   n'est ecrit, aucune boite n'est peinte, et sans le module les attributs
+   n'existent pas : la page garde le rendu de la carte #59, tout visible. Le
+   detail des trois sources et du calcul est dans la section du bas. */
 (function () {
   'use strict';
 
@@ -74,18 +75,22 @@
   if (!slot || slot.getAttribute('data-nav-ready') === '1') { return; }
   slot.setAttribute('data-nav-ready', '1');
 
-  /* Les six entrees. Le numero est celui du label de la section dans la page
-     (00, 01, 02, 05, 06, 09) : il sert de repere visuel, il est aria-hidden.
-     La cle "top" ne vise aucun element : le fragment top est le debut du
-     document, ce que le HTML definit sans qu'un id existe. */
+  /* Les six entrees, sans numero. La cle "top" ne vise aucun element : le
+     fragment top est le debut du document, ce que le HTML definit sans qu'un id
+     existe. */
   var ENTREES = [
-    { cle: 'top', cible: '', num: '00', fr: 'Profil', en: 'Profile' },
-    { cle: 'reperes', cible: 'reperes', num: '01', fr: 'Repères', en: 'Highlights' },
-    { cle: 'domaines', cible: 'domaines', num: '02', fr: 'Domaines', en: 'Domains' },
-    { cle: 'projets', cible: 'projets', num: '05', fr: 'Projets', en: 'Projects' },
-    { cle: 'parcours', cible: 'parcours', num: '06', fr: 'Parcours', en: 'Career' },
-    { cle: 'contact', cible: 'contact', num: '09', fr: 'Contact', en: 'Contact' }
+    { cle: 'top', cible: '', fr: 'Profil', en: 'Profile' },
+    { cle: 'domaines', cible: 'domaines', fr: 'Domaines', en: 'Domains' },
+    { cle: 'projets', cible: 'projets', fr: 'Projets', en: 'Projects' },
+    { cle: 'parcours', cible: 'parcours', fr: 'Parcours', en: 'Career' },
+    { cle: 'certifications', cible: 'certifications', fr: 'Certifications', en: 'Certifications' },
+    { cle: 'contact', cible: 'contact', fr: 'Contact', en: 'Contact' }
   ];
+
+  /* La page IA est une autre page, pas une section : elle a sa ligne dans la
+     meme liste, apres un filet qui la separe, et elle ne participe jamais au
+     calcul de la section courante. */
+  var PAGE = { href: 'ia.html', fr: 'IA', en: 'AI' };
 
   /* Un id absent ne casse rien : on retire l'entree plutot que de laisser une
      ancre morte. "top" reste, il n'a pas besoin d'element. */
@@ -95,7 +100,7 @@
     var e = ENTREES[i];
     var noeud = e.cible ? document.getElementById(e.cible) : null;
     if (e.cible && !noeud) { continue; }
-    entrees.push({ cle: e.cle, noeud: noeud, num: e.num, fr: e.fr, en: e.en });
+    entrees.push({ cle: e.cle, noeud: noeud, fr: e.fr, en: e.en });
   }
   if (entrees.length < 2) { return; }
 
@@ -122,6 +127,8 @@
 
   /* --------------------------------------------------------------- peinture */
 
+  /* Le talon du contrat de #slot-nav : il ne prend aucune hauteur (nav.css), il
+     garde la forme du slot que la porte mesure. */
   var gap = element('div', 'nav-gap');
   gap.setAttribute('aria-hidden', 'true');
 
@@ -136,37 +143,26 @@
   toggle.setAttribute('aria-controls', 'nav-liste');
   toggle.setAttribute('aria-keyshortcuts', RACCOURCI);
 
-  var toggleLbl = element('span', 'nav-tgl-lbl');
+  /* "Sommaire" reste le nom du bouton mais se lit sans s'afficher : la barre
+     montre la section courante, et le mot en clair la rendrait trop large a
+     360 px. Il est dans les deux langues, comme le reste. */
+  var toggleLbl = element('span', 'nav-tgl-lbl nav-off');
   toggleLbl.appendChild(libelle('Sommaire', 'Contents'));
 
   /* Echo de la section courante : les deux span de langue sont clones depuis
-     l'entree active, donc les mots n'ont qu'une source.
-
-     Carte #47, point 3 : le nom accessible du bouton ne doit pas suivre le
-     defilement. Sans cet aria-hidden, le bouton s'appelait "Sommaire Profil"
-     puis "Sommaire Domaines" au fil des sections, et un lecteur d'ecran qui
-     relit le controle entend un nom qui a change tout seul. L'echo sort donc du
-     calcul du nom : le controle garde "Sommaire", dans les deux langues.
-     Carte #52 : ce que le #47 laissait perdre est rendu par .nav-sr, une phrase
-     sr-only qui nomme la section courante dans le nom accessible du bouton, et
-     non par cet echo, qui reste une peinture muette. */
+     l'entree active, donc les mots n'ont qu'une source. Il est aria-hidden : le
+     nom accessible du bouton ne doit pas suivre le defilement, sinon un lecteur
+     d'ecran qui relit le controle entend un nom qui a change tout seul. */
   var toggleNow = element('span', 'nav-tgl-now');
   toggleNow.setAttribute('data-nav-now', '');
   toggleNow.setAttribute('aria-hidden', 'true');
 
-  var chev = element('span', 'nav-chev');
-  chev.setAttribute('aria-hidden', 'true');
-
-  /* Carte #52. La pastille repliee met la liste en display: none : elle sort
-     donc de l'arbre d'accessibilite, et plus rien n'y nomme la section courante.
-     Le nom du bouton, lui, reste fige depuis #47, et c'est ce qui a rendu la
-     geometrie stable aux six sections. Ce texte est donc la compensation
-     promise par la carte : il entre dans le nom accessible, il ne se peint pas
-     (voir .nav-sr), il ne prend aucune place dans la boite, et il est mis a
-     jour par le meme calcul que l'echo, donc les deux ne peuvent pas diverger.
-     Ce n'est pas une region vivante : le module en garde zero, une region
-     ferait parler la barre a chaque section traversee, et un nom accessible
-     relu par l'auditeur dit deja ou l'on est. */
+  /* Ce que l'echo perd en sortant du nom est rendu par cette phrase sr-only, qui
+     nomme la section courante dans le nom accessible du bouton : "Sommaire :
+     section Parcours" en francais, "Contents : Career section" en anglais. Elle
+     ne se peint pas, ne prend aucune place, et c'est la meme cle qui l'ecrit et
+     qui peint le segment d'accent, donc les deux ne peuvent pas diverger. Ce
+     n'est pas une region vivante : le module en garde zero. */
   var toggleSr = element('span', 'nav-sr');
   toggleSr.setAttribute('data-nav-sr', '');
 
@@ -175,45 +171,8 @@
   var ico = element('span', 'nav-ico');
   ico.setAttribute('aria-hidden', 'true');
 
-  /* ----------------------------------------------------------- rail (#74) */
-
-  /* Le rail de losanges vit dans la barre, pas a cote d'elle : le contrat de
-     #slot-nav fige ses deux enfants (le talon et la barre), et un troisieme
-     enfant serait une faute de contrat. Enfant de la barre en position: fixed,
-     il sort du flux (la barre garde sa largeur et son centrage au pixel), il
-     herite de sa place d'empilement 20 sans z-index nouveau, et il disparait
-     avec elle a l'impression et sous 1280 px (voir nav.css).
-
-     Le rail est un doublon du sommaire, pas un second sommaire : il est
-     aria-hidden, ses liens sortent de l'ordre de tabulation (tabindex -1), et
-     aucun libelle n'est peint en permanence. Les mots des chapitres sont des
-     clones des libelles de la liste, donc la feuille de langue de la page les
-     montre dans la bonne langue sans que le module en traduise un seul, et le
-     libelle ne s'affiche qu'au survol : tabindex -1 rend le focus impossible,
-     donc la feuille ne porte pas de regle de focus pour ce rail, elle serait
-     morte. Ce que le rail n'ajoute pas : six noms de plus dans l'arbre
-     d'accessibilite qui doublonneraient ceux du sommaire, ni six arrets de
-     tabulation apres les 67 du document. */
-  var rail = element('div', 'nav-rail');
-  rail.setAttribute('aria-hidden', 'true');
-
-  var railLiens = [];
-  for (i = 0; i < entrees.length; i++) {
-    var entreeRail = entrees[i];
-    var lienRail = element('a', 'nav-rail-a');
-    lienRail.href = '#' + entreeRail.cle;
-    lienRail.tabIndex = -1;
-    var lblRail = libelle(entreeRail.fr, entreeRail.en);
-    lblRail.className = 'nav-lbl nav-rail-lbl';
-    lienRail.appendChild(lblRail);
-    rail.appendChild(lienRail);
-    railLiens.push(lienRail);
-  }
-
-  /* "Sommaire" reste le nom du bouton mais se lit sans s'afficher : la
-     pastille montre la section courante, et le mot en clair la rendrait trop
-     large a 360 px. Il est dans les deux langues, comme le reste. */
-  toggleLbl.className = 'nav-tgl-lbl nav-off';
+  var chev = element('span', 'nav-chev');
+  chev.setAttribute('aria-hidden', 'true');
 
   toggle.appendChild(ico);
   toggle.appendChild(toggleLbl);
@@ -234,24 +193,32 @@
     /* La combinaison est declaree sur le noeud qu'elle atteint : la premiere
        entree quand la liste est visible, le bouton quand elle est repliee. */
     if (i === 0) { lien.setAttribute('aria-keyshortcuts', RACCOURCI); }
-    var num = element('span', 'nav-num');
-    num.setAttribute('aria-hidden', 'true');
-    num.textContent = entree.num;
-    lien.appendChild(num);
     lien.appendChild(libelle(entree.fr, entree.en));
     li.appendChild(lien);
     liste.appendChild(li);
     liens.push(lien);
   }
 
+  var liPage = element('li', 'nav-item nav-item-page');
+  var lienPage = element('a', 'nav-a');
+  lienPage.href = PAGE.href;
+  lienPage.appendChild(libelle(PAGE.fr, PAGE.en));
+  liPage.appendChild(lienPage);
+  liste.appendChild(liPage);
+
   dock.appendChild(toggle);
   dock.appendChild(liste);
-  dock.appendChild(rail);
 
   var fragment = document.createDocumentFragment();
   fragment.appendChild(gap);
   fragment.appendChild(dock);
   slot.appendChild(fragment);
+
+  /* Le crochet de feuille partagee : pro.css retire le retrait d'ancre sous cet
+     attribut, pour qu'une ancre arrete la section visee sous la barre et non
+     derriere elle. Pose une fois, sans valeur pour la langue ni pour le
+     defilement. */
+  document.documentElement.setAttribute('data-nav', '1');
 
   /* --------------------------------------------------------------- langue */
 
@@ -286,8 +253,8 @@
      au moment ou l'observateur parle, et le calcul ne peut pas accuser un tour
      de retard. Le calcul lui-meme est deterministe et ne depend pas de l'ordre
      des notifications : la section courante est la derniere entree dont le haut
-     a franchi la ligne, donc une section hors liste (Missions, Realisations,
-     Certifications) laisse la derniere entree listee en place au lieu
+     a franchi la ligne, donc une section hors liste (Reperes, Missions,
+     Realisations, Adequation) laisse la derniere entree listee en place au lieu
      d'effacer le repere. */
   var SEUIL = 0.46;
   var actif = null;
@@ -314,9 +281,8 @@
   }
 
   /* L'echo visible et le nom de section sr-only viennent de la meme entree, donc
-     du meme libelle : les mots n'ont qu'une source, et les deux langues non plus.
-     Le visible est aria-hidden (nom du bouton fige, carte #47), le second entre
-     dans le nom (carte #52). */
+     du meme libelle : les mots n'ont qu'une source, et les deux langues non
+     plus. */
   function echo(cle) {
     var source = null;
     for (var k = 0; k < liens.length; k++) {
@@ -335,12 +301,11 @@
          de section, clone de la liste, donc aucune table de plus a tenir a jour
          quand un libelle change.
 
-         Le separateur est un deux-points, et pas la virgule de l'exemple de la
-         carte : Chrome joint deux contributions du nom par une espace, donc une
-         phrase qui commencerait par une virgule se lirait "Sommaire , section
-         Reperes". Mesure en CDP, puis corrige. Les deux-points supportent
-         l'espace qui les precede en francais, et la phrase reste une seule
-         unite : "Sommaire : section Reperes", "Contents : Highlights section". */
+         Le separateur est un deux-points, et pas une virgule : Chrome joint deux
+         contributions du nom par une espace, donc une phrase qui commencerait
+         par une virgule se lirait "Sommaire , section Parcours". Les deux-points
+         supportent l'espace qui les precede en francais, et la phrase reste une
+         seule unite. */
       var suite = element('span', mot.className);
       suite.lang = langueDuMot;
       suite.textContent = langueDuMot === 'en'
@@ -357,27 +322,27 @@
       var l = liens[k];
       if (l.getAttribute('data-nav') === cle) {
         l.setAttribute('aria-current', 'location');
-        l.classList.add('is-actif');
       } else {
         l.removeAttribute('aria-current');
-        l.classList.remove('is-actif');
-      }
-    }
-    /* Le rail est peint par le meme calcul, donc il ne peut pas designer un
-       autre chapitre que la liste : les deux lisent la meme cle, et la classe
-       ne fait que la peindre. Le rail reste aria-hidden avec ses liens hors de
-       l'ordre de tabulation : l'information accessible est celle de la liste. */
-    for (var r = 0; r < railLiens.length; r++) {
-      if (railLiens[r].getAttribute('href') === '#' + cle) {
-        railLiens[r].setAttribute('aria-current', 'location');
-      } else {
-        railLiens[r].removeAttribute('aria-current');
       }
     }
     echo(cle);
   }
 
-  function mesurer() { appliquer(cleCourante()); }
+  /* L'etat de defilement de la barre, ecrit seulement quand il change : un
+     attribut qui ne bouge pas ne relance aucune transition, et un rejeu du
+     module le retrouve identique. */
+  function poserEtat() {
+    var etat = window.pageYOffset <= 4 ? 'true' : 'false';
+    if (dock.getAttribute('data-nav-top') !== etat) {
+      dock.setAttribute('data-nav-top', etat);
+    }
+  }
+
+  function mesurer() {
+    poserEtat();
+    appliquer(cleCourante());
+  }
 
   /* Un seul calcul par image, quelle que soit la source du mouvement. */
   var attente = 0;
@@ -469,23 +434,14 @@
 
   /* ------------------------------------ atteindre la barre depuis le clavier */
 
-  /* Carte #47, point 2. Le slot est en fin de <body>, et le contrat le fige :
-     les six entrees sont donc les derniers arrets de tabulation du document, le
-     68e et les suivants, sans aucun raccourci. Le compte exact est dans le PROOF
-     de la carte, avec la liste des arrets qui precedent. Deux voies etaient
-     ouvertes : un lien d'evitement propre au module, ou une combinaison
-     documentee. Le lien d'evitement est ecarte, et pour une raison mesurable :
-     place dans ce slot, il serait lui aussi le 68e arret du document, donc il
-     n'eviterait rien. Une combinaison, elle, ne depend pas de l'ordre du
-     document : elle atteint la barre depuis n'importe ou dans la page.
-
-     Le prix du contrat reste ecrit ici : sans connaitre la combinaison, un
-     visiteur qui tabule depuis le haut du document traverse 67 arrets avant
-     d'entrer dans la barre. Ce module ne peut pas reduire ce nombre sans
-     deplacer son slot, et deplacer le slot est une decision d'integrateur, pas
-     une decision de module. La combinaison est donc le seul levier disponible,
-     et elle est declaree en aria-keyshortcuts pour qu'un lecteur d'ecran
-     l'annonce sur le bouton et sur la premiere entree.
+  /* Le slot est en fin de <body>, et le contrat le fige : les entrees sont donc
+     les derniers arrets de tabulation du document, sans aucun raccourci. Deux
+     voies etaient ouvertes : un lien d'evitement propre au module, ou une
+     combinaison documentee. Le lien d'evitement est ecarte, et pour une raison
+     mesurable : place dans ce slot, il serait lui aussi le dernier arret du
+     document, donc il n'eviterait rien. Une combinaison, elle, ne depend pas de
+     l'ordre du document : elle atteint la barre depuis n'importe ou dans la
+     page.
 
      Modificateur obligatoire, et pas une touche seule : pro.js tient deja une
      touche nue (X bascule le mode) et ignore les evenements qui portent Alt,

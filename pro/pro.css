@@ -2952,3 +2952,110 @@ html[data-rythme="1"] main > section > .label::before {
     animation: none;
   }
 }
+
+/* ------------------------------------------- cohesion FUI des cadres (carte #68) */
+
+/* Ce bloc ajoute des regles, et il n'en reecrit aucune : pas une valeur de cette
+   feuille ne change de place ici, et aucun selecteur ci-dessous ne vise .l-fr,
+   .l-en, .fr-only ou .en-only. Trois decisions le tiennent, toutes mesurees.
+
+   1. Tout est sous html.js, ou sous html[data-nav]. Sans execution, aucune de
+      ces regles ne s'applique : la page sans JavaScript reste exactement la
+      page editoriale que la porte compare a la base de la branche, au pixel.
+      C'est la meme raison que le bloc du rythme plus haut, et elle vaut pour
+      tout ce qui peint.
+   2. Le vocabulaire est celui du contrat, et rien de plus : des equerres
+      d'angle d'un pixel, des filets d'un pixel, une trame de fond. Aucun
+      libelle, aucun voyant, aucun compteur : ce bloc ne peut pas ajouter une
+      ligne de texte a la page, donc il ne peut pas y ajouter de decor textuel.
+   3. La modale UAC, la fenetre Coco, l'Explorateur et le demarrage XP gardent
+      leur style Windows, qui est assume et dont une carte est proprietaire.
+      Aucun selecteur d'ici ne les nomme. */
+
+/* La trame du mode Humain. Le mode Administrateur a deja la sienne, peinte dans
+   le fond du body avec son rideau ; le mode Humain recoit la meme trame, en
+   filets de --rule-soft, donc dans la couleur de filet de son propre theme.
+   L'echelle d'empilement n'a pas de place pour une couche de fond : z-index -1
+   la met sous tout ce qui se peint, hors de l'echelle 10 a 60, et
+   pointer-events la rend transparente au clic. 32 px de pas, comme la grille du
+   mode Administrateur, pour que les deux modes se lisent comme deux etats du
+   meme poste. */
+html.js:not([data-ray="xray"]) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--rule-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule-soft) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+/* Les deux cadres structurants du bloc Contact : la colonne de l'adresse, et
+   celle des deux appels. Une equerre a chaque coin, quatorze pixels de bras, la
+   couleur du filet du theme. La boite ne prend pas de bordure continue : quatre
+   equerres disent le cadre sans fermer la boite, et c'est ce qui distingue un
+   repere de mesure d'une carte. Le lavis de --veil-1 (5 % de l'accent) suffit a
+   lire la surface.
+
+   Le retrait interieur n'est pas un ornement : sans lui, les equerres tombent
+   sur le premier filet des entrees, et le cadre se lit comme une faute de marge.
+   --eq porte la longueur du bras pour les huit segments.
+
+   Ce que ce bloc ne cadre pas, et pourquoi. Les six cartes de certifications
+   sont peintes par le module #33 dans #slot-certs, qui masque ul.certs sous sa
+   classe d'etat : une equerre posee sur ul.certs ne serait peinte que sans
+   JavaScript, donc jamais la ou la carte se lit. Et pro.css n'a pas le droit de
+   poser une boite sur un enfant de slot, ni de styler une classe de module : le
+   cadre des certifications appartient a la feuille du module, pas a celle-ci. */
+html.js .contact-side,
+html.js .contact-calls {
+  --eq: 14px;
+
+  position: relative;
+  padding: clamp(.7rem, 1.6vw, 1rem) clamp(.8rem, 1.8vw, 1.1rem) clamp(.9rem, 2vw, 1.2rem);
+  background: var(--veil-1);
+}
+
+html.js .contact-side::before,
+html.js .contact-calls::before,
+html.js .contact-side::after,
+html.js .contact-calls::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(var(--rule), var(--rule)),
+    linear-gradient(var(--rule), var(--rule)),
+    linear-gradient(var(--rule), var(--rule)),
+    linear-gradient(var(--rule), var(--rule));
+  background-size: var(--eq) 1px, 1px var(--eq), var(--eq) 1px, 1px var(--eq);
+}
+
+/* Les deux coins du haut, puis les deux du bas : le meme dessin, retourne. */
+html.js .contact-side::before,
+html.js .contact-calls::before {
+  background-position: 0 0, 0 0, 100% 0, 100% 0;
+}
+
+html.js .contact-side::after,
+html.js .contact-calls::after {
+  background-position: 0 100%, 0 100%, 100% 100%, 100% 100%;
+}
+
+/* Le retrait d'ancre de la barre de #27. La barre est fixe en haut, donc une
+   ancre qui pose le haut d'une section au ras de la fenetre en mettrait la
+   premiere ligne derriere elle. Ce n'est pas une regle de la barre : la barre
+   n'a pas le droit de styler une section, c'est un module. L'attribut data-nav
+   est le crochet que nav.js pose sur <html>, exactement comme data-rythme, et
+   pro.css peint le retrait. La barre mesure 45 px, son jeton de hauteur plus le
+   filet d'un pixel : 44 px plus 8 px de respiration font 52, donc 7 px d'air
+   sous le filet. Une barre plus haute demandera ce chiffre-la, et pas un autre.
+   Mesure des deux largeurs : la barre fait 45 px a 360 comme a 1440. */
+html[data-nav="1"] main > section {
+  scroll-margin-top: calc(44px + .5rem);
+}

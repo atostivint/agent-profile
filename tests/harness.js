@@ -407,7 +407,7 @@
          projects.html are the two pages added on 2026-12-05. One shared date
          would claim a content change that did not happen. */
       const lastmods = (sitemapText.match(/<lastmod>[^<]+<\/lastmod>/g) || []).map(x => x.slice(9, -10));
-      const expectedLastmods = ['2026-12-12', '2026-12-12', '2026-12-13', '2026-12-05', '2026-12-05'];
+      const expectedLastmods = ['2026-12-12', '2026-12-12', '2026-12-16', '2026-12-05', '2026-12-05'];
       sitemapOk = sitemapRes.status === 200 && /<urlset[\s>]/.test(sitemapText) &&
                   locs.length === expected.length && expected.every((u, i) => locs[i] === u) &&
                   lastmods.length === expectedLastmods.length &&

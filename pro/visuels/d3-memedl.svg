@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
+  <!-- Figure D3 de l'explorateur, carte at-agent-profile#79. Contenu recopie de
+       at-agent-profile#76, noeud par noeud, sur le README de memedl.
+       Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
+       pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
+       Geometrie seule dans le style inline du jeton, jamais une teinte.
+       Cinq etages, 34 px entre deux etages, rayon 5, trait 1,5. L'etage 4 est
+       l'embranchement a trois : les trois branches partent du meme point et se
+       rejoignent, donc la figure ne se lit pas comme une rangee de trois cases. -->
+  <title>memedl : d'un partage X ou Instagram au dossier Memes du NAS</title>
+  <desc>Cinq etages. Le partage X ou Instagram arrive par le topic ntfy, memedl-ntfy en extrait la premiere URL et la poste sur POST /hook, la file serielle prend le relais. Puis trois branches partent du meme point : photo par gallery-dl, video par yt-dlp en bv*+ba, GIF par ffprobe sans audio puis ffmpeg. Les trois branches se rejoignent sur le dossier Memes du NAS, avec renommage atomique.</desc>
+
+  <rect class="ea-fond" x="0" y="0" width="300" height="300"/>
+
+  <!-- Etage 1 : le partage, et le topic sur lequel il arrive. -->
+  <rect class="ea-noeud" x="30" y="12" width="240" height="26" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="23" text-anchor="middle">partage X / Instagram</tspan>
+    <tspan class="l-en" lang="en" x="150" y="23" text-anchor="middle">X / Instagram share</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="33" text-anchor="middle">topic ntfy</tspan>
+    <tspan class="l-en" lang="en" x="150" y="33" text-anchor="middle">ntfy topic</tspan>
+  </text>
+
+  <!-- Etage 2 : l'abonne ntfy, qui poste la premiere URL sur /hook. -->
+  <rect class="ea-noeud" x="30" y="72" width="240" height="26" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="83" text-anchor="middle">memedl-ntfy</tspan>
+    <tspan class="l-en" lang="en" x="150" y="83" text-anchor="middle">memedl-ntfy</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="93" text-anchor="middle">premiere URL, POST /hook</tspan>
+    <tspan class="l-en" lang="en" x="150" y="93" text-anchor="middle">first URL, POST /hook</tspan>
+  </text>
+
+  <!-- Etage 3 : la file seriale du service. -->
+  <rect class="ea-noeud" x="90" y="132" width="120" height="18" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="144" text-anchor="middle">file serielle</tspan>
+    <tspan class="l-en" lang="en" x="150" y="144" text-anchor="middle">serial queue</tspan>
+  </text>
+
+  <!-- Etage 4 : l'embranchement a trois, un format par colonne. -->
+  <rect class="ea-noeud" x="2" y="184" width="92" height="46" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="48" y="202" text-anchor="middle">photo,</tspan>
+    <tspan class="l-fr" lang="fr" x="48" y="213" text-anchor="middle">gallery-dl</tspan>
+    <tspan class="l-en" lang="en" x="48" y="202" text-anchor="middle">photo,</tspan>
+    <tspan class="l-en" lang="en" x="48" y="213" text-anchor="middle">gallery-dl</tspan>
+  </text>
+
+  <rect class="ea-noeud" x="104" y="184" width="92" height="46" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="200" text-anchor="middle">video,</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="211" text-anchor="middle">yt-dlp</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="222" text-anchor="middle">bv*+ba</tspan>
+    <tspan class="l-en" lang="en" x="150" y="200" text-anchor="middle">video,</tspan>
+    <tspan class="l-en" lang="en" x="150" y="211" text-anchor="middle">yt-dlp</tspan>
+    <tspan class="l-en" lang="en" x="150" y="222" text-anchor="middle">bv*+ba</tspan>
+  </text>
+
+  <rect class="ea-noeud" x="206" y="184" width="92" height="46" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="252" y="200" text-anchor="middle">GIF, ffprobe</tspan>
+    <tspan class="l-fr" lang="fr" x="252" y="211" text-anchor="middle">sans audio</tspan>
+    <tspan class="l-fr" lang="fr" x="252" y="222" text-anchor="middle">puis ffmpeg</tspan>
+    <tspan class="l-en" lang="en" x="252" y="200" text-anchor="middle">GIF, ffprobe</tspan>
+    <tspan class="l-en" lang="en" x="252" y="211" text-anchor="middle">no audio,</tspan>
+    <tspan class="l-en" lang="en" x="252" y="222" text-anchor="middle">then ffmpeg</tspan>
+  </text>
+
+  <!-- Etage 5 : la destination, et son renommage atomique. -->
+  <rect class="ea-noeud" x="30" y="264" width="240" height="26" rx="5"/>
+  <text class="ea-lib">
+    <tspan class="l-fr" lang="fr" x="150" y="275" text-anchor="middle">dossier Memes du NAS</tspan>
+    <tspan class="l-en" lang="en" x="150" y="275" text-anchor="middle">Memes folder on the NAS</tspan>
+  </text>
+  <text class="ea-sous">
+    <tspan class="l-fr" lang="fr" x="150" y="285" text-anchor="middle">renommage atomique</tspan>
+    <tspan class="l-en" lang="en" x="150" y="285" text-anchor="middle">atomic rename</tspan>
+  </text>
+
+  <!-- La descente d'un etage au suivant : deux traits fleches, puis le tronc de
+       l'embranchement, puis la jonction sur le NAS. -->
+  <path class="ea-trait" d="M150 38V66"/>
+  <path class="ea-trait" d="M145 62L150 68L155 62"/>
+
+  <path class="ea-trait" d="M150 98V126"/>
+  <path class="ea-trait" d="M145 122L150 128L155 122"/>
+
+  <path class="ea-trait" d="M150 150V167"/>
+  <path class="ea-trait" d="M150 167L48 182"/>
+  <path class="ea-trait" d="M150 167V182"/>
+  <path class="ea-trait" d="M150 167L252 182"/>
+
+  <path class="ea-trait" d="M48 232L150 247"/>
+  <path class="ea-trait" d="M150 232V247"/>
+  <path class="ea-trait" d="M252 232L150 247"/>
+  <path class="ea-trait" d="M150 247V262"/>
+
+  <!-- Le jeton : la seule animation, et elle suit la colonne du milieu. -->
+  <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M150 12V290')"/>
+</svg>

@@ -43,12 +43,15 @@
   var SELECTEUR = '[role="treeitem"][aria-level="2"][aria-selected="true"]';
 
   /* Les quatre familles, nommees par ce que le depot porte deja. Les captures
-     sont les quatre images de img/projects/headers/ presentes au depot. Les
-     deux icones sont celles que la carte nomme ; tout projet qui n'a ni
-     capture ni schema tombe dans la meme famille, en repli, parce que
-     data/projects.json donne une icone a chaque projet. Un projet dont le nom
-     commence par busybar- prend la fausse barre : l'ecran est un emplacement,
-     donc une nouvelle horloge ne redemande pas de code. */
+     sont les quatre images de img/projects/headers/ presentes au depot. La
+     famille icone est celle qui reste : les trois projets que la repartition
+     de #34 laisse sans visuel (hermes-hindsight-plus, opencode-new-session,
+     et ha-carel-pcoweb, dont la photo attend le ticket humain), et, en repli,
+     tout projet qui n'a ni capture ni schema, parce que data/projects.json
+     donne une icone a chaque projet. Il n'y a donc pas de table des icones :
+     une troisieme liste ne servirait qu'a recopier ce repli. Un projet dont le
+     nom commence par busybar- prend la fausse barre : l'ecran est un
+     emplacement, donc une nouvelle horloge ne redemande pas de code. */
   var CAPTURES = ['hermes-vitals-light', 'hermes-whoami', 'offpeak', 'tronic-printer-app'];
   var SCHEMAS = {
     'hermes-adaptive-effort': 'd1-hermes-adaptive-effort',
@@ -61,7 +64,6 @@
     'opencode-a2a': 'd8-opencode-a2a',
     'hermes-compute-priority': 'd9-hermes-compute-priority'
   };
-  var ICONES = ['hermes-hindsight-plus', 'opencode-new-session'];
   var PROJETS = '../data/projects.json';
   var VISUELS = 'visuels/';
 
@@ -384,14 +386,14 @@
       var boite = document.createElement('div');
       boite.className = 'ea-schema';
       figure.appendChild(boite);
-      figure.appendChild(legende('Schema du projet', 'Project diagram'));
+      figure.appendChild(legende('Schéma du projet', 'Project diagram'));
       chargerSchema(SCHEMAS[slug], boite, generation);
     } else if (famille === 'busybar') {
       figure.appendChild(fausseBar(slug));
-      figure.appendChild(legende('Ecran de la BUSY Bar', 'BUSY Bar screen'));
+      figure.appendChild(legende('Écran de la BUSY Bar', 'BUSY Bar screen'));
     } else {
       figure.appendChild(iconeDe(slug, feuille));
-      figure.appendChild(legende('Icone du projet', 'Project icon'));
+      figure.appendChild(legende('Icône du projet', 'Project icon'));
     }
 
     racine.appendChild(figure);
@@ -447,8 +449,8 @@
   });
 
   /* keyup vise l'element qui a le focus : les fleches deplacent le focus sans
-     changer la selection, Entree et Espace selectionnent, et la comparaison au
-     projet courant fait le tri sans rien deviner. */
+     changer la selection, la touche de validation et Espace selectionnent, et
+     la comparaison au projet courant fait le tri sans rien deviner. */
   document.addEventListener('keyup', function (ev) {
     if (dansArbre(ev.target)) {
       relire();

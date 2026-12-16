@@ -1,36 +1,139 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%">
-  <title>hermes-adaptive-effort</title>
-  <desc><tspan class="l-fr" lang="fr">Schéma du plugin hermes-adaptive-effort : ta requête, le scorer System One Jev en 2 s qui juge la tâche, la rangée low medium high dont un seul niveau s'allume, puis le modèle de conversation qui répond. Le repli latéral porte scoring rate, la requête part inchangée.</tspan><tspan class="l-en" lang="en">Diagram of the hermes-adaptive-effort plugin: your request, the System One Jev scorer judging the task in 2 s, the low medium high row where a single level lights up, then the conversation model answering. The lateral fallback carries scoring rate, the request continues unchanged.</tspan></desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" class="ea-svg d1-svg" role="img" aria-labelledby="d1-title d1-desc">
+  <title id="d1-title">hermes-adaptive-effort - Adaptive Effort Routing</title>
+  <desc id="d1-desc">A prompt passes through a fast decision model that picks low, medium or high reasoning effort for the LLM, with a direct fallback bypass.</desc>
+  <style>
+    .d1-svg {
+      font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+      --c-bg: var(--bg, #0c1116);
+      --c-panel: var(--panel, #111a21);
+      --c-rule: var(--rule, #26333d);
+      --c-rule-soft: var(--rule-soft, #1b2730);
+      --c-ink: var(--ink, #eaf0f6);
+      --c-ink2: var(--ink-2, #bcc9d5);
+      --c-ink3: var(--ink-3, #a2b3c0);
+      --c-acc: var(--accent, #5ec8e8);
+      --c-sel: var(--sel, #16222c);
+      --c-veil: var(--veil-2, rgba(94, 200, 232, .12));
+    }
+    .d1-bg { fill: var(--c-bg); }
+    .d1-box { fill: var(--c-panel); stroke: var(--c-rule); stroke-width: 1.5; }
+    .d1-rail { fill: none; stroke: var(--c-rule); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .d1-rail-on { fill: none; stroke: var(--c-acc); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .d1-fallback { fill: none; stroke: var(--c-ink3); stroke-width: 1.25; stroke-dasharray: 4 4; opacity: .5; }
+    .d1-txt { fill: var(--c-ink); font-size: 11.5px; font-weight: 600; }
+    .d1-sub { fill: var(--c-ink3); font-size: 9px; letter-spacing: .05em; }
+    .d1-tag { fill: var(--c-ink2); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; }
 
-  <rect class="ea-fond" x="0" y="0" width="300" height="300"></rect>
+    .d1-ring-track { fill: none; stroke: var(--c-rule); stroke-width: 2; }
+    .d1-ring-scan  { fill: none; stroke: var(--c-acc); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 28 72; transform-origin: 204px 96px; animation: d1-spin 3s linear infinite; }
+    .d1-pulse-in   { fill: var(--c-acc); opacity: 0; animation: d1-in 3s ease-in-out infinite; }
+    .d1-glow       { fill: var(--c-veil); opacity: 0; animation: d1-flash 3s ease-in-out infinite; }
 
-  <path class="ea-trait" d="M24 39 L24 63"></path>
-  <path class="ea-trait" d="M24 73 L24 156"></path>
-  <path class="ea-trait" d="M24 156 L192 156"></path>
-  <path class="ea-trait" d="M132 161 L132 180 L24 180 L24 191"></path>
-  <path class="ea-trait" d="M24 201 L24 282 L12 282 L12 34 L24 34"></path>
-  <path class="ea-trait" d="M29 68 L272 68 L272 226 L258 226"></path>
+    .d1-c1 { animation: d1-chip1 9s ease-in-out infinite; }
+    .d1-c2 { animation: d1-chip2 9s ease-in-out infinite; }
+    .d1-c3 { animation: d1-chip3 9s ease-in-out infinite; }
+    .d1-p1 { opacity: 0; animation: d1-path1 9s ease-in-out infinite; }
+    .d1-p2 { opacity: 0; animation: d1-path2 9s ease-in-out infinite; }
+    .d1-p3 { opacity: 0; animation: d1-path3 9s ease-in-out infinite; }
 
-  <circle class="ea-noeud" cx="24" cy="34" r="5"></circle>
-  <circle class="ea-noeud" cx="24" cy="68" r="5"></circle>
-  <circle class="ea-noeud" cx="72" cy="156" r="5"></circle>
-  <circle class="ea-noeud is-on" cx="132" cy="156" r="5"></circle>
-  <circle class="ea-noeud" cx="192" cy="156" r="5"></circle>
-  <circle class="ea-noeud" cx="24" cy="196" r="5"></circle>
-  <circle class="ea-noeud" cx="252" cy="226" r="5"></circle>
+    .d1-b1 { fill: var(--c-acc); animation: d1-bar1 9s ease-in-out infinite; }
+    .d1-b2 { fill: var(--c-acc); animation: d1-bar2 9s ease-in-out infinite; }
+    .d1-b3 { fill: var(--c-acc); animation: d1-bar3 9s ease-in-out infinite; }
 
-  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="38">ta requête</tspan><tspan class="l-en" lang="en" x="40" y="49">your request</tspan></text>
+    @keyframes d1-spin { to { transform: rotate(360deg); } }
+    @keyframes d1-in {
+      0% { transform: translateX(0); opacity: 0; }
+      14% { opacity: 1; }
+      40% { transform: translateX(48px); opacity: 1; }
+      48%, 100% { transform: translateX(52px); opacity: 0; }
+    }
+    @keyframes d1-flash {
+      0%, 28% { opacity: 0; }
+      42%, 58% { opacity: 1; }
+      75%, 100% { opacity: 0; }
+    }
+    @keyframes d1-chip1 { 0%, 10% { fill: var(--c-panel); stroke: var(--c-rule); } 15%, 30% { fill: var(--c-sel); stroke: var(--c-acc); } 35%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d1-chip2 { 0%, 43% { fill: var(--c-panel); stroke: var(--c-rule); } 48%, 63% { fill: var(--c-sel); stroke: var(--c-acc); } 68%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d1-chip3 { 0%, 76% { fill: var(--c-panel); stroke: var(--c-rule); } 81%, 96% { fill: var(--c-sel); stroke: var(--c-acc); } 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d1-path1 { 0%, 10% { opacity: 0; } 15%, 30% { opacity: 1; } 35%, 100% { opacity: 0; } }
+    @keyframes d1-path2 { 0%, 43% { opacity: 0; } 48%, 63% { opacity: 1; } 68%, 100% { opacity: 0; } }
+    @keyframes d1-path3 { 0%, 76% { opacity: 0; } 81%, 96% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes d1-bar1 { 0%, 14% { opacity: .2; } 18%, 31% { opacity: 1; } 35%, 47% { opacity: .2; } 51%, 64% { opacity: 1; } 68%, 80% { opacity: .2; } 84%, 96% { opacity: 1; } 100% { opacity: .2; } }
+    @keyframes d1-bar2 { 0%, 47% { opacity: .2; } 51%, 64% { opacity: 1; } 68%, 80% { opacity: .2; } 84%, 96% { opacity: 1; } 100% { opacity: .2; } }
+    @keyframes d1-bar3 { 0%, 80% { opacity: .2; } 84%, 96% { opacity: 1; } 100% { opacity: .2; } }
 
-  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="83">Jev, système 1, 2 s</tspan><tspan class="l-en" lang="en" x="40" y="106">Jev, System One, 2 s</tspan></text>
-  <text class="ea-sous" x="40"><tspan class="l-fr" lang="fr" x="40" y="95">le scorer juge la tâche</tspan><tspan class="l-en" lang="en" x="40" y="118">the scorer judges the task</tspan></text>
+    @media (prefers-reduced-motion: reduce) {
+      .d1-ring-scan, .d1-pulse-in, .d1-glow,
+      .d1-c1, .d1-c2, .d1-c3, .d1-p1, .d1-p2, .d1-p3,
+      .d1-b1, .d1-b2, .d1-b3 { animation: none !important; }
+      .d1-pulse-in { display: none; }
+      .d1-c2 { fill: var(--c-sel); stroke: var(--c-acc); }
+      .d1-p2 { opacity: 1; }
+      .d1-b1, .d1-b2 { opacity: 1; }
+      .d1-b3 { opacity: .2; }
+    }
+  </style>
 
-  <text class="ea-lib" text-anchor="middle"><tspan class="l-fr" lang="fr" x="72" y="134">low</tspan><tspan class="l-en" lang="en" x="72" y="145">low</tspan></text>
-  <text class="ea-lib" text-anchor="middle"><tspan class="l-fr" lang="fr" x="132" y="134">medium</tspan><tspan class="l-en" lang="en" x="132" y="145">medium</tspan></text>
-  <text class="ea-lib" text-anchor="middle"><tspan class="l-fr" lang="fr" x="192" y="134">high</tspan><tspan class="l-en" lang="en" x="192" y="145">high</tspan></text>
+  <rect class="d1-bg" width="640" height="240" rx="6"/>
 
-  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="200">le modèle de conversation répond</tspan><tspan class="l-en" lang="en" x="40" y="211">the conversation model answers</tspan></text>
+  <!-- Static rails -->
+  <line class="d1-rail" x1="106" y1="96" x2="152" y2="96"/>
+  <path class="d1-rail" d="M 256 96 C 288 96, 292 48, 330 48"/>
+  <path class="d1-rail" d="M 256 96 L 330 96"/>
+  <path class="d1-rail" d="M 256 96 C 288 96, 292 144, 330 144"/>
+  <path class="d1-rail" d="M 426 48 C 462 48, 466 96, 500 96"/>
+  <path class="d1-rail" d="M 426 96 L 500 96"/>
+  <path class="d1-rail" d="M 426 144 C 462 144, 466 96, 500 96"/>
 
-  <text class="ea-sous" text-anchor="end"><tspan class="l-fr" lang="fr" x="244" y="222">scoring rate,</tspan><tspan class="l-fr" lang="fr" x="244" y="233">la requête part inchangée</tspan><tspan class="l-en" lang="en" x="244" y="244">scoring rate,</tspan><tspan class="l-en" lang="en" x="244" y="255">the request continues unchanged</tspan></text>
+  <!-- Active rails -->
+  <g class="d1-p1">
+    <path class="d1-rail-on" d="M 256 96 C 288 96, 292 48, 330 48"/>
+    <path class="d1-rail-on" d="M 426 48 C 462 48, 466 96, 500 96"/>
+  </g>
+  <g class="d1-p2">
+    <path class="d1-rail-on" d="M 256 96 L 330 96"/>
+    <path class="d1-rail-on" d="M 426 96 L 500 96"/>
+  </g>
+  <g class="d1-p3">
+    <path class="d1-rail-on" d="M 256 96 C 288 96, 292 144, 330 144"/>
+    <path class="d1-rail-on" d="M 426 144 C 462 144, 466 96, 500 96"/>
+  </g>
 
-  <circle class="ea-jeton" r="3" style="offset-path: path('M24 34 L24 68 L24 156 L132 156 L132 180 L24 180 L24 282 L12 282 L12 34 Z')"></circle>
+  <circle class="d1-pulse-in" cx="104" cy="96" r="3.5"/>
+
+  <!-- Fallback bypass -->
+  <path class="d1-fallback" d="M 204 144 L 204 200 L 558 200 L 558 138"/>
+  <rect class="d1-box" x="318" y="187" width="124" height="26" rx="4"/>
+  <text class="d1-sub" x="380" y="203" text-anchor="middle">FALLBACK</text>
+
+  <!-- 1. Prompt -->
+  <rect class="d1-box" x="22" y="72" width="84" height="48" rx="6"/>
+  <text class="d1-txt" x="64" y="100" text-anchor="middle">Prompt</text>
+
+  <!-- 2. Decision Model -->
+  <rect class="d1-box" x="152" y="50" width="104" height="92" rx="8"/>
+  <rect class="d1-glow" x="154" y="52" width="100" height="88" rx="7"/>
+  <circle class="d1-ring-track" cx="204" cy="96" r="18"/>
+  <circle class="d1-ring-scan"  cx="204" cy="96" r="18"/>
+  <text class="d1-txt" x="204" y="99" text-anchor="middle" style="font-size:10px">S1</text>
+  <text class="d1-sub" x="204" y="66" text-anchor="middle">DECISION</text>
+  <text class="d1-sub" x="204" y="131" text-anchor="middle">≤ 2 s</text>
+
+  <!-- 3. Effort tiers -->
+  <rect class="d1-box d1-c1" x="330" y="32" width="96" height="32" rx="5"/>
+  <text class="d1-tag" x="378" y="52" text-anchor="middle">LOW</text>
+
+  <rect class="d1-box d1-c2" x="330" y="80" width="96" height="32" rx="5"/>
+  <text class="d1-tag" x="378" y="100" text-anchor="middle">MEDIUM</text>
+
+  <rect class="d1-box d1-c3" x="330" y="128" width="96" height="32" rx="5"/>
+  <text class="d1-tag" x="378" y="148" text-anchor="middle">HIGH</text>
+
+  <!-- 4. LLM + budget gauge -->
+  <rect class="d1-box" x="500" y="60" width="118" height="72" rx="6"/>
+  <text class="d1-txt" x="559" y="84" text-anchor="middle">LLM</text>
+  <text class="d1-sub" x="559" y="99" text-anchor="middle">BUDGET</text>
+  <rect class="d1-b1" x="520" y="110" width="22" height="8" rx="2"/>
+  <rect class="d1-b2" x="548" y="110" width="22" height="8" rx="2"/>
+  <rect class="d1-b3" x="576" y="110" width="22" height="8" rx="2"/>
 </svg>

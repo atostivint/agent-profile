@@ -69,6 +69,10 @@ qui réordonne une fois, après les six lots.
 | #39 | registre de compétences et fiche partagée | `css/skills-registry.css`, `js/skills-registry.js` | `#slot-skills-parcours`, `#slot-skills-projets` | fin de `<section id="parcours">`, après `#slot-timeline` ; fin de `<section id="projets">`, après le `xray-note` qui cite `data/projects.json` |
 | #6 | pop-up et démarrage Windows XP | `css/retro-boot.css`, `js/retro-boot.js` | `#slot-retro-boot` | fin de `<body>`, juste avant `.boot-veil` |
 
+Les visuels de `pro/visuels/` ne sont pas peints par `pro/css/explorer-anim.css`. Chaque SVG porte sa propre feuille `<style>` scopee a ses classes : ses `@keyframes`, ses jetons de `pro.css` (appeles par `var(--...)` avec une valeur de repli) et son repli `prefers-reduced-motion` vivent dans le fichier. `explorer-anim.js` injecte le fichier tel quel, parse par un template, et ne retire que les `<script>` : la feuille `<style>` reste intacte, `importNode` la conserve. Seuls les deux schemas historiques `d3` et `d8` dependent encore des neuf classes partagees de la feuille du module.
+
+Le boitier de la fausse BUSY Bar est le SVG officiel `busybar-device.svg` (viewBox `356 -8 1208 392`), pas un cadre CSS. Le `<picture>` se cale sur l'ecran 72 x 16 du boitier en `left: 5.30%`, `top: 23.98%`, `width: 89.40%`, `height: 61.22%`, avec `image-rendering: pixelated` ; le `<source>` `-poster.webp` couvre `prefers-reduced-motion: reduce`. Les bandes `bb-scan-1` et `bb-scan-2` du SVG s'effacent des qu'un WebP est reellement monte, et l'attribut `hidden` reste sobre en cas de 404.
+
 ## Page hors modules
 
 `pro/ia.html` est une page, pas un module, et elle n'a donc pas de ligne dans la table ci-dessus. Ce

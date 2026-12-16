@@ -1,37 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%">
-  <title>bc250-gateway</title>
-  <desc><tspan class="l-fr" lang="fr">Schéma de bc250-gateway : un P0 interactif arrive, la prise passe ON avec N requêtes pour un seul réveil, le boot prend 50 s pendant que /health répond et que le SSE porte bc250-waking. Un P2 batch de nuit attend la fenêtre off-peak, sinon 503 Retry-After, et la file vide dort en SLEEP. Le retour vers le P0 porte l'arrêt en 3 temps : shutdown, /health muet, 90 s, prise OFF.</tspan><tspan class="l-en" lang="en">Diagram of bc250-gateway: a P0 interactive request arrives, the prise goes ON with N requests for a single wake, the boot takes 50 s while /health answers and the SSE carries bc250-waking. A P2 night batch waits for the off-peak window, otherwise 503 Retry-After, and the empty queue sleeps in SLEEP. The return to P0 carries the three-stage stop: shutdown, /health silent, 90 s, prise OFF.</tspan></desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" class="ea-svg d2-svg" role="img" aria-labelledby="d2-title d2-desc">
+  <title id="d2-title">bc250-gateway - On-Demand Wake and Power Gating</title>
+  <desc id="d2-desc">Interactive, batch, and realtime audio requests trigger a Home Assistant wake, boot the BC-250 node, stream inference, then power off when idle to limit power consumption.</desc>
+  <style>
+    .d2-svg {
+      font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+      --c-bg: var(--bg, #0c1116);
+      --c-panel: var(--panel, #111a21);
+      --c-rule: var(--rule, #26333d);
+      --c-ink: var(--ink, #eaf0f6);
+      --c-ink2: var(--ink-2, #bcc9d5);
+      --c-ink3: var(--ink-3, #a2b3c0);
+      --c-acc: var(--accent, #5ec8e8);
+      --c-sel: var(--sel, #16222c);
+      --c-track: var(--bar-track, #1b2731);
+    }
+    .d2-bg { fill: var(--c-bg); }
+    .d2-box { fill: var(--c-panel); stroke: var(--c-rule); stroke-width: 1.5; }
+    .d2-rail { fill: none; stroke: var(--c-rule); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .d2-txt { fill: var(--c-ink); font-size: 11px; font-weight: 600; }
+    .d2-sub { fill: var(--c-ink3); font-size: 8.8px; letter-spacing: .05em; }
 
-  <rect class="ea-fond" x="0" y="0" width="300" height="300"></rect>
+    /* 3 workloads highlight sequentially during active cycle */
+    .d2-w1 { animation: d2-wl1 10s ease-in-out infinite; }
+    .d2-w2 { animation: d2-wl2 10s ease-in-out infinite; }
+    .d2-w3 { animation: d2-wl3 10s ease-in-out infinite; }
 
-  <path class="ea-trait" d="M24 33 L24 57"></path>
-  <path class="ea-trait" d="M24 67 L24 91"></path>
-  <path class="ea-trait" d="M24 101 L24 125"></path>
-  <path class="ea-trait" d="M24 135 L24 191"></path>
-  <path class="ea-trait is-retour" d="M24 201 L24 232 L12 232 L12 20 L24 20"></path>
-  <path class="ea-trait is-retour" d="M18 13 L24 20 L30 13"></path>
+    /* Lifecycle 10s */
+    .d2-wake-box  { animation: d2-s-wake  10s ease-in-out infinite; }
+    .d2-ripple    { fill: none; stroke: var(--c-acc); stroke-width: 1.8; opacity: 0; transform-origin: 222px 92px; animation: d2-rip 10s ease-out infinite; }
+    .d2-boot-box  { animation: d2-s-boot  10s ease-in-out infinite; }
+    .d2-boot-bar  { fill: var(--c-acc); transform-origin: 332px 107px; animation: d2-bar 10s ease-in-out infinite; }
+    .d2-ready-box { animation: d2-s-ready 10s ease-in-out infinite; }
+    .d2-led       { fill: var(--c-acc); animation: d2-led-on 10s ease-in-out infinite; }
+    .d2-off-arc   { fill: none; stroke: var(--c-acc); stroke-width: 1.8; stroke-dasharray: 6 4; opacity: .28; animation: d2-off 10s linear infinite; }
+    .d2-off-box   { animation: d2-s-off 10s ease-in-out infinite; }
 
-  <circle class="ea-noeud" cx="24" cy="28" r="5"></circle>
-  <circle class="ea-noeud" cx="24" cy="62" r="5"></circle>
-  <circle class="ea-noeud" cx="24" cy="96" r="5"></circle>
-  <circle class="ea-noeud" cx="24" cy="130" r="5"></circle>
-  <circle class="ea-noeud" cx="24" cy="196" r="5"></circle>
+    @keyframes d2-wl1 { 0%, 16% { fill: var(--c-sel); stroke: var(--c-acc); } 22%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d2-wl2 { 0%, 44% { fill: var(--c-panel); stroke: var(--c-rule); } 48%, 58% { fill: var(--c-sel); stroke: var(--c-acc); } 62%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d2-wl3 { 0%, 58% { fill: var(--c-panel); stroke: var(--c-rule); } 60%, 72% { fill: var(--c-sel); stroke: var(--c-acc); } 76%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
 
-  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="32">P0 interactif</tspan><tspan class="l-en" lang="en" x="40" y="43">P0 interactive</tspan></text>
+    @keyframes d2-s-wake  { 0%, 5%  { fill: var(--c-panel); stroke: var(--c-rule); } 10%, 24% { fill: var(--c-sel); stroke: var(--c-acc); } 30%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d2-rip     { 0%, 7%  { transform: scale(.7); opacity: 0; } 12% { opacity: .95; } 25%, 100% { transform: scale(1.7); opacity: 0; } }
+    @keyframes d2-s-boot  { 0%, 22% { fill: var(--c-panel); stroke: var(--c-rule); } 26%, 46% { fill: var(--c-sel); stroke: var(--c-acc); } 52%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d2-bar     { 0%, 24% { transform: scaleX(0); opacity: .2; } 45% { transform: scaleX(1); opacity: 1; } 52%, 100% { transform: scaleX(1); opacity: .25; } }
+    @keyframes d2-s-ready { 0%, 45% { fill: var(--c-panel); stroke: var(--c-rule); } 49%, 74% { fill: var(--c-sel); stroke: var(--c-acc); } 80%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d2-led-on  { 0%, 45% { opacity: .2; } 50%, 72% { opacity: 1; } 80%, 100% { opacity: .2; } }
+    @keyframes d2-off     { 0%, 74% { opacity: .25; stroke-dashoffset: 0; } 80%, 96% { opacity: 1; stroke-dashoffset: -44; } 100% { opacity: .25; stroke-dashoffset: -48; } }
+    @keyframes d2-s-off   { 0%, 76% { fill: var(--c-panel); stroke: var(--c-rule); } 82%, 95% { fill: var(--c-sel); stroke: var(--c-acc); } 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
 
-  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="66">prise ON</tspan><tspan class="l-en" lang="en" x="40" y="77">socket ON</tspan></text>
-  <text class="ea-sous" x="112"><tspan class="l-fr" lang="fr" x="112" y="66">N requêtes, un seul réveil</tspan><tspan class="l-en" lang="en" x="112" y="77">N requests, a single wake</tspan></text>
+    @media (prefers-reduced-motion: reduce) {
+      .d2-w1, .d2-w2, .d2-w3, .d2-wake-box, .d2-ripple, .d2-boot-box, .d2-boot-bar,
+      .d2-ready-box, .d2-led, .d2-off-arc, .d2-off-box { animation: none !important; }
+      .d2-ripple { display: none; }
+      .d2-ready-box { fill: var(--c-sel); stroke: var(--c-acc); }
+      .d2-boot-bar { transform: scaleX(1); opacity: .8; }
+      .d2-led { opacity: 1; }
+      .d2-off-arc { opacity: .65; }
+    }
+  </style>
 
-  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="100">boot 50 s</tspan><tspan class="l-en" lang="en" x="40" y="111">boot 50 s</tspan></text>
-  <text class="ea-sous" x="112"><tspan class="l-fr" lang="fr" x="112" y="100">/health répond, SSE : bc250-waking</tspan><tspan class="l-en" lang="en" x="112" y="111">/health answers, SSE: bc250-waking</tspan></text>
+  <rect class="d2-bg" width="640" height="260" rx="6"/>
+  <text class="d2-sub" x="24" y="20">WORKLOADS</text>
+  <text class="d2-sub" x="174" y="20">HOME ASSISTANT</text>
+  <text class="d2-sub" x="322" y="20">BOOT</text>
+  <text class="d2-sub" x="492" y="20">NODE</text>
 
-  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="134">P2 batch de nuit</tspan><tspan class="l-en" lang="en" x="40" y="145">P2 night batch</tspan></text>
-  <text class="ea-sous" x="40"><tspan class="l-fr" lang="fr" x="40" y="156">fenêtre off-peak, sinon 503 Retry-After</tspan><tspan class="l-en" lang="en" x="40" y="167">off-peak window, else 503 Retry-After</tspan></text>
+  <!-- 3 workload inputs -->
+  <rect class="d2-box d2-w1" x="22" y="34" width="114" height="32" rx="5"/>
+  <text class="d2-txt" x="79" y="54" text-anchor="middle">Interactive</text>
 
-  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="200">file vide</tspan><tspan class="l-en" lang="en" x="40" y="211">file empty</tspan></text>
-  <text class="ea-sous" x="112"><tspan class="l-fr" lang="fr" x="112" y="200">SLEEP</tspan><tspan class="l-en" lang="en" x="112" y="211">SLEEP</tspan></text>
+  <rect class="d2-box d2-w2" x="22" y="76" width="114" height="32" rx="5"/>
+  <text class="d2-txt" x="79" y="96" text-anchor="middle">Batch</text>
 
-  <text class="ea-sous" x="40"><tspan class="l-fr" lang="fr" x="40" y="246">arrêt en 3 temps : shutdown, /health muet,</tspan><tspan class="l-fr" lang="fr" x="40" y="257">90 s, prise OFF</tspan><tspan class="l-en" lang="en" x="40" y="268">three-stage stop: shutdown, /health silent,</tspan><tspan class="l-en" lang="en" x="40" y="279">90 s, socket OFF</tspan></text>
+  <rect class="d2-box d2-w3" x="22" y="118" width="114" height="32" rx="5"/>
+  <text class="d2-txt" x="79" y="138" text-anchor="middle">Realtime Audio</text>
 
-  <circle class="ea-jeton" r="3" style="offset-path: path('M24 28 L24 62 L24 96 L24 130 L24 196 L24 232 L12 232 L12 20 L24 20 Z')"></circle>
+  <!-- Rails -->
+  <path class="d2-rail" d="M 136 50 C 154 50, 156 92, 172 92"/>
+  <line class="d2-rail" x1="136" y1="92" x2="172" y2="92"/>
+  <path class="d2-rail" d="M 136 134 C 154 134, 156 92, 172 92"/>
+  <line class="d2-rail" x1="274" y1="92" x2="320" y2="92"/>
+  <line class="d2-rail" x1="448" y1="92" x2="490" y2="92"/>
+
+  <!-- Power-off return arc -->
+  <path class="d2-off-arc" d="M 554 128 L 554 204 L 222 204 L 222 128"/>
+
+  <!-- HA Wake -->
+  <rect class="d2-box d2-wake-box" x="172" y="56" width="102" height="72" rx="6"/>
+  <circle class="d2-ripple" cx="222" cy="92" r="14"/>
+  <text class="d2-txt" x="223" y="88" text-anchor="middle">HA Wake</text>
+  <text class="d2-sub" x="223" y="104" text-anchor="middle">POWER ON</text>
+
+  <!-- Boot -->
+  <rect class="d2-box d2-boot-box" x="320" y="56" width="128" height="72" rx="6"/>
+  <text class="d2-txt" x="384" y="80" text-anchor="middle">Boot 50 s</text>
+  <text class="d2-sub" x="384" y="95" text-anchor="middle">SSE WAKING</text>
+  <rect x="332" y="104" width="104" height="7" rx="3" fill="var(--c-track)"/>
+  <rect class="d2-boot-bar" x="332" y="104" width="104" height="7" rx="3"/>
+
+  <!-- Ready -->
+  <rect class="d2-box d2-ready-box" x="490" y="56" width="128" height="72" rx="6"/>
+  <circle class="d2-led" cx="508" cy="76" r="4"/>
+  <text class="d2-txt" x="560" y="80" text-anchor="middle">BC-250</text>
+  <text class="d2-sub" x="554" y="98" text-anchor="middle">READY · STREAM</text>
+
+  <!-- Power Off -->
+  <rect class="d2-box d2-off-box" x="284" y="182" width="212" height="44" rx="6"/>
+  <text class="d2-txt" x="390" y="201" text-anchor="middle">Idle → HA Power Off</text>
+  <text class="d2-sub" x="390" y="216" text-anchor="middle">90 s · 0 W STANDBY</text>
 </svg>

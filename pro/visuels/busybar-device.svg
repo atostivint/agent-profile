@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="356 -8 1208 392" class="ea-svg bb-svg" role="img" aria-labelledby="bb-title bb-desc">
+  <title id="bb-title">BUSY Bar - Official Vector Silhouette (72×16 Matrix)</title>
+  <desc id="bb-desc">Official BUSY Bar front hardware silhouette from busy.app with top controls, knurled wheel, smoked glass visor, and exact 4.5:1 (72×16) screen slot for animated WebP captures.</desc>
+  <defs>
+    <!-- 72x16 LED matrix grid over 1080x240 screen (15 units per LED) -->
+    <pattern id="bb-grid" width="15" height="15" patternUnits="userSpaceOnUse">
+      <rect width="15" height="15" fill="none" stroke="#000000" stroke-width="2.2" opacity=".52"/>
+    </pattern>
+    <linearGradient id="bb-sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity=".015"/>
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".04"/>
+    </linearGradient>
+    <clipPath id="bb-screen-clip">
+      <rect x="420" y="86" width="1080" height="240" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .bb-svg {
+      font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+      --c-bg: var(--bg, #0c1116);
+      --c-panel: var(--panel, #111a21);
+      --c-rule: var(--rule, #26333d);
+      --c-ink: var(--ink, #eaf0f6);
+      --c-ink2: var(--ink-2, #bcc9d5);
+      --c-ink3: var(--ink-3, #a2b3c0);
+      --c-acc: var(--accent, #5ec8e8);
+    }
+    .bb-shell   { fill: var(--c-panel); stroke: var(--c-ink3); stroke-width: 4.7; stroke-miterlimit: 10; }
+    .bb-bezel   { fill: #070a0f; stroke: var(--c-rule); stroke-width: 4.7; stroke-miterlimit: 10; }
+    .bb-ctrl    { fill: var(--c-panel); stroke: var(--c-ink3); stroke-width: 4.7; stroke-miterlimit: 10; }
+    .bb-rib     { fill: var(--c-ink3); opacity: .7; }
+    .bb-scan-1  { fill: var(--c-acc); opacity: .24; animation: bb-sweep 2.8s ease-in-out infinite; }
+    .bb-scan-2  { fill: var(--c-acc); opacity: .92; animation: bb-sweep 2.8s ease-in-out infinite; }
+    .bb-cap     { fill: var(--c-ink3); font-size: 20px; letter-spacing: .08em; }
+
+    @keyframes bb-sweep {
+      0%, 100% { transform: translateX(0); }
+      50%      { transform: translateX(915px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bb-scan-1, .bb-scan-2 { animation: none !important; transform: translateX(450px); }
+    }
+  </style>
+
+  <!-- Official top-left button (Back / Mode) -->
+  <path class="bb-ctrl" d="M657.42 10.5119C655.013 8.01006 651.72 6.58496 648.268 6.58496H504.459C501.007 6.58496 497.682 8.01006 495.307 10.5119L492.108 13.8688C490.968 15.0406 490.367 16.624 490.367 18.2391V43.6692H662.392V18.2074C662.392 16.5923 661.759 15.0089 660.65 13.8371L657.452 10.4802L657.42 10.5119Z"/>
+  <path fill="none" stroke="var(--c-rule)" stroke-width="4" d="M490.367 18.5241H662.392"/>
+
+  <!-- Official wide center button (Start / Pause) -->
+  <path class="bb-ctrl" d="M1245.93 9.30211V8.41538C1245.93 7.71867 1245.8 7.11696 1245.48 6.57859C1243.83 3.66505 1237.88 3 1229.36 3H691.814C683.295 3 677.341 3.66505 675.695 6.57859C675.391 6.89477 674.784 9.9416 674.784 13.5633V30.3621H688.892V45.0693H1232.33V30.3621H1245.93V9.30211Z"/>
+  <path fill="none" stroke="var(--c-rule)" stroke-width="4" d="M688.892 30.3856H1232.33"/>
+
+  <!-- Official top-right knurled scroll wheel -->
+  <path class="bb-ctrl" d="M1424.96 6.58496H1281.16C1277.7 6.58496 1274.38 8.01006 1272 10.5119L1268.81 13.8688C1267.67 15.0406 1267.06 16.624 1267.06 18.2391V43.6692H1439.06V18.2074C1439.06 12.1408 1430.36 6.58496 1424.96 6.58496Z"/>
+  <path fill="none" stroke="var(--c-rule)" stroke-width="4" d="M1267.06 18.3025H1439.06"/>
+  <!-- 13 official wheel ribs -->
+  <g class="bb-rib">
+    <rect x="1277.97" y="24" width="3.35" height="19.67" rx="1.6"/>
+    <rect x="1290.16" y="24" width="3.36" height="19.67" rx="1.6"/>
+    <rect x="1302.43" y="24" width="3.35" height="19.67" rx="1.6"/>
+    <rect x="1314.64" y="24" width="3.36" height="19.67" rx="1.6"/>
+    <rect x="1326.89" y="24" width="3.36" height="19.67" rx="1.6"/>
+    <rect x="1339.16" y="24" width="3.35" height="19.67" rx="1.6"/>
+    <rect x="1351.38" y="24" width="3.35" height="19.67" rx="1.6"/>
+    <rect x="1363.61" y="24" width="3.36" height="19.67" rx="1.6"/>
+    <rect x="1375.87" y="24" width="3.36" height="19.67" rx="1.6"/>
+    <rect x="1388.10" y="24" width="3.36" height="19.67" rx="1.6"/>
+    <rect x="1400.36" y="24" width="3.36" height="19.67" rx="1.6"/>
+    <rect x="1412.59" y="24" width="3.36" height="19.67" rx="1.6"/>
+    <rect x="1424.80" y="24" width="3.36" height="19.67" rx="1.6"/>
+  </g>
+
+  <!-- Official outer barrel chassis -->
+  <path class="bb-shell" d="M376.032 203.701C376.032 262.625 381.711 298.482 384.792 315.318C387.84 332.153 395.123 344.355 406.835 353.197C418.546 362.039 437.99 362.333 455.542 362.333H1464.49C1482.01 362.333 1501.49 362.039 1513.2 353.197C1524.91 344.355 1532.16 332.153 1535.24 315.318C1538.29 298.482 1544 262.625 1544 203.701C1544 144.777 1538.32 108.92 1535.24 92.0846C1532.19 75.2492 1524.91 63.0467 1513.2 54.2049C1501.49 45.363 1482.04 45.0693 1464.49 45.0693H455.509C437.99 45.0693 418.514 45.363 406.803 54.2049C395.091 63.0467 387.84 75.2492 384.76 92.0846C381.711 108.92 376 144.777 376 203.701H376.032Z"/>
+
+  <!-- Official inner smoked glass visor -->
+  <path class="bb-bezel" d="M459.74 347.203C445.831 347.203 426.766 347.203 417.504 340.375C407.797 333.231 402.068 323.59 399.522 309.998C393.792 279.336 391.023 244.723 391.023 204.167C391.023 163.611 393.792 128.998 399.522 98.336C402.068 84.7437 407.765 75.1026 417.504 67.9587C426.798 61.1309 445.831 61.1309 459.74 61.1309H1460.44C1474.35 61.1309 1493.42 61.1309 1502.68 67.9587C1512.39 75.1026 1518.12 84.7437 1520.66 98.336C1526.39 128.998 1529.19 163.611 1529.19 204.167C1529.19 244.723 1526.42 279.336 1520.66 309.998C1518.12 323.59 1512.42 333.231 1502.68 340.375C1493.39 347.203 1474.35 347.203 1460.44 347.203H459.74Z"/>
+
+  <!-- 72x16 SCREEN SLOT (exact 4.5:1 ratio: 1080x240 at x=420, y=86) -->
+  <!-- Production overlay coords inside viewBox (356, -8, 1208, 392): left=5.30%, top=23.98%, width=89.40%, height=61.22% -->
+  <g clip-path="url(#bb-screen-clip)">
+    <rect x="420" y="86" width="1080" height="240" fill="#05080c"/>
+    <!-- Demo scanner when standalone (replaced by <picture> WebP in explorer-anim.js) -->
+    <rect class="bb-scan-1" x="420" y="101" width="165" height="210" rx="4"/>
+    <rect class="bb-scan-2" x="480" y="116" width="45"  height="180" rx="4"/>
+    <rect x="420" y="86" width="1080" height="240" fill="url(#bb-grid)"/>
+  </g>
+
+  <!-- Subtle glass reflection -->
+  <path d="M459.74 347.203C445.831 347.203 426.766 347.203 417.504 340.375C407.797 333.231 402.068 323.59 399.522 309.998C393.792 279.336 391.023 244.723 391.023 204.167C391.023 163.611 393.792 128.998 399.522 98.336C402.068 84.7437 407.765 75.1026 417.504 67.9587C426.798 61.1309 445.831 61.1309 459.74 61.1309H1460.44C1474.35 61.1309 1493.42 61.1309 1502.68 67.9587C1512.39 75.1026 1518.12 84.7437 1520.66 98.336C1526.39 128.998 1529.19 163.611 1529.19 204.167C1529.19 244.723 1526.42 279.336 1520.66 309.998C1518.12 323.59 1512.42 333.231 1502.68 340.375C1493.39 347.203 1474.35 347.203 1460.44 347.203H459.74Z" fill="url(#bb-sheen)" pointer-events="none"/>
+</svg>

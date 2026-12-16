@@ -5,8 +5,11 @@
 
    Ce qu'il fait. Il lit la feuille de projet selectionnee dans l'arbre, et rend
    dans son slot une figure et une seule : une capture reelle, une icone
-   agrandie, un schema SVG lu dans pro/visuels/, ou la fausse BUSY Bar et son
-   ecran. Rejouer ce fichier ne doit rien faire : la garde est en tete, comme
+   agrandie, un schema SVG lu dans pro/visuels/, ou le boitier vectoriel
+   officiel de la BUSY Bar et son ecran. Chaque SVG porte sa propre feuille
+   <style> scopee, ses jetons de pro.css et son repli prefers-reduced-motion :
+   le module injecte le fichier tel quel et ne strippe que les scripts.
+   Rejouer ce fichier ne doit rien faire : la garde est en tete, comme
    dans domains.js et timeline.js, et la porte de #42 la mesure.
 
    Ce qu'il ne fait pas, et qui n'est pas un oubli. pro.js ne dispatche aucun
@@ -148,63 +151,15 @@
 
   /* ------------------------------------------------------- fausse BUSY Bar */
 
-  /* Le corps et la vitre sont dessines par la feuille ; le svg ne porte que la
-     tranche superieure : molette a gauche, Start/Pause au centre, selecteur de
-     mode a droite, et la pastille de retour. Aucun logo, aucun texte, aucune
-     vis, et aucune image en dur dans l'ecran : l'ecran est un emplacement, et
-     son contenu vient de img/projects/anim/<slug>.webp. */
-  function commandes() {
-    var ns = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'ea-bar-commandes');
-    svg.setAttribute('viewBox', '0 0 366 26');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-
-    function poser(nom, attributs) {
-      var noeud = document.createElementNS(ns, nom);
-      Object.keys(attributs).forEach(function (cle) {
-        noeud.setAttribute(cle, attributs[cle]);
-      });
-      svg.appendChild(noeud);
-      return noeud;
-    }
-
-    /* La molette, a gauche : un cercle, son axe, et son ergot. */
-    poser('circle', { class: 'ea-bar-commande', cx: '42', cy: '13', r: '8.5' });
-    poser('circle', { class: 'ea-bar-plein', cx: '42', cy: '13', r: '3' });
-    poser('path', { class: 'ea-bar-commande', d: 'M42 2.5v3M42 20.5v3' });
-
-    /* Start/Pause, au centre : la touche large, puis ses deux marques. */
-    poser('rect', { class: 'ea-bar-commande', x: '168', y: '6.5', width: '30', height: '13', rx: '6.5' });
-    poser('path', { class: 'ea-bar-plein', d: 'M177 9.2l6 3.8-6 3.8z' });
-    poser('path', { class: 'ea-bar-commande', d: 'M189 9.2v7.6' });
-
-    /* Le selecteur de mode, a droite : meme cercle que la molette, mais deux
-       reperes fixes autour, pour que les deux commandes ne se confondent pas
-       en silhouette. */
-    poser('circle', { class: 'ea-bar-commande', cx: '326', cy: '13', r: '8.5' });
-    poser('circle', { class: 'ea-bar-plein', cx: '326', cy: '13', r: '3' });
-    poser('path', { class: 'ea-bar-commande', d: 'M318 13h-4M334 13h4' });
-
-    /* La pastille de retour, en accent du theme. */
-    poser('ellipse', { class: 'ea-bar-pastille', cx: '258', cy: '13', rx: '7', ry: '3.5' });
-
-    return svg;
-  }
-
-  function fausseBar(slug) {
+  /* Le boitier n'est plus dessine ici : c'est le SVG officiel de busy.app,
+     busybar-device.svg, injecte tel quel avec sa feuille <style> scopee. Son
+     ecran 72 x 16 est un emplacement : une horloge pose son WebP, le scanner
+     de demo du SVG s'efface, et prefers-reduced-motion choisit l'affiche
+     -poster. Aucun logo, aucun texte, aucune vis inventes ici. */
+  function fausseBar(slug, generation) {
     var corps = document.createElement('div');
     corps.className = 'ea-bar';
 
-    var vitre = document.createElement('div');
-    vitre.className = 'ea-bar-vitre';
-    vitre.setAttribute('aria-hidden', 'true');
-    corps.appendChild(vitre);
-
-    /* prefers-reduced-motion: reduce : l'image animee cede la place a son
-       affiche, par une source de meme nom suffixee -poster. L'affiche reste
-       une image, pas une boucle arretee au hasard de la premiere trame. */
     var ecran = document.createElement('picture');
     ecran.className = 'ea-bar-ecran';
     var affiche = document.createElement('source');
@@ -212,13 +167,30 @@
     affiche.setAttribute('srcset', '../img/projects/anim/' + slug + '-poster.webp');
     ecran.appendChild(affiche);
     var vue = image('', '../img/projects/anim/' + slug + '.webp', 288, 64);
+    /* Des qu'une image est reellement montee, le boitier passe en etat
+       a-ecran : la feuille masque les deux bandes du scanner de demo. */
+    function monter() {
+      if (courant === slug) {
+        corps.setAttribute('data-ecran', '1');
+      }
+    }
+    vue.addEventListener('load', monter);
+    /* prefers-reduced-motion: reduce : l'image animee cede la place a son
+       affiche, par une source de meme nom suffixee -poster. Un 404 laisse le
+       scanner de demo du SVG et masque le seul emplacement : l'attribut hidden
+       reste sobre, et la legende dit ce qu'on regarde. */
     vue.addEventListener('error', function () {
       degrade(ecran);
     });
+    if (vue.complete && vue.naturalWidth > 0) {
+      monter();
+    }
     ecran.appendChild(vue);
     corps.appendChild(ecran);
 
-    corps.appendChild(commandes());
+    /* Le SVG est insere avant l'ecran : dans l'ordre du document il peint
+       dessous, et l'image occupe le slot sans aucun z-index. */
+    chargerBoitier(generation, corps, ecran);
     return corps;
   }
 
@@ -308,6 +280,35 @@
      exception ne remonte, aucune promesse ne reste en suspens, et le reste de
      la page ne s'en apercoit pas. Le jeton de generation empeche une reponse
      tardive d'ecraser la figure d'un projet choisi depuis. */
+  /* Le SVG est lu comme du texte, puis parse par un template : sa balise
+     <style> scopee doit arriver intacte dans le document. Seuls les scripts
+     sont retires ; la feuille reste, avec ses @keyframes, ses jetons de
+     pro.css et son repli prefers-reduced-motion. Le parseur place <style> dans
+     l'espace de noms SVG et importNode le conserve : rien n'est strippe. */
+  function injecterSvg(texte, boite, avant) {
+    var gabarit = document.createElement('template');
+    gabarit.innerHTML = texte;
+    var dessin = gabarit.content.querySelector('svg');
+    if (!dessin) {
+      throw new Error('aucun svg dans le fichier');
+    }
+    /* Aucun fichier de pro/visuels/ n'est execute : les scripts eventuels sont
+       retires avant l'injection. La feuille <style> ne l'est pas : elle est
+       scopee aux classes du dessin et ne peint que dans le slot. */
+    var scripts = gabarit.content.querySelectorAll('script');
+    for (var i = 0; i < scripts.length; i += 1) {
+      scripts[i].parentNode.removeChild(scripts[i]);
+    }
+    var classes = net(dessin.getAttribute('class') || '').split(/\s+/);
+    if (classes.indexOf('ea-svg') < 0) {
+      classes.push('ea-svg');
+    }
+    dessin.setAttribute('class', classes.join(' '));
+    dessin.setAttribute('aria-hidden', 'true');
+    dessin.setAttribute('focusable', 'false');
+    boite.insertBefore(document.importNode(dessin, true), avant || null);
+  }
+
   function chargerSchema(fichier, boite, generation) {
     if (typeof fetch !== 'function') {
       masquer(boite);
@@ -324,28 +325,37 @@
         if (generation !== marque) {
           return;
         }
-        var gabarit = document.createElement('template');
-        gabarit.innerHTML = texte;
-        var dessin = gabarit.content.querySelector('svg');
-        if (!dessin) {
-          throw new Error('aucun svg dans le fichier');
-        }
-        /* Aucun fichier de pro/visuels/ n'est execute : les scripts eventuels
-           sont retires avant l'injection, et le dessin est decoratif pour
-           l'arbre d'accessibilite, qui lit la legende. */
-        var scripts = gabarit.content.querySelectorAll('script');
-        for (var i = 0; i < scripts.length; i += 1) {
-          scripts[i].parentNode.removeChild(scripts[i]);
-        }
-        dessin.setAttribute('class', net((dessin.getAttribute('class') || '') + ' ea-svg'));
-        dessin.setAttribute('aria-hidden', 'true');
-        dessin.setAttribute('focusable', 'false');
-        boite.appendChild(document.importNode(dessin, true));
+        injecterSvg(texte, boite, null);
       })
       .catch(function () {
         if (generation === marque) {
           masquer(boite);
         }
+      });
+  }
+
+  /* Le boitier officiel est un sixieme fichier de pro/visuels/, injecte comme
+     les schemas, feuille <style> comprise. Il porte un scanner de demo que
+     l'etat a-ecran masque des qu'un vrai WebP est monte. Un fichier absent ne
+     leve aucune exception : le slot garde sa legende et son ecran. */
+  function chargerBoitier(generation, boite, avant) {
+    if (typeof fetch !== 'function') {
+      return;
+    }
+    fetch(VISUELS + 'busybar-device.svg', { credentials: 'same-origin' })
+      .then(function (reponse) {
+        if (!reponse.ok) {
+          throw new Error('HTTP ' + reponse.status);
+        }
+        return reponse.text();
+      })
+      .then(function (texte) {
+        if (generation === marque) {
+          injecterSvg(texte, boite, avant);
+        }
+      })
+      .catch(function () {
+        /* Le boitier est un fichier du depot : s'il manque, rien ne remonte. */
       });
   }
 
@@ -392,7 +402,7 @@
       figure.appendChild(legende('Schéma du projet', 'Project diagram'));
       chargerSchema(SCHEMAS[slug], boite, generation);
     } else if (famille === 'busybar') {
-      figure.appendChild(fausseBar(slug));
+      figure.appendChild(fausseBar(slug, generation));
       figure.appendChild(legende('Écran de la BUSY Bar', 'BUSY Bar screen'));
     } else {
       figure.appendChild(iconeDe(slug, feuille));

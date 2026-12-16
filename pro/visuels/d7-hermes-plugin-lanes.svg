@@ -1,142 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
-  <!-- Figure D7 de l'explorateur, carte at-agent-profile#81. Contenu recopie de
-       at-agent-profile#76, noeud par noeud, sur le README de hermes-plugin-lanes
-       (le meme flux y est deja publie en ASCII).
-       Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
-       pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
-       Geometrie seule dans le style inline du jeton, jamais une teinte.
-       Cinq etages, rayon 5, trait 1,5. L'etage 5 (status) a trois sorties : ce
-       sont trois traits separes depuis le meme noeud, pas une suite. La claim
-       orpheline de 90 s est la seule fleche de retour, en pointilles, et elle
-       se referme sur l'etage 3, le claim : reclaim_task rend la carte au claim.
-       Le jeton descend un rail lateral a x=12, il ne balaie aucun libelle. -->
-  <title>hermes-plugin-lanes : de la carte assignee a paseo au reclaim de la claim orpheline</title>
-  <desc><tspan class="l-fr" lang="fr">Cinq étages. La carte porte assignee=paseo, donc le dispatcher la saute avec skipped_nonspawnable et rien ne tourne. lanes tick prend le relais, claim_task pose claimer = lanes:lane:host:pid, puis adapter.launch rend le handle de l'agent. Le status de ce handle à trois sorties distinctes : running garde la main, idle vu deux fois donne complete_task, error donne block_task avec capability. Une claim orpheline de plus de 90 s revient en pointillés sur le claim et donne reclaim_task.</tspan><tspan class="l-en" lang="en">Five stages. The card carries assignee=paseo, so the dispatcher skips it with skipped_nonspawnable and nothing runs. lanes tick takes over, claim_task writes claimer = lanes:lane:host:pid, then adapter.launch returns the agent handle. That handle's status has three distinct exits: running keeps the turn, idle seen twice gives complete_task, error gives block_task with capability. An orphaned claim over 90 s comes back dashed to the claim and gives reclaim_task.</tspan></desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" class="ea-svg d7-svg" role="img" aria-labelledby="d7-title d7-desc">
+  <title id="d7-title">hermes-plugin-lanes - Multi-Agent Task Routing</title>
+  <desc id="d7-desc">Kanzo tasks are claimed by Lanes and dispatched via Paseo to the right agent and model, returning done, blocked, or reclaimed after timeout.</desc>
+  <style>
+    .d7-svg {
+      font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+      --c-bg: var(--bg, #0c1116);
+      --c-panel: var(--panel, #111a21);
+      --c-rule: var(--rule, #26333d);
+      --c-ink: var(--ink, #eaf0f6);
+      --c-ink3: var(--ink-3, #a2b3c0);
+      --c-acc: var(--accent, #5ec8e8);
+      --c-sel: var(--sel, #16222c);
+    }
+    .d7-bg { fill: var(--c-bg); }
+    .d7-box { fill: var(--c-panel); stroke: var(--c-rule); stroke-width: 1.5; }
+    .d7-rail { fill: none; stroke: var(--c-rule); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .d7-txt { fill: var(--c-ink); font-size: 11px; font-weight: 600; }
+    .d7-sub { fill: var(--c-ink3); font-size: 8.8px; letter-spacing: .05em; }
 
-  <rect class="ea-fond" x="0" y="0" width="100%" height="100%"/>
+    /* Cycle 9s: Claim -> Route to Agent A / B -> Done -> Reclaim arc */
+    .d7-claim { animation: d7-s-claim 9s ease-in-out infinite; }
+    .d7-ag1   { animation: d7-s-ag1 9s ease-in-out infinite; }
+    .d7-ag2   { animation: d7-s-ag2 9s ease-in-out infinite; }
+    .d7-done  { animation: d7-s-done 9s ease-in-out infinite; }
+    .d7-r-ok  { fill: none; stroke: var(--c-acc); stroke-width: 2.2; opacity: 0; animation: d7-rok 9s ease-in-out infinite; }
+    .d7-rec   { fill: none; stroke: var(--c-acc); stroke-width: 1.8; stroke-dasharray: 6 4; opacity: .28; animation: d7-arc 9s linear infinite; }
 
-  <!-- Etage 1 : la carte, et l'assigne qui n'est pas un profil Hermes. -->
-  <rect class="ea-noeud" x="18" y="6" width="264" height="20" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="20" text-anchor="middle">carte, assignee=paseo</tspan>
-    <tspan class="l-en" lang="en" x="150" y="20" text-anchor="middle">card, assignee=paseo</tspan>
-  </text>
+    @keyframes d7-s-claim { 0%, 8% { fill: var(--c-panel); stroke: var(--c-rule); } 12%, 28% { fill: var(--c-sel); stroke: var(--c-acc); } 34%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d7-s-ag1   { 0%, 24% { fill: var(--c-panel); stroke: var(--c-rule); } 28%, 54% { fill: var(--c-sel); stroke: var(--c-acc); } 60%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d7-s-ag2   { 0%, 54% { fill: var(--c-panel); stroke: var(--c-rule); } 58%, 74% { fill: var(--c-sel); stroke: var(--c-acc); } 80%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d7-s-done  { 0%, 48% { fill: var(--c-panel); stroke: var(--c-rule); } 54%, 72% { fill: var(--c-sel); stroke: var(--c-acc); } 78%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d7-rok     { 0%, 48% { opacity: 0; } 54%, 72% { opacity: 1; } 78%, 100% { opacity: 0; } }
+    @keyframes d7-arc     { 0%, 74% { opacity: .25; stroke-dashoffset: 0; } 80%, 96% { opacity: 1; stroke-dashoffset: -36; } 100% { opacity: .25; stroke-dashoffset: -40; } }
 
-  <!-- Etage 2 : le dispatcher saute la carte, et rien ne tourne. -->
-  <rect class="ea-noeud" x="18" y="34" width="264" height="34" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="48" text-anchor="middle">dispatcher, skipped_nonspawnable</tspan>
-    <tspan class="l-en" lang="en" x="150" y="48" text-anchor="middle">dispatcher, skipped_nonspawnable</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="61" text-anchor="middle">rien ne tourne</tspan>
-    <tspan class="l-en" lang="en" x="150" y="61" text-anchor="middle">nothing runs</tspan>
-  </text>
+    @media (prefers-reduced-motion: reduce) {
+      .d7-claim, .d7-ag1, .d7-ag2, .d7-done, .d7-r-ok, .d7-rec { animation: none !important; }
+      .d7-ag1 { fill: var(--c-sel); stroke: var(--c-acc); }
+      .d7-r-ok { opacity: 1; }
+      .d7-rec { opacity: .6; }
+    }
+  </style>
 
-  <!-- Etage 3 : le tick, la claim, et son claimer. C'est ici que le retour
-       de la claim orpheline se referme. -->
-  <rect class="ea-noeud" x="18" y="76" width="264" height="34" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="90" text-anchor="middle">lanes tick puis claim_task</tspan>
-    <tspan class="l-en" lang="en" x="150" y="90" text-anchor="middle">lanes tick then claim_task</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="103" text-anchor="middle">claimer = lanes:lane:host:pid</tspan>
-    <tspan class="l-en" lang="en" x="150" y="103" text-anchor="middle">claimer = lanes:lane:host:pid</tspan>
-  </text>
+  <rect class="d7-bg" width="640" height="245" rx="6"/>
+  <text class="d7-sub" x="24" y="22">BOARD</text>
+  <text class="d7-sub" x="158" y="22">DISPATCH</text>
+  <text class="d7-sub" x="308" y="22">TARGET AGENT</text>
+  <text class="d7-sub" x="496" y="22">STATUS</text>
 
-  <!-- Etage 4 : le lancement de l'agent, et son handle. -->
-  <rect class="ea-noeud" x="18" y="118" width="264" height="34" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="132" text-anchor="middle">adapter.launch</tspan>
-    <tspan class="l-en" lang="en" x="150" y="132" text-anchor="middle">adapter.launch</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="145" text-anchor="middle">puis le handle de l'agent</tspan>
-    <tspan class="l-en" lang="en" x="150" y="145" text-anchor="middle">then the agent handle</tspan>
-  </text>
+  <!-- Rails -->
+  <line class="d7-rail" x1="122" y1="98" x2="156" y2="98"/>
+  <path class="d7-rail" d="M 268 98 C 288 98, 290 66, 308 66"/>
+  <path class="d7-rail" d="M 268 98 C 288 98, 290 130, 308 130"/>
+  <path class="d7-rail" d="M 442 66 C 468 66, 470 58, 494 58"/>
+  <path class="d7-rail" d="M 442 130 C 468 130, 470 104, 494 104"/>
+  <path class="d7-rail" d="M 442 130 C 468 130, 470 150, 494 150"/>
+  <path class="d7-r-ok" d="M 442 66 C 468 66, 470 58, 494 58"/>
 
-  <!-- Etage 5 : le status du handle, d'ou partent trois sorties separees. -->
-  <rect class="ea-noeud" x="90" y="160" width="120" height="18" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="173" text-anchor="middle">status</tspan>
-    <tspan class="l-en" lang="en" x="150" y="173" text-anchor="middle">status</tspan>
-  </text>
+  <!-- Reclaim return arc -->
+  <path class="d7-rec" d="M 556 168 L 556 208 L 212 208 L 212 132"/>
+  <text class="d7-sub" x="384" y="201" text-anchor="middle">RECLAIM &gt; 90 s</text>
 
-  <!-- Les trois sorties, une par colonne, chacune avec son propre trait. -->
-  <rect class="ea-noeud" x="18" y="190" width="84" height="54" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="60" y="204" text-anchor="middle">running</tspan>
-    <tspan class="l-en" lang="en" x="60" y="204" text-anchor="middle">running</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="60" y="228" text-anchor="middle">garde la main</tspan>
-    <tspan class="l-en" lang="en" x="60" y="228" text-anchor="middle">keeps the turn</tspan>
-  </text>
+  <!-- 1. Kanzo -->
+  <rect class="d7-box" x="22" y="70" width="100" height="56" rx="6"/>
+  <text class="d7-txt" x="72" y="95" text-anchor="middle">Kanzo</text>
+  <text class="d7-sub" x="72" y="111" text-anchor="middle">TASK</text>
 
-  <rect class="ea-noeud" x="108" y="190" width="84" height="54" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="204" text-anchor="middle">idle</tspan>
-    <tspan class="l-en" lang="en" x="150" y="204" text-anchor="middle">idle</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="217" text-anchor="middle">vu deux fois</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="228" text-anchor="middle">donne</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="239" text-anchor="middle">complete_task</tspan>
-    <tspan class="l-en" lang="en" x="150" y="217" text-anchor="middle">seen twice</tspan>
-    <tspan class="l-en" lang="en" x="150" y="228" text-anchor="middle">gives</tspan>
-    <tspan class="l-en" lang="en" x="150" y="239" text-anchor="middle">complete_task</tspan>
-  </text>
+  <!-- 2. Lanes / Paseo -->
+  <rect class="d7-box d7-claim" x="156" y="64" width="112" height="68" rx="6"/>
+  <text class="d7-txt" x="212" y="94" text-anchor="middle">Lanes</text>
+  <text class="d7-sub" x="212" y="111" text-anchor="middle">CLAIM · PASEO</text>
 
-  <rect class="ea-noeud" x="198" y="190" width="84" height="54" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="240" y="204" text-anchor="middle">error</tspan>
-    <tspan class="l-en" lang="en" x="240" y="204" text-anchor="middle">error</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="240" y="217" text-anchor="middle">donne</tspan>
-    <tspan class="l-fr" lang="fr" x="240" y="228" text-anchor="middle">block_task,</tspan>
-    <tspan class="l-fr" lang="fr" x="240" y="239" text-anchor="middle">capability</tspan>
-    <tspan class="l-en" lang="en" x="240" y="217" text-anchor="middle">gives</tspan>
-    <tspan class="l-en" lang="en" x="240" y="228" text-anchor="middle">block_task,</tspan>
-    <tspan class="l-en" lang="en" x="240" y="239" text-anchor="middle">capability</tspan>
-  </text>
+  <!-- 3. Separate Agents (not merged) -->
+  <rect class="d7-box d7-ag1" x="308" y="42" width="134" height="48" rx="6"/>
+  <text class="d7-txt" x="375" y="64" text-anchor="middle">Agent A</text>
+  <text class="d7-sub" x="375" y="79" text-anchor="middle">MODEL A</text>
 
-  <!-- La claim orpheline : elle ne descend pas du statut comme les trois
-       sorties, elle remonte au claim. Seule fleche de retour du schema. -->
-  <rect class="ea-noeud" x="18" y="252" width="264" height="32" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="266" text-anchor="middle">reclaim_task</tspan>
-    <tspan class="l-en" lang="en" x="150" y="266" text-anchor="middle">reclaim_task</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="278" text-anchor="middle">claim orpheline de plus de 90 s</tspan>
-    <tspan class="l-en" lang="en" x="150" y="278" text-anchor="middle">orphaned claim over 90 s</tspan>
-  </text>
+  <rect class="d7-box d7-ag2" x="308" y="106" width="134" height="48" rx="6"/>
+  <text class="d7-txt" x="375" y="128" text-anchor="middle">Agent B</text>
+  <text class="d7-sub" x="375" y="143" text-anchor="middle">MODEL B</text>
 
-  <!-- La chaine : quatre descentes flechees, puis le tronc du statut. -->
-  <path class="ea-trait" d="M150 26V31"/>
-  <path class="ea-trait" d="M145 27L150 33L155 27"/>
+  <!-- 4. Status -->
+  <rect class="d7-box d7-done" x="494" y="40" width="124" height="36" rx="5"/>
+  <text class="d7-txt" x="556" y="62" text-anchor="middle">✓ Done</text>
 
-  <path class="ea-trait" d="M150 68V73"/>
-  <path class="ea-trait" d="M145 69L150 75L155 69"/>
+  <rect class="d7-box" x="494" y="86" width="124" height="36" rx="5"/>
+  <text class="d7-txt" x="556" y="108" text-anchor="middle">! Blocked</text>
 
-  <path class="ea-trait" d="M150 110V115"/>
-  <path class="ea-trait" d="M145 111L150 117L155 111"/>
-
-  <path class="ea-trait" d="M150 152V157"/>
-  <path class="ea-trait" d="M145 153L150 159L155 153"/>
-
-  <path class="ea-trait" d="M150 178V184"/>
-  <path class="ea-trait" d="M150 184L60 190"/>
-  <path class="ea-trait" d="M150 184V190"/>
-  <path class="ea-trait" d="M150 184L240 190"/>
-
-  <!-- Le retour : de reclaim_task au claim_task de l'etage 3, en pointilles,
-       par le couloir de droite. -->
-  <path class="ea-trait is-retour" d="M282 268H288V93H284"/>
-
-  <!-- Le jeton : la seule animation, et elle suit un rail lateral, jamais
-       l'axe des libelles. -->
-  <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M12 6V294')"/>
+  <rect class="d7-box" x="494" y="132" width="124" height="36" rx="5"/>
+  <text class="d7-txt" x="556" y="154" text-anchor="middle">↺ Reclaim</text>
 </svg>

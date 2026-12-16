@@ -1,146 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
-  <!-- Figure D5 de l'explorateur, carte at-agent-profile#80. Contenu recopie de
-       at-agent-profile#76, noeud par noeud ; README non revérifié à la source,
-       #76 seul (le depot hermes-model-presets n est pas sur cette machine).
-       Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
-       pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
-       Geometrie seule dans le style inline du jeton, jamais une teinte.
-       Meme squelette que D6, et c'est voulu : le meme mecanisme de presets dans
-       deux vocabulaires. Ce qui distingue cette figure, c'est ce qu'elle porte
-       en plus de D6, la demande d'approbation native et le grant temporaire :
-       request puis approve ou refuse (preset_request cote agent), et le grant de
-       15m ou 2h, marque T dans /preset, en dernier etage.
-       L'echelle de priorite est une echelle, pas une file : le premier etage qui
-       repond gagne, il est peint en .ea-noeud is-on, et les deux suivants restent
-       en contour. Un rail unique a gauche porte les trois etages et redescend
-       vers l'union des allow. Les deux langues partagent les memes coordonnees :
-       c'est le garde-fou de pro/index.html qui choisit laquelle se peint. -->
-  <title>
-    <tspan class="l-fr" lang="fr">hermes-model-presets : de la session au grant temporaire</tspan>
-    <tspan class="l-en" lang="en">hermes-model-presets: from the session to the temporary grant</tspan>
-  </title>
-  <desc>
-    <tspan class="l-fr" lang="fr">Une session entre dans l'échelle de priorité à trois étages : preset de la conversation, puis preset du projet, puis defaultPreset. Le premier étage qui répond gagne, et il est peint en plein là où les deux autres restent en contour. Le modèle retenu passe le contrôle de l'union des allow actifs, avec * et ? acceptés, donc un modèle autorisé par un seul preset actif passe. Hors de l'union, le refus est motivé par denyReason et la sortie est la commande /preset NOM. Sinon la demande d'approbation native part en request, preset_request côté agent, et répond approve ou refuse : approve ouvre un grant temporaire de 15m ou 2h, marque T dans /preset ; refuse ramène au refus motivé.</tspan>
-    <tspan class="l-en" lang="en">One session enters the three-stage priority ladder: conversation preset, then project preset, then defaultPreset. The first stage that answers wins, and it is painted solid where the other two stay outlined. The model it holds goes through the check on the union of active allow lists, with * and ? accepted, so a model allowed by a single active preset passes. Outside the union, the refusal is justified by denyReason and the exit is the /preset NOM command. Otherwise the native approval request goes out as request, preset_request on the agent side, and answers approve or refuse: approve opens a temporary grant of 15m or 2h, marked T in /preset; refuse brings back the reasoned refusal.</tspan>
-  </desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" class="ea-svg d5-svg" role="img" aria-labelledby="d5-title d5-desc">
+  <title id="d5-title">hermes-model-presets - Model Allowlist Gate</title>
+  <desc id="d5-desc">A model request passes through the active preset allowlist gate: allowed, denied, or temporarily granted.</desc>
+  <style>
+    .d5-svg {
+      font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+      --c-bg: var(--bg, #0c1116);
+      --c-panel: var(--panel, #111a21);
+      --c-rule: var(--rule, #26333d);
+      --c-ink: var(--ink, #eaf0f6);
+      --c-ink3: var(--ink-3, #a2b3c0);
+      --c-acc: var(--accent, #5ec8e8);
+      --c-sel: var(--sel, #16222c);
+    }
+    .d5-bg { fill: var(--c-bg); }
+    .d5-box { fill: var(--c-panel); stroke: var(--c-rule); stroke-width: 1.5; }
+    .d5-gate { fill: var(--c-sel); stroke: var(--c-acc); stroke-width: 1.8; }
+    .d5-rail { fill: none; stroke: var(--c-rule); stroke-width: 1.6; stroke-linecap: round; }
+    .d5-rail-dash { fill: none; stroke: var(--c-rule); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .d5-txt { fill: var(--c-ink); font-size: 11.5px; font-weight: 600; }
+    .d5-sub { fill: var(--c-ink3); font-size: 9px; letter-spacing: .05em; }
 
-  <rect class="ea-fond" x="0" y="0" width="100%" height="100%"/>
+    .d5-scan { stroke: var(--c-acc); stroke-width: 2; opacity: .8; animation: d5-scan 3s ease-in-out infinite; }
+    .d5-o1 { animation: d5-s1 9s ease-in-out infinite; }
+    .d5-o2 { animation: d5-s2 9s ease-in-out infinite; }
+    .d5-o3 { animation: d5-s3 9s ease-in-out infinite; }
+    .d5-r1 { fill: none; stroke: var(--c-acc); stroke-width: 2.2; opacity: 0; animation: d5-p1 9s ease-in-out infinite; }
+    .d5-r2 { fill: none; stroke: var(--c-ink); stroke-width: 2; opacity: 0; animation: d5-p2 9s ease-in-out infinite; }
+    .d5-r3 { fill: none; stroke: var(--c-acc); stroke-width: 2; stroke-dasharray: 5 4; opacity: 0; animation: d5-p3 9s ease-in-out infinite; }
 
-  <!-- Etage 1 : la session qui demande un modele. -->
-  <rect class="ea-noeud" x="56" y="4" width="188" height="22" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="19" text-anchor="middle">une session</tspan>
-    <tspan class="l-en" lang="en" x="150" y="19" text-anchor="middle">one session</tspan>
-  </text>
+    @keyframes d5-scan { 0%, 100% { transform: translateY(0); opacity: .25; } 50% { transform: translateY(52px); opacity: .95; } }
+    @keyframes d5-s1 { 0%, 8% { fill: var(--c-panel); stroke: var(--c-rule); } 14%, 30% { fill: var(--c-sel); stroke: var(--c-acc); } 35%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d5-s2 { 0%, 42% { fill: var(--c-panel); stroke: var(--c-rule); } 48%, 63% { fill: var(--c-sel); stroke: var(--c-ink); } 68%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d5-s3 { 0%, 74% { fill: var(--c-panel); stroke: var(--c-rule); } 80%, 96% { fill: var(--c-sel); stroke: var(--c-acc); } 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d5-p1 { 0%, 8% { opacity: 0; } 14%, 30% { opacity: 1; } 35%, 100% { opacity: 0; } }
+    @keyframes d5-p2 { 0%, 42% { opacity: 0; } 48%, 63% { opacity: 1; } 68%, 100% { opacity: 0; } }
+    @keyframes d5-p3 { 0%, 74% { opacity: 0; } 80%, 96% { opacity: 1; } 100% { opacity: 0; } }
 
-  <!-- Etage 2 : l'echelle de priorite, trois etages sur un seul rail. Le premier
-       qui repond gagne, donc seul le premier est plein. -->
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="26" y="44" text-anchor="start">échelle de priorité</tspan>
-    <tspan class="l-en" lang="en" x="26" y="44" text-anchor="start">priority ladder</tspan>
-  </text>
+    @media (prefers-reduced-motion: reduce) {
+      .d5-scan, .d5-o1, .d5-o2, .d5-o3, .d5-r1, .d5-r2, .d5-r3 { animation: none !important; }
+      .d5-scan { display: none; }
+      .d5-o1 { fill: var(--c-sel); stroke: var(--c-acc); }
+      .d5-r1 { opacity: 1; }
+    }
+  </style>
 
-  <rect class="ea-noeud is-on" x="22" y="50" width="256" height="18" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="63" text-anchor="middle">preset de la conversation</tspan>
-    <tspan class="l-en" lang="en" x="150" y="63" text-anchor="middle">conversation preset</tspan>
-  </text>
+  <rect class="d5-bg" width="640" height="240" rx="6"/>
+  <text class="d5-sub" x="24" y="22">HERMES · REQUEST</text>
+  <text class="d5-sub" x="234" y="22">PRESET GATE</text>
+  <text class="d5-sub" x="456" y="22">RESULT</text>
 
-  <rect class="ea-noeud" x="22" y="78" width="256" height="18" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="91" text-anchor="middle">preset du projet</tspan>
-    <tspan class="l-en" lang="en" x="150" y="91" text-anchor="middle">project preset</tspan>
-  </text>
+  <!-- Input -->
+  <rect class="d5-box" x="22" y="84" width="144" height="68" rx="6"/>
+  <text class="d5-txt" x="94" y="114" text-anchor="middle">Model Call</text>
+  <text class="d5-sub" x="94" y="132" text-anchor="middle">CHAT › PROJ › DEF</text>
 
-  <rect class="ea-noeud" x="22" y="106" width="256" height="18" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="119" text-anchor="middle">defaultPreset</tspan>
-    <tspan class="l-en" lang="en" x="150" y="119" text-anchor="middle">defaultPreset</tspan>
-  </text>
+  <line class="d5-rail" x1="166" y1="118" x2="232" y2="118"/>
 
-  <!-- Etage 3 : l'union des allow des presets actifs. -->
-  <rect class="ea-noeud" x="14" y="150" width="272" height="42" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="164" text-anchor="middle">union des allow actifs</tspan>
-    <tspan class="l-en" lang="en" x="150" y="164" text-anchor="middle">union of active allow lists</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="176" text-anchor="middle">avec * et ? acceptés, donc un modèle</tspan>
-    <tspan class="l-en" lang="en" x="150" y="176" text-anchor="middle">with * and ? accepted, so a model</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="187" text-anchor="middle">autorisé par un seul preset actif passe</tspan>
-    <tspan class="l-en" lang="en" x="150" y="187" text-anchor="middle">allowed by one active preset passes</tspan>
-  </text>
+  <!-- Gate -->
+  <rect class="d5-gate" x="232" y="72" width="144" height="92" rx="8"/>
+  <line class="d5-scan" x1="244" y1="90" x2="364" y2="90"/>
+  <text class="d5-txt" x="304" y="114" text-anchor="middle">Allowlist</text>
+  <text class="d5-sub" x="304" y="134" text-anchor="middle">ACTIVE PRESETS</text>
 
-  <!-- Etage 4, a gauche : hors de l'union, le refus motive et sa sortie. -->
-  <rect class="ea-noeud" x="2" y="214" width="112" height="44" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="58" y="229" text-anchor="middle">refus motivé</tspan>
-    <tspan class="l-en" lang="en" x="58" y="229" text-anchor="middle">reasoned refusal</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="58" y="241" text-anchor="middle">denyReason</tspan>
-    <tspan class="l-en" lang="en" x="58" y="241" text-anchor="middle">denyReason</tspan>
-    <tspan class="l-fr" lang="fr" x="58" y="251" text-anchor="middle">/preset NOM</tspan>
-    <tspan class="l-en" lang="en" x="58" y="251" text-anchor="middle">/preset NAME</tspan>
-  </text>
+  <!-- Rails -->
+  <path class="d5-rail" d="M 376 118 C 414 118, 418 58, 454 58"/>
+  <line class="d5-rail" x1="376" y1="118" x2="454" y2="118"/>
+  <path class="d5-rail-dash" d="M 376 118 C 414 118, 418 178, 454 178"/>
 
-  <!-- Etage 4, a droite : la demande d'approbation native. C'est elle qui n'existe
-       pas chez OpenCode, et c'est la premiere moitie de la difference avec D6. -->
-  <rect class="ea-noeud" x="122" y="214" width="176" height="44" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="210" y="229" text-anchor="middle">request</tspan>
-    <tspan class="l-en" lang="en" x="210" y="229" text-anchor="middle">request</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="210" y="241" text-anchor="middle">preset_request, côté agent</tspan>
-    <tspan class="l-en" lang="en" x="210" y="241" text-anchor="middle">preset_request, agent side</tspan>
-    <tspan class="l-fr" lang="fr" x="210" y="251" text-anchor="middle">approve ou refuse</tspan>
-    <tspan class="l-en" lang="en" x="210" y="251" text-anchor="middle">approve or refuse</tspan>
-  </text>
+  <path class="d5-r1" d="M 376 118 C 414 118, 418 58, 454 58"/>
+  <line class="d5-r2" x1="376" y1="118" x2="454" y2="118"/>
+  <path class="d5-r3" d="M 376 118 C 414 118, 418 178, 454 178"/>
 
-  <!-- Etage 5 : le grant temporaire, seconde moitie de la difference avec D6. -->
-  <rect class="ea-noeud" x="50" y="266" width="200" height="28" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="278" text-anchor="middle">grant temporaire</tspan>
-    <tspan class="l-en" lang="en" x="150" y="278" text-anchor="middle">temporary grant</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="289" text-anchor="middle">15m ou 2h, marque T dans /preset</tspan>
-    <tspan class="l-en" lang="en" x="150" y="289" text-anchor="middle">15m or 2h, marked T in /preset</tspan>
-  </text>
+  <!-- Outcomes -->
+  <rect class="d5-box d5-o1" x="454" y="38" width="164" height="40" rx="6"/>
+  <text class="d5-txt" x="472" y="62">✓ Allow</text>
 
-  <!-- Le rail de l'echelle : la session y entre, les trois etages y sont branches
-       dans l'ordre de priorite, et il redescend vers l'union. -->
-  <path class="ea-trait" d="M56 26V30H16"/>
-  <path class="ea-trait" d="M16 30V115"/>
-  <path class="ea-trait" d="M16 59H21"/>
-  <path class="ea-trait" d="M17 56L22 59L17 62"/>
-  <path class="ea-trait" d="M16 87H21"/>
-  <path class="ea-trait" d="M17 84L22 87L17 90"/>
-  <path class="ea-trait" d="M16 115H21"/>
-  <path class="ea-trait" d="M17 112L22 115L17 118"/>
-  <path class="ea-trait" d="M16 115V132H150V144"/>
-  <path class="ea-trait" d="M147 145L150 150L153 145"/>
+  <rect class="d5-box d5-o2" x="454" y="98" width="164" height="40" rx="6"/>
+  <text class="d5-txt" x="472" y="122">× Deny</text>
+  <text class="d5-sub" x="556" y="122">/preset</text>
 
-  <!-- L'embranchement a trois issues de #76, entre l'union et l'etage 4 :
-       autorise au centre, refuse a gauche, en attente d'approbation a droite.
-       L'issue autorisee n'a pas de boite : elle sort de la figure, la session
-       continue, et elle est nommee par un libelle seul, entre les deux bras. -->
-  <path class="ea-trait" d="M150 192V195"/>
-  <path class="ea-trait" d="M147 195L150 200L153 195"/>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="209" text-anchor="middle">autorisé, la session continue</tspan>
-    <tspan class="l-en" lang="en" x="150" y="209" text-anchor="middle">allowed, the session goes on</tspan>
-  </text>
-  <path class="ea-trait" d="M40 192V208"/>
-  <path class="ea-trait" d="M37 209L40 214L43 209"/>
-  <path class="ea-trait" d="M260 192V208"/>
-  <path class="ea-trait" d="M257 209L260 214L263 209"/>
-  <path class="ea-trait" d="M210 258V260"/>
-  <path class="ea-trait" d="M207 260L210 266L213 260"/>
-  <path class="ea-trait is-retour" d="M122 236H118"/>
-  <path class="ea-trait" d="M120 233L114 236L120 239"/>
-
-  <!-- Le jeton : la seule animation, et elle suit la colonne du milieu. -->
-  <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M150 15V292')"/>
+  <rect class="d5-box d5-o3" x="454" y="158" width="164" height="40" rx="6"/>
+  <text class="d5-txt" x="472" y="182">⏱ Temp Grant</text>
 </svg>

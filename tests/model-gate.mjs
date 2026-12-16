@@ -141,6 +141,7 @@ const SCALAIRES = [
   { chemin: "projetsPhares[].askMeAbout", formes: ["null"], occurrences: 1 },
   { chemin: "projetsPhares[].contexte", formes: ["null"], occurrences: 1 },
   { chemin: "projetsPhares[].detail", formes: ["null"], occurrences: 2 },
+  { chemin: "projetsPhares[].diagramme", formes: ["null", "string"], occurrences: 3 },
   { chemin: "projetsPhares[].id", formes: ["string"], occurrences: 3 },
   { chemin: "todoHumain[].champ", formes: ["string"], occurrences: 10 },
   { chemin: "todoHumain[].langueManquante", formes: ["null", "string"], occurrences: 10 },
@@ -156,7 +157,7 @@ const SCALAIRES_PAR_CHEMIN = new Map(SCALAIRES.map(ligne => [ligne.chemin, ligne
    floor; a block that loses one fails until the figure is lowered on purpose. */
 const PAIRES_PAR_BLOC = {
   meta: 19, hero: 10, preuves: 16, missions: 13, competences: 161,
-  projetsPhares: 26, projetsOpenSource: 120, parcours: 26, certifications: 30,
+  projetsPhares: 29, projetsOpenSource: 120, parcours: 26, certifications: 30,
   fitCheck: 6, disponibilite: 5, contact: 13, citation: 3, todoHumain: 20,
 };
 

@@ -1821,6 +1821,7 @@
       "titre": {"fr": "Plateforme k3s auto-hébergée et outillage IA", "en": "Self-hosted k3s platform and AI tooling"},
       "periode": {"fr": "mai 2025 à nov. 2026", "en": "May 2025 to Nov 2026"},
       "organisation": {"fr": "Indépendant", "en": "Independent"},
+      "impact": {"fr": "Dix-huit projets open source en sortent", "en": "Eighteen open-source projects come out of it"},
       "contexte": null,
       "detail": null,
       "role": {
@@ -1833,10 +1834,11 @@
         "en": "It hosts mail and other personal services, eighteen open-source projects come out of it, and it backs my CKA preparation, with the Azure DevOps and Security certifications renewed."
       },
       "askMeAbout": null,
-      "stack": {
+      "tags": {
         "fr": ["k3s", "Helm", "Flux", "PostgreSQL", "MCP", "Grafana", "Grafana Alloy", "Ansible", "Terraform", "GitHub Actions"],
         "en": ["k3s", "Helm", "Flux", "PostgreSQL", "MCP", "Grafana", "Grafana Alloy", "Ansible", "Terraform", "GitHub Actions"]
       },
+      "diagramme": null,
       "liens": [],
       "source": ["index.html[.retro-case]", "index.md#Selected work (\"Career break\")"]
     },
@@ -1845,6 +1847,7 @@
       "titre": {"fr": "Plateforme de revente, gouvernance et migrations AWS", "en": "Reseller platform, governance and AWS migrations"},
       "periode": {"fr": "nov. 2020 à mai 2025", "en": "Nov 2020 to May 2025"},
       "organisation": {"fr": "DoiT International", "en": "DoiT International"},
+      "impact": {"fr": "2 000+ comptes clients", "en": "2K+ customer accounts"},
       "contexte": {
         "fr": ["DoiT is a value-added reseller and a FinOps SaaS platform serving 300+ customers, from startups to large enterprises."],
         "en": ["DoiT is a value-added reseller and a FinOps SaaS platform serving 300+ customers, from startups to large enterprises."]
@@ -1876,10 +1879,11 @@
           "migration sequencing, the governance you have to build before the first workload lands, and what to refuse to lift and shift."
         ]
       },
-      "stack": {
+      "tags": {
         "fr": ["Python CDK", "Terraform", "Pulumi", "GitHub Actions", "Security Hub", "Inspector", "IAM Access Analyzer"],
         "en": ["Python CDK", "Terraform", "Pulumi", "GitHub Actions", "Security Hub", "Inspector", "IAM Access Analyzer"]
       },
+      "diagramme": null,
       "liens": [],
       "copieDepuis": ["contexte", "detail", "askMeAbout"],
       "source": [
@@ -1893,6 +1897,7 @@
       "titre": {"fr": "Plateforme CI/CD sur GKE et landing zone AWS", "en": "CI/CD platform on GKE and AWS landing zone"},
       "periode": {"fr": "oct. 2017 à nov. 2020", "en": "Oct 2017 to Nov 2020"},
       "organisation": {"fr": "Cloudreach", "en": "Cloudreach"},
+      "impact": {"fr": "Une AWS Landing Zone pour un client multinational", "en": "An AWS Landing Zone for a multinational client"},
       "contexte": {
         "fr": ["Cloudreach was a cloud-native consultancy, working mainly with AWS and GCP."],
         "en": ["Cloudreach was a cloud-native consultancy, working mainly with AWS and GCP."]
@@ -1911,7 +1916,7 @@
         "fr": ["GKE, CI/CD platform design, and why Jenkins is less painful when Terraform owns the cluster."],
         "en": ["GKE, CI/CD platform design, and why Jenkins is less painful when Terraform owns the cluster."]
       },
-      "stack": {
+      "tags": {
         "fr": [
           "Jenkins",
           "Google Kubernetes Engine",
@@ -1943,6 +1948,7 @@
           "Active Directory"
         ]
       },
+      "diagramme": null,
       "liens": [],
       "copieDepuis": ["contexte", "askMeAbout"],
       "source": [

@@ -1,0 +1,233 @@
+/* Module realisations (#96) : cartes scannables et fenetre FUI.
+   Le rendu vient de data/content-model.json, via pro/js/realisations.js.
+   Aucune regle ne touche .l-fr, .l-en, .fr-only ou .en-only : la langue reste
+   au garde-fou inline de la page. Aucune couleur propre : tout passe par les
+   jetons de pro.css, donc clair, sombre et Administrateur tiennent ensemble. */
+
+#realisations.rl-on > ul.cases { display: none; }
+
+.rl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+}
+
+.rl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .72rem;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--accent);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.rl-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.rl-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.rl-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .25rem .6rem;
+  font-family: var(--mono);
+  font-size: .72rem;
+  line-height: 1.35;
+}
+
+.rl-org { color: var(--accent); font-weight: 600; }
+.rl-period { color: var(--ink-3); }
+
+.rl-title {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+
+.rl-impact {
+  margin: 0;
+  padding: .45rem .6rem;
+  background: var(--sel);
+  border-left: 2px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: .78rem;
+  line-height: 1.45;
+}
+
+.rl-resume {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: .88rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin: auto 0 0;
+  padding-top: .65rem;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.rl-tag {
+  padding: .12rem .4rem;
+  border: 1px solid var(--rule);
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.4;
+}
+
+.rl-hint {
+  margin: 0;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Fenetre FUI : voile a 25, sous la barre de navigation (20) et le demarrage
+   retro (30), comme le veut la table d'empilement de pro/MODULES.md. */
+.rl-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: auto;
+  background: rgba(8, 14, 20, .62);
+}
+
+.rl-veil[hidden] { display: none; }
+
+.rl-dialog {
+  position: relative;
+  width: min(100%, 44rem);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1.4rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  box-shadow: 0 16px 48px rgba(4, 8, 12, .28);
+}
+
+.rl-frame {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+}
+
+.rl-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--accent);
+}
+
+.rl-tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+.rl-tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+.rl-bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+.rl-br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.rl-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: .9rem;
+}
+
+.rl-dialog-title { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+
+.rl-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .55rem;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: .74rem;
+  cursor: pointer;
+}
+
+.rl-close:hover,
+.rl-close:focus-visible {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.rl-dialog:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.rl-body { display: grid; gap: .8rem; }
+
+.rl-body p { margin: 0; line-height: 1.55; }
+
+.rl-body .rl-impact { font-size: .82rem; }
+
+.rl-section-title {
+  margin: .2rem 0 -.35rem;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.rl-body ul { margin: 0; padding-left: 1.1rem; line-height: 1.55; color: var(--ink-2); }
+
+.rl-copy { display: grid; gap: .3rem; }
+
+.rl-diagram { margin: 0; }
+
+.rl-diagram[hidden] { display: none; }
+
+.rl-diagram img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-card { transition: none; }
+  .rl-card:hover { transform: none; }
+}
+
+@media (max-width: 30rem) {
+  .rl-dialog { padding: 1rem; }
+  .rl-dialog-title { font-size: 1.05rem; }
+}

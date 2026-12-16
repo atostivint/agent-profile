@@ -1,0 +1,301 @@
+
+/* Module competences (#95) : inventaire complet en table FUI a deux colonnes,
+   avec filtre instantane, repli et infobox flottante. Feuille chargee par
+   pro/index.html juste apres css/domains.css, avant le garde-fou de langue.
+
+   Cette feuille ne vise que #competences et ses descendants. Elle ne style
+   jamais .l-fr, .l-en, .fr-only ni .en-only : la bascule de langue reste au
+   garde-fou inline de la page. Les jetons sont ceux du skin (--panel, --bg,
+   --rule, --rule-soft, --ink, --ink-2, --ink-3, --accent, --sel, --focus,
+   --veil-1, --veil-2, --shadow, --mono, --face), donc clair, sombre et les
+   deux modes Administrateur sont servis sans couleur ecrite en dur ici. */
+
+/* L'inventaire est un sous-chapitre de Domaines : son conteneur de flux porte
+   la respiration des chapitres. La section n'est pas une enfant directe de
+   main, donc le rythme de lecture de nav.js (#74) ne la marque pas et le
+   contraste reste stable dans les quatre rendus. */
+.cp-wrap {
+  margin-block-start: clamp(2.8rem, 6vw, 5rem);
+}
+
+#competences .cp-root {
+  min-width: 0;
+}
+
+/* Le cadre et ses quatre equerres : un contour de --rule, quatre traits
+   d'accent de neuf unites aux coins, rien au milieu des cotes. */
+#competences .cp-frame {
+  position: relative;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--rule);
+  background-color: var(--panel);
+}
+
+#competences .cp-corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-style: solid;
+  border-color: var(--accent);
+  border-width: 0;
+  pointer-events: none;
+}
+
+#competences .cp-corner-tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+#competences .cp-corner-tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+#competences .cp-corner-bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+#competences .cp-corner-br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* La barre de commande : le titre a gauche, le champ de filtre a droite. */
+#competences .cp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+#competences .cp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+#competences .cp-title {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+#competences .cp-toggle {
+  appearance: none;
+  padding: .3rem .6rem;
+  border: 1px solid var(--ink-3);
+  border-radius: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+
+#competences .cp-toggle:hover {
+  border-color: var(--accent);
+  background-color: var(--sel);
+}
+
+#competences .cp-toggle:focus-visible,
+#competences .cp-search:focus-visible,
+#competences .cp-chip-doc:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+#competences .cp-search {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 320px;
+  padding: .45rem .6rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+#competences .cp-search::placeholder { color: var(--ink-3); opacity: 1; }
+
+/* La table : deux colonnes, categorie et puces ; une seule sous 560 px, donc
+   a 360 px. Aucune puce ne deborde : les mots longs cassent ou se replient. */
+#competences .cp-table {
+  min-width: 0;
+  animation: cp-fade .24s ease both;
+}
+
+#competences .cp-row {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  min-width: 0;
+}
+
+#competences .cp-row:last-child { border-bottom: none; }
+
+#competences .cp-cat {
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+}
+
+#competences .cp-puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+#competences .cp-item {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Une puce documentee est un bouton cerne d'accent, avec un carre de quatre
+   unites ; une puce sans definition est un libelle plat sur --rule-soft. */
+#competences .cp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+#competences .cp-chip-plain {
+  background-color: var(--rule-soft);
+  color: var(--ink-2);
+}
+
+#competences .cp-chip-doc {
+  border-color: var(--accent);
+  background-color: var(--bg);
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+
+#competences .cp-chip-doc:hover,
+#competences .cp-chip-doc.is-lu {
+  border-color: var(--accent);
+  background-color: var(--sel);
+}
+
+#competences .cp-dot {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent);
+}
+
+#competences .cp-tip { display: none; }
+
+/* L'infobox flottante, calee par le script dans le viewport. Elle ne prend
+   pas le pointeur, pour que le survol de la puce reste le survol de la puce.
+   Le z-index 25 est celui du contrat, aucun chiffre hors echelle ici. */
+#competences .cp-tipcard {
+  position: fixed;
+  z-index: 25;
+  top: 0;
+  left: 0;
+  max-width: min(300px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  padding: .5rem .7rem;
+  border: 1px solid var(--accent);
+  background-color: var(--bg);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: .8rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  animation: cp-fade .16s ease both;
+}
+
+#competences .cp-tipcard[hidden] { display: none; }
+
+#competences .cp-tipcard-nom {
+  display: block;
+  margin-block-end: .2rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+#competences .cp-tipcard-dit { display: block; }
+
+/* Une definition vide ne fait pas un cadre qui ne dit rien. */
+#competences .cp-tipcard-vide { padding-block: .3rem; }
+#competences .cp-tipcard-vide .cp-tipcard-nom { margin-block-end: 0; }
+#competences .cp-tipcard-vide .cp-tipcard-dit { display: none; }
+
+/* Une ligne filtree quitte le flux sans laisser de trou. */
+#competences .cp-cache { display: none; }
+
+#competences .cp-sr,
+#competences .cp-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes cp-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Les cibles tactiles montent a 44 px sur un pointeur grossier. */
+@media (pointer: coarse) {
+  #competences .cp-chip-doc,
+  #competences .cp-toggle { min-height: 44px; }
+}
+
+@media (max-width: 767px) {
+  #competences .cp-frame { padding: 9px; }
+  #competences .cp-search { max-width: none; }
+}
+
+@media (max-width: 560px) {
+  #competences .cp-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 10px 0;
+  }
+  #competences .cp-cat { font-size: 10.5px; }
+}
+
+/* Reduced motion strict : aucune transition, aucune animation. */
+@media (prefers-reduced-motion: reduce) {
+  #competences .cp-table,
+  #competences .cp-tipcard { animation: none; }
+  #competences .cp-toggle,
+  #competences .cp-chip-doc { transition: none; }
+}

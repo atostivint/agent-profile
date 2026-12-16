@@ -130,7 +130,7 @@ html #slot-domains [hidden] {
   display: flex;
   gap: 10px;
   align-items: stretch;
-  min-height: 310px;
+  min-height: 216px;
   min-width: 0;
 }
 
@@ -175,10 +175,10 @@ html #slot-domains [hidden] {
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: .6rem;
+  gap: .4rem;
   min-width: 0;
-  min-height: 44px;
-  padding: .9rem .85rem;
+  min-height: 40px;
+  padding: .55rem .85rem;
   border: 0;
   background: none;
   color: var(--ink);
@@ -238,6 +238,10 @@ html #slot-domains [hidden] {
 
 /* Le losange dit l'etat du panneau, et rien d'autre : contour de --ink-3 au
    repos, plein d'accent quand le panneau est ouvert. */
+#slot-domains .dm-apercu {
+  display: none;
+}
+
 #slot-domains .dm-pane-pip {
   position: absolute;
   top: .95rem;
@@ -253,21 +257,46 @@ html #slot-domains [hidden] {
 #slot-domains .dm-pane.is-open .dm-pane-pip {
   background-color: var(--accent);
   border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--veil-2);
 }
 
 /* --------------------------------------------------------- le corps ouvert */
 
 #slot-domains .dm-pane-body {
   min-width: 0;
-  padding: 0 .85rem 1rem;
+  padding: 0 .85rem .7rem;
+}
+
+/* La portee du domaine est la premiere phrase que la page publie pour lui,
+   clonee avec sa paire de langues. Elle se tient sur deux lignes au plus,
+   sans couper le texte dans le document. */
+#slot-domains .dm-portee {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: .1rem 0 .5rem;
+  max-width: 72ch;
+  font-family: var(--face);
+  font-size: .75rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+  animation: dm-fade .22s ease both;
+}
+
+@keyframes dm-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Les sous-categories du panneau ouvert : deux colonnes sur desktop, comme la
    carte le demande, une seule quand la place manque (sous 768 px). */
 #slot-domains .dm-pane-groups {
+  animation: dm-fade .22s ease both;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem 1.2rem;
+  gap: .5rem .9rem;
   min-width: 0;
 }
 
@@ -282,10 +311,10 @@ html #slot-domains [hidden] {
 }
 
 #slot-domains .dm-group-name {
-  margin: 0 0 .45rem;
+  margin: 0 0 .3rem;
   overflow-wrap: anywhere;
   font-family: var(--mono);
-  font-size: .68rem;
+  font-size: .64rem;
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: .08em;
@@ -320,12 +349,12 @@ html #slot-domains [hidden] {
   align-items: center;
   gap: 5px;
   max-width: 100%;
-  padding: 2px 7px;
+  padding: 1px 6px;
   border: 1px solid transparent;
   background-color: var(--rule-soft);
   color: var(--ink-2);
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   line-height: 1.5;
   text-align: start;
   overflow-wrap: anywhere;
@@ -367,21 +396,22 @@ html #slot-domains [hidden] {
    document, pretes : la commande du bas du panneau les revele, et rien n'est
    perdu. Sans JavaScript la classe n'existe pas, donc rien de plus n'est
    masque que l'ancienne presentation. */
-#slot-domains .dm-pane:not(.is-tout) .dm-item[data-doc="0"] {
+#slot-domains .dm-pane:not(.is-tout) .dm-item[data-top="0"] {
   display: none;
 }
 
 /* Un groupe sans aucune puce documentee ne garderait qu'un titre au-dessus du
    vide : Azure et Securite et gouvernance tombaient la, mesures sur la page
    servie. Le groupe quitte la vue Essentiels et revient avec le reste. */
-#slot-domains .dm-pane:not(.is-tout) .dm-group[data-vide="1"] {
+#slot-domains .dm-pane:not(.is-tout) .dm-group[data-vide="1"],
+#slot-domains .dm-pane:not(.is-tout) .dm-group[data-vide-top="1"] {
   display: none;
 }
 
 #slot-domains .dm-pane-foot {
   display: flex;
   justify-content: flex-start;
-  margin-block-start: .7rem;
+  margin-block-start: .45rem;
 }
 
 /* La commande est un vrai bouton, discret : filet pointille de --ink-3, texte
@@ -517,7 +547,7 @@ html #slot-domains [hidden] {
 
   #slot-domains .dm-deck {
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     min-height: 0;
   }
 
@@ -536,14 +566,15 @@ html #slot-domains [hidden] {
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: .6rem;
-    padding: .7rem .8rem;
+    gap: .25rem;
+    padding: .25rem .7rem;
   }
 
   #slot-domains .dm-pane-name,
   #slot-domains .dm-pane.is-open .dm-pane-name {
     flex: 1 1 auto;
-    font-size: .9rem;
+    font-size: .82rem;
+    line-height: 1.25;
   }
 
   #slot-domains .dm-pane-pip {
@@ -552,7 +583,25 @@ html #slot-domains [hidden] {
   }
 
   #slot-domains .dm-pane-body {
-    padding: 0 .8rem .9rem;
+    padding: 0 .75rem .6rem;
+  }
+
+  #slot-domains .dm-portee {
+    margin: .1rem 0 .4rem;
+    font-size: .7rem;
+  }
+
+  #slot-domains .dm-pane:not(.is-open) .dm-apercu {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
+    max-width: 100%;
+    font-family: var(--mono);
+    font-size: .58rem;
+    line-height: 1.3;
+    color: var(--ink-3);
   }
 
   #slot-domains .dm-pane-groups {
@@ -587,5 +636,10 @@ html #slot-domains [hidden] {
   #slot-domains .dm-chip,
   #slot-domains .dm-all {
     transition: none;
+  }
+  #slot-domains .dm-portee {
+    animation: none;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
   }
 }

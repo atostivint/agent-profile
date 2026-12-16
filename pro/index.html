@@ -113,9 +113,6 @@ html[lang="en"] .fr-only { display: none; }
   </ul>
 
   <p class="status">
-    <span class="status-dot" aria-hidden="true"></span>
-    <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" class="i-veil"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg><span class="l-fr" lang="fr">sur demande</span><span class="l-en" lang="en">on request</span></span>
-    <span class="status-sep" aria-hidden="true">/</span>
     <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z" class="i-veil"/><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg><span class="l-fr" lang="fr">Rennes / Paris / Télétravail UE</span><span class="l-en" lang="en">Rennes / Paris / Remote EU</span></span>
     <span class="status-sep" aria-hidden="true">/</span>
     <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,184H144l40-80ZM96,127.56h0A95.78,95.78,0,0,0,128,56H64A95.78,95.78,0,0,0,96,127.56Z" class="i-veil"/><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.7,87.7,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></svg><span class="l-fr" lang="fr">français et anglais</span><span class="l-en" lang="en">French and English</span></span>
@@ -148,10 +145,13 @@ html[lang="en"] .fr-only { display: none; }
        une couche Rayon X textuelle : il dit ou vit le detail, et il y mene.
        Le panneau n'existe qu'en mode Administrateur, et le bouton de copie du
        profil y entre pour que la consigne et sa raison soient au meme endroit.
-       Les deux phrases disent ce que la page fait, pas ce qu'elle vendirait. -->
+       La premiere phrase dit pourquoi la page est courte, la deuxieme ou vit
+       le detail, la troisieme demande la copie. Trois phrases qui disent ce que
+       la page fait, pas ce qu'elle vendrait, et le renvoi vers ia.html est
+       porte par le bouton voisin, pas par une quatrieme phrase. -->
   <aside class="agent-portal" aria-labelledby="t-agent-portal">
     <h2 class="agent-portal-title" id="t-agent-portal"><span class="l-fr" lang="fr">Couche agent et WebMCP</span><span class="l-en" lang="en">Agent and WebMCP layer</span></h2>
-    <p class="agent-portal-lead"><span class="l-fr" lang="fr">Cette page reste volontairement courte pour un humain : le détail vit dans la couche machine, dans <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a> depuis la racine du site. Copiez la consigne ci-dessous dans votre agent, ou ouvrez la page qui raconte comment je travaille avec ces modèles.</span><span class="l-en" lang="en">This page stays deliberately short for a human: the detail lives in the machine layer, in <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves from the site root. Copy the instruction below into your agent, or open the page that tells how I work with these models.</span></p>
+    <p class="agent-portal-lead"><span class="l-fr" lang="fr">Cette page reste volontairement courte pour un humain. Le détail vit dans la couche machine : <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a>. Copiez la consigne ci-dessous dans votre agent.</span><span class="l-en" lang="en">This page stays deliberately short for a human. The detail lives in the machine layer: <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves. Copy the instruction below into your agent.</span></p>
     <div class="agent-portal-actions">
       <button type="button" class="copy-profile" id="copy-profile"
               title="Copie une instruction courte pour mon agent : la page, son llms.txt et les outils WebMCP servis depuis la racine du site"
@@ -435,9 +435,6 @@ html[lang="en"] .fr-only { display: none; }
       <span class="win-title"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,88V200.89a7.11,7.11,0,0,1-7.11,7.11H40a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H93.33a8,8,0,0,1,4.8,1.6L128,80h88A8,8,0,0,1,224,88Z" class="i-veil"/><path d="M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z"/></svg>C:\alexandre\projets\</span>
       <span class="win-btns"><span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn">x</span></span>
     </div>
-    <div class="win-addr" aria-hidden="true">
-      <span class="win-addr-field"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,88V200.89a7.11,7.11,0,0,1-7.11,7.11H40a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H93.33a8,8,0,0,1,4.8,1.6L128,80h88A8,8,0,0,1,224,88Z" class="i-veil"/><path d="M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z"/></svg>C:\alexandre\projets\</span>
-    </div>
     <div class="explorer">
     <div class="explorer-list">
       <p class="explorer-head"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232,80v88.89a7.11,7.11,0,0,1-7.11,7.11H200V112a8,8,0,0,0-8-8H120L90.13,81.6a8,8,0,0,0-4.8-1.6H64V56a8,8,0,0,1,8-8h45.33a8,8,0,0,1,4.8,1.6L152,72h72A8,8,0,0,1,232,80Z" class="i-veil"/><path d="M224,64H154.67L126.93,43.2a16.12,16.12,0,0,0-9.6-3.2H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H192.89A15.13,15.13,0,0,0,208,200.89V184h16.89A15.13,15.13,0,0,0,240,168.89V80A16,16,0,0,0,224,64ZM192,200H40V88H85.33l29.87,22.4A8,8,0,0,0,120,112h72Zm32-32H208V112a16,16,0,0,0-16-16H122.67L94.93,75.2a16.12,16.12,0,0,0-9.6-3.2H72V56h45.33L147.2,78.4A8,8,0,0,0,152,80h72Z"/></svg><span class="l-fr" lang="fr">Catégories</span><span class="l-en" lang="en">Categories</span></p>
@@ -563,7 +560,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">Python</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-05</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-adaptive-effort"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></a></li></ul>
@@ -576,7 +572,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">JavaScript</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-vitals-light"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-vitals-light"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></a></li></ul>
@@ -589,7 +584,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">JavaScript</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-whoami"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/whoami"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></a></li></ul>
@@ -602,7 +596,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">Python</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-compute-priority"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li><li><a href="https://hermes-agent.nousresearch.com/marketplace/hermes-compute-priority"><span class="l-fr" lang="fr">Fiche marketplace</span><span class="l-en" lang="en">Marketplace listing</span></a></li></ul>
@@ -615,7 +608,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">Python</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Expérimental, pas prêt pour une version finale (non archivé)</span><span class="l-en" lang="en">Experimental, not release-ready (not archived)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-hindsight-plus"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -628,7 +620,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">Python</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-05</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-model-presets"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -641,7 +632,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">Python</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-07</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/hermes-plugin-lanes"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -654,7 +644,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">JavaScript</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-29</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/offpeak"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -667,7 +656,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">Python, Home Assistant (HACS)</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-05</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/ha-carel-pcoweb"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -680,7 +668,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">Python, FastAPI, Kubernetes, wake-on-LAN</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-05</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/bc250-gateway"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -693,7 +680,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">Python</dd>
           <dt>Licence</dt><dd><span class="l-fr" lang="fr">Non spécifiée</span><span class="l-en" lang="en">Not specified</span></dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/memedl"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -705,7 +691,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt><span class="l-fr" lang="fr">Langages et outils</span><span class="l-en" lang="en">Languages and tools</span></dt><dd><span class="l-fr" lang="fr">Rust, Rune, serveur MCP inclus</span><span class="l-en" lang="en">Rust, Rune, MCP server included</span></dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-11-28</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/tronic-printer-app"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -718,7 +703,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">Python, Shell, Jinja</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-07</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/bc250-ansible"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -731,7 +715,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">JavaScript</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-04</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/opencode-new-session"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -744,7 +727,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">JavaScript</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-05</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/opencode-model-presets"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -757,7 +739,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">TypeScript</dd>
           <dt>Licence</dt><dd>MIT</dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-07</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/opencode-a2a"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -770,7 +751,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">Python</dd>
           <dt>Licence</dt><dd><span class="l-fr" lang="fr">Non spécifiée</span><span class="l-en" lang="en">Not specified</span></dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-12-06</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/busybar-apps-dev"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -783,7 +763,6 @@ html[lang="en"] .fr-only { display: none; }
         <dl class="projet-meta">
           <dt class="en-only" lang="en">Languages and tools</dt><dd class="en-only" lang="en">Python, JavaScript (on-device app)</dd>
           <dt>Licence</dt><dd><span class="l-fr" lang="fr">Non spécifiée</span><span class="l-en" lang="en">Not specified</span></dd>
-          <dt><span class="l-fr" lang="fr">État</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">Non archivé (à confirmer)</span><span class="l-en" lang="en">Not archived (to confirm)</span></dd>
           <dt><span class="l-fr" lang="fr">Dernier changement</span><span class="l-en" lang="en">Last change</span></dt><dd>2026-10-31</dd>
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/busybar-halloween-clock"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
@@ -793,11 +772,6 @@ html[lang="en"] .fr-only { display: none; }
        dans la fenetre, apres le volet d'apercu. Vide, donc sans boite : il ne
        cree aucun item dans la grille de .explorer. -->
   <div id="slot-explorer-anim" class="pro-slot" data-slot="explorer-anim"></div>
-  </div>
-  <div class="win-status">
-    <span><span class="l-fr" lang="fr">18 projets</span><span class="l-en" lang="en">18 projects</span></span>
-    <span><span class="l-fr" lang="fr">5 catégories</span><span class="l-en" lang="en">5 categories</span></span>
-    <span><span class="l-fr" lang="fr">relevés le 2026-12-07</span><span class="l-en" lang="en">surveyed on 2026-12-07</span></span>
   </div>
   </div>
   <!-- Slot du module skills-registry (#39) : les competences enregistrees de
@@ -967,7 +941,7 @@ html[lang="en"] .fr-only { display: none; }
   <div id="slot-coco" class="pro-slot" data-slot="certs-coco"></div>
   <p class="pied-cite"><!-- a completer: citation.consigne (fr copie depuis en) -->
     <span class="en-only" lang="en">If you quote or reuse this profile, cite it as:</span>
-    <cite>Tostivint, Alexandre. Alexandre Tostivint.
+    <cite>Tostivint, Alexandre. <i>Alexandre Tostivint</i>.
     <a href="https://alexandre.tostivint.bzh/index.md">https://alexandre.tostivint.bzh/index.md</a></cite></p>
   <p class="pied-links">
     <a href="../index.html"><span class="l-fr" lang="fr">Voir la version rétro</span><span class="l-en" lang="en">See the retro version</span></a>
@@ -984,7 +958,6 @@ html[lang="en"] .fr-only { display: none; }
     <dl class="machine-dl">
       <dt><span class="l-fr" lang="fr">Modèle de contenu</span><span class="l-en" lang="en">Content model</span></dt><dd><span class="l-fr" lang="fr">version 1.1.0, généré le 2026-12-13</span><span class="l-en" lang="en">version 1.1.0, generated on 2026-12-13</span></dd>
       <dt><span class="l-fr" lang="fr">Statut</span><span class="l-en" lang="en">Status</span></dt><dd><span class="l-fr" lang="fr">modèle de contenu bilingue, en lecture seule pour le reste du dépôt</span><span class="l-en" lang="en">bilingual content model, read-only for the rest of the repository</span></dd>
-      <dt><span class="l-fr" lang="fr">Traçage des trous</span><span class="l-en" lang="en">Hole tracing</span></dt><dd><span class="l-fr" lang="fr">valeur de traçage interne du modèle, documentée dans data/content-model.json</span><span class="l-en" lang="en">internal trace value of the model, documented in data/content-model.json</span></dd>
       <dt><span class="l-fr" lang="fr">Poignée de main</span><span class="l-en" lang="en">Handshake</span></dt><dd>agent <code>machine-signal</code></dd>
       <dt><span class="l-fr" lang="fr">Langues du modèle</span><span class="l-en" lang="en">Model languages</span></dt><dd><span class="l-fr" lang="fr">fr, en, langue par défaut fr</span><span class="l-en" lang="en">fr, en, default language fr</span></dd>
     </dl>
@@ -1050,6 +1023,17 @@ html[lang="en"] .fr-only { display: none; }
   preuves[comptes-clients].note        (phrase redondante avec la carte)
   contact.readingCheck                 (le jeton humain packet-capture ne se
                                         peint plus sur cette page ; carte #29)
+  projetsOpenSource.entrees[].maintenu (la source publie un doute, "Non archive
+                                        (a confirmer)", pas un etat : la ligne
+                                        Etat des dix-huit fiches est tombe avec
+                                        lui, et hermes-hindsight-plus dit deja
+                                        dans sa description qu'il est
+                                        experimental et pas pret. Carte #31)
+  disponibilite.statut                 (la puce "sur demande" du hero n'avait
+                                        pas de sujet ; la meme valeur se lit
+                                        dans le Contact, sous ses trois sujets,
+                                        remuneration, date de demarrage et
+                                        preavis. Carte #31)
 
   Libellés d'interface : le modèle ne porte pas encore de bloc ui.*, donc ces
   libellés sont écrits ici, à la main, et chacun en deux langues (l-fr / l-en).

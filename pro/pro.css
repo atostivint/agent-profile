@@ -694,19 +694,7 @@ html[lang="en"] .fr-only {
   color: var(--ink-2);
 }
 
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
 .status-sep {
-  color: var(--ink-3);
-}
-
-.status-level {
-  margin-block: .35rem 0;
   color: var(--ink-3);
 }
 
@@ -1929,35 +1917,6 @@ html.is-locked {
   color: var(--ink-2);
 }
 
-.win-addr {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .4rem .7rem;
-  border-bottom: 1px solid var(--rule-soft);
-  background: var(--bg);
-}
-
-.win-addr-field {
-  display: flex;
-  align-items: center;
-  gap: .4rem;
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: .2rem .5rem;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: var(--panel);
-  font-family: var(--mono);
-  font-size: .72rem;
-  color: var(--ink-2);
-  overflow-wrap: anywhere;
-}
-
-.win-addr-field .i {
-  color: var(--ink-3);
-}
-
 .explorer {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1993,18 +1952,6 @@ html.is-locked {
 
 .explorer-head .i {
   color: var(--accent);
-}
-
-.win-status {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem .9rem;
-  padding: .35rem .7rem;
-  border-top: 1px solid var(--rule-soft);
-  background: var(--winbar);
-  font-family: var(--mono);
-  font-size: .7rem;
-  color: var(--ink-2);
 }
 
 .tree {

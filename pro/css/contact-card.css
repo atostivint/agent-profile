@@ -1,0 +1,236 @@
+/* Carte de visite interactive de #contact : recto FUI, verso Windows XP Luna.
+   Objet autonome : aucune classe de langue n est stylee ici, le garde-fou
+   inline de pro/index.html decide seul de .l-fr / .l-en. Les couleurs des deux
+   faces sont fixes, comme celles de la boite UAC : elles ne dependent ni du
+   theme clair/sombre, ni du mode Administrateur, et se mesurent une fois. Le
+   bouton vCard, lui, emprunte les jetons du site et suit les quatre rendus. */
+
+.ccard-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.25rem 1.8rem;
+  margin-block: 1.6rem 0;
+}
+
+/* Sans JavaScript, la carte ne peut pas tourner et le bouton ne peut rien
+   telecharger : rien n est affiche, comme les autres commandes du site. */
+html:not(.js) .ccard-block {
+  display: none;
+}
+
+.ccard-scene {
+  flex: 0 1 360px;
+  width: min(360px, 100%);
+  aspect-ratio: 360 / 210;
+  perspective: 1000px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ccard-scene:focus {
+  outline: none;
+}
+
+.ccard-scene:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.ccard-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ccard-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: 1.1rem 1.2rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+
+.ccard-fui {
+  transform: rotateY(0deg);
+  border: 1px solid #2d4657;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #101d28 0%, #0b1620 100%);
+  color: #eaf4fb;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .32);
+}
+
+.ccard-xp {
+  transform: rotateY(180deg);
+  padding: 0;
+  border: 2px solid #0054e3;
+  border-radius: 6px;
+  background: #ece9d8;
+  color: #1a1a1a;
+  font-family: Tahoma, "Segoe UI", sans-serif;
+}
+
+.ccard-scene.is-flipped .ccard-fui {
+  transform: rotateY(-180deg);
+}
+
+.ccard-scene.is-flipped .ccard-xp {
+  transform: rotateY(0deg);
+}
+
+.ccard-mono {
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .06em;
+  line-height: 1.35;
+}
+
+.ccard-fui-top,
+.ccard-fui-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .15rem .6rem;
+}
+
+.ccard-name,
+.ccard-url {
+  color: #7dd6f2;
+}
+
+.ccard-name {
+  font-weight: 600;
+}
+
+.ccard-hint {
+  color: #a9c2d1;
+}
+
+.ccard-fui-mid {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  min-width: 0;
+}
+
+.ccard-role {
+  font-size: 1.12rem;
+  font-weight: 640;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.ccard-stack {
+  font-size: .78rem;
+  color: #c8dce8;
+}
+
+.ccard-xp-bar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 26px;
+  padding: .2rem .5rem;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #0064d9 0%, #004bbd 100%);
+  color: #ffffff;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.ccard-xp-x {
+  font-family: var(--mono);
+  color: #ffffff;
+}
+
+.ccard-xp-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: .45rem;
+  padding: .7rem 1rem;
+  font-size: .79rem;
+  line-height: 1.4;
+}
+
+.ccard-xp-body strong {
+  color: #0b3d91;
+}
+
+.ccard-xp-hint {
+  color: #24313d;
+}
+
+.ccard-actions {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .6rem;
+  min-width: 0;
+}
+
+.ccard-vcf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .4rem .9rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+
+.ccard-vcf:hover {
+  border-color: var(--accent);
+  background: var(--sel);
+}
+
+.ccard-vcf:focus {
+  outline: none;
+}
+
+.ccard-vcf:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ccard-note {
+  margin: 0;
+  max-width: 34ch;
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+@media (max-width: 420px) {
+  .ccard-scene,
+  .ccard-actions {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccard-face,
+  .ccard-vcf {
+    transition: none;
+  }
+}

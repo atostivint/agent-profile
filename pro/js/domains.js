@@ -17,12 +17,22 @@
       bouton qui porte aria-expanded et qui repond au clic comme au clavier.
       Le meme noeud sert sur mobile : la feuille empile les quatre bandeaux
       et le panneau ouvert s'y deplie sur place.
-   3. Il ouvre une infobox flottante au survol, au focus et au clic d'une puce
+   3. Il peint la vue Essentiels : au chargement, un panneau ne montre que ses
+      puces documentees, celles qui portent leur definition dans le document.
+      Une commande discrete en bas du panneau, Tout afficher (n) / Reduire, ouvre
+      l'inventaire complet et le referme ; le compte est lu dans le document
+      construit, jamais ecrit a la main. Une etiquette deja documentee dans le
+      meme panneau ne se repeint pas en puce morte : IAM et Well-Architected
+      tombaient deux fois, mesure sur la page servie.
+   4. Il ouvre une infobox flottante au survol, au focus et au clic d'une puce
       documentee, calee dans le viewport et fermable au tap exterieur ou a
-      Echap. Une puce sans definition reste un libelle plat : l'infobox ne
-      s'ouvre pas sur du vide, et si une definition vide arrivait malgre tout,
-      la boite se reduit a son nom au lieu d'afficher un cadre qui ne dit rien.
-   4. Il previent la page avec pro:module-ready.
+      Echap. Le cote d'ouverture suit la place : vers le bas quand la puce est
+      dans la moitie haute du viewport, vers le haut sinon, pour ne plus
+      recouvrir le titre 02 Domaines. Une puce sans definition reste un libelle
+      plat : l'infobox ne s'ouvre pas sur du vide, et si une definition vide
+      arrivait malgre tout, la boite se reduit a son nom au lieu d'afficher un
+      cadre qui ne dit rien.
+   5. Il previent la page avec pro:module-ready.
 
    L'ancienne presentation (les barres, les quatre blocs de competences, la
    note de methode) est masquee par pro/css/domains.css, et seulement quand ce
@@ -57,13 +67,17 @@
       ouvert: 'ouvert',
       ferme: 'refermé',
       une: 'compétence',
-      plusieurs: 'compétences'
+      plusieurs: 'compétences',
+      tout: 'Tout afficher',
+      reduire: 'Réduire'
     },
     en: {
       ouvert: 'open',
       ferme: 'closed',
       une: 'skill',
-      plusieurs: 'skills'
+      plusieurs: 'skills',
+      tout: 'Show all',
+      reduire: 'Reduce'
     }
   };
 
@@ -195,17 +209,31 @@
         Array.prototype.slice.call(tags.querySelectorAll('.tag')).forEach(function (tag) {
           puces.push({
             source: tag,
+            cle: tag.getAttribute('data-skill') || '',
             bulle: tag.querySelector('.tag-tip-text')
           });
         });
       }
       return { nom: nom, puces: puces };
     });
+
+    /* Les cles documentees du panneau : une competence qui porte sa definition
+       dans UNE puce du panneau ne se repete pas en puce morte dans le meme
+       panneau. IAM et Well-Architected tombaient la en double, mesure sur la
+       page servie : la meme etiquette une fois documentee, une fois muette. */
+    var clesDoc = {};
+    groupes.forEach(function (g) {
+      g.puces.forEach(function (p) {
+        if (p.bulle && p.cle) { clesDoc[p.cle] = true; }
+      });
+    });
+
     return {
       groupe: groupe,
       titre: titre,
       forme: formeDe(libelles),
-      groupes: groupes
+      groupes: groupes,
+      clesDoc: clesDoc
     };
   });
 
@@ -263,6 +291,13 @@
     corps.hidden = true;
 
     var grille = h('div', 'dm-pane-groups');
+    grille.id = 'dm-puces-' + i;
+
+    /* La vue Essentiels est celle du chargement : seules les puces qui portent
+       une definition sont peintes visibles, les autres attendent le bouton du
+       bas du panneau. Le compte des secondaires decide de la presence de ce
+       bouton : un panneau entierement documente n'en porte pas. */
+    var secondaires = 0;
 
     d.groupes.forEach(function (g) {
       var bloc = h('div', 'dm-group');
@@ -272,8 +307,15 @@
         bloc.appendChild(titre);
       }
       var ul = h('ul', 'dm-chips');
+      var docIci = 0;
       g.puces.forEach(function (p) {
+        /* Une etiquette deja documentee ailleurs dans ce meme panneau ne se
+           repeint pas en puce morte : deux fois le meme mot dans un panneau se
+           lit comme une erreur, pas comme une competence de plus. */
+        if (!p.bulle && p.cle && d.clesDoc[p.cle]) { return; }
         var li = h('li', 'dm-item');
+        li.setAttribute('data-doc', p.bulle ? '1' : '0');
+        if (p.bulle) { docIci += 1; } else { secondaires += 1; }
         if (p.bulle) {
           /* Une competence expliquee : un vrai bouton, un carre d'accent de
              quatre unites et son infobulle a cote, hors du bouton, pour que
@@ -325,14 +367,47 @@
         ul.appendChild(li);
       });
       bloc.appendChild(ul);
+      /* Un groupe dont aucune puce n'est documentee n'a rien a dire dans la vue
+         Essentiels : il ne reste qu'un titre au-dessus du vide, mesure sur la
+         page servie pour Azure et pour Securite et gouvernance. Il garde sa
+         place dans le document et revient avec Tout afficher. */
+      if (!docIci) { bloc.setAttribute('data-vide', '1'); }
       grille.appendChild(bloc);
     });
 
     corps.appendChild(grille);
+
+    /* Le compte du bouton est celui des puces reellement peintes dans ce
+       panneau, pas une promesse : il est lu dans le document construit. */
+    var total = grille.querySelectorAll('.dm-item').length;
+    var commande = null;
+    var commandeTxt = null;
+    if (secondaires > 0) {
+      var pied = h('div', 'dm-pane-foot');
+      commande = h('button', 'dm-all');
+      commande.type = 'button';
+      commande.setAttribute('aria-expanded', 'false');
+      commande.setAttribute('aria-controls', grille.id);
+      commandeTxt = h('span', 'dm-all-txt');
+      commande.appendChild(commandeTxt);
+      commande.addEventListener('click', function () { basculerTout(i); });
+      pied.appendChild(commande);
+      corps.appendChild(pied);
+    }
+
     panneau.appendChild(corps);
     deck.appendChild(panneau);
 
-    return { el: panneau, bouton: bouton, corps: corps };
+    return {
+      el: panneau,
+      bouton: bouton,
+      corps: corps,
+      commande: commande,
+      commandeTxt: commandeTxt,
+      total: total,
+      secondaires: secondaires,
+      tout: false
+    };
   });
 
   cadre.appendChild(deck);
@@ -358,6 +433,13 @@
   var dernierTexte = '';
   var annonceFaite = false;
 
+  /* La boite s'ouvre du cote qui ne recouvre rien : vers le BAS quand la puce
+     est dans la moitie haute du viewport, vers le haut quand elle est dans la
+     moitie basse. Mesure sur la page servie : une puce de la premiere rangee
+     ouvrait sa definition vers le haut, par-dessus le titre 02 Domaines et le
+     haut du panneau. Le cote n'est qu'une preference : si la place manque de
+     ce cote, la boite passe de l'autre ; si les deux manquent, elle se cale
+     dans la marge basse sans sortir du viewport. */
   function placer(bouton) {
     var r = bouton.getBoundingClientRect();
     var vw = racine.clientWidth || window.innerWidth;
@@ -366,8 +448,17 @@
     var largeur = carte.offsetWidth;
     var hauteur = carte.offsetHeight;
     var gauche = Math.max(marge, Math.min(r.left, vw - largeur - marge));
-    var haut = r.top - hauteur - 8;
-    if (haut < marge) { haut = r.bottom + 8; }
+    var dessous = r.bottom + 8;
+    var dessus = r.top - hauteur - 8;
+    var haut;
+    if (r.top + r.height / 2 <= vh / 2) {
+      haut = dessous;
+      if (haut + hauteur > vh - marge) { haut = dessus; }
+    } else {
+      haut = dessus;
+      if (haut < marge) { haut = dessous; }
+    }
+    if (haut < marge) { haut = marge; }
     if (haut + hauteur > vh - marge) { haut = Math.max(marge, vh - hauteur - marge); }
     carte.style.left = Math.round(gauche) + 'px';
     carte.style.top = Math.round(haut) + 'px';
@@ -439,13 +530,48 @@
     appliquer(true);
   }
 
+  /* Le libelle de la commande dit le compte des puces du panneau, lu dans le
+     document construit : il suit donc la deduplication et aucune promesse
+     ecrite a la main ne peut le desynchroniser. */
+  function ecrireCommande(i) {
+    var p = panneaux[i];
+    if (!p.commandeTxt) { return; }
+    p.commandeTxt.textContent = p.tout
+      ? mot('reduire')
+      : mot('tout') + ' (' + p.total + ')';
+    if (p.commande) {
+      p.commande.setAttribute('aria-expanded', p.tout ? 'true' : 'false');
+      p.commande.setAttribute('aria-label', p.commandeTxt.textContent + ', '
+        + texte(p.bouton));
+    }
+  }
+
+  /* Une puce secondaire n'est peinte que si son panneau est en vue complete.
+     Le compte annonce suit la meme regle : il ne dit pas 53 competences quand
+     quinze sont a l'ecran. */
+  function compteVisibles(p) {
+    if (p.tout) { return p.total; }
+    return p.total - p.secondaires;
+  }
+
+  function basculerTout(i) {
+    var p = panneaux[i];
+    p.tout = !p.tout;
+    p.el.classList.toggle('is-tout', p.tout);
+    ecrireCommande(i);
+    /* Une puce secondaire qui vient d'apparaitre ne prend pas le focus : le
+       bouton le garde, et l'infobox se referme sur une puce devenue cachee. */
+    if (!p.tout) { cacher(); }
+    if (ouvert === i) { annoncerEtat(); }
+  }
+
   function annoncerEtat() {
     if (ouvert === null) {
       annonceEtat.textContent = mot('ferme') + '.';
       return;
     }
     var p = panneaux[ouvert];
-    var n = p.corps.querySelectorAll('.dm-item').length;
+    var n = compteVisibles(p);
     annonceEtat.textContent = texte(p.bouton) + ' : ' + mot('ouvert') + ', ' + n + ' '
       + mot(n > 1 ? 'plusieurs' : 'une') + '.';
   }
@@ -515,6 +641,7 @@
       }
     }
     if (annonceEtat.textContent) { annoncerEtat(); }
+    panneaux.forEach(function (p, i) { ecrireCommande(i); });
   }
 
   document.addEventListener('profile-langchange', relire);
@@ -534,6 +661,7 @@
   slot.appendChild(racineModule);
 
   appliquer(false);
+  panneaux.forEach(function (p, i) { ecrireCommande(i); });
 
   /* L'ancienne presentation est masquee par la feuille sous cette classe
      d'etat, posee sur ma propre section. Elle remplace six selecteurs :has() :

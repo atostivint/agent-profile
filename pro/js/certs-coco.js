@@ -1,13 +1,17 @@
-/* Module certs-coco : reperes animes, nid d'hexagones de certifications,
-   fenetre Coco. Cartes #33 et #72, et elles seules. Slots : #slot-reperes,
+/* Module certs-coco : reperes, nid d'hexagones de certifications, fenetre
+   Coco. Cartes #33, #72 et #73, et elles seules. Slots : #slot-reperes,
    #slot-certs, #slot-coco. Charge par pro/index.html en defer, apres pro.js.
 
    Trois responsabilites, et rien d'autre.
-   1. Les compteurs de la section Reperes s'incrementent une seule fois, a la
-      premiere entree du bloc dans le viewport, puis gardent leur valeur finale.
-      Rien n'est rejoue, et rien n'est ajoute a la section : la valeur finale
-      est celle du document, reposee a l'octet pres. Moins de mouvement : le
-      document n'est jamais touche, donc la valeur finale est la d'emblee.
+   1. Les quatre chiffres de la section Reperes deviennent la vue de la carte
+      #73 dans #slot-reperes : dessin anime par chiffre, chiffre en gros, et
+      periode et contexte dans une infobox flottante au survol, au focus et au
+      tap. Les quatre entrees sont lues dans ul.facts, la liste du document :
+      aucun chiffre, aucune periode et aucune note ne sont ecrits ici. Les
+      compteurs s'incrementent une seule fois, a la premiere entree du bloc
+      dans le viewport, puis gardent leur valeur finale, qui est celle du
+      document. Moins de mouvement : rien n'est anime et la valeur finale est
+      la d'emblee.
    2. Les certifications du modele de contenu deviennent six hexagones en nid
       d'abeille (#72) : grand logo de l'emetteur, titre court et niveau dans
       l'hexagone, et une carte HUD qui donne le titre complet, la periode, le
@@ -40,8 +44,8 @@
 
   /* Garde d'idempotence, deuxieme instruction : un rejeu du module trouvait ses
      slots remplis et posait une deuxieme racine. Le marqueur est ma propre
-     racine, dans les slots qui en portent une. */
-  if (document.querySelector('#slot-certs .cc-root, #slot-coco .cc-root')) {
+     racine, dans les trois slots qui en portent une. */
+  if (document.querySelector('#slot-reperes .cc-root, #slot-certs .cc-root, #slot-coco .cc-root')) {
     return;
   }
 
@@ -49,11 +53,11 @@
     return;
   }
 
-  /* #slot-reperes reste vide, et c'est voulu : la carte demande des compteurs
-     animes, pas des compteurs en double. Les quatre chiffres de la section sont
-     deja dans le document ; le module les lit et les anime sur place, donc il
-     n'ajoute ni boite ni phrase dans ce slot. Un slot vide ne cree aucun pixel
-     (display: contents, pro.css) : rien n'y est dessine, rien n'y est annonce. */
+  /* #slot-reperes porte la vue de la carte #73 : c'est le seul endroit d'ou ce
+     module ecrit, comme pour ses deux autres slots. La liste ul.facts de la
+     section n'est pas retirees du DOM, elle est masquee par la feuille sous la
+     classe d'etat .cc-rep-on, donc sans JavaScript elle reste entiere et
+     annoncee : un seul des deux chemins peint et parle a la fois. */
 
   var racine = document.documentElement;
   var langue = racine.lang === 'en' ? 'en' : 'fr';
@@ -109,33 +113,360 @@
     return { fr: fr, en: objet.en ? net(objet.en) : fr };
   }
 
-  /* --------------------------------------------- 1. compteurs de Reperes */
+  /* ------------------------------------------- 1. reperes : la vue (#73) */
+
+  /* La carte #73 demande une vue, et plus seulement des compteurs : quatre
+     chiffres plus grands, un micro-SVG anime par chiffre, et la periode et la
+     note de contexte deportees dans une infobox flottante qui s'ouvre au
+     survol, au focus et au tap. La source ne change pas : les quatre entrees
+     sont lues dans ul.facts, la liste que pro/index.html porte deja, donc
+     aucun chiffre, aucune periode et aucune note ne sont ecrits ici. Sans
+     JavaScript la liste reste entiere ; c'est la feuille qui la masque, sous
+     la classe d'etat .cc-rep-on que ce fichier pose sur la section.
+
+     Le slot #slot-reperes porte la vue, et lui seul. La carte #33 l'avait
+     laisse vide pour ne pas doubler les compteurs : elle animait la liste sur
+     place. La #73 change la presentation et pas seulement l'animation, donc
+     elle remplit son slot et masque la liste par la classe d'etat, comme #72
+     l'a fait pour ul.certs. Une seule vue est peinte et une seule est
+     annoncee : c'est la condition du remplissage, et la porte ne compare plus
+     le bloc #reperes au pixel des que ce slot a des enfants.
+
+     Le clavier et le doigt font la meme chose partout : choisir un chiffre.
+     Ce que le choix montre depend de la largeur, et de la largeur seule : sur
+     une colonne large, l'infobox flottante, au survol comme au focus comme au
+     clic qui l'epingle ; sous 900 px, le panneau pose sous la bande de quatre
+     onglets, qui porte le dessin, le libelle et le contexte du chiffre choisi,
+     sans jamais une grille de deux sur deux. */
+
+  /* Le micro-SVG de chaque chiffre, choisi par la valeur du chiffre et non par
+     son rang dans la liste : un nombre que cette table ne connait pas ne recoit
+     aucun dessin, plutot qu'un dessin qui parlerait d'autre chose. Les quatre
+     valeurs sont celles du document, lues a l'execution.
+
+     Ce que chaque dessin a le droit de dire, et ce qu'il ne dit pas :
+     - la matrice de 300+ est une population, pas un compte : douze noeuds ne
+       font pas trois cents environnements, et aucun texte ne le suggere ;
+     - le radar de 10+ est un instrument : ses trois cercles sont des cercles
+       de portee, pas une echelle, et il n'y a ni axe ni graduation ;
+     - le nid de 6 compte, lui, pour de vrai : six hexagones pour six
+       certifications, et c'est la geometrie exacte du nid de #72 ;
+     - la courbe de 2 000+ est un cumul trace, sans axe, sans graduation et
+       sans point date : on ne peut pas y lire un rythme, seulement le trace. */
+  var VIZ = {
+    300: 'matrice',
+    10: 'radar',
+    6: 'nid',
+    2000: 'courbe'
+  };
+
+  var SVG_OUVRANT = '<svg class="cc-rep-svg" viewBox="0 0 58 28" aria-hidden="true" focusable="false">';
+
+  /* Douze noeuds, quatre colonnes de trois, allumes en vague par un delai qui
+     se decale le long de la diagonale. Aucun d'eux n'est un environnement :
+     c'est une population qui s'allume, rien de plus. */
+  function svgMatrice() {
+    var sortie = [SVG_OUVRANT];
+    var colonnes = [2, 15, 28, 41];
+    var lignes = [3.5, 11.5, 19.5];
+    lignes.forEach(function (y, l) {
+      colonnes.forEach(function (x, c) {
+        var delai = Math.round((c + l) * 0.12 * 100) / 100;
+        sortie.push('<rect class="cc-rep-dot" x="' + x + '" y="' + y + '" width="5" height="5"'
+          + ' fill="currentColor" style="animation-delay:' + delai + 's"/>');
+      });
+    });
+    sortie.push('</svg>');
+    return sortie.join('');
+  }
+
+  /* Le radar : trois cercles de portee qui pulsent en decalage, et le balayage
+     qui tourne autour du centre. Les rayons sont ceux du trace, pas une
+     mesure : 12, 7,6 et 3,2 dans une boite de 58 sur 28. */
+  function svgRadar() {
+    return [
+      SVG_OUVRANT,
+      '<circle class="cc-rep-rang" cx="29" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="1.2"/>',
+      '<circle class="cc-rep-rang" cx="29" cy="14" r="7.6" fill="none" stroke="currentColor" stroke-width="1.2"/>',
+      '<circle class="cc-rep-rang" cx="29" cy="14" r="3.2" fill="none" stroke="currentColor" stroke-width="1.2"/>',
+      '<g class="cc-rep-balayage">',
+      '<path d="M29,14 L29,2 A12,12 0 0,1 39.4,8 Z" fill="currentColor" fill-opacity="0.26"/>',
+      '<line x1="29" y1="14" x2="29" y2="2" stroke="currentColor" stroke-width="1.6"/>',
+      '</g>',
+      '<circle cx="29" cy="14" r="1.7" fill="currentColor"/>',
+      '</svg>'
+    ].join('');
+  }
+
+  /* Six hexagones, pointe en haut, hauteur = largeur fois 2 sur racine de 3 :
+     la geometrie du badge AWS, celle du nid de #72, a l'echelle du pictogramme.
+     Trois en haut, trois decales d'un demi-pas et remontes de trois quarts de
+     hauteur, donc emboites par les aretes obliques. Ici le compte est le
+     sujet : six hexagones, six certifications. */
+  function svgNid() {
+    var largeur = 13;
+    var hauteur = Math.round((largeur * 2 / Math.sqrt(3)) * 1000) / 1000;
+    var pas = largeur + 1.6;
+    var quart = hauteur / 4;
+
+    function sommet(x, y) {
+      var points = [
+        [x + largeur / 2, y], [x + largeur, y + quart], [x + largeur, y + 3 * quart],
+        [x + largeur / 2, y + hauteur], [x, y + 3 * quart], [x, y + quart]
+      ];
+      return points.map(function (p) {
+        return (Math.round(p[0] * 100) / 100) + ',' + (Math.round(p[1] * 100) / 100);
+      }).join(' ');
+    }
+
+    var sortie = [SVG_OUVRANT];
+    var rang = 0;
+    [[3, 1.5], [3 + pas / 2, 1.5 + 0.75 * hauteur]].forEach(function (ligne) {
+      for (var i = 0; i < 3; i += 1) {
+        var delai = Math.round(rang * 0.32 * 100) / 100;
+        sortie.push('<polygon class="cc-rep-hex" points="' + sommet(ligne[0] + i * pas, ligne[1])
+          + '" style="animation-delay:' + delai + 's"/>');
+        rang += 1;
+      }
+    });
+    sortie.push('</svg>');
+    return sortie.join('');
+  }
+
+  /* Le cumul de 2 000+ : le meme trace deux fois, une fois en repoussoir et une
+     fois dessine par le trait qui se pose. pathLength donne une longueur de
+     100 au trace, donc le tiret n'a pas a etre recalcule a la main si un point
+     bouge. Aucun axe, aucune graduation, aucun point date. */
+  function svgCourbe() {
+    var trace = '2,23 16,18 28,19.5 41,10 54,5';
+    return [
+      SVG_OUVRANT,
+      '<polyline points="' + trace + '" fill="none" stroke="currentColor" stroke-opacity="0.22"'
+        + ' stroke-width="1.5" stroke-linejoin="round"/>',
+      '<polyline class="cc-rep-trace" points="' + trace + '" pathLength="100" fill="none"'
+        + ' stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+      '<circle class="cc-rep-noeud" cx="54" cy="5" r="2.4" fill="currentColor"/>',
+      '</svg>'
+    ].join('');
+  }
+
+  function svgDe(sorte) {
+    if (sorte === 'matrice') {
+      return svgMatrice();
+    }
+    if (sorte === 'radar') {
+      return svgRadar();
+    }
+    if (sorte === 'nid') {
+      return svgNid();
+    }
+    if (sorte === 'courbe') {
+      return svgCourbe();
+    }
+    return '';
+  }
 
   function mouvementReduit() {
     return !!(window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
-  /* Les compteurs sont les noeuds de la section, pas des copies : ils sont lus
-     dans le document, et la paire de langues est animée noeud par noeud pour
-     que la valeur reposee soit celle de chaque langue. */
-  function noeudsCompteur() {
+  /* Une paire de langues lue dans le document, dans l'ordre ou elle s'y trouve.
+     Les quatre chiffres ne portent pas tous une paire (3 00+ et 10+ sont deux
+     fois les memes chaines, 2 000+ vaut 2K+ en anglais) : un noeud sans .l-en
+     donne deux fois son texte, et c'est bien ce que la page dit. */
+  function pairesDe(el) {
+    if (!el) {
+      return { fr: '', en: '' };
+    }
+    var fr = el.querySelector('.l-fr');
+    var en = el.querySelector('.l-en');
+    if (fr || en) {
+      return {
+        fr: net(fr ? fr.textContent : (en ? en.textContent : '')),
+        en: net(en ? en.textContent : (fr ? fr.textContent : ''))
+      };
+    }
+    var seul = net(el.textContent);
+    return { fr: seul, en: seul };
+  }
+
+  /* La valeur d'un chiffre, telle que le document l'ecrit : "300+" vaut 300,
+     "2 000+" vaut 2000, "2K+" vaut 2000 aussi. Le K est le seul multiplicateur
+     que la page emploie, et l'espace insecable des milliers est retire. */
+  function cibleDe(texte) {
+    var t = net(texte).replace(/[\s\u00a0\u202f]/g, '');
+    var chiffres = t.replace(/[^0-9]/g, '');
+    if (!chiffres) {
+      return 0;
+    }
+    var valeur = parseInt(chiffres, 10);
+    return /k/i.test(t) ? valeur * 1000 : valeur;
+  }
+
+  /* Les quatre entrees de la section, lues dans le document. Rien n'est
+     suppose : une liste plus courte donne moins de chiffres, et un chiffre
+     sans periode n'a pas de periode. */
+  function lireReperes() {
     var sortie = [];
-    Array.prototype.forEach.call(document.querySelectorAll(CIBLE_REPERES + ' .fact-num'), function (puce) {
-      var langues = puce.querySelectorAll('.l-fr, .l-en');
-      if (langues.length) {
-        Array.prototype.forEach.call(langues, function (n) {
-          sortie.push(n);
+    Array.prototype.forEach.call(
+      document.querySelectorAll(CIBLE_REPERES + ' > li'),
+      function (item) {
+        var nombre = item.querySelector('.fact-num');
+        if (!nombre) {
+          return;
+        }
+        var num = pairesDe(nombre);
+        var cible = cibleDe(num.fr) || cibleDe(num.en);
+        var note = item.querySelector('.fact-note');
+        sortie.push({
+          num: num,
+          cible: cible,
+          viz: VIZ[cible] || '',
+          label: pairesDe(item.querySelector('.fact-label')),
+          periode: pairesDe(item.querySelector('.fact-meta')),
+          note: note ? pairesDe(note) : null
         });
-      } else {
-        sortie.push(puce);
       }
-    });
+    );
     return sortie;
   }
 
+  /* L'etat de la vue. numeros porte les noeuds de chiffre a animer, entrees la
+     donnee de chaque colonne, pour les noms accessibles et pour la langue. */
+  var vue = {
+    rail: null,
+    hits: [],
+    viz: [],
+    lbl: [],
+    ctx: [],
+    choisi: 0,
+    epingle: false
+  };
+  var numeros = [];
+  var minuteurFermeture = null;
+
+  /* Sous 900 px, la feuille empile : la bande de quatre onglets en haut, et le
+     panneau du chiffre choisi dessous. Au-dessus, les quatre colonnes et
+     l'infobox flottante. Le seuil est lu ici et dans la feuille, mot pour mot. */
+  var sousRail = window.matchMedia ? window.matchMedia('(max-width: 899px)') : null;
+
+  function enPetit() {
+    return !!(sousRail && sousRail.matches);
+  }
+
+  function placer(ctx, ancre) {
+    var r = ancre.getBoundingClientRect();
+    var vw = racine.clientWidth || window.innerWidth;
+    var vh = racine.clientHeight || window.innerHeight;
+    var marge = 12;
+    var largeur = ctx.offsetWidth;
+    var hauteur = ctx.offsetHeight;
+    var gauche = Math.max(marge, Math.min(r.left, vw - largeur - marge));
+    var haut = r.top - hauteur - 10;
+    if (haut < marge) {
+      haut = r.bottom + 10;
+    }
+    if (haut + hauteur > vh - marge) {
+      haut = Math.max(marge, vh - hauteur - marge);
+    }
+    ctx.style.left = Math.round(gauche) + 'px';
+    ctx.style.top = Math.round(haut) + 'px';
+  }
+
+  function ouvrirTip(i) {
+    if (enPetit() || !vue.ctx[i]) {
+      return;
+    }
+    window.clearTimeout(minuteurFermeture);
+    var ancre = vue.hits[i];
+    var r = ancre.getBoundingClientRect();
+    vue.ctx.forEach(function (ctx, j) {
+      if (j !== i) {
+        ctx.classList.remove('is-ouvert');
+      }
+    });
+    var ctx = vue.ctx[i];
+    /* Une position provisoire sur l'ancre, posee avant l'affichage : la boite
+       n'a pas encore de largeur, et une boite qui parait au coin haut gauche
+       pendant une frame se voit. La pose exacte suit, puis une seconde apres la
+       frame suivante, pour une mise en page qui se stabilise. */
+    ctx.style.left = Math.round(r.left) + 'px';
+    ctx.style.top = Math.round(r.top) + 'px';
+    ctx.classList.add('is-ouvert');
+    placer(ctx, ancre);
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () {
+        if (ctx.classList.contains('is-ouvert')) {
+          placer(ctx, ancre);
+        }
+      });
+    }
+  }
+
+  function fermerTip() {
+    window.clearTimeout(minuteurFermeture);
+    vue.ctx.forEach(function (ctx) {
+      ctx.classList.remove('is-ouvert');
+    });
+    vue.epingle = false;
+  }
+
+  /* Le survol d'une colonne passe d'un noeud a l'autre (le dessin, le chiffre,
+     le libelle) : la fermeture est donc differee d'un dixieme de seconde, sinon
+     la boite clignote au passage d'un noeud au suivant. Meme motif que la carte
+     #67. */
+  function planifierFermeture() {
+    window.clearTimeout(minuteurFermeture);
+    minuteurFermeture = window.setTimeout(function () {
+      if (!vue.epingle) {
+        fermerTip();
+      }
+    }, 120);
+  }
+
+  /* Choisir, c'est le meme geste au clavier, a la souris et au doigt : la
+     colonne choisie est celle dont l'infobox parle, et celle que la bande
+     mobile deplie. */
+  function choisirRepere(i) {
+    vue.choisi = i;
+    vue.hits.forEach(function (hit, j) {
+      hit.classList.toggle('is-selection', j === i);
+      hit.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+    });
+    vue.viz.forEach(function (viz, j) {
+      viz.classList.toggle('is-selection', j === i);
+    });
+    vue.lbl.forEach(function (lbl, j) {
+      lbl.classList.toggle('is-selection', j === i);
+    });
+    vue.ctx.forEach(function (ctx, j) {
+      ctx.classList.toggle('is-selection', j === i);
+    });
+  }
+
+  /* Le nom accessible du bouton, qui est la phrase entiere du chiffre : le
+     chiffre, son libelle, sa periode et son contexte, dans une langue et une
+     seule. Il est ecrit en data-cc-label-fr / -en sur le bouton et pose par
+     poserAttributsLangue(), donc un lecteur d'ecran qui tabule entend ce que la
+     souris voit dans l'infobox, sans une seconde annonce a cote : la boite
+     elle-meme reste purement visuelle, sans aria-hidden, et c'est son
+     display:none quand elle est fermee qui la tient hors de l'arbre. */
+  function nomDe(entree, suffixe) {
+    var num = entree.num[suffixe] || '';
+    var label = entree.label[suffixe] || '';
+    var periode = entree.periode[suffixe] || '';
+    var note = entree.note ? (entree.note[suffixe] || '') : '';
+    /* Le point median separe trois champs de donnee, dans les deux langues,
+       sans une ponctuation qui changerait de sens d'une langue a l'autre. */
+    return net([num + ' ' + label, periode, note].filter(Boolean).join(' · '));
+  }
+
+  /* --------------------------------------------- les compteurs de la vue */
+
   /* Un compteur porte un seul nombre : "300+", "10+", "6", "2 000+", "2K+". Le
-     prefixe, le suffixe et le separateur de milliers sont gardes tels quels. */
+     prefixe, le suffixe et le separateur de milliers sont gardes tels quels, et
+     c'est la chaine du document qui les donne. */
   function morceaux(texte) {
     var trouve = /^(\D*)([0-9][0-9 .\u00a0\u202f]*[0-9]|[0-9])(.*)$/.exec(net(texte));
     if (!trouve) {
@@ -167,17 +498,9 @@
   }
 
   function animerCompteurs() {
-    var compteurs = [];
-    noeudsCompteur().forEach(function (n) {
-      var m = morceaux(n.textContent);
-      if (m) {
-        compteurs.push({ noeud: n, final: n.textContent, m: m });
-      }
-    });
-    if (!compteurs.length) {
+    if (!numeros.length) {
       return;
     }
-
     var duree = 900;
     var depart = null;
 
@@ -187,7 +510,7 @@
       }
       var t = Math.min(1, (temps - depart) / duree);
       var avance = 1 - Math.pow(1 - t, 3);
-      compteurs.forEach(function (c) {
+      numeros.forEach(function (c) {
         c.noeud.textContent = t < 1 ? formater(c.m.cible * avance, c.m) : c.final;
       });
       if (t < 1) {
@@ -201,18 +524,17 @@
   /* Une seule entree dans le viewport, une seule animation. L'observateur est
      debranche des la premiere fois et un drapeau garde la porte fermee : un
      defilement aller-retour ne relance rien. Le compte est ecrit sur la section
-     pour que la preuve lise le nombre de departs, pas seulement le resultat. */
+     pour que la preuve lise le nombre de departs, pas seulement le resultat.
+     Moins de mouvement : le document n'est jamais touche, la valeur finale est
+     celle de la premiere peinture, et rien n'est observe. */
   function suivreCompteurs() {
     var section = document.getElementById('reperes');
-    if (!section || !document.querySelector(CIBLE_REPERES) || !noeudsCompteur().length) {
+    if (!section || !vue.rail || !numeros.length) {
       return;
     }
-    /* Moins de mouvement : le document n'est jamais touche. La valeur finale est
-       celle du document des la premiere peinture, et rien n'est observe. */
     if (mouvementReduit() || !('IntersectionObserver' in window)) {
       return;
     }
-    var cible = document.querySelector(CIBLE_REPERES);
     var departs = 0;
     var observateur = new window.IntersectionObserver(function (entrees) {
       if (departs) {
@@ -226,11 +548,179 @@
       }
       departs += 1;
       section.setAttribute(CLE_COMPTE, String(departs));
-      observateur.unobserve(cible);
+      observateur.unobserve(vue.rail);
       observateur.disconnect();
       animerCompteurs();
     }, { threshold: 0.25 });
-    observateur.observe(cible);
+    observateur.observe(vue.rail);
+  }
+
+  /* ------------------------------------------------- dessin de la vue */
+
+  function dessinerReperes() {
+    if (!slots.reperes) {
+      return;
+    }
+    var liste = lireReperes();
+    if (!liste.length) {
+      return;
+    }
+
+    var racineRep = noeud('div', 'cc-root cc-root-rep');
+    var rail = noeud('div', 'cc-rep');
+    rail.setAttribute('role', 'group');
+    /* Le nom du groupe change avec la langue, comme les autres attributs du
+       module : data-cc-label est pose par poserAttributsLangue(). */
+    rail.setAttribute('data-cc-label-fr', 'Rep\u00e8res, quatre chiffres et leur p\u00e9riode');
+    rail.setAttribute('data-cc-label-en', 'Highlights, four figures and their period');
+
+    liste.forEach(function (entree, i) {
+      var colonne = '--cc-i:' + (i + 1);
+      var bord = i === 0 ? ' cc-rep-premier' : (i === liste.length - 1 ? ' cc-rep-dernier' : '');
+
+      /* Le dessin. Il precede le chiffre dans la colonne large, et le dessin du
+         chiffre choisi se pose sous la bande mobile. */
+      var svg = svgDe(entree.viz);
+      if (svg) {
+        var viz = noeud('div', 'cc-rep-viz' + bord);
+        viz.setAttribute('style', colonne);
+        viz.innerHTML = svg;
+        rail.appendChild(viz);
+        vue.viz.push(viz);
+      }
+
+      /* Le chiffre. C'est un bouton, partout : c'est le seul noeud qui prend le
+         focus, et c'est lui qui choisit. aria-pressed dit quel chiffre la vue
+         montre, ce qui est la meme chose sur les deux largeurs. */
+      var hit = noeud('button', 'cc-rep-hit' + bord);
+      hit.type = 'button';
+      hit.setAttribute('style', colonne);
+      hit.setAttribute('aria-pressed', 'false');
+      hit.setAttribute('data-cc-label-fr', nomDe(entree, 'fr'));
+      hit.setAttribute('data-cc-label-en', nomDe(entree, 'en'));
+      var num = noeud('span', 'cc-rep-num');
+      num.appendChild(paire(entree.num.fr, entree.num.en));
+      hit.appendChild(num);
+      rail.appendChild(hit);
+      vue.hits.push(hit);
+
+      /* Les deux langues d'un meme chiffre sont animees ensemble : seule celle
+         que la feuille inline montre se voit, et la valeur reposee est celle du
+         document, a l'octet pres. */
+      Array.prototype.forEach.call(num.querySelectorAll('.l-fr, .l-en'), function (noeudNombre) {
+        var m = morceaux(noeudNombre.textContent);
+        if (m) {
+          numeros.push({ noeud: noeudNombre, final: noeudNombre.textContent, m: m });
+        }
+      });
+
+      var lbl = noeud('p', 'cc-rep-lbl' + bord);
+      lbl.setAttribute('style', colonne);
+      lbl.appendChild(paire(entree.label.fr, entree.label.en));
+      rail.appendChild(lbl);
+      vue.lbl.push(lbl);
+
+      /* Le contexte : la periode, puis la note quand la section en porte une.
+         C'est le meme noeud qui sert d'infobox flottante sur une colonne large
+         et de panneau sous la bande mobile, donc la periode et la note ne sont
+         ecrites qu'une fois par chiffre. */
+      var ctx = noeud('div', 'cc-rep-ctx' + bord);
+      /* --cc-i sert au mode Administrateur, ou le contexte du chiffre choisi
+         se pose dans sa colonne au lieu de flotter. */
+      ctx.setAttribute('style', colonne);
+      var periode = noeud('p', 'cc-rep-per');
+      periode.appendChild(paire(entree.periode.fr, entree.periode.en));
+      ctx.appendChild(periode);
+      if (entree.note && (entree.note.fr || entree.note.en)) {
+        var note = noeud('p', 'cc-rep-note');
+        note.appendChild(paire(entree.note.fr, entree.note.en));
+        ctx.appendChild(note);
+      }
+      rail.appendChild(ctx);
+      vue.ctx.push(ctx);
+
+      /* Le survol, le focus et le clic. Le survol et le focus ouvrent, le clic
+         epingle, et un clic ailleurs ou Echap referme. Sous 900 px, ouvrir ne
+         fait rien : le panneau est deja la. */
+      [viz, hit, lbl].forEach(function (cible) {
+        if (!cible) {
+          return;
+        }
+        cible.addEventListener('mouseenter', function () {
+          window.clearTimeout(minuteurFermeture);
+          ouvrirTip(i);
+        });
+        cible.addEventListener('mouseleave', planifierFermeture);
+      });
+
+      hit.addEventListener('focus', function () {
+        choisirRepere(i);
+        ouvrirTip(i);
+      });
+      hit.addEventListener('blur', function () {
+        if (!vue.epingle) {
+          planifierFermeture();
+        }
+      });
+      hit.addEventListener('click', function () {
+        choisirRepere(i);
+        if (enPetit()) {
+          return;
+        }
+        if (vue.epingle && vue.ctx[i].classList.contains('is-ouvert')) {
+          fermerTip();
+          return;
+        }
+        vue.epingle = true;
+        ouvrirTip(i);
+      });
+    });
+
+    racineRep.appendChild(rail);
+    slots.reperes.appendChild(racineRep);
+    vue.rail = rail;
+
+    choisirRepere(0);
+
+    /* Echap referme l'infobox epinglee, et un clic hors de la vue aussi. Les
+       deux ecouteurs sont poses une fois, sur document, et ne font rien quand
+       rien n'est ouvert. */
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' || ev.key === 'Esc') {
+        fermerTip();
+      }
+    });
+    document.addEventListener('click', function (ev) {
+      if (!vue.epingle) {
+        return;
+      }
+      if (racineRep.contains(ev.target)) {
+        return;
+      }
+      fermerTip();
+    });
+
+    if (sousRail) {
+      var basculer = function () {
+        fermerTip();
+      };
+      if (sousRail.addEventListener) {
+        sousRail.addEventListener('change', basculer);
+      } else if (sousRail.addListener) {
+        sousRail.addListener(basculer);
+      }
+    }
+
+    /* Classe d'etat sur la section qui porte le slot : c'est la feuille du
+       module qui masque l'ancienne liste, et sans JavaScript la classe n'existe
+       pas, donc les quatre chiffres du document restent entiers. Aucun retrait
+       du DOM. */
+    var section = document.getElementById('reperes');
+    if (section) {
+      section.classList.add('cc-rep-on');
+    }
+
+    poserAttributsLangue();
   }
 
   /* ------------------------------- 2. nid d'abeille des certifications */
@@ -1164,6 +1654,9 @@
     }));
   }
 
+  /* La vue des Reperes est posee avant l'observation des compteurs : c'est son
+     rail qui porte les quatre chiffres a animer. */
+  dessinerReperes();
   suivreCompteurs();
   construireCoco();
   peindreCartes();

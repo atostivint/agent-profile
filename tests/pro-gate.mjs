@@ -283,7 +283,12 @@ const COUCHES = [
    le meme commit que le module qui le pose ; un slot non declare est une faute,
    parce que la porte ne peut pas dire ce qu'elle n'a pas mesure. */
 const RACINES = {
-  'slot-reperes': [],
+  /* #73 : le slot des Reperes n'est plus vide. La carte #33 l'avait laisse vide
+     pour animer la liste du document sur place ; la #73 y pose la vue des
+     quatre chiffres, donc un enfant, et cette ligne le declare. Une seule vue
+     est peinte : la feuille du module masque ul.facts sous la classe d'etat
+     .cc-rep-on, et sans JavaScript la classe n'existe pas. */
+  'slot-reperes': ['div.cc-root.cc-root-rep'],
   'slot-domains': ['div.dm-root'],
   'slot-explorer-anim': ['div.ea-root'],
   'slot-skills-projets': ['div.sr-root'],

@@ -32,7 +32,9 @@ règles, 2 684 px devenus 4 839 en Humain et 9 531 en Administrateur. Il peut po
 un style transitoire sur l'élément racine** quand sa fonction l'exige, et il les retire en fermant : #33
 pose `scroll-behavior: auto` sur `<html>` le temps de son voile, et l'attribut `style` a disparu quand la
 fenêtre est refermée. Et il peut **retirer du document un élément de sa section**, close par la liste sous
-la table.
+la table. Il peut enfin porter un **attribut d'état permanent sur `<html>`** quand la feuille partagée doit
+peindre ce que lui seul sait, `data-rythme="1"` pour le rythme de lecture (#74) et `data-nav="1"` pour le
+retrait d'ancre de la barre (#27) : posé à l'init, jamais retiré, donc lu par `pro.css` sous ce nom.
 
 Le retrait, donc. Un module peut retirer du document un
 élément de sa section **si et seulement si cet élément figure dans cette liste**. Le déclencheur n'est

@@ -50,7 +50,6 @@
 .nav-dock {
   --nav-h: 44px;
   --nav-line: var(--rule);
-  --nav-seg: 14px;
 
   position: fixed;
   z-index: 20;

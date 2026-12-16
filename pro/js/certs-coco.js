@@ -367,13 +367,21 @@
     return !!(sousRail && sousRail.matches);
   }
 
-  /* Le placement de l'infobox : au-dessus de la cellule, et sous elle seulement
-     quand elle ne tient pas en haut.
+  /* Le placement de l'infobox : sous la cellule, a huit pixels de son bas, et
+     recalee dans la fenetre quand elle deborderait a droite ou en bas.
 
-     #90 reprend cette fonction : la boite doit s'ouvrir sous la cellule avec un
-     decalage de 8 px, et se fermer au defilement de la fenetre. La fermeture au
-     scroll n'existe pas encore : rien n'ecoute le defilement hors de la modale
-     Coco, et fermerTip() est le seul point de sortie a appeler. */
+     La carte #90 a renverse le sens d'ouverture, et c'est une mesure qui l'a
+     demande : ouverte au-dessus, la boite recouvrait le micro-SVG de la cellule
+     et le titre de la section a 1440 px. Le dessus n'est plus qu'un repli, et
+     seulement quand la place manque en dessous et qu'il y en a davantage
+     au-dessus ; sinon la boite est ramenee dans la fenetre, la ou elle tient le
+     mieux. Le defilement, lui, ne la laisse plus flotter seule (voir l'ecouteur
+     pose avec les deux autres gestes, plus bas).
+
+     L'appelant a pose une position provisoire sur l'ancre avant l'affichage :
+     ce n'est qu'une frame, la pose exacte suit. */
+  var ECART_TIP = 8;
+
   function placer(ctx, ancre) {
     var r = ancre.getBoundingClientRect();
     var vw = racine.clientWidth || window.innerWidth;
@@ -382,12 +390,11 @@
     var largeur = ctx.offsetWidth;
     var hauteur = ctx.offsetHeight;
     var gauche = Math.max(marge, Math.min(r.left, vw - largeur - marge));
-    var haut = r.top - hauteur - 10;
-    if (haut < marge) {
-      haut = r.bottom + 10;
-    }
-    if (haut + hauteur > vh - marge) {
-      haut = Math.max(marge, vh - hauteur - marge);
+    var dessous = r.bottom + ECART_TIP;
+    var haut = dessous;
+    if (dessous + hauteur > vh - marge) {
+      var dessus = r.top - hauteur - ECART_TIP;
+      haut = dessus >= marge ? dessus : Math.max(marge, vh - hauteur - marge);
     }
     ctx.style.left = Math.round(gauche) + 'px';
     ctx.style.top = Math.round(haut) + 'px';
@@ -406,12 +413,14 @@
       }
     });
     var ctx = vue.ctx[i];
-    /* Une position provisoire sur l'ancre, posee avant l'affichage : la boite
+    /* Une position provisoire sous l'ancre, posee avant l'affichage : la boite
        n'a pas encore de largeur, et une boite qui parait au coin haut gauche
-       pendant une frame se voit. La pose exacte suit, puis une seconde apres la
-       frame suivante, pour une mise en page qui se stabilise. */
+       pendant une frame se voit. Provisoire veut dire du meme cote que la pose
+       finale, sinon la boite saute d'un bord a l'autre d'une frame a l'autre. La
+       pose exacte suit, puis une seconde apres la frame suivante, pour une mise
+       en page qui se stabilise. */
     ctx.style.left = Math.round(r.left) + 'px';
-    ctx.style.top = Math.round(r.top) + 'px';
+    ctx.style.top = Math.round(r.bottom + ECART_TIP) + 'px';
     ctx.classList.add('is-ouvert');
     placer(ctx, ancre);
     if (window.requestAnimationFrame) {
@@ -728,6 +737,16 @@
     vue.rail = rail;
 
     choisirRepere(0);
+
+    /* Le defilement ferme l'infobox, au survol comme au focus, et sans delai :
+       la boite est en position fixed, donc elle resterait peinte a l'ecran par
+       dessus les sections suivantes pendant que la page defile dessous. La revue
+       de la carte #73 l'a mesuree flottant seule au-dessus de 06 Parcours.
+
+       L'ecouteur est passif, pose une fois avec les deux autres gestes, et
+       fermerTip() reste le seul point de sortie : un etat ouvert se ferme par la
+       meme porte, quelle qu'en soit la cause. */
+    window.addEventListener('scroll', fermerTip, { passive: true });
 
     /* Echap referme l'infobox epinglee, et un clic hors de la vue aussi. Les
        deux ecouteurs sont poses une fois, sur document, et ne font rien quand
@@ -1109,7 +1128,12 @@
      Le survol et le focus passent par selectionner(), donc ils ne peuvent pas
      allumer un second hexagone : deux selecteurs qui peignent le meme trait, l'un
      sur le survol et l'autre sur le focus, en allumaient deux des que la souris
-     et le clavier n'etaient pas sur le meme noeud. */
+     et le clavier n'etaient pas sur le meme noeud.
+
+     La contrepartie est ecrite au commentaire de l'invariant dans
+     pro/css/certs-coco.css, avec la raison de ne pas la "reparer" : le survol
+     d'un autre hexagone eteint le trait de celui qui a le focus, et l'anneau de
+     :focus-visible reste seul a marquer le clavier. */
   var hexes = [];
   var pages = [];
   var hote = null;

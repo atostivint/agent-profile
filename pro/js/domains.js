@@ -198,9 +198,17 @@
 
   /* ---------------------------------------------------- lecture des sources */
 
+  /* La vue Essentiels garde six competences phares par domaine. Les documentees
+     passent d'abord, puis le complett se fait dans l'ordre du modele : IA et
+     agents n'en a qu'une, Developpement et automatisation trois, et aucun
+     domaine ne doit s'ouvrir sur un bandeau a une seule puce. Aucune definition
+     n'est invente : une puce de completion reste un libelle sans infobulle. */
+  var TOP = 6;
+
   var domaines = sources.map(function (groupe) {
     var titre = groupe.querySelector('.domain-title');
     var libelles = titre ? (titre.textContent || '') : '';
+    var portee = groupe.querySelector('.skill-level');
     var groupes = Array.prototype.slice.call(groupe.querySelectorAll('.skill')).map(function (skill) {
       var nom = skill.querySelector('h4');
       var puces = [];
@@ -228,12 +236,33 @@
       });
     });
 
+    /* Les candidats dans l'ordre du document, moins les doublons muets deja
+       documentes dans le meme panneau. La selection priorise les puces qui
+       portent une definition, puis remplit avec les suivantes. */
+    var candidats = [];
+    groupes.forEach(function (g) {
+      g.puces.forEach(function (p) {
+        if (!p.bulle && p.cle && clesDoc[p.cle]) { return; }
+        candidats.push(p);
+      });
+    });
+    var choisis = [];
+    candidats.forEach(function (p) {
+      if (p.bulle && choisis.length < TOP) { choisis.push(p); }
+    });
+    candidats.forEach(function (p) {
+      if (choisis.length >= TOP) { return; }
+      if (choisis.indexOf(p) === -1) { choisis.push(p); }
+    });
+
     return {
       groupe: groupe,
       titre: titre,
+      portee: portee,
       forme: formeDe(libelles),
       groupes: groupes,
-      clesDoc: clesDoc
+      clesDoc: clesDoc,
+      choisis: choisis
     };
   });
 
@@ -254,7 +283,10 @@
      null veut dire "les quatre panneaux a egalite", l'etat ou l'on revient en
      refermant le panneau ouvert. Le premier panneau est ouvert au chargement
      pour que la section ne s'ouvre pas sur quatre couvercles muets. */
-  var ouvert = 0;
+  /* Sur un ecran etroit, les quatre bandeaux restent fermes au chargement :
+     l'apercu d'une ligne porte les six competences phares, et le geste ouvre
+     le detail. Sur desktop, le premier panneau est ouvert. */
+  var ouvert = window.innerWidth < 768 ? null : 0;
 
   var panneaux = domaines.map(function (d, i) {
     var panneau = h('article', 'dm-pane');
@@ -275,6 +307,22 @@
     clonePaire(d.titre).forEach(function (n) { nom.appendChild(n); });
     bouton.appendChild(nom);
 
+    /* L'apercu du bandeau ferme : les six competences phares du domaine,
+       clonees du document, jamais ecrites ici. */
+    var apercu = h('span', 'dm-apercu');
+    var nomsApercu = [];
+    d.choisis.forEach(function (p) {
+      var nt = p.source.querySelector('.tag-name');
+      var morceau = h('span', 'dm-apercu-nom');
+      clonePaire(nt || p.source).forEach(function (n) { morceau.appendChild(n); });
+      nomsApercu.push(morceau);
+    });
+    nomsApercu.forEach(function (n, k) {
+      if (k) { apercu.appendChild(document.createTextNode(' \u00b7 ')); }
+      apercu.appendChild(n);
+    });
+    bouton.appendChild(apercu);
+
     var pip = h('span', 'dm-pane-pip');
     pip.setAttribute('aria-hidden', 'true');
     bouton.appendChild(pip);
@@ -290,13 +338,21 @@
     corps.setAttribute('aria-labelledby', bouton.id);
     corps.hidden = true;
 
+    /* La portee est la premiere phrase que la page publie pour ce domaine,
+       clonee dans les deux langues : aucune phrase ecrite ici. */
+    if (d.portee) {
+      var porteeEl = h('p', 'dm-portee');
+      clonePaire(d.portee).forEach(function (n) { porteeEl.appendChild(n); });
+      corps.appendChild(porteeEl);
+    }
+
     var grille = h('div', 'dm-pane-groups');
     grille.id = 'dm-puces-' + i;
 
-    /* La vue Essentiels est celle du chargement : seules les puces qui portent
-       une definition sont peintes visibles, les autres attendent le bouton du
-       bas du panneau. Le compte des secondaires decide de la presence de ce
-       bouton : un panneau entierement documente n'en porte pas. */
+    /* La vue Essentiels est celle du chargement : seules les six puces phares
+       sont peintes visibles, documentees ou non, et les autres attendent le
+       bouton du bas du panneau. Une puce sans definition reste un libelle plat
+       et n'ouvre jamais l'infobox. */
     var secondaires = 0;
 
     d.groupes.forEach(function (g) {
@@ -307,7 +363,7 @@
         bloc.appendChild(titre);
       }
       var ul = h('ul', 'dm-chips');
-      var docIci = 0;
+      var topIci = 0;
       g.puces.forEach(function (p) {
         /* Une etiquette deja documentee ailleurs dans ce meme panneau ne se
            repeint pas en puce morte : deux fois le meme mot dans un panneau se
@@ -315,7 +371,9 @@
         if (!p.bulle && p.cle && d.clesDoc[p.cle]) { return; }
         var li = h('li', 'dm-item');
         li.setAttribute('data-doc', p.bulle ? '1' : '0');
-        if (p.bulle) { docIci += 1; } else { secondaires += 1; }
+        var estTop = d.choisis.indexOf(p) !== -1;
+        li.setAttribute('data-top', estTop ? '1' : '0');
+        if (estTop) { topIci += 1; } else { secondaires += 1; }
         if (p.bulle) {
           /* Une competence expliquee : un vrai bouton, un carre d'accent de
              quatre unites et son infobulle a cote, hors du bouton, pour que
@@ -367,11 +425,13 @@
         ul.appendChild(li);
       });
       bloc.appendChild(ul);
-      /* Un groupe dont aucune puce n'est documentee n'a rien a dire dans la vue
-         Essentiels : il ne reste qu'un titre au-dessus du vide, mesure sur la
-         page servie pour Azure et pour Securite et gouvernance. Il garde sa
-         place dans le document et revient avec Tout afficher. */
-      if (!docIci) { bloc.setAttribute('data-vide', '1'); }
+      /* Un groupe sans aucune puce phare n'a rien a dire dans la vue Essentiels :
+         il ne reste qu'un titre au-dessus du vide. Il garde sa place dans le
+         document et revient avec Tout afficher. */
+      if (!topIci) {
+        bloc.setAttribute('data-vide', '1');
+        bloc.setAttribute('data-vide-top', '1');
+      }
       grille.appendChild(bloc);
     });
 
@@ -484,7 +544,8 @@
     /* La premiere pose peut tomber pendant qu'une mise en page se stabilise,
        un defilement doux ou l'ouverture d'un panneau : une seconde pose apres
        la frame suivante garde la boite accolee a sa puce. */
-    if (window.requestAnimationFrame) {
+    var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.requestAnimationFrame && !calme) {
       window.requestAnimationFrame(function () {
         if (courant === puce && !carte.hidden) { placer(puce); }
       });
@@ -608,15 +669,11 @@
     if (ouvert !== null) { ouvert = null; appliquer(true); }
   });
 
-  function replacer() {
-    if (!carte.hidden && courant) { placer(courant); }
-  }
-
-  window.addEventListener('scroll', replacer, true);
-  /* La page defile en douceur : le dernier evenement de defilement peut
-     arriver avant la position finale. scrollend ferme le mouvement. */
-  window.addEventListener('scrollend', replacer, true);
-  window.addEventListener('resize', replacer);
+  /* La boite se ferme au scroll, comme le demande la carte : elle ne suit pas
+     la puce en mouvement et ne recouvre pas le contenu qui defile. */
+  window.addEventListener('scroll', cacher, true);
+  window.addEventListener('scrollend', cacher, true);
+  window.addEventListener('resize', cacher);
 
   /* La langue change : les paires de spans basculent seules, l'infobox et les
      annonces se remettent a jour ici. La garde evite le double travail quand

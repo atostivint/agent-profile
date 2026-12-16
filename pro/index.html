@@ -21,6 +21,7 @@
      reste la dernière feuille lue : aucun module ne passe devant lui. -->
 <link rel="stylesheet" href="css/nav.css" />
 <link rel="stylesheet" href="css/domains.css" />
+<link rel="stylesheet" href="css/competences.css" />
 <link rel="stylesheet" href="css/timeline.css" />
 <link rel="stylesheet" href="css/certs-coco.css" />
 <link rel="stylesheet" href="css/explorer-anim.css" />
@@ -351,6 +352,431 @@ html[lang="en"] .fr-only { display: none; }
   <!-- Slot du module domains (#28). Vide, donc sans boite. -->
   <div id="slot-domains" class="pro-slot" data-slot="domains"></div>
 </section>
+
+<!-- Inventaire complet des competences (#95) : table statique par categorie,
+     source data/content-model.json en lecture seule, feuille et script dedies. -->
+<div class="cp-wrap">
+<section id="competences" aria-labelledby="t-competences">
+  <p class="label"><span aria-hidden="true">02b</span></p>
+  <h2 id="t-competences"><span class="l-fr" lang="fr">Compétences</span><span class="l-en" lang="en">Skills</span></h2>
+  <div class="cp-root">
+    <div class="cp-bar">
+      <div class="cp-head">
+        <h3 class="cp-title"><span class="l-fr" lang="fr">Inventaire complet des compétences</span><span class="l-en" lang="en">Full skills inventory</span></h3>
+        <button type="button" class="cp-toggle" id="cp-toggle" aria-expanded="true" aria-controls="cp-table"><span class="l-fr" lang="fr">Replier</span><span class="l-en" lang="en">Collapse</span></button>
+      </div>
+      <label class="cp-sr" for="cp-search"><span class="l-fr" lang="fr">Filtrer les compétences</span><span class="l-en" lang="en">Filter skills</span></label>
+      <input type="search" class="cp-search" id="cp-search" placeholder="Filtrer" autocomplete="off" spellcheck="false" />
+    </div>
+    <div class="cp-table" id="cp-table">
+        <div class="cp-row" data-cat="aws aws">
+          <div class="cp-cat"><span class="l-fr" lang="fr">AWS</span><span class="l-en" lang="en">AWS</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="1" data-q="iam iam aws aws">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="iam"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">IAM</span><span class="l-en" lang="en">IAM</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">IAM dans les landing zones AWS multi-comptes : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, chez DoiT International de 2020 à 2025.</span><span class="l-en" lang="en">IAM in multi-account AWS landing zones: Security Hub, Inspector and IAM Access Analyzer as the starting controls, at DoiT International 2020 to 2025.</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="organizations organizations aws aws">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="organizations"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Organizations</span><span class="l-en" lang="en">Organizations</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Organizations : la structure multi-comptes des landing zones AWS chez DoiT International, de 2020 à 2025.</span><span class="l-en" lang="en">Organizations: the multi-account structure of the AWS landing zones at DoiT International, 2020 to 2025.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="ec2 ec2 aws aws">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">EC2</span><span class="l-en" lang="en">EC2</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="ecs ecs aws aws">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">ECS</span><span class="l-en" lang="en">ECS</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="rds rds aws aws">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">RDS</span><span class="l-en" lang="en">RDS</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="elb/alb elb/alb aws aws">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">ELB/ALB</span><span class="l-en" lang="en">ELB/ALB</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="s3 s3 aws aws">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">S3</span><span class="l-en" lang="en">S3</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="dynamodb dynamodb aws aws">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">DynamoDB</span><span class="l-en" lang="en">DynamoDB</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="lambda lambda aws aws">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="lambda"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Lambda</span><span class="l-en" lang="en">Lambda</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Lambda : automatisation de la gouvernance avec Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.</span><span class="l-en" lang="en">Lambda: governance automation with Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach.</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="systems manager systems manager aws aws">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="systems-manager"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Systems Manager</span><span class="l-en" lang="en">Systems Manager</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Systems Manager : automatisation de la gouvernance avec Lambda, Step Functions et Okta sur une landing zone AWS chez Cloudreach.</span><span class="l-en" lang="en">Systems Manager: governance automation with Lambda, Step Functions and Okta on an AWS landing zone at Cloudreach.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="bedrock bedrock aws aws">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Bedrock</span><span class="l-en" lang="en">Bedrock</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="azure azure">
+          <div class="cp-cat"><span class="l-fr" lang="fr">Azure</span><span class="l-en" lang="en">Azure</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="0" data-q="entra id entra id azure azure">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Entra ID</span><span class="l-en" lang="en">Entra ID</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="app service app service azure azure">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">App Service</span><span class="l-en" lang="en">App Service</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="cosmos db cosmos db azure azure">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Cosmos DB</span><span class="l-en" lang="en">Cosmos DB</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="static web apps static web apps azure azure">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Static Web Apps</span><span class="l-en" lang="en">Static Web Apps</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="azure sql azure sql azure azure">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Azure SQL</span><span class="l-en" lang="en">Azure SQL</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="key vault key vault azure azure">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Key Vault</span><span class="l-en" lang="en">Key Vault</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="azure ai azure ai azure azure">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Azure AI</span><span class="l-en" lang="en">Azure AI</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="gcp gcp">
+          <div class="cp-cat"><span class="l-fr" lang="fr">GCP</span><span class="l-en" lang="en">GCP</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="0" data-q="cloud iam cloud iam gcp gcp">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Cloud IAM</span><span class="l-en" lang="en">Cloud IAM</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="compute engine compute engine gcp gcp">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Compute Engine</span><span class="l-en" lang="en">Compute Engine</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="cloud storage cloud storage gcp gcp">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Cloud Storage</span><span class="l-en" lang="en">Cloud Storage</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="cloud sql cloud sql gcp gcp">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Cloud SQL</span><span class="l-en" lang="en">Cloud SQL</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="cloud run cloud run gcp gcp">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Cloud Run</span><span class="l-en" lang="en">Cloud Run</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="gke gke gcp gcp">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="gke"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">GKE</span><span class="l-en" lang="en">GKE</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">GKE a hébergé la plateforme CI/CD Jenkins que j'ai conçue et livrée chez Cloudreach, de 2017 à 2020.</span><span class="l-en" lang="en">GKE hosted the Jenkins CI/CD platform I designed and delivered at Cloudreach, 2017 to 2020.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="cloud functions cloud functions gcp gcp">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Cloud Functions</span><span class="l-en" lang="en">Cloud Functions</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="architecture architecture">
+          <div class="cp-cat"><span class="l-fr" lang="fr">Architecture</span><span class="l-en" lang="en">Architecture</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="0" data-q="multi-cloud multi-cloud architecture architecture">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">multi-cloud</span><span class="l-en" lang="en">multi-cloud</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="landing zones landing zones architecture architecture">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="landing-zones"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">landing zones</span><span class="l-en" lang="en">landing zones</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Landing zones AWS multi-comptes chez DoiT International, de 2020 à 2025, et au sein d'une équipe de 4 personnes pour un client multinational chez Cloudreach.</span><span class="l-en" lang="en">Multi-account AWS landing zones at DoiT International, 2020 to 2025, and inside a 4-person team for a multinational client at Cloudreach.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="datalakes datalakes architecture architecture">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">datalakes</span><span class="l-en" lang="en">datalakes</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="scalabilite scalability architecture architecture">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">scalabilité</span><span class="l-en" lang="en">scalability</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="haute disponibilite high availability architecture architecture">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">haute disponibilité</span><span class="l-en" lang="en">high availability</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="reprise apres sinistre disaster recovery architecture architecture">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">reprise après sinistre</span><span class="l-en" lang="en">disaster recovery</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="finops finops architecture architecture">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="finops"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">FinOps</span><span class="l-en" lang="en">FinOps</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">FinOps : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients chez DoiT International.</span><span class="l-en" lang="en">FinOps: TCO modelling, cost optimisation, technical workshops and customer enablement at DoiT International.</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="well-architected well-architected architecture architecture">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="well-architected"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Well-Architected</span><span class="l-en" lang="en">Well-Architected</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">10+ revues AWS Well-Architected dans la zone EMEA chez DoiT International, avec des constats transformés en plans de remédiation.</span><span class="l-en" lang="en">10+ AWS Well-Architected Reviews across EMEA at DoiT International, with findings turned into remediation plans.</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="securite et gouvernance security and governance">
+          <div class="cp-cat"><span class="l-fr" lang="fr">Sécurité et gouvernance</span><span class="l-en" lang="en">Security and governance</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="0" data-q="iam iam securite et gouvernance security and governance">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">IAM</span><span class="l-en" lang="en">IAM</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="durcissement hardening securite et gouvernance security and governance">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">durcissement</span><span class="l-en" lang="en">hardening</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="gestion des secrets secrets management securite et gouvernance security and governance">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">gestion des secrets</span><span class="l-en" lang="en">secrets management</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="chiffrement encryption securite et gouvernance security and governance">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">chiffrement</span><span class="l-en" lang="en">encryption</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="cspm cspm securite et gouvernance security and governance">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">CSPM</span><span class="l-en" lang="en">CSPM</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="audit audit securite et gouvernance security and governance">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">audit</span><span class="l-en" lang="en">audit</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="reponse a incident incident response securite et gouvernance security and governance">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">réponse à incident</span><span class="l-en" lang="en">incident response</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="reprise apres sinistre disaster recovery securite et gouvernance security and governance">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">reprise après sinistre</span><span class="l-en" lang="en">disaster recovery</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="finops et conseil finops and advisory">
+          <div class="cp-cat"><span class="l-fr" lang="fr">FinOps et conseil</span><span class="l-en" lang="en">FinOps and advisory</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="1" data-q="modelisation tco tco modelling finops et conseil finops and advisory">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="modelisation-tco"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">modélisation TCO</span><span class="l-en" lang="en">TCO modelling</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">La modélisation TCO dans le travail FinOps et conseil chez DoiT International.</span><span class="l-en" lang="en">TCO modelling in the FinOps and cost advisory work at DoiT International.</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="optimisation des couts cost optimisation finops et conseil finops and advisory">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="optimisation-des-couts"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">optimisation des coûts</span><span class="l-en" lang="en">cost optimisation</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">L'optimisation des coûts dans le conseil FinOps et dans la remédiation Well-Architected chez DoiT International.</span><span class="l-en" lang="en">Cost optimisation in the FinOps advisory work and in Well-Architected remediation at DoiT International.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="well-architected well-architected finops et conseil finops and advisory">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Well-Architected</span><span class="l-en" lang="en">Well-Architected</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="strategie de migration migration strategy finops et conseil finops and advisory">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="strategie-de-migration"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">stratégie de migration</span><span class="l-en" lang="en">migration strategy</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Stratégie de migration : le séquencement décidé avant que la première charge de travail n'arrive, sur des sorties de datacenters clients.</span><span class="l-en" lang="en">Migration strategy: sequencing decided before the first workload lands, on moves out of customer datacentres.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="poc pocs finops et conseil finops and advisory">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">POC</span><span class="l-en" lang="en">POCs</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="ateliers techniques technical workshops finops et conseil finops and advisory">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="ateliers-techniques"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">ateliers techniques</span><span class="l-en" lang="en">technical workshops</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Ateliers techniques animés avec les équipes commerciales chez DoiT International.</span><span class="l-en" lang="en">Technical workshops run with Sales at DoiT International.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="accompagnement des clients customer enablement finops et conseil finops and advisory">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">accompagnement des clients</span><span class="l-en" lang="en">customer enablement</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="reseau networking">
+          <div class="cp-cat"><span class="l-fr" lang="fr">Réseau</span><span class="l-en" lang="en">Networking</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="0" data-q="conception vpc/vnet vpc/vnet design reseau networking">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">conception VPC/VNet</span><span class="l-en" lang="en">VPC/VNet design</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="routage routing reseau networking">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">routage</span><span class="l-en" lang="en">routing</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="pare-feu firewalls reseau networking">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">pare-feu</span><span class="l-en" lang="en">firewalls</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="vpn vpn reseau networking">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">VPN</span><span class="l-en" lang="en">VPN</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="direct connect direct connect reseau networking">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Direct Connect</span><span class="l-en" lang="en">Direct Connect</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="transit gateway transit gateway reseau networking">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="transit-gateway"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Transit Gateway</span><span class="l-en" lang="en">Transit Gateway</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Transit Gateway : le réseau multi-VPC d'entreprise, dans le travail de landing zone AWS livré chez Cloudreach et sur les environnements clients de DoiT International, de 2020 à 2025.</span><span class="l-en" lang="en">Transit Gateway: multi-VPC enterprise networking, in the AWS Landing Zone work delivered at Cloudreach and across the DoiT International customer environments, 2020 to 2025.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="nat nat reseau networking">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">NAT</span><span class="l-en" lang="en">NAT</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="route 53 route 53 reseau networking">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Route 53</span><span class="l-en" lang="en">Route 53</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="iac iac">
+          <div class="cp-cat"><span class="l-fr" lang="fr">IaC</span><span class="l-en" lang="en">IaC</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="1" data-q="terraform terraform iac iac">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="terraform"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Terraform</span><span class="l-en" lang="en">Terraform</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Terraform pour le DNS, AWS SES et Proxmox sur ma propre plateforme, et l'autoscaling géré par Terraform sur le pipeline GKE chez Cloudreach.</span><span class="l-en" lang="en">Terraform for DNS, AWS SES and Proxmox on my own platform, and Terraform-managed autoscaling on the GKE pipeline at Cloudreach.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="cloudformation cloudformation iac iac">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">CloudFormation</span><span class="l-en" lang="en">CloudFormation</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="cdk cdk iac iac">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="cdk"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">CDK</span><span class="l-en" lang="en">CDK</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Python CDK dans le travail CI/CD chez DoiT International, avec Terraform, Pulumi et GitHub Actions.</span><span class="l-en" lang="en">Python CDK in the CI/CD work at DoiT International, with Terraform, Pulumi and GitHub Actions.</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="ansible ansible iac iac">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="ansible"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Ansible</span><span class="l-en" lang="en">Ansible</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Ansible gère mon cluster k3s comme code, avec Terraform et GitHub Actions, depuis mai 2025.</span><span class="l-en" lang="en">Ansible manages my k3s cluster as code, with Terraform and GitHub Actions, since May 2025.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="azure arm azure arm iac iac">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Azure ARM</span><span class="l-en" lang="en">Azure ARM</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="conteneurs et kubernetes containers and kubernetes">
+          <div class="cp-cat"><span class="l-fr" lang="fr">Conteneurs et Kubernetes</span><span class="l-en" lang="en">Containers and Kubernetes</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="1" data-q="kubernetes (eks, gke) kubernetes (eks, gke) conteneurs et kubernetes containers and kubernetes">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="kubernetes-eks-gke"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Kubernetes (EKS, GKE)</span><span class="l-en" lang="en">Kubernetes (EKS, GKE)</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Kubernetes sur GKE pour la plateforme CI/CD chez Cloudreach, et sur k3s avec Helm sur mon propre cluster depuis mai 2025.</span><span class="l-en" lang="en">Kubernetes on GKE for the CI/CD platform at Cloudreach, and on k3s with Helm on my own cluster since May 2025.</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="docker docker conteneurs et kubernetes containers and kubernetes">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="docker"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Docker</span><span class="l-en" lang="en">Docker</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Images Docker construites et livrées vers Google Cloud Repository depuis le pipeline GKE chez Cloudreach.</span><span class="l-en" lang="en">Docker images built and delivered to Google Cloud Repository from the GKE pipeline at Cloudreach.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="helm helm conteneurs et kubernetes containers and kubernetes">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Helm</span><span class="l-en" lang="en">Helm</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="k3s k3s conteneurs et kubernetes containers and kubernetes">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="k3s"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">k3s</span><span class="l-en" lang="en">k3s</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Un cluster k3s multi-noeuds avec Helm, Flux, PostgreSQL et des serveurs MCP, depuis mai 2025, supervisé avec Grafana.</span><span class="l-en" lang="en">A multi-node k3s cluster with Helm, Flux, PostgreSQL and MCP servers, run since May 2025 and monitored with Grafana.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="depannage de clusters cluster troubleshooting conteneurs et kubernetes containers and kubernetes">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">dépannage de clusters</span><span class="l-en" lang="en">cluster troubleshooting</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="serverless et evenementiel serverless and eventing">
+          <div class="cp-cat"><span class="l-fr" lang="fr">Serverless et événementiel</span><span class="l-en" lang="en">Serverless and eventing</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="0" data-q="lambda lambda serverless et evenementiel serverless and eventing">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Lambda</span><span class="l-en" lang="en">Lambda</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="sns/sqs sns/sqs serverless et evenementiel serverless and eventing">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">SNS/SQS</span><span class="l-en" lang="en">SNS/SQS</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="step functions step functions serverless et evenementiel serverless and eventing">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="step-functions"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Step Functions</span><span class="l-en" lang="en">Step Functions</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Step Functions : automatisation de la gouvernance avec Lambda, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.</span><span class="l-en" lang="en">Step Functions: governance automation with Lambda, Systems Manager and Okta on an AWS landing zone at Cloudreach.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="eventbridge eventbridge serverless et evenementiel serverless and eventing">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">EventBridge</span><span class="l-en" lang="en">EventBridge</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="cloud functions cloud functions serverless et evenementiel serverless and eventing">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Cloud Functions</span><span class="l-en" lang="en">Cloud Functions</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="plateformes evenementielles event-driven platforms serverless et evenementiel serverless and eventing">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">plateformes événementielles</span><span class="l-en" lang="en">event-driven platforms</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="observabilite observability">
+          <div class="cp-cat"><span class="l-fr" lang="fr">Observabilité</span><span class="l-en" lang="en">Observability</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="0" data-q="cloudwatch cloudwatch observabilite observability">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">CloudWatch</span><span class="l-en" lang="en">CloudWatch</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="x-ray x-ray observabilite observability">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">X-Ray</span><span class="l-en" lang="en">X-Ray</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="datadog datadog observabilite observability">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Datadog</span><span class="l-en" lang="en">Datadog</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="grafana grafana observabilite observability">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="grafana"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Grafana</span><span class="l-en" lang="en">Grafana</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025.</span><span class="l-en" lang="en">Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="alerting alerting observabilite observability">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">alerting</span><span class="l-en" lang="en">alerting</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="astreinte on-call observabilite observability">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">astreinte</span><span class="l-en" lang="en">on-call</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="rca rca observabilite observability">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="rca"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">RCA</span><span class="l-en" lang="en">RCA</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">RCA : l'analyse de cause racine sur les incidents de production des environnements clients que j'ai suivis chez DoiT International, de 2020 à 2025.</span><span class="l-en" lang="en">RCA: root cause analysis on production incidents in the customer environments I worked across at DoiT International, 2020 to 2025.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="runbooks runbooks observabilite observability">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">runbooks</span><span class="l-en" lang="en">runbooks</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="gitops &amp; ci/cd gitops &amp; ci/cd">
+          <div class="cp-cat"><span class="l-fr" lang="fr">GitOps &amp; CI/CD</span><span class="l-en" lang="en">GitOps &amp; CI/CD</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="1" data-q="flux cd flux cd gitops &amp; ci/cd gitops &amp; ci/cd">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="flux-cd"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Flux CD</span><span class="l-en" lang="en">Flux CD</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">GitOps via Flux sur le cluster k3s que je fais tourner depuis mai 2025.</span><span class="l-en" lang="en">GitOps through Flux on the k3s cluster I have run since May 2025.</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="github actions github actions gitops &amp; ci/cd gitops &amp; ci/cd">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="github-actions"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">GitHub Actions</span><span class="l-en" lang="en">GitHub Actions</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">GitHub Actions fait tourner le pipeline de ma propre plateforme avec Ansible et Terraform, et faisait partie de la CI/CD chez DoiT.</span><span class="l-en" lang="en">GitHub Actions runs the pipeline for my own platform with Ansible and Terraform, and was part of the CI/CD at DoiT.</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="azure devops azure devops gitops &amp; ci/cd gitops &amp; ci/cd">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="azure-devops"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Azure DevOps</span><span class="l-en" lang="en">Azure DevOps</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Certification Azure DevOps Engineer Expert, de février 2020 à février 2027, et le travail CI/CD qu'elle adosse.</span><span class="l-en" lang="en">Azure DevOps Engineer Expert certification, February 2020 to February 2027, and the CI/CD work it backs.</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="jenkins jenkins gitops &amp; ci/cd gitops &amp; ci/cd">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="jenkins"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Jenkins</span><span class="l-en" lang="en">Jenkins</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">La plateforme CI/CD basée sur Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, avec authentification SAML pour l'accès aux pipelines.</span><span class="l-en" lang="en">The Jenkins-based CI/CD platform on GKE I designed and delivered at Cloudreach, with SAML authentication for pipeline access.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="codepipeline codepipeline gitops &amp; ci/cd gitops &amp; ci/cd">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">CodePipeline</span><span class="l-en" lang="en">CodePipeline</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="codebuild codebuild gitops &amp; ci/cd gitops &amp; ci/cd">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">CodeBuild</span><span class="l-en" lang="en">CodeBuild</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="ia &amp; agents ai &amp; agents">
+          <div class="cp-cat"><span class="l-fr" lang="fr">IA &amp; Agents</span><span class="l-en" lang="en">AI &amp; Agents</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="1" data-q="serveurs mcp mcp servers ia &amp; agents ai &amp; agents">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="serveurs-mcp"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">serveurs MCP</span><span class="l-en" lang="en">MCP servers</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Des serveurs MCP pour agents IA sur mon cluster k3s, et le serveur MCP livré avec tronic-printer-app.</span><span class="l-en" lang="en">MCP servers for AI agents on my k3s cluster, and the MCP server shipped with tronic-printer-app.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="harnais d'agents agent harnesses ia &amp; agents ai &amp; agents">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">harnais d'agents</span><span class="l-en" lang="en">agent harnesses</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="llmops llmops ia &amp; agents ai &amp; agents">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">LLMOps</span><span class="l-en" lang="en">LLMOps</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="rag rag ia &amp; agents ai &amp; agents">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">RAG</span><span class="l-en" lang="en">RAG</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="gouvernance et couts de l'ia ai governance &amp; cost ia &amp; agents ai &amp; agents">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">gouvernance et coûts de l'IA</span><span class="l-en" lang="en">AI governance &amp; cost</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="azure openai azure openai ia &amp; agents ai &amp; agents">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Azure OpenAI</span><span class="l-en" lang="en">Azure OpenAI</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="bedrock bedrock ia &amp; agents ai &amp; agents">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Bedrock</span><span class="l-en" lang="en">Bedrock</span></span>
+          </div>
+          </div>
+        </div>
+        <div class="cp-row" data-cat="scripting et operations scripting and operations">
+          <div class="cp-cat"><span class="l-fr" lang="fr">Scripting et opérations</span><span class="l-en" lang="en">Scripting and operations</span></div>
+          <div class="cp-puces">
+          <div class="cp-item" data-doc="1" data-q="python python scripting et operations scripting and operations">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="python"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Python</span><span class="l-en" lang="en">Python</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Python dans la CI/CD en CDK chez DoiT International, et dans bc250-gateway, memedl et ha-carel-pcoweb.</span><span class="l-en" lang="en">Python in the CDK CI/CD at DoiT International, and in bc250-gateway, memedl and ha-carel-pcoweb.</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="bash bash scripting et operations scripting and operations">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Bash</span><span class="l-en" lang="en">Bash</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="powershell powershell scripting et operations scripting and operations">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">PowerShell</span><span class="l-en" lang="en">PowerShell</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="rust rust scripting et operations scripting and operations">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Rust</span><span class="l-en" lang="en">Rust</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="linux linux scripting et operations scripting and operations">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Linux</span><span class="l-en" lang="en">Linux</span></span>
+          </div>
+          <div class="cp-item" data-doc="0" data-q="windows windows scripting et operations scripting and operations">
+            <span class="cp-chip cp-chip-plain"><span class="l-fr" lang="fr">Windows</span><span class="l-en" lang="en">Windows</span></span>
+          </div>
+          <div class="cp-item" data-doc="1" data-q="active directory active directory scripting et operations scripting and operations">
+            <button type="button" class="cp-chip cp-chip-doc" data-k="active-directory"><span class="cp-dot" aria-hidden="true"></span><span class="l-fr" lang="fr">Active Directory</span><span class="l-en" lang="en">Active Directory</span></button>
+            <span class="cp-tip"><span class="l-fr" lang="fr">Active Directory et Windows Server sur AWS Workspaces, sur la landing zone livrée chez Cloudreach.</span><span class="l-en" lang="en">Active Directory and Windows Server on AWS Workspaces, on the landing zone delivered at Cloudreach.</span></span>
+          </div>
+          </div>
+        </div>
+    </div>
+    <div class="cp-tipcard" id="cp-tipcard" role="tooltip" aria-hidden="true" hidden>
+      <span class="cp-tipcard-nom"></span><span class="cp-tipcard-dit"></span>
+    </div>
+    <p class="cp-live" role="status"></p>
+  </div>
+</section>
+</div>
+
 
 <section id="missions" aria-labelledby="t-missions">
   <p class="label"><span aria-hidden="true">03</span></p>
@@ -1149,6 +1575,7 @@ html[lang="en"] .fr-only { display: none; }
      slot manque : un module absent ne casse rien. -->
 <script src="js/nav.js" defer></script>
 <script src="js/domains.js" defer></script>
+<script src="js/competences.js" defer></script>
 <script src="js/timeline.js" defer></script>
 <script src="js/certs-coco.js" defer></script>
 <script src="js/explorer-anim.js" defer></script>

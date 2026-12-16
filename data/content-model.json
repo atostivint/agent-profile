@@ -122,8 +122,8 @@
       "en": "My goal is to align business needs and constraints with the right technology so teams can innovate without friction."
     },
     "intro": {
-      "fr": "Plus de 10 ans dans l'IT, dont 8+ ans dans le cloud : AWS d'abord, Azure et GCP là où ils apportent quelque chose. Avant le cloud, j'intégrais des réseaux (Cisco, HP, Aerohive, Meraki) et je lis toujours des captures de paquets. Ouvert aux postes d'architecte senior et de tech lead, et aux missions de conseil.",
-      "en": "10+ years in IT, 8+ years of them in cloud: AWS first, Azure and GCP where they earn their place. Before cloud I integrated networks (Cisco, HP, Aerohive, Meraki) and I still read packet captures. Open to senior architect and tech lead roles, and to consulting engagements."
+      "fr": "Plus de 10 ans dans l'IT, dont 8+ ans dans le cloud : AWS d'abord, Azure et GCP là où ils apportent quelque chose. Avant le cloud, j'intégrais des réseaux (Cisco, HP, Aerohive, Meraki) et je lis toujours des captures de paquets.",
+      "en": "10+ years in IT, 8+ years of them in cloud: AWS first, Azure and GCP where they earn their place. Before cloud I integrated networks (Cisco, HP, Aerohive, Meraki) and I still read packet captures."
     },
     "objectif": {
       "fr": [
@@ -435,8 +435,8 @@
         "domaine": "cloud-iac",
         "nom": {"fr": "GCP", "en": "GCP"},
         "niveau": {
-          "fr": "GCP, de Cloud IAM à GKE : la plateforme CI/CD Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, d'octobre 2017 à novembre 2020.",
-          "en": "GCP, from Cloud IAM to GKE: the Jenkins CI/CD platform on GKE I designed and delivered at Cloudreach, October 2017 to November 2020."
+          "fr": "De Cloud IAM à GKE : la plateforme CI/CD Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, d'octobre 2017 à novembre 2020.",
+          "en": "From Cloud IAM to GKE: the Jenkins CI/CD platform on GKE I designed and delivered at Cloudreach, October 2017 to November 2020."
         },
         "tags": [
           {
@@ -492,8 +492,8 @@
         "domaine": "cloud-iac",
         "nom": {"fr": "Architecture", "en": "Architecture"},
         "niveau": {
-          "fr": "Architecture : multi-cloud, landing zones, datalakes et revues Well-Architected, avec le TCO et la stratégie de migration côté FinOps et conseil.",
-          "en": "Architecture: multi-cloud, landing zones, datalakes and Well-Architected reviews, with TCO and migration strategy under FinOps and advisory."
+          "fr": "Multi-cloud, landing zones, datalakes et revues Well-Architected, avec le TCO et la stratégie de migration côté FinOps et conseil.",
+          "en": "Multi-cloud, landing zones, datalakes and Well-Architected reviews, with TCO and migration strategy under FinOps and advisory."
         },
         "tags": [
           {
@@ -561,8 +561,8 @@
         "domaine": "cloud-iac",
         "nom": {"fr": "Sécurité et gouvernance", "en": "Security and governance"},
         "niveau": {
-          "fr": "Sécurité et gouvernance : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ des landing zones AWS multi-comptes chez DoiT International.",
-          "en": "Security and governance: Security Hub, Inspector and IAM Access Analyzer as the starting controls of multi-account AWS landing zones at DoiT International."
+          "fr": "Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ des landing zones AWS multi-comptes chez DoiT International.",
+          "en": "Security Hub, Inspector and IAM Access Analyzer as the starting controls of multi-account AWS landing zones at DoiT International."
         },
         "tags": [
           {
@@ -621,8 +621,8 @@
         "domaine": "cloud-iac",
         "nom": {"fr": "FinOps et conseil", "en": "FinOps and advisory"},
         "niveau": {
-          "fr": "FinOps et conseil chez DoiT International : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients.",
-          "en": "FinOps and advisory at DoiT International: TCO modelling, cost optimisation, technical workshops and customer enablement."
+          "fr": "Modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients chez DoiT International.",
+          "en": "TCO modelling, cost optimisation, technical workshops and customer enablement at DoiT International."
         },
         "tags": [
           {
@@ -687,8 +687,8 @@
         "domaine": "plateforme-ops",
         "nom": {"fr": "Réseau", "en": "Networking"},
         "niveau": {
-          "fr": "Réseau : conception VPC/VNet et routage issus des landing zones, après un travail d'intégration réseau Cisco, HP, Aerohive et Meraki.",
-          "en": "Networking: VPC/VNet design and routing from the landing zones, after network integration work with Cisco, HP, Aerohive and Meraki."
+          "fr": "Conception VPC/VNet et routage issus des landing zones, après un travail d'intégration réseau Cisco, HP, Aerohive et Meraki.",
+          "en": "VPC/VNet design and routing from the landing zones, after network integration work with Cisco, HP, Aerohive and Meraki."
         },
         "tags": [
           {
@@ -750,8 +750,8 @@
         "domaine": "cloud-iac",
         "nom": {"fr": "IaC", "en": "IaC"},
         "niveau": {
-          "fr": "Infrastructure as code : Ansible, Terraform et GitHub Actions sur ma propre plateforme, et Python CDK, Terraform et Pulumi dans la CI/CD chez DoiT.",
-          "en": "Infrastructure as code: Ansible, Terraform and GitHub Actions on my own platform, and Python CDK, Terraform and Pulumi in the DoiT CI/CD."
+          "fr": "Ansible, Terraform et GitHub Actions sur ma propre plateforme, Python CDK, Terraform et Pulumi dans la CI/CD chez DoiT.",
+          "en": "Ansible, Terraform and GitHub Actions on my own platform, Python CDK, Terraform and Pulumi in the DoiT CI/CD."
         },
         "tags": [
           {
@@ -801,8 +801,8 @@
         "domaine": "plateforme-ops",
         "nom": {"fr": "Conteneurs et Kubernetes", "en": "Containers and Kubernetes"},
         "niveau": {
-          "fr": "Kubernetes : la plateforme CI/CD Jenkins sur GKE chez Cloudreach, et le cluster k3s multi-noeuds avec Helm que je fais tourner depuis mai 2025.",
-          "en": "Kubernetes: the Jenkins CI/CD platform on GKE at Cloudreach, and the multi-node k3s cluster with Helm I have run since May 2025."
+          "fr": "La plateforme CI/CD Jenkins sur GKE chez Cloudreach, et le cluster k3s multi-nœuds avec Helm que je fais tourner depuis mai 2025.",
+          "en": "The Jenkins CI/CD platform on GKE at Cloudreach, and the multi-node k3s cluster with Helm I have run since May 2025."
         },
         "tags": [
           {
@@ -852,8 +852,8 @@
         "domaine": "dev",
         "nom": {"fr": "Serverless et événementiel", "en": "Serverless and eventing"},
         "niveau": {
-          "fr": "Serverless et événementiel : automatisation de la gouvernance en Lambda, Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.",
-          "en": "Serverless and eventing: governance automation in Lambda, Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach."
+          "fr": "Automatisation de la gouvernance en Lambda, Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach.",
+          "en": "Governance automation in Lambda, Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach."
         },
         "tags": [
           {
@@ -903,8 +903,8 @@
         "domaine": "plateforme-ops",
         "nom": {"fr": "Observabilité", "en": "Observability"},
         "niveau": {
-          "fr": "Observabilité : Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025 ; les autres tags sont ma liste de compétences d'observabilité.",
-          "en": "Observability: Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025; the other tags are my observability skill list."
+          "fr": "Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025.",
+          "en": "Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025."
         },
         "tags": [
           {
@@ -969,8 +969,8 @@
         "domaine": "plateforme-ops",
         "nom": {"fr": "GitOps & CI/CD", "en": "GitOps & CI/CD"},
         "niveau": {
-          "fr": "GitOps et CI/CD : Flux CD sur le cluster k3s que je fais tourner depuis mai 2025, la plateforme Jenkins sur GKE chez Cloudreach et les pipelines chez DoiT International, avec les tags listés ici comme jeu de compétences GitOps et CI/CD.",
-          "en": "GitOps and CI/CD: Flux CD on the k3s cluster I have run since May 2025, the Jenkins platform on GKE at Cloudreach and the pipelines at DoiT International, with the tags listed here as my GitOps and CI/CD skill set."
+          "fr": "Flux CD sur le cluster k3s que je fais tourner depuis mai 2025, la plateforme Jenkins sur GKE chez Cloudreach et les pipelines chez DoiT International.",
+          "en": "Flux CD on the k3s cluster I have run since May 2025, the Jenkins platform on GKE at Cloudreach and the pipelines at DoiT International."
         },
         "tags": [
           {
@@ -1029,8 +1029,8 @@
         "domaine": "ia-agents",
         "nom": {"fr": "IA & Agents", "en": "AI & Agents"},
         "niveau": {
-          "fr": "IA et agents : serveurs MCP, RAG et LLMOps sur la plateforme que je fais tourner depuis mai 2025, avec Azure OpenAI et Bedrock du jeu de compétences cloud. Le profil cite les systèmes agentiques (MCP, RAG) et le développement assisté par IA comme une expertise déjà acquise.",
-          "en": "AI and agents: MCP servers, RAG and LLMOps on the platform I have run since May 2025, with Azure OpenAI and Bedrock from the cloud skill set. The profile states agentic systems (MCP, RAG) and AI-assisted development as expertise I already have."
+          "fr": "Serveurs MCP, RAG et LLMOps sur la plateforme que je fais tourner depuis mai 2025, avec Azure OpenAI et Bedrock du jeu de compétences cloud.",
+          "en": "MCP servers, RAG and LLMOps on the platform I have run since May 2025, with Azure OpenAI and Bedrock from the cloud skill set."
         },
         "tags": [
           {
@@ -1086,8 +1086,8 @@
         "domaine": "dev",
         "nom": {"fr": "Scripting et opérations", "en": "Scripting and operations"},
         "niveau": {
-          "fr": "Scripting et opérations : Python, Bash, PowerShell, Rust, Linux, Windows et Active Directory, entre la plateforme et les environnements clients.",
-          "en": "Scripting and operations: Python, Bash, PowerShell, Rust, Linux, Windows and Active Directory, between the platform work and the customer environments."
+          "fr": "Python, Bash, PowerShell, Rust, Linux, Windows et Active Directory, entre la plateforme et les environnements clients.",
+          "en": "Python, Bash, PowerShell, Rust, Linux, Windows and Active Directory, between the platform work and the customer environments."
         },
         "tags": [
           {
@@ -1824,8 +1824,8 @@
       "contexte": null,
       "detail": null,
       "role": {
-        "fr": "Cluster k3s multi-nœuds avec Helm, GitOps via Flux, PostgreSQL et des serveurs MCP pour agents IA, supervisé avec Grafana et Grafana Alloy, géré comme code avec Ansible, Terraform (DNS, AWS SES, Proxmox) et GitHub Actions.",
-        "en": "Multi-node k3s cluster with Helm, GitOps through Flux, PostgreSQL and MCP servers for AI agents, monitored with Grafana and Grafana Alloy, managed as code with Ansible, Terraform (DNS, AWS SES, Proxmox) and GitHub Actions."
+        "fr": "Cluster k3s multi-nœuds avec Helm, Flux, PostgreSQL et des serveurs MCP pour agents IA, supervisé avec Grafana et géré comme code avec Ansible, Terraform (DNS, AWS SES, Proxmox) et GitHub Actions.",
+        "en": "Multi-node k3s cluster with Helm, Flux, PostgreSQL and MCP servers for AI agents, monitored with Grafana, managed as code with Ansible, Terraform (DNS, AWS SES and Proxmox) and GitHub Actions."
       },
       "probleme": {"fr": "TODO-humain", "en": "TODO-humain"},
       "resultat": {
@@ -1863,8 +1863,8 @@
       },
       "probleme": {"fr": "TODO-humain", "en": "TODO-humain"},
       "resultat": {
-        "fr": "Plus de 10 AWS Well-Architected Reviews en EMEA, expert référent AWS MAP pour la France et l'EMEA, et des migrations de datacenters vers AWS.",
-        "en": "10+ AWS Well-Architected Reviews across EMEA, AWS MAP subject matter expert for France and EMEA, and datacentre to AWS migrations."
+        "fr": "Plus de 10 AWS Well-Architected Reviews en EMEA, et expert référent AWS MAP pour la France et l'EMEA.",
+        "en": "10+ AWS Well-Architected Reviews across EMEA, and AWS MAP subject matter expert for France and EMEA."
       },
       "askMeAbout": {
         "fr": [

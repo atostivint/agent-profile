@@ -989,6 +989,25 @@
     }
   });
 
+  /* Retour depuis le skin Windows : la page d'accueil pose cette cle juste
+     avant de naviguer. On la lit une seule fois, on l'efface, et on rejoue le
+     voile de boot deja utilise au changement de mode, pour que Pro apparaisse
+     progressivement apres l'extinction CRT. Sous mouvement reduit, boot() ne
+     fait rien, donc la navigation reste directe. Le garde-fou rend le bloc
+     inoffensif si le script est rejoue. */
+  (function retourPro() {
+    var CLE = 'ap-pro-return';
+    var GARDE = '__apRetourProConsomme';
+    if (window[GARDE]) { return; }
+    window[GARDE] = true;
+    var drapeau = null;
+    try {
+      drapeau = sessionStorage.getItem(CLE);
+      sessionStorage.removeItem(CLE);
+    } catch (err) { /* stockage refuse : aucune animation */ }
+    if (drapeau === '1') { boot(); }
+  })();
+
   /* État de départ : le premier projet est déjà sélectionné dans le HTML. */
   var selection = arbre.querySelector('[aria-selected="true"]');
   if (selection) {

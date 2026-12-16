@@ -33,6 +33,34 @@
 <meta name="twitter:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
 <meta name="twitter:image:alt" content="Alexandre Tostivint, Senior Cloud Architect - AWS (primary), Azure and GCP, Rennes and Paris / Remote EU" />
 <script>
+/* AT-PRO-DEFAULT-1: / opens the Pro skin. The Windows skin stays on the
+   stable query route /index.html?skin=windows, which also works with JavaScript
+   disabled. An explicit stored choice is honoured; absence means Pro. The
+   harness embeds this page in an iframe, and must keep testing the legacy
+   skin, so an embedded load is never redirected. */
+(function () {
+  try {
+    var query = new URLSearchParams(window.location.search);
+    var explicit = /\/index\.html$/.test(window.location.pathname);
+    var forced = query.get('skin') === 'windows' || explicit;
+    var embedded = window.self !== window.top;
+    var stored = null;
+    try { stored = localStorage.getItem('profile-skin'); } catch (e) {}
+    if (!embedded && !forced && stored !== 'windows') {
+      window.location.replace('./pro/');
+      return;
+    }
+    if (forced) {
+      try { localStorage.setItem('profile-skin', 'windows'); } catch (e) {}
+    }
+    document.documentElement.setAttribute('data-skin', (forced || stored === 'windows') ? 'windows' : 'pro');
+  } catch (e) {
+    /* Unknown query API or blocked storage: stay on the legacy skin, whose
+       direct links still reach both routes. */
+  }
+})();
+</script>
+<script>
 (function () {
   try {
     var t = localStorage.getItem('profile-theme');
@@ -282,9 +310,103 @@
 <link rel="stylesheet" href="css/mobile.css" />
 <link rel="stylesheet" href="css/portfolio.css" />
 <link rel="stylesheet" href="css/startmenu.css" />
+<style>
+/* AT-PRO-RETURN-1: the shutdown dialog, the CRT shutdown and the no-script
+   route links. Self contained so no stylesheet outside this page is touched. */
+.ap-noscript {
+  position: relative; z-index: 1000; margin: 0; padding: 8px 12px;
+  background: #003399; color: #ffffff; font: 13px/1.4 Tahoma, Verdana, sans-serif;
+}
+.ap-noscript a { color: #ffffff; text-decoration: underline; }
+/* AT-PRO-RETURN-1: a visible return link in the taskbar tray, outside the
+   Start menu, so the menu keeps its eight counted rows. */
+.tb-pro-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; height: 18px; padding: 0 6px; border-radius: 2px;
+  color: #ffffff; background: rgba(0, 0, 0, .24); text-decoration: none;
+  font: 700 11px/1 Tahoma, Verdana, sans-serif; letter-spacing: .02em;
+}
+.tb-pro-link:hover, .tb-pro-link:focus-visible {
+  background: rgba(255, 255, 255, .3); outline: 2px solid #ff9e1b; outline-offset: 1px;
+}
+html[data-theme="kde3"] .tb-pro-link { color: #111111; background: rgba(0, 0, 0, .08); }
+/* While the dialog is open the page behind it cannot scroll, be clicked or
+   take focus; js/pro-return.js mirrors this with inert on the same children. */
+html.ap-dialog-open body { overflow: hidden; }
+html.ap-dialog-open body > :not(.ap-shutdown):not(.ap-crt):not(.ap-crt-line) { pointer-events: none; }
+.ap-shutdown[hidden] { display: none; }
+.ap-shutdown {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  padding: 16px; box-sizing: border-box; background: rgba(0, 0, 0, .55);
+}
+.ap-shutdown-box {
+  width: min(420px, 100%); box-sizing: border-box; overflow: hidden;
+  background: #f0f0f0; border: 2px solid #003399; border-radius: 6px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .45);
+  font: 13px/1.4 Tahoma, Verdana, sans-serif; color: #111111;
+}
+.ap-shutdown-head {
+  display: flex; gap: 12px; align-items: center; padding: 12px 14px;
+  background: linear-gradient(180deg, #1464c8 0%, #003399 55%, #0a2b6b 100%);
+  color: #ffffff;
+}
+.ap-shutdown-head img { width: 40px; height: 40px; flex: 0 0 40px; }
+.ap-shutdown-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.ap-shutdown-head p { margin: 3px 0 0; font-size: 12px; color: #e8f0ff; }
+.ap-shutdown-body { padding: 16px 18px 6px; }
+.ap-shutdown-label { margin: 0 0 10px; font-weight: 700; color: #171717; }
+.ap-shutdown-choices { display: grid; gap: 8px; }
+.ap-shutdown-choice, .ap-shutdown-cancel {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px;
+  padding: 6px 10px; border: 1px solid #7f9db9; border-radius: 3px;
+  background: #ffffff; color: #111111; font: inherit; text-align: left; cursor: pointer;
+}
+.ap-shutdown-choice:hover, .ap-shutdown-choice:focus-visible,
+.ap-shutdown-cancel:hover, .ap-shutdown-cancel:focus-visible {
+  background: #dce9ff; outline: 2px solid #ff9e1b; outline-offset: 1px;
+}
+.ap-shutdown-choice svg { flex: 0 0 22px; color: #003399; }
+.ap-shutdown-foot { display: flex; justify-content: flex-end; padding: 8px 18px 16px; }
+.ap-shutdown-cancel { width: auto; min-width: 92px; justify-content: center; }
+.ap-crt {
+  position: fixed; inset: 0; z-index: 1200; visibility: hidden;
+  background: #000000; opacity: 0; pointer-events: none;
+}
+.ap-crt-line {
+  position: fixed; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px;
+  z-index: 1201; visibility: hidden; opacity: 0; transform: scaleX(0);
+  background: #ffffff; box-shadow: 0 0 14px 4px rgba(255, 255, 255, .85);
+  pointer-events: none;
+}
+html.ap-crt-off body > :not(.ap-crt):not(.ap-crt-line) {
+  transform-origin: 50% 50%;
+  animation: ap-crt-squash .28s cubic-bezier(.55, 0, .9, .45) forwards;
+}
+html.ap-crt-off .ap-crt { visibility: visible; animation: ap-crt-bg .62s linear forwards; }
+html.ap-crt-off .ap-crt-line { visibility: visible; animation: ap-crt-line .62s linear forwards; }
+@keyframes ap-crt-squash {
+  from { transform: scaleY(1); filter: brightness(1); }
+  to { transform: scaleY(.004); filter: brightness(3.2); }
+}
+@keyframes ap-crt-bg { 0%, 42% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ap-crt-line {
+  0% { opacity: 0; transform: scaleX(0); }
+  30% { opacity: 1; transform: scaleX(1); }
+  58% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ap-crt-off body > :not(.ap-crt):not(.ap-crt-line),
+  html.ap-crt-off .ap-crt, html.ap-crt-off .ap-crt-line { animation: none !important; }
+  html.ap-crt-off .ap-crt { opacity: 1; visibility: visible; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main-content" data-en="Skip to content" data-fr="Aller au contenu">Skip to content</a>
+<noscript>
+  <p class="ap-noscript">Pro interface / Interface Pro : <a href="./pro/">/pro/</a> - Windows XP skin / interface Windows : <a href="./index.html?skin=windows">/index.html?skin=windows</a></p>
+</noscript>
 <div class="shell">
 
   <!-- Desktop shortcuts: real XP bitmaps copied into img/xp/ from the
@@ -1456,6 +1578,7 @@ handshake_agent=machine-signal
     <button type="button" class="tb-tray-btn" id="tb-crisp" data-crisp-open title="Discuter en direct (Crisp)" aria-label="Discuter en direct (Crisp)" data-en="Live chat (Crisp)" data-fr="Discuter en direct (Crisp)">
       <img src="img/xp/xp-tool-contact.png" alt="" width="16" height="16" />
     </button>
+    <a class="tb-pro-link" id="tb-pro" href="./pro/" data-skin-pro data-en="Pro" data-fr="Pro" aria-label="Pro" title="Pro">Pro</a>
     <span class="tb-clock" id="tb-clock" role="timer">--:--</span>
   </div>
 </div>
@@ -1478,9 +1601,10 @@ handshake_agent=machine-signal
         <img src="img/xp/xp-properties.png" alt="" width="24" height="24" />
         <span class="tb-mi-lbl" data-en="System Properties" data-fr="Propriétés du système">Propriétés du système</span>
       </button>
-      <button type="button" class="tb-mi" role="menuitem" data-tb-action="trash">
-        <img src="img/xp/xp-trash.png" alt="" width="24" height="24" />
-        <span class="tb-mi-lbl" data-en="Recycle Bin" data-fr="Corbeille">Corbeille</span>
+      <div class="tb-mi-sep" aria-hidden="true"></div>
+      <button type="button" class="tb-mi" role="menuitem" data-tb-action="shutdown">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6.4 5.9a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="tb-mi-lbl" data-en="Shut down" data-fr="Arrêter">Arrêter</span>
       </button>
     </div>
     <div class="tb-menu-col tb-menu-side">
@@ -1581,6 +1705,42 @@ handshake_agent=machine-signal
     </button>
   </div>
 </div>
+<!-- AT-PRO-RETURN-1: the XP shut down dialogue. Hidden until the Start menu
+     row is used; it is a real dialog with a trapped focus, Escape and a focus
+     restore. The three choices run the CRT shutdown back to the Pro skin;
+     Cancel and Escape stay on the Windows skin. -->
+<div class="ap-shutdown" id="ap-shutdown" role="dialog" aria-modal="true" aria-labelledby="ap-shutdown-title" aria-describedby="ap-shutdown-desc" hidden>
+  <div class="ap-shutdown-box">
+    <div class="ap-shutdown-head">
+      <img src="img/xp/windows-xp-logo.svg" alt="" width="40" height="40" aria-hidden="true" />
+      <div>
+        <h2 id="ap-shutdown-title" data-en="Shut Down Windows" data-fr="Arrêter l'ordinateur">Arrêter l'ordinateur</h2>
+        <p data-en="Windows XP" data-fr="Windows XP">Windows XP</p>
+      </div>
+    </div>
+    <div class="ap-shutdown-body">
+      <p class="ap-shutdown-label" id="ap-shutdown-desc" data-en="What do you want the computer to do?" data-fr="Que voulez-vous faire de l'ordinateur ?">Que voulez-vous faire de l'ordinateur ?</p>
+      <div class="ap-shutdown-choices" role="group" aria-labelledby="ap-shutdown-desc">
+        <button type="button" class="ap-shutdown-choice" data-return="sleep">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3v7M5.6 6a8 8 0 1 0 12.8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span data-en="Stand by" data-fr="Mettre en veille">Mettre en veille</span>
+        </button>
+        <button type="button" class="ap-shutdown-choice" data-return="shutdown">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 2v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6.4 5.9a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span data-en="Shut down" data-fr="Arrêter">Arrêter</span>
+        </button>
+        <button type="button" class="ap-shutdown-choice" data-return="restart">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-en="Restart" data-fr="Redémarrer">Redémarrer</span>
+        </button>
+      </div>
+    </div>
+    <div class="ap-shutdown-foot">
+      <button type="button" class="ap-shutdown-cancel" data-en="Cancel" data-fr="Annuler">Annuler</button>
+    </div>
+  </div>
+</div>
+<script defer src="js/pro-return.js"></script>
 <script defer src="js/core.js"></script>
 <script defer src="js/lang.js"></script>
 <script defer src="js/theme.js"></script>

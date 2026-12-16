@@ -169,6 +169,10 @@
       if (action === 'projects') { close(); showWindow('proj-win', 'desk-projets'); return; }
       if (action === 'props') { close(); showProps(); return; }
       if (action === 'trash') { close(); showWindow('trash-win', 'desk-trash'); return; }
+      /* AT-PRO-RETURN-1: the shut down row opens the XP dialog instead of
+         closing into nothing. The dialog owns its focus and its Escape key; this
+         module only hands it the row that opened it, for the focus restore. */
+      if (action === 'shutdown') { close(); if (Profile.proReturn) Profile.proReturn.open(row); return; }
       close();
     });
   });

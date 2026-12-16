@@ -20,7 +20,7 @@
     <tspan class="l-en" lang="en">hermes-model-presets: from the session to the temporary grant</tspan>
   </title>
   <desc>
-    <tspan class="l-fr" lang="fr">Une session entre dans l'echelle de priorite a trois etages : preset de la conversation, puis preset du projet, puis defaultPreset. Le premier etage qui repond gagne, et il est peint en plein la ou les deux autres restent en contour. Le modele retenu passe le controle de l'union des allow actifs, avec * et ? acceptes, donc un modele autorise par un seul preset actif passe. Hors de l'union, le refus est motive par denyReason et la sortie est la commande /preset NOM. Sinon la demande d'approbation native part en request, preset_request cote agent, et repond approve ou refuse : approve ouvre un grant temporaire de 15m ou 2h, marque T dans /preset ; refuse ramene au refus motive.</tspan>
+    <tspan class="l-fr" lang="fr">Une session entre dans l'échelle de priorité à trois étages : preset de la conversation, puis preset du projet, puis defaultPreset. Le premier étage qui répond gagne, et il est peint en plein là où les deux autres restent en contour. Le modèle retenu passe le contrôle de l'union des allow actifs, avec * et ? acceptés, donc un modèle autorisé par un seul preset actif passe. Hors de l'union, le refus est motivé par denyReason et la sortie est la commande /preset NOM. Sinon la demande d'approbation native part en request, preset_request côté agent, et répond approve ou refuse : approve ouvre un grant temporaire de 15m ou 2h, marque T dans /preset ; refuse ramène au refus motivé.</tspan>
     <tspan class="l-en" lang="en">One session enters the three-stage priority ladder: conversation preset, then project preset, then defaultPreset. The first stage that answers wins, and it is painted solid where the other two stay outlined. The model it holds goes through the check on the union of active allow lists, with * and ? accepted, so a model allowed by a single active preset passes. Outside the union, the refusal is justified by denyReason and the exit is the /preset NOM command. Otherwise the native approval request goes out as request, preset_request on the agent side, and answers approve or refuse: approve opens a temporary grant of 15m or 2h, marked T in /preset; refuse brings back the reasoned refusal.</tspan>
   </desc>
 
@@ -36,7 +36,7 @@
   <!-- Etage 2 : l'echelle de priorite, trois etages sur un seul rail. Le premier
        qui repond gagne, donc seul le premier est plein. -->
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="26" y="44" text-anchor="start">echelle de priorite</tspan>
+    <tspan class="l-fr" lang="fr" x="26" y="44" text-anchor="start">échelle de priorité</tspan>
     <tspan class="l-en" lang="en" x="26" y="44" text-anchor="start">priority ladder</tspan>
   </text>
 
@@ -65,16 +65,16 @@
     <tspan class="l-en" lang="en" x="150" y="164" text-anchor="middle">union of active allow lists</tspan>
   </text>
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="176" text-anchor="middle">avec * et ? acceptes, donc un modele</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="176" text-anchor="middle">avec * et ? acceptés, donc un modèle</tspan>
     <tspan class="l-en" lang="en" x="150" y="176" text-anchor="middle">with * and ? accepted, so a model</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="187" text-anchor="middle">autorise par un seul preset actif passe</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="187" text-anchor="middle">autorisé par un seul preset actif passe</tspan>
     <tspan class="l-en" lang="en" x="150" y="187" text-anchor="middle">allowed by one active preset passes</tspan>
   </text>
 
   <!-- Etage 4, a gauche : hors de l'union, le refus motive et sa sortie. -->
   <rect class="ea-noeud" x="2" y="214" width="112" height="44" rx="5"/>
   <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="58" y="229" text-anchor="middle">refus motive</tspan>
+    <tspan class="l-fr" lang="fr" x="58" y="229" text-anchor="middle">refus motivé</tspan>
     <tspan class="l-en" lang="en" x="58" y="229" text-anchor="middle">reasoned refusal</tspan>
   </text>
   <text class="ea-sous">
@@ -92,7 +92,7 @@
     <tspan class="l-en" lang="en" x="210" y="229" text-anchor="middle">request</tspan>
   </text>
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="210" y="241" text-anchor="middle">preset_request, cote agent</tspan>
+    <tspan class="l-fr" lang="fr" x="210" y="241" text-anchor="middle">preset_request, côté agent</tspan>
     <tspan class="l-en" lang="en" x="210" y="241" text-anchor="middle">preset_request, agent side</tspan>
     <tspan class="l-fr" lang="fr" x="210" y="251" text-anchor="middle">approve ou refuse</tspan>
     <tspan class="l-en" lang="en" x="210" y="251" text-anchor="middle">approve or refuse</tspan>
@@ -129,7 +129,7 @@
   <path class="ea-trait" d="M150 192V195"/>
   <path class="ea-trait" d="M147 195L150 200L153 195"/>
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="209" text-anchor="middle">autorise, la session continue</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="209" text-anchor="middle">autorisé, la session continue</tspan>
     <tspan class="l-en" lang="en" x="150" y="209" text-anchor="middle">allowed, the session goes on</tspan>
   </text>
   <path class="ea-trait" d="M40 192V208"/>

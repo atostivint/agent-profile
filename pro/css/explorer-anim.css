@@ -1,6 +1,6 @@
 /* Module explorer-anim : visuels et animations cas par cas dans l'explorateur.
-   Carte #34, et elle seule. Slot : #slot-explorer-anim, place en fin de
-   .explorer, juste apres .explorer-preview, donc dans la fenetre du systeme.
+   Carte #34, et elle seule. Slot : #slot-explorer-anim, dernier enfant de
+   .explorer-preview, donc dans la colonne APERCU, sous les liens du projet.
 
    Ce que le module rend, et rien d'autre : la figure du projet selectionne dans
    l'explorateur, une seule a la fois. Quatre familles, une par projet, jamais
@@ -22,26 +22,19 @@
 
    Le slot lui-meme. Vide, il vaut display: contents par .pro-slot de pro.css :
    aucune boite, aucun pixel. Rempli, le module lui donne une boite dans sa
-   propre feuille, ce que le contrat autorise (pro/MODULES.md), et il la prend
-   sur les deux colonnes de .explorer. Sans ce grid-column, a partir de 720 px
-   la troisieme rangee tomberait sous l'arbre, dans la colonne de 15 rem, et la
-   figure serait large de 240 px au lieu de la fenetre entiere. La condition
-   :not(:empty) fait tout le travail : sans JavaScript, ou avant le premier
-   rendu, le slot reste en contents et la page ne bouge pas d'un pixel. */
+   propre feuille, ce que le contrat autorise (pro/MODULES.md). Il est pose dans
+   .explorer-preview, donc il suit le flux de la colonne de droite et s'arrete
+   sous les metadonnees et les liens du projet affiche : plus de rangee vide
+   sous l'arbre a 1440 px. La condition :not(:empty) fait tout le travail : sans
+   JavaScript, ou avant le premier rendu, le slot reste en contents et la page
+   ne bouge pas d'un pixel. */
 
 #slot-explorer-anim:not(:empty) {
   display: block;
-  grid-column: 1 / -1;
   min-width: 0;
-  padding: .8rem .85rem 1rem;
+  margin-block-start: .9rem;
+  padding-block-start: .9rem;
   border-block-start: 1px solid var(--rule);
-  background: var(--panel);
-}
-
-@media (min-width: 720px) {
-  #slot-explorer-anim:not(:empty) {
-    padding-inline: 1.2rem;
-  }
 }
 
 /* ------------------------------------------------------------- la figure */

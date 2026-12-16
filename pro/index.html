@@ -478,7 +478,7 @@ html[lang="en"] .fr-only { display: none; }
           </li>
         </ul>
       </li>
-      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
+      <li role="treeitem" aria-level="1" aria-expanded="false" class="folder"
           tabindex="-1" aria-labelledby="dossier-homeassistant" data-label-fr="Home Assistant 1" data-label-en="Home Assistant 1">
         <span class="folder-name" id="dossier-homeassistant">Home Assistant
           <span class="folder-count" aria-hidden="true">1</span></span>
@@ -489,7 +489,7 @@ html[lang="en"] .fr-only { display: none; }
           </li>
         </ul>
       </li>
-      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
+      <li role="treeitem" aria-level="1" aria-expanded="false" class="folder"
           tabindex="-1" aria-labelledby="dossier-standalone" data-label-fr="Autonome 4" data-label-en="Standalone 4">
         <span class="folder-name" id="dossier-standalone"><span class="l-fr" lang="fr">Autonome</span><span class="l-en" lang="en">Standalone</span>
           <span class="folder-count" aria-hidden="true">4</span></span>
@@ -512,7 +512,7 @@ html[lang="en"] .fr-only { display: none; }
           </li>
         </ul>
       </li>
-      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
+      <li role="treeitem" aria-level="1" aria-expanded="false" class="folder"
           tabindex="-1" aria-labelledby="dossier-opencode" data-label-fr="OpenCode 3" data-label-en="OpenCode 3">
         <span class="folder-name" id="dossier-opencode">OpenCode
           <span class="folder-count" aria-hidden="true">3</span></span>
@@ -531,7 +531,7 @@ html[lang="en"] .fr-only { display: none; }
           </li>
         </ul>
       </li>
-      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
+      <li role="treeitem" aria-level="1" aria-expanded="false" class="folder"
           tabindex="-1" aria-labelledby="dossier-busybar" data-label-fr="BUSY Bar 2" data-label-en="BUSY Bar 2">
         <span class="folder-name" id="dossier-busybar">BUSY Bar
           <span class="folder-count" aria-hidden="true">2</span></span>
@@ -767,12 +767,11 @@ html[lang="en"] .fr-only { display: none; }
         </dl>
         <ul class="projet-links"><li><a href="https://github.com/atostivint/busybar-halloween-clock"><span class="l-fr" lang="fr">Code sur GitHub</span><span class="l-en" lang="en">Code on GitHub</span></a></li></ul>
       </article>
+      <!-- Slot du module explorer-anim (#34) : dernier enfant du volet
+           d'apercu, donc sous les metadonnees et les liens du projet affiche.
+           Vide, donc sans boite : il ne cree aucun item dans la grille. -->
+      <div id="slot-explorer-anim" class="pro-slot" data-slot="explorer-anim"></div>
     </div>
-  <!-- Slot du module explorer-anim (#34) : dernier enfant de .explorer, donc
-       dans la fenetre, apres le volet d'apercu. Vide, donc sans boite : il ne
-       cree aucun item dans la grille de .explorer. -->
-  <div id="slot-explorer-anim" class="pro-slot" data-slot="explorer-anim"></div>
-  </div>
   </div>
   <!-- Slot du module skills-registry (#39) : les competences enregistrees de
        chaque projet, lues dans projetsOpenSource.entrees[].competences et dans

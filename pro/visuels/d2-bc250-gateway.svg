@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%">
   <title>bc250-gateway</title>
-  <desc><tspan class="l-fr" lang="fr">Schema de bc250-gateway : un P0 interactif arrive, la prise passe ON avec N requetes pour un seul reveil, le boot prend 50 s pendant que /health repond et que le SSE porte bc250-waking. Un P2 batch de nuit attend la fenetre off-peak, sinon 503 Retry-After, et la file vide dort en SLEEP. Le retour vers le P0 porte l'arret en 3 temps : shutdown, /health muet, 90 s, prise OFF.</tspan><tspan class="l-en" lang="en">Diagram of bc250-gateway: a P0 interactive request arrives, the prise goes ON with N requests for a single wake, the boot takes 50 s while /health answers and the SSE carries bc250-waking. A P2 night batch waits for the off-peak window, otherwise 503 Retry-After, and the empty queue sleeps in SLEEP. The return to P0 carries the three-stage stop: shutdown, /health silent, 90 s, prise OFF.</tspan></desc>
+  <desc><tspan class="l-fr" lang="fr">Schéma de bc250-gateway : un P0 interactif arrive, la prise passe ON avec N requêtes pour un seul réveil, le boot prend 50 s pendant que /health répond et que le SSE porte bc250-waking. Un P2 batch de nuit attend la fenêtre off-peak, sinon 503 Retry-After, et la file vide dort en SLEEP. Le retour vers le P0 porte l'arrêt en 3 temps : shutdown, /health muet, 90 s, prise OFF.</tspan><tspan class="l-en" lang="en">Diagram of bc250-gateway: a P0 interactive request arrives, the prise goes ON with N requests for a single wake, the boot takes 50 s while /health answers and the SSE carries bc250-waking. A P2 night batch waits for the off-peak window, otherwise 503 Retry-After, and the empty queue sleeps in SLEEP. The return to P0 carries the three-stage stop: shutdown, /health silent, 90 s, prise OFF.</tspan></desc>
 
   <rect class="ea-fond" x="0" y="0" width="300" height="300"></rect>
 
@@ -20,18 +20,18 @@
   <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="32">P0 interactif</tspan><tspan class="l-en" lang="en" x="40" y="43">P0 interactive</tspan></text>
 
   <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="66">prise ON</tspan><tspan class="l-en" lang="en" x="40" y="77">socket ON</tspan></text>
-  <text class="ea-sous" x="112"><tspan class="l-fr" lang="fr" x="112" y="66">N requetes, un seul reveil</tspan><tspan class="l-en" lang="en" x="112" y="77">N requests, a single wake</tspan></text>
+  <text class="ea-sous" x="112"><tspan class="l-fr" lang="fr" x="112" y="66">N requêtes, un seul réveil</tspan><tspan class="l-en" lang="en" x="112" y="77">N requests, a single wake</tspan></text>
 
   <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="100">boot 50 s</tspan><tspan class="l-en" lang="en" x="40" y="111">boot 50 s</tspan></text>
-  <text class="ea-sous" x="112"><tspan class="l-fr" lang="fr" x="112" y="100">/health repond, SSE : bc250-waking</tspan><tspan class="l-en" lang="en" x="112" y="111">/health answers, SSE: bc250-waking</tspan></text>
+  <text class="ea-sous" x="112"><tspan class="l-fr" lang="fr" x="112" y="100">/health répond, SSE : bc250-waking</tspan><tspan class="l-en" lang="en" x="112" y="111">/health answers, SSE: bc250-waking</tspan></text>
 
   <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="134">P2 batch de nuit</tspan><tspan class="l-en" lang="en" x="40" y="145">P2 night batch</tspan></text>
-  <text class="ea-sous" x="40"><tspan class="l-fr" lang="fr" x="40" y="156">fenetre off-peak, sinon 503 Retry-After</tspan><tspan class="l-en" lang="en" x="40" y="167">off-peak window, else 503 Retry-After</tspan></text>
+  <text class="ea-sous" x="40"><tspan class="l-fr" lang="fr" x="40" y="156">fenêtre off-peak, sinon 503 Retry-After</tspan><tspan class="l-en" lang="en" x="40" y="167">off-peak window, else 503 Retry-After</tspan></text>
 
   <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="200">file vide</tspan><tspan class="l-en" lang="en" x="40" y="211">file empty</tspan></text>
   <text class="ea-sous" x="112"><tspan class="l-fr" lang="fr" x="112" y="200">SLEEP</tspan><tspan class="l-en" lang="en" x="112" y="211">SLEEP</tspan></text>
 
-  <text class="ea-sous" x="40"><tspan class="l-fr" lang="fr" x="40" y="246">arret en 3 temps : shutdown, /health muet,</tspan><tspan class="l-fr" lang="fr" x="40" y="257">90 s, prise OFF</tspan><tspan class="l-en" lang="en" x="40" y="268">three-stage stop: shutdown, /health silent,</tspan><tspan class="l-en" lang="en" x="40" y="279">90 s, socket OFF</tspan></text>
+  <text class="ea-sous" x="40"><tspan class="l-fr" lang="fr" x="40" y="246">arrêt en 3 temps : shutdown, /health muet,</tspan><tspan class="l-fr" lang="fr" x="40" y="257">90 s, prise OFF</tspan><tspan class="l-en" lang="en" x="40" y="268">three-stage stop: shutdown, /health silent,</tspan><tspan class="l-en" lang="en" x="40" y="279">90 s, socket OFF</tspan></text>
 
   <circle class="ea-jeton" r="3" style="offset-path: path('M24 28 L24 62 L24 96 L24 130 L24 196 L24 232 L12 232 L12 20 L24 20 Z')"></circle>
 </svg>

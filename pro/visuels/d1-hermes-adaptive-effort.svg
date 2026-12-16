@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%">
   <title>hermes-adaptive-effort</title>
-  <desc><tspan class="l-fr" lang="fr">Schema du plugin hermes-adaptive-effort : ta requete, le scorer System One Jev en 2 s qui juge la tache, la rangee low medium high dont un seul niveau s'allume, puis le modele de conversation qui repond. Le repli lateral porte scoring rate, la requete part inchangee.</tspan><tspan class="l-en" lang="en">Diagram of the hermes-adaptive-effort plugin: your request, the System One Jev scorer judging the task in 2 s, the low medium high row where a single level lights up, then the conversation model answering. The lateral fallback carries scoring rate, the request continues unchanged.</tspan></desc>
+  <desc><tspan class="l-fr" lang="fr">Schéma du plugin hermes-adaptive-effort : ta requête, le scorer System One Jev en 2 s qui juge la tâche, la rangée low medium high dont un seul niveau s'allume, puis le modèle de conversation qui répond. Le repli latéral porte scoring rate, la requête part inchangée.</tspan><tspan class="l-en" lang="en">Diagram of the hermes-adaptive-effort plugin: your request, the System One Jev scorer judging the task in 2 s, the low medium high row where a single level lights up, then the conversation model answering. The lateral fallback carries scoring rate, the request continues unchanged.</tspan></desc>
 
   <rect class="ea-fond" x="0" y="0" width="300" height="300"></rect>
 
@@ -19,18 +19,18 @@
   <circle class="ea-noeud" cx="24" cy="196" r="5"></circle>
   <circle class="ea-noeud" cx="252" cy="226" r="5"></circle>
 
-  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="38">ta requete</tspan><tspan class="l-en" lang="en" x="40" y="49">your request</tspan></text>
+  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="38">ta requête</tspan><tspan class="l-en" lang="en" x="40" y="49">your request</tspan></text>
 
-  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="83">Jev, systeme 1, 2 s</tspan><tspan class="l-en" lang="en" x="40" y="106">Jev, System One, 2 s</tspan></text>
-  <text class="ea-sous" x="40"><tspan class="l-fr" lang="fr" x="40" y="95">le scorer juge la tache</tspan><tspan class="l-en" lang="en" x="40" y="118">the scorer judges the task</tspan></text>
+  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="83">Jev, système 1, 2 s</tspan><tspan class="l-en" lang="en" x="40" y="106">Jev, System One, 2 s</tspan></text>
+  <text class="ea-sous" x="40"><tspan class="l-fr" lang="fr" x="40" y="95">le scorer juge la tâche</tspan><tspan class="l-en" lang="en" x="40" y="118">the scorer judges the task</tspan></text>
 
   <text class="ea-lib" text-anchor="middle"><tspan class="l-fr" lang="fr" x="72" y="134">low</tspan><tspan class="l-en" lang="en" x="72" y="145">low</tspan></text>
   <text class="ea-lib" text-anchor="middle"><tspan class="l-fr" lang="fr" x="132" y="134">medium</tspan><tspan class="l-en" lang="en" x="132" y="145">medium</tspan></text>
   <text class="ea-lib" text-anchor="middle"><tspan class="l-fr" lang="fr" x="192" y="134">high</tspan><tspan class="l-en" lang="en" x="192" y="145">high</tspan></text>
 
-  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="200">le modele de conversation repond</tspan><tspan class="l-en" lang="en" x="40" y="211">the conversation model answers</tspan></text>
+  <text class="ea-lib" x="40"><tspan class="l-fr" lang="fr" x="40" y="200">le modèle de conversation répond</tspan><tspan class="l-en" lang="en" x="40" y="211">the conversation model answers</tspan></text>
 
-  <text class="ea-sous" text-anchor="end"><tspan class="l-fr" lang="fr" x="244" y="222">scoring rate,</tspan><tspan class="l-fr" lang="fr" x="244" y="233">la requete part inchangee</tspan><tspan class="l-en" lang="en" x="244" y="244">scoring rate,</tspan><tspan class="l-en" lang="en" x="244" y="255">the request continues unchanged</tspan></text>
+  <text class="ea-sous" text-anchor="end"><tspan class="l-fr" lang="fr" x="244" y="222">scoring rate,</tspan><tspan class="l-fr" lang="fr" x="244" y="233">la requête part inchangée</tspan><tspan class="l-en" lang="en" x="244" y="244">scoring rate,</tspan><tspan class="l-en" lang="en" x="244" y="255">the request continues unchanged</tspan></text>
 
   <circle class="ea-jeton" r="3" style="offset-path: path('M24 34 L24 68 L24 156 L132 156 L132 180 L24 180 L24 282 L12 282 L12 34 Z')"></circle>
 </svg>

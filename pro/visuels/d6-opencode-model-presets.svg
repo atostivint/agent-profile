@@ -21,7 +21,7 @@
     <tspan class="l-en" lang="en">opencode-model-presets: the refusal lands in execute.before</tspan>
   </title>
   <desc>
-    <tspan class="l-fr" lang="fr">Une session entre dans l'echelle de priorite a trois etages : session.metadata.modelPresets, puis [projet]/.opencode/model-preset.json, puis defaultPreset. Le premier etage qui repond gagne, et il est peint en plein la ou les deux autres restent en contour. Le modele demande passe la porte execute.before, qui pose la seule question du plugin : est-il dans l'union des allow. Oui, la session continue ; non, le refus est motive puis la sortie est /preset NOM. A part, session.created ramene au default du preset actif une session creee sans modele, ou avec un modele hors preset, par un trait de retour dans la porte. En bas, subagent, task et team_spawn refusent un model explicite avant que la session enfant existe, donc avant toute creation.</tspan>
+    <tspan class="l-fr" lang="fr">Une session entre dans l'échelle de priorité à trois étages : session.metadata.modelPresets, puis [projet]/.opencode/model-preset.json, puis defaultPreset. Le premier étage qui répond gagne, et il est peint en plein là où les deux autres restent en contour. Le modèle demande passe la porte execute.before, qui pose la seule question du plugin : est-il dans l'union des allow. Oui, la session continue ; non, le refus est motivé puis la sortie est /preset NOM. À part, session.created ramène au default du preset actif une session créée sans modèle, ou avec un modèle hors preset, par un trait de retour dans la porte. En bas, subagent, task et team_spawn refusent un model explicite avant que la session enfant existe, donc avant toute création.</tspan>
     <tspan class="l-en" lang="en">One session enters the three-stage priority ladder: session.metadata.modelPresets, then [project]/.opencode/model-preset.json, then defaultPreset. The first stage that answers wins, and it is painted solid where the other two stay outlined. The requested model goes through the execute.before gate, which asks the only question of the plugin: is it in the union of the allow lists. Yes, the session goes on; no, the refusal is justified and then the exit is /preset NOM. Separately, session.created brings back to the default of the active preset a session created without a model, or with a model off the preset, through a return line into the gate. At the bottom, subagent, task and team_spawn refuse an explicit model before the child session exists, so before any creation.</tspan>
   </desc>
 
@@ -36,7 +36,7 @@
 
   <!-- Etage 2 : l'echelle de priorite, au vocabulaire OpenCode. -->
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="26" y="44" text-anchor="start">echelle de priorite</tspan>
+    <tspan class="l-fr" lang="fr" x="26" y="44" text-anchor="start">échelle de priorité</tspan>
     <tspan class="l-en" lang="en" x="26" y="44" text-anchor="start">priority ladder</tspan>
   </text>
 
@@ -65,7 +65,7 @@
     <tspan class="l-en" lang="en" x="75" y="163" text-anchor="middle">execute.before</tspan>
   </text>
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="75" y="175" text-anchor="middle">le modele demande</tspan>
+    <tspan class="l-fr" lang="fr" x="75" y="175" text-anchor="middle">le modèle demande</tspan>
     <tspan class="l-en" lang="en" x="75" y="175" text-anchor="middle">is the requested model</tspan>
     <tspan class="l-fr" lang="fr" x="75" y="186" text-anchor="middle">est-il dans l'union</tspan>
     <tspan class="l-en" lang="en" x="75" y="186" text-anchor="middle">in the union of the</tspan>
@@ -81,11 +81,11 @@
     <tspan class="l-en" lang="en" x="226" y="162" text-anchor="middle">session.created</tspan>
   </text>
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="226" y="173" text-anchor="middle">sans modele, ou avec</tspan>
+    <tspan class="l-fr" lang="fr" x="226" y="173" text-anchor="middle">sans modèle, ou avec</tspan>
     <tspan class="l-en" lang="en" x="226" y="173" text-anchor="middle">without a model, or with</tspan>
-    <tspan class="l-fr" lang="fr" x="226" y="184" text-anchor="middle">un modele hors preset,</tspan>
+    <tspan class="l-fr" lang="fr" x="226" y="184" text-anchor="middle">un modèle hors preset,</tspan>
     <tspan class="l-en" lang="en" x="226" y="184" text-anchor="middle">a model off the preset,</tspan>
-    <tspan class="l-fr" lang="fr" x="226" y="195" text-anchor="middle">ramenee au default</tspan>
+    <tspan class="l-fr" lang="fr" x="226" y="195" text-anchor="middle">ramenée au default</tspan>
     <tspan class="l-en" lang="en" x="226" y="195" text-anchor="middle">back to the default</tspan>
     <tspan class="l-fr" lang="fr" x="226" y="206" text-anchor="middle">du preset actif</tspan>
     <tspan class="l-en" lang="en" x="226" y="206" text-anchor="middle">of the active preset</tspan>
@@ -105,7 +105,7 @@
 
   <rect class="ea-noeud" x="154" y="218" width="144" height="28" rx="5"/>
   <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="226" y="231" text-anchor="middle">refus motive</tspan>
+    <tspan class="l-fr" lang="fr" x="226" y="231" text-anchor="middle">refus motivé</tspan>
     <tspan class="l-en" lang="en" x="226" y="231" text-anchor="middle">reasoned refusal</tspan>
   </text>
   <text class="ea-sous">
@@ -121,7 +121,7 @@
     <tspan class="l-en" lang="en" x="150" y="266" text-anchor="middle">subagent, task, team_spawn</tspan>
   </text>
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="278" text-anchor="middle">un model explicite est refuse</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="278" text-anchor="middle">un modèle explicite est refusé</tspan>
     <tspan class="l-en" lang="en" x="150" y="278" text-anchor="middle">an explicit model is refused</tspan>
     <tspan class="l-fr" lang="fr" x="150" y="289" text-anchor="middle">avant que la session enfant existe</tspan>
     <tspan class="l-en" lang="en" x="150" y="289" text-anchor="middle">before the child session exists</tspan>

@@ -12,7 +12,7 @@
     <tspan class="l-en" lang="en">memedl: from an X or Instagram share to the Memes folder on the NAS</tspan>
   </title>
   <desc>
-    <tspan class="l-fr" lang="fr">Cinq etages. Le partage X ou Instagram arrive par le topic ntfy, memedl-ntfy en extrait la premiere URL et la poste sur POST /hook, la file serielle prend le relais. Puis trois branches partent du meme point : photo par gallery-dl, video par yt-dlp en bv*+ba, GIF par ffprobe sans audio puis ffmpeg. Les trois branches se rejoignent sur le dossier Memes du NAS, avec renommage atomique.</tspan>
+    <tspan class="l-fr" lang="fr">Cinq étages. Le partage X ou Instagram arrive par le topic ntfy, memedl-ntfy en extrait la première URL et la poste sur POST /hook, la file sérielle prend le relais. Puis trois branches partent du même point : photo par gallery-dl, vidéo par yt-dlp en bv*+ba, GIF par ffprobe sans audio puis ffmpeg. Les trois branches se rejoignent sur le dossier Memes du NAS, avec renommage atomique.</tspan>
     <tspan class="l-en" lang="en">Five stages. The X or Instagram share arrives on the ntfy topic, memedl-ntfy pulls the first URL out of it and posts it to POST /hook, the serial queue takes over. Then three branches leave the same point: photo through gallery-dl, video through yt-dlp with bv*+ba, GIF through ffprobe with no audio then ffmpeg. The three branches meet again on the Memes folder of the NAS, with an atomic rename.</tspan>
   </desc>
 
@@ -36,14 +36,14 @@
     <tspan class="l-en" lang="en" x="150" y="83" text-anchor="middle">memedl-ntfy</tspan>
   </text>
   <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="93" text-anchor="middle">premiere URL, POST /hook</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="93" text-anchor="middle">première URL, POST /hook</tspan>
     <tspan class="l-en" lang="en" x="150" y="93" text-anchor="middle">first URL, POST /hook</tspan>
   </text>
 
   <!-- Etage 3 : la file seriale du service. -->
   <rect class="ea-noeud" x="90" y="132" width="120" height="18" rx="5"/>
   <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="144" text-anchor="middle">file serielle</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="144" text-anchor="middle">file sérielle</tspan>
     <tspan class="l-en" lang="en" x="150" y="144" text-anchor="middle">serial queue</tspan>
   </text>
 
@@ -58,7 +58,7 @@
 
   <rect class="ea-noeud" x="104" y="184" width="92" height="46" rx="5"/>
   <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="200" text-anchor="middle">video,</tspan>
+    <tspan class="l-fr" lang="fr" x="150" y="200" text-anchor="middle">vidéo,</tspan>
     <tspan class="l-fr" lang="fr" x="150" y="211" text-anchor="middle">yt-dlp</tspan>
     <tspan class="l-fr" lang="fr" x="150" y="222" text-anchor="middle">bv*+ba</tspan>
     <tspan class="l-en" lang="en" x="150" y="200" text-anchor="middle">video,</tspan>

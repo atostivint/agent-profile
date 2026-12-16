@@ -65,7 +65,7 @@ qui réordonne une fois, après les six lots.
 | #28 | donut équilibré et liste à survol | `css/domains.css`, `js/domains.js` | `#slot-domains` | fin de `<section id="domaines">`, après les sources de la couche machine |
 | #32 | frise Parcours verticale | `css/timeline.css`, `js/timeline.js` | `#slot-timeline` | fin de `<section id="parcours">`, après les sources : le `<ol class="timeline">` reste la source des entrées |
 | #33 | repères animés, cartes de certifications, fenêtre Coco | `css/certs-coco.css`, `js/certs-coco.js` | `#slot-reperes`, `#slot-certs`, `#slot-coco` | fin de `<section id="reperes">`, fin de `<section id="certifications">`, pied juste après `<p class="coco">` |
-| #34 | visuels et animations dans l'explorateur | `css/explorer-anim.css`, `js/explorer-anim.js` | `#slot-explorer-anim` | dernier enfant de `.explorer`, après `.explorer-preview` : les enfants ajoutés comptent dans la grille de `.explorer` |
+| #34 | visuels et animations dans l'explorateur | `css/explorer-anim.css`, `js/explorer-anim.js` | `#slot-explorer-anim` | dernier enfant de `.explorer-preview`, sous les liens du projet : flux de la colonne APERÇU, ni `grid-column: 1/-1` ni rangée vide |
 | #39 | registre de compétences et fiche partagée | `css/skills-registry.css`, `js/skills-registry.js` | `#slot-skills-parcours`, `#slot-skills-projets` | fin de `<section id="parcours">`, après `#slot-timeline` ; fin de `<section id="projets">`, après le `xray-note` qui cite `data/projects.json` |
 | #6 | pop-up et démarrage Windows XP | `css/retro-boot.css`, `js/retro-boot.js` | `#slot-retro-boot` | fin de `<body>`, juste avant `.boot-veil` |
 
@@ -200,8 +200,8 @@ le gate (3, à ce jour) plutôt que promis ici.
 Le module ne tient plus de panneau par section : depuis #57, les puces vivent
 dans l'entrée qu'elles décrivent, et la fiche d'une puce s'ouvre sous les puces
 de cette même entrée, dans la même boîte. Le slot de chaque section ne porte donc
-que deux choses, une ligne d'aide lue et une région vivante vide au chargement,
-et l'annonce ne se répète jamais : deux gestes qui donnent la même phrase
+que sa région vivante `.sr-live`, vide au chargement, sans ligne d'aide. L'annonce
+ne se répète jamais : deux gestes qui donnent la même phrase
 n'écrivent qu'une fois.
 
 La page porte **dix** `role="status"`, donc dix régions vivantes, et **trois**

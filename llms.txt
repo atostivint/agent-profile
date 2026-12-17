@@ -14,5 +14,5 @@
 - [Credits and site stack (humans.txt)](https://alexandre.tostivint.bzh/humans.txt): Static site metadata and links.
 
 ## Agent discovery
-- [Agent Card (A2A, JSON)](https://alexandre.tostivint.bzh/.well-known/agent.json): Read-only identity, canonical sources and declared capabilities (getProfile, listProjects, getContact) for AI agent discovery; no authentication, no automated contact.
+- [Agent Card (A2A, JSON)](https://alexandre.tostivint.bzh/.well-known/agent.json): Read-only identity, canonical sources and declared capabilities (getProfile, listProjects, getContact) for AI agent discovery; no authentication, no automated contact. Strict copy at the normative A2A discovery path: [.well-known/agent-card.json](https://alexandre.tostivint.bzh/.well-known/agent-card.json).
 - [MCP server card (JSON)](https://alexandre.tostivint.bzh/.well-known/mcp/server-card.json): Read-only WebMCP tools (getProfile, listProjects, getContact) and Markdown/JSON resources declared for MCP discovery.

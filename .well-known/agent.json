@@ -39,7 +39,7 @@
     {
       "id": "getContact",
       "name": "getContact",
-      "description": "Read only. Returns the published contact links: email, LinkedIn, X (Twitter), GitHub, blog and CV PDF. Nothing is sent and no form is filled: writing to Alexandre stays a human action, and no message is sent on his behalf.",
+      "description": "Read only. Returns the published contact links: email, LinkedIn, GitHub, blog and CV PDF. Nothing is sent and no form is filled: writing to Alexandre stays a human action, and no message is sent on his behalf.",
       "tags": ["contact", "read-only"],
       "readOnly": true,
       "authentication": "none",

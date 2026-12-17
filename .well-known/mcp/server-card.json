@@ -17,7 +17,7 @@
       "type": "mcp-remote",
       "status": "planned",
       "url": "https://mcp.alexandre.tostivint.bzh",
-      "note": "Host name reserved for a future remote MCP server; not deployed when this card is published. The active read-only surface today is the WebMCP transport above plus the static resources below. This entry exists so a remote server can be branched here later without changing the card shape."
+      "note": "Host name intended for a future remote MCP server; not deployed when this card is published. The active read-only surface today is the WebMCP transport above plus the static resources below. This entry exists so a remote server can be branched here later without changing the card shape."
     }
   ],
   "tools": [
@@ -35,7 +35,7 @@
     },
     {
       "name": "getContact",
-      "description": "Read only. Returns the published contact links: email, LinkedIn, X (Twitter), GitHub, blog and CV PDF. Nothing is sent and no form is filled: writing to Alexandre stays a human action.",
+      "description": "Read only. Returns the published contact links: email, LinkedIn, GitHub, blog and CV PDF. Nothing is sent and no form is filled: writing to Alexandre stays a human action.",
       "annotations": {"readOnlyHint": true},
       "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}
     }

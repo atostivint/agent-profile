@@ -2,28 +2,37 @@
    Aucune donnee privee, aucun numero de telephone : seulement le nom, le titre,
    l email public deja publie sur le site et son URL. Aucun evenement
    pro:module-ready : cette carte n est pas un module de la table MODULES.md,
-   elle vit dans le HTML statique de #contact et ne cree aucun slot. */
+   elle vit dans le HTML statique de #contact et ne cree aucun slot.
+   Depuis #126, le retournement ne se fait plus par un clic sur la scene (qui
+   bloquait les liens du recto) mais par deux boutons dedies : le hint du
+   recto (#contact-flip) et la croix rouge du verso (#contact-flip-back). La
+   face cachee est inerte : hors arbre d accessibilite, hors ordre de
+   tabulation, sans clic. */
 
 (() => {
   'use strict';
 
   const scene = document.getElementById('contact-card');
   const bouton = document.getElementById('contact-vcf');
-  if (!scene || !bouton) return;
+  const recto = scene ? scene.querySelector('.ccard-fui') : null;
+  const verso = scene ? scene.querySelector('.ccard-xp') : null;
+  const versVerso = document.getElementById('contact-flip');
+  const versRecto = document.getElementById('contact-flip-back');
+  if (!scene || !bouton || !recto || !verso || !versVerso || !versRecto) return;
 
-  /* Garde d'idempotence : un second chargement du fichier ne pose pas une
-     deuxieme paire d'ecouteurs et ne rechange pas l'etat de la carte. */
+  /* Garde d idempotence : un second chargement du fichier ne pose pas une
+     deuxieme paire d ecouteurs et ne rechange pas l etat de la carte. */
   if (scene.dataset.ccardReady === '1') return;
   scene.dataset.ccardReady = '1';
 
   const LIBELLES = {
     fr: {
-      recto: 'Carte de visite Alexandre Tostivint, Architecte Cloud Senior, recto FUI. Appuyez sur Entrée ou Espace pour afficher le verso Windows XP.',
-      verso: 'Carte de visite Alexandre Tostivint, verso Windows XP. Appuyez sur Entrée ou Espace pour revenir au recto FUI.',
+      verso: 'Afficher le verso Windows XP de la carte de visite',
+      recto: 'Revenir au recto FUI de la carte de visite',
     },
     en: {
-      recto: 'Business card Alexandre Tostivint, Senior Cloud Architect, FUI front. Press Enter or Space to show the Windows XP back.',
-      verso: 'Business card Alexandre Tostivint, Windows XP back. Press Enter or Space to return to the FUI front.',
+      verso: 'Show the Windows XP back of the business card',
+      recto: 'Return to the FUI front of the business card',
     },
   };
 
@@ -31,27 +40,31 @@
   let retourne = false;
 
   function annonce() {
-    scene.setAttribute('aria-label', LIBELLES[langue][retourne ? 'verso' : 'recto']);
+    versVerso.setAttribute('aria-label', LIBELLES[langue].verso);
+    versRecto.setAttribute('aria-label', LIBELLES[langue].recto);
   }
 
+  /* La face cachee devient inerte et la face visible redevient interactive.
+     Le focus suit la carte : le bouton qui vient d etre active est emporte
+     par sa face dans l inertie, il serait perdu au body sinon ; on le pose
+     sur le bouton correspondant de la face qui arrive. */
   function retourner(sens) {
     retourne = sens;
     scene.classList.toggle('is-flipped', retourne);
-    scene.setAttribute('aria-pressed', retourne ? 'true' : 'false');
-    annonce();
+    recto.inert = retourne;
+    verso.inert = !retourne;
+    const actif = document.activeElement;
+    if (actif && (retourne ? recto : verso).contains(actif)) {
+      (retourne ? versRecto : versVerso).focus();
+    }
   }
 
-  scene.addEventListener('click', () => retourner(!retourne));
-  scene.addEventListener('keydown', evenement => {
-    if (evenement.key === 'Enter' || evenement.key === ' ' || evenement.key === 'Spacebar') {
-      evenement.preventDefault();
-      retourner(!retourne);
-    }
-  });
+  versVerso.addEventListener('click', () => retourner(true));
+  versRecto.addEventListener('click', () => retourner(false));
 
-  /* Le dispatch de pro.js est idempotent : il tombe aussi a l'initialisation.
-     On compare donc la langue courante avant d'agir, pour ne pas annoncer une
-     bascule qui n'a pas eu lieu. */
+  /* Le dispatch de pro.js est idempotent : il tombe aussi a l initialisation.
+     On compare donc la langue courante avant d agir, pour ne pas annoncer une
+     bascule qui n a pas eu lieu. */
   document.addEventListener('profile-langchange', evenement => {
     const recue = evenement && evenement.detail && evenement.detail.lang === 'en' ? 'en' : 'fr';
     if (recue === langue) return;
@@ -84,5 +97,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
+  /* Au repos, le verso est cache : inerte des l initialisation. */
+  verso.inert = true;
   annonce();
 })();

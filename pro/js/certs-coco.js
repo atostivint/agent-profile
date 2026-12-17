@@ -571,6 +571,37 @@
     return m.avant + t + m.apres;
   }
 
+  /* Suite du correctif 01 (retour Alexandre) : dans OpenMono l'espace fine
+     insecable avance de 0,3 em, la moitie de la chasse d'un chiffre (mesure :
+     13,2 px contre 26,4 px a 44 px), encore large pour un separateur de
+     milliers, et le 2 000+ s'ouvrait. Le separateur est enferme dans un span
+     .cc-rep-sp qui lui donne une chasse fixe (la regle vit dans la feuille,
+     pres de .cc-rep-num). Le caractere reste dans le DOM, a l'octet pres :
+     le texte copie, lu et annonce ne change pas, seule la chasse change.
+     word-spacing n'y suffit pas, mesure a l'appui : il ne s'applique pas a
+     U+202F. Chaque frame du compteur passe par ici, puisque textContent
+     detruirait le span. */
+  function ecrireNombre(noeudNombre, texte) {
+    var parts = String(texte).split(/([\u00a0\u202f])/);
+    if (parts.length < 3) {
+      noeudNombre.textContent = texte;
+      return;
+    }
+    noeudNombre.textContent = '';
+    parts.forEach(function (part) {
+      if (!part) {
+        return;
+      }
+      if (/^[\u00a0\u202f]$/.test(part)) {
+        var chasse = noeud('span', 'cc-rep-sp');
+        chasse.textContent = part;
+        noeudNombre.appendChild(chasse);
+      } else {
+        noeudNombre.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
   function animerCompteurs() {
     if (!numeros.length) {
       return;
@@ -586,7 +617,7 @@
       var avance = 1 - Math.pow(1 - t, 3);
       numeros.forEach(function (c) {
         if (t >= 1) {
-          c.noeud.textContent = c.final;
+          ecrireNombre(c.noeud, c.final);
           return;
         }
         /* Le premier pas peint deja 1, jamais 0 : l'ease part de zero, donc la
@@ -597,7 +628,7 @@
         if (c.m.cible > 0 && valeur < 1) {
           valeur = 1;
         }
-        c.noeud.textContent = formater(valeur, c.m);
+        ecrireNombre(c.noeud, formater(valeur, c.m));
       });
       if (t < 1) {
         window.requestAnimationFrame(pas);
@@ -700,8 +731,10 @@
 
       /* Les deux langues d'un meme chiffre sont animees ensemble : seule celle
          que la feuille inline montre se voit, et la valeur reposee est celle du
-         document, a l'octet pres. */
+         document, a l'octet pres. La premiere ecriture enferme le separateur
+         de milliers dans sa chasse fixe, comme chaque frame du compteur. */
       Array.prototype.forEach.call(num.querySelectorAll('.l-fr, .l-en'), function (noeudNombre) {
+        ecrireNombre(noeudNombre, noeudNombre.textContent);
         var m = morceaux(noeudNombre.textContent);
         if (m) {
           numeros.push({ noeud: noeudNombre, final: noeudNombre.textContent, m: m });

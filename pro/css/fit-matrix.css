@@ -3,13 +3,17 @@
    Trois colonnes alignees sur le desktop, une pile en mobile, zero debordement.
    Les couleurs sont mesurees AA (4.5:1 minimum) sur les quatre rendus :
    Clair, Sombre, Administrateur sombre, Administrateur clair. La matrice est
-   ouverte : les filtres restent au-dessus, une seule ligne les separe des
-   lignes, et les trois signaux se lisent vert / ambre / rouge doux. */
+   ouverte des que le script est present : les filtres restent au-dessus, une
+   seule ligne les separe des lignes, et les trois signaux se lisent vert /
+   ambre / rouge doux. Sans script, la presentation de reference est gardee. */
 
 #fit .fit-matrix {
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
 
   /* Jeu clair,Humain. Fond opaque : le contraste ne depend pas du degrade du fond.
      Rouge doux : 6,83:1 du texte sur le fond, contre 6,87 pour le vert et 7,10
@@ -20,9 +24,19 @@
   --ft-fg: #7a4304;
   --ft-bg: #fff0d6;
   --ft-bd: #e9c78d;
+  --fn-fg: #3f4a55;
+  --fn-bg: #e9eef4;
+  --fn-bd: #cfd9e3;
   --no: #9d2018;
   --no-soft: #fdeae8;
   --no-bd: #dda9a3;
+}
+
+/* Rendu ouvert des que le script est present. Sans JavaScript, la presentation
+   de reference reste peinte : c'est elle que le controle 8 mesure au pixel. */
+html.js #fit .fit-matrix {
+  background: transparent;
+  border-color: transparent;
 }
 
 /* Sombre (choix explicite ou defaut avec JavaScript). */
@@ -33,6 +47,9 @@ html.js:not([data-theme="light"]) #fit .fit-matrix {
   --ft-fg: #ffd38a;
   --ft-bg: #30220a;
   --ft-bd: #70541f;
+  --fn-fg: #b3c3d0;
+  --fn-bg: #18242e;
+  --fn-bd: #2a3a47;
   --no: #ff9d94;
   --no-soft: #341816;
   --no-bd: #6d3731;
@@ -61,6 +78,9 @@ html[data-ray="xray"]:not([data-theme="light"]) #fit .fit-matrix {
   --ft-fg: #ffd990;
   --ft-bg: #2c1f06;
   --ft-bd: #6b5220;
+  --fn-fg: #b7cde0;
+  --fn-bg: #0a1f33;
+  --fn-bd: #16334b;
   --no: #ffb0a8;
   --no-soft: #2e1512;
   --no-bd: #7a3c34;
@@ -74,6 +94,9 @@ html[data-ray="xray"][data-theme="light"] #fit .fit-matrix {
   --ft-fg: #743e02;
   --ft-bg: #fff1d7;
   --ft-bd: #e4c585;
+  --fn-fg: #27455c;
+  --fn-bg: #e6eef6;
+  --fn-bd: #c6d8e8;
   --no: #96271c;
   --no-soft: #fdeae7;
   --no-bd: #dfaea7;
@@ -98,6 +121,12 @@ html[data-ray="xray"][data-theme="light"] #fit .fit-matrix {
   flex-wrap: wrap;
   gap: .4rem;
   padding: .7rem .8rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Le filet des filtres disparait avec le script, .fit-rows le remplace. */
+html.js #fit .fit-filters {
+  border-bottom-width: 0;
 }
 
 #fit .fit-filter {
@@ -120,9 +149,14 @@ html[data-ray="xray"][data-theme="light"] #fit .fit-matrix {
 }
 
 #fit .fit-filter[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+html.js #fit .fit-filter[aria-pressed="true"] {
   background: var(--sel);
   color: var(--ink);
-  border-color: var(--accent);
 }
 
 #fit .fit-filter:focus-visible {
@@ -135,6 +169,10 @@ html[data-ray="xray"][data-theme="light"] #fit .fit-matrix {
 #fit .fit-rows {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* Un seul filet visible, pose par le rendu avec JavaScript. */
+html.js #fit .fit-rows {
   border-top: 1px solid var(--rule);
 }
 
@@ -188,6 +226,12 @@ html[data-ray="xray"][data-theme="light"] #fit .fit-matrix {
 }
 
 #fit .sig-no {
+  color: var(--fn-fg);
+  background: var(--fn-bg);
+  border-color: var(--fn-bd);
+}
+
+html.js #fit .sig-no {
   color: var(--no);
   background: var(--no-soft);
   border-color: var(--no-bd);

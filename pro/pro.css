@@ -80,7 +80,6 @@
      grille et deux halos. */
   --depth-1: rgba(10, 91, 120, .06);
   --depth-2: rgba(10, 91, 120, .04);
-  --winbar: rgba(10, 91, 120, .05);
   --icon-veil: .2;
   --boot-sweep: rgba(10, 91, 120, .22);
   --veil-1: rgba(10, 91, 120, .05);
@@ -130,7 +129,6 @@
   --s-focus: #7dd6f2;
   --s-depth-1: rgba(94, 200, 232, .09);
   --s-depth-2: rgba(94, 200, 232, .05);
-  --s-winbar: rgba(94, 200, 232, .07);
   --s-icon-veil: .26;
   --s-boot-sweep: rgba(94, 200, 232, .3);
   --s-veil-1: rgba(94, 200, 232, .06);
@@ -163,7 +161,6 @@ html.js:not([data-theme="light"]) {
   --shadow: none;
   --depth-1: var(--s-depth-1);
   --depth-2: var(--s-depth-2);
-  --winbar: var(--s-winbar);
   --icon-veil: var(--s-icon-veil);
   --boot-sweep: var(--s-boot-sweep);
   --veil-1: var(--s-veil-1);
@@ -198,7 +195,6 @@ html.js:not([data-theme="light"]) {
     --shadow: none;
     --depth-1: var(--s-depth-1);
     --depth-2: var(--s-depth-2);
-    --winbar: var(--s-winbar);
     --icon-veil: var(--s-icon-veil);
     --boot-sweep: var(--s-boot-sweep);
     --veil-1: var(--s-veil-1);
@@ -237,7 +233,6 @@ html[data-ray="xray"]:not([data-theme="light"]) {
 
   --depth-1: rgba(111, 205, 247, .14);
   --depth-2: rgba(111, 205, 247, .08);
-  --winbar: rgba(111, 205, 247, .1);
   --icon-veil: .3;
   --boot-sweep: rgba(111, 205, 247, .34);
 
@@ -279,7 +274,6 @@ html[data-ray="xray"][data-theme="light"] {
 
   --depth-1: rgba(10, 83, 117, .1);
   --depth-2: rgba(10, 83, 117, .06);
-  --winbar: rgba(10, 83, 117, .08);
   --icon-veil: .22;
   --boot-sweep: rgba(10, 83, 117, .26);
   --veil-1: rgba(10, 83, 117, .05);
@@ -1911,7 +1905,16 @@ html.is-locked {
 /* Une fausse fenetre Windows, assumee comme un habillage : barre de titre a
    trois boutons decoratifs, barre d'adresse, volet des categories, volet de
    l'apercu, barre d'etat. Les boutons de la barre de titre sont muets et hors
-   tabulation cote HTML : ils n'annoncent pas des fonctions qui n'existent pas. */
+   tabulation cote HTML : ils n'annoncent pas des fonctions qui n'existent pas.
+
+   Carte #130 : la barre de titre suit la grammaire du decorateur de fenetres
+   du site (css/theme-modern.css, jeu de jetons neutre --wdg, et .proj-bar de
+   css/projects-explorer.css), rapportee aux jetons de pro.css au lieu du
+   simple lavis d'avant : surface de chrome et filet de 1 px, titre en gras, boutons
+   de legende a face reelle de 21 px au rayon 3 px, croix sur la face rouge du
+   decorateur neutre (--wdg-close-bg: #c0392b). Tout passe par les jetons
+   --bg, --panel, --rule, --ink et --ink-2, donc la barre suit les quatre
+   rendus (clair, sombre, Administrateur clair, Administrateur sombre). */
 
 .win {
   margin-block: 1.2rem 0;
@@ -1926,9 +1929,10 @@ html.is-locked {
   display: flex;
   align-items: center;
   gap: .5rem;
-  padding: .3rem .45rem .3rem .7rem;
+  min-height: 26px;
+  padding: 4px 6px 4px 8px;
   border-bottom: 1px solid var(--rule);
-  background: var(--winbar);
+  background: var(--bg);
 }
 
 .win-title {
@@ -1937,9 +1941,10 @@ html.is-locked {
   gap: .4rem;
   min-width: 0;
   font-family: var(--mono);
-  font-size: .72rem;
+  font-size: .78rem;
+  font-weight: 600;
   letter-spacing: .02em;
-  color: var(--ink-2);
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1951,20 +1956,31 @@ html.is-locked {
 
 .win-btns {
   display: flex;
-  gap: .1rem;
+  gap: 3px;
   margin-inline-start: auto;
 }
 
+/* Boutons de legende : la face du decorateur neutre (--wdg-cap : 21 px, rayon
+   3 px, filet de 1 px), en jetons de pro.css. */
 .win-btn {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
+  border: 1px solid var(--rule);
   border-radius: 3px;
+  background: var(--panel);
   font-family: var(--mono);
-  font-size: .74rem;
+  font-size: .7rem;
   line-height: 1;
   color: var(--ink-2);
+}
+
+/* La croix reprend la face rouge du decorateur neutre et du dialogue UAC de
+   cette feuille : fond plein, glyphe blanc. */
+.win-btn-close {
+  background: #c0392b;
+  color: #ffffff;
 }
 
 .explorer {

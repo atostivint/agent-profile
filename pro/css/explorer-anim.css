@@ -116,8 +116,11 @@
    cette boite ; quand il manque, la boite est masquee et la legende reste
    seule, sans cadre vide qui laisserait croire a une image en cours. Elle
    reste dans le document, masquee, pour que la figure garde la meme forme
-   dans tous ses etats. */
+   dans tous ses etats. Carte #130 : width: 100% pose la boite a toute la
+   largeur de la colonne ; dans la colonne flex de la figure, le margin-inline:
+   auto seul la laissait se reduire au contenu du dessin (environ 280 px). */
 #slot-explorer-anim .ea-schema {
+  width: 100%;
   max-width: 42rem;
   margin-inline: auto;
   padding: .6rem;

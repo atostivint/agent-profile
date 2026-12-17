@@ -19,8 +19,9 @@
    deux langues sont ecrites ensemble, par paires .l-fr / .l-en, et c'est le
    garde-fou inline de pro/index.html qui decide laquelle s'affiche. Il ne pose
    aucune couleur et aucun z-index. Depuis la carte #117, la legende n'est plus
-   le nom du visuel : la table LEGENDES porte une phrase par projet qui explique
-   son fonctionnement, avec repli par famille (LEGENDES_DEFAUT).
+   le nom du visuel ; depuis la carte #130, la table LEGENDES porte une note de
+   lecture du visuel, complementaire de l'accroche du projet et non redondante
+   avec elle, avec repli par famille (LEGENDES_DEFAUT).
 
    Ce qu'il rend quand le depot n'a pas encore le fichier. pro/visuels/ est
    ecrit par les cartes D1 a D9, pas par celle-ci. Un 404, une reponse non 2xx
@@ -75,83 +76,87 @@
   var PROJETS = '../data/projects.json';
   var VISUELS = 'visuels/';
 
-  /* Une legende par projet (carte #117) : une courte phrase, dans les deux
-     langues, qui dit comment le projet fonctionne au lieu de nommer le
-     visuel. Chaque phrase s'appuie sur la description de l'article et sur
-     les libelles du schema de pro/visuels/ ; rien n'y est invente. Un slug
-     sans entree retombe sur le repli de sa famille, declare plus bas. */
+  /* Une note de lecture par projet (carte #130) : une courte phrase, dans les
+     deux langues, qui dit ce qu'on REGARDE dans le visuel, en complement de
+     l'accroche du projet affichee en haut de l'APERÇU - elle ne la redit pas.
+     Pour un schema, la note suit les libelles du fichier de pro/visuels/ ;
+     pour une capture ou une icone, elle decrit ce que l'image du depot montre ;
+     pour la fausse BUSY Bar, ce que l'ecran 72 x 16 affiche. Rien n'y est
+     invente : chaque fait est deja present sur la page, dans data/projects.json
+     ou dans le fichier visuel lui-meme. Un slug sans entree retombe sur le
+     repli de sa famille, declare plus bas. */
   var LEGENDES = {
     'hermes-adaptive-effort': [
-      'Un scorer distinct décide en moins de 2 s du niveau d\'effort de chaque prompt (low, medium, high) avant l\'appel au LLM.',
-      'A separate scorer picks each prompt\'s effort level (low, medium, high) in under 2 s before the LLM call.'
+      'Lecture du schéma : décision en moins de 2 s vers low, medium ou high, repli direct (fallback) et budget pour le LLM.',
+      'Reading the diagram: a decision in under 2 s towards low, medium or high, a direct fallback and a budget for the LLM.'
     ],
     'hermes-vitals-light': [
-      'Capture réelle : l\'état du serveur s\'affiche dans la barre d\'état de Hermes Desktop.',
-      'Real capture: server health shown in the Hermes Desktop status bar.'
+      'À lire dans la capture : la pastille affiche CPU 75 %, Load 1.27, 2.8G free et waited 19s/60 ; le panneau latéral liste le mode, le CPU et ses coeurs, trois valeurs de Load, la RAM, 2 sessions actives et Hermes running (dashboard 1, gateway 1).',
+      'To read in the capture: the pill shows CPU 75%, Load 1.27, 2.8G free and waited 19s/60; the side panel lists the mode, the CPU and its cores, three Load values, the RAM, 2 active sessions and Hermes running (dashboard 1, gateway 1).'
     ],
     'hermes-whoami': [
-      'Capture réelle : whoami affiche le profil que la prochaine session utilisera.',
-      'Real capture: whoami shows the profile the next session will use.'
+      'L\'image montre le composeur de Hermes Desktop : pastille sandbox, modèle et point de couleur du profil, repris dans le rail latéral.',
+      'The image shows the Hermes Desktop composer: sandbox pill, model and profile colour dot, echoed in the sidebar rail.'
     ],
     'hermes-compute-priority': [
-      'Sur CPU limité, la passerelle passe devant les workers (nice -5) : la connexion Desktop garde toujours un slot, les workers cèdent.',
-      'On a constrained CPU, the gateway ranks ahead of workers (nice -5): the Desktop connection always keeps a slot, workers yield.'
+      'Lecture du schéma : avant, à priorité égale, la passerelle se bat avec les workers ; après, les workers passent à nice +10 et la passerelle à -5 garde toujours un slot.',
+      'Reading the diagram: before, at equal priority, the gateway fights the workers; after, workers move to nice +10 and the gateway at -5 always keeps a slot.'
     ],
     'hermes-hindsight-plus': [
-      'Expérimentale : les modèles mentaux de Hindsight sont injectés dans le premier tour de la session.',
-      'Experimental: Hindsight mental models are injected into the session\'s first turn.'
+      'L\'icône du dépôt, agrandie : trois noeuds reliés par des traits verts.',
+      'The repository icon, enlarged: three nodes joined by green strokes.'
     ],
     'hermes-model-presets': [
-      'Une porte vérifie chaque requête contre l\'allowlist du preset actif (conversation, projet ou défaut) et autorise ou refuse l\'appel au modèle.',
-      'A gate checks each request against the active preset\'s allowlist (chat, project or default) and allows or denies the model call.'
+      'Lecture du schéma : la requête passe la porte du preset actif (conversation, projet ou défaut), qui autorise, refuse ou accorde un accès temporaire via /preset.',
+      'Reading the diagram: the request passes the active preset gate (chat, project or default), which allows, denies or grants temporary access via /preset.'
     ],
     'hermes-plugin-lanes': [
-      'Le plugin prend les cartes du board Kanzo, les confie à un agent externe par les lanes et récupère une carte expirée au bout de 90 s.',
-      'The plugin claims cards from the Kanzo board, hands them to an external agent through lanes and reclaims an expired card after 90 s.'
+      'Lecture du schéma : une carte Kanzo est claimée, dispatchée par les lanes via Paseo vers un agent et son modèle, puis done, blocked ou reclaimée après 90 s.',
+      'Reading the diagram: a Kanzo card is claimed, dispatched through lanes via Paseo to an agent and its model, then done, blocked or reclaimed after 90 s.'
     ],
     'offpeak': [
-      'Capture réelle : la pastille de la barre d\'état affiche le coût du modèle en cours, à cet instant.',
-      'Real capture: the status bar badge shows what the current model costs right now.'
+      'L\'image est le bandeau du projet : badges discount et peak, fournisseurs suivis (deepseek, opencode-go, glm, openrouter).',
+      'The image is the project banner: discount and peak badges, tracked providers (deepseek, opencode-go, glm, openrouter).'
     ],
     'ha-carel-pcoweb': [
-      'L\'intégration lit les registres du contrôleur Carel pCOWeb et expose la pompe à chaleur dans Home Assistant, en lecture seule.',
-      'The integration reads the Carel pCOWeb controller registers and exposes the heat pump in Home Assistant, read-only.'
+      'L\'icône du dépôt, agrandie : un cadran de contrôle aux arcs bleu et ambre.',
+      'The repository icon, enlarged: a control dial with blue and amber arcs.'
     ],
     'bc250-gateway': [
-      'Une requête réveille le BC-250 par Home Assistant (boot de 50 s), sert le flux, puis éteint la machine après 90 s d\'inactivité.',
-      'A request wakes the BC-250 through Home Assistant (50 s boot), serves the stream, then powers the machine off after 90 s idle.'
+      'Lecture du schéma : trois charges dessinées (interactif, batch, audio temps réel), et la chaîne d\'états du nœud : HA Wake, POWER ON, boot de 50 s, READY · STREAM, puis 0 W STANDBY après 90 s idle.',
+      'Reading the diagram: three workloads drawn (interactive, batch, realtime audio), and the node state chain: HA Wake, POWER ON, 50 s boot, READY · STREAM, then 0 W STANDBY after 90 s idle.'
     ],
     'memedl': [
-      'Un lien partagé annonce un topic ntfy ; memedl-ntfy poste l\'URL et une file sérielle télécharge photo (gallery-dl) ou vidéo (yt-dlp) vers le NAS.',
-      'A shared link announces an ntfy topic; memedl-ntfy posts the URL and a serial queue downloads photo (gallery-dl) or video (yt-dlp) to the NAS.'
+      'Lecture du schéma : cinq étages. L\'étage 4 est l\'embranchement à trois formats (photo gallery-dl, vidéo yt-dlp bv*+ba, GIF ffprobe sans audio puis ffmpeg) ; les trois branches se rejoignent à l\'étage 5, le dossier Memes du NAS, avec renommage atomique.',
+      'Reading the diagram: five stages. Stage 4 is the three-format branch (photo via gallery-dl, video via yt-dlp bv*+ba, GIF via ffprobe with no audio then ffmpeg); the three branches meet again at stage 5, the Memes folder on the NAS, with an atomic rename.'
     ],
     'tronic-printer-app': [
-      'Capture réelle : texte, images et QR codes partent en Bluetooth LE vers l\'imprimante de poche Lidl Tronic.',
-      'Real capture: text, images and QR codes go over Bluetooth LE to the Lidl Tronic pocket printer.'
+      'L\'image montre l\'atelier de ticket : le formulaire à gauche, l\'aperçu du papier dans l\'imprimante à droite, et la rangée de thèmes en bas.',
+      'The image shows the receipt studio: the form on the left, the paper preview in the printer on the right, and the theme row at the bottom.'
     ],
     'bc250-ansible': [
-      'Le rôle Ansible règle le BC-250 (CPU, mémoire UMA, courbe thermique) et déploie un nœud d\'inférence reproductible et portable.',
-      'The Ansible role tunes the BC-250 (CPU, UMA memory, thermal curve) and deploys a reproducible, portable inference node.'
+      'Lecture du schéma : tuning (CPU, mémoire UMA, courbe thermique, ventilateur) et playbook Ansible convergent vers le BC-250, avec llama-swap, Vulkan, /health et /v1/models.',
+      'Reading the diagram: tuning (CPU, UMA memory, thermal curve, fan) and the Ansible playbook converge on the BC-250, with llama-swap, Vulkan, /health and /v1/models.'
     ],
     'opencode-new-session': [
-      'L\'outil session.new crée une session avec le titre, le répertoire, l\'agent et le modèle choisis par l\'appelant.',
-      'The session.new tool creates a session with the title, directory, agent and model chosen by the caller.'
+      'L\'icône du dépôt, agrandie : une fenêtre de terminal et un bouton plus vert.',
+      'The repository icon, enlarged: a terminal window and a green plus button.'
     ],
     'opencode-model-presets': [
-      'Un hook pré-exécution vérifie chaque requête contre l\'allowlist du preset (session, projet ou défaut) et autorise ou refuse l\'appel.',
-      'A pre-exec hook checks each request against the preset allowlist (session, project or default) and allows or denies the call.'
+      'Lecture du schéma : un hook pré-exécution passe chaque requête par la porte du preset (session, projet ou défaut), qui autorise ou refuse, avec retour automatique au défaut.',
+      'Reading the diagram: a pre-exec hook passes each request through the preset gate (session, project or default), which allows or denies, with automatic return to the default.'
     ],
     'opencode-a2a': [
-      'Le plugin lit l\'agent card (.well-known/agent-card.json), retient l\'entrée JSONRPC et dialogue en JSON-RPC 2.0 avec un jeton Bearer.',
-      'The plugin reads the agent card (.well-known/agent-card.json), keeps the JSONRPC entry and talks JSON-RPC 2.0 with a Bearer token.'
+      'Lecture du schéma : a2a_send lit la carte de l\'agent (.well-known/agent-card.json), retient l\'entrée JSONRPC et s\'authentifie en Bearer ; une tâche longue passe par a2a_task.',
+      'Reading the diagram: a2a_send reads the agent card (.well-known/agent-card.json), keeps the JSONRPC entry and authenticates with Bearer; a long task goes through a2a_task.'
     ],
     'busybar-apps-dev': [
-      'L\'écran 72 x 16 de la barre affiche une application lancée via busybar-manager (appsDirs) ou en autonome.',
-      'The 72 x 16 bar screen shows an app launched through busybar-manager (appsDirs) or standalone.'
+      'L\'écran 72 x 16 du boîtier officiel, ici une app qui affiche SCAN, T-00 et LOCK.',
+      'The 72 x 16 screen of the official enclosure, here an app showing SCAN, T-00 and LOCK.'
     ],
     'busybar-halloween-clock': [
-      'L\'horloge d\'Halloween anime un cimetière nocturne, la météo, des chauves-souris et des éclairs sur l\'écran de la barre.',
-      'The Halloween clock animates a night graveyard, weather, bats and lightning on the bar screen.'
+      'L\'écran 72 x 16 du boîtier officiel : arbre nu, citrouille à son pied, lune pâle et bande d\'herbe en pixel art.',
+      'The 72 x 16 screen of the official enclosure: bare tree, pumpkin at its foot, pale moon and a strip of grass in pixel art.'
     ]
   };
 
@@ -496,9 +501,9 @@
     }
 
     /* La legende vient toujours apres le visuel, dans les deux langues : la
-       phrase du projet quand la table la porte, le repli de la famille
-       sinon. C'est elle qui dit comment le projet fonctionne, meme quand le
-       visuel manque. */
+       note de lecture quand la table la porte, le repli de la famille
+       sinon. C'est elle qui dit ce qu'on regarde, meme quand le visuel
+       manque, sans redire l'accroche du projet. */
     var texte = LEGENDES[slug] || LEGENDES_DEFAUT[famille];
     figure.appendChild(legende(texte[0], texte[1]));
 

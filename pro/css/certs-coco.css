@@ -167,18 +167,30 @@
   background-color: var(--bg);
 }
 
-/* Le dessin se cale au coin haut-droit de sa colonne, face au chiffre pose en
-   bas a gauche : les quatre micro-SVG partagent le meme retrait droit (1,1 rem)
-   que le chiffre et le libelle ont a gauche, et le rail garde une arete nette
-   des deux cotes au lieu de quatre dessins flottant au hazard. Sous 900 px la
-   regle du panneau mobile repasse le dessin en display: block, ce flex ne
-   s'y applique donc pas. */
+/* Suite du correctif 01 (retour Alexandre) : le dessin et le chiffre
+   partagent la meme rangee, fini l'escalier diagonal. Le chiffre reste a
+   gauche, le micro-SVG se cale a droite (justify-self: end), et les deux
+   boites sont centrees verticalement dans la rangee (align-self: center).
+   Les deux portent le meme retrait haut (1,15 rem) et aucun retrait bas,
+   donc centrer les boites centre les contenus, quelle que soit la hauteur
+   de chacun : zero decalage vertical entre le chiffre et son icone.
+
+   Le dessin chevauche desormais la cellule du bouton, qui vient apres lui
+   dans le DOM : position: relative le peint au-dessus du fond du bouton,
+   sans z-index (auto, hors de l'echelle d'empilement du contrat), le fond
+   transparent laisse voir le fond de selection du focus clavier dessous,
+   et pointer-events: none laisse le clic et le survol atteindre le bouton.
+   Sous 900 px la regle du panneau mobile repasse le dessin dans sa propre
+   rangee, ou il recupere son fond et toute la largeur. */
 #slot-reperes .cc-rep-viz {
-  display: flex;
-  justify-content: flex-end;
+  position: relative;
   grid-row: 1;
   grid-column: var(--cc-i);
-  padding: 1.15rem 1.1rem 0;
+  justify-self: end;
+  align-self: center;
+  padding: 1.15rem 1.1rem 0 0;
+  background-color: transparent;
+  pointer-events: none;
 }
 
 #slot-reperes .cc-rep-svg {
@@ -188,11 +200,18 @@
   color: var(--accent);
 }
 
+/* Le bouton porte le chiffre dans la meme rangee que le dessin : meme retrait
+   haut que lui (1,15 rem) pour que les centres tombent ensemble. Le retrait
+   droit de 4,5 rem garde une boite de contenu plus large que le nombre des
+   900 px (mesure : 118 px contre 112 px) : avec white-space: nowrap sur
+   .cc-rep-num, le chiffre ne deborde nulle part et ne passe jamais sous le
+   micro-SVG, qui occupe les 75,6 px du bord droit de la cellule. */
 #slot-reperes .cc-rep-hit {
-  grid-row: 2;
+  grid-row: 1;
   grid-column: var(--cc-i);
+  align-self: center;
   margin: 0;
-  padding: 0 .55rem 0 1.1rem;
+  padding: 1.15rem 4.5rem 0 1.1rem;
   appearance: none;
   -webkit-appearance: none;
   border: 0;
@@ -215,6 +234,13 @@
   outline-offset: -2px;
 }
 
+/* white-space: nowrap : le span .cc-rep-sp est une boite atomique, qui ouvre
+   une cesure de part et d'autre du separateur. Sans nowrap le 2 000+ se
+   coupait en deux lignes (le 2 puis le 000+) entre 900 et 918 px de
+   viewport, la boite de contenu du bouton y etant plus etroite que le
+   nombre (mesure : 110 a 114 px contre 114,77 px, hauteur du bloc 76 px au
+   lieu de 38 px). Avec nowrap le nombre tient sur une ligne a toute
+   largeur. */
 #slot-reperes .cc-rep-num {
   display: block;
   font-family: var(--mono);
@@ -222,8 +248,24 @@
   font-weight: 600;
   letter-spacing: -.04em;
   line-height: 1;
+  white-space: nowrap;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+}
+
+/* Suite du correctif 01 (retour Alexandre) : dans OpenMono l'espace fine
+   insecable avance de 0,3 em, la moitie de la chasse d'un chiffre (mesure :
+   13,2 px contre 26,4 px a 44 px), encore large pour un separateur de
+   milliers, et le 2 000+ s'ouvrait. Le script enferme le separateur dans
+   .cc-rep-sp, qui lui donne une chasse fixe de 0,16 em (7 px a 44 px, 6 px
+   a 38 px) : une vraie espace fine, et assez de place pour que le nombre
+   tienne sur une ligne des 900 px sans toucher le micro-SVG. Le caractere
+   reste dans le DOM, a l'octet pres : le texte copie et lu ne change pas,
+   seule la chasse change. word-spacing n'y suffit pas : mesure a l'appui,
+   il ne s'applique pas a U+202F. */
+#slot-reperes .cc-rep-sp {
+  display: inline-block;
+  width: .16em;
 }
 
 /* Les quatre chiffres portent la meme encre au repos comme au survol, y
@@ -236,7 +278,7 @@
 }
 
 #slot-reperes .cc-rep-lbl {
-  grid-row: 3;
+  grid-row: 2;
   grid-column: var(--cc-i);
   margin: 0;
   padding: .4rem 1.1rem 1.3rem;
@@ -336,11 +378,17 @@
     display: none;
   }
 
+  /* Le dessin du chiffre choisi reprend sa rangee entiere sous la bande :
+     la regle large l'a mis en justify-self: end et sans fond pour chevaucher
+     le bouton, ici il recupere toute la largeur et peint le fond de sa
+     rangee, seul occupant de la rangee 2. */
   #slot-reperes .cc-rep-viz.is-selection {
     display: block;
     grid-row: 2;
     grid-column: 1 / -1;
+    justify-self: stretch;
     padding: 1rem 1rem .15rem;
+    background-color: var(--bg);
   }
 
   #slot-reperes .cc-rep-lbl.is-selection {

@@ -75,15 +75,21 @@ Le boitier de la fausse BUSY Bar est le SVG officiel `busybar-device.svg` (viewB
 
 ## Page hors modules
 
-`pro/ia.html` est une page, pas un module, et elle n'a donc pas de ligne dans la table ci-dessus. Ce
-n'est pas un oubli de classement : la porte lit cette table comme la liste des modules, exige de chaque
-ligne une paire `css/<nom>.css` puis `js/<nom>.js` et au moins un slot, et une ligne qui ne les porte pas
-sort en constat "ligne de table illisible", donc en porte rouge. La page n'a ni JS propre, ni slot : sa
-ligne est ici, à part, et elle porte la même information.
+La table ci-dessus ne retient que les modules à slot : la porte la lit comme la liste des modules,
+exige de chaque ligne une paire `css/<nom>.css` puis `js/<nom>.js` et au moins un slot, et une ligne qui
+ne les porte pas sort en constat "ligne de table illisible", donc en porte rouge. Tout ce qu'une page
+charge sans être un module de cette table est tracé ici, à part, et n'ouvre ni slot ni
+`pro:module-ready` : `pro/ia.html` est une page, et #87, #95, #96, #97 et #88 sont des paires css/js
+hors slots, dans le flux de leur section ou de leur page.
 
 | Carte | Page | CSS | JS | Slots | Emplacement |
 | ----- | ---- | --- | -- | ----- | ----------- |
 | #60, branchée par #75 | `ia.html`, le bloc "Comment je travaille avec l'IA" sorti de Missions | `css/ia.css`, la coquille de la page seulement | aucun, `pro.js` pour la langue et le thème | aucun | page autonome sous `pro/`, ouverte par la pastille du hero de `pro/index.html`, qui ne lie pas `css/ia.css` |
+| #87 | `pro/ia.html`, les quatre boutons de la sandbox WebMCP | `css/ia-sandbox.css` | `js/ia-sandbox.js` | aucun | page autonome sous `pro/`, chargée par `ia.html` seulement : `pro/index.html` ne lie ni l'un ni l'autre |
+| #95 | `pro/index.html`, section `#competences`, l'inventaire filtrable | `css/competences.css` | `js/competences.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
+| #96 | `pro/index.html`, section `#realisations`, les cartes data-driven | `css/realisations.css` | `js/realisations.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
+| #97 | `pro/index.html`, section `#fit`, le bloc `#fit-matrix` | `css/fit-matrix.css` | `js/fit-matrix.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
+| #88 | `pro/index.html`, section `#contact`, la carte `#contact-card` et la vCard | `css/contact-card.css` | `js/contact-card.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le HTML statique de sa section |
 
 Ce que la page emprunte à la page Pro, et ce qu'elle ne partage pas. Le bloc garde les classes de
 `pro/pro.css` (`.facts`, `.fact-num`, `.fact-label`, `.fact-meta`, `.fact-note`, `.sub-title`, `.tags`,
@@ -96,11 +102,15 @@ pour toute page qui n'a pas de porte.
 
 ## Chargement, événements, empilement
 
-Les sept CSS sont liés dans le `<head>` après `pro.css` et avant le garde-fou inline, dernière feuille
-lue ; les sept JS en `defer`, après `pro.js`, dans l'ordre de la table. Un slot absent ne casse rien :
-chaque fichier sort sans bruit si l'un de ses slots manque. Entre modules, un seul événement,
+Les onze CSS sont liés dans le `<head>` après `pro.css` et avant le garde-fou inline, dernière feuille
+lue ; les onze JS en `defer`, après `pro.js`. Les sept paires de la table y sont, ainsi que les quatre
+paires hors slots tracées plus haut (#95, #96, #97, #88) : celles-ci vivent dans le flux de leur
+section, n'ouvrent aucun slot et ne dispatchent aucun événement. La page `pro/ia.html` charge sa propre
+paire #87, et `pro/index.html` ne la lit pas. Un slot absent ne casse rien : chaque fichier de table
+sort sans bruit si l'un de ses slots manque. Entre modules de table, un seul événement,
 `pro:module-ready`, dispatché sur `document` à la fin d'une init, avec `detail = { module: 'nav', slot:
-'#slot-nav' }`. Personne ne l'annule, et aucun module ne dépend de l'ordre de chargement des fichiers.
+'#slot-nav' }` : sept annonces pour sept modules, aucune des quatre paires hors slots, aucune de la page
+IA. Personne ne l'annule, et aucun module ne dépend de l'ordre de chargement des fichiers.
 Une seule lecture croisée est écrite au contrat, celle du vivier de compétences dans les étapes de la
 frise (#65), et elle ne passe que par ce que la frise publie pour lui : l'accroche `div.fr-puces` et
 l'identité `data-etape`, décrites dans la section du registre plus bas. Hors de cette exception écrite,

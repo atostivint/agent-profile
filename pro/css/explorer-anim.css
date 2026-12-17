@@ -23,6 +23,12 @@
    selecteur nu : cette feuille ne peut pas atteindre l'arbre .tree, ni
    .projet, ni le slot d'un autre module.
 
+   Centrage (carte #117) : chaque visuel se pose au centre de la colonne par
+   margin-inline: auto, la legende gardant toute la largeur de lecture. Petit
+   ecran : le schema garde une largeur minimale et sa boite defile
+   horizontalement, plutot que de reduire ses libelles a une taille
+   illisible.
+
    Le slot lui-meme. Vide, il vaut display: contents par .pro-slot de pro.css :
    aucune boite, aucun pixel. Rempli, le module lui donne une boite dans sa
    propre feuille, ce que le contrat autorise (pro/MODULES.md). Il est pose dans
@@ -71,12 +77,14 @@
 }
 
 /* Les trois visuels qui sont une image : capture, icone, et l'ecran de la
-   boitier vectoriel. Chacun garde son ratio, ne depasse jamais sa colonne, et se
-   pose sur le fond du panneau, cadre d'un trait fin. */
+   boitier vectoriel. Chacun garde son ratio, ne depasse jamais sa colonne, se
+   centre dans celle-ci et se pose sur le fond du panneau, cadre d'un trait
+   fin. */
 #slot-explorer-anim .ea-capture {
   display: block;
   width: 100%;
   max-width: 42rem;
+  margin-inline: auto;
   height: auto;
   border: 1px solid var(--rule);
   border-radius: 6px;
@@ -93,6 +101,7 @@
   display: block;
   width: 96px;
   height: 96px;
+  margin-inline: auto;
   border: 1px solid var(--rule);
   border-radius: 6px;
   background: var(--bg);
@@ -110,6 +119,7 @@
    dans tous ses etats. */
 #slot-explorer-anim .ea-schema {
   max-width: 42rem;
+  margin-inline: auto;
   padding: .6rem;
   border: 1px solid var(--rule);
   border-radius: 6px;
@@ -204,6 +214,23 @@
   }
 }
 
+/* ------------------------------------------------- petit ecran (F16, #117) */
+
+/* Sous 560 px, reduire le schema a la largeur de la colonne rendrait ses
+   libelles illisibles. Le dessin garde donc une largeur minimale et c'est la
+   boite qui defile horizontalement : le schema reste lisible et se parcourt
+   du doigt, sans zoom ni JavaScript. La regle ne touche que le schema, les
+   autres visuels (capture, icone, boitier) gardent leur ratio a 100 %. */
+@media (max-width: 560px) {
+  #slot-explorer-anim .ea-schema {
+    overflow-x: auto;
+  }
+
+  #slot-explorer-anim .ea-schema .ea-svg {
+    min-width: 32rem;
+  }
+}
+
 /* --------------------------------------------------------- fausse BUSY Bar */
 
 /* Le boitier n'est plus un cadre CSS : c'est le SVG officiel de busy.app,
@@ -218,6 +245,7 @@
   position: relative;
   width: 100%;
   max-width: 42rem;
+  margin-inline: auto;
   aspect-ratio: 1208 / 392;
 }
 

@@ -101,7 +101,11 @@
 #competences .cp-table {
   min-width: 0;
   border-bottom: 1px solid var(--rule);
-  animation: cp-fade .24s ease both;
+  /* Suite #106 : pas de fondu au chargement. Le controle 9 compare la page
+     modules actifs a la page modules bloques ; competences.css n etant pas une
+     feuille de module de la table, l animation jouait dans les deux etats a des
+     phases differentes et rendait section#competences rouge de facon stable.
+     La table est visible immediatement, comme dans la page sans JavaScript. */
 }
 
 #competences .cp-row {
@@ -209,7 +213,6 @@
   line-height: 1.48;
   overflow-wrap: anywhere;
   pointer-events: none;
-  animation: cp-fade .16s ease both;
 }
 
 #competences .cp-tipcard[hidden] { display: none; }
@@ -248,11 +251,6 @@
   border: 0;
 }
 
-@keyframes cp-fade {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
-}
-
 /* Les cibles tactiles montent a 44 px sur un pointeur grossier. */
 @media (pointer: coarse) {
   #competences .cp-chip-doc,
@@ -272,10 +270,9 @@
   #competences .cp-cat { font-size: 10.5px; }
 }
 
-/* Reduced motion strict : aucune transition, aucune animation. */
+/* Reduced motion strict : aucune transition. Cette feuille ne porte plus
+   aucune animation depuis le correctif du controle 9. */
 @media (prefers-reduced-motion: reduce) {
-  #competences .cp-table,
-  #competences .cp-tipcard { animation: none; }
   #competences .cp-toggle,
   #competences .cp-chip-doc { transition: none; }
 }

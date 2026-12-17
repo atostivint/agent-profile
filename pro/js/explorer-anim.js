@@ -91,8 +91,8 @@
       'Reading the diagram: a decision in under 2 s towards low, medium or high, a direct fallback and a budget for the LLM.'
     ],
     'hermes-vitals-light': [
-      'L\'image montre la barre d\'état de Hermes Desktop : CPU, charge, mémoire, disque, réseau et passerelle.',
-      'The image shows the Hermes Desktop status bar: CPU, load, memory, disk, network and gateway.'
+      'À lire dans la capture : la pastille affiche CPU 75 %, Load 1.27, 2.8G free et waited 19s/60, et le panneau latéral détaille mode, charge sur 1, 5 et 15 min, RAM, disque, réseau et passerelle.',
+      'To read in the capture: the pill shows CPU 75%, Load 1.27, 2.8G free and waited 19s/60, and the side panel details mode, load over 1, 5 and 15 min, RAM, disk, network and gateway.'
     ],
     'hermes-whoami': [
       'L\'image montre le composeur de Hermes Desktop : pastille sandbox, modèle et point de couleur du profil, repris dans le rail latéral.',
@@ -123,12 +123,12 @@
       'The repository icon, enlarged: a control dial with blue and amber arcs.'
     ],
     'bc250-gateway': [
-      'Lecture du schéma : les requêtes (interactif, batch, audio temps réel) réveillent le BC-250 par Home Assistant, boot de 50 s, puis extinction après 90 s d\'inactivité, 0 W en veille.',
-      'Reading the diagram: requests (interactive, batch, realtime audio) wake the BC-250 through Home Assistant, 50 s boot, then power off after 90 s idle, 0 W on standby.'
+      'Lecture du schéma : trois charges dessinées (interactif, batch, audio temps réel), et la chaîne d\'états du nœud : HA Wake, POWER ON, boot de 50 s, READY · STREAM, puis 0 W STANDBY après 90 s idle.',
+      'Reading the diagram: three workloads drawn (interactive, batch, realtime audio), and the node state chain: HA Wake, POWER ON, 50 s boot, READY · STREAM, then 0 W STANDBY after 90 s idle.'
     ],
     'memedl': [
-      'Lecture du schéma : cinq étages du topic ntfy à la file sérielle, puis trois branches (photo gallery-dl, vidéo yt-dlp, GIF ffprobe puis ffmpeg) vers le dossier Memes du NAS.',
-      'Reading the diagram: five stages from the ntfy topic to the serial queue, then three branches (photo via gallery-dl, video via yt-dlp, GIF via ffprobe then ffmpeg) towards the Memes folder of the NAS.'
+      'Lecture du schéma : cinq étages. L\'étage 4 est l\'embranchement à trois formats (photo gallery-dl, vidéo yt-dlp bv*+ba, GIF ffprobe sans audio puis ffmpeg) ; les trois branches se rejoignent à l\'étage 5, le dossier Memes du NAS, avec renommage atomique.',
+      'Reading the diagram: five stages. Stage 4 is the three-format branch (photo via gallery-dl, video via yt-dlp bv*+ba, GIF via ffprobe with no audio then ffmpeg); the three branches meet again at stage 5, the Memes folder on the NAS, with an atomic rename.'
     ],
     'tronic-printer-app': [
       'L\'image montre l\'atelier de ticket : le formulaire à gauche, l\'aperçu du papier dans l\'imprimante à droite, et la rangée de thèmes en bas.',
@@ -155,8 +155,8 @@
       'The 72 x 16 screen of the official enclosure, here an app showing SCAN, T-00 and LOCK.'
     ],
     'busybar-halloween-clock': [
-      'L\'écran 72 x 16 du boîtier officiel : arbre nu, citrouille, lune, nuages et tombes en pixel art.',
-      'The 72 x 16 screen of the official enclosure: bare tree, pumpkin, moon, clouds and tombstones in pixel art.'
+      'L\'écran 72 x 16 du boîtier officiel : arbre nu, citrouille à son pied, lune pâle et bande d\'herbe en pixel art.',
+      'The 72 x 16 screen of the official enclosure: bare tree, pumpkin at its foot, pale moon and a strip of grass in pixel art.'
     ]
   };
 

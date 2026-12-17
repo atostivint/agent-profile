@@ -80,7 +80,6 @@
      grille et deux halos. */
   --depth-1: rgba(10, 91, 120, .06);
   --depth-2: rgba(10, 91, 120, .04);
-  --winbar: rgba(10, 91, 120, .05);
   --icon-veil: .2;
   --boot-sweep: rgba(10, 91, 120, .22);
   --veil-1: rgba(10, 91, 120, .05);
@@ -130,7 +129,6 @@
   --s-focus: #7dd6f2;
   --s-depth-1: rgba(94, 200, 232, .09);
   --s-depth-2: rgba(94, 200, 232, .05);
-  --s-winbar: rgba(94, 200, 232, .07);
   --s-icon-veil: .26;
   --s-boot-sweep: rgba(94, 200, 232, .3);
   --s-veil-1: rgba(94, 200, 232, .06);
@@ -163,7 +161,6 @@ html.js:not([data-theme="light"]) {
   --shadow: none;
   --depth-1: var(--s-depth-1);
   --depth-2: var(--s-depth-2);
-  --winbar: var(--s-winbar);
   --icon-veil: var(--s-icon-veil);
   --boot-sweep: var(--s-boot-sweep);
   --veil-1: var(--s-veil-1);
@@ -198,7 +195,6 @@ html.js:not([data-theme="light"]) {
     --shadow: none;
     --depth-1: var(--s-depth-1);
     --depth-2: var(--s-depth-2);
-    --winbar: var(--s-winbar);
     --icon-veil: var(--s-icon-veil);
     --boot-sweep: var(--s-boot-sweep);
     --veil-1: var(--s-veil-1);
@@ -237,7 +233,6 @@ html[data-ray="xray"]:not([data-theme="light"]) {
 
   --depth-1: rgba(111, 205, 247, .14);
   --depth-2: rgba(111, 205, 247, .08);
-  --winbar: rgba(111, 205, 247, .1);
   --icon-veil: .3;
   --boot-sweep: rgba(111, 205, 247, .34);
 
@@ -279,7 +274,6 @@ html[data-ray="xray"][data-theme="light"] {
 
   --depth-1: rgba(10, 83, 117, .1);
   --depth-2: rgba(10, 83, 117, .06);
-  --winbar: rgba(10, 83, 117, .08);
   --icon-veil: .22;
   --boot-sweep: rgba(10, 83, 117, .26);
   --veil-1: rgba(10, 83, 117, .05);

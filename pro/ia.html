@@ -161,17 +161,17 @@ html[lang="en"] .fr-only { display: none; }
 <section id="sandbox-webmcp" class="ia-sandbox" aria-labelledby="t-sandbox">
   <h2 class="sub-title" id="t-sandbox"><span class="l-fr" lang="fr">Sandbox WebMCP : exemples de réponses</span><span class="l-en" lang="en">WebMCP sandbox: example responses</span></h2>
   <p class="ia-sandbox-intro">
-    <span class="l-fr" lang="fr">Un agent ne scrape pas cette page : il part de <a href="../llms.txt">llms.txt</a>, qui le mène à <a href="../index.md">index.md</a>, la source de vérité. Quand le navigateur les expose, il appelle les outils WebMCP réellement servis par <code>js/webmcp.js</code> : <code>getProfile</code>, <code>listProjects</code> et <code>getContact</code>. La sandbox ci-dessous est une démonstration pédagogique : elle n'appelle aucun outil ici, elle reconstruit des exemples de réponses depuis <code>data/content-model.json</code> ; les quatre noms de boutons décrivent la forme d'une réponse, pas des outils appelables sur cette page.</span>
-    <span class="l-en" lang="en">An agent does not scrape this page: it starts at <a href="../llms.txt">llms.txt</a>, which points to <a href="../index.md">index.md</a>, the source of truth. When the browser exposes them, it calls the WebMCP tools actually served by <code>js/webmcp.js</code>: <code>getProfile</code>, <code>listProjects</code> and <code>getContact</code>. The sandbox below is a teaching demo: it calls no tool here and rebuilds example responses from <code>data/content-model.json</code>; the four button names describe a response shape, not tools callable on this page.</span>
+    <span class="l-fr" lang="fr">Un agent ne scrape pas cette page : <a href="../llms.txt">llms.txt</a> le mène à <a href="../index.md">index.md</a>, la source de vérité. Quand le navigateur les expose, il appelle les outils servis par <code>js/webmcp.js</code> : <code>getProfile</code>, <code>listProjects</code>, <code>getContact</code>. La sandbox simule ces réponses depuis <code>data/content-model.json</code>, sans outil appelé ici.</span>
+    <span class="l-en" lang="en">An agent does not scrape this page: <a href="../llms.txt">llms.txt</a> points to <a href="../index.md">index.md</a>, the source of truth. When the browser exposes them, it calls the tools served by <code>js/webmcp.js</code>: <code>getProfile</code>, <code>listProjects</code>, <code>getContact</code>. This sandbox simulates those responses from <code>data/content-model.json</code>, without calling any tool here.</span>
   </p>
   <span class="sr-only" id="sandbox-tools-label"><span class="l-fr" lang="fr">Exemples de réponses, aucun outil appelé ici</span><span class="l-en" lang="en">Example responses, no tool called here</span></span>
   <span class="sr-only" id="sandbox-out-label"><span class="l-fr" lang="fr">Exemple de réponse JSON reconstruite</span><span class="l-en" lang="en">Rebuilt example JSON response</span></span>
   <div class="mcp-box">
     <div class="mcp-tools" role="group" aria-labelledby="sandbox-tools-label">
-      <button type="button" class="mcp-tool-btn" data-tool="get_profile" aria-pressed="false"><code>get_profile()</code></button>
-      <button type="button" class="mcp-tool-btn" data-tool="list_certifications" aria-pressed="false"><code>list_certifications()</code></button>
-      <button type="button" class="mcp-tool-btn" data-tool="check_fit" aria-pressed="false"><code>check_fit()</code></button>
-      <button type="button" class="mcp-tool-btn" data-tool="get_agent_rules" aria-pressed="false"><code>get_agent_rules()</code></button>
+      <button type="button" class="mcp-tool-btn" data-tool="get_profile" aria-pressed="false"><span aria-hidden="true">▸ </span><code>get_profile()</code></button>
+      <button type="button" class="mcp-tool-btn" data-tool="list_certifications" aria-pressed="false"><span aria-hidden="true">▸ </span><code>list_certifications()</code></button>
+      <button type="button" class="mcp-tool-btn" data-tool="check_fit" aria-pressed="false"><span aria-hidden="true">▸ </span><code>check_fit()</code></button>
+      <button type="button" class="mcp-tool-btn" data-tool="get_agent_rules" aria-pressed="false"><span aria-hidden="true">▸ </span><code>get_agent_rules()</code></button>
     </div>
     <pre class="mcp-out" id="sandbox-out" aria-labelledby="sandbox-out-label"><span class="l-fr" lang="fr">// Démonstration pédagogique : les réponses sont reconstruites depuis data/content-model.json.</span><span class="l-en" lang="en">// Teaching demo: responses are rebuilt from data/content-model.json.</span></pre>
   </div>

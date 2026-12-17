@@ -48,10 +48,11 @@
 
 /* ------------------------------------------------------ reperes (carte #73) */
 
-/* La vue des quatre chiffres. Ouverte, comme la section : aucun cadre autour
-   d'un chiffre, aucune boite carree, aucun pied de carte. La seule separation
-   est le filet d'un pixel que la gouttiere de la grille laisse voir, exactement
-   comme ul.facts le faisait avec le fond du conteneur. Les quatre colonnes
+/* La vue des quatre chiffres. Ouverte, comme la section : aucun cadre par
+   chiffre, aucun pied de carte. La separation interieure est le filet d'un
+   pixel que la gouttiere de la grille laisse voir, exactement comme ul.facts
+   le faisait avec le fond du conteneur ; le seul contour est celui du rail,
+   pose plus bas. Les quatre colonnes
    portent, de haut en bas : le dessin, le chiffre, le libelle.
 
    La periode et la note de contexte ne sont plus sous le chiffre : elles
@@ -81,11 +82,67 @@
   display: none;
 }
 
+/* Le cadre du rail : un filet d'un pixel, le fond du panneau, et quatre equerres
+   de neuf pixels aux coins. C'est la meme grammaire que le cadre du domaine,
+   #slot-domains .dm-frame : le contour vaut --rule, les equerres --accent, rien
+   au milieu des cotes et aucun texte dans l'ornement. La marge exterieure
+   migre ici : avec elle sur la grille, le bord du cadre laissait une chemise
+   vide de 1,4 rem sous le titre. Le rail garde sa largeur, la boite etant en
+   border-box comme le reste de la page, et la gouttiere d'un pixel continue de
+   montrer le filet de la grille entre les quatre colonnes. */
+#slot-reperes .fui-frame {
+  position: relative;
+  min-width: 0;
+  margin-block: 1.4rem 0;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+/* Les deux pseudo-elements du cadre portent les equerres hautes, les deux de
+   .fui-corners portent les basses : .fui-corners n'est pas positionne, donc ses
+   deux coins se calent sur le meme cadre. Le decalage d'un pixel recouvre le
+   filet au lieu de le doubler, exactement comme dans la maquette. */
+#slot-reperes .fui-frame::before,
+#slot-reperes .fui-frame::after,
+#slot-reperes .fui-corners::before,
+#slot-reperes .fui-corners::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: var(--accent);
+  border-style: solid;
+  pointer-events: none;
+}
+
+#slot-reperes .fui-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+#slot-reperes .fui-frame::after {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+}
+
+#slot-reperes .fui-corners::before {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 2px 2px;
+}
+
+#slot-reperes .fui-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
 #slot-reperes .cc-rep {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0 1px;
-  margin-block: 1.4rem 0;
   background: var(--rule-soft);
 }
 
@@ -147,7 +204,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-#slot-reperes .cc-rep-hit.is-selection .cc-rep-num {
+/* Les quatre chiffres portent la meme encre au repos, y compris celui que la
+   vue choisit a l'ouverture : le choix designe la colonne dont parle la boite,
+   il ne met pas un chiffre en avant par defaut. Seuls deux gestes, le survol et
+   le focus de la cellule, passent le chiffre en accent. */
+#slot-reperes .cc-rep-hit:hover .cc-rep-num,
+#slot-reperes .cc-rep-hit:focus-visible .cc-rep-num {
   color: var(--accent);
 }
 
@@ -337,7 +399,9 @@
      douze noeuds ne font pas trois cents environnements et aucun texte ne le
      suggere ;
    - le radar de 10+ tourne : les trois cercles sont des cercles de portee d'un
-     instrument, pas une echelle, et il n'y a ni axe ni graduation ;
+     instrument, pas une echelle, et il n'y a ni axe ni graduation ; les trois
+     traits a droite sont des barres, sans graduation non plus, donc aucune
+     mesure ne s'y lit ;
    - le nid de 6 s'illumine hexagone par hexagone : six hexagones pour six
      certifications, geometrie du badge AWS, la meme que le nid de #72 ;
    - la courbe de 2 000+ se trace : un cumul monotone, dont l'ordonnee descend
@@ -346,8 +410,9 @@
 
    Sous mouvement reduit, aucune de ces boucles ne tourne, et chaque dessin
    garde son etat lisible : les noeuds sont visibles, les trois cercles sont
-   peints, les six hexagones sont lisibles, et le trace est entier. Les
-   @keyframes ne portent donc jamais seuls l'etat par defaut. */
+   peints, les trois barres sont entieres, les six hexagones sont lisibles, et
+   le trace est entier. Les @keyframes ne portent donc jamais seuls l'etat par
+   defaut. */
 
 @keyframes ccRepVague {
   0%, 100% { opacity: .24; }
@@ -362,6 +427,13 @@
 @keyframes ccRepPortee {
   0%, 100% { opacity: .3; }
   50% { opacity: .95; }
+}
+
+/* Les trois barres du radar de 10+ pulsent en decalage, comme la vague de la
+   matrice : la boucle ne dit pas un rythme, elle garde le dessin vivant. */
+@keyframes ccRepBarre {
+  0%, 100% { opacity: .35; }
+  50% { opacity: 1; }
 }
 
 @keyframes ccRepNid {
@@ -398,8 +470,14 @@
 }
 
 #slot-reperes .cc-rep-balayage {
-  transform-origin: 29px 14px;
+  transform-origin: 14px 14px;
   animation: ccRepBalayage 3.6s linear infinite;
+}
+
+/* Le radar est passe a gauche pour laisser la place aux barres : le balayage
+   tourne donc autour du centre du cercle de gauche, pas du milieu du cartouche. */
+#slot-reperes .anim-bar {
+  animation: ccRepBarre 2.4s ease-in-out infinite;
 }
 
 #slot-reperes .cc-rep-hex {
@@ -425,6 +503,7 @@
   #slot-reperes .cc-rep-dot,
   #slot-reperes .cc-rep-rang,
   #slot-reperes .cc-rep-balayage,
+  #slot-reperes .anim-bar,
   #slot-reperes .cc-rep-hex,
   #slot-reperes .cc-rep-trace,
   #slot-reperes .cc-rep-noeud {

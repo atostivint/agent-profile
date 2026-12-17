@@ -153,7 +153,8 @@
      - la matrice de 300+ est une population, pas un compte : douze noeuds ne
        font pas trois cents environnements, et aucun texte ne le suggere ;
      - le radar de 10+ est un instrument : ses trois cercles sont des cercles
-       de portee, pas une echelle, et il n'y a ni axe ni graduation ;
+       de portee, pas une echelle, et il n'y a ni axe ni graduation ; ses trois
+       barres a droite n'en ont pas davantage ;
      - le nid de 6 compte, lui, pour de vrai : six hexagones pour six
        certifications, et c'est la geometrie exacte du nid de #72 ;
      - la courbe de 2 000+ est un cumul trace, sans axe, sans graduation et
@@ -185,20 +186,27 @@
     return sortie.join('');
   }
 
-  /* Le radar : trois cercles de portee qui pulsent en decalage, et le balayage
-     qui tourne autour du centre. Les rayons sont ceux du trace, pas une
-     mesure : 12, 7,6 et 3,2 dans une boite de 58 sur 28. */
+  /* Le radar de la maquette, passe a gauche : trois cercles de portee qui
+     pulsent en decalage, le balayage autour du cercle de gauche, et trois
+     barres a droite. Les rayons sont ceux du trace, pas une mesure : 12, 7,6
+     et 3,2 dans une boite de 58 sur 28. Les barres vont de 54 a 42 en
+     ordonnee 9, 15 et 21 : trois traits sans axe ni graduation, donc aucune
+     valeur ne peut s'y lire. Le balayage tourne autour du cercle de gauche,
+     d'ou le changement d'origine dans la feuille. */
   function svgRadar() {
     return [
       SVG_OUVRANT,
-      '<circle class="cc-rep-rang" cx="29" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="1.2"/>',
-      '<circle class="cc-rep-rang" cx="29" cy="14" r="7.6" fill="none" stroke="currentColor" stroke-width="1.2"/>',
-      '<circle class="cc-rep-rang" cx="29" cy="14" r="3.2" fill="none" stroke="currentColor" stroke-width="1.2"/>',
+      '<circle class="cc-rep-rang" cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="1.2"/>',
+      '<circle class="cc-rep-rang" cx="14" cy="14" r="7.6" fill="none" stroke="currentColor" stroke-width="1.2"/>',
+      '<circle class="cc-rep-rang" cx="14" cy="14" r="3.2" fill="none" stroke="currentColor" stroke-width="1.2"/>',
       '<g class="cc-rep-balayage">',
-      '<path d="M29,14 L29,2 A12,12 0 0,1 39.4,8 Z" fill="currentColor" fill-opacity="0.26"/>',
-      '<line x1="29" y1="14" x2="29" y2="2" stroke="currentColor" stroke-width="1.6"/>',
+      '<path d="M14,14 L14,2 A12,12 0 0,1 24.4,8 Z" fill="currentColor" fill-opacity="0.26"/>',
+      '<line x1="14" y1="14" x2="14" y2="2" stroke="currentColor" stroke-width="1.6"/>',
       '</g>',
-      '<circle cx="29" cy="14" r="1.7" fill="currentColor"/>',
+      '<circle cx="14" cy="14" r="1.7" fill="currentColor"/>',
+      '<line class="anim-bar" x1="30" y1="9" x2="54" y2="9" stroke="currentColor" stroke-width="1.6" style="animation-delay:0s"/>',
+      '<line class="anim-bar" x1="30" y1="15" x2="48" y2="15" stroke="currentColor" stroke-width="1.6" style="animation-delay:.6s"/>',
+      '<line class="anim-bar" x1="30" y1="21" x2="42" y2="21" stroke="currentColor" stroke-width="1.6" style="animation-delay:1.2s"/>',
       '</svg>'
     ].join('');
   }
@@ -629,6 +637,14 @@
     }
 
     var racineRep = noeud('div', 'cc-root cc-root-rep');
+    /* Le cadre FUI porte le rail : quatre equerres, un filet et le fond du
+       panneau, comme dans la maquette. C'est un noeud de plus sous la racine
+       du module, pas un enfant de plus dans le slot : la porte ne declare
+       qu'une seule racine par slot. */
+    var cadre = noeud('div', 'fui-frame');
+    var coins = noeud('div', 'fui-corners');
+    coins.setAttribute('aria-hidden', 'true');
+    cadre.appendChild(coins);
     var rail = noeud('div', 'cc-rep');
     rail.setAttribute('role', 'group');
     /* Le nom du groupe change avec la langue, comme les autres attributs du
@@ -750,7 +766,8 @@
       });
     });
 
-    racineRep.appendChild(rail);
+    cadre.appendChild(rail);
+    racineRep.appendChild(cadre);
     slots.reperes.appendChild(racineRep);
     vue.rail = rail;
 

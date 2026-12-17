@@ -923,7 +923,9 @@ html[lang="en"] .fr-only { display: none; }
        langue reste au garde-fou inline du head. A migrer dans pro.css si
        l'integrateur le souhaite. -->
   <style>
-  /* L'icone du projet, alignee a droite face au titre de l'article APERÇU. */
+  /* L'icone du projet, alignee a droite face au titre de l'article APERÇU.
+     Carte #130 : 80 px, le double de la taille d'avant, pour que l'icone se
+     lise vraiment dans l'en-tete. */
   #projets .projet-tete {
     display: flex;
     align-items: center;
@@ -937,13 +939,21 @@ html[lang="en"] .fr-only { display: none; }
 
   #projets .projet-icone {
     flex: 0 0 auto;
-    width: 40px;
-    height: 40px;
+    width: 80px;
+    height: 80px;
     margin-inline-start: auto;
     border: 1px solid var(--rule);
     border-radius: 6px;
     background: var(--bg);
     object-fit: contain;
+  }
+
+  /* Les icones .png du depot sont du pixel art (hermes-whoami.png,
+     hermes-plugin-lanes.png, offpeak.png, opencode-a2a.png,
+     busybar-apps-dev.png) : sans image-rendering, l'agrandissement x2 les
+     lisse et ment sur leur dessin. Une source vectorielle n'en a pas besoin. */
+  #projets .projet-icone[src$=".png"] {
+    image-rendering: pixelated;
   }
 
   /* Le badge de langage reprend le gabarit des puces de competences du
@@ -984,7 +994,7 @@ html[lang="en"] .fr-only { display: none; }
   <div class="win">
     <div class="win-bar" aria-hidden="true">
       <span class="win-title"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,88V200.89a7.11,7.11,0,0,1-7.11,7.11H40a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H93.33a8,8,0,0,1,4.8,1.6L128,80h88A8,8,0,0,1,224,88Z" class="i-veil"/><path d="M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z"/></svg>C:\alexandre\projets\</span>
-      <span class="win-btns"><span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn">x</span></span>
+      <span class="win-btns"><span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn win-btn-close">x</span></span>
     </div>
     <div class="explorer">
     <div class="explorer-list">
@@ -1029,7 +1039,7 @@ html[lang="en"] .fr-only { display: none; }
           </li>
         </ul>
       </li>
-      <li role="treeitem" aria-level="1" aria-expanded="false" class="folder"
+      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
           tabindex="-1" aria-labelledby="dossier-homeassistant" data-label-fr="Home Assistant 1" data-label-en="Home Assistant 1">
         <span class="folder-name" id="dossier-homeassistant">Home Assistant
           <span class="folder-count" aria-hidden="true">1</span></span>
@@ -1040,7 +1050,7 @@ html[lang="en"] .fr-only { display: none; }
           </li>
         </ul>
       </li>
-      <li role="treeitem" aria-level="1" aria-expanded="false" class="folder"
+      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
           tabindex="-1" aria-labelledby="dossier-standalone" data-label-fr="Autonome 4" data-label-en="Standalone 4">
         <span class="folder-name" id="dossier-standalone"><span class="l-fr" lang="fr">Autonome</span><span class="l-en" lang="en">Standalone</span>
           <span class="folder-count" aria-hidden="true">4</span></span>
@@ -1063,7 +1073,7 @@ html[lang="en"] .fr-only { display: none; }
           </li>
         </ul>
       </li>
-      <li role="treeitem" aria-level="1" aria-expanded="false" class="folder"
+      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
           tabindex="-1" aria-labelledby="dossier-opencode" data-label-fr="OpenCode 3" data-label-en="OpenCode 3">
         <span class="folder-name" id="dossier-opencode">OpenCode
           <span class="folder-count" aria-hidden="true">3</span></span>
@@ -1082,7 +1092,7 @@ html[lang="en"] .fr-only { display: none; }
           </li>
         </ul>
       </li>
-      <li role="treeitem" aria-level="1" aria-expanded="false" class="folder"
+      <li role="treeitem" aria-level="1" aria-expanded="true" class="folder"
           tabindex="-1" aria-labelledby="dossier-busybar" data-label-fr="BUSY Bar 2" data-label-en="BUSY Bar 2">
         <span class="folder-name" id="dossier-busybar">BUSY Bar
           <span class="folder-count" aria-hidden="true">2</span></span>
@@ -1106,7 +1116,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet is-visible" data-projet="hermes-adaptive-effort">
         <div class="projet-tete">
           <h3>Hermes Adaptive Effort</h3>
-          <img class="projet-icone" src="../img/projects/hermes-adaptive-effort.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/hermes-adaptive-effort.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">Hermes Agent</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête</span><span class="l-en" lang="en">A separate scorer picks the reasoning effort for each request</span></p>
@@ -1121,7 +1131,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="hermes-vitals-light">
         <div class="projet-tete">
           <h3>Hermes Vitals Light</h3>
-          <img class="projet-icone" src="../img/projects/hermes-vitals-light.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/hermes-vitals-light.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">Hermes Agent</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">L'état du serveur dans la barre d'état de Hermes Desktop</span><span class="l-en" lang="en">Server health in the Hermes Desktop status bar</span></p>
@@ -1136,7 +1146,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="hermes-whoami">
         <div class="projet-tete">
           <h3>whoami</h3>
-          <img class="projet-icone" src="../img/projects/hermes-whoami.png" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/hermes-whoami.png" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">Hermes Agent</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Affiche le profil que la prochaine session utilisera</span><span class="l-en" lang="en">Shows which profile the next session will use</span></p>
@@ -1151,7 +1161,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="hermes-compute-priority">
         <div class="projet-tete">
           <h3>Hermes Compute Priority</h3>
-          <img class="projet-icone" src="../img/projects/hermes-compute-priority.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/hermes-compute-priority.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">Hermes Agent</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité</span><span class="l-en" lang="en">Keeps the Desktop connection ahead of isolated turn workers on CPU-constrained hosts</span></p>
@@ -1166,7 +1176,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="hermes-hindsight-plus">
         <div class="projet-tete">
           <h3>Hermes Hindsight Plus</h3>
-          <img class="projet-icone" src="../img/projects/hermes-hindsight-plus.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/hermes-hindsight-plus.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">Hermes Agent</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Expérimental, injecte les modèles mentaux de Hindsight dans le premier tour. Pas prêt pour une version finale, aucune fiche sur le marketplace</span><span class="l-en" lang="en">Experimental, injects Hindsight mental models into the first turn. Not release-ready, no marketplace listing</span></p>
@@ -1181,7 +1191,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="hermes-model-presets">
         <div class="projet-tete">
           <h3>Hermes Model Presets</h3>
-          <img class="projet-icone" src="../img/projects/hermes-model-presets.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/hermes-model-presets.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">Hermes Agent</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Plugin Hermes Agent : presets de modèles avec préceptes, activation par conversation ou par projet et refus motivés</span><span class="l-en" lang="en">Hermes Agent plugin: model presets with precepts, per-conversation or per-project activation and reasoned refusals</span></p>
@@ -1196,7 +1206,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="hermes-plugin-lanes">
         <div class="projet-tete">
           <h3>Hermes Plugin Lanes</h3>
-          <img class="projet-icone" src="../img/projects/hermes-plugin-lanes.png" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/hermes-plugin-lanes.png" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">Hermes Agent</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Plugin Kanban Hermes qui prend les cartes assignées à des agents externes, les confie à un harnais externe et les clôture avec le résumé de l'agent</span><span class="l-en" lang="en">Hermes Kanban plugin that claims the cards assigned to outside agents, hands them to an external harness and closes them with the agent's own summary</span></p>
@@ -1211,7 +1221,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="offpeak">
         <div class="projet-tete">
           <h3>offpeak</h3>
-          <img class="projet-icone" src="../img/projects/offpeak.png" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/offpeak.png" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">Hermes Agent</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Affiche ce que coûte le modèle en cours à cet instant : une pastille dans la barre d'état de Hermes Desktop, un outil pour l'agent et une commande slash</span><span class="l-en" lang="en">Shows what the model in front of you costs right now: a badge in the Hermes Desktop status bar, a tool the agent can call and a slash command</span></p>
@@ -1226,7 +1236,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="ha-carel-pcoweb">
         <div class="projet-tete">
           <h3>ha-carel-pcoweb</h3>
-          <img class="projet-icone" src="../img/projects/ha-carel-pcoweb.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/ha-carel-pcoweb.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">Home Assistant</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb</span><span class="l-en" lang="en">Read-only Home Assistant integration for a Dimplex heat pump on a Carel pCOWeb controller</span></p>
@@ -1241,7 +1251,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="bc250-gateway">
         <div class="projet-tete">
           <h3>bc250-gateway</h3>
-          <img class="projet-icone" src="../img/projects/bc250-gateway.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/bc250-gateway.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat"><span class="l-fr" lang="fr">Autonome</span><span class="l-en" lang="en">Standalone</span></p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive</span><span class="l-en" lang="en">An OpenAI gateway that wakes a machine on demand and shuts it down when idle</span></p>
@@ -1256,7 +1266,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="memedl">
         <div class="projet-tete">
           <h3>memedl</h3>
-          <img class="projet-icone" src="../img/projects/memedl.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/memedl.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat"><span class="l-fr" lang="fr">Autonome</span><span class="l-en" lang="en">Standalone</span></p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Télécharge des médias depuis un lien X ou Instagram partagé vers un partage NAS</span><span class="l-en" lang="en">Downloads media from a shared X or Instagram link to a NAS share</span></p>
@@ -1271,7 +1281,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="tronic-printer-app">
         <div class="projet-tete">
           <h3>tronic-printer-app</h3>
-          <img class="projet-icone" src="../img/projects/tronic-printer-app.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/tronic-printer-app.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat"><span class="l-fr" lang="fr">Autonome</span><span class="l-en" lang="en">Standalone</span></p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Imprime texte, images, QR codes et tickets sur une imprimante de poche Lidl Tronic en Bluetooth LE</span><span class="l-en" lang="en">Prints text, images, QR codes and receipts on a Lidl Tronic pocket printer over Bluetooth LE</span></p>
@@ -1285,7 +1295,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="bc250-ansible">
         <div class="projet-tete">
           <h3>bc250-ansible</h3>
-          <img class="projet-icone" src="../img/projects/bc250-ansible.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/bc250-ansible.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat"><span class="l-fr" lang="fr">Autonome</span><span class="l-en" lang="en">Standalone</span></p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Rôle et playbook Ansible qui transforment un AMD BC-250 sous Bazzite en noeud d'inférence local réglé pour les LLM, la vision, l'OCR, les embeddings et l'audio</span><span class="l-en" lang="en">Ansible role and playbook that turn an AMD BC-250 on Bazzite into a tuned local inference node for LLMs, vision, OCR, embeddings and audio</span></p>
@@ -1300,7 +1310,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="opencode-new-session">
         <div class="projet-tete">
           <h3>opencode-new-session</h3>
-          <img class="projet-icone" src="../img/projects/opencode-new-session.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/opencode-new-session.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">OpenCode</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Plugin serveur OpenCode V2 exposant un seul outil Code Mode, session.new, qui crée une session avec le titre, le répertoire, l'agent et le modèle choisis par l'appelant</span><span class="l-en" lang="en">OpenCode V2 server plugin exposing one Code Mode tool, session.new, which creates a session with the title, directory, agent and model the caller chooses</span></p>
@@ -1315,7 +1325,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="opencode-model-presets">
         <div class="projet-tete">
           <h3>opencode-model-presets</h3>
-          <img class="projet-icone" src="../img/projects/opencode-model-presets.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/opencode-model-presets.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">OpenCode</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Plugin OpenCode V2 : presets de modèles par conversation ou par projet, avec préceptes et refus motivés</span><span class="l-en" lang="en">OpenCode V2 plugin: model presets per conversation or per project, with precepts and reasoned refusals</span></p>
@@ -1330,7 +1340,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="opencode-a2a">
         <div class="projet-tete">
           <h3>opencode-a2a</h3>
-          <img class="projet-icone" src="../img/projects/opencode-a2a.png" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/opencode-a2a.png" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">OpenCode</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Plugin OpenCode V2 qui dialogue avec des agents A2A en JSON-RPC 2.0, avec des outils pour envoyer des messages, suivre les tâches et lister les agents</span><span class="l-en" lang="en">OpenCode V2 plugin that talks to A2A agents over JSON-RPC 2.0, with tools to send messages, poll tasks and list agents</span></p>
@@ -1345,7 +1355,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="busybar-apps-dev">
         <div class="projet-tete">
           <h3>busybar-apps-dev</h3>
-          <img class="projet-icone" src="../img/projects/busybar-apps-dev.png" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/busybar-apps-dev.png" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">BUSY Bar</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Mes applications BUSY Bar, lancées via busybar-manager appsDirs ou en autonome sur la barre LED 72x16</span><span class="l-en" lang="en">My BUSY Bar apps, run through busybar-manager appsDirs or standalone on the 72x16 LED bar</span></p>
@@ -1360,7 +1370,7 @@ html[lang="en"] .fr-only { display: none; }
       <article class="projet" data-projet="busybar-halloween-clock">
         <div class="projet-tete">
           <h3>busybar-halloween-clock</h3>
-          <img class="projet-icone" src="../img/projects/busybar-halloween-clock.svg" alt="" width="40" height="40" />
+          <img class="projet-icone" src="../img/projects/busybar-halloween-clock.svg" alt="" width="80" height="80" />
         </div>
         <p class="projet-cat">BUSY Bar</p>
         <p class="projet-desc"><span class="l-fr" lang="fr">Horloge d'Halloween pour la BUSY Bar : une application JavaScript embarquée avec un cimetière nocturne animé, la météo, des chauves-souris et des éclairs</span><span class="l-en" lang="en">Halloween clock for the BUSY Bar: an on-device JavaScript app with an animated night graveyard, weather, bats and lightning</span></p>

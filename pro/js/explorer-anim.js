@@ -18,7 +18,9 @@
    lit et ne modifie que son slot. Il n'ecrit aucun texte hors de la page : les
    deux langues sont ecrites ensemble, par paires .l-fr / .l-en, et c'est le
    garde-fou inline de pro/index.html qui decide laquelle s'affiche. Il ne pose
-   aucune couleur et aucun z-index.
+   aucune couleur et aucun z-index. Depuis la carte #117, la legende n'est plus
+   le nom du visuel : la table LEGENDES porte une phrase par projet qui explique
+   son fonctionnement, avec repli par famille (LEGENDES_DEFAUT).
 
    Ce qu'il rend quand le depot n'a pas encore le fichier. pro/visuels/ est
    ecrit par les cartes D1 a D9, pas par celle-ci. Un 404, une reponse non 2xx
@@ -72,6 +74,94 @@
   };
   var PROJETS = '../data/projects.json';
   var VISUELS = 'visuels/';
+
+  /* Une legende par projet (carte #117) : une courte phrase, dans les deux
+     langues, qui dit comment le projet fonctionne au lieu de nommer le
+     visuel. Chaque phrase s'appuie sur la description de l'article et sur
+     les libelles du schema de pro/visuels/ ; rien n'y est invente. Un slug
+     sans entree retombe sur le repli de sa famille, declare plus bas. */
+  var LEGENDES = {
+    'hermes-adaptive-effort': [
+      'Un scorer distinct décide en moins de 2 s du niveau d\'effort de chaque prompt (low, medium, high) avant l\'appel au LLM.',
+      'A separate scorer picks each prompt\'s effort level (low, medium, high) in under 2 s before the LLM call.'
+    ],
+    'hermes-vitals-light': [
+      'Capture réelle : l\'état du serveur s\'affiche dans la barre d\'état de Hermes Desktop.',
+      'Real capture: server health shown in the Hermes Desktop status bar.'
+    ],
+    'hermes-whoami': [
+      'Capture réelle : whoami affiche le profil que la prochaine session utilisera.',
+      'Real capture: whoami shows the profile the next session will use.'
+    ],
+    'hermes-compute-priority': [
+      'Sur CPU limité, la passerelle passe devant les workers (nice -5) : la connexion Desktop garde toujours un slot, les workers cèdent.',
+      'On a constrained CPU, the gateway ranks ahead of workers (nice -5): the Desktop connection always keeps a slot, workers yield.'
+    ],
+    'hermes-hindsight-plus': [
+      'Expérimentale : les modèles mentaux de Hindsight sont injectés dans le premier tour de la session.',
+      'Experimental: Hindsight mental models are injected into the session\'s first turn.'
+    ],
+    'hermes-model-presets': [
+      'Une porte vérifie chaque requête contre l\'allowlist du preset actif (conversation, projet ou défaut) et autorise ou refuse l\'appel au modèle.',
+      'A gate checks each request against the active preset\'s allowlist (chat, project or default) and allows or denies the model call.'
+    ],
+    'hermes-plugin-lanes': [
+      'Le plugin prend les cartes du board Kanzo, les confie à un agent externe par les lanes et récupère une carte expirée au bout de 90 s.',
+      'The plugin claims cards from the Kanzo board, hands them to an external agent through lanes and reclaims an expired card after 90 s.'
+    ],
+    'offpeak': [
+      'Capture réelle : la pastille de la barre d\'état affiche le coût du modèle en cours, à cet instant.',
+      'Real capture: the status bar badge shows what the current model costs right now.'
+    ],
+    'ha-carel-pcoweb': [
+      'L\'intégration lit les registres du contrôleur Carel pCOWeb et expose la pompe à chaleur dans Home Assistant, en lecture seule.',
+      'The integration reads the Carel pCOWeb controller registers and exposes the heat pump in Home Assistant, read-only.'
+    ],
+    'bc250-gateway': [
+      'Une requête réveille le BC-250 par Home Assistant (boot de 50 s), sert le flux, puis éteint la machine après 90 s d\'inactivité.',
+      'A request wakes the BC-250 through Home Assistant (50 s boot), serves the stream, then powers the machine off after 90 s idle.'
+    ],
+    'memedl': [
+      'Un lien partagé annonce un topic ntfy ; memedl-ntfy poste l\'URL et une file sérielle télécharge photo (gallery-dl) ou vidéo (yt-dlp) vers le NAS.',
+      'A shared link announces an ntfy topic; memedl-ntfy posts the URL and a serial queue downloads photo (gallery-dl) or video (yt-dlp) to the NAS.'
+    ],
+    'tronic-printer-app': [
+      'Capture réelle : texte, images et QR codes partent en Bluetooth LE vers l\'imprimante de poche Lidl Tronic.',
+      'Real capture: text, images and QR codes go over Bluetooth LE to the Lidl Tronic pocket printer.'
+    ],
+    'bc250-ansible': [
+      'Le rôle Ansible règle le BC-250 (CPU, mémoire UMA, courbe thermique) et déploie un nœud d\'inférence reproductible et portable.',
+      'The Ansible role tunes the BC-250 (CPU, UMA memory, thermal curve) and deploys a reproducible, portable inference node.'
+    ],
+    'opencode-new-session': [
+      'L\'outil session.new crée une session avec le titre, le répertoire, l\'agent et le modèle choisis par l\'appelant.',
+      'The session.new tool creates a session with the title, directory, agent and model chosen by the caller.'
+    ],
+    'opencode-model-presets': [
+      'Un hook pré-exécution vérifie chaque requête contre l\'allowlist du preset (session, projet ou défaut) et autorise ou refuse l\'appel.',
+      'A pre-exec hook checks each request against the preset allowlist (session, project or default) and allows or denies the call.'
+    ],
+    'opencode-a2a': [
+      'Le plugin lit l\'agent card (.well-known/agent-card.json), retient l\'entrée JSONRPC et dialogue en JSON-RPC 2.0 avec un jeton Bearer.',
+      'The plugin reads the agent card (.well-known/agent-card.json), keeps the JSONRPC entry and talks JSON-RPC 2.0 with a Bearer token.'
+    ],
+    'busybar-apps-dev': [
+      'L\'écran 72 x 16 de la barre affiche une application lancée via busybar-manager (appsDirs) ou en autonome.',
+      'The 72 x 16 bar screen shows an app launched through busybar-manager (appsDirs) or standalone.'
+    ],
+    'busybar-halloween-clock': [
+      'L\'horloge d\'Halloween anime un cimetière nocturne, la météo, des chauves-souris et des éclairs sur l\'écran de la barre.',
+      'The Halloween clock animates a night graveyard, weather, bats and lightning on the bar screen.'
+    ]
+  };
+
+  /* Le repli par famille, pour un projet qui n'a pas encore de phrase. */
+  var LEGENDES_DEFAUT = {
+    capture: ['Capture du produit', 'Product capture'],
+    schema: ['Schéma du projet', 'Project diagram'],
+    busybar: ['Écran de la BUSY Bar', 'BUSY Bar screen'],
+    icone: ['Icône du projet', 'Project icon']
+  };
 
   var racine = null;
   var courant = null;
@@ -394,20 +484,23 @@
 
     if (famille === 'capture') {
       figure.appendChild(image('ea-capture', '../img/projects/headers/' + slug + '.webp'));
-      figure.appendChild(legende('Capture du produit', 'Product capture'));
     } else if (famille === 'schema') {
       var boite = document.createElement('div');
       boite.className = 'ea-schema';
       figure.appendChild(boite);
-      figure.appendChild(legende('Schéma du projet', 'Project diagram'));
       chargerSchema(SCHEMAS[slug], boite, generation);
     } else if (famille === 'busybar') {
       figure.appendChild(fausseBar(slug, generation));
-      figure.appendChild(legende('Écran de la BUSY Bar', 'BUSY Bar screen'));
     } else {
       figure.appendChild(iconeDe(slug, feuille));
-      figure.appendChild(legende('Icône du projet', 'Project icon'));
     }
+
+    /* La legende vient toujours apres le visuel, dans les deux langues : la
+       phrase du projet quand la table la porte, le repli de la famille
+       sinon. C'est elle qui dit comment le projet fonctionne, meme quand le
+       visuel manque. */
+    var texte = LEGENDES[slug] || LEGENDES_DEFAUT[famille];
+    figure.appendChild(legende(texte[0], texte[1]));
 
     racine.appendChild(figure);
   }

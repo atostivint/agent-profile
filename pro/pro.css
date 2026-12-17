@@ -596,6 +596,10 @@ html[lang="en"] .fr-only {
   font-size: .82rem;
   letter-spacing: .02em;
   color: var(--ink-2);
+  /* Carte #112 : fini le "GCP)" orphelin seul sur sa ligne. L'equilibre
+     du retour a la ligne replit le role sur deux lignes tenant ensemble
+     plutot que de laisser la parenthese finir seule. */
+  text-wrap: balance;
 }
 
 .hero-lead {
@@ -622,7 +626,7 @@ html[lang="en"] .fr-only {
 /* La rangee de liens : des pastilles fines, une par destination, qui se
    replient en plusieurs lignes plutot que de deborder. La cible fait 44 px de
    haut, comme la bande de commandes, donc le doigt ne rate pas un lien de la
-   ligne. Le bouton du mode garde son dessin et prend la meme forme ici. */
+   ligne. */
 .hero-links {
   display: flex;
   flex-wrap: wrap;
@@ -637,8 +641,7 @@ html[lang="en"] .fr-only {
   min-width: 0;
 }
 
-.hero-links a,
-.hero-links .mode-trigger {
+.hero-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -655,14 +658,12 @@ html[lang="en"] .fr-only {
 
 /* Un lien qui perd son soulignement doit garder sa couleur : c'est elle qui
    dit qu'on peut cliquer, et le filet de la pastille est trop pale en clair
-   pour porter cette information a lui seul. Le bouton du mode, lui, est un
-   bouton : il garde l'encre du texte et son bouclier a l'accent. */
+   pour porter cette information a lui seul. */
 .hero-links a {
   color: var(--accent);
 }
 
-.hero-links a:hover,
-.hero-links .mode-trigger:hover {
+.hero-links a:hover {
   border-color: var(--accent);
   color: var(--ink);
   background: var(--sel);
@@ -672,26 +673,62 @@ html[lang="en"] .fr-only {
   margin-inline-end: .45rem;
 }
 
-.hero-links .mode-trigger .i {
-  width: 1.05rem;
-  height: 1.05rem;
-  margin-inline-end: .45rem;
-}
-
 .hero-top + .hero-links {
   margin-block-start: 1.7rem;
 }
 
-/* Signature 2 : status line discrète, disponibilité et localisation. */
+/* Carte #112 : le declencheur du mode a quitte la rangee des liens pour une
+   ligne a part, en retrait. Il garde sa cible de 44 px et son bouclier, mais
+   perd la pastille : encre discrète, filet transparent, et le cadre n'apparait
+   qu'au survol. Le mode reste une porte d'entree, pas une action principale. */
+.hero-mode {
+  margin-block: .9rem 0 0;
+}
+
+.hero-mode .mode-trigger {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.hero-mode .mode-trigger:hover {
+  border-color: var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+/* Signature 2 : status line discrète, disponibilité et localisation.
+   Carte #112 : elle vit sous le role, dans le bloc identite, plus en bas du
+   hero ; la marge haute se resserre en consequence. */
 .status {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .35rem .55rem;
-  margin-block: 1.3rem 0;
+  margin-block: .55rem 0 0;
   font-family: var(--mono);
   font-size: .78rem;
   color: var(--ink-2);
+}
+
+/* La disponibilite ouvre la ligne : c'est la premiere information qu'un
+   recruteur cherche, et l'accent la detache des metadonnees qui suivent. */
+.status-dispo {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Carte #112 : dans le bloc identite, la ligne d'etat devient un bloc de
+   metadonnees structurees sous le role : une information par ligne, et plus
+   de separateur orphelin en bout de ligne quand la colonne se replie. */
+.hero-text .status {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .2rem;
+}
+
+.hero-text .status .status-sep {
+  display: none;
 }
 
 .status-sep {
@@ -1060,6 +1097,23 @@ html[data-ray="xray"] .agent-invite {
 
 .theme-toggle[aria-pressed="false"] .i-lune {
   display: none;
+}
+
+/* Carte #112 : la bande des commandes vit desormais dans la barre de
+   navigation, poussee a droite par la marge automatique. Le script de fin de
+   body de index.html l'y deplace des que le module nav a peint la barre ;
+   sans le module, elle reste dans son gabarit masque et ces regles ne
+   s'appliquent a rien. Les cibles gardent leurs 44 px, la hauteur de la
+   barre, et la bande suit la langue comme partout ailleurs (pro.js). */
+.nav-dock .switches {
+  align-items: center;
+  gap: .35rem;
+  margin-block: 0;
+  margin-inline-start: auto;
+}
+
+.nav-dock .switch-lang {
+  gap: .35rem;
 }
 
 /* --------------------- le Controle de compte d'utilisateur, editeur verifie */
@@ -2561,7 +2615,10 @@ html.is-locked {
    du parent, et une colonne etroite les briserait. */
 @media (min-width: 860px) {
   .hero-top {
-    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+    /* Carte #112 : la colonne identite passe a 21 rem, elle porte desormais
+       la ligne d'etat sous le role ; les deux colonnes s'equilibrent sans le
+       vide qui s'installait sous la bio. */
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
     align-items: start;
   }
 
@@ -2667,6 +2724,39 @@ html.is-locked {
     padding: .85rem 0 .95rem;
   }
 
+  /* Carte #112 : sous 560 px les quatre chiffres de 01 Repères se lisent sur
+     deux colonnes au lieu de quatre lignes empilees, sans attendre le
+     defilement. La regle est portee par #reperes seul : la liste de ia.html
+     garde son flux d'avant. */
+  #reperes .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #reperes .facts li {
+    padding: .85rem .9rem .95rem;
+  }
+
+  #reperes .facts li:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  #reperes .fact-num {
+    font-size: 1.55rem;
+  }
+
+  /* Carte #112 : plus d'empilement en escalier des pastilles d'action. Elles
+     passent en colonne, chacune sur toute la largeur, dans l'ordre du
+     document, et le pouce tombe sur une cible de 44 px pleine largeur. */
+  .hero-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-links a {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
   .projet-meta,
   .machine-dl {
     grid-template-columns: minmax(0, 1fr);
@@ -2697,33 +2787,12 @@ html.is-locked {
   }
 }
 
-/* La gouttière droite de la bande d'actions sous 354 px, et seulement quand la
-   barre de navigation flottante est là.
-   Cette barre occupe le coin bas droit : 46 px de large plus deux fois son
-   retrait (--nav-inset, 10 px), soit 56 px, à partir de x = 264 sur un écran
-   de 320. Le commutateur de langue finit à 298 : il ne reste que 22 px de
-   gouttière, et le bouton actif reste couvert par la pastille sur 67 à 70 %
-   de sa surface quand la bande d'actions défile dans la bande basse. Aucune
-   position de la pastille ne peut tenir une cible de 44 px dans 22 px : la
-   cause est la gouttière, pas le module, et la correction est ici.
-   La marge rend à la bande les 56 px de la pastille plus 8 px de respiration.
-   Les boutons passent à la ligne suivante plutôt que de grandir : la cible de
-   44 px est conservée, aucun débordement horizontal n'apparaît (scrollWidth
-   reste égal à la largeur de l'écran). Une ligne de plus coûte 52 px de
-   document, et ce n'est pas le prix de ce seuil : la bascule de thème de la
-   carte #43 met la bande sur une ligne de plus bien au delà de 354 px, mesuré
-   à 414 et à 440 en Humain (+52 px), et la bande tient trois lignes jusqu'à
-   380 en Administrateur. Sous 354 px sans JavaScript il n'y a pas de pastille,
-   donc pas de collision : la condition évite de déplacer l'en-tête pour rien,
-   et un moteur sans :has() retombe sur la présentation d'avant, c'est-à-dire
-   sur le défaut documenté et non sur une page cassée. Le seuil, lui, ne
-   concerne que la gouttière : au delà de 354 px elle dépasse 56 px et la marge
-   serait inutile. */
-@media (max-width: 353.98px) {
-  body:has(#slot-nav .nav-dock) .switch-lang {
-    margin-right: calc(46px + 2 * 10px + 8px);
-  }
-}
+/* Carte #112 : la regle de gouttiere des 354 px est retiree. Elle protegtait
+   FR / EN de la pastille flottante du bas de la carte #27, qui n'existe plus
+   depuis que la barre de navigation est fixee en haut (carte #68) ; et la
+   bande des commandes ne defile plus dans le flux de toute facon, puisque la
+   #112 l'a placee dans la barre elle-meme. La marge serait maintenant prise
+   sur les boutons dans la barre, au lieu de les protéger. */
 
 /* ------------------------------------------------------ effets d'ambiance */
 
@@ -2946,6 +3015,15 @@ html[data-rythme="1"] main > section > .label::before {
   margin-left: -2.5px;
   background: var(--accent);
   transform: rotate(45deg);
+}
+
+/* Carte #112 : pas de losange flottant au-dessus des deux premieres sections.
+   Entre le hero et 01 Repères, puis entre 01 et 02 Domaines, le losange de
+   chapitre ajoutait un point d'interrogation dans une zone que la refonte
+   veut pleine et immediate. Les chapitres suivants le gardent. */
+html[data-rythme="1"] #reperes > .label::before,
+html[data-rythme="1"] #domaines > .label::before {
+  content: none;
 }
 
 /* L'ouverture d'un chapitre : 14 px de glissement et un fondu, 360 ms, une

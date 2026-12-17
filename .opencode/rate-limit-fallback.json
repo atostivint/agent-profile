@@ -1,0 +1,62 @@
+{
+  "enabled": true,
+  "fallbackMode": "retry-last",
+  "cooldownMs": 60000,
+  "otherModels": "ignore",
+  "enableSubagentFallback": true,
+  "maxSubagentDepth": 10,
+  "fallbackModels": [
+    {
+      "providerID": "opencode",
+      "modelID": "hy4-flash-free"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "deepseek-v4.1-flash-free"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "flint-v1.1-free"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "iceman-free"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "mimo-v2.6-flash-free"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "muse-ember-1.1-free"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "nemotron-3.5-lightning-free"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "nemotron-3.5-super-vl-free"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "subq-savant-1.4-free"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "tidepool-alpha-free"
+    },
+    {
+      "providerID": "opencode-go",
+      "modelID": "iceman-contributor-free"
+    },
+    {
+      "providerID": "opencode-go",
+      "modelID": "subq-savant-1.4-free"
+    },
+    {
+      "providerID": "opencode-go",
+      "modelID": "deepseek-v4.1-flash"
+    }
+  ]
+}

@@ -58,8 +58,10 @@ html:not(.js) .ccard-block {
 
 .ccard-fui {
   transform: rotateY(0deg);
-  border: 1px solid #2d4657;
-  border-radius: 6px;
+  /* Cyan fixe, comme les deux faces : var(--accent) est fonce en theme clair
+     et ne donnerait pas le contraste voulu sur ce recto sombre. */
+  border: 1px solid #5ec8e8;
+  border-radius: 0;
   background: linear-gradient(135deg, #101d28 0%, #0b1620 100%);
   color: #eaf4fb;
   box-shadow: 0 14px 30px rgba(0, 0, 0, .32);
@@ -69,7 +71,7 @@ html:not(.js) .ccard-block {
   transform: rotateY(180deg);
   padding: 0;
   border: 2px solid #0054e3;
-  border-radius: 6px;
+  border-radius: 6px 6px 0 0;
   background: #ece9d8;
   color: #1a1a1a;
   font-family: Tahoma, "Segoe UI", sans-serif;
@@ -90,13 +92,23 @@ html:not(.js) .ccard-block {
   line-height: 1.35;
 }
 
+/* Les deux lignes du recto restent sur une seule ligne a 360px comme a
+   1440px : le nom et le hint en haut, la ville et l'URL en bas. Le texte
+   raccourci du hint (voir pro/index.html) tient dans cette largeur. */
 .ccard-fui-top,
 .ccard-fui-bottom {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: .15rem .6rem;
+  gap: .1rem .5rem;
+  white-space: nowrap;
+}
+
+.ccard-fui-top .ccard-mono,
+.ccard-fui-bottom .ccard-mono {
+  font-size: .65rem;
+  letter-spacing: 0;
 }
 
 .ccard-name,

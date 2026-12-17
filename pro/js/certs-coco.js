@@ -204,9 +204,9 @@
       '<line x1="14" y1="14" x2="14" y2="2" stroke="currentColor" stroke-width="1.6"/>',
       '</g>',
       '<circle cx="14" cy="14" r="1.7" fill="currentColor"/>',
-      '<line class="anim-bar" x1="30" y1="9" x2="54" y2="9" stroke="currentColor" stroke-width="1.6" style="animation-delay:0s"/>',
-      '<line class="anim-bar" x1="30" y1="15" x2="48" y2="15" stroke="currentColor" stroke-width="1.6" style="animation-delay:.6s"/>',
-      '<line class="anim-bar" x1="30" y1="21" x2="42" y2="21" stroke="currentColor" stroke-width="1.6" style="animation-delay:1.2s"/>',
+      '<line class="cc-rep-barre" x1="30" y1="9" x2="54" y2="9" stroke="currentColor" stroke-width="1.6" style="animation-delay:0s"/>',
+      '<line class="cc-rep-barre" x1="30" y1="15" x2="48" y2="15" stroke="currentColor" stroke-width="1.6" style="animation-delay:.6s"/>',
+      '<line class="cc-rep-barre" x1="30" y1="21" x2="42" y2="21" stroke="currentColor" stroke-width="1.6" style="animation-delay:1.2s"/>',
       '</svg>'
     ].join('');
   }

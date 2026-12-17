@@ -44,7 +44,22 @@
    est donc tenu par le script seul, qui ne touche a <html> que le temps de la
    fenetre (scroll-behavior: auto, retire a la fermeture), et la barre de
    defilement reste visible. Le pourquoi est mesure dans le commentaire du voile,
-   plus bas. */
+   plus bas.
+
+   ISOLATION DES TROIS RESPONSABILITES. Cette feuille est un bien commun :
+   la carte #105 (Repères) y tient les regles sous #slot-reperes, la carte #108
+   (Certifications) celles sous #slot-certs, et la fenetre Coco celles sous
+   #slot-coco. Chaque regle de ces deux dernieres parties est prefixee par son
+   slot, pour qu'aucune ne puisse peindre un noeud appartenant a une autre
+   carte, meme si un nom de classe se retrouve ailleurs dans le depot. Les deux
+   regles nommant le document (#reperes.cc-rep-on et #certifications.cc-cards-on)
+   sont des etats poses par le script, pas de la decoration. Les @keyframes et
+   les jetons de pro.css sont le seul bien reellement partage : les modifier
+   demande de rejouer les trois cartes, pas une seule.
+
+   Une regle nouvelle entre dans la partie de son slot, prefixee de ce slot.
+   Un selecteur nu de la forme .cc-... n'a plus sa place ici : c'est precisement
+   ce qui faisait collisionner deux cartes qui ecrivaient dans le meme fichier. */
 
 /* ------------------------------------------------------ reperes (carte #73) */
 
@@ -476,7 +491,7 @@
 
 /* Le radar est passe a gauche pour laisser la place aux barres : le balayage
    tourne donc autour du centre du cercle de gauche, pas du milieu du cartouche. */
-#slot-reperes .anim-bar {
+#slot-reperes .cc-rep-barre {
   animation: ccRepBarre 2.4s ease-in-out infinite;
 }
 
@@ -503,7 +518,7 @@
   #slot-reperes .cc-rep-dot,
   #slot-reperes .cc-rep-rang,
   #slot-reperes .cc-rep-balayage,
-  #slot-reperes .anim-bar,
+  #slot-reperes .cc-rep-barre,
   #slot-reperes .cc-rep-hex,
   #slot-reperes .cc-rep-trace,
   #slot-reperes .cc-rep-noeud {
@@ -532,7 +547,7 @@
    finissait bord a bord avec la section, sans rogner mais sans air. En dessous,
    la carte passe sous le nid et se cappe a 34 rem, pour qu'elle ne s'etire pas
    sur les 896 px d'une section de 960. */
-.cc-hc {
+#slot-certs .cc-hc {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.2rem;
@@ -542,7 +557,7 @@
 }
 
 @media (min-width: 960px) {
-  .cc-hc {
+  #slot-certs .cc-hc {
     grid-template-columns: minmax(0, auto) minmax(18rem, 21rem);
     align-items: start;
     gap: 1.8rem;
@@ -559,7 +574,7 @@
    623 (trois hexagones de 168, deux gouttieres de 14,4 et la reserve d'un
    demi-pas de la rangee basse), la carte 336 a partir de 653, et il reste 27 px
    de marge a droite. A 768, hors deux colonnes, le nid occupe 473 dans 692. */
-.cc-hexes {
+#slot-certs .cc-hexes {
   --cc-hex-w: clamp(7.8rem, 12vw, 10.5rem);
   --cc-hex-gap: .9rem;
   --cc-hex-h: calc(var(--cc-hex-w) * 1.1547);
@@ -576,7 +591,7 @@
   padding-inline-end: calc((var(--cc-hex-w) + var(--cc-hex-gap)) / 2);
 }
 
-.cc-hex-row {
+#slot-certs .cc-hex-row {
   display: flex;
   justify-content: center;
   gap: var(--cc-hex-gap);
@@ -597,7 +612,7 @@
    Sous 720 px, la translation et la remontee sont annulees : les deux rangees
    s'effacent et les six hexagones deviennent six cases d'une grille a deux
    colonnes, trois rangees de deux, ou rien ne peut depasser a droite. */
-.cc-hex-row-2 {
+#slot-certs .cc-hex-row-2 {
   margin-block-start: calc(var(--cc-hex-h) * -.25 + var(--cc-hex-gap) * .866);
   transform: translateX(calc((var(--cc-hex-w) + var(--cc-hex-gap)) / 2));
 }
@@ -607,7 +622,7 @@
    l'hexagone peint : c'est la maquette, et la zone cliquable deborde donc
    legerement du trait. Assumer le rectangle plutot que decouper avec
    clip-path, qui emporterait le trait de focus avec lui. */
-.cc-hex {
+#slot-certs .cc-hex {
   position: relative;
   display: flex;
   align-items: center;
@@ -620,7 +635,7 @@
   transition: filter .18s ease, transform .18s ease;
 }
 
-.cc-hex-svg {
+#slot-certs .cc-hex-svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -628,13 +643,13 @@
   pointer-events: none;
 }
 
-.cc-hex-fond {
+#slot-certs .cc-hex-fond {
   fill: var(--panel);
   stroke: var(--rule);
   stroke-width: 1.4;
 }
 
-.cc-hex-trait {
+#slot-certs .cc-hex-trait {
   fill: none;
   stroke: var(--accent);
   stroke-opacity: .38;
@@ -663,11 +678,11 @@
    corriger. Reposer deux selecteurs, l'un sur le survol et l'autre sur le
    focus, rallumerait deux hexagones a la fois : exactement ce que la carte #86
    a eteint. */
-.cc-hex[aria-expanded="true"] .cc-hex-fond {
+#slot-certs .cc-hex[aria-expanded="true"] .cc-hex-fond {
   stroke: var(--accent);
 }
 
-.cc-hex[aria-expanded="true"] .cc-hex-trait {
+#slot-certs .cc-hex[aria-expanded="true"] .cc-hex-trait {
   stroke-opacity: .95;
 }
 
@@ -684,13 +699,13 @@
    position de la boite au repos : il leve l'hexagone de 2 px, ce qui ne deplace
    aucun texte et ne cree aucun chevauchement avec la rangee du dessus. */
 @media (prefers-reduced-motion: no-preference) {
-  .cc-hex:hover {
+  #slot-certs .cc-hex:hover {
     transform: translateY(-2px);
     filter: drop-shadow(0 6px 14px var(--glow));
   }
 }
 
-.cc-hex-txt {
+#slot-certs .cc-hex-txt {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -716,7 +731,7 @@
    y compris en Administrateur clair. Le SVG est local, servi par le depot comme
    les autres visuels, et n'ajoute aucun appel reseau. Aucune phrase du module
    ne change : le nom de l'emetteur reste ecrit en toutes lettres dans la fiche. */
-.cc-hex-logo {
+#slot-certs .cc-hex-logo {
   display: block;
   height: 2.4rem;
   width: auto;
@@ -730,7 +745,7 @@
 /* Le mot et la fleche AWS sont un masque local rempli par --ink : aucune
    plaque, aucun fond opaque, aucun theme a tester ici. Le rendu clair pose du
    noir, le rendu sombre du blanc, et l'Administrateur suit le sien. */
-.cc-hex-logo--aws {
+#slot-certs .cc-hex-logo--aws {
   display: block;
   width: 4rem;
   height: 2.4rem;
@@ -739,7 +754,7 @@
   mask: url('../visuels/aws-logo-transparent.svg') center / contain no-repeat;
 }
 
-.cc-hex-nom {
+#slot-certs .cc-hex-nom {
   display: block;
   margin: 0;
   font-size: .75rem;
@@ -749,7 +764,7 @@
   overflow-wrap: anywhere;
 }
 
-.cc-hex-niveau {
+#slot-certs .cc-hex-niveau {
   display: block;
   margin: 0;
   font-family: var(--mono);
@@ -769,7 +784,7 @@
    nid au premier geste, et reste masquee jusque-la : a 360 px elle prendrait
    tout l'ecran pour un hexagone qu'on n'a pas encore choisi. */
 @media (max-width: 719px) {
-  .cc-hexes {
+  #slot-certs .cc-hexes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
@@ -778,21 +793,21 @@
     padding-inline-end: 0;
   }
 
-  .cc-hex-row {
+  #slot-certs .cc-hex-row {
     display: contents;
   }
 
-  .cc-hex-row-2 {
+  #slot-certs .cc-hex-row-2 {
     margin-block-start: 0;
     transform: none;
   }
 
-  .cc-hex {
+  #slot-certs .cc-hex {
     width: 100%;
     max-width: 11rem;
   }
 
-  .cc-hc:not([data-cc-hud="ouvert"]) .cc-hud {
+  #slot-certs .cc-hc:not([data-cc-hud="ouvert"]) .cc-hud {
     display: none;
   }
 }
@@ -804,7 +819,7 @@
    que 25 dans un slot, et une bulle flottante devrait en plus se replacer a
    chaque largeur pour ne pas sortir de l'ecran. Une carte dans le flux ne peut
    pas deborder, ne masque aucun texte et se lit au clavier sans piege. */
-.cc-hud {
+#slot-certs .cc-hud {
   width: 100%;
   max-width: 34rem;
   padding: .95rem 1rem 1.05rem;
@@ -818,11 +833,11 @@
    choisi est visible : changer de choix ne reecrit donc aucun texte, et les
    pages cachees sortent de l'arbre d'accessibilite et de l'ordre de tabulation
    par l'attribut hidden, pas par une opacite. */
-.cc-hud-page[hidden] {
+#slot-certs .cc-hud-page[hidden] {
   display: none;
 }
 
-.cc-emetteur {
+#slot-certs .cc-emetteur {
   margin: 0;
   font-family: var(--mono);
   font-size: .68rem;
@@ -832,14 +847,14 @@
   color: var(--accent);
 }
 
-.cc-nom {
+#slot-certs .cc-nom {
   margin: .1rem 0 .25rem;
   font-size: .95rem;
   line-height: 1.3;
   color: var(--ink);
 }
 
-.cc-meta {
+#slot-certs .cc-meta {
   margin: 0;
   font-family: var(--mono);
   font-size: .72rem;
@@ -850,7 +865,7 @@
 /* Le statut est la reponse a la seule question qu'on se pose devant une
    certification : est-elle encore valable, et a quelle date. Il se lit comme
    une pastille, dans la teinte d'accent de la page, sans couleur nouvelle. */
-.cc-statut {
+#slot-certs .cc-statut {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
@@ -865,7 +880,7 @@
   border-radius: 999px;
 }
 
-.cc-statut::before {
+#slot-certs .cc-statut::before {
   content: "";
   width: .35rem;
   height: .35rem;
@@ -891,7 +906,7 @@
    reste sa marque visuelle, donc la liste ne se vide pas d'un coup. Le libelle
    vient du registre, aucune phrase n'est inventee, et aucune competence n'est
    retiree du vivier pour combler le trou. */
-.cc-puces-titre {
+#slot-certs .cc-puces-titre {
   margin: .9rem 0 .45rem;
   font-family: var(--mono);
   font-size: .68rem;
@@ -901,7 +916,7 @@
   color: var(--ink-3);
 }
 
-.cc-puces {
+#slot-certs .cc-puces {
   display: flex;
   flex-direction: column;
   gap: .5rem;
@@ -910,12 +925,12 @@
   list-style: none;
 }
 
-.cc-puce {
+#slot-certs .cc-puce {
   padding-inline-start: .55rem;
   border-inline-start: 2px solid var(--rule);
 }
 
-.cc-puce-nom {
+#slot-certs .cc-puce-nom {
   display: block;
   font-family: var(--mono);
   font-size: .72rem;
@@ -929,11 +944,11 @@
    absent. Le filet passe en --rule-soft, la teinte des separateurs discrets de
    la page : ce n'est plus une puce qui annonce une suite, c'est un item de
    liste. Aucune hauteur minimale, aucun faux texte, aucun espace reserve. */
-.cc-puce-nue {
+#slot-certs .cc-puce-nue {
   border-inline-start-color: var(--rule-soft);
 }
 
-.cc-puce-def {
+#slot-certs .cc-puce-def {
   display: block;
   margin: .1rem 0 0;
   font-size: .78rem;
@@ -946,7 +961,7 @@
    pas une decoration. Sous 720 px il devient un bouton pleine largeur, cible de
    44 px : c'est le geste que la carte #72 demande sur mobile, ou l'hexagone
    deplie la carte au lieu de naviguer. */
-.cc-lien {
+#slot-certs .cc-lien {
   display: inline-block;
   margin-block-start: .8rem;
   padding-block-end: .1rem;
@@ -957,17 +972,17 @@
   border-bottom: 1px solid currentColor;
 }
 
-.cc-lien:hover {
+#slot-certs .cc-lien:hover {
   border-bottom-width: 2px;
 }
 
-.cc-lien-fleche {
+#slot-certs .cc-lien-fleche {
   padding-inline-start: .15rem;
   font-size: .8em;
 }
 
 @media (max-width: 719px) {
-  .cc-lien {
+  #slot-certs .cc-lien {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -979,7 +994,7 @@
     background: var(--veil-1);
   }
 
-  .cc-lien:hover {
+  #slot-certs .cc-lien:hover {
     border-bottom-width: 1px;
     background: var(--veil-2);
   }
@@ -987,7 +1002,7 @@
 
 /* ------------------------------------------------ clin d'oeil du pied */
 
-.cc-oeil {
+#slot-coco .cc-oeil {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -995,7 +1010,7 @@
   margin: .1rem 0 1rem;
 }
 
-.cc-open {
+#slot-coco .cc-open {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
@@ -1010,19 +1025,19 @@
   cursor: pointer;
 }
 
-.cc-open:hover {
+#slot-coco .cc-open:hover {
   background: var(--veil-2);
   border-color: var(--accent);
 }
 
-.cc-open-ic {
+#slot-coco .cc-open-ic {
   display: inline-block;
   width: .95rem;
   height: .95rem;
   flex: none;
 }
 
-.cc-open-ic svg {
+#slot-coco .cc-open-ic svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -1043,7 +1058,7 @@
    la fenetre, le contraste du texte tombe de 13,0 sans voile a 3,1 a 60 % et
    1,4 a 84 %. La page ne se lit plus, et la fenetre, qui est claire, se detache
    nettement du fond. */
-.cc-veil {
+#slot-coco .cc-veil {
   position: fixed;
   inset: 0;
   z-index: 25;
@@ -1053,7 +1068,7 @@
   background: rgba(3, 7, 11, .84);
 }
 
-.cc-veil[hidden] {
+#slot-coco .cc-veil[hidden] {
   display: none;
 }
 
@@ -1080,7 +1095,7 @@
 /* L'annonce d'ouverture et de fermeture pour les lecteurs d'ecran : lue par la
    synthese vocale, invisible a l'oeil, et jamais dans le flux. Meme technique que
    .dm-sr de la carte #28, chez moi, sans dependre de .sr-only de pro.css. */
-.cc-sr {
+#slot-coco .cc-sr {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1096,7 +1111,7 @@
    convention de la page est que le noeud du dialogue dit lui-meme s'il est
    ouvert, et le voile suit. Le [hidden] du navigateur suffit ici, cette regle
    ne fait que le redire a cote de la mise en page. */
-.cc-win[hidden] {
+#slot-coco .cc-win[hidden] {
   display: none;
 }
 
@@ -1134,7 +1149,7 @@
    haut dans 26, occupe 19 a 73 pour cent du degrade du bouton, dont tous les
    arrets tiennent le blanc a 4,68 au repos et 5,33 au survol. Le titre et la
    croix restent donc AA dans tous les etats. */
-.cc-win {
+#slot-coco .cc-win {
   width: min(23rem, 100%);
   max-height: calc(100vh - 2rem);
   max-height: calc(100dvh - 2rem);
@@ -1150,7 +1165,7 @@
 /* La barre de titre : le degrade Luna, la regle bleu nuit de 1 px en dessous, et
    le liseré clair de 1 px en haut, comme le cadre du depot. Le padding laisse
    trois pixels au-dessus des lettres, donc aucun glyphe ne touche le liseré. */
-.cc-bar {
+#slot-coco .cc-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1166,7 +1181,7 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
 }
 
-.cc-titre {
+#slot-coco .cc-titre {
   font-family: Tahoma, Verdana, sans-serif;
   font-size: 12px;
   font-weight: 700;
@@ -1185,7 +1200,7 @@
    demandent aucune precision. Il n'y a pas de bouton reduire ni agrandir : une
    fenetre qui ne peut ni l'un ni l'autre n'en porte pas, et la politique
    interdit les boutons qui ne menent a rien. */
-.cc-close {
+#slot-coco .cc-close {
   display: grid;
   place-items: center;
   flex: none;
@@ -1209,23 +1224,23 @@
    vaut que 3,82, et la rangee haute de la croix pouvait y passer. Tous les
    arrets de ce degrade-ci tiennent la croix a 5,33 ou plus, et l ecart avec le
    repos se voit quand meme. */
-.cc-close:hover {
+#slot-coco .cc-close:hover {
   background: linear-gradient(180deg, #b8453d 0%, #a83a33 48%, #93251e 100%);
 }
 
-.cc-close:focus-visible {
+#slot-coco .cc-close:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 1px;
 }
 
-.cc-corps {
+#slot-coco .cc-corps {
   padding: 6px;
   background: #ece9d8;
 }
 
 /* La photo est posee dans le creux classique du systeme : filet bleu-gris de
    1 px sur fond blanc, comme une previsualisation d'image. */
-.cc-photo {
+#slot-coco .cc-photo {
   display: block;
   width: 100%;
   height: auto;
@@ -1238,7 +1253,7 @@
    sont pas animes par cette feuille : c'est le JavaScript qui les pose a leur
    valeur finale d'emblee dans ce cas. */
 @media (prefers-reduced-motion: no-preference) {
-  .cc-veil:not([hidden]) .cc-win {
+  #slot-coco .cc-veil:not([hidden]) .cc-win {
     animation: cc-pop .16s ease-out both;
   }
 }
@@ -1259,7 +1274,7 @@
    deux colonnes du nid restent deux : la seule chose qui change est la marge de
    la carte HUD, pour que le texte ne colle pas au bord. */
 @media (max-width: 360px) {
-  .cc-hud {
+  #slot-certs .cc-hud {
     padding: .8rem .75rem .9rem;
   }
 }

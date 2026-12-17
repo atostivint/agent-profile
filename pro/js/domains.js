@@ -17,13 +17,12 @@
       bouton qui porte aria-expanded et qui repond au clic comme au clavier.
       Le meme noeud sert sur mobile : la feuille empile les quatre bandeaux
       et le panneau ouvert s'y deplie sur place.
-   3. Il peint la vue Essentiels : au chargement, un panneau ne montre que ses
-      puces documentees, celles qui portent leur definition dans le document.
-      Une commande discrete en bas du panneau, Tout afficher (n) / Reduire, ouvre
-      l'inventaire complet et le referme ; le compte est lu dans le document
-      construit, jamais ecrit a la main. Une etiquette deja documentee dans le
-      meme panneau ne se repeint pas en puce morte : IAM et Well-Architected
-      tombaient deux fois, mesure sur la page servie.
+   3. Il peint la rangee plate du panneau ouvert : les six competences phares
+      du domaine, clonees du document, sans titre de sous-groupe ni colonne.
+      L'inventaire complet, filtrable et repliable, vit dans sa propre section
+      #competences : aucun bouton "Tout afficher" ne le double ici. Une etiquette
+      deja documentee dans le meme panneau ne se repeint pas en puce morte :
+      IAM et Well-Architected tombaient deux fois, mesure sur la page servie.
    4. Il ouvre une infobox flottante au survol, au focus et au clic d'une puce
       documentee, calee dans le viewport et fermable au tap exterieur ou a
       Echap. Le cote d'ouverture suit la place : vers le bas quand la puce est
@@ -67,17 +66,13 @@
       ouvert: 'ouvert',
       ferme: 'refermé',
       une: 'compétence',
-      plusieurs: 'compétences',
-      tout: 'Tout afficher',
-      reduire: 'Réduire'
+      plusieurs: 'compétences'
     },
     en: {
       ouvert: 'open',
       ferme: 'closed',
       une: 'skill',
-      plusieurs: 'skills',
-      tout: 'Show all',
-      reduire: 'Reduce'
+      plusieurs: 'skills'
     }
   };
 
@@ -346,114 +341,68 @@
       corps.appendChild(porteeEl);
     }
 
-    var grille = h('div', 'dm-pane-groups');
+    /* #106 : une seule rangee plate, les six competences phares du domaine,
+       clonees du document. Pas de titre de sous-groupe, pas de colonne, pas de
+       puce secondaire : l'inventaire complet est dans la section #competences. */
+    var grille = h('ul', 'dm-chips');
     grille.id = 'dm-puces-' + i;
 
-    /* La vue Essentiels est celle du chargement : seules les six puces phares
-       sont peintes visibles, documentees ou non, et les autres attendent le
-       bouton du bas du panneau. Une puce sans definition reste un libelle plat
-       et n'ouvre jamais l'infobox. */
-    var secondaires = 0;
-
-    d.groupes.forEach(function (g) {
-      var bloc = h('div', 'dm-group');
-      if (g.nom) {
-        var titre = h('h4', 'dm-group-name');
-        clonePaire(g.nom).forEach(function (n) { titre.appendChild(n); });
-        bloc.appendChild(titre);
-      }
-      var ul = h('ul', 'dm-chips');
-      var topIci = 0;
-      g.puces.forEach(function (p) {
-        /* Une etiquette deja documentee ailleurs dans ce meme panneau ne se
-           repeint pas en puce morte : deux fois le meme mot dans un panneau se
-           lit comme une erreur, pas comme une competence de plus. */
-        if (!p.bulle && p.cle && d.clesDoc[p.cle]) { return; }
-        var li = h('li', 'dm-item');
-        li.setAttribute('data-doc', p.bulle ? '1' : '0');
-        var estTop = d.choisis.indexOf(p) !== -1;
-        li.setAttribute('data-top', estTop ? '1' : '0');
-        if (estTop) { topIci += 1; } else { secondaires += 1; }
-        if (p.bulle) {
-          /* Une competence expliquee : un vrai bouton, un carre d'accent de
-             quatre unites et son infobulle a cote, hors du bouton, pour que
-             le nom du bouton reste le nom de la competence. */
-          var puce = h('button', 'dm-chip');
-          puce.type = 'button';
-          var carre = h('span', 'dm-chip-dot');
-          carre.setAttribute('aria-hidden', 'true');
-          puce.appendChild(carre);
-          var nomTag = p.source.querySelector('.tag-name');
-          if (nomTag) {
-            clonePaire(nomTag).forEach(function (n) { puce.appendChild(n); });
-          } else {
-            cloneSansBulle(p.source).forEach(function (n) { puce.appendChild(n); });
-          }
-          puce.addEventListener('pointerenter', function () {
-            if (epingle && courant && courant !== puce) { return; }
-            if (!epingle) { montrer(puce, false, true); }
-          });
-          puce.addEventListener('pointerleave', function () {
-            /* La garde compte : selon l'ordre de livraison des evenements, le
-               pointerleave de la puce quittee peut arriver apres le
-               pointerenter de la suivante, et fermer la boite qu'on vient
-               d'ouvrir. */
-            if (!epingle && courant === puce) { cacher(); }
-          });
-          puce.addEventListener('focus', function () { montrer(puce, true, true); });
-          puce.addEventListener('blur', function () {
-            if (epingle && courant === puce) { cacher(); }
-          });
-          /* Un clic epingle la boite ouverte : elle ne se referme plus au
-             pointerleave, seulement au tap exterieur ou a Echap. */
-          puce.addEventListener('click', function () {
-            montrer(puce, true, true);
-          });
-          li.appendChild(puce);
-
-          var dit = h('span', 'dm-tip');
-          clonePaire(p.bulle).forEach(function (n) { dit.appendChild(n); });
-          li.appendChild(dit);
+    d.choisis.forEach(function (p) {
+      var li = h('li', 'dm-item');
+      li.setAttribute('data-doc', p.bulle ? '1' : '0');
+      if (p.bulle) {
+        /* Une competence expliquee : un vrai bouton, un carre d'accent de
+           quatre unites et son infobulle a cote, hors du bouton, pour que
+           le nom du bouton reste le nom de la competence. */
+        var puce = h('button', 'dm-chip');
+        puce.type = 'button';
+        var carre = h('span', 'dm-chip-dot');
+        carre.setAttribute('aria-hidden', 'true');
+        puce.appendChild(carre);
+        var nomTag = p.source.querySelector('.tag-name');
+        if (nomTag) {
+          clonePaire(nomTag).forEach(function (n) { puce.appendChild(n); });
         } else {
-          /* Une competence sans definition reste un libelle plat : pas de
-             bouton, pas de carre d'accent, et survoler ce libelle referme
-             l'infobox au lieu de laisser le texte de la puce precedente. */
-          var etiq = h('span', 'dm-label');
-          cloneSansBulle(p.source).forEach(function (n) { etiq.appendChild(n); });
-          li.appendChild(etiq);
+          cloneSansBulle(p.source).forEach(function (n) { puce.appendChild(n); });
         }
-        ul.appendChild(li);
-      });
-      bloc.appendChild(ul);
-      /* Un groupe sans aucune puce phare n'a rien a dire dans la vue Essentiels :
-         il ne reste qu'un titre au-dessus du vide. Il garde sa place dans le
-         document et revient avec Tout afficher. */
-      if (!topIci) {
-        bloc.setAttribute('data-vide', '1');
-        bloc.setAttribute('data-vide-top', '1');
+        puce.addEventListener('pointerenter', function () {
+          if (epingle && courant && courant !== puce) { return; }
+          if (!epingle) { montrer(puce, false, true); }
+        });
+        puce.addEventListener('pointerleave', function () {
+          /* La garde compte : selon l'ordre de livraison des evenements, le
+             pointerleave de la puce quittee peut arriver apres le
+             pointerenter de la suivante, et fermer la boite qu'on vient
+             d'ouvrir. */
+          if (!epingle && courant === puce) { cacher(); }
+        });
+        puce.addEventListener('focus', function () { montrer(puce, true, true); });
+        puce.addEventListener('blur', function () {
+          if (epingle && courant === puce) { cacher(); }
+        });
+        /* Un clic epingle la boite ouverte : elle ne se referme plus au
+           pointerleave, seulement au tap exterieur ou a Echap. */
+        puce.addEventListener('click', function () {
+          montrer(puce, true, true);
+        });
+        li.appendChild(puce);
+
+        var dit = h('span', 'dm-tip');
+        clonePaire(p.bulle).forEach(function (n) { dit.appendChild(n); });
+        li.appendChild(dit);
+      } else {
+        /* Une competence sans definition reste un libelle plat : pas de
+           bouton, pas de carre d'accent, et survoler ce libelle referme
+           l'infobox au lieu de laisser le texte de la puce precedente. */
+        var etiq = h('span', 'dm-label');
+        cloneSansBulle(p.source).forEach(function (n) { etiq.appendChild(n); });
+        li.appendChild(etiq);
       }
-      grille.appendChild(bloc);
+      grille.appendChild(li);
     });
 
     corps.appendChild(grille);
-
-    /* Le compte du bouton est celui des puces reellement peintes dans ce
-       panneau, pas une promesse : il est lu dans le document construit. */
     var total = grille.querySelectorAll('.dm-item').length;
-    var commande = null;
-    var commandeTxt = null;
-    if (secondaires > 0) {
-      var pied = h('div', 'dm-pane-foot');
-      commande = h('button', 'dm-all');
-      commande.type = 'button';
-      commande.setAttribute('aria-expanded', 'false');
-      commande.setAttribute('aria-controls', grille.id);
-      commandeTxt = h('span', 'dm-all-txt');
-      commande.appendChild(commandeTxt);
-      commande.addEventListener('click', function () { basculerTout(i); });
-      pied.appendChild(commande);
-      corps.appendChild(pied);
-    }
 
     panneau.appendChild(corps);
     deck.appendChild(panneau);
@@ -462,11 +411,7 @@
       el: panneau,
       bouton: bouton,
       corps: corps,
-      commande: commande,
-      commandeTxt: commandeTxt,
-      total: total,
-      secondaires: secondaires,
-      tout: false
+      total: total
     };
   });
 
@@ -591,48 +536,15 @@
     appliquer(true);
   }
 
-  /* Le libelle de la commande dit le compte des puces du panneau, lu dans le
-     document construit : il suit donc la deduplication et aucune promesse
-     ecrite a la main ne peut le desynchroniser. */
-  function ecrireCommande(i) {
-    var p = panneaux[i];
-    if (!p.commandeTxt) { return; }
-    p.commandeTxt.textContent = p.tout
-      ? mot('reduire')
-      : mot('tout') + ' (' + p.total + ')';
-    if (p.commande) {
-      p.commande.setAttribute('aria-expanded', p.tout ? 'true' : 'false');
-      p.commande.setAttribute('aria-label', p.commandeTxt.textContent + ', '
-        + texte(p.bouton));
-    }
-  }
-
-  /* Une puce secondaire n'est peinte que si son panneau est en vue complete.
-     Le compte annonce suit la meme regle : il ne dit pas 53 competences quand
-     quinze sont a l'ecran. */
-  function compteVisibles(p) {
-    if (p.tout) { return p.total; }
-    return p.total - p.secondaires;
-  }
-
-  function basculerTout(i) {
-    var p = panneaux[i];
-    p.tout = !p.tout;
-    p.el.classList.toggle('is-tout', p.tout);
-    ecrireCommande(i);
-    /* Une puce secondaire qui vient d'apparaitre ne prend pas le focus : le
-       bouton le garde, et l'infobox se referme sur une puce devenue cachee. */
-    if (!p.tout) { cacher(); }
-    if (ouvert === i) { annoncerEtat(); }
-  }
-
+  /* Le compte annonce est celui des puces reellement dans la rangee, lu dans
+     le document construit : aucune promesse ecrite a la main. */
   function annoncerEtat() {
     if (ouvert === null) {
       annonceEtat.textContent = mot('ferme') + '.';
       return;
     }
     var p = panneaux[ouvert];
-    var n = compteVisibles(p);
+    var n = p.total;
     annonceEtat.textContent = texte(p.bouton) + ' : ' + mot('ouvert') + ', ' + n + ' '
       + mot(n > 1 ? 'plusieurs' : 'une') + '.';
   }
@@ -698,7 +610,6 @@
       }
     }
     if (annonceEtat.textContent) { annoncerEtat(); }
-    panneaux.forEach(function (p, i) { ecrireCommande(i); });
   }
 
   document.addEventListener('profile-langchange', relire);
@@ -718,7 +629,6 @@
   slot.appendChild(racineModule);
 
   appliquer(false);
-  panneaux.forEach(function (p, i) { ecrireCommande(i); });
 
   /* L'ancienne presentation est masquee par la feuille sous cette classe
      d'etat, posee sur ma propre section. Elle remplace six selecteurs :has() :

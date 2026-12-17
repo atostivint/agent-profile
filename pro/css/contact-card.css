@@ -1,10 +1,19 @@
 /* Carte de visite interactive de #contact : recto FUI, verso Windows XP Luna.
+   Depuis #120, le bloc carte est fusionne dans la colonne gauche de la
+   section, sous les coordonnees et la disponibilite, avec le bouton vCard :
+   un seul bloc face aux deux appels de droite.
    Objet autonome : aucune classe de langue n est stylee ici, le garde-fou
    inline de pro/index.html decide seul de .l-fr / .l-en. Les couleurs des deux
    faces sont fixes, comme celles de la boite UAC : elles ne dependent ni du
    theme clair/sombre, ni du mode Administrateur, et se mesurent une fois. Le
    bouton vCard, lui, emprunte les jetons du site et suit les quatre rendus. */
 
+/* #120 : le bloc vit desormais dans la colonne gauche de #contact, sous les
+   coordonnees et la disponibilite, face aux deux appels de droite ; le vide
+   qui separait les deux blocs est supprime. La scene garde sa largeur de
+   dessin (360 px) ; les actions passent sous la carte des que la colonne est
+   plus etroite que scene + bouton, ce qui est le cas en desktop comme en
+   mobile : le bouton vCard et sa note terminent le bloc fusionne. */
 .ccard-block {
   display: flex;
   flex-wrap: wrap;
@@ -132,6 +141,25 @@ html:not(.js) .ccard-block {
   color: #a9c2d1;
 }
 
+/* Hint de retournement adapte au pointeur (#120, audit F22) : a la souris on
+   clique, au doigt on touche. Les deux variantes sont dans le HTML statique,
+   chacun en paire l-fr / l-en comme le reste de la page ; seule leur
+   visibilite change, par media query, sans classe de langue et sans
+   JavaScript. Les memes classes servent au hint du verso Windows XP. */
+.ccard-hint-tactile {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .ccard-hint-fin {
+    display: none;
+  }
+
+  .ccard-hint-tactile {
+    display: inline;
+  }
+}
+
 .ccard-fui-mid {
   display: flex;
   flex-direction: column;
@@ -252,5 +280,32 @@ html:not(.js) .ccard-block {
   .ccard-face,
   .ccard-vcf {
     transition: none;
+  }
+}
+
+/* Rasterisation stable de la carte (bruit connu du controle 9 de
+   tests/pro-gate.mjs sur section#contact) : sans isolation, la phase de
+   rasterisation du texte des faces 3D depend des modules actifs autour
+   (nav, certs-coco, skills-registry) et un meme arbre mesurait jusqu'a
+   86 000 pixels d'ecart entre la page et elle-meme modules bloques, pour
+   un decalage d'un pixel sur une ligne de texte. contain: paint isole le
+   bloc dans son propre contexte de rendu et fige cette phase. Le padding
+   reserve la place de l'ombre portee (16 px au-dessus, 30 px sur les
+   cotes, 44 px en dessous) et de l'anneau de focus ; les marges negatives
+   la retirent du flux. Compensation exacte sur les cotes et en bas ;
+   en haut, la fusion de marges avec la marge basse de .dispo-meta
+   (14,4 px) retient max(14,4 ; 9,6) au lieu de max(14,4 ; 25,6), et le
+   padding-top de 16 px sur-compense : mesure a l'ecran, le bloc carte
+   (scene, bouton vCard, note) se pose 4,8 px plus bas que sans la regle.
+   Decalage mesure et negligeable, assume ; recalibrer demanderait de
+   coupler cette feuille a la marge de .dispo-meta, possedee par pro.css.
+   Sous 860 px la regle ne s'applique pas : les marges negatives
+   deborderaient de la colonne et la carte y occupe toute la largeur. */
+@media (min-width: 860px) {
+  .ccard-block {
+    contain: paint;
+    padding: 16px 30px 44px 30px;
+    margin-block: calc(1.6rem - 16px) -44px;
+    margin-inline: -30px;
   }
 }

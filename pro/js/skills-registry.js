@@ -1,5 +1,5 @@
-/* Module skills-registry : registre de competences, une fiche par entree.
-   Carte #39, corrigee par #57. Slots : #slot-skills-parcours et
+/* Module skills-registry : registre de competences, une infobox flottante par
+   slot. Carte #39, corrigee par #57 et #135. Slots : #slot-skills-parcours et
    #slot-skills-projets, places en fin de <section id="parcours"> et de
    <section id="projets">. Charge par pro/index.html en defer, apres les six
    modules de la table.
@@ -17,11 +17,13 @@
       #57 a retire le bloc "Competences citees" qui les rassemblait en bas de
       section ; #65 a retire la deduction par ordre qui choisissait l'etape.
    3. Le slot de chaque section garde ce qui lui appartient : sa region
-      vivante, vide au chargement. Aucune puce dans le slot, aucun titre,
-      aucune ligne d'aide.
-   4. Il affiche la definition d'une puce au survol, au focus et au tap, sous les
-      puces de son entree, et l'annonce une seule fois par geste dans la region
-      vivante de la section.
+      vivante, vide au chargement, et son infobox flottante, fermee au
+      chargement. Aucune puce dans le slot, aucun titre, aucune ligne d'aide.
+   4. Il affiche la definition d'une puce dans une infobox flottante, au
+      survol, au focus et au tap, calee par le script dans le viewport sans
+      pousser ni casser le flux (#135 : la boite inline .sr-proof sous les
+      puces est retiree), et l'annonce une seule fois par geste dans la
+      region vivante de la section.
    5. Il previent la page avec pro:module-ready, une seule fois, meme quand il
       peint deux slots : la porte de pro/ compte les emissions par module.
 
@@ -202,14 +204,37 @@
 
   /* --------------------------------------------------------------- peinture */
 
+  /* La carte flottante ouverte, s'il y en a une, sous la forme de sa fonction
+     de fermeture : une seule infobox a la fois sur la page, meme quand les
+     deux slots du module sont peints. Posee au niveau du module, parce que les
+     deux passages de peindre doivent se connaitre. */
+  var fermeCarteActive = null;
+
   function peindre(cible, registre, entrees, cibles, desc) {
-    /* La racine du slot : sa region vivante, et rien d'autre. Elle ne porte
-       aucune puce, c'est la correction de #57. */
+    /* La racine du slot : sa region vivante et son infobox flottante, et rien
+       d'autre. Elle ne porte aucune puce, c'est la correction de #57. */
     var racineSlot = h('div', 'sr-root');
     racineSlot.setAttribute('data-source', desc.nom);
     var vivant = h('p', 'sr-live');
     vivant.setAttribute('role', 'status');
     racineSlot.appendChild(vivant);
+
+    /* L'infobox flottante (#135) : la definition ne s'ouvre plus dans une
+       boite inline sous les puces, qui poussait le flux, mais dans cette
+       carte calee par le script dans le viewport, sur le mecanisme des autres
+       modules (#67 domains, #119 certs-coco). Elle est dite visuellement et
+       jamais lue : elle porte aria-hidden, et c'est la region vivante qui
+       prononce le nom et la definition. Deux voix pour un seul geste serait
+       une double annonce. */
+    var carte = h('div', 'sr-tipcard');
+    carte.setAttribute('role', 'tooltip');
+    carte.setAttribute('aria-hidden', 'true');
+    carte.hidden = true;
+    var carteNom = h('span', 'sr-tipcard-nom');
+    var carteDit = h('span', 'sr-tipcard-dit');
+    carte.appendChild(carteNom);
+    carte.appendChild(carteDit);
+    racineSlot.appendChild(carte);
     cible.appendChild(racineSlot);
 
     /* Le comparateur qui ferme la double annonce : un clic precede d'un
@@ -217,7 +242,8 @@
        ecritures dans une region vivante font deux annonces. Une region vivante
        par section, donc une seule voix par geste. */
     var derniereAnnonce = '';
-    var active = null;
+    var courant = null;
+    var epingle = false;
     var peintes = [];
 
     function annoncer(contenu) {
@@ -227,12 +253,97 @@
       vivant.textContent = phrase;
     }
 
+    /* Le placement de la carte : sous la puce, a huit pixels de son bas, et
+       recalee dans la fenetre quand elle deborderait a droite ou en bas.
+       Jamais au-dessus : la mesure de #90 sur les Reperes a montre qu'une
+       boite ouverte au-dessus recouvre le titre de section. Meme mecanisme que
+       l'infobox des puces de #119. */
+    function placer(puce) {
+      var r = puce.getBoundingClientRect();
+      var vw = racine.clientWidth || window.innerWidth;
+      var vh = racine.clientHeight || window.innerHeight;
+      var marge = 12;
+      var largeur = carte.offsetWidth;
+      var hauteur = carte.offsetHeight;
+      var gauche = Math.max(marge, Math.min(r.left, vw - largeur - marge));
+      var haut = r.bottom + 8;
+      if (haut + hauteur > vh - marge) {
+        haut = Math.max(marge, vh - hauteur - marge);
+      }
+      carte.style.left = Math.round(gauche) + 'px';
+      carte.style.top = Math.round(haut) + 'px';
+    }
+
+    function montrer(puce, competence, epingler) {
+      /* Une seule carte ouverte sur la page : celle de l'autre slot se ferme
+         avant que celle-ci ne s'ouvre. */
+      if (fermeCarteActive && fermeCarteActive !== cacher) { fermeCarteActive(); }
+      fermeCarteActive = cacher;
+      if (courant && courant !== puce) { courant.classList.remove('is-active'); }
+      courant = puce;
+      epingle = epingler;
+      puce.classList.add('is-active');
+      var contenu = {
+        nom: competence.libelle[langue()],
+        definition: competence.definition[langue()]
+      };
+      carteNom.textContent = contenu.nom;
+      carteDit.textContent = contenu.definition;
+      /* Une position provisoire sous la puce, posee avant l'affichage : la
+         carte n'a pas encore de largeur, et une boite qui parait au coin haut
+         gauche pendant une frame se voit. La pose exacte suit, puis une
+         seconde apres la frame suivante, pour une mise en page qui se
+         stabilise. Moins de mouvement : pas de seconde pose. */
+      var r = puce.getBoundingClientRect();
+      carte.style.left = Math.round(r.left) + 'px';
+      carte.style.top = Math.round(r.bottom + 8) + 'px';
+      carte.hidden = false;
+      placer(puce);
+      var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.requestAnimationFrame && !calme) {
+        window.requestAnimationFrame(function () {
+          if (courant === puce && !carte.hidden) { placer(puce); }
+        });
+      }
+      annoncer(contenu);
+    }
+
+    function cacher() {
+      if (carte.hidden) { return; }
+      carte.hidden = true;
+      /* Les textes sont effaces avec la carte : rien ne reste ecrit dans un
+         noeud que la page pourrait relire dans la langue d'avant. */
+      carteNom.textContent = '';
+      carteDit.textContent = '';
+      if (courant) { courant.classList.remove('is-active'); }
+      courant = null;
+      epingle = false;
+      if (fermeCarteActive === cacher) { fermeCarteActive = null; }
+    }
+
+    /* Les gestes qui ferment, poses une fois par slot peint : le defilement
+       (la carte est en position fixed, elle resterait peinte par-dessus le
+       contenu qui defile), Echap, et un tap hors d'une puce documentee quand
+       un clic a epingle la carte. Chacun ne fait rien tant que sa carte est
+       fermee. */
+    window.addEventListener('scroll', cacher, true);
+    window.addEventListener('resize', cacher);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !carte.hidden) { cacher(); }
+    });
+    document.addEventListener('pointerdown', function (ev) {
+      if (carte.hidden) { return; }
+      var cible = ev.target;
+      if (cible && typeof cible.closest === 'function' && cible.closest('button.sr-chip')) { return; }
+      cacher();
+    }, true);
+
     /* Les puces de chaque entree, posees dans l'entree que son id nomme. Le
-       remplissage est rejouable : une entree qui porte deja sa fiche est laissee
-       telle quelle, donc le second passage ne double rien, que le modele arrive
-       avant les identites de la frise ou apres. Une entree sans cible, ou dont
-       l'etape n'a pas d'accroche, n'est ni peinte ni enregistree : l'echec est
-       ferme entree par entree. */
+       remplissage est rejouable : une entree qui porte deja ses puces est
+       laissee telle quelle, donc le second passage ne double rien, que le
+       modele arrive avant les identites de la frise ou apres. Une entree sans
+       cible, ou dont l'etape n'a pas d'accroche, n'est ni peinte ni
+       enregistree : l'echec est ferme entree par entree. */
     function remplir(cibles) {
       (cibles || []).forEach(function (cibleEntree, index) {
         var entree = entrees[index];
@@ -244,38 +355,6 @@
         var racineModule = h('div', 'sr-entry');
         racineModule.setAttribute('data-source', desc.nom);
         var ul = h('ul', 'sr-chips');
-        var fiche = h('p', 'sr-proof');
-        var nom = h('span', 'sr-proof-nom');
-        var texte = h('span', 'sr-proof-texte');
-        fiche.appendChild(nom);
-        fiche.appendChild(texte);
-
-        var etat = { puce: null, nom: nom, texte: texte };
-
-        function fermer() {
-          if (etat.puce) { etat.puce.classList.remove('is-active'); }
-          etat.puce = null;
-          fiche.classList.remove('is-on');
-        }
-
-        function ouvrir(puce, competence) {
-          if (etat.puce === puce) { return; }
-          if (active && active !== etat) { active.fermer(); }
-          fermer();
-          active = etat;
-          etat.puce = puce;
-          puce.classList.add('is-active');
-          var contenu = {
-            nom: competence.libelle[langue()],
-            definition: competence.definition[langue()]
-          };
-          nom.textContent = contenu.nom;
-          texte.textContent = contenu.definition;
-          fiche.classList.add('is-on');
-          annoncer(contenu);
-        }
-
-        etat.fermer = fermer;
 
         cles.forEach(function (cle) {
           var competence = registre[cle];
@@ -286,9 +365,22 @@
             puce.type = 'button';
             puce.setAttribute('data-skill', cle);
             puce.appendChild(paire(competence.libelle));
-            puce.addEventListener('pointerenter', function () { ouvrir(puce, competence); });
-            puce.addEventListener('focus', function () { ouvrir(puce, competence); });
-            puce.addEventListener('click', function () { ouvrir(puce, competence); });
+            /* Le survol ouvre sans epingler, le focus et le clic epinglent :
+               la definition reste atteignable au clavier (focus sur la puce),
+               et le doigt qui tape epingle la carte jusqu'au tap exterieur ou
+               a Echap. Meme grammare de gestes que l'infobox de #67. */
+            puce.addEventListener('pointerenter', function () {
+              if (epingle && courant && courant !== puce) { return; }
+              if (!epingle) { montrer(puce, competence, false); }
+            });
+            puce.addEventListener('pointerleave', function () {
+              if (!epingle && courant === puce) { cacher(); }
+            });
+            puce.addEventListener('focus', function () { montrer(puce, competence, true); });
+            puce.addEventListener('blur', function () {
+              if (epingle && courant === puce) { cacher(); }
+            });
+            puce.addEventListener('click', function () { montrer(puce, competence, true); });
           } else {
             puce = h('span', 'sr-chip sr-chip-static');
             puce.setAttribute('data-skill', cle);
@@ -308,26 +400,19 @@
         });
 
         racineModule.appendChild(ul);
-        racineModule.appendChild(fiche);
         if (!poser(cibleEntree, racineModule, entree.genre)) { return; }
 
-        /* La fiche ouverte et le title des puces inertes, dans la langue neuve.
-           Le nom et le texte sont ecrits a plat : les paires de libelles basculent
-           seules, la fiche non, et un title n'accepte pas de paire : il se
-           reecrit, sinon il reste dans la langue du chargement. */
-        etat.relire = function () {
-          if (etat.puce) {
-            var competence = registre[etat.puce.getAttribute('data-skill')];
-            if (competence && competence.definition) {
-              nom.textContent = competence.libelle[langue()];
-              texte.textContent = competence.definition[langue()];
-            }
+        /* Le title des puces inertes, dans la langue neuve : un title
+           n'accepte pas de paire, il se reecrit, sinon il reste dans la langue
+           du chargement. Le contenu de la carte ouverte est relu par la racine
+           du slot, dans le relire rendu plus bas. */
+        peintes.push({
+          relire: function () {
+            racineModule.querySelectorAll('.sr-chip-static').forEach(function (puce) {
+              puce.title = mot('sansDefinition');
+            });
           }
-          racineModule.querySelectorAll('.sr-chip-static').forEach(function (puce) {
-            puce.title = mot('sansDefinition');
-          });
-        };
-        peintes.push(etat);
+        });
       });
     }
 
@@ -337,21 +422,24 @@
       racine: racineSlot,
       remplir: remplir,
       /* La region vivante ne se reecrit que si elle a deja parle : une annonce
-         gratuite au chargement serait du bruit. */
+         gratuite au chargement serait du bruit. La carte ouverte, elle, est
+         relue dans la langue neuve et replacee sous sa puce. */
       relire: function () {
-        var contenu = null;
-        if (active && active.puce) {
-          var competence = registre[active.puce.getAttribute('data-skill')];
+        if (courant && !carte.hidden) {
+          var competence = registre[courant.getAttribute('data-skill')];
           if (competence && competence.definition) {
-            contenu = {
+            var contenu = {
               nom: competence.libelle[langue()],
               definition: competence.definition[langue()]
             };
+            carteNom.textContent = contenu.nom;
+            carteDit.textContent = contenu.definition;
+            placer(courant);
+            if (derniereAnnonce) {
+              derniereAnnonce = contenu.nom + ' : ' + contenu.definition;
+              vivant.textContent = derniereAnnonce;
+            }
           }
-        }
-        if (derniereAnnonce && contenu) {
-          derniereAnnonce = contenu.nom + ' : ' + contenu.definition;
-          vivant.textContent = derniereAnnonce;
         }
         peintes.forEach(function (etat) { etat.relire(); });
       }
@@ -368,8 +456,8 @@
   var parcoursSlot = null;
 
   /* Les libelles sont des paires .l-fr / .l-en et la feuille de la page les
-     bascule seule. Reste ce que le module ecrit a plat : la fiche de l'entree
-     active, l'annonce deja faite et le title des puces inertes. */
+     bascule seule. Reste ce que le module ecrit a plat : le contenu de la
+     carte ouverte, l'annonce deja faite et le title des puces inertes. */
   function langueRelue() {
     etats.forEach(function (etat) {
       etat.racine.setAttribute('data-lang', langue());
@@ -389,7 +477,7 @@
      par etape, et l'identite de cette etape. Les deux temps de l'attente sont
      independants, le modele du registre et l'identite des etapes arrivent dans
      l'ordre qu'ils veulent, et le remplissage est rejouable : il ne peint que
-     les entrees qui n'ont pas encore leur fiche. Aucune identite publiee, donc
+     les entrees qui n'ont pas encore leurs puces. Aucune identite publiee, donc
      aucune cible, donc aucune puce : c'est l'echec ferme. */
   function remplirParcours() {
     if (!modeleLu || !parcoursSlot) { return; }

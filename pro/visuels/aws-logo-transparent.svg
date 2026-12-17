@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 112" aria-hidden="true" focusable="false">
-  <text x="2" y="68" fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="70" font-weight="700" letter-spacing="-4">aws</text>
-  <path d="M108 70 C 140 92, 176 90, 204 62" fill="none" stroke="#000000" stroke-width="10" stroke-linecap="round"/>
-  <path d="M194 50 L 212 58 L 198 75 Z" fill="#000000"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 28" aria-hidden="true" focusable="false">
+  <text x="24" y="15" text-anchor="middle" fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing=".04em">aws</text>
+  <path d="M9 20 Q24 27 38 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M35 18.5 L39.5 20 L37 23.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

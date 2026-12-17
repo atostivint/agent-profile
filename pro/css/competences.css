@@ -145,21 +145,22 @@
 
 /* #114 : une icone de ligne par categorie, au jeton d'accent. Elle est portee
    par le HTML statique de la section (aria-hidden) : le scan visuel ne depend
-   ni du script ni d'une feuille de module, et le trait prend currentColor.
+   ni du script ni d'une feuille de module, et le trace prend currentColor.
    #128 : sur desktop elle est l'element du milieu, apres le nom (order: 2),
-   sans marge propre : le gap du conteneur la separe du nom et des puces. */
+   sans marge propre : le gap du conteneur la separe du nom et des puces.
+   #133 : l'icone passe de 13 a 20 px et adopte le duotone Phosphor du reste
+   de la page (pro/PHOSPHOR-MIT.txt) : la silhouette est remplie au jeton
+   d'accent et le voile suit --icon-veil par la classe i-veil de pro.css,
+   comme les icones des missions. Le remplissage remplace le trait, trop fin
+   a 13 px pour des symboles reconnaissables. */
 #competences .cp-cat-ico {
   order: 2;
   flex: none;
-  width: 13px;
-  height: 13px;
+  width: 20px;
+  height: 20px;
   margin: 0;
   color: var(--accent);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  fill: currentColor;
 }
 
 #competences .cp-puces {

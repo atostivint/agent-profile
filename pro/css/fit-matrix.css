@@ -2,26 +2,27 @@
    Feuille dediee : aucune regle dans pro.css, aucun selecteur de langue.
    Trois colonnes alignees sur le desktop, une pile en mobile, zero debordement.
    Les couleurs sont mesurees AA (4.5:1 minimum) sur les quatre rendus :
-   Clair, Sombre, Administrateur sombre, Administrateur clair. */
+   Clair, Sombre, Administrateur sombre, Administrateur clair. La matrice est
+   ouverte : les filtres restent au-dessus, une seule ligne les separe des
+   lignes, et les trois signaux se lisent vert / ambre / rouge doux. */
 
 #fit .fit-matrix {
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 2px;
 
-  /* Jeu clair,Humain. Fond opaque : le contraste ne depend pas du degrade du fond. */
+  /* Jeu clair,Humain. Fond opaque : le contraste ne depend pas du degrade du fond.
+     Rouge doux : 6,83:1 du texte sur le fond, contre 6,87 pour le vert et 7,10
+     pour l ambre. */
   --fs-fg: #0f5c3c;
   --fs-bg: #dff2e6;
   --fs-bd: #9fcfb2;
   --ft-fg: #7a4304;
   --ft-bg: #fff0d6;
   --ft-bd: #e9c78d;
-  --fn-fg: #3f4a55;
-  --fn-bg: #e9eef4;
-  --fn-bd: #cfd9e3;
+  --no: #9d2018;
+  --no-soft: #fdeae8;
+  --no-bd: #dda9a3;
 }
 
 /* Sombre (choix explicite ou defaut avec JavaScript). */
@@ -32,9 +33,9 @@ html.js:not([data-theme="light"]) #fit .fit-matrix {
   --ft-fg: #ffd38a;
   --ft-bg: #30220a;
   --ft-bd: #70541f;
-  --fn-fg: #b3c3d0;
-  --fn-bg: #18242e;
-  --fn-bd: #2a3a47;
+  --no: #ff9d94;
+  --no-soft: #341816;
+  --no-bd: #6d3731;
 }
 
 /* Sans JavaScript, le systeme choisit le fond sombre. */
@@ -46,9 +47,9 @@ html.js:not([data-theme="light"]) #fit .fit-matrix {
     --ft-fg: #ffd38a;
     --ft-bg: #30220a;
     --ft-bd: #70541f;
-    --fn-fg: #b3c3d0;
-    --fn-bg: #18242e;
-    --fn-bd: #2a3a47;
+    --no: #ff9d94;
+    --no-soft: #341816;
+    --no-bd: #6d3731;
   }
 }
 
@@ -60,9 +61,9 @@ html[data-ray="xray"]:not([data-theme="light"]) #fit .fit-matrix {
   --ft-fg: #ffd990;
   --ft-bg: #2c1f06;
   --ft-bd: #6b5220;
-  --fn-fg: #b7cde0;
-  --fn-bg: #0a1f33;
-  --fn-bd: #16334b;
+  --no: #ffb0a8;
+  --no-soft: #2e1512;
+  --no-bd: #7a3c34;
 }
 
 /* Administrateur clair : un accent assombri, lisible sur le papier froid. */
@@ -73,9 +74,9 @@ html[data-ray="xray"][data-theme="light"] #fit .fit-matrix {
   --ft-fg: #743e02;
   --ft-bg: #fff1d7;
   --ft-bd: #e4c585;
-  --fn-fg: #27455c;
-  --fn-bg: #e6eef6;
-  --fn-bd: #c6d8e8;
+  --no: #96271c;
+  --no-soft: #fdeae7;
+  --no-bd: #dfaea7;
 }
 
 /* Nom accessible du groupe de filtres, visible des lecteurs d ecran seulement. */
@@ -97,7 +98,6 @@ html[data-ray="xray"][data-theme="light"] #fit .fit-matrix {
   flex-wrap: wrap;
   gap: .4rem;
   padding: .7rem .8rem;
-  border-bottom: 1px solid var(--rule);
 }
 
 #fit .fit-filter {
@@ -120,8 +120,8 @@ html[data-ray="xray"][data-theme="light"] #fit .fit-matrix {
 }
 
 #fit .fit-filter[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--sel);
+  color: var(--ink);
   border-color: var(--accent);
 }
 
@@ -135,6 +135,7 @@ html[data-ray="xray"][data-theme="light"] #fit .fit-matrix {
 #fit .fit-rows {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
 }
 
 #fit .fit-row {
@@ -187,9 +188,9 @@ html[data-ray="xray"][data-theme="light"] #fit .fit-matrix {
 }
 
 #fit .sig-no {
-  color: var(--fn-fg);
-  background: var(--fn-bg);
-  border-color: var(--fn-bd);
+  color: var(--no);
+  background: var(--no-soft);
+  border-color: var(--no-bd);
 }
 
 #fit .fit-axis {

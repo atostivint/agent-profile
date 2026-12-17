@@ -19,8 +19,8 @@
    pourcentage, aucune coordonnee : chaque trait du cadre dit une chose vraie,
    et le cadre lui-meme n'est qu'un contour. Les panneaux portent le nom de
    leur domaine, l'icone de ce nom, le losange de leur etat ouvert ou ferme, et
-   rien d'autre ; les puces portent leur nom, et un carre d'accent de quatre
-   unites quand le document publie leur definition. Le panneau ouvert montre
+   rien d'autre ; les puces portent leur nom, sur le gabarit unique des puces
+   de competences de la page (#124). Le panneau ouvert montre
    une rangee plate des competences phares du domaine, sans sous-groupe :
    l'inventaire complet vit dans sa propre section #competences. */
 
@@ -317,40 +317,35 @@ html #slot-domains [hidden] {
   max-width: 100%;
 }
 
-/* Les puces fines demandees par la carte : 11.5 px de corps, deux unites en
-   haut et en bas, sept sur les cotes. Une puce documentee est un bouton, cernee
-   d'un filet de --ink-3, donc lisible comme une cible (le seuil non textuel est
-   3:1, et --rule y plafonne a 1,4:1) ; une puce sans definition est un libelle
-   plat, sans filet, sur le fond des filets. */
+/* #124 : la puce est desormais partout celle de 03 Competences (#competences
+   .cp-chip dans competences.css) : plat rectangulaire, 11.5 px de corps, deux
+   unites en haut et en bas, sept sur les cotes, mono, fond --rule-soft et
+   texte --ink-2, sans filet au repos. Une puce documentee reste un bouton :
+   son infobox s'ouvre au survol et au focus, avec le meme surlignage (fond
+   --sel, texte --ink, filet --accent) ; une puce sans definition est un
+   libelle plat, sans filet. #124 retire aussi l'ancien carre d'accent
+   (.dm-chip-dot), sa regle CSS et le span que le script posait : plus aucune
+   puce ne porte de marqueur visuel interne. */
 #slot-domains .dm-chip,
 #slot-domains .dm-label {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   max-width: 100%;
-  padding: 1px 6px;
+  padding: 2px 7px;
   border: 1px solid transparent;
+  border-radius: 0;
   background-color: var(--rule-soft);
   color: var(--ink-2);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.5;
   text-align: start;
   overflow-wrap: anywhere;
 }
 
 #slot-domains .dm-chip {
-  border-color: var(--ink-3);
-  background-color: var(--bg);
   cursor: pointer;
   transition: border-color .16s ease, background-color .16s ease, color .16s ease;
-}
-
-#slot-domains .dm-chip-dot {
-  flex: none;
-  width: 4px;
-  height: 4px;
-  background-color: var(--accent);
 }
 
 #slot-domains .dm-chip:hover,
@@ -373,23 +368,12 @@ html #slot-domains [hidden] {
    l'inventaire complet, filtrable et repliable. Rien n'est perdu : le panneau
    ouvert montre les six puces phares du domaine, le reste est plus bas. */
 
-/* En mode Administrateur, les vingt-neuf definitions passent sous leur puce,
-   comme avant : la couche machine reste lisible d'un coup d'oeil. En mode
-   Humain, la definition vit dans l'infobox flottante, sur demande. */
+/* #128 : la definition ne s'etale jamais sous les puces, dans aucun mode.
+   Elle vit dans l'infobox flottante, sur demande, au survol comme au focus.
+   Le span .dm-tip reste dans le DOM : le script en lit le texte pour remplir
+   l'infobox, un display: none ne l'en prive pas. */
 #slot-domains .dm-tip {
   display: none;
-}
-
-[data-ray="xray"] #slot-domains .dm-tip {
-  display: block;
-  margin-block-start: .3rem;
-  padding-block-start: .3rem;
-  max-width: 62ch;
-  border-top: 1px dashed var(--rule);
-  font-family: var(--face);
-  font-size: .78rem;
-  line-height: 1.5;
-  color: var(--ink-2);
 }
 
 /* --------------------------------------------------------------- infobox */

@@ -351,14 +351,12 @@
       var li = h('li', 'dm-item');
       li.setAttribute('data-doc', p.bulle ? '1' : '0');
       if (p.bulle) {
-        /* Une competence expliquee : un vrai bouton, un carre d'accent de
-           quatre unites et son infobulle a cote, hors du bouton, pour que
-           le nom du bouton reste le nom de la competence. */
+        /* Une competence expliquee : un vrai bouton et son infobulle a cote,
+           hors du bouton, pour que le nom du bouton reste le nom de la
+           competence. #124 : plus de carre d'accent dans la puce, le gabarit
+           unique des puces de la page n'en porte pas. */
         var puce = h('button', 'dm-chip');
         puce.type = 'button';
-        var carre = h('span', 'dm-chip-dot');
-        carre.setAttribute('aria-hidden', 'true');
-        puce.appendChild(carre);
         var nomTag = p.source.querySelector('.tag-name');
         if (nomTag) {
           clonePaire(nomTag).forEach(function (n) { puce.appendChild(n); });

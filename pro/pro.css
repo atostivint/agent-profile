@@ -286,28 +286,28 @@ html[data-ray="xray"][data-theme="light"] {
   --amb-y: 18%;
 }
 
-/* La grille du mode Administrateur : un fond de machine, pas un decor. Le
-   rideau est la seule facon de reveler la grille autour du pointeur sans
+/* La trame du mode Administrateur : un fond de machine, pas un decor. Le
+   rideau est la seule facon de reveler la trame autour du pointeur sans
    couche devant le texte : une couche fixe devrait porter un z-index, et
    l'echelle du contrat (10, 20, 25, 30, 40, 60) n'a pas de place pour un fond.
    Les deux halos passent devant le rideau, donc ils restent visibles partout.
    Sans pointeur fin, le rayon du rideau depasse la page (voir plus bas) et la
-   grille reste entiere. */
+   trame reste entiere. #124 : la trame est un semis de micro-points tous les
+   24 px, qui remplace l'ancien quadrillage de cahier (filets 32 px et lignes
+   de 4 px), trop presente derriere le texte. */
 [data-ray="xray"] body {
   background-image:
     radial-gradient(900px 460px at 50% -6%, var(--depth-1), transparent 70%),
     radial-gradient(760px 400px at 92% 6%, var(--depth-2), transparent 72%),
     radial-gradient(var(--amb-r) circle at var(--amb-x) var(--amb-y), transparent 0 34%, var(--bg) 78%),
-    repeating-linear-gradient(to bottom, var(--grille) 0 1px, transparent 1px 4px),
-    linear-gradient(to right, var(--grille) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grille) 1px, transparent 1px);
-  background-size: auto, auto, auto, auto, 32px 32px, 32px 32px;
-  background-position: 0 0, 0 0, 0 0, 0 0, -1px -1px, -1px -1px;
-  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, repeat;
+    radial-gradient(circle at 1px 1px, var(--grille) 1px, transparent 0);
+  background-size: auto, auto, auto, 24px 24px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 
 /* Sans pointeur fin, il n'y a pas de curseur a suivre : le rideau s'ouvre au
-   dela de la page et la grille du poste avance se montre entiere. */
+   dela de la page et la trame du poste avance se montre entiere. */
 @media (hover: none), (pointer: coarse) {
   :root {
     --amb-r: 2600px;
@@ -668,28 +668,13 @@ html[lang="en"] .fr-only {
 }
 
 .hero-top + .hero-links {
-  margin-block-start: 1.7rem;
+  /* Carte #125 : la rangee de liens remonte sous les colonnes, la pile du
+     hero perd le declencheur du mode parti en pied de page. */
+  margin-block-start: 1.2rem;
 }
 
-/* Carte #112 : le declencheur du mode a quitte la rangee des liens pour une
-   ligne a part, en retrait. Il garde sa cible de 44 px et son bouclier, mais
-   perd la pastille : encre discrète, filet transparent, et le cadre n'apparait
-   qu'au survol. Le mode reste une porte d'entree, pas une action principale. */
-.hero-mode {
-  margin-block: .9rem 0 0;
-}
-
-.hero-mode .mode-trigger {
-  border-color: transparent;
-  background: transparent;
-  color: var(--ink-2);
-}
-
-.hero-mode .mode-trigger:hover {
-  border-color: var(--rule);
-  background: var(--panel);
-  color: var(--ink);
-}
+/* Carte #125 : le declencheur du mode a quitte le hero ; ses styles vivent
+   maintenant avec le pied de page, dans .pied-mode plus bas. */
 
 /* Signature 2 : status line discrète, disponibilité et localisation.
    Carte #112 : elle vit sous le role, dans le bloc identite, plus en bas du
@@ -2456,6 +2441,51 @@ html.is-locked {
   color: var(--ink-3);
 }
 
+/* #124 : le lien retro s'affiche en Tahoma, la police des fenetres qu'il
+   ouvre, seul dans la rangee du pied qui garde sa police habituelle. */
+#lien-retro {
+  font-family: Tahoma, "Segoe UI", sans-serif;
+}
+
+/* Carte #125 : le declencheur du mode administrateur en pied de page, cache
+   derriere une icone discrete. Le bouclier seul peint, en encre --ink-3 ;
+   le filet est transparent et le cadre n'apparait qu'au survol et au focus
+   clavier. La cible garde ses 44 px. Les libelles .mode-val portent la
+   classe .sr-only dans le HTML : ils restent le nom accessible du bouton,
+   que la feuille fait suivre le mode courant, sans rien peindre. En mode
+   Administrateur, la regle [data-ray="xray"] .mode-trigger plus bas donne
+   au bouton le fond --panel, qui dit l'etat actif. Sans JavaScript, la
+   regle html:not(.js) .mode-trigger masque le bouton. */
+.pied-mode {
+  margin-block: .9rem 0 0;
+}
+
+.pied-mode .mode-trigger {
+  position: relative;
+  min-width: 44px;
+  justify-content: center;
+  padding: .3rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-3);
+}
+
+.pied-mode .mode-trigger .i {
+  color: var(--ink-3);
+}
+
+.pied-mode .mode-trigger:hover,
+.pied-mode .mode-trigger:focus-visible {
+  border-color: var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.pied-mode .mode-trigger:hover .i,
+.pied-mode .mode-trigger:focus-visible .i {
+  color: var(--accent);
+}
+
 /* Signature 3 : le lien discret vers la version rétro est ci-dessus, dans
    .pied-links. Signature 4 : la phrase d'humour du pied est .coco. */
 
@@ -2779,12 +2809,13 @@ html.is-locked {
     font-size: 1.55rem;
   }
 
-  /* Carte #112 : plus d'empilement en escalier des pastilles d'action. Elles
-     passent en colonne, chacune sur toute la largeur, dans l'ordre du
-     document, et le pouce tombe sur une cible de 44 px pleine largeur. */
+  /* Carte #125 : sous 560 px les pastilles ne s'empilent plus en une colonne
+     pleine largeur : cinq cibles de 44 px empilees pesaient sur la premiere
+     vue. Elles passent sur deux colonnes de largeur egale, dans l'ordre du
+     document, sans escalier, et le pouce garde une cible de 44 px. */
   .hero-links {
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero-links a {
@@ -2811,6 +2842,13 @@ html.is-locked {
 @media (max-width: 360px) {
   :root {
     --pad: .9rem;
+  }
+
+  /* Carte #125 : a 360 px une demi-colonne ne suffit pas au libelle le plus
+     long ("A propos de cette page") ; les pastilles repassent sur une seule
+     colonne. */
+  .hero-links {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-lead {

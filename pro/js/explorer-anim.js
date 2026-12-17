@@ -91,8 +91,8 @@
       'Reading the diagram: a decision in under 2 s towards low, medium or high, a direct fallback and a budget for the LLM.'
     ],
     'hermes-vitals-light': [
-      'À lire dans la capture : la pastille affiche CPU 75 %, Load 1.27, 2.8G free et waited 19s/60, et le panneau latéral détaille mode, charge sur 1, 5 et 15 min, RAM, disque, réseau et passerelle.',
-      'To read in the capture: the pill shows CPU 75%, Load 1.27, 2.8G free and waited 19s/60, and the side panel details mode, load over 1, 5 and 15 min, RAM, disk, network and gateway.'
+      'À lire dans la capture : la pastille affiche CPU 75 %, Load 1.27, 2.8G free et waited 19s/60 ; le panneau latéral liste le mode, le CPU et ses coeurs, trois valeurs de Load, la RAM, 2 sessions actives et Hermes running (dashboard 1, gateway 1).',
+      'To read in the capture: the pill shows CPU 75%, Load 1.27, 2.8G free and waited 19s/60; the side panel lists the mode, the CPU and its cores, three Load values, the RAM, 2 active sessions and Hermes running (dashboard 1, gateway 1).'
     ],
     'hermes-whoami': [
       'L\'image montre le composeur de Hermes Desktop : pastille sandbox, modèle et point de couleur du profil, repris dans le rail latéral.',

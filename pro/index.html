@@ -1520,55 +1520,68 @@ html[lang="en"] .fr-only { display: none; }
 <section id="contact" aria-labelledby="t-contact">
   <p class="label"><span aria-hidden="true">10</span></p>
   <h2 id="t-contact">Contact</h2>
-  <!-- Deux colonnes en desktop : a gauche le bloc contact fusionne (#120),
-       coordonnees, disponibilite, carte de visite 3D et vCard reunis en un
-       seul bloc face aux deux appels de droite ; sur mobile, le bloc
-       fusionne passe avant les appels. -->
+  <!-- Deux colonnes en desktop : a gauche la carte de visite unifiee (#126),
+       qui porte en elle-meme l'email cliquable, les liens directs, la
+       disponibilite et le bouton vCard ; a droite les deux appels. Sur
+       mobile, la carte passe avant les appels. -->
   <div class="contact-grid">
     <div class="contact-side">
-      <p class="contact-mail"><a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a></p>
-      <ul class="contact-links">
-        <li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li><li><a href="https://x.com/atostivint">X (Twitter)</a></li><li><a href="https://github.com/atostivint">GitHub</a></li><li><a href="https://hashnode.com/@atostivint">Blog</a></li><li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
-      </ul>
-      <p class="dispo"><span class="l-fr" lang="fr">Ouvert aux postes d'architecte et de tech lead, et aux missions de conseil.</span><span class="l-en" lang="en">Open to architect and tech-lead roles, and to consulting engagements.</span></p>
-      <p class="dispo-meta"><span class="l-fr" lang="fr">Rémunération, date de démarrage, préavis : </span><span class="l-en" lang="en">Pay, start date, notice period: </span><span class="l-fr" lang="fr">sur demande</span><span class="l-en" lang="en">on request</span></p>
       <!-- Carte de visite interactive (#88), fusionnee au bloc contact
-           (#120) : recto FUI, verso Windows XP Luna. HTML statique, aucun
-           slot et aucun evenement pro:module-ready : la carte n'est pas un
-           module de la table pro/MODULES.md. Le garde-fou de langue inline
-           masque la mauvaise langue, comme partout ailleurs dans la page.
-           Le hint de retournement porte deux variantes, souris et tactile,
-           basculees par media query (pointer: coarse) dans contact-card.css. -->
+           (#120) puis unifiee (#126) : le recto FUI porte les coordonnees,
+           les liens, la disponibilite et le bouton vCard, le verso est une
+           fenetre Windows XP Luna. HTML statique, aucun slot et aucun
+           evenement pro:module-ready : la carte n'est pas un module de la
+           table pro/MODULES.md. Le garde-fou de langue inline masque la
+           mauvaise langue, comme partout ailleurs dans la page. Le
+           retournement se fait par les deux boutons dedies (le hint du
+           recto et la croix rouge du verso), jamais par un clic sur la
+           scene, pour que l'email et les liens restent cliquables. Le hint
+           porte deux variantes, souris et tactile, basculees par media
+           query (pointer: coarse) dans contact-card.css. -->
       <div class="ccard-block">
-        <div class="ccard-scene" id="contact-card" role="button" tabindex="0" aria-pressed="false">
+        <div class="ccard-scene" id="contact-card">
           <div class="ccard-card">
             <div class="ccard-face ccard-fui">
               <div class="ccard-fui-top">
                 <span class="ccard-mono ccard-name">ALEXANDRE TOSTIVINT</span>
-                <span class="ccard-mono ccard-hint"><span class="ccard-hint-fin"><span class="l-fr" lang="fr">CLIQUEZ POUR RETOURNER ↻</span><span class="l-en" lang="en">CLICK TO FLIP ↻</span></span><span class="ccard-hint-tactile"><span class="l-fr" lang="fr">TOUCHEZ POUR RETOURNER ↻</span><span class="l-en" lang="en">TAP TO FLIP ↻</span></span></span>
+                <button type="button" class="ccard-flip" id="contact-flip"><span class="ccard-hint-fin"><span class="l-fr" lang="fr">CLIQUEZ POUR RETOURNER ↻</span><span class="l-en" lang="en">CLICK TO FLIP ↻</span></span><span class="ccard-hint-tactile"><span class="l-fr" lang="fr">TOUCHEZ POUR RETOURNER ↻</span><span class="l-en" lang="en">TAP TO FLIP ↻</span></span></button>
               </div>
               <div class="ccard-fui-mid">
                 <span class="ccard-role"><span class="l-fr" lang="fr">Architecte Cloud Senior</span><span class="l-en" lang="en">Senior Cloud Architect</span></span>
                 <span class="ccard-stack"><span class="l-fr" lang="fr">AWS · Azure · GCP · FinOps · Agents IA</span><span class="l-en" lang="en">AWS · Azure · GCP · FinOps · AI Agents</span></span>
+                <p class="ccard-mail"><a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a></p>
+                <ul class="ccard-links">
+                  <li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li>
+                  <li><a href="https://x.com/atostivint">X (Twitter)</a></li>
+                  <li><a href="https://github.com/atostivint">GitHub</a></li>
+                  <li><a href="https://hashnode.com/@atostivint">Blog</a></li>
+                  <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
+                </ul>
+                <p class="ccard-dispo"><span class="l-fr" lang="fr">Ouvert aux postes d'architecte et de tech lead, et aux missions de conseil.</span><span class="l-en" lang="en">Open to architect and tech-lead roles, and to consulting engagements.</span></p>
+                <p class="ccard-dispo-meta"><span class="l-fr" lang="fr">Rémunération, date de démarrage, préavis : sur demande</span><span class="l-en" lang="en">Pay, start date, notice period: on request</span></p>
               </div>
               <div class="ccard-fui-bottom">
                 <span class="ccard-mono"><span class="l-fr" lang="fr">Rennes / Paris / UE</span><span class="l-en" lang="en">Rennes / Paris / EU</span></span>
                 <span class="ccard-mono ccard-url">alexandre.tostivint.bzh</span>
               </div>
+              <div class="ccard-vcf-zone">
+                <button type="button" class="ccard-vcf" id="contact-vcf"><span class="l-fr" lang="fr">Télécharger la vCard (.vcf)</span><span class="l-en" lang="en">Download vCard (.vcf)</span></button>
+                <p class="ccard-note"><span class="l-fr" lang="fr">Fiche générée dans le navigateur, sans téléphone ni donnée privée.</span><span class="l-en" lang="en">Generated in the browser, no phone number or private data.</span></p>
+              </div>
             </div>
             <div class="ccard-face ccard-xp">
-              <div class="ccard-xp-bar"><span>Alexandre_Card.exe</span><span class="ccard-xp-x" aria-hidden="true">[x]</span></div>
+              <div class="ccard-xp-bar">
+                <span class="ccard-xp-ico" aria-hidden="true"></span>
+                <span class="ccard-xp-title">Alexandre_Card.exe</span>
+                <button type="button" class="ccard-xp-x" id="contact-flip-back"><span aria-hidden="true">&#215;</span></button>
+              </div>
               <div class="ccard-xp-body">
                 <strong><span class="l-fr" lang="fr">Mode nostalgie activé</span><span class="l-en" lang="en">Nostalgia mode enabled</span></strong>
                 <span><span class="l-fr" lang="fr">Un clin d'œil au portail XP et à Coco, ma perruche ondulée (décembre 2019).</span><span class="l-en" lang="en">A nod to the XP portal and to Coco, my budgie (December 2019).</span></span>
-                <span class="ccard-xp-hint"><span class="ccard-hint-fin"><span class="l-fr" lang="fr">Cliquez ou appuyez sur Entrée pour revenir au recto FUI.</span><span class="l-en" lang="en">Click or press Enter to return to the FUI front.</span></span><span class="ccard-hint-tactile"><span class="l-fr" lang="fr">Touchez la carte pour revenir au recto FUI.</span><span class="l-en" lang="en">Tap the card to return to the FUI front.</span></span></span>
+                <span class="ccard-xp-hint"><span class="ccard-hint-fin"><span class="l-fr" lang="fr">Cliquez sur la croix rouge pour revenir au recto FUI.</span><span class="l-en" lang="en">Click the red cross to return to the FUI front.</span></span><span class="ccard-hint-tactile"><span class="l-fr" lang="fr">Touchez la croix rouge pour revenir au recto FUI.</span><span class="l-en" lang="en">Tap the red cross to return to the FUI front.</span></span></span>
               </div>
             </div>
           </div>
-        </div>
-        <div class="ccard-actions">
-          <button type="button" class="ccard-vcf" id="contact-vcf"><span class="l-fr" lang="fr">Télécharger la vCard (.vcf)</span><span class="l-en" lang="en">Download vCard (.vcf)</span></button>
-          <p class="ccard-note"><span class="l-fr" lang="fr">Fiche générée dans le navigateur, sans téléphone ni donnée privée.</span><span class="l-en" lang="en">Generated in the browser, no phone number or private data.</span></p>
         </div>
       </div>
     </div>

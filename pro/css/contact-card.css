@@ -1,19 +1,21 @@
 /* Carte de visite interactive de #contact : recto FUI, verso Windows XP Luna.
-   Depuis #120, le bloc carte est fusionne dans la colonne gauche de la
-   section, sous les coordonnees et la disponibilite, avec le bouton vCard :
-   un seul bloc face aux deux appels de droite.
+   Depuis #126, la carte est le composant unifie du contact : le recto porte
+   l'email cliquable, les liens directs, la disponibilite, la mention "sur
+   demande" et le bouton vCard, qui etaient affiches au-dessus d'elle en
+   doublon. Le retournement se fait par deux boutons dedies (le hint du recto,
+   la croix rouge du verso), jamais par un clic sur la scene : l'email et les
+   liens du recto restent cliquables. Le verso reprend les recettes Luna du
+   site retro (css/theme-modern.css, css/projects-explorer.css) : barre de
+   titre a degradé mesure, icone de fenetre, bouton rouge [x], cadre 3 px
+   #0054e3, Tahoma, fond #ece9d8.
    Objet autonome : aucune classe de langue n est stylee ici, le garde-fou
    inline de pro/index.html decide seul de .l-fr / .l-en. Les couleurs des deux
    faces sont fixes, comme celles de la boite UAC : elles ne dependent ni du
-   theme clair/sombre, ni du mode Administrateur, et se mesurent une fois. Le
-   bouton vCard, lui, emprunte les jetons du site et suit les quatre rendus. */
+   theme clair/sombre, ni du mode Administrateur, et se mesurent une fois. */
 
-/* #120 : le bloc vit desormais dans la colonne gauche de #contact, sous les
-   coordonnees et la disponibilite, face aux deux appels de droite ; le vide
-   qui separait les deux blocs est supprime. La scene garde sa largeur de
-   dessin (360 px) ; les actions passent sous la carte des que la colonne est
-   plus etroite que scene + bouton, ce qui est le cas en desktop comme en
-   mobile : le bouton vCard et sa note terminent le bloc fusionne. */
+/* #126 : le bloc ne contient plus que la scene, toutes les commandes ayant
+   rejoint le recto. Il reste le premier enfant de la colonne gauche de
+   #contact, face aux deux appels de droite. */
 .ccard-block {
   display: flex;
   flex-wrap: wrap;
@@ -22,28 +24,25 @@
   margin-block: 1.6rem 0;
 }
 
-/* Sans JavaScript, la carte ne peut pas tourner et le bouton ne peut rien
-   telecharger : rien n est affiche, comme les autres commandes du site. */
-html:not(.js) .ccard-block {
+/* Sans JavaScript, la carte ne peut ni tourner ni telecharger : les trois
+   commandes sont masquees et le verso aussi, mais le recto reste lisible,
+   porte par le HTML statique : c est lui qui donne ses coordonnees a un
+   visiteur sans JavaScript, comme le reste du contenu de la page. */
+html:not(.js) .ccard-flip,
+html:not(.js) .ccard-xp-x,
+html:not(.js) .ccard-vcf-zone,
+html:not(.js) .ccard-xp {
   display: none;
 }
 
+/* La scene garde sa largeur de dessin (420 px sur desktop, toute la colonne
+   en dessous) ; sa hauteur vient du recto, dans le flux : la carte grandit
+   avec son contenu, dans les deux langues et a toutes largeurs, au lieu
+   d un ratio fixe qui rognerait le texte. */
 .ccard-scene {
-  flex: 0 1 360px;
-  width: min(360px, 100%);
-  aspect-ratio: 360 / 210;
+  flex: 0 1 420px;
+  width: min(420px, 100%);
   perspective: 1000px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.ccard-scene:focus {
-  outline: none;
-}
-
-.ccard-scene:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
 }
 
 .ccard-card {
@@ -53,19 +52,19 @@ html:not(.js) .ccard-block {
 }
 
 .ccard-face {
-  position: absolute;
-  inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: .5rem;
+  gap: .55rem;
   padding: 1.1rem 1.2rem;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transition: transform .55s cubic-bezier(.22, 1, .36, 1), opacity 0s linear .275s;
 }
 
+/* Le recto est dans le flux : c est lui qui donne sa hauteur a la carte. Le
+   verso est pose par-dessus, aux memes dimensions (inset: 0). */
 .ccard-fui {
+  position: relative;
   transform: rotateY(0deg);
   opacity: 1;
   pointer-events: auto;
@@ -78,16 +77,25 @@ html:not(.js) .ccard-block {
   box-shadow: 0 14px 30px rgba(0, 0, 0, .32);
 }
 
+/* Verso Windows XP Luna : les recettes sont celles du site retro, mesurees
+   sur ses fenetres (css/theme-modern.css, jetons --wdg-* de html[data-theme=
+   "xp"] ; css/projects-explorer.css, .proj-win / .proj-bar / .proj-btn) :
+   cadre 3 px #0054e3 aux angles haut arrondis, barre de titre au degrade Luna
+   mesure, bouton de fermeture au radial rouge, Tahoma, face #ece9d8. */
 .ccard-xp {
+  position: absolute;
+  inset: 0;
   transform: rotateY(180deg);
   opacity: 0;
   pointer-events: none;
+  gap: 0;
   padding: 0;
-  border: 2px solid #0054e3;
-  border-radius: 6px 6px 0 0;
+  border: 3px solid #0054e3;
+  border-radius: 8px 8px 0 0;
   background: #ece9d8;
   color: #1a1a1a;
-  font-family: Tahoma, "Segoe UI", sans-serif;
+  font-family: Tahoma, Verdana, sans-serif;
+  box-shadow: 0 12px 30px rgba(10, 36, 106, .38);
 }
 
 .ccard-scene.is-flipped .ccard-fui {
@@ -109,17 +117,22 @@ html:not(.js) .ccard-block {
   line-height: 1.35;
 }
 
-/* Les deux lignes du recto restent sur une seule ligne a 360px comme a
-   1440px : le nom et le hint en haut, la ville et l'URL en bas. Le texte
-   raccourci du hint (voir pro/index.html) tient dans cette largeur. */
-.ccard-fui-top,
+/* La ligne du haut porte le nom et le bouton de retournement ; elle peut
+   passer sur deux lignes a 360 px, le bouton dessous le nom. */
+.ccard-fui-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .3rem .5rem;
+}
+
 .ccard-fui-bottom {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: .1rem .5rem;
-  white-space: nowrap;
 }
 
 .ccard-fui-top .ccard-mono,
@@ -137,8 +150,27 @@ html:not(.js) .ccard-block {
   font-weight: 600;
 }
 
-.ccard-hint {
+/* Le bouton de retournement du recto : le hint lui-meme est le bouton, en
+   mono discret bordé de cyan. C est la seule zone cliquable qui tourne la
+   carte cote recto. */
+.ccard-flip {
+  padding: .22rem .45rem;
+  border: 1px solid rgba(94, 200, 232, .45);
+  border-radius: 3px;
+  background: transparent;
   color: #a9c2d1;
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .06em;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease;
+}
+
+.ccard-flip:hover {
+  border-color: #5ec8e8;
+  color: #eaf4fb;
 }
 
 /* Hint de retournement adapte au pointeur (#120, audit F22) : a la souris on
@@ -163,7 +195,7 @@ html:not(.js) .ccard-block {
 .ccard-fui-mid {
   display: flex;
   flex-direction: column;
-  gap: .25rem;
+  gap: .3rem;
   min-width: 0;
 }
 
@@ -179,52 +211,91 @@ html:not(.js) .ccard-block {
   color: #c8dce8;
 }
 
-.ccard-xp-bar {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
-  min-height: 26px;
-  padding: .2rem .5rem;
-  border-radius: 4px 4px 0 0;
-  background: linear-gradient(180deg, #0064d9 0%, #004bbd 100%);
-  color: #ffffff;
-  font-size: .72rem;
-  font-weight: 700;
-}
-
-.ccard-xp-x {
-  font-family: var(--mono);
-  color: #ffffff;
-}
-
-.ccard-xp-body {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  justify-content: center;
-  gap: .45rem;
-  padding: .7rem 1rem;
-  font-size: .79rem;
+/* L email cliquable, fuse dans le recto (#126) : cyan comme le nom, souligne
+   au survol. */
+.ccard-mail {
+  margin: .15rem 0 0;
+  font-size: 1rem;
   line-height: 1.4;
 }
 
-.ccard-xp-body strong {
-  color: #0b3d91;
+.ccard-mail a {
+  color: #7dd6f2;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(125, 214, 242, .4);
 }
 
-.ccard-xp-hint {
-  color: #24313d;
+.ccard-mail a:hover {
+  color: #ffffff;
+  border-bottom-color: #7dd6f2;
 }
 
-.ccard-actions {
+/* Les liens directs, fuses dans le recto (#126) : une ligne mono qui passe
+   sur plusieurs lignes si la largeur manque, separes par un point median
+   pose en pseudo-element. */
+.ccard-links {
   display: flex;
-  flex: 1 1 240px;
+  flex-wrap: wrap;
+  gap: .1rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: .7rem;
+  line-height: 1.5;
+}
+
+.ccard-links li {
+  display: flex;
+  align-items: baseline;
+}
+
+/* Le point median suit son lien (::after) plutot qu il ne l ouvre (::before) :
+   sur une ligne qui passe, c est le lien qui commence la ligne, pas le
+   separateur. */
+.ccard-links li:not(:last-child)::after {
+  content: "·";
+  padding-inline: .45rem;
+  color: #5b7a8c;
+}
+
+.ccard-links a {
+  color: #a9c2d1;
+  text-decoration: none;
+}
+
+.ccard-links a:hover {
+  color: #7dd6f2;
+  text-decoration: underline;
+}
+
+/* La disponibilite et sa mention, fusees dans le recto (#126) : les memes
+   textes qu avant, aux memes tailles relative, poses sur la face sombre. */
+.ccard-dispo {
+  margin: .15rem 0 0;
+  max-width: 46ch;
+  font-size: .82rem;
+  line-height: 1.45;
+  color: #c8dce8;
+}
+
+.ccard-dispo-meta {
+  margin: 0;
+  max-width: 46ch;
+  font-family: var(--mono);
+  font-size: .66rem;
+  line-height: 1.5;
+  color: #8fa9ba;
+}
+
+/* Le bouton vCard et sa note ont rejoint le recto (#126) : ils suivent les
+   couleurs fixes de la face, plus les jetons du site qui ne conviendraient
+   pas sur ce fond sombre. */
+.ccard-vcf-zone {
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: .6rem;
-  min-width: 0;
+  gap: .35rem;
 }
 
 .ccard-vcf {
@@ -234,12 +305,12 @@ html:not(.js) .ccard-block {
   min-height: 44px;
   max-width: 100%;
   padding: .4rem .9rem;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  background: var(--panel);
-  color: var(--ink);
+  border: 1px solid #5ec8e8;
+  border-radius: 3px;
+  background: rgba(94, 200, 232, .08);
+  color: #eaf4fb;
   font: inherit;
-  font-size: .86rem;
+  font-size: .82rem;
   font-weight: 600;
   line-height: 1.3;
   text-align: start;
@@ -248,36 +319,148 @@ html:not(.js) .ccard-block {
 }
 
 .ccard-vcf:hover {
-  border-color: var(--accent);
-  background: var(--sel);
-}
-
-.ccard-vcf:focus {
-  outline: none;
-}
-
-.ccard-vcf:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  border-color: #7dd6f2;
+  background: rgba(94, 200, 232, .18);
 }
 
 .ccard-note {
   margin: 0;
   max-width: 34ch;
-  font-size: .78rem;
+  font-size: .68rem;
   line-height: 1.5;
-  color: var(--ink-2);
+  color: #8fa9ba;
+}
+
+/* L anneau de focus du site (var(--focus), bleu nuit) est invisible sur le
+   recto sombre : les commandes de la face FUI le rechargent en cyan clair,
+   mesure pour contraster sur #101d28. */
+.ccard-fui a:focus-visible,
+.ccard-fui button:focus-visible {
+  outline: 2px solid #7dd6f2;
+  outline-offset: 2px;
+}
+
+/* Barre de titre Luna : le degrade mesure du site retro, la regle #0a246a
+   dessous, le reflet interne haut, le gras 12 px Tahoma et l ombre portee du
+   texte. */
+.ccard-xp-bar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 3px 5px 3px 8px;
+  border-bottom: 1px solid #0a246a;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #0997ff 0%, #0053ee 14%, #0050ee 45%, #0066ff 88%, #003dd9 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+  color: #ffffff;
+  font: 700 12px/1.3 Tahoma, Verdana, sans-serif;
+  text-shadow: 1px 1px 1px #0a246a;
+}
+
+/* Icone de fenetre, en fond CSS sur un span plutot qu en <img> (#126) :
+   le controle 9 du gate compare les boites des <img> d un bloc en
+   coordonnees viewport, sans normaliser le decalage que la couche
+   data-rythme de nav.js donne aux marges de section entre l etat mesure et
+   l etat modules bloques (104 px contre 80 px a 1440, un pas de 24 px
+   assume par pro.css). Un <img> statique dans #contact rougeirait donc sur
+   un decalage qui ne vient pas de la carte. L icone est decoratrice
+   (aria-hidden) et le verso est a opacity: 0 au repos : elle ne peint
+   jamais pendant les prises du gate. Le png reste celui du site retro
+   (img/xp/xp-tool-contact.png). */
+.ccard-xp-ico {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  background: url("../../img/xp/xp-tool-contact.png") center / 16px 16px no-repeat;
+}
+
+.ccard-xp-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Le vrai bouton rouge [x] de Luna, meme recette que .proj-btn du site
+   retro : 21 px, radial rouge, bord blanc, reflet interne. C est le bouton
+   de retour au recto. */
+.ccard-xp-x {
+  display: flex;
+  flex: 0 0 21px;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  background: radial-gradient(circle at 30% 25%, #ff9d8c 0%, #d9402b 60%, #a8200f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 1px 1px rgba(0, 0, 0, .35);
+  color: #ffffff;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  text-shadow: none;
+  cursor: pointer;
+}
+
+.ccard-xp-x:hover {
+  filter: brightness(1.12);
+}
+
+.ccard-xp-x > span {
+  display: block;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+/* Sur la barre bleue, l anneau de focus suit la recette du site retro (mini-
+   barre de css/window-chrome.css) : pointille blanc a l interieur. */
+.ccard-xp-x:focus-visible {
+  outline: 1px dotted #ffffff;
+  outline-offset: -4px;
+}
+
+/* Corps de la fenetre : un panneau client blanc en creux, bord #7f9db9 comme
+   les champs Luna, ajuste a son contenu et centre dans la face #ece9d8 qui
+   fait cadre autour de lui - l idiome des boites de dialogue XP du site
+   retro. */
+.ccard-xp-body {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: .45rem;
+  margin: auto 10px;
+  padding: .7rem .8rem;
+  border: 1px solid #7f9db9;
+  background: #ffffff;
+  box-shadow: inset 1px 1px 2px rgba(10, 36, 106, .08);
+  font-size: .79rem;
+  line-height: 1.4;
+}
+
+.ccard-xp-body strong {
+  color: #0a246a;
+}
+
+.ccard-xp-hint {
+  color: #24313d;
 }
 
 @media (max-width: 420px) {
-  .ccard-scene,
-  .ccard-actions {
+  .ccard-scene {
     flex-basis: 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ccard-face,
+  .ccard-flip,
   .ccard-vcf {
     transition: none;
   }
@@ -286,21 +469,20 @@ html:not(.js) .ccard-block {
 /* Rasterisation stable de la carte (bruit connu du controle 9 de
    tests/pro-gate.mjs sur section#contact) : sans isolation, la phase de
    rasterisation du texte des faces 3D depend des modules actifs autour
-   (nav, certs-coco, skills-registry) et un meme arbre mesurait jusqu'a
-   86 000 pixels d'ecart entre la page et elle-meme modules bloques, pour
-   un decalage d'un pixel sur une ligne de texte. contain: paint isole le
+   (nav, certs-coco, skills-registry) et un meme arbre mesurait jusqu a
+   86 000 pixels d ecart entre la page et elle-meme modules bloques, pour
+   un decalage d un pixel sur une ligne de texte. contain: paint isole le
    bloc dans son propre contexte de rendu et fige cette phase. Le padding
-   reserve la place de l'ombre portee (16 px au-dessus, 30 px sur les
-   cotes, 44 px en dessous) et de l'anneau de focus ; les marges negatives
-   la retirent du flux. Compensation exacte sur les cotes et en bas ;
-   en haut, la fusion de marges avec la marge basse de .dispo-meta
-   (14,4 px) retient max(14,4 ; 9,6) au lieu de max(14,4 ; 25,6), et le
-   padding-top de 16 px sur-compense : mesure a l'ecran, le bloc carte
-   (scene, bouton vCard, note) se pose 4,8 px plus bas que sans la regle.
-   Decalage mesure et negligeable, assume ; recalibrer demanderait de
-   coupler cette feuille a la marge de .dispo-meta, possedee par pro.css.
-   Sous 860 px la regle ne s'applique pas : les marges negatives
-   deborderaient de la colonne et la carte y occupe toute la largeur. */
+   reserve la place de l ombre portee (16 px au-dessus, 30 px sur les
+   cotes, 44 px en dessous) et de l anneau de focus ; les marges negatives
+   la retirent du flux. Depuis #126 le bloc est le premier enfant de la
+   colonne : sa marge haute reduite (1,6 rem - 16 px = 9,6 px) plus le
+   padding haut (16 px) redonnent exactement les 25,6 px (1,6 rem) qu il
+   aurait sans la regle, que les marges traversent ou non la colonne (celle-
+   ci est un item de grille au-dessus de 860 px, elle contient ses marges).
+   Compensation exacte sur les cotes et en bas comme en haut. Sous 860 px la
+   regle ne s applique pas : les marges negatives deborderaient de la colonne
+   et la carte y occupe toute la largeur. */
 @media (min-width: 860px) {
   .ccard-block {
     contain: paint;

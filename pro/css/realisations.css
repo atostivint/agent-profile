@@ -82,10 +82,9 @@
   color: var(--ink-2);
   font-size: .88rem;
   line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  /* Texte complet, sans troncature : le resume se lit entier sur la carte,
+     desktop comme mobile. Les pieds (tags + indication) restent alignes en
+     bas grace a align-items: stretch et margin: auto sur .rl-tags. */
 }
 
 .rl-tags {

@@ -28,7 +28,7 @@ handshake_agent=machine-signal
 - 10+ years in IT, 8+ years in cloud, across AWS (primary), Azure and GCP.
 - I worked across 300+ customer environments at DoiT International, from single migrations to multi-account landing zones.
 - My work sits where architecture meets the business: multi-cloud design, security and governance, FinOps, migration strategy, and pre-sales.
-- Before cloud I integrated networks: Cisco, HP, Aerohive and Meraki, wireless coverage studies, presales support. I still read packet captures.
+- Before cloud I integrated networks: Cisco, HP, Aerohive and Meraki, wireless coverage studies, presales support.
 - French native, English C1.
 
 ## Missions

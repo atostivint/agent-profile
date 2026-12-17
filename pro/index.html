@@ -183,6 +183,16 @@ html[lang="en"] .fr-only { display: none; }
          pro.js pose depuis les paires data-tooltip-fr / data-tooltip-en,
          dans la langue du document. -->
     <li><a href="#contact" data-tooltip-fr="Va à la section contact de cette page" data-tooltip-en="Goes to the contact section of this page"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M40,56h176a16,16,0,0,1,16,16v112a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56Zm0,16v112h176V72Z"/><path d="M40,72l88,64 88-64v16l-88,64-88-64Z"/></svg><span class="l-fr" lang="fr">Me joindre</span><span class="l-en" lang="en">Get in touch</span></a></li>
+    <!-- Carte #143 : acces rapide au chat direct depuis le hero, a cote de
+         Me joindre. Bouton et non lien : js/crisp.js charge le widget au clic
+         et l'ouvre en une fois ; sans JavaScript l'element est masque (regle
+         html:not(.js) de pro.css), comme les commandes de la carte de visite.
+         Le svg inline evite la pose du pastillon .crisp-ic par js/crisp.js.
+         L'infobulle precise qu'il s'agit d'un chat direct avec Alexandre,
+         pas d'un robot. Le mot direct figure dans les deux langues de la
+         paire : absent du cote anglais, il deviendrait un marqueur que le
+         controle 5 de la porte oppose aux textes de slot restes en anglais. -->
+    <li class="hero-chat-item"><button type="button" class="hero-chat" data-crisp-open data-tooltip-fr="Ouvre le chat direct avec Alexandre (Crisp), pas un robot" data-tooltip-en="Opens the direct chat with Alexandre (Crisp), not a bot"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M56,32H200a24,24,0,0,1,24,24v96a24,24,0,0,1-24,24H120l-48,40v-40H56a24,24,0,0,1-24-24V56a24,24,0,0,1,24-24Z"/></svg><span class="l-fr" lang="fr">Discuter en direct</span><span class="l-en" lang="en">Direct chat</span></button></li>
     <!-- Carte #125 : le libelle "Comment je travaille avec l'IA" devient
          "A propos de cette page". Le href reste ia.html, la page qui dit
          comment je travaille avec l'IA ; l'infobulle la decrit, le libelle
@@ -1665,6 +1675,16 @@ html[lang="en"] .fr-only { display: none; }
               <div class="ccard-actions">
                 <button type="button" class="ccard-flip" id="contact-flip"><span class="ccard-hint-fin"><span class="l-fr" lang="fr">CLIQUEZ POUR RETOURNER ↻</span><span class="l-en" lang="en">CLICK TO FLIP ↻</span></span><span class="ccard-hint-tactile"><span class="l-fr" lang="fr">TOUCHEZ POUR RETOURNER ↻</span><span class="l-en" lang="en">TAP TO FLIP ↻</span></span></button>
                 <button type="button" class="ccard-vcf" id="contact-vcf"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M124 32h8v88h40l-44 52-44-52h40zM48 208h160v16H48z"/></svg><span>vCard (.vcf)</span></button>
+                <!-- Carte #143 : contact.chatDirect du modele, rendu ici dans
+                     la barre d'actions du recto (#140), en frere des boutons
+                     retournement et vCard. Le clic passe par js/crisp.js
+                     (data-crisp-open), qui charge le widget tiers a la demande
+                     et l'ouvre dans la langue de la page ; sans JavaScript la
+                     barre entiere est masquee par contact-card.css
+                     (html:not(.js) .ccard-actions). Le cote anglais garde le
+                     mot direct, pour la meme raison de marqueur que le bouton
+                     du hero (controle 5). -->
+                <button type="button" class="ccard-chat" id="contact-chat" data-crisp-open data-tooltip-fr="Ouvre le chat direct avec Alexandre (Crisp), pas un robot" data-tooltip-en="Opens the direct chat with Alexandre (Crisp), not a bot"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M56,32H200a24,24,0,0,1,24,24v96a24,24,0,0,1-24,24H120l-48,40v-40H56a24,24,0,0,1-24-24V56a24,24,0,0,1,24-24Z"/></svg><span class="l-fr" lang="fr">Ouvrir le chat direct (Crisp)</span><span class="l-en" lang="en">Open the direct chat (Crisp)</span></button>
               </div>
             </div>
             <div class="ccard-face ccard-xp">
@@ -1711,7 +1731,9 @@ html[lang="en"] .fr-only { display: none; }
       </div>
     </div>
   </div>
-  <!-- a completer: contact.chatDirect (non rendu : le chat Crisp est une ressource tierce) -->
+  <!-- Carte #143 : contact.chatDirect est desormais rendu, par le bouton de
+       la barre d'actions du recto ; le widget Crisp reste une ressource
+       tierce, chargee a la demande par ../js/crisp.js au premier clic. -->
 </section>
 </main>
 
@@ -1826,7 +1848,6 @@ html[lang="en"] .fr-only { display: none; }
                                        (mort dans ce fichier : la page ne monte
                                         aucune image d'en-tête de projet)
   citation.consigne                    (copie de l'anglais, anglais seulement)
-  contact.chatDirect                   (non rendu : le chat Crisp est tiers)
 
   Non rendus, et pourquoi :
   hero.posture                         (doublait le titre du hero et la ligne
@@ -1974,6 +1995,7 @@ html[lang="en"] .fr-only { display: none; }
 <script src="js/fit-matrix.js" defer></script>
 <script src="js/contact-card.js" defer></script>
 <script src="../js/webmcp.js" defer></script>
+<script src="../js/crisp.js" defer></script>
 <script>
 /* Carte #112 : la bande des commandes (theme, FR / EN) rejoint la barre de
    navigation. Elle est pose dans le HTML a l'interieur d'un gabarit masque

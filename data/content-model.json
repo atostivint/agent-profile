@@ -2654,7 +2654,7 @@
       "fr": "Merci d'avoir lu jusqu'ici ! Si vous m'écrivez, demandez-moi des nouvelles de Coco (ma perruche ondulée, née en décembre 2019) : je saurai tout de suite que vous avez vraiment lu cette page.",
       "en": "Thanks for reading this far! If you write to me, ask how Coco is doing (my budgie, born in December 2019): I will know right away that you actually read this page."
     },
-    "chatDirect": {"fr": "Ouvrir le chat direct (Crisp)", "en": "Open the live chat (Crisp)"},
+    "chatDirect": {"fr": "Ouvrir le chat direct (Crisp)", "en": "Open the direct chat (Crisp)"},
     "appels": [
       {
         "cle": "recruteur",

@@ -84,29 +84,52 @@ html[lang="en"] .fr-only { display: none; }
       <div class="hero-text">
         <h1>Alexandre Tostivint</h1>
         <p class="hero-role"><span class="l-fr" lang="fr">Architecte cloud senior (AWS, Azure, GCP)</span><span class="l-en" lang="en">Senior Cloud Architect (AWS, Azure, GCP)</span></p>
+        <!-- Carte #112 : la ligne d'etat remonte ici, sous le role, dans le
+             bloc identite. Elle equilibre les deux colonnes (le vide sous la
+             bio disparaît), et la disponibilite se lit des la premiere ligne
+             au lieu d'etre noyee en bas du hero. -->
+        <p class="status">
+          <span class="status-dispo"><span class="l-fr" lang="fr">Disponible</span><span class="l-en" lang="en">Available</span></span>
+          <span class="status-sep" aria-hidden="true">/</span>
+          <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z" class="i-veil"/><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg><span class="l-fr" lang="fr">Rennes / Paris / Télétravail UE</span><span class="l-en" lang="en">Rennes / Paris / Remote EU</span></span>
+          <span class="status-sep" aria-hidden="true">/</span>
+          <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,184H144l40-80ZM96,127.56h0A95.78,95.78,0,0,0,128,56H64A95.78,95.78,0,0,0,96,127.56Z" class="i-veil"/><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.7,87.7,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></svg><span class="l-fr" lang="fr">français et anglais</span><span class="l-en" lang="en">French and English</span></span>
+        </p>
       </div>
     </div>
     <div class="hero-say">
       <p class="hero-lead"><span class="l-fr" lang="fr">Plus de 10 ans dans l'IT, dont 8+ ans dans le cloud : AWS d'abord, Azure et GCP là où ils apportent quelque chose. Avant le cloud, j'intégrais des réseaux (Cisco, HP, Aerohive, Meraki) et je lis toujours des captures de paquets.</span><span class="l-en" lang="en">10+ years in IT, 8+ years of them in cloud: AWS first, Azure and GCP where they earn their place. Before cloud I integrated networks (Cisco, HP, Aerohive, Meraki) and I still read packet captures.</span></p>
       <p class="hero-lead"><span class="l-fr" lang="fr">Mon objectif est d'aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction.</span><span class="l-en" lang="en">My goal is to align business needs and constraints with the right technology so teams can innovate without friction.</span></p>
-      <!-- a completer: hero.objectif (fr copie depuis en) -->
-      <p class="hero-objectif en-only" lang="en">I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</p>
+      <!-- Carte #112 : la version francaise de hero.objectif, laissee
+           "a completer", est ecrite ici ; le paragraphe devient une paire
+           l-fr / l-en comme les autres, et la colonne de droite gagne la
+           hauteur qui lui manquait face au bloc identite. -->
+      <p class="hero-objectif"><span class="l-fr" lang="fr">Je cherche un poste d'architecte senior pour construire les technologies de demain avec une expertise que j'ai déjà : DevOps, systèmes agentiques (MCP, RAG) et développement assisté par IA. Basé à Rennes, je suis ouvert aux postes hybrides ou distants à Rennes et Paris.</span><span class="l-en" lang="en">I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</span></p>
     </div>
   </div>
 
   <ul class="hero-links">
-    <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,88H152V32Z" class="i-veil"/><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>CV (PDF)</a></li>
-    <li><a href="https://github.com/atostivint"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,104v8a48,48,0,0,1-48,48H136a32,32,0,0,1,32,32v40H104V192a32,32,0,0,1,32-32H112a48,48,0,0,1-48-48v-8a49.28,49.28,0,0,1,8.51-27.3A51.92,51.92,0,0,1,76,32a52,52,0,0,1,43.83,24h32.34A52,52,0,0,1,196,32a51.92,51.92,0,0,1,3.49,44.7A49.28,49.28,0,0,1,208,104Z" class="i-veil"/><path d="M208.3,75.68A59.74,59.74,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58,58,0,0,0,208.3,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.76,41.76,0,0,1,200,104Z"/></svg>GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/alexandretostivint/"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,40V216a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8H216A8,8,0,0,1,224,40Z" class="i-veil"/><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>LinkedIn</a></li>
-    <li><a href="#contact"><span class="l-fr" lang="fr">Me joindre</span><span class="l-en" lang="en">Get in touch</span></a></li>
-    <li><a href="ia.html"><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></a></li>
-    <!-- Le declencheur du mode prend sa place dans la rangee : la carte #59
-         demande le bouton UAC a cote des liens, pas dans une bande a part.
-         Sans JavaScript il est masque, et la bande des commandes plus bas
-         garde la bascule de theme et FR / EN : la copie du profil a quitte la
-         bande pour le portail Agent & WebMCP, sous elle (carte #89). -->
-    <li class="hero-link-uac">
-      <button type="button" class="mode-trigger" id="mode-trigger"
+    <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf" data-tooltip-fr="Ouvre le CV en PDF" data-tooltip-en="Opens the PDF resume"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,88H152V32Z" class="i-veil"/><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>CV (PDF)</a></li>
+    <li><a href="https://github.com/atostivint" data-tooltip-fr="Ouvre mon profil GitHub" data-tooltip-en="Opens my GitHub profile"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,104v8a48,48,0,0,1-48,48H136a32,32,0,0,1,32,32v40H104V192a32,32,0,0,1,32-32H112a48,48,0,0,1-48-48v-8a49.28,49.28,0,0,1,8.51-27.3A51.92,51.92,0,0,1,76,32a52,52,0,0,1,43.83,24h32.34A52,52,0,0,1,196,32a51.92,51.92,0,0,1,3.49,44.7A49.28,49.28,0,0,1,208,104Z" class="i-veil"/><path d="M208.3,75.68A59.74,59.74,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58,58,0,0,0,208.3,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.76,41.76,0,0,1,200,104Z"/></svg>GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/alexandretostivint/" data-tooltip-fr="Ouvre mon profil LinkedIn" data-tooltip-en="Opens my LinkedIn profile"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,40V216a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8H216A8,8,0,0,1,224,40Z" class="i-veil"/><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>LinkedIn</a></li>
+    <!-- Carte #112 : chaque lien d'action porte son icone et son infobox.
+         Les deux icones ci-dessous sont dessinees dans le meme langage que
+         les Phosphor regular de la page (cartouche 256, trait de 16), en
+         geometrie simple et verifiable : enveloppe pour Me joindre, puce
+         pour la page IA. L'infobox est le title que pro.js pose depuis les
+         paires data-tooltip-fr / data-tooltip-en, dans la langue du document. -->
+    <li><a href="#contact" data-tooltip-fr="Va à la section contact de cette page" data-tooltip-en="Goes to the contact section of this page"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M40,56h176a16,16,0,0,1,16,16v112a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56Zm0,16v112h176V72Z"/><path d="M40,72l88,64 88-64v16l-88,64-88-64Z"/></svg><span class="l-fr" lang="fr">Me joindre</span><span class="l-en" lang="en">Get in touch</span></a></li>
+    <li><a href="ia.html" data-tooltip-fr="Ouvre la page sur ma façon de travailler avec l'IA" data-tooltip-en="Opens the page on how I work with AI"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M72,56h112a16,16,0,0,1,16,16v112a16,16,0,0,1-16,16H72a16,16,0,0,1-16-16V72A16,16,0,0,1,72,56Zm0,16v112h112V72Z"/><path fill-rule="evenodd" d="M112,100h32a12,12,0,0,1,12,12v32a12,12,0,0,1-12,12h-32a12,12,0,0,1-12-12v-32a12,12,0,0,1,12-12Zm0,12v32h32v-32Z"/><path d="M83,32h10v24H83zM123,32h10v24h-10zM163,32h10v24h-10zM83,200h10v24H83zM123,200h10v24h-10zM163,200h10v24h-10zM32,83h24v10H32zM32,123h24v10H32zM32,163h24v10H32zM200,83h24v10h-24zM200,123h24v10h-24zM200,163h24v10h-24z"/></svg><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></a></li>
+  </ul>
+
+  <!-- Carte #112 : le declencheur du mode sort de la rangee des liens. La
+       carte #59 le voulait a cote des actions ; la #112 le trouve trop
+       present dans la pile principale du hero et le relègue a une ligne
+       discrète, en retrait, sous les actions. Sans JavaScript il reste
+       masque par la feuille, et la touche X bascule le mode depuis
+       n'importe ou. -->
+  <p class="hero-mode">
+    <button type="button" class="mode-trigger" id="mode-trigger"
               aria-haspopup="dialog" aria-controls="uac" aria-expanded="false"
               aria-keyshortcuts="X"
               title="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
@@ -115,25 +138,30 @@ html[lang="en"] .fr-only { display: none; }
         <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
         <span class="mode-val" data-mode="humain"><span class="l-fr" lang="fr">Exécuter en tant qu'administrateur</span><span class="l-en" lang="en">Run as administrator</span></span>
         <span class="mode-val" data-mode="xray"><span class="l-fr" lang="fr">Quitter le mode administrateur</span><span class="l-en" lang="en">Leave administrator mode</span></span>
-      </button>
-    </li>
-  </ul>
-
-  <p class="status">
-    <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z" class="i-veil"/><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg><span class="l-fr" lang="fr">Rennes / Paris / Télétravail UE</span><span class="l-en" lang="en">Rennes / Paris / Remote EU</span></span>
-    <span class="status-sep" aria-hidden="true">/</span>
-    <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,184H144l40-80ZM96,127.56h0A95.78,95.78,0,0,0,128,56H64A95.78,95.78,0,0,0,96,127.56Z" class="i-veil"/><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.7,87.7,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></svg><span class="l-fr" lang="fr">français et anglais</span><span class="l-en" lang="en">French and English</span></span>
+    </button>
   </p>
-  <!-- a completer: hero.langues[0].niveau (fr copie depuis en ; non rendu dans
-       les deux langues : doublon de la ligne d'etat ci-dessus) -->
 
-  <!-- La bande des commandes : bascule de theme posee par pro.js en tete,
-       puis FR / EN. La copie du profil a quitte la bande pour le portail Agent
-       & WebMCP, juste sous elle (carte #89). -->
-  <div class="switches">
+  <!-- Carte #112 : la bande des commandes (bascule de theme posee par pro.js
+       en tete, puis FR / EN) quitte le hero pour la barre de navigation.
+       Le HTML la pose dans ce gabarit masque, hors du flux de lecture :
+       pro.js la trouve la a son initialisation, ou qu'elle soit, puis le
+       script en fin de body la deplace dans la barre des que le module nav
+       l'a peinte. Sans le module, elle reste dans son gabarit masque : aucune
+       commande morte, et la porte des pixels compare deux pages identiques.
+       La copie du profil reste au portail Agent & WebMCP (carte #89). -->
+  <div class="commandes-staging" hidden>
+    <div class="switches">
+      <div class="switch-lang" role="group" aria-label="Langue de la page" data-label-fr="Langue de la page" data-label-en="Page language">
+        <button type="button" class="switch-btn" data-lang-set="fr" aria-pressed="true" lang="fr" data-tooltip-fr="Français" data-tooltip-en="French">FR</button>
+        <button type="button" class="switch-btn" data-lang-set="en" aria-pressed="false" lang="en" data-tooltip-fr="Anglais" data-tooltip-en="English">EN</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Le nom de l'etat, pour l'annonce vocale et pour elle seule : il ne peint
        rien et ne porte aucun nom accessible. Le bouton dit l'action, cette
-       source dit l'etat, et les deux sont dans le document. -->
+       source dit l'etat, et les deux sont dans le document. Il reste ici, dans
+       le header, hors de la bande des commandes partie dans la barre. -->
   <span class="mode-etat" id="mode-etat" hidden>
     <span data-mode="humain"
           data-bulle-fr="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
@@ -142,11 +170,6 @@ html[lang="en"] .fr-only { display: none; }
           data-bulle-fr="Repasse en mode Humain sans ouvrir de fenêtre. La touche X bascule directement."
           data-bulle-en="Switches back to Human mode without opening a window. The X key toggles directly."><span class="l-fr" lang="fr">Mode administrateur</span><span class="l-en" lang="en">Administrator mode</span></span>
   </span>
-  <div class="switch-lang" role="group" aria-label="Langue de la page" data-label-fr="Langue de la page" data-label-en="Page language">
-    <button type="button" class="switch-btn" data-lang-set="fr" aria-pressed="true" lang="fr" title="Français">FR</button>
-    <button type="button" class="switch-btn" data-lang-set="en" aria-pressed="false" lang="en" title="English">EN</button>
-  </div>
-  </div>
 
   <!-- Portail Agent & WebMCP (carte #89). Le mode Administrateur ne deroule plus
        une couche Rayon X textuelle : il dit ou vit le detail, et il y mene.
@@ -184,7 +207,12 @@ html[lang="en"] .fr-only { display: none; }
 
 <section id="reperes" aria-labelledby="t-reperes">
   <p class="label"><span aria-hidden="true">01</span></p>
-  <h2 id="t-reperes"><span class="l-fr" lang="fr">Repères</span><span class="l-en" lang="en">Highlights</span></h2>
+  <!-- Carte #112 : le titre sec "Repères" devient une vraie approche
+       d'introduction, et un chapo pose le terrain avant les quatre chiffres.
+       Les faits du chapo sont ceux de la page : dix ans d'IT dont huit dans
+       le cloud, Cloudreach puis DoiT International. -->
+  <h2 id="t-reperes"><span class="l-fr" lang="fr">L'essentiel en quatre chiffres</span><span class="l-en" lang="en">The essentials in four figures</span></h2>
+  <p class="lede"><span class="l-fr" lang="fr">Dix ans dans l'IT, dont huit dans le cloud : quatre chiffres pour situer mon terrain, de Cloudreach à DoiT International.</span><span class="l-en" lang="en">Ten years in IT, eight of them in cloud: four figures to situate my ground, from Cloudreach to DoiT International.</span></p>
   <ul class="facts">
     <li>
       <p class="fact-num">300+</p>
@@ -207,7 +235,10 @@ html[lang="en"] .fr-only { display: none; }
            avec le libelle et la periode de la carte -->
     </li>
     <li>
-      <p class="fact-num"><span class="l-fr" lang="fr">2 000+</span><span class="l-en" lang="en">2K+</span></p>
+      <!-- F21 : espace fine insecable (U+202F) dans le chiffre 2 000+, pour
+           qu'il ne se coupe jamais entre le 2 et les 000. Le module des
+           compteurs la lit dans le document et la repose a l'octet pres. -->
+      <p class="fact-num"><span class="l-fr" lang="fr">2 000+</span><span class="l-en" lang="en">2K+</span></p>
       <p class="fact-label"><span class="l-fr" lang="fr">comptes clients, dont 70+ clients pilotés avec les équipes commerciales et Produit</span><span class="l-en" lang="en">customer accounts, with 70+ customers led alongside Sales and Product</span></p>
       <p class="fact-meta"><span class="l-fr" lang="fr">2020 à 2025</span><span class="l-en" lang="en">2020 to 2025</span></p>
       <!-- preuves[comptes-clients].note non rendu : phrase redondante
@@ -1642,5 +1673,35 @@ html[lang="en"] .fr-only { display: none; }
 <script src="js/fit-matrix.js" defer></script>
 <script src="js/contact-card.js" defer></script>
 <script src="../js/webmcp.js" defer></script>
+<script>
+/* Carte #112 : la bande des commandes (theme, FR / EN) rejoint la barre de
+   navigation. Elle est pose dans le HTML a l'interieur d'un gabarit masque
+   (.commandes-staging), hors du flux de lecture : pro.js, differe comme les
+   modules, la trouve la a son initialisation et y pose le bouton de theme et
+   le branchement des boutons de langue, exactement comme avant. Ce script,
+   lui, ne fait qu'une chose : deplacer la bande dans la barre des que le
+   module nav l'a peinte (evenement pro:module-ready), avec un filet de
+   securite a DOMContentLoaded au cas ou l'evenement serait passe.
+
+   Sans le module nav, la bande reste dans son gabarit masque : aucune
+   commande morte ne traine dans le hero, et la porte des pixels (controle 9)
+   compare deux pages ou la bande ne peint nulle part, dans les deux etats.
+   Le deplacement se fait a l'interieur de #slot-nav, dans la barre elle-meme :
+   les enfants directs du slot ne changent pas (controle 1). */
+(function () {
+  var bande = document.querySelector('.commandes-staging .switches');
+  if (!bande) { return; }
+  function dansLaBarre() {
+    var barre = document.querySelector('#slot-nav .nav-dock');
+    if (barre && bande.parentElement !== barre) {
+      barre.appendChild(bande);
+    }
+  }
+  document.addEventListener('pro:module-ready', function (ev) {
+    if (ev && ev.detail && ev.detail.module === 'nav') { dansLaBarre(); }
+  });
+  document.addEventListener('DOMContentLoaded', dansLaBarre);
+})();
+</script>
 </body>
 </html>

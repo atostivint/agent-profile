@@ -133,6 +133,54 @@
     return enveloppe;
   }
 
+  /* Une date de periode se coupe mal autour de son tiret : selon la largeur de
+     la colonne, la ligne peut commencer par "- nov. 2026" ou finir par
+     "mai 2025 -" (retours F09/F10). Quand la date porte un tiret, chaque mot
+     est pose dans un span insecable et le tiret reste colle au mot qui le
+     precede : la coupure ne tombe plus qu'entre deux mots, jamais autour du
+     tiret. Le texte n'est ni ecrit ni change : le textContent de l'element
+     reste strictement la date lue dans le document, seule la facon dont la
+     ligne peut se couper change (la feuille pose white-space: nowrap sur
+     .fr-seg, et les segments sont separes par de vrais espaces, ou la coupure
+     reste permise). Une date sans tiret ("nov. 2026 a aujourd'hui") se coupe
+     deja proprement aux espaces : elle reste un texte simple. */
+  function remplirDate(span, texte) {
+    if (texte.indexOf('-') === -1) {
+      span.textContent = texte;
+      return;
+    }
+    var segments = [];
+    texte.split(' ').forEach(function (mot) {
+      if (mot === '-' && segments.length) {
+        segments[segments.length - 1] += ' -';
+      } else {
+        segments.push(mot);
+      }
+    });
+    segments.forEach(function (segment, index) {
+      if (index) {
+        span.appendChild(document.createTextNode(' '));
+      }
+      var seg = noeud('span', 'fr-seg');
+      seg.textContent = segment;
+      span.appendChild(seg);
+    });
+  }
+
+  /* La paire de langues d'une date, remplie segment par segment. */
+  function paireDeDates(texte) {
+    var enveloppe = noeud('span', 'fr-pair');
+    var fr = noeud('span', 'fr-fr');
+    fr.lang = 'fr';
+    remplirDate(fr, texte.fr);
+    var en = noeud('span', 'fr-en');
+    en.lang = 'en';
+    remplirDate(en, texte.en);
+    enveloppe.appendChild(fr);
+    enveloppe.appendChild(en);
+    return enveloppe;
+  }
+
   /* Le repere de genre : le libelle du sous-titre, dans les deux langues, dans
      un span que la feuille masque a l'oeil sans le retirer de l'arbre. Il est
      place dans l'intitule, donc une navigation par titres l'annonce. */
@@ -179,7 +227,7 @@
     pastille.setAttribute('aria-hidden', 'true');
 
     var date = noeud('p', 'fr-date');
-    date.appendChild(paireDeSpans(etape.date));
+    date.appendChild(paireDeDates(etape.date));
 
     var corps = noeud('div', 'fr-body');
     var titre = noeud('h3', 'fr-title');
@@ -303,8 +351,31 @@
     return borne((point.top + point.height / 2 - cadre.top) / Math.max(1, cadre.height));
   }
 
+  /* La piste s'arrete au centre du premier et du dernier point : elle ne
+     depasse plus dans le vide sous le dernier (F18), ni au-dessus du premier.
+     Les centres sont measures a chaque passe, donc la piste suit la geometrie
+     reelle quand un detail s'ouvre, que la langue bascule ou que la fenetre
+     change de taille. Tant que la mesure n'a pas eu lieu, la feuille garde sa
+     propre extension (le inset-block de .fr-track). */
+  function ajusterPiste() {
+    var premier = items[0] && items[0].querySelector('.fr-node');
+    var dernier = items[items.length - 1] && items[items.length - 1].querySelector('.fr-node');
+    if (!premier || !dernier) {
+      return;
+    }
+    var cadre = racine.getBoundingClientRect();
+    var haut = premier.getBoundingClientRect();
+    var bas = dernier.getBoundingClientRect();
+    var debut = haut.top + haut.height / 2 - cadre.top;
+    var fin = bas.top + bas.height / 2 - cadre.top;
+    rail.style.top = debut + 'px';
+    rail.style.height = Math.max(0, fin - debut) + 'px';
+    rail.style.bottom = 'auto';
+  }
+
   function peindre() {
     frame = 0;
+    ajusterPiste();
     var part = partDefilement();
     items.forEach(function (item) {
       if (item.getAttribute('data-open') === 'true') {
@@ -369,6 +440,14 @@
   window.addEventListener('scroll', redemander, { passive: true });
   window.addEventListener('resize', redemander);
 
+  /* Les fontes du skin ne sont pas des fontes systeme : la passe initiale
+     mesure une geometrie de repli tant qu'elles ne sont pas chargees. Une fois
+     pretes, on repeint pour que la piste et le remplissage soient mesures sur
+     la geometrie definitive, sans attendre le premier defilement. */
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(redemander);
+  }
+
   /* La langue du document est la seule source de l'etat de langue. pro.js ne
      pose aujourd'hui que html[lang] ; l'evenement profile-langchange est ecoute
      pour le jour ou il l'annoncera, et l'observateur d'attribut est le repli qui
@@ -384,6 +463,18 @@
       attributes: true,
       attributeFilter: ['lang']
     });
+  }
+
+  /* La geometrie de la frise change aussi quand un autre module ecrit dans
+     ses accroches : le vivier de competences (#39) pose ses puces dans les
+     .fr-puces de chaque etape, ce qui allonge les etapes sans emettre ni
+     defilement ni redimensionnement, et la piste mesuree plus tot ne rejoindrait
+     plus le dernier point. Un observateur de taille sur la racine repasse une
+     mesure des que la frise change de hauteur. La piste est en position
+     absolue : la mesurer ne change pas la hauteur observee, donc la boucle
+     ne s'entretient pas elle-meme. */
+  if (window.ResizeObserver) {
+    new window.ResizeObserver(redemander).observe(racine);
   }
 
   peindre();

@@ -20,9 +20,9 @@
    et le cadre lui-meme n'est qu'un contour. Les panneaux portent le nom de
    leur domaine, l'icone de ce nom, le losange de leur etat ouvert ou ferme, et
    rien d'autre ; les puces portent leur nom, et un carre d'accent de quatre
-   unites quand le document publie leur definition. La seule commande du
-   composant est celle de la vue Essentiels, en bas du panneau ouvert : elle dit
-   ce qu'elle ouvre, avec le compte des puces du panneau. */
+   unites quand le document publie leur definition. Le panneau ouvert montre
+   une rangee plate des competences phares du domaine, sans sous-groupe :
+   l'inventaire complet vit dans sa propre section #competences. */
 
 /* --------------------------------------------------- l'ancienne presentation */
 
@@ -122,13 +122,14 @@ html #slot-domains [hidden] {
 
 /* ------------------------------------------------------------ les panneaux */
 
-/* Quatre panneaux cote a cote, a egalite au repos. Celui qui est ouvert prend
-   3.4 fois la place d'un panneau ferme : le rapport est celui de la maquette,
-   et la transition porte sur flex, donc la largeur s'anime pendant que le
-   contenu se pose. */
+/* Quatre panneaux cote a cote dans le cadre unique, a egalite au repos, sans
+   entre-deux : un seul filet de --rule separe deux panneaux voisins, comme sur
+   la maquette. Celui qui est ouvert prend 3.4 fois la place d'un panneau ferme
+   et change de fond ; la transition porte sur flex, donc la largeur s'anime
+   pendant que le contenu se pose. */
 #slot-domains .dm-deck {
   display: flex;
-  gap: 10px;
+  gap: 0;
   align-items: stretch;
   min-height: 216px;
   min-width: 0;
@@ -139,20 +140,23 @@ html #slot-domains [hidden] {
   flex-direction: column;
   flex: 1 1 0%;
   min-width: 0;
-  border: 1px solid var(--rule);
-  background-color: var(--panel);
+  overflow: hidden;
+  border-right: 1px solid var(--rule);
   transition: flex .34s cubic-bezier(.22, 1, .36, 1),
-    border-color .18s ease, background-color .18s ease;
+    background-color .18s ease;
+}
+
+#slot-domains .dm-pane:last-child {
+  border-right: 0;
 }
 
 #slot-domains .dm-pane.is-open {
   flex: 3.4 1 0%;
-  border-color: var(--accent);
   background-color: var(--veil-1);
 }
 
 #slot-domains .dm-pane:not(.is-open):hover {
-  border-color: var(--accent);
+  background-color: var(--veil-1);
 }
 
 #slot-domains .dm-pane-head {
@@ -167,18 +171,20 @@ html #slot-domains [hidden] {
 }
 
 /* La commande est le panneau entier tant qu'il est ferme : on clique la ou on
-   lit. Ouvert, elle se reduit a sa ligne de titre. */
+   lit. Dans les quatre etats, l'icone et le nom forment la ligne de titre du
+   haut, avec la meme marge : les trois panneaux fermes portent leur titre au
+   meme niveau que le panneau ouvert, sans descendre en bas de leur bandeau. */
 #slot-domains .dm-pane-btn {
   position: relative;
   display: flex;
   flex: 1 1 auto;
-  flex-direction: column;
+  flex-direction: row;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: .4rem;
+  justify-content: flex-start;
+  gap: .5rem;
   min-width: 0;
   min-height: 40px;
-  padding: .55rem .85rem;
+  padding: .8rem .85rem;
   border: 0;
   background: none;
   color: var(--ink);
@@ -189,7 +195,7 @@ html #slot-domains [hidden] {
 
 #slot-domains .dm-pane.is-open .dm-pane-btn {
   flex-direction: row;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-start;
   padding-block: .8rem;
 }
@@ -290,42 +296,13 @@ html #slot-domains [hidden] {
   to { opacity: 1; transform: none; }
 }
 
-/* Les sous-categories du panneau ouvert : deux colonnes sur desktop, comme la
-   carte le demande, une seule quand la place manque (sous 768 px). */
-#slot-domains .dm-pane-groups {
-  animation: dm-fade .22s ease both;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: .5rem .9rem;
-  min-width: 0;
-}
-
-@media (min-width: 768px) {
-  #slot-domains .dm-pane-groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-#slot-domains .dm-group {
-  min-width: 0;
-}
-
-#slot-domains .dm-group-name {
-  margin: 0 0 .3rem;
-  overflow-wrap: anywhere;
-  font-family: var(--mono);
-  font-size: .64rem;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
+/* La rangee plate du panneau ouvert : les competences phares du domaine, sans
+   titre de sous-groupe ni colonne. Une seule rangee qui se replie, comme sur la
+   maquette ; l'inventaire complet vit dans sa propre section #competences. */
 #slot-domains .dm-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: .3rem;
+  gap: 7px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -387,65 +364,12 @@ html #slot-domains [hidden] {
   outline-offset: 2px;
 }
 
-/* ------------------------------------------------- vue Essentiels, le reste */
+/* --------------------------------------------- l'inventaire est ailleurs */
 
-/* Au chargement, un panneau ne montre que ses puces documentees. Mesure de la
-   carte #85 : le premier panneau peignait 53 puces d'un coup, 750 px de haut
-   sur desktop et 1 240 px sur mobile, et les trois panneaux replies devenaient
-   des colonnes noires vides a cote. Les puces secondaires restent dans le
-   document, pretes : la commande du bas du panneau les revele, et rien n'est
-   perdu. Sans JavaScript la classe n'existe pas, donc rien de plus n'est
-   masque que l'ancienne presentation. */
-#slot-domains .dm-pane:not(.is-tout) .dm-item[data-top="0"] {
-  display: none;
-}
-
-/* Un groupe sans aucune puce documentee ne garderait qu'un titre au-dessus du
-   vide : Azure et Securite et gouvernance tombaient la, mesures sur la page
-   servie. Le groupe quitte la vue Essentiels et revient avec le reste. */
-#slot-domains .dm-pane:not(.is-tout) .dm-group[data-vide="1"],
-#slot-domains .dm-pane:not(.is-tout) .dm-group[data-vide-top="1"] {
-  display: none;
-}
-
-#slot-domains .dm-pane-foot {
-  display: flex;
-  justify-content: flex-start;
-  margin-block-start: .45rem;
-}
-
-/* La commande est un vrai bouton, discret : filet pointille de --ink-3, texte
-   de --ink-2 sur le fond de page, meme vocabulaire que les puces muettes sans
-   le carre d'accent. Le compte entre parentheses est celui des puces du
-   panneau, lu dans le document construit, pas une promesse ecrite a la main. */
-#slot-domains .dm-all {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .3rem .6rem;
-  border: 1px dashed var(--ink-3);
-  background-color: var(--bg);
-  color: var(--ink-2);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  line-height: 1.5;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: border-color .16s ease, background-color .16s ease,
-    color .16s ease;
-}
-
-#slot-domains .dm-all:hover {
-  border-color: var(--accent);
-  background-color: var(--sel);
-  color: var(--ink);
-}
-
-#slot-domains .dm-all:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
+/* #106 : 02 Domaines ne porte plus que les competences phares. Le bouton
+   pointille "Tout afficher (n)" doublait la section #competences, ou vit
+   l'inventaire complet, filtrable et repliable. Rien n'est perdu : le panneau
+   ouvert montre les six puces phares du domaine, le reste est plus bas. */
 
 /* En mode Administrateur, les vingt-neuf definitions passent sous leur puce,
    comme avant : la couche machine reste lisible d'un coup d'oeil. En mode
@@ -547,13 +471,19 @@ html #slot-domains [hidden] {
 
   #slot-domains .dm-deck {
     flex-direction: column;
-    gap: 6px;
+    gap: 0;
     min-height: 0;
   }
 
   #slot-domains .dm-pane,
   #slot-domains .dm-pane.is-open {
     flex: 0 0 auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  #slot-domains .dm-pane:last-child {
+    border-bottom: 0;
   }
 
   #slot-domains .dm-pane-head,
@@ -604,10 +534,6 @@ html #slot-domains [hidden] {
     color: var(--ink-3);
   }
 
-  #slot-domains .dm-pane-groups {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .9rem;
-  }
 }
 
 /* Sur un pointeur grossier, toute cible monte a 44 px : un doigt ne vise pas
@@ -622,8 +548,7 @@ html #slot-domains [hidden] {
     padding-block: .45rem;
   }
 
-  #slot-domains .dm-pane-btn,
-  #slot-domains .dm-all {
+  #slot-domains .dm-pane-btn {
     min-width: 44px;
     min-height: 44px;
     justify-content: center;
@@ -633,8 +558,7 @@ html #slot-domains [hidden] {
 @media (prefers-reduced-motion: reduce) {
   #slot-domains .dm-pane,
   #slot-domains .dm-pane-pip,
-  #slot-domains .dm-chip,
-  #slot-domains .dm-all {
+  #slot-domains .dm-chip {
     transition: none;
   }
   #slot-domains .dm-portee {

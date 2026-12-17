@@ -65,21 +65,9 @@
       .toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
-  /* Le cadre FUI a quatre equerres : deux elements de structure, aucun texte. */
-  var cadre = document.createElement('div');
-  cadre.className = 'cp-frame';
-  ['tl', 'tr', 'bl', 'br'].forEach(function (coin) {
-    var c = document.createElement('span');
-    c.className = 'cp-corner cp-corner-' + coin;
-    c.setAttribute('aria-hidden', 'true');
-    cadre.appendChild(c);
-  });
-  var barre = section.querySelector('.cp-bar');
-  if (barre && barre.parentNode === section.querySelector('.cp-root')) {
-    section.querySelector('.cp-root').insertBefore(cadre, barre);
-    cadre.appendChild(barre);
-    cadre.appendChild(table);
-  }
+  /* #106 : l'inventaire est ouvert directement sur le fond, sous le simple
+     filet de la barre. Aucun cadre ajoute par le script : la barre et la table
+     sont deja la, dans .cp-root, ecrites dans le HTML statique. */
 
   var ouvert = true;
   var dernierFiltre = '';

@@ -122,6 +122,14 @@
 
 #competences .cp-cat {
   min-width: 0;
+  /* #128 : l'icone se place au milieu, entre le nom de categorie et les
+     puces. En flex, le nom (seul span de langue visible) et l'icone se
+     tassent a droite contre la colonne des puces ; l'icone passe apres le
+     nom par son order. */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 600;
@@ -129,19 +137,23 @@
   letter-spacing: .04em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
-  /* #114 : la categorie s'aligne a droite, contre la colonne des puces. */
+  /* #114 : la categorie s'aligne a droite, contre la colonne des puces.
+     Le text-align reste utile aux noms qui tenir sur plusieurs lignes. */
   text-align: right;
   color: var(--accent);
 }
 
 /* #114 : une icone de ligne par categorie, au jeton d'accent. Elle est portee
    par le HTML statique de la section (aria-hidden) : le scan visuel ne depend
-   ni du script ni d'une feuille de module, et le trait prend currentColor. */
+   ni du script ni d'une feuille de module, et le trait prend currentColor.
+   #128 : sur desktop elle est l'element du milieu, apres le nom (order: 2),
+   sans marge propre : le gap du conteneur la separe du nom et des puces. */
 #competences .cp-cat-ico {
+  order: 2;
+  flex: none;
   width: 13px;
   height: 13px;
-  margin-inline-end: 5px;
-  vertical-align: -2px;
+  margin: 0;
   color: var(--accent);
   fill: none;
   stroke: currentColor;
@@ -279,7 +291,13 @@
     gap: 6px;
     padding: 10px 0;
   }
-  #competences .cp-cat { font-size: 10.5px; text-align: left; }
+  #competences .cp-cat {
+    font-size: 10.5px;
+    text-align: left;
+    /* #128 : sur mobile l'icone repasse a gauche, devant le nom. */
+    justify-content: flex-start;
+  }
+  #competences .cp-cat-ico { order: 0; }
 }
 
 /* Reduced motion strict : aucune transition. Cette feuille ne porte plus

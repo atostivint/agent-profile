@@ -368,23 +368,12 @@ html #slot-domains [hidden] {
    l'inventaire complet, filtrable et repliable. Rien n'est perdu : le panneau
    ouvert montre les six puces phares du domaine, le reste est plus bas. */
 
-/* En mode Administrateur, les vingt-neuf definitions passent sous leur puce,
-   comme avant : la couche machine reste lisible d'un coup d'oeil. En mode
-   Humain, la definition vit dans l'infobox flottante, sur demande. */
+/* #128 : la definition ne s'etale jamais sous les puces, dans aucun mode.
+   Elle vit dans l'infobox flottante, sur demande, au survol comme au focus.
+   Le span .dm-tip reste dans le DOM : le script en lit le texte pour remplir
+   l'infobox, un display: none ne l'en prive pas. */
 #slot-domains .dm-tip {
   display: none;
-}
-
-[data-ray="xray"] #slot-domains .dm-tip {
-  display: block;
-  margin-block-start: .3rem;
-  padding-block-start: .3rem;
-  max-width: 62ch;
-  border-top: 1px dashed var(--rule);
-  font-family: var(--face);
-  font-size: .78rem;
-  line-height: 1.5;
-  color: var(--ink-2);
 }
 
 /* --------------------------------------------------------------- infobox */

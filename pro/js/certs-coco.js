@@ -72,9 +72,10 @@
 
      Azure garde son PNG du depot, pose tel quel : son bleu se lit sur le fond
      du nid dans les quatre rendus. AWS n'a plus de PNG : le mot et sa fleche
-     sont un SVG transparent local, paint par la feuille en masque rempli de
-     --ink. Un fichier vide ici dit que la marque ne charge aucune image, et le
-     modificateur de classe suffit a la feuille pour choisir le bon trace. */
+     sont un SVG transparent local, peints par la feuille en masque rempli par
+     la teinte du niveau. Un fichier vide ici dit que la marque ne charge aucune
+     image, et le modificateur de classe suffit a la feuille pour choisir le bon
+     trace. */
   var LOGOS = [
     { motif: /^aws$/i, fichier: '', marque: 'aws' },
     { motif: /^(microsoft|azure)/i, fichier: '../img/azure_logo.png', marque: 'azure' }
@@ -874,6 +875,26 @@
     return '';
   }
 
+  /* La teinte du niveau : le mot du modele, pas une table de couleurs ici.
+     Les deux certifications Microsoft sont azure, quel que soit leur niveau,
+     comme dans la maquette ; les AWS se repartissent entre pro, assoc et
+     found. Un niveau sans teinte connue garde pro, la plus neutre. */
+  function tierDe(cert, marque) {
+    if (marque === 'azure' || /azure/i.test(cert.nom.fr + ' ' + cert.nom.en)) {
+      return 'azure';
+    }
+    if (cert.niveau === 'Professional') {
+      return 'pro';
+    }
+    if (cert.niveau === 'Associate') {
+      return 'assoc';
+    }
+    if (cert.niveau === 'Practitioner') {
+      return 'found';
+    }
+    return 'pro';
+  }
+
   /* Le titre court : le nom du modele, moins le prefixe commercial et moins le
      niveau, qui est deja ecrit sous le titre dans l'hexagone. Un nom qui ne
      laisse rien apres ces deux retraits garde son nom entier : mieux vaut un
@@ -887,6 +908,12 @@
       texte = texte.replace(new RegExp('[\\s-]*' + niveau + '\\s*$', 'i'), '');
     }
     texte = net(texte);
+    /* Un sujet d'une ou deux lettres ne nomme rien a lui seul : "AI" devient
+       "AI Practitioner", titre court de la maquette. Le titre complet de la
+       carte HUD reste le nom du modele, a l'octet pres. */
+    if (niveau && texte && texte.length < 4) {
+      return texte + ' ' + niveau;
+    }
     return texte || nom;
   }
 
@@ -1019,10 +1046,13 @@
   /* Le seul SVG du module, ecrit une fois : la geometrie du badge AWS, pointe en
      haut, dans une boite de 100 sur 115,47 (la largeur fois deux sur racine de
      trois). Le trait interieur est decale de 5 unites, comme la maquette de
-     reference, et il ne porte aucun texte : il est decoratif et sort de l'arbre
+     reference, et la facette haute est le losange de cette maquette, points
+     communs avec le trait : aucune valeur inventee. Les trois polygones ne
+     portent aucun texte : ils sont decoratifs et sortent de l'arbre
      d'accessibilite. */
   var HEX_SVG = '<svg class="cc-hex-svg" viewBox="0 0 100 115.47" aria-hidden="true" focusable="false">' +
     '<polygon class="cc-hex-fond" points="50,2 98,30 98,85 50,113 2,85 2,30" />' +
+    '<polygon class="cc-hex-cap" points="50,7 84,27 50,40 16,27" />' +
     '<polygon class="cc-hex-trait" points="50,7 93,32 93,83 50,108 7,83 7,32" />' +
     '</svg>';
 
@@ -1036,6 +1066,10 @@
      carte est repliee, il dit aussi qu'un geste la deplie. */
   function hexagone(cert, i) {
     var a = noeud('a', 'cc-hex');
+    var embleme = logoEmetteur(net(cert.emetteur.fr));
+    /* Une seule source, ecrite en attribut pour la feuille : aucun code de
+       couleur dans ce fichier, et la carte HUD garde le nom du modele. */
+    a.setAttribute('data-cc-tier', tierDe(cert, embleme ? embleme.marque : ''));
     a.setAttribute('href', cert.verification);
     a.setAttribute('aria-controls', 'cc-hud');
     a.setAttribute('aria-expanded', 'false');
@@ -1046,9 +1080,9 @@
 
     /* Cette fonction ne choisit pas de couleur : elle nomme la marque et pose
        soit le PNG (Azure), soit un simple emplacement vide (AWS), que la feuille
-       remplit par un masque SVG local. Aucun des deux n'ecrit de texte dans
-       l'arbre d'accessibilite : l'emetteur est deja nomme dans la fiche. */
-    var embleme = logoEmetteur(net(cert.emetteur.fr));
+       remplit par un masque SVG local teinte par le niveau. Aucun des deux
+       n'ecrit de texte dans l'arbre d'accessibilite : l'emetteur est deja nomme
+       dans la fiche. */
     if (embleme) {
       if (!embleme.fichier) {
         var marque = noeud('span', 'cc-hex-logo cc-hex-logo--' + embleme.marque);

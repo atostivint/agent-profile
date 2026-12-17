@@ -27,9 +27,9 @@
    Un seul endroit fait exception, et il le dit a sa place : la fenetre Coco est
    une fenetre Windows XP au sens propre, donc bleu Luna, creme et Tahoma en dur.
    Elle ne suit pas le theme, c'est ce qui la rend reconnaissable dans les quatre
-   rendus. Le logo AWS suit le theme comme le reste du texte : le SVG local est
-   un masque rempli de --ink, blanc sur sombre et noir sur clair, sans plaque ni
-   fond opaque, y compris en Administrateur clair (carte #93).
+   rendus. Le logo AWS, lui, est un masque SVG local rempli par la teinte du
+   niveau, sans plaque ni fond opaque dans les quatre rendus, y compris en
+   Administrateur clair (carte #93).
 
    Aucune regle de cette feuille ne peint hors de #slot-reperes, #slot-certs et
    #slot-coco. Deux regles nomment un noeud du document, et les deux font le
@@ -643,6 +643,53 @@
   pointer-events: none;
 }
 
+/* Quatre niveaux, quatre teintes, quatre rendus. Les valeurs sont
+   mesurees sur --panel dans chaque theme : 7,55 et 9,13 pour pro, 6,70 et
+   6,92 pour assoc, 7,90 et 5,90 pour found, 5,36 et 9,74 pour azure, en
+   clair puis en sombre. L'Administrateur clair descend a 8,38 et le sombre
+   monte a 10,71 pour le pro : toutes tiennent AA, y compris le libelle. */
+#slot-certs .cc-hex {
+  --cc-tier-pro: #0a5b78;
+  --cc-tier-assoc: #1d4ed8;
+  --cc-tier-found: #4338ca;
+  --cc-tier-azure: #0e7490;
+  --cc-tier: var(--cc-tier-pro);
+}
+
+#slot-certs .cc-hex[data-cc-tier="assoc"] { --cc-tier: var(--cc-tier-assoc); }
+#slot-certs .cc-hex[data-cc-tier="found"] { --cc-tier: var(--cc-tier-found); }
+#slot-certs .cc-hex[data-cc-tier="azure"] { --cc-tier: var(--cc-tier-azure); }
+
+html.js:not([data-theme="light"]) #slot-certs .cc-hex {
+  --cc-tier-pro: #5ec8e8;
+  --cc-tier-assoc: #60a5fa;
+  --cc-tier-found: #818cf8;
+  --cc-tier-azure: #22d3ee;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.js) #slot-certs .cc-hex {
+    --cc-tier-pro: #5ec8e8;
+    --cc-tier-assoc: #60a5fa;
+    --cc-tier-found: #818cf8;
+    --cc-tier-azure: #22d3ee;
+  }
+}
+
+html[data-ray="xray"]:not([data-theme="light"]) #slot-certs .cc-hex {
+  --cc-tier-pro: #6fcdf7;
+  --cc-tier-assoc: #60a5fa;
+  --cc-tier-found: #818cf8;
+  --cc-tier-azure: #22d3ee;
+}
+
+html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
+  --cc-tier-pro: #0a5375;
+  --cc-tier-assoc: #1d4ed8;
+  --cc-tier-found: #4338ca;
+  --cc-tier-azure: #0e7490;
+}
+
 #slot-certs .cc-hex-fond {
   fill: var(--panel);
   stroke: var(--rule);
@@ -651,9 +698,17 @@
 
 #slot-certs .cc-hex-trait {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--cc-tier);
   stroke-opacity: .38;
   stroke-width: 1;
+}
+
+/* La facette haute, comme dans la maquette : losange pose sur le sommet de
+   l'hexagone, teinte du niveau a 14 % au repos. Elle est decorative, donc son
+   contraste n'est pas celui du texte, qui porte sur le libelle et le logo. */
+#slot-certs .cc-hex-cap {
+  fill: var(--cc-tier);
+  opacity: .14;
 }
 
 /* L'hexagone dont la carte HUD est celle qui s'affiche garde le trait d'accent :
@@ -686,6 +741,10 @@
   stroke-opacity: .95;
 }
 
+#slot-certs .cc-hex[aria-expanded="true"] .cc-hex-cap {
+  opacity: .28;
+}
+
 /* Les deux traits ci-dessus changent sec, sans transition : sinon l'hexagone
    quitte pendant 180 ms le cyan alors que la carte affiche deja l'autre
    certification. L'anneau de focus, lui, vient de la regle globale
@@ -694,10 +753,12 @@
    Ce sont deux signaux distincts, l'outline pour le focus, le stroke pour la
    carte : supprimer l'outline du focus non choisi ferait perdre WCAG 2.4.7. */
 
-/* Le seul mouvement de cette feuille hors fenetre Coco, et il est coupe quand
-   la personne a demande moins de mouvement. Le survol ne change ni taille ni
-   position de la boite au repos : il leve l'hexagone de 2 px, ce qui ne deplace
-   aucun texte et ne cree aucun chevauchement avec la rangee du dessus. */
+/* Les mouvements de cette feuille hors fenetre Coco sont : les transitions
+   de base (.cc-hex), les animations du radar (#slot-reperes .cc-rep-*) et
+   le survol de l'hexagone ; tous sont coupes quand la personne a demande
+   moins de mouvement. Le survol ne change ni taille ni position de la
+   boite au repos : il leve l'hexagone de 2 px, ce qui ne deplace aucun
+   texte et ne cree aucun chevauchement avec la rangee du dessus. */
 @media (prefers-reduced-motion: no-preference) {
   #slot-certs .cc-hex:hover {
     transform: translateY(-2px);
@@ -742,14 +803,15 @@
   object-fit: contain;
 }
 
-/* Le mot et la fleche AWS sont un masque local rempli par --ink : aucune
-   plaque, aucun fond opaque, aucun theme a tester ici. Le rendu clair pose du
-   noir, le rendu sombre du blanc, et l'Administrateur suit le sien. */
+/* Le mot et la fleche AWS sont un masque local : le SVG (transparence
+   partielle) decoupe le masque et le fond (background-color: var(--cc-tier))
+   remplit les trous. Le rendu clair pose un bleu fonce, le rendu sombre un
+   cyan clair, et l'Administrateur suit les siens. */
 #slot-certs .cc-hex-logo--aws {
   display: block;
   width: 4rem;
   height: 2.4rem;
-  background-color: var(--ink);
+  background-color: var(--cc-tier);
   -webkit-mask: url('../visuels/aws-logo-transparent.svg') center / contain no-repeat;
   mask: url('../visuels/aws-logo-transparent.svg') center / contain no-repeat;
 }
@@ -764,6 +826,8 @@
   overflow-wrap: anywhere;
 }
 
+/* Le niveau est ecrit dans la teinte de son propre palier, pas dans l'accent
+   general : c'est ce qui distingue deux hexagones cote a cote. */
 #slot-certs .cc-hex-niveau {
   display: block;
   margin: 0;
@@ -773,7 +837,7 @@
   line-height: 1.2;
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--cc-tier);
 }
 
 /* A 719 px et moins, le nid passe a deux colonnes propres : les deux rangees du

@@ -145,3 +145,104 @@ html:not(.js) .mcp-box {
 html:not(.js) .ia-sandbox-statique {
   display: block;
 }
+
+/* ---------------------------------------- carte WebMCP (carte #121) */
+
+/* La carte ne vit qu'au mode Administrateur, comme le portail Agent & WebMCP
+   de pro/index.html (carte #89) qui mene a cette page : le mode se lit sur
+   data-ray, pose par le script de tete de ia.html depuis la memoire du
+   visiteur. Sans JavaScript data-ray reste a "humain" et la carte ne peint
+   pas, comme les autres commandes du mode. Aucune couleur de texte n'est
+   posee en dur ici : les jetons de pro.css portent les quatre rendus et le
+   contraste AA avec eux. */
+.ia-webmcp {
+  display: none;
+  margin-top: 2.2rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+html[data-ray="xray"] .ia-webmcp {
+  display: block;
+}
+
+.ia-webmcp-intro {
+  max-width: var(--measure);
+  margin: 0 0 1rem;
+  color: var(--ink-2);
+}
+
+/* Le prompt se lit et se selectionne dans la page : c'est le texte copie,
+   dans la langue affichee par le garde-fou inline de ia.html. Il defile sur
+   son propre axe quand il est long, sans deplacer la page, et il est
+   focusable au clavier pour ce defilement. */
+.ia-webmcp-prompt {
+  margin: 0 0 1rem;
+  padding: .8rem .9rem;
+  max-height: 16rem;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: .76rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ia-webmcp-prompt:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ia-webmcp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1rem;
+}
+
+/* Le bouton de copie reprend le dessin des boutons de la sandbox, en
+   largeur de contenu dans une rangee au lieu d'une colonne pleine. */
+.ia-webmcp-copie {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+}
+
+/* Les trois etats du bouton. pro.css pose une regle GLOBALE
+   .copy-fait, .copy-echec { visibility: hidden }, dessinee pour
+   .copy-profile mais qui s'applique aussi ici, ia.html chargeant pro.css
+   avant cette feuille : un simple display:inline ne suffirait pas, le
+   feedback resterait invisible (revue #121, constat majeur). Chaque etat
+   pose donc display ET visibility, avec une specificite qui bat la regle
+   globale. Un seul libelle est dans le flux a la fois, et le garde-fou
+   inline de la page choisit la langue dans chaque paire. Aucune regle ne
+   touche .l-fr ni .l-en. */
+.ia-webmcp-copie .copy-fait,
+.ia-webmcp-copie .copy-echec {
+  display: none;
+  visibility: hidden;
+}
+
+.ia-webmcp-copie.is-copie .copy-libelle,
+.ia-webmcp-copie.is-echec .copy-libelle {
+  display: none;
+}
+
+.ia-webmcp-copie.is-copie .copy-fait {
+  display: inline;
+  visibility: visible;
+}
+
+.ia-webmcp-copie.is-echec .copy-echec {
+  display: inline;
+  visibility: visible;
+}
+
+.ia-webmcp-lien {
+  font-family: var(--mono);
+  font-size: .78rem;
+}

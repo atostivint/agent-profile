@@ -1,5 +1,5 @@
 /* Module certs-coco : reperes, nid d'hexagones de certifications, fenetre
-   Coco. Cartes #33, #72 et #73, et elles seules. Slots : #slot-reperes,
+   Coco. Cartes #33, #72, #73 et #121, et elles seules. Slots : #slot-reperes,
    #slot-certs, #slot-coco. Charge par pro/index.html en defer, apres pro.js.
 
    Trois responsabilites, et rien d'autre.
@@ -22,10 +22,11 @@
       chargement (#119, retour F06). Aucune donnee n'est ecrite ici : tout est
       lu dans data/content-model.json, et a defaut dans la liste de la section,
       qui vient du meme modele.
-   3. Le clin d'oeil du pied devient un bouton qui ouvre une mini-fenetre style
-      Windows avec la photo de Coco. Le focus est deplace dedans a l'ouverture,
-      piege tant qu'elle est ouverte, et rendu au declencheur a la fermeture.
-      Aucun champ de saisie.
+   3. Le mot Coco de la phrase du pied, lien inline pose par le HTML statique
+      (carte #121), ouvre la mini-fenetre Windows XP Luna avec la photo de
+      Coco. Sans JavaScript le lien mene a la photo. Le focus est deplace
+      dedans a l'ouverture, piege tant qu'elle est ouverte, et rendu au
+      declencheur a la fermeture. Aucun champ de saisie.
 
    Aucune reference a packet-capture n'est ecrite ici, et ce fichier n'en efface
    aucune : les textes du document ne sont pas a moi (pro/MODULES.md).
@@ -1563,7 +1564,8 @@
 
   var voile = null;
   var fenetre = null;
-  var declencheur = null;
+  var declencheurs = [];
+  var dernierDeclencheur = null;
   var boutonFermer = null;
   var photo = null;
   var annonce = null;
@@ -1571,32 +1573,20 @@
   var xProtege = false;
 
   function construireCoco() {
+    /* Carte #121 : le declencheur n'est plus un bouton que le module posait
+       sous la phrase, mais le mot Coco, lien inline dans la phrase du pied,
+       porte par le HTML statique. Sans JavaScript ce lien mene a la photo ;
+       avec JavaScript le clic simple est intercepte et ouvre la fenetre, et
+       un clic modifie (onglet neuf, copie d'adresse) suit le lien. Deux liens
+       portent la classe, un par langue, et le garde-fou inline n'en montre
+       qu'un : le module les equipe tous les deux. Sans declencheur, la
+       fenetre n'a pas de raison d'etre la : le module sort sans bruit. */
+    declencheurs = Array.prototype.slice.call(document.querySelectorAll('a.coco-lien'));
+    if (!declencheurs.length) {
+      return;
+    }
+
     var racineCoco = noeud('div', 'cc-root cc-root-coco');
-
-    var ligne = noeud('p', 'cc-oeil');
-    declencheur = noeud('button', 'cc-open');
-    declencheur.type = 'button';
-    declencheur.id = 'cc-open';
-    declencheur.setAttribute('aria-haspopup', 'dialog');
-    declencheur.setAttribute('aria-expanded', 'false');
-    declencheur.setAttribute('aria-controls', 'coco-win');
-    /* Le bouton affiche Coco, ce qui ne dit pas ce qu'il fait : son nom
-       accessible, lui, le dit, dans la langue de la page. Le title reprend le
-       meme texte pour la souris, donc les deux ne peuvent pas diverger. */
-    declencheur.setAttribute('data-cc-label-fr', 'Afficher la photo de Coco');
-    declencheur.setAttribute('data-cc-label-en', "Show Coco's photo");
-    declencheur.setAttribute('data-cc-titre-fr', 'Afficher la photo de Coco');
-    declencheur.setAttribute('data-cc-titre-en', "Show Coco's photo");
-
-    var icone = noeud('span', 'cc-open-ic');
-    icone.setAttribute('aria-hidden', 'true');
-    icone.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-      '<path d="M20.5 5H3.5A1.5 1.5 0 0 0 2 6.5v11A1.5 1.5 0 0 0 3.5 19h17a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 20.5 5Zm0 1.5v2.1l-3.9 3.5-2.3-2.1-4.6 4.2-4.2-3.6V6.5h15ZM3.5 17.5v-1.6l4.2 3.6h-4.2v-2Zm17 0h-4l-6.6-5.6 2.4-2.2 8.2 7.8Z"/>' +
-      '</svg>';
-    declencheur.appendChild(icone);
-    declencheur.appendChild(document.createTextNode('Coco'));
-    ligne.appendChild(declencheur);
-    racineCoco.appendChild(ligne);
 
     voile = noeud('div', 'cc-veil');
     voile.id = 'cc-veil';
@@ -1661,7 +1651,23 @@
 
     slots.coco.appendChild(racineCoco);
 
-    declencheur.addEventListener('click', ouvrirFenetre);
+    declencheurs.forEach(function (lien) {
+      /* Le lien inline recoit ici ce que le HTML statique ne peut pas dire :
+         qu'avec JavaScript il ouvre un dialogue plutot qu'il ne mene a la
+         photo. Sans JavaScript rien de tout cela n'existe, et le lien garde
+         son nom nu et son href. */
+      lien.setAttribute('aria-haspopup', 'dialog');
+      lien.setAttribute('aria-controls', 'coco-win');
+      lien.setAttribute('aria-expanded', 'false');
+      lien.addEventListener('click', function (ev) {
+        if (ev.defaultPrevented) { return; }
+        if (ev.button && ev.button !== 0) { return; }
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) { return; }
+        ev.preventDefault();
+        dernierDeclencheur = lien;
+        ouvrirFenetre();
+      });
+    });
     boutonFermer.addEventListener('click', fermerFenetre);
     voile.addEventListener('click', function (ev) {
       if (ev.target === voile) {
@@ -1702,6 +1708,7 @@
       }
     });
 
+    poserLabelsDeclencheurs(langue);
     poserAttributsLangue();
   }
 
@@ -1904,25 +1911,60 @@
     poserGardeX();
     voile.hidden = false;
     fenetre.hidden = false;
-    declencheur.setAttribute('aria-expanded', 'true');
+    declencheurs.forEach(function (lien) {
+      lien.setAttribute('aria-expanded', 'true');
+    });
     boutonFermer.focus();
     annoncerEtat('ouvert');
   }
 
-  /* Le focus revient toujours au declencheur : c'est le seul noeud qui ouvre la
-     fenetre, donc le seul endroit ou le rendre. */
+  /* Le focus revient au declencheur qui a ouvert la fenetre : c'est le seul
+     noeud qui l'ouvre, donc le seul endroit ou le rendre. */
   function fermerFenetre() {
     if (!voile || voile.hidden) {
       return;
     }
     voile.hidden = true;
     fenetre.hidden = true;
-    declencheur.setAttribute('aria-expanded', 'false');
+    declencheurs.forEach(function (lien) {
+      lien.setAttribute('aria-expanded', 'false');
+    });
     retirerGardeX();
     libererDefilement();
-    declencheur.focus();
+    if (dernierDeclencheur) {
+      dernierDeclencheur.focus();
+    }
     annoncerEtat('ferme');
   }
+
+  /* Le nom accessible du lien inline dit ce que le clic fait, dans la langue
+     de la page : le mot Coco seul ne le dit pas. Les deux libelles vivent en
+     data-* sur les liens, ecrits par le HTML statique, et le module ne fait
+     que les appliquer, a l'init puis a chaque bascule. Sans JavaScript le
+     lien garde son nom nu et son href vers la photo. L'auditeur compare la
+     langue demandee a la derniere appliquee : profile-langchange tombe a
+     chaque application de la langue, init et clic sur la langue active
+     compris. */
+  var langueLabels = null;
+
+  function poserLabelsDeclencheurs(langueDemandee) {
+    var cible = langueDemandee === 'en' ? 'en' : 'fr';
+    if (cible === langueLabels) {
+      return;
+    }
+    langueLabels = cible;
+    declencheurs.forEach(function (lien) {
+      var valeur = lien.getAttribute(cible === 'en' ? 'data-cc-label-en' : 'data-cc-label-fr');
+      if (valeur) {
+        lien.setAttribute('aria-label', valeur);
+        lien.setAttribute('title', valeur);
+      }
+    });
+  }
+
+  document.addEventListener('profile-langchange', function (ev) {
+    poserLabelsDeclencheurs(ev && ev.detail && ev.detail.lang);
+  });
 
   /* ------------------------------------------------------------ la langue */
 

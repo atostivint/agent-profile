@@ -649,10 +649,11 @@
   /* ------------------------------------ le profil, pour un agent qui passe */
 
   /* Un clic copie une instruction courte, pas le profil entier : elle envoie
-     l'agent vers la page publiée et son /llms.txt, et lui demande d'interroger
-     les outils WebMCP que cette page expose (js/webmcp.js) plutôt que de
-     recracher du Markdown. Aucune requête réseau, ni au clic ni avant : les
-     deux textes sont ci-dessous, et la langue du document choisit le sien.
+     l'agent vers le llms.txt et l'index.md publies, et lui demande
+     d'interroger en priorite les outils WebMCP que la page d'accueil expose
+     (js/webmcp.js). Aucune requete reseau, ni au clic ni avant : le texte est
+     lu dans la page, dans le panneau Agent & WebMCP, et la langue du document
+     choisit le sien.
 
      La copie demande une API qui n'existe pas partout : hors contexte securise
      (file:// et http:// qui n'est pas localhost), navigator.clipboard est
@@ -670,25 +671,16 @@
   var boutonCopie = document.getElementById('copy-profile');
   var annonceCopie = document.getElementById('copie-annonce');
 
-  /* Les deux instructions, une par langue. Elles ne peignent rien : le texte
-     copie ne se lit pas dans la page, donc il n'a pas de paire l-fr / l-en à
-     porter, et c'est la langue du document qui tranche. Aucun chiffre, aucune
-     donnée de profil ici : l'instruction renvoie à la page, qui les publie
-     avec leurs périodes, et interdit d'en inventer. */
-  var INSTRUCTION_AGENT = {
-    fr: [
-      'Pour répondre sur Alexandre Tostivint, consulte https://alexandre.tostivint.bzh/ et https://alexandre.tostivint.bzh/llms.txt.',
-      'La page y charge des outils WebMCP en lecture seule (js/webmcp.js), si le navigateur les expose : getProfile, listProjects et getContact. Interroge-les au lieu de recracher le Markdown.',
-      'Cite chaque chiffre avec sa période, n\'invente aucune donnée manquante, et laisse toute prise de contact à un humain.'
-    ].join('\n'),
-    en: [
-      'To answer about Alexandre Tostivint, read https://alexandre.tostivint.bzh/ and https://alexandre.tostivint.bzh/llms.txt.',
-      'The page loads read-only WebMCP tools (js/webmcp.js) when the browser exposes them: getProfile, listProjects and getContact. Call them instead of pasting the Markdown back.',
-      'Quote every number with its period, never invent a missing fact, and leave any contact step to a human.'
-    ].join('\n')
-  };
+  /* Carte #137 : le texte copie est celui que le panneau montre, lu dans le
+     DOM. La consigne vit dans l aside, en paire l-fr / l-en, et la langue du
+     document choisit la sienne au moment du clic : une seule source, celle
+     que la personne voit, comme sur ia.html ou js/ia-sandbox.js lit
+     #webmcp-prompt. Aucun chiffre, aucune donnee de profil ici : la consigne
+     renvoie aux pages publiees, qui portent les chiffres avec leurs periodes,
+     et interdit d'en inventer. */
+  var zonePrompt = document.getElementById('agent-prompt');
 
-  if (boutonCopie) {
+  if (boutonCopie && zonePrompt) {
     var etatCopie = '';
     var minuteurCopie = 0;
     var copieEnCours = false;
@@ -727,9 +719,14 @@
 
     /* Le texte copie, dans la langue du document au moment du clic : basculer
        FR / EN ne touche pas au presse-papiers, c'est le clic suivant qui
-       prend la langue alors affichée. */
+       prend la langue alors affichee. Le fichier est en CRLF, le
+       presse-papiers recoit du LF. */
     function instructionCopiee() {
-      return INSTRUCTION_AGENT[langueActuelle()];
+      var paire = zonePrompt.querySelector(langueActuelle() === 'en' ? '.l-en' : '.l-fr');
+      if (!paire) {
+        return '';
+      }
+      return paire.textContent.replace(/\r\n/g, '\n').replace(/^\s+|\s+$/g, '');
     }
 
     function repliSelection(texte) {

@@ -11,8 +11,32 @@
 <meta name="description" content="Ce que montre l'instantané figé du 2026-12-13 : sessions par agent, appels par outil, sessions par modèle et mémoire de projet, chaque valeur avec sa période et sa source." />
 <meta name="robots" content="noindex" />
 <meta name="author" content="Alexandre Tostivint" />
-<meta name="theme-color" content="#fbf9f6" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)" />
+<!-- Partage social (carte #142) : memes balises que pro/index.html, avec
+     l'URL de cette page. La carte img/og-card.png est generee par
+     scripts/generate-social-images.mjs depuis scripts/og-card.template.html.
+     La page reste noindex (robots ci-dessus) : ces balises decrivent le
+     partage de lien, elles ne demandent pas l'indexation. -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Comment je travaille avec l'IA | Alexandre Tostivint" />
+<meta property="og:description" content="Ce que montre l&#x27;instantané figé du 2026-12-13 : sessions par agent, appels par outil, sessions par modèle et mémoire de projet, chaque valeur avec sa période et sa source." />
+<meta property="og:url" content="https://alexandre.tostivint.bzh/pro/ia.html" />
+<meta property="og:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Alexandre Tostivint, architecte cloud senior : AWS, Azure, GCP, FinOps, agents IA ; 10+ ans IT, 8+ ans cloud, 300+ environnements, 6 certifications." />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Comment je travaille avec l'IA | Alexandre Tostivint" />
+<meta name="twitter:description" content="Ce que montre l&#x27;instantané figé du 2026-12-13 : sessions par agent, appels par outil, sessions par modèle et mémoire de projet, chaque valeur avec sa période et sa source." />
+<meta name="twitter:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
+<meta name="twitter:image:alt" content="Alexandre Tostivint, architecte cloud senior : AWS, Azure, GCP, FinOps, agents IA ; 10+ ans IT, 8+ ans cloud, 300+ environnements, 6 certifications." />
+<!-- #142 : theme-color aligne sur les vraies couleurs --bg de pro/pro.css
+     (clair #f4f7fa, sombre --s-bg #0c1116), plus sur les anciennes
+     #fbf9f6 / #131210. -->
+<meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0c1116" media="(prefers-color-scheme: dark)" />
 <link rel="preload" href="fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 <link rel="stylesheet" href="pro.css" />
 <!-- Une seule feuille de plus, et elle ne porte que la coquille : le lien de
@@ -36,6 +60,8 @@ html[lang="fr"] .en-only { display: none; }
 html[lang="en"] .fr-only { display: none; }
 </style>
 <link rel="icon" href="../favicon.ico" />
+<!-- #142 : apple-touch-icon 180x180 genere par scripts/generate-social-images.mjs. -->
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <script>
 /* La langue, le mode et le theme memorises sont poses avant la premiere
    peinture, comme dans pro/index.html, plus la cle du theme. Le sombre est le
@@ -160,11 +186,7 @@ html[lang="en"] .fr-only { display: none; }
 <section id="carte-webmcp" class="ia-webmcp" aria-labelledby="t-webmcp">
   <h2 class="sub-title" id="t-webmcp"><span class="l-fr" lang="fr">Carte WebMCP : brancher un agent sur ce site</span><span class="l-en" lang="en">WebMCP card: connect an agent to this site</span></h2>
   <p class="ia-webmcp-intro"><span class="l-fr" lang="fr">Un agent ne scrape pas ce site : <a href="../llms.txt">llms.txt</a> le mene a <a href="../index.md">index.md</a>, la source de verite. Quand le navigateur les expose, il appelle les outils WebMCP en lecture seule servis par <a href="../index.html">la page d'accueil</a> (<code>js/webmcp.js</code>) : <code>getProfile</code>, <code>listProjects</code>, <code>getContact</code>. Copiez le prompt ci-dessous dans votre agent ; la <a href="../index.html?skin=windows">version retro</a> sert le meme contenu sous le skin Windows XP.</span><span class="l-en" lang="en">An agent does not scrape this site: <a href="../llms.txt">llms.txt</a> leads to <a href="../index.md">index.md</a>, the source of truth. When the browser exposes them, it calls the read-only WebMCP tools served by <a href="../index.html">the home page</a> (<code>js/webmcp.js</code>): <code>getProfile</code>, <code>listProjects</code>, <code>getContact</code>. Copy the prompt below into your agent; the <a href="../index.html?skin=windows">retro version</a> serves the same content under the Windows XP skin.</span></p>
-  <pre class="ia-webmcp-prompt" id="webmcp-prompt" tabindex="0"><span class="l-fr" lang="fr">Pour répondre sur Alexandre Tostivint, consulte https://alexandre.tostivint.bzh/ et https://alexandre.tostivint.bzh/llms.txt.
-La page y charge des outils WebMCP en lecture seule (js/webmcp.js), si le navigateur les expose : getProfile, listProjects et getContact. Interroge-les au lieu de recracher le Markdown.
-Cite chaque chiffre avec sa période, n'invente aucune donnée manquante, et laisse toute prise de contact à un humain.</span><span class="l-en" lang="en">To answer about Alexandre Tostivint, read https://alexandre.tostivint.bzh/ and https://alexandre.tostivint.bzh/llms.txt.
-The page loads read-only WebMCP tools (js/webmcp.js) when the browser exposes them: getProfile, listProjects and getContact. Call them instead of pasting the Markdown back.
-Quote every number with its period, never invent a missing fact, and leave any contact step to a human.</span></pre>
+  <pre class="ia-webmcp-prompt" id="webmcp-prompt" tabindex="0"><span class="l-fr" lang="fr">Pour répondre sur Alexandre Tostivint, lis directement https://alexandre.tostivint.bzh/llms.txt puis https://alexandre.tostivint.bzh/index.md (et https://alexandre.tostivint.bzh/projects.md pour les projets open source). Si ton navigateur expose les outils WebMCP de la page d'accueil (getProfile, listProjects, getContact), utilise-les en priorité. Réponds de façon synthétique à ma question, cite chaque chiffre avec sa période, n'invente aucune donnée manquante, et laisse toute prise de contact à un humain.</span><span class="l-en" lang="en">To answer about Alexandre Tostivint, read https://alexandre.tostivint.bzh/llms.txt directly, then https://alexandre.tostivint.bzh/index.md (and https://alexandre.tostivint.bzh/projects.md for the open source projects). If your browser exposes the home page's WebMCP tools (getProfile, listProjects, getContact), use them first. Answer my question concisely, cite every figure with its period, never invent missing data, and leave any contact step to a human.</span></pre>
   <div class="ia-webmcp-actions">
     <button type="button" class="mcp-tool-btn ia-webmcp-copie" id="webmcp-copie">
       <span class="copy-libelle"><span class="l-fr" lang="fr">Copier le prompt</span><span class="l-en" lang="en">Copy the prompt</span></span>
@@ -216,6 +238,11 @@ Quote every number with its period, never invent a missing fact, and leave any c
     <span aria-hidden="true">/</span>
     <a href="../llms.txt">llms.txt</a>
   </p>
+  <!-- Carte #144 : la mention de decouverte machine tient dans le pied de
+       page, a l ecart du corps (prompt agents, carte #137) et du head
+       (carte #142) touches en parallele. Un seul paragraphe bilingue, aucun
+       module, aucun style nouveau. -->
+  <p><span class="l-fr" lang="fr">Découverte machine : ce site publie une Agent Card A2A en lecture seule dans <a href="../.well-known/agent.json"><code>/.well-known/agent.json</code></a> et une carte de serveur MCP dans <code>/.well-known/mcp/server-card.json</code>.</span><span class="l-en" lang="en">Machine discovery: this site publishes a read-only A2A Agent Card at <a href="../.well-known/agent.json"><code>/.well-known/agent.json</code></a> and an MCP server card at <code>/.well-known/mcp/server-card.json</code>.</span></p>
 </footer>
 
 <!-- pro.js porte les gestes de la page : la bascule FR / EN avec sa memoire,

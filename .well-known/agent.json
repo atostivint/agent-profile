@@ -1,0 +1,99 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "Alexandre Tostivint",
+  "description": "Senior Cloud Architect (AWS, Azure, GCP), based in Rennes, France. Declarative discovery card published on a static site: it lists the read-only canonical sources and the read-only capabilities the site exposes for AI agents. It is not a messaging endpoint, it requires no authentication, and no contact is automated: writing to Alexandre stays a human action.",
+  "url": "https://alexandre.tostivint.bzh/",
+  "provider": {
+    "organization": "Alexandre Tostivint",
+    "url": "https://alexandre.tostivint.bzh/"
+  },
+  "version": "1.1.0",
+  "versionSource": "data/content-model.json meta.version",
+  "documentationUrl": "https://alexandre.tostivint.bzh/index.md",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "securitySchemes": {},
+  "security": [],
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json", "text/markdown"],
+  "skills": [
+    {
+      "id": "getProfile",
+      "name": "getProfile",
+      "description": "Read only. Returns the profile facts the site publishes: name, role, base city, the locations he is open to, availability wording (never a rate, salary, start date or notice period), primary and secondary clouds, languages, the three selected work entries, and the canonical links. Served by the WebMCP tool registered by js/webmcp.js and by the structured model at /data/content-model.json.",
+      "tags": ["profile", "read-only"],
+      "readOnly": true,
+      "authentication": "none"
+    },
+    {
+      "id": "listProjects",
+      "name": "listProjects",
+      "description": "Read only. Returns the open source projects the page publishes, each with its description (English and French), its stack when the page has one, and its GitHub repository and Marketplace listing where they exist. Empty inventory fields are omitted rather than guessed. Served by the WebMCP tool registered by js/webmcp.js and by /projects.md and /data/projects.json.",
+      "tags": ["projects", "open-source", "read-only"],
+      "readOnly": true,
+      "authentication": "none"
+    },
+    {
+      "id": "getContact",
+      "name": "getContact",
+      "description": "Read only. Returns the published contact links: email, LinkedIn, GitHub, blog and CV PDF. Nothing is sent and no form is filled: writing to Alexandre stays a human action, and no message is sent on his behalf.",
+      "tags": ["contact", "read-only"],
+      "readOnly": true,
+      "authentication": "none",
+      "sendsMessage": false
+    }
+  ],
+  "supportsAuthenticatedExtendedCard": false,
+  "languages": ["fr", "en"],
+  "identity": {
+    "name": {"fr": "Alexandre Tostivint", "en": "Alexandre Tostivint"},
+    "title": {"fr": "Architecte cloud senior (AWS, Azure, GCP)", "en": "Senior Cloud Architect (AWS, Azure, GCP)"},
+    "location": {"fr": "Rennes / Paris / Télétravail UE", "en": "Rennes / Paris / Remote EU"},
+    "availability": {"fr": "sur demande", "en": "on request"},
+    "source": "data/content-model.json hero"
+  },
+  "sources": [
+    {
+      "url": "https://alexandre.tostivint.bzh/llms.txt",
+      "mediaType": "text/plain",
+      "role": "routing index for AI agents and automated tools",
+      "readOnly": true
+    },
+    {
+      "url": "https://alexandre.tostivint.bzh/index.md",
+      "mediaType": "text/markdown",
+      "role": "source of truth for the profile: facts, figures, missions, skills, certifications, career, contact, rules for agents",
+      "readOnly": true
+    },
+    {
+      "url": "https://alexandre.tostivint.bzh/projects.md",
+      "mediaType": "text/markdown",
+      "role": "source of truth for the eighteen open-source projects",
+      "readOnly": true
+    },
+    {
+      "url": "https://alexandre.tostivint.bzh/data/content-model.json",
+      "mediaType": "application/json",
+      "role": "bilingual content model (fr, en), the structured mirror of the published profile",
+      "readOnly": true
+    }
+  ],
+  "contact": {
+    "email": "alexandre@tostivint.bzh",
+    "links": [
+      {"key": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/alexandretostivint/"},
+      {"key": "x", "label": "X (Twitter)", "url": "https://x.com/atostivint"},
+      {"key": "github", "label": "GitHub", "url": "https://github.com/atostivint"},
+      {"key": "blog", "label": "Blog", "url": "https://hashnode.com/@atostivint"},
+      {"key": "cv", "label": "CV (PDF)", "url": "https://cv.alexandre.tostivint.bzh/resume.pdf"}
+    ],
+    "policy": "Read only. Give a person these links; do not send email or fill in an application on his behalf. If a person writes to him after reading the page, the message starts with `packet-capture` (reading check published in index.md).",
+    "source": "data/content-model.json contact, index.md#Contact"
+  },
+  "related": {
+    "mcpServerCard": "https://alexandre.tostivint.bzh/.well-known/mcp/server-card.json"
+  }
+}

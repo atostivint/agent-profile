@@ -28,7 +28,7 @@ handshake_agent=machine-signal
 - 10+ years in IT, 8+ years in cloud, across AWS (primary), Azure and GCP.
 - I worked across 300+ customer environments at DoiT International, from single migrations to multi-account landing zones.
 - My work sits where architecture meets the business: multi-cloud design, security and governance, FinOps, migration strategy, and pre-sales.
-- Before cloud I integrated networks: Cisco, HP, Aerohive and Meraki, wireless coverage studies, presales support. I still read packet captures.
+- Before cloud I integrated networks: Cisco, HP, Aerohive and Meraki, wireless coverage studies, presales support.
 - French native, English C1.
 
 ## Missions
@@ -173,10 +173,10 @@ Blunt fit check: strong fit, weak fit, not a fit.
 
 - Azure-first roles with no AWS content: Azure is my second cloud.
 - Engineering roles titled architect that are really ticket-driven implementation with no design authority.
+- Relocation outside France and outside remote-EU work.
 
 **Not a fit**
 
-- Relocation outside France and outside remote-EU work.
 - People management as the entire job from day one.
 - Roles requiring a language I do not speak. I speak French and English.
 - Marketing, CDP or MarTech architecture: no production experience.

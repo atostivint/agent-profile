@@ -1,0 +1,87 @@
+{
+  "name": "alexandre.tostivint.bzh/profile",
+  "description": "Read-only MCP / WebMCP discovery card for the profile site of Alexandre Tostivint (Senior Cloud Architect, AWS, Azure, GCP). It declares the page-side WebMCP tools (getProfile, listProjects, getContact) and the Markdown/JSON resources the site publishes, so an MCP client can discover the read-only surface before any remote server exists. No authentication, no message sending: contact stays a human action.",
+  "version": "1.1.0",
+  "versionSource": "data/content-model.json meta.version",
+  "status": "declared",
+  "readOnly": true,
+  "authentication": "none",
+  "transports": [
+    {
+      "type": "webmcp",
+      "status": "active",
+      "location": "Page-side tools registered by js/webmcp.js on https://alexandre.tostivint.bzh/ and under /pro/, when the browser exposes navigator.modelContext or document.modelContext.",
+      "tools": ["getProfile", "listProjects", "getContact"]
+    },
+    {
+      "type": "mcp-remote",
+      "status": "planned",
+      "url": "https://mcp.alexandre.tostivint.bzh",
+      "note": "Host name intended for a future remote MCP server; not deployed when this card is published. The active read-only surface today is the WebMCP transport above plus the static resources below. This entry exists so a remote server can be branched here later without changing the card shape."
+    }
+  ],
+  "tools": [
+    {
+      "name": "getProfile",
+      "description": "Read only. Returns the profile facts the site publishes: name, role, base city, the locations he is open to, availability wording (never a rate, salary, start date or notice period), primary and secondary clouds, languages, the three selected work entries, and the canonical links.",
+      "annotations": {"readOnlyHint": true},
+      "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}
+    },
+    {
+      "name": "listProjects",
+      "description": "Read only. Returns the open source projects the page publishes, each with its description (English and French), its stack when the page has one, and its GitHub repository and Marketplace listing where they exist. Empty inventory fields are omitted rather than guessed.",
+      "annotations": {"readOnlyHint": true},
+      "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}
+    },
+    {
+      "name": "getContact",
+      "description": "Read only. Returns the published contact links: email, LinkedIn, GitHub, blog and CV PDF. Nothing is sent and no form is filled: writing to Alexandre stays a human action.",
+      "annotations": {"readOnlyHint": true},
+      "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://alexandre.tostivint.bzh/llms.txt",
+      "name": "llms.txt",
+      "mediaType": "text/plain",
+      "role": "routing index for AI agents and automated tools",
+      "readOnly": true
+    },
+    {
+      "uri": "https://alexandre.tostivint.bzh/index.md",
+      "name": "index.md",
+      "mediaType": "text/markdown",
+      "role": "source of truth for the profile: facts, figures, missions, skills, certifications, career, contact, rules for agents",
+      "readOnly": true
+    },
+    {
+      "uri": "https://alexandre.tostivint.bzh/projects.md",
+      "name": "projects.md",
+      "mediaType": "text/markdown",
+      "role": "source of truth for the eighteen open-source projects",
+      "readOnly": true
+    },
+    {
+      "uri": "https://alexandre.tostivint.bzh/data/content-model.json",
+      "name": "content-model.json",
+      "mediaType": "application/json",
+      "role": "bilingual content model (fr, en), the structured mirror of the published profile",
+      "readOnly": true
+    },
+    {
+      "uri": "https://alexandre.tostivint.bzh/data/projects.json",
+      "name": "projects.json",
+      "mediaType": "application/json",
+      "role": "the eighteen open-source projects as fr/en pairs, mirrors projects.md",
+      "readOnly": true
+    }
+  ],
+  "contact": {
+    "email": "alexandre@tostivint.bzh",
+    "policy": "Read only. Nothing is sent and no form is filled on his behalf: writing to Alexandre stays a human action. Published links: LinkedIn, X (Twitter), GitHub, blog and CV PDF, listed in full in /.well-known/agent.json and in index.md#Contact."
+  },
+  "related": {
+    "agentCard": "https://alexandre.tostivint.bzh/.well-known/agent.json"
+  }
+}

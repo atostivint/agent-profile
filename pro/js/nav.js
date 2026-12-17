@@ -5,7 +5,7 @@
 
    Ce que le module peint : une barre d'un seul tenant en haut de la fenetre qui
    liste six sections (Profil, Domaines, Projets, Parcours, Certifications,
-   Contact) et le lien vers la page IA, souligne d'un segment d'accent celle
+   Contact) et le lien vers la page A propos, souligne d'un segment d'accent celle
    qu'on lit, et se replie en bouton sur les ecrans etroits. Aucune sidebar, et
    aucun numero devant les libelles.
 
@@ -94,10 +94,11 @@
     { cle: 'contact', cible: 'contact', fr: 'Contact', en: 'Contact' }
   ];
 
-  /* La page IA est une autre page, pas une section : elle a sa ligne dans la
-     meme liste, apres un filet qui la separe, et elle ne participe jamais au
-     calcul de la section courante. */
-  var PAGE = { href: 'ia.html', fr: 'IA', en: 'AI' };
+  /* La page A propos est une autre page, pas une section : elle a sa ligne dans
+     la meme liste, apres un filet qui la separe, et elle ne participe jamais au
+     calcul de la section courante. Carte #138 : le lien s'appelle "A propos",
+     plus "IA". */
+  var PAGE = { href: 'ia.html', fr: 'À propos', en: 'About' };
 
   /* Un id absent ne casse rien : on retire l'entree plutot que de laisser une
      ancre morte. "top" reste, il n'a pas besoin d'element. */
@@ -251,6 +252,28 @@
     var voulue = ev && ev.detail ? ev.detail.lang : null;
     appliquerLangue(voulue);
   });
+
+  /* --------------------------------- bascule de langue du hero (carte #138) */
+
+  /* Le bouton de la rangee du hero dit l'action dans la langue de la page :
+     "English?" en francais, "Francais?" en anglais. Sa paire l-fr / l-en est
+     affichee par la feuille de langue de la page, donc le libelle suit la
+     bascule sans aucune ecriture ici, et les deux commandes (celle du hero et
+     FR / EN dans la barre) restent synchronisees dans les deux sens. Le clic,
+     lui, emprunte le meme mecanisme que les boutons FR / EN : le module clique
+     le bouton [data-lang-set] de la langue opposee, et pro.js applique la
+     bascule (lang du document, stockage, aria-pressed, profile-langchange).
+     Le bouton du hero ne porte pas data-lang-set lui-meme : la porte mesure la
+     bascule en cliquant le premier [data-lang-set="en"] du document, et ce
+     doit rester le bouton de la barre. */
+  var boutonLangueHero = document.querySelector('.hero-links .hero-lang');
+  if (boutonLangueHero) {
+    boutonLangueHero.addEventListener('click', function () {
+      var opposee = document.documentElement.lang === 'en' ? 'fr' : 'en';
+      var bouton = document.querySelector('[data-lang-set="' + opposee + '"]');
+      if (bouton) { bouton.click(); }
+    });
+  }
 
   /* ------------------------------------------------------- section courante */
 

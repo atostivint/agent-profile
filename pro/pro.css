@@ -569,11 +569,13 @@ html[lang="en"] .fr-only {
   min-width: 0;
 }
 
+/* Carte #137 : portrait agrandi, 112 px en desktop dans la fourchette
+   96-112 px demandee, et 88 px sous 560 px pour rester proportionne. */
 .hero-photo {
   flex: 0 0 auto;
-  width: 104px;
-  height: 104px;
-  border-radius: 20px;
+  width: 112px;
+  height: 112px;
+  border-radius: 22px;
   object-fit: cover;
   border: 1px solid var(--rule);
   background: var(--panel);
@@ -607,20 +609,33 @@ html[lang="en"] .fr-only {
   margin-block-start: .7rem;
 }
 
-.hero-objectif {
-  margin-block-start: .9rem;
-  margin-block-end: 0;
-  color: var(--ink-2);
-  font-size: .93rem;
-  max-width: var(--measure);
-  padding-left: .85rem;
-  border-left: 2px solid var(--rule);
+/* Carte #137 : la zone d'actions du hero porte le bouton Mode agent sous
+   l'intro. Le dessin du bouton est celui de .mode-trigger, le style carre
+   unifie des boutons de la page ; ici ne reste que la pose dans le flux.
+   margin-block prend une ou deux valeurs, pas trois. */
+.hero-actions {
+  margin-block: .9rem 0;
 }
 
-/* La rangee de liens : des pastilles fines, une par destination, qui se
-   replient en plusieurs lignes plutot que de deborder. La cible fait 44 px de
-   haut, comme la bande de commandes, donc le doigt ne rate pas un lien de la
-   ligne. */
+/* Revue r137 : en mode Administrateur, le bouton Mode agent et le lien
+   inline "mode administrateur" transmettrait le clic a #mode-trigger, qui
+   repasse en Humain sans rien ouvrir, alors que leurs libelles statiques
+   disent l'inverse (le declencheur du pied gere ce cas par ses libelles
+   dynamiques .mode-val, pas eux). On les masque donc en xray, clause
+   comprise pour que la phrase de l'intro reste grammaticale ; le
+   declencheur du pied de page et le raccourci X restent disponibles pour
+   quitter le mode Administrateur. */
+html[data-ray="xray"] .hero-actions,
+html[data-ray="xray"] .mode-lien-clause {
+  display: none;
+}
+
+/* La rangee de liens : des puces rectangulaires plates, une par destination,
+   qui se replient en plusieurs lignes plutot que de deborder. La cible fait
+   44 px de haut, comme la bande de commandes, donc le doigt ne rate pas un
+   lien de la ligne. Carte #138 : finis les angles arrondis, la puce est
+   carree (2 px, comme les autres puces rectangulaires de la page) et le
+   survol pose un filet d'accent net. */
 .hero-links {
   display: flex;
   flex-wrap: wrap;
@@ -642,7 +657,7 @@ html[lang="en"] .fr-only {
   max-width: 100%;
   padding: .35rem .95rem .35rem .85rem;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--panel);
   color: var(--ink);
   text-decoration: none;
@@ -667,11 +682,10 @@ html[lang="en"] .fr-only {
   margin-inline-end: .45rem;
 }
 
-/* Carte #143 : le declencheur du chat direct est un bouton pose dans la
-   rangee des liens du hero ; il reprend la pastille de .hero-links a pour
-   rester dans le systeme existant. Sans JavaScript le widget ne peut pas
-   s'ouvrir, donc l'element de la rangee est masque, comme la carte masque
-   ses commandes (html:not(.js) dans contact-card.css). */
+/* Carte #138 : le bouton de bascule de langue de la rangee porte la meme
+   puce carree que les liens, en bouton. Sa paire l-fr / l-en est affichee par
+   la feuille de langue, comme partout ailleurs. Sans JavaScript il ne peut
+   pas basculer, donc il ne peint pas : pas de commande morte. */
 .hero-links button {
   display: inline-flex;
   align-items: center;
@@ -679,12 +693,12 @@ html[lang="en"] .fr-only {
   max-width: 100%;
   padding: .35rem .95rem .35rem .85rem;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--panel);
   color: var(--accent);
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
   line-height: 1.3;
-  text-align: start;
   cursor: pointer;
   transition: border-color .18s ease, color .18s ease, background-color .18s ease;
 }
@@ -695,7 +709,36 @@ html[lang="en"] .fr-only {
   background: var(--sel);
 }
 
-.hero-links button .i {
+.hero-links button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+html:not(.js) .hero-lang {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-links button {
+    transition: none;
+  }
+}
+
+/* Sous 560 px la rangee passe sur deux colonnes de largeur egale : le bouton
+   suit les liens et prend toute la largeur de sa colonne. */
+@media (max-width: 560px) {
+  .hero-links button {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Carte #143 : le declencheur du chat direct prend la puce carree partagee
+   par .hero-links button (#138), rayon 2 px compris ; seules ses specifics
+   sont scopees sur .hero-chat, sans doubler les regles partagees. Sans
+   JavaScript le widget ne peut pas s'ouvrir, donc l'element de la rangee
+   est masque, comme le bouton de langue. */
+.hero-links .hero-chat .i {
   margin-inline-end: .3rem;
   color: var(--accent);
 }
@@ -823,7 +866,8 @@ html[data-ray="xray"] .mode-val[data-mode="xray"] {
 }
 
 html:not(.js) .mode-trigger,
-html:not(.js) .copy-profile {
+html:not(.js) .copy-profile,
+html:not(.js) .hero-actions {
   display: none;
 }
 
@@ -952,6 +996,29 @@ html[data-ray="xray"] .agent-portal {
   line-height: 1.6;
 }
 
+/* Carte #137 : la consigne pour les agents se lit en clair dans le panneau,
+   dans la langue affichee, et le bouton de copie la lit dans le DOM (pro.js) :
+   une seule source, celle que la personne voit. Memes valeurs que
+   .ia-webmcp-prompt sur ia.html ; le texte tient en quelques lignes, donc pas
+   de hauteur maximale ni de defilement propre. */
+.agent-portal-prompt {
+  margin: .9rem 0 0;
+  padding: .8rem .9rem;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: .76rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.agent-portal-prompt:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .agent-portal-actions {
   display: flex;
   flex-wrap: wrap;
@@ -988,20 +1055,6 @@ html[data-ray="xray"] .agent-portal {
 .agent-portal-link:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-}
-
-/* L'invitation humaine : une phrase discrete en pied de page, et rien en mode
-   Administrateur, ou le panneau dit plus et mieux. */
-.agent-invite {
-  margin-block-start: 1.1rem;
-  max-width: var(--measure);
-  color: var(--ink-2);
-  font-size: .86rem;
-  line-height: 1.6;
-}
-
-html[data-ray="xray"] .agent-invite {
-  display: none;
 }
 
 /* Focus de la bande : l'anneau est celui du clavier. Au clic souris, aucun
@@ -2887,9 +2940,9 @@ html.is-locked {
   }
 
   .hero-photo {
-    width: 76px;
-    height: 76px;
-    border-radius: 16px;
+    width: 88px;
+    height: 88px;
+    border-radius: 18px;
   }
 
   .facts {
@@ -2930,12 +2983,6 @@ html.is-locked {
   }
 
   .hero-links a {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  /* Carte #143 : le bouton du chat suit la meme largeur que les liens. */
-  .hero-links button {
     width: 100%;
     justify-content: flex-start;
   }

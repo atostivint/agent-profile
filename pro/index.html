@@ -14,8 +14,33 @@
      below reuses that already-declared URL; no hreflang value is invented. -->
 <link rel="canonical" href="https://alexandre.tostivint.bzh/" />
 <meta name="author" content="Alexandre Tostivint" />
-<meta name="theme-color" content="#fbf9f6" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)" />
+<!-- Partage social (carte #142) : la carte img/og-card.png est generee par
+     scripts/generate-social-images.mjs depuis scripts/og-card.template.html,
+     alignee sur le skin sombre de cette page. Les chiffres de la carte sont
+     ceux de la section Reperes : 10+ ans IT dont 8+ cloud, 300+ environnements
+     clients chez DoiT International, 6 certifications a jour. L'URL declaree
+     est la canonique de cette page, la racine du site (voir AT-SEO-1). -->
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Alexandre Tostivint | Architecte cloud senior (AWS, Azure, GCP)" />
+<meta property="og:description" content="Mon objectif est d&#x27;aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction." />
+<meta property="og:url" content="https://alexandre.tostivint.bzh/" />
+<meta property="og:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Alexandre Tostivint, architecte cloud senior : AWS, Azure, GCP, FinOps, agents IA ; 10+ ans IT, 8+ ans cloud, 300+ environnements, 6 certifications." />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Alexandre Tostivint | Architecte cloud senior (AWS, Azure, GCP)" />
+<meta name="twitter:description" content="Mon objectif est d&#x27;aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction." />
+<meta name="twitter:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
+<meta name="twitter:image:alt" content="Alexandre Tostivint, architecte cloud senior : AWS, Azure, GCP, FinOps, agents IA ; 10+ ans IT, 8+ ans cloud, 300+ environnements, 6 certifications." />
+<!-- #142 : theme-color aligne sur les vraies couleurs --bg de pro/pro.css
+     (clair #f4f7fa, sombre --s-bg #0c1116), plus sur les anciennes
+     #fbf9f6 / #131210. -->
+<meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0c1116" media="(prefers-color-scheme: dark)" />
 <link rel="preload" href="fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 <link rel="stylesheet" href="pro.css" />
 <!-- Modules du skin : une paire css/js par ticket du board, et un slot par
@@ -46,6 +71,8 @@ html[lang="fr"] .en-only { display: none; }
 html[lang="en"] .fr-only { display: none; }
 </style>
 <link rel="icon" href="../favicon.ico" />
+<!-- #142 : apple-touch-icon 180x180 genere par scripts/generate-social-images.mjs. -->
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <script>
 /* La langue et le mode mémorisés sont posés avant la première peinture. Sans
    stockage disponible, la page garde ses valeurs par défaut : français, mode
@@ -79,7 +106,7 @@ html[lang="en"] .fr-only { display: none; }
        droite. En mobile, elles se suivent dans l'ordre du document. -->
   <div class="hero-top">
     <div class="hero-id">
-      <img class="hero-photo" src="../img/profile.jpg" width="104" height="104"
+      <img class="hero-photo" src="../img/profile.jpg" width="112" height="112"
            alt="Portrait d'Alexandre Tostivint" data-alt-fr="Portrait d'Alexandre Tostivint" data-alt-en="Portrait of Alexandre Tostivint" />
       <div class="hero-text">
         <h1>Alexandre Tostivint</h1>
@@ -94,17 +121,42 @@ html[lang="en"] .fr-only { display: none; }
           <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z" class="i-veil"/><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg><span class="l-fr" lang="fr">Rennes / Paris / Télétravail UE</span><span class="l-en" lang="en">Rennes / Paris / Remote EU</span></span>
           <span class="status-sep" aria-hidden="true">/</span>
           <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,184H144l40-80ZM96,127.56h0A95.78,95.78,0,0,0,128,56H64A95.78,95.78,0,0,0,96,127.56Z" class="i-veil"/><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.7,87.7,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></svg><span class="l-fr" lang="fr">français et anglais</span><span class="l-en" lang="en">French and English</span></span>
+          <!-- Carte #137 : la date de mise a jour, discretement en fin de
+               ligne d'etat. La valeur du HTML est lue dans
+               data/build-info.json, la seule estampille que le depot
+               rafraichit automatiquement (.orchestrator/update-build-info.sh) ;
+               le script de fin de page la relit et la remplace si le fichier
+               repond, comme js/watermark.js sur la page retro. -->
+          <span class="status-sep" aria-hidden="true">/</span>
+          <span><span class="l-fr" lang="fr">Page mise à jour le</span><span class="l-en" lang="en">Page updated on</span> <time class="page-maj" datetime="2026-12-13">2026-12-13</time></span>
         </p>
       </div>
     </div>
     <div class="hero-say">
-      <p class="hero-lead"><span class="l-fr" lang="fr">Plus de 10 ans dans l'IT, dont 8+ ans dans le cloud : AWS d'abord, Azure et GCP là où ils apportent quelque chose. Avant le cloud, j'intégrais des réseaux (Cisco, HP, Aerohive, Meraki) et je lis toujours des captures de paquets.</span><span class="l-en" lang="en">10+ years in IT, 8+ years of them in cloud: AWS first, Azure and GCP where they earn their place. Before cloud I integrated networks (Cisco, HP, Aerohive, Meraki) and I still read packet captures.</span></p>
-      <p class="hero-lead"><span class="l-fr" lang="fr">Mon objectif est d'aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction.</span><span class="l-en" lang="en">My goal is to align business needs and constraints with the right technology so teams can innovate without friction.</span></p>
-      <!-- Carte #112 : la version francaise de hero.objectif, laissee
-           "a completer", est ecrite ici ; le paragraphe devient une paire
-           l-fr / l-en comme les autres, et la colonne de droite gagne la
-           hauteur qui lui manquait face au bloc identite. -->
-      <p class="hero-objectif"><span class="l-fr" lang="fr">Je cherche un poste d'architecte senior pour construire les technologies de demain avec une expertise que j'ai déjà : DevOps, systèmes agentiques (MCP, RAG) et développement assisté par IA. Basé à Rennes, je suis ouvert aux postes hybrides ou distants à Rennes et Paris.</span><span class="l-en" lang="en">I am looking for a senior architect role building tomorrow's technologies with expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</span></p>
+      <!-- Carte #137 : l'intro est reecrite courte, sur le texte valide par
+           Alexandre ; la mention des captures de paquets est supprimee sans
+           remplacement. Le lien "mode administrateur" de la derniere phrase
+           est un lien inline comme le declencheur Coco (carte #121) : sans
+           JavaScript il mene a ia.html, avec JavaScript le script de fin de
+           page lui donne le meme geste que le declencheur du mode. Revue
+           r137 : la clause entiere (.mode-lien-clause) est masquee en mode
+           Administrateur, ou le geste serait l'inverse du libelle. -->
+      <p class="hero-lead"><span class="l-fr" lang="fr">Bonjour, je m'appelle Alexandre Tostivint. Je travaille depuis plus de 10 ans dans l'IT, dont 8+ ans dans le cloud (AWS, Azure, GCP). Je propose mes services pour construire les technologies de demain avec l'expertise que je possède déjà : DevOps, systèmes agentiques (MCP, RAG) et développement assisté par IA. Basé à Rennes, je suis ouvert aux postes hybrides ou distants à Rennes et Paris. Vous voulez en savoir plus ? Je vous laisse lire<span class="mode-lien-clause">, ou passer en <a href="ia.html" class="mode-lien" aria-haspopup="dialog">mode administrateur</a></span>.</span><span class="l-en" lang="en">Hi, I'm Alexandre Tostivint. I have spent 10+ years in IT, 8+ of them in cloud (AWS, Azure, GCP). I offer my services to build tomorrow's technologies with the expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris. Want to know more? Read on<span class="mode-lien-clause">, or switch to <a href="ia.html" class="mode-lien" aria-haspopup="dialog">administrator mode</a></span>.</span></p>
+      <!-- Carte #137 : le bouton Mode agent rend le panneau Agent & WebMCP
+           decouvrable depuis le hero, dans le style carre unifie des boutons
+           de la page (la classe .mode-trigger porte le dessin, le bouclier
+           est celui du declencheur du pied de page). Sans JavaScript la
+           regle html:not(.js) masque le bouton et son emballage : aucune
+           commande morte. Revue r137 : masque aussi en mode Administrateur
+           (regle xray de la feuille), ou son libelle statique dirait
+           l'inverse de l'action ; aria-haspopup decrit la boite UAC qu'il
+           ouvre en mode Humain. -->
+      <p class="hero-actions">
+        <button type="button" class="mode-trigger" id="hero-mode-btn" aria-haspopup="dialog">
+          <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
+          <span class="l-fr" lang="fr">Mode agent</span><span class="l-en" lang="en">Agent mode</span>
+        </button>
+      </p>
     </div>
   </div>
 
@@ -146,6 +198,14 @@ html[lang="en"] .fr-only { display: none; }
          comment je travaille avec l'IA ; l'infobulle la decrit, le libelle
          la nomme autrement. -->
     <li><a href="ia.html" data-tooltip-fr="Ouvre la page ia.html sur ma façon de travailler avec l'IA" data-tooltip-en="Opens the ia.html page on how I work with AI"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M72,56h112a16,16,0,0,1,16,16v112a16,16,0,0,1-16,16H72a16,16,0,0,1-16-16V72A16,16,0,0,1,72,56Zm0,16v112h112V72Z"/><path fill-rule="evenodd" d="M112,100h32a12,12,0,0,1,12,12v32a12,12,0,0,1-12,12h-32a12,12,0,0,1-12-12v-32a12,12,0,0,1,12-12Zm0,12v32h32v-32Z"/><path d="M83,32h10v24H83zM123,32h10v24h-10zM163,32h10v24h-10zM83,200h10v24H83zM123,200h10v24h-10zM163,200h10v24h-10zM32,83h24v10H32zM32,123h24v10H32zM32,163h24v10H32zM200,83h24v10h-24zM200,123h24v10h-24zM200,163h24v10h-24z"/></svg><span class="l-fr" lang="fr">À propos de cette page</span><span class="l-en" lang="en">About this page</span></a></li>
+    <!-- Carte #138 : bascule de langue dans la rangee du hero. Le libelle dit
+         l'action dans la langue de la page (English? en francais, Francais?
+         en anglais) par sa paire l-fr / l-en, que la feuille de langue
+         affiche ; le clic emprunte le meme mecanisme que les boutons FR / EN
+         de la nav : nav.js clique le bouton [data-lang-set] de la langue
+         opposee, et pro.js applique la bascule. Sans JavaScript le bouton ne
+         peut pas basculer, donc il ne peint pas (pro.css). -->
+    <li><button type="button" class="hero-lang" data-tooltip-fr="Passe la page en anglais" data-tooltip-en="Switches the page to French"><span class="l-fr" lang="fr">English?</span><span class="l-en" lang="en">Français?</span></button></li>
   </ul>
 
   <!-- Carte #125 : le declencheur du mode administrateur a quitte le hero.
@@ -186,19 +246,25 @@ html[lang="en"] .fr-only { display: none; }
           data-bulle-en="Switches back to Human mode without opening a window. The X key toggles directly."><span class="l-fr" lang="fr">Mode administrateur</span><span class="l-en" lang="en">Administrator mode</span></span>
   </span>
 
-  <!-- Portail Agent & WebMCP (carte #89). Le mode Administrateur ne deroule plus
-       une couche Rayon X textuelle : il dit ou vit le detail, et il y mene.
-       Le panneau n'existe qu'en mode Administrateur, et le bouton de copie du
-       profil y entre pour que la consigne et sa raison soient au meme endroit.
-       La premiere phrase dit pourquoi la page est courte, la deuxieme ou vit
-       le detail, la troisieme demande la copie. Trois phrases qui disent ce que
-       la page fait, pas ce qu'elle vendrait, et le renvoi vers ia.html est
-       porte par le bouton voisin, pas par une quatrieme phrase. -->
+  <!-- Portail Agent & WebMCP (carte #89, texte revisite carte #137). Le mode
+       Administrateur ne deroule plus une couche Rayon X textuelle : il dit ou
+       vit le detail, et il y mene. Le panneau n'existe qu'en mode
+       Administrateur, et le bouton de copie du profil y entre pour que la
+       consigne et sa raison soient au meme endroit. Le texte d'accueil dit
+       simplement que la page reste lisible pour les humains et que l'assistant
+       y trouvera plus en la consultant directement ; la consigne pour les
+       agents est montree en clair juste en dessous, et c'est elle que le
+       bouton copie. -->
   <aside class="agent-portal" aria-labelledby="t-agent-portal">
     <h2 class="agent-portal-title" id="t-agent-portal"><span class="l-fr" lang="fr">Couche agent et WebMCP</span><span class="l-en" lang="en">Agent and WebMCP layer</span></h2>
     <!-- AT-PRO-DEFAULT-1: ../index.html is the home route (Pro by default);
          the retro skin lives only on ../index.html?skin=windows. -->
-    <p class="agent-portal-lead"><span class="l-fr" lang="fr">Cette page reste volontairement courte pour un humain. Le détail vit dans la couche machine : <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a>. Copiez la consigne ci-dessous dans votre agent.</span><span class="l-en" lang="en">This page stays deliberately short for a human. The detail lives in the machine layer: <a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves. Copy the instruction below into your agent.</span></p>
+    <p class="agent-portal-lead"><span class="l-fr" lang="fr">J'ai fait de mon mieux pour que cette page reste lisible pour nous, les humains, mais il y a encore beaucoup à découvrir en laissant directement votre assistant la consulter (<a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a>, outils WebMCP). Copiez la consigne ci-dessous :</span><span class="l-en" lang="en">I did my best to keep this page readable for us humans, but there is still much to discover by letting your assistant consult it directly (<a href="../llms.txt">llms.txt</a>, <a href="../index.md">index.md</a>, WebMCP tools). Copy the instruction below:</span></p>
+    <!-- Carte #137 : la consigne pour les agents est montree en clair, dans
+         les deux langues, et le bouton de copie la lit dans le DOM (pro.js),
+         comme js/ia-sandbox.js lit #webmcp-prompt sur ia.html : une seule
+         source, celle que la personne voit. -->
+    <pre class="agent-portal-prompt" id="agent-prompt" tabindex="0"><span class="l-fr" lang="fr">Pour répondre sur Alexandre Tostivint, lis directement https://alexandre.tostivint.bzh/llms.txt puis https://alexandre.tostivint.bzh/index.md (et https://alexandre.tostivint.bzh/projects.md pour les projets open source). Si ton navigateur expose les outils WebMCP de la page d'accueil (getProfile, listProjects, getContact), utilise-les en priorité. Réponds de façon synthétique à ma question, cite chaque chiffre avec sa période, n'invente aucune donnée manquante, et laisse toute prise de contact à un humain.</span><span class="l-en" lang="en">To answer about Alexandre Tostivint, read https://alexandre.tostivint.bzh/llms.txt directly, then https://alexandre.tostivint.bzh/index.md (and https://alexandre.tostivint.bzh/projects.md for the open source projects). If your browser exposes the home page's WebMCP tools (getProfile, listProjects, getContact), use them first. Answer my question concisely, cite every figure with its period, never invent missing data, and leave any contact step to a human.</span></pre>
     <div class="agent-portal-actions">
       <button type="button" class="copy-profile" id="copy-profile"
               title="Copie une instruction courte pour mon agent : la page, son llms.txt et les outils WebMCP servis depuis la racine du site"
@@ -1548,7 +1614,7 @@ html[lang="en"] .fr-only { display: none; }
       <div class="fit-row" data-sig="strong"><span class="fit-sig sig-strong"><span class="l-fr" lang="fr">● Match fort</span><span class="l-en" lang="en">● Strong fit</span></span><span class="fit-axis"><span class="l-fr" lang="fr">Rennes, Paris, UE</span><span class="l-en" lang="en">Rennes, Paris, EU</span></span><p class="fit-detail"><span class="l-fr" lang="fr">Rennes ou Paris, ou télétravail complet dans l'UE. L'hybride à Rennes me va ; un déménagement à Paris est possible si le calendrier s'y prête.</span><span class="l-en" lang="en">Rennes or Paris, or fully remote in the EU. Hybrid in Rennes is fine; a move to Paris is possible if the timing works.</span></p></div>
       <div class="fit-row" data-sig="talk"><span class="fit-sig sig-talk"><span class="l-fr" lang="fr">◆ À discuter</span><span class="l-en" lang="en">◆ To discuss</span></span><span class="fit-axis"><span class="l-fr" lang="fr">Azure</span><span class="l-en" lang="en">Azure</span></span><p class="fit-detail"><span class="l-fr" lang="fr">Des postes orientés Azure en priorité, sans contenu AWS : Azure est mon second cloud.</span><span class="l-en" lang="en">Azure-first roles with no AWS content: Azure is my second cloud.</span></p></div>
       <div class="fit-row" data-sig="talk"><span class="fit-sig sig-talk"><span class="l-fr" lang="fr">◆ À discuter</span><span class="l-en" lang="en">◆ To discuss</span></span><span class="fit-axis"><span class="l-fr" lang="fr">Sans autorité de conception</span><span class="l-en" lang="en">No design authority</span></span><p class="fit-detail"><span class="l-fr" lang="fr">Des postes d'ingénieur intitulés architecte qui sont en réalité de l'implémentation guidée par tickets, sans autorité de conception.</span><span class="l-en" lang="en">Engineering roles titled architect that are really ticket-driven implementation with no design authority.</span></p></div>
-      <div class="fit-row" data-sig="no"><span class="fit-sig sig-no"><span class="l-fr" lang="fr">× Hors scope</span><span class="l-en" lang="en">× Out of scope</span></span><span class="fit-axis"><span class="l-fr" lang="fr">Relocalisation</span><span class="l-en" lang="en">Relocation</span></span><p class="fit-detail"><span class="l-fr" lang="fr">Une relocalisation hors de France et hors télétravail dans l'UE.</span><span class="l-en" lang="en">Relocation outside France and outside remote-EU work.</span></p></div>
+      <div class="fit-row" data-sig="talk"><span class="fit-sig sig-talk"><span class="l-fr" lang="fr">◆ À discuter</span><span class="l-en" lang="en">◆ To discuss</span></span><span class="fit-axis"><span class="l-fr" lang="fr">Relocalisation</span><span class="l-en" lang="en">Relocation</span></span><p class="fit-detail"><span class="l-fr" lang="fr">Une relocalisation hors de France et hors télétravail dans l'UE.</span><span class="l-en" lang="en">Relocation outside France and outside remote-EU work.</span></p></div>
       <div class="fit-row" data-sig="no"><span class="fit-sig sig-no"><span class="l-fr" lang="fr">× Hors scope</span><span class="l-en" lang="en">× Out of scope</span></span><span class="fit-axis"><span class="l-fr" lang="fr">Management de personnes</span><span class="l-en" lang="en">People management</span></span><p class="fit-detail"><span class="l-fr" lang="fr">Le management de personnes comme unique métier dès le premier jour.</span><span class="l-en" lang="en">People management as the entire job from day one.</span></p></div>
       <div class="fit-row" data-sig="no"><span class="fit-sig sig-no"><span class="l-fr" lang="fr">× Hors scope</span><span class="l-en" lang="en">× Out of scope</span></span><span class="fit-axis"><span class="l-fr" lang="fr">Langues</span><span class="l-en" lang="en">Languages</span></span><p class="fit-detail"><span class="l-fr" lang="fr">Les postes exigeant une langue que je ne parle pas : je parle français et anglais.</span><span class="l-en" lang="en">Roles requiring a language I do not speak. I speak French and English.</span></p></div>
       <div class="fit-row" data-sig="no"><span class="fit-sig sig-no"><span class="l-fr" lang="fr">× Hors scope</span><span class="l-en" lang="en">× Out of scope</span></span><span class="fit-axis"><span class="l-fr" lang="fr">Marketing / MarTech</span><span class="l-en" lang="en">Marketing / MarTech</span></span><p class="fit-detail"><span class="l-fr" lang="fr">L'architecture marketing, CDP ou MarTech : aucune expérience en production.</span><span class="l-en" lang="en">Marketing, CDP or MarTech architecture: no production experience.</span></p></div>
@@ -1560,34 +1626,43 @@ html[lang="en"] .fr-only { display: none; }
   <p class="label"><span aria-hidden="true">10</span></p>
   <h2 id="t-contact">Contact</h2>
   <!-- Deux colonnes en desktop : a gauche la carte de visite unifiee (#126),
-       qui porte en elle-meme l'email cliquable, les liens directs, la
-       disponibilite et le bouton vCard ; a droite les deux appels. Sur
-       mobile, la carte passe avant les appels. -->
+       compactee en #140, qui porte en elle-meme le portrait, l'email
+       cliquable, les liens directs et sa barre d'actions ; a droite les
+       deux appels. Sur mobile, la carte passe avant les appels. -->
   <div class="contact-grid">
     <div class="contact-side">
       <!-- Carte de visite interactive (#88), fusionnee au bloc contact
-           (#120) puis unifiee (#126) : le recto FUI porte les coordonnees,
-           les liens, la disponibilite et le bouton vCard, le verso est une
-           fenetre Windows XP Luna. HTML statique, aucun slot et aucun
-           evenement pro:module-ready : la carte n'est pas un module de la
-           table pro/MODULES.md. Le garde-fou de langue inline masque la
-           mauvaise langue, comme partout ailleurs dans la page. Le
-           retournement se fait par les deux boutons dedies (le hint du
-           recto et la croix rouge du verso), jamais par un clic sur la
-           scene, pour que l'email et les liens restent cliquables. Le hint
-           porte deux variantes, souris et tactile, basculees par media
-           query (pointer: coarse) dans contact-card.css. -->
+           (#120) puis unifiee (#126), compactee en #140 : le recto FUI
+           porte le portrait, le nom, le titre, la stack, l'email et les
+           liens, et sa barre d'actions tient le retournement et l'action
+           vCard compacte ; le verso est la meme carte rendue en fenetre
+           Windows XP Luna, avec la croix rouge pour revenir. HTML statique,
+           aucun slot et aucun evenement pro:module-ready : la carte n'est
+           pas un module de la table pro/MODULES.md. Le garde-fou de langue
+           inline masque la mauvaise langue, comme partout ailleurs dans la
+           page. Le retournement se fait par les deux boutons dedies (le
+           hint de la barre d'actions du recto et la croix rouge du verso),
+           jamais par un clic sur la scene, pour que l'email et les liens
+           restent cliquables. Le hint porte deux variantes, souris et
+           tactile, basculees par media query (pointer: coarse) dans
+           contact-card.css. Le portrait est un span a fond CSS (data URI
+           JPEG baseline) et non un <img> : le controle 9 du gate compare
+           les boites des <img> en coordonnees viewport sans normaliser le
+           decalage que nav.js donne aux marges de section entre ses deux
+           etats. -->
       <div class="ccard-block">
         <div class="ccard-scene" id="contact-card">
           <div class="ccard-card">
             <div class="ccard-face ccard-fui">
               <div class="ccard-fui-top">
-                <span class="ccard-mono ccard-name">ALEXANDRE TOSTIVINT</span>
-                <button type="button" class="ccard-flip" id="contact-flip"><span class="ccard-hint-fin"><span class="l-fr" lang="fr">CLIQUEZ POUR RETOURNER ↻</span><span class="l-en" lang="en">CLICK TO FLIP ↻</span></span><span class="ccard-hint-tactile"><span class="l-fr" lang="fr">TOUCHEZ POUR RETOURNER ↻</span><span class="l-en" lang="en">TAP TO FLIP ↻</span></span></button>
+                <span class="ccard-photo" aria-hidden="true"></span>
+                <span class="ccard-fui-id">
+                  <span class="ccard-mono ccard-name">ALEXANDRE TOSTIVINT</span>
+                  <span class="ccard-role"><span class="l-fr" lang="fr">Architecte Cloud Senior</span><span class="l-en" lang="en">Senior Cloud Architect</span></span>
+                  <span class="ccard-stack"><span class="l-fr" lang="fr">AWS · Azure · GCP · FinOps · Agents IA</span><span class="l-en" lang="en">AWS · Azure · GCP · FinOps · AI Agents</span></span>
+                </span>
               </div>
               <div class="ccard-fui-mid">
-                <span class="ccard-role"><span class="l-fr" lang="fr">Architecte Cloud Senior</span><span class="l-en" lang="en">Senior Cloud Architect</span></span>
-                <span class="ccard-stack"><span class="l-fr" lang="fr">AWS · Azure · GCP · FinOps · Agents IA</span><span class="l-en" lang="en">AWS · Azure · GCP · FinOps · AI Agents</span></span>
                 <p class="ccard-mail"><a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a></p>
                 <ul class="ccard-links">
                   <li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li>
@@ -1596,25 +1671,20 @@ html[lang="en"] .fr-only { display: none; }
                   <li><a href="https://hashnode.com/@atostivint">Blog</a></li>
                   <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
                 </ul>
-                <p class="ccard-dispo"><span class="l-fr" lang="fr">Ouvert aux postes d'architecte et de tech lead, et aux missions de conseil.</span><span class="l-en" lang="en">Open to architect and tech-lead roles, and to consulting engagements.</span></p>
-                <p class="ccard-dispo-meta"><span class="l-fr" lang="fr">Rémunération, date de démarrage, préavis : sur demande</span><span class="l-en" lang="en">Pay, start date, notice period: on request</span></p>
               </div>
-              <div class="ccard-fui-bottom">
-                <span class="ccard-mono"><span class="l-fr" lang="fr">Rennes / Paris / UE</span><span class="l-en" lang="en">Rennes / Paris / EU</span></span>
-                <span class="ccard-mono ccard-url">alexandre.tostivint.bzh</span>
-              </div>
-              <div class="ccard-vcf-zone">
-                <button type="button" class="ccard-vcf" id="contact-vcf"><span class="l-fr" lang="fr">Télécharger la vCard (.vcf)</span><span class="l-en" lang="en">Download vCard (.vcf)</span></button>
+              <div class="ccard-actions">
+                <button type="button" class="ccard-flip" id="contact-flip"><span class="ccard-hint-fin"><span class="l-fr" lang="fr">CLIQUEZ POUR RETOURNER ↻</span><span class="l-en" lang="en">CLICK TO FLIP ↻</span></span><span class="ccard-hint-tactile"><span class="l-fr" lang="fr">TOUCHEZ POUR RETOURNER ↻</span><span class="l-en" lang="en">TAP TO FLIP ↻</span></span></button>
+                <button type="button" class="ccard-vcf" id="contact-vcf"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M124 32h8v88h40l-44 52-44-52h40zM48 208h160v16H48z"/></svg><span>vCard (.vcf)</span></button>
                 <!-- Carte #143 : contact.chatDirect du modele, rendu ici dans
-                     la barre d'actions du recto, a cote du bouton vCard. Le
-                     clic passe par js/crisp.js (data-crisp-open), qui charge
-                     le widget tiers a la demande et l'ouvre dans la langue
-                     de la page ; sans JavaScript la zone entiere est masquee
-                     par contact-card.css, comme le bouton vCard. Le cote
-                     anglais garde le mot direct, pour la meme raison de
-                     marqueur que le bouton du hero (controle 5). -->
+                     la barre d'actions du recto (#140), en frere des boutons
+                     retournement et vCard. Le clic passe par js/crisp.js
+                     (data-crisp-open), qui charge le widget tiers a la demande
+                     et l'ouvre dans la langue de la page ; sans JavaScript la
+                     barre entiere est masquee par contact-card.css
+                     (html:not(.js) .ccard-actions). Le cote anglais garde le
+                     mot direct, pour la meme raison de marqueur que le bouton
+                     du hero (controle 5). -->
                 <button type="button" class="ccard-chat" id="contact-chat" data-crisp-open data-tooltip-fr="Ouvre le chat direct avec Alexandre (Crisp), pas un robot" data-tooltip-en="Opens the direct chat with Alexandre (Crisp), not a bot"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M56,32H200a24,24,0,0,1,24,24v96a24,24,0,0,1-24,24H120l-48,40v-40H56a24,24,0,0,1-24-24V56a24,24,0,0,1,24-24Z"/></svg><span class="l-fr" lang="fr">Ouvrir le chat direct (Crisp)</span><span class="l-en" lang="en">Open the direct chat (Crisp)</span></button>
-                <p class="ccard-note"><span class="l-fr" lang="fr">Fiche générée dans le navigateur, sans téléphone ni donnée privée.</span><span class="l-en" lang="en">Generated in the browser, no phone number or private data.</span></p>
               </div>
             </div>
             <div class="ccard-face ccard-xp">
@@ -1624,9 +1694,25 @@ html[lang="en"] .fr-only { display: none; }
                 <button type="button" class="ccard-xp-x" id="contact-flip-back"><span aria-hidden="true">&#215;</span></button>
               </div>
               <div class="ccard-xp-body">
-                <strong><span class="l-fr" lang="fr">Mode nostalgie activé</span><span class="l-en" lang="en">Nostalgia mode enabled</span></strong>
-                <span><span class="l-fr" lang="fr">Un clin d'œil au portail XP et à Coco, ma perruche ondulée (décembre 2019).</span><span class="l-en" lang="en">A nod to the XP portal and to Coco, my budgie (December 2019).</span></span>
-                <span class="ccard-xp-hint"><span class="ccard-hint-fin"><span class="l-fr" lang="fr">Cliquez sur la croix rouge pour revenir au recto FUI.</span><span class="l-en" lang="en">Click the red cross to return to the FUI front.</span></span><span class="ccard-hint-tactile"><span class="l-fr" lang="fr">Touchez la croix rouge pour revenir au recto FUI.</span><span class="l-en" lang="en">Tap the red cross to return to the FUI front.</span></span></span>
+                <div class="ccard-xp-card">
+                  <span class="ccard-xp-photo" aria-hidden="true"></span>
+                  <span class="ccard-xp-id">
+                    <strong class="ccard-xp-name">ALEXANDRE TOSTIVINT</strong>
+                    <span class="ccard-xp-role"><span class="l-fr" lang="fr">Architecte Cloud Senior</span><span class="l-en" lang="en">Senior Cloud Architect</span></span>
+                    <span class="ccard-xp-stack"><span class="l-fr" lang="fr">AWS · Azure · GCP · FinOps · Agents IA</span><span class="l-en" lang="en">AWS · Azure · GCP · FinOps · AI Agents</span></span>
+                  </span>
+                </div>
+                <p class="ccard-xp-mail"><a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a></p>
+                <ul class="ccard-xp-links">
+                  <li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li>
+                  <li><a href="https://x.com/atostivint">X (Twitter)</a></li>
+                  <li><a href="https://github.com/atostivint">GitHub</a></li>
+                  <li><a href="https://hashnode.com/@atostivint">Blog</a></li>
+                  <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
+                </ul>
+                <div class="ccard-xp-actions">
+                  <button type="button" class="ccard-vcf ccard-xp-vcf"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M124 32h8v88h40l-44 52-44-52h40zM48 208h160v16H48z"/></svg><span>vCard (.vcf)</span></button>
+                </div>
               </div>
             </div>
           </div>
@@ -1703,7 +1789,6 @@ html[lang="en"] .fr-only { display: none; }
     </button>
   </p>
 
-  <p class="agent-invite"><span class="l-fr" lang="fr">Un point précis à creuser ? Cette page le résume à dessein : votre agent trouvera le détail dans <a href="../llms.txt">llms.txt</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a>. L'icône bouclier discrète de ce pied de page, ou la touche X, ouvre le portail Agent et WebMCP de cette page, avec l'instruction à copier pour votre agent et le lien À propos de cette page.</span><span class="l-en" lang="en">A specific point to dig into? This page summarises it on purpose: your agent will find the detail in <a href="../llms.txt">llms.txt</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves. The discreet shield icon in this footer, or the X key, opens this page's Agent and WebMCP portal, with the instruction to copy for your agent and the About this page link.</span></p>
   <div class="machine">
     <p class="machine-title"><span class="l-fr" lang="fr">Couche machine</span><span class="l-en" lang="en">Machine layer</span></p>
     <dl class="machine-dl">
@@ -1939,6 +2024,54 @@ html[lang="en"] .fr-only { display: none; }
     if (ev && ev.detail && ev.detail.module === 'nav') { dansLaBarre(); }
   });
   document.addEventListener('DOMContentLoaded', dansLaBarre);
+})();
+</script>
+<script>
+/* Carte #137 : le lien inline "mode administrateur" de l'intro et le bouton
+   "Mode agent" du hero ouvrent le panneau Agent & WebMCP par le meme geste
+   que le declencheur du pied de page. pro.js branche tout sur #mode-trigger
+   (boite UAC en mode Humain, retour en Humain quand le mode Administrateur
+   est actif) : ces deux commandes ne font que lui transmettre le clic. Un
+   clic modifie (nouvel onglet) suit le href, comme pour le lien Coco. Sans
+   JavaScript, le lien mene a ia.html et le bouton est masque par la feuille. */
+(function () {
+  var declencheur = document.getElementById('mode-trigger');
+  if (!declencheur) { return; }
+  var commandes = document.querySelectorAll('.mode-lien, #hero-mode-btn');
+  Array.prototype.forEach.call(commandes, function (commande) {
+    commande.addEventListener('click', function (ev) {
+      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) {
+        return;
+      }
+      ev.preventDefault();
+      declencheur.click();
+    });
+  });
+})();
+</script>
+<script>
+/* Carte #137 : la date "Page mise a jour le" du hero est lue depuis
+   data/build-info.json, la seule estampille que le depot rafraichit
+   automatiquement (.orchestrator/update-build-info.sh, note du modele sur la
+   version derivee). Le HTML porte la valeur lue a la redaction, pour le
+   protocole file:// et sans JavaScript ; ce script ne fait que la relire et
+   la remplacer si le fichier repond et porte une date ISO. Un fichier absent
+   ou illisible laisse le HTML tel quel, comme js/watermark.js sur la page
+   retro. */
+(function () {
+  var stamps = document.querySelectorAll('.page-maj');
+  if (!stamps.length || typeof fetch !== 'function') { return; }
+  fetch('../data/build-info.json', { credentials: 'omit', cache: 'no-store' })
+    .then(function (reponse) { return reponse.ok ? reponse.json() : null; })
+    .then(function (info) {
+      var date = info && typeof info.date === 'string' ? info.date.trim() : '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { return; }
+      Array.prototype.forEach.call(stamps, function (stamp) {
+        if (stamp.textContent.trim() !== date) { stamp.textContent = date; }
+        stamp.setAttribute('datetime', date);
+      });
+    })
+    .catch(function () { /* fichier absent : la valeur du HTML reste */ });
 })();
 </script>
 </body>

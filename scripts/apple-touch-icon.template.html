@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Apple touch icon - gabarit</title>
+<!--
+  Gabarit de l'apple-touch-icon (180x180), rendu en apple-touch-icon.png a la
+  racine du site par scripts/generate-social-images.mjs, le meme script que la
+  carte de partage. Meme langue visuelle que img/og-card.png : fond --s-bg
+  #0c1116, semis de micro-points tous les 24 px (trame #124), equerres cyan
+  --s-accent #5ec8e8 aux angles vifs, monogramme en Space Grotesk (pro/fonts).
+  iOS masque lui-meme les coins de l'icone : le gabarit reste a angles vifs.
+-->
+<style>
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("{{FONT_SPACE_GROTESK}}") format("woff2");
+  font-weight: 300 700;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 180px; height: 180px; overflow: hidden; }
+body {
+  position: relative;
+  background-color: #0c1116;
+  background-image: radial-gradient(circle at 1px 1px, rgba(94, 200, 232, .09) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+.cadre { position: absolute; inset: 12px; border: 1px solid #26333d; }
+.equerre { position: absolute; width: 24px; height: 24px; border: 0 solid #5ec8e8; }
+.eq-haut-gauche { top: 12px; left: 12px; border-top-width: 3px; border-left-width: 3px; }
+.eq-haut-droit { top: 12px; right: 12px; border-top-width: 3px; border-right-width: 3px; }
+.eq-bas-gauche { bottom: 12px; left: 12px; border-bottom-width: 3px; border-left-width: 3px; }
+.eq-bas-droit { bottom: 12px; right: 12px; border-bottom-width: 3px; border-right-width: 3px; }
+.monogramme {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Space Grotesk", sans-serif; font-size: 74px; font-weight: 700;
+  letter-spacing: 2px; color: #5ec8e8;
+  padding-bottom: 6px;
+}
+</style>
+</head>
+<body>
+<div class="cadre"></div>
+<div class="equerre eq-haut-gauche"></div>
+<div class="equerre eq-haut-droit"></div>
+<div class="equerre eq-bas-gauche"></div>
+<div class="equerre eq-bas-droit"></div>
+<p class="monogramme">AT</p>
+</body>
+</html>

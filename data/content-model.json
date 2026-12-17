@@ -122,8 +122,8 @@
       "en": "My goal is to align business needs and constraints with the right technology so teams can innovate without friction."
     },
     "intro": {
-      "fr": "Plus de 10 ans dans l'IT, dont 8+ ans dans le cloud : AWS d'abord, Azure et GCP là où ils apportent quelque chose. Avant le cloud, j'intégrais des réseaux (Cisco, HP, Aerohive, Meraki) et je lis toujours des captures de paquets.",
-      "en": "10+ years in IT, 8+ years of them in cloud: AWS first, Azure and GCP where they earn their place. Before cloud I integrated networks (Cisco, HP, Aerohive, Meraki) and I still read packet captures."
+      "fr": "Plus de 10 ans dans l'IT, dont 8+ ans dans le cloud : AWS d'abord, Azure et GCP là où ils apportent quelque chose. Avant le cloud, j'intégrais des réseaux (Cisco, HP, Aerohive, Meraki).",
+      "en": "10+ years in IT, 8+ years of them in cloud: AWS first, Azure and GCP where they earn their place. Before cloud I integrated networks (Cisco, HP, Aerohive, Meraki)."
     },
     "objectif": {
       "fr": [
@@ -2575,11 +2575,13 @@
       "points": {
         "fr": [
           "Des postes orientés Azure en priorité, sans contenu AWS : Azure est mon second cloud.",
-          "Des postes d'ingénieur intitulés architecte qui sont en réalité de l'implémentation guidée par tickets, sans autorité de conception."
+          "Des postes d'ingénieur intitulés architecte qui sont en réalité de l'implémentation guidée par tickets, sans autorité de conception.",
+          "Une relocalisation hors de France et hors télétravail dans l'UE."
         ],
         "en": [
           "Azure-first roles with no AWS content: Azure is my second cloud.",
-          "Engineering roles titled architect that are really ticket-driven implementation with no design authority."
+          "Engineering roles titled architect that are really ticket-driven implementation with no design authority.",
+          "Relocation outside France and outside remote-EU work."
         ]
       },
       "source": ["index.html[.retro-fit]", "index.md#Where I fit"]
@@ -2589,13 +2591,11 @@
       "libelle": {"fr": "Hors scope", "en": "Not a fit"},
       "points": {
         "fr": [
-          "Une relocalisation hors de France et hors télétravail dans l'UE.",
           "Le management de personnes comme unique métier dès le premier jour.",
           "Les postes exigeant une langue que je ne parle pas : je parle français et anglais.",
           "L'architecture marketing, CDP ou MarTech : aucune expérience en production."
         ],
         "en": [
-          "Relocation outside France and outside remote-EU work.",
           "People management as the entire job from day one.",
           "Roles requiring a language I do not speak. I speak French and English.",
           "Marketing, CDP or MarTech architecture: no production experience."
@@ -2654,7 +2654,7 @@
       "fr": "Merci d'avoir lu jusqu'ici ! Si vous m'écrivez, demandez-moi des nouvelles de Coco (ma perruche ondulée, née en décembre 2019) : je saurai tout de suite que vous avez vraiment lu cette page.",
       "en": "Thanks for reading this far! If you write to me, ask how Coco is doing (my budgie, born in December 2019): I will know right away that you actually read this page."
     },
-    "chatDirect": {"fr": "Ouvrir le chat direct (Crisp)", "en": "Open the live chat (Crisp)"},
+    "chatDirect": {"fr": "Ouvrir le chat direct (Crisp)", "en": "Open the direct chat (Crisp)"},
     "appels": [
       {
         "cle": "recruteur",

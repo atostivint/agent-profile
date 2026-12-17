@@ -1,11 +1,11 @@
-/* Module skills-registry : registre de competences, une fiche par entree.
-   Carte #39, corrigee par #57. Slots : #slot-skills-parcours et
+/* Module skills-registry : registre de competences, une infobox flottante par
+   slot. Carte #39, corrigee par #57 et #135. Slots : #slot-skills-parcours et
    #slot-skills-projets.
 
    Deux familles de regles, et rien d'autre. Celles des slots, ancrees sur
-   #slot-skills-parcours et #slot-skills-projets : leur region vivante. Celles
-   des puces, ancrees sur les classes du
-   module (.sr-entry, .sr-chip, .sr-proof) : elles vivent maintenant dans
+   #slot-skills-parcours et #slot-skills-projets : leur region vivante et leur
+   infobox flottante (.sr-tipcard). Celles des puces, ancrees sur les classes
+   du module (.sr-entry, .sr-chip) : elles vivent maintenant dans
    l'article du projet et dans l'etape de Parcours, donc hors des slots, et
    c'est l'unique raison pour laquelle elles ne portent pas de prefixe de slot.
 
@@ -39,8 +39,8 @@
 }
 
 /* La region vivante de la section : vide au chargement, aucune annonce
-   gratuite. Elle double a l'oreille la fiche peinte sous les puces, et le
-   comparateur du module fait qu'un geste ne dit qu'une phrase une fois. */
+   gratuite. Elle double a l'oreille l'infobox flottante, et le comparateur du
+   module fait qu'un geste ne dit qu'une phrase une fois. */
 #slot-skills-parcours .sr-live,
 #slot-skills-projets .sr-live {
   position: absolute;
@@ -156,37 +156,54 @@ button.sr-chip.is-active:hover {
   border: 0;
 }
 
-/* --------------------------------------------------------------- la fiche */
+/* -------------------------------------------------------------- l'infobox */
 
-/* La fiche d'une entree ne peint rien tant qu'aucune de ses puces n'est active :
-   la page reste la page, et la definition s'ouvre la ou on la demande. */
-.sr-proof {
-  display: none;
-  max-width: 62ch;
-  margin: 0;
-  padding-inline-start: .55rem;
-  border-inline-start: 2px solid var(--accent);
-}
-
-.sr-proof.is-on {
-  display: grid;
-  gap: .1rem;
-}
-
-.sr-proof-nom {
-  font-family: var(--mono);
-  font-size: .72rem;
-  line-height: 1.4;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.sr-proof-texte {
-  font-size: .82rem;
-  line-height: 1.55;
-  color: var(--ink-2);
+/* L'infobox flottante d'une puce (#135) : la definition ne s'ouvre plus dans
+   une boite inline sous les puces, qui poussait le flux, mais dans cette carte
+   pose dans la racine du slot et calee par le script dans le viewport, sous la
+   puce, jamais au-dessus (la mesure de #90 sur les Reperes a montre qu'une
+   boite ouverte au-dessus recouvre le titre de section). Meme grammare que les
+   infobox des autres modules (#67 domains, #119 certs-coco) : filet d'accent,
+   fond de page, ombre portee, et z-index 25, la couche des infobox du contrat.
+   Elle ne prend pas le pointeur : le survol de la puce reste le survol de la
+   puce. Rien ici ne la ferme, c'est le script qui s'en charge (defilement,
+   Echap, tap exterieur). L'attribut hidden la masque tant qu'aucun geste ne
+   l'a ouverte ; aucune regle ici ne pose display, pour le laisser faire. */
+#slot-skills-parcours .sr-tipcard,
+#slot-skills-projets .sr-tipcard {
+  position: fixed;
+  z-index: 25;
+  top: 0;
+  left: 0;
+  max-width: min(290px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  padding: .5rem .7rem;
+  border: 1px solid var(--accent);
+  background-color: var(--bg);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: .8rem;
+  line-height: 1.48;
   overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+#slot-skills-parcours .sr-tipcard-nom,
+#slot-skills-projets .sr-tipcard-nom {
+  display: block;
+  margin-block-end: .2rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+#slot-skills-parcours .sr-tipcard-dit,
+#slot-skills-projets .sr-tipcard-dit {
+  display: block;
 }
 
 /* ------------------------------------------------------------ les paliers */

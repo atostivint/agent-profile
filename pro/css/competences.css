@@ -129,7 +129,25 @@
   letter-spacing: .04em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
+  /* #114 : la categorie s'aligne a droite, contre la colonne des puces. */
+  text-align: right;
   color: var(--accent);
+}
+
+/* #114 : une icone de ligne par categorie, au jeton d'accent. Elle est portee
+   par le HTML statique de la section (aria-hidden) : le scan visuel ne depend
+   ni du script ni d'une feuille de module, et le trait prend currentColor. */
+#competences .cp-cat-ico {
+  width: 13px;
+  height: 13px;
+  margin-inline-end: 5px;
+  vertical-align: -2px;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 #competences .cp-puces {
@@ -148,47 +166,39 @@
   min-width: 0;
 }
 
-/* Une puce documentee est un bouton cerne d'accent, avec un carre de quatre
-   unites ; une puce sans definition est un libelle plat sur --rule-soft. */
+/* #114 : une seule puce pour toutes. Au repos, la puce documentee et la puce
+   sans definition portent le meme rendu plat (fond --rule-soft, texte --ink-2) :
+   plus de bordure d'accent ni de carre qui donnaient l'impression qu'il
+   manquait une information sur la majorite des competences. La puce
+   documentee reste un bouton : son infobox s'ouvre au survol et au focus,
+   avec un leger surlignage (fond --sel, texte --ink) qui ne cree pas de
+   seconde classe visuelle au repos. La classe .cp-chip-plain reste dans le
+   HTML comme reperage semantique pour le script, sans regle visuelle propre. */
 #competences .cp-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   max-width: 100%;
   padding: 2px 7px;
   border: 1px solid transparent;
   border-radius: 0;
+  background-color: var(--rule-soft);
   font-family: var(--mono);
   font-size: 11.5px;
   line-height: 1.5;
   text-align: start;
   overflow-wrap: anywhere;
-  color: var(--ink);
-}
-
-#competences .cp-chip-plain {
-  background-color: var(--rule-soft);
   color: var(--ink-2);
 }
 
 #competences .cp-chip-doc {
-  border-color: var(--accent);
-  background-color: var(--bg);
   cursor: pointer;
-  transition: border-color .16s ease, background-color .16s ease;
+  transition: background-color .16s ease, color .16s ease;
 }
 
 #competences .cp-chip-doc:hover,
 #competences .cp-chip-doc.is-lu {
-  border-color: var(--accent);
   background-color: var(--sel);
-}
-
-#competences .cp-dot {
-  flex: none;
-  width: 4px;
-  height: 4px;
-  background-color: var(--accent);
+  color: var(--ink);
 }
 
 #competences .cp-tip { display: none; }
@@ -267,7 +277,7 @@
     gap: 6px;
     padding: 10px 0;
   }
-  #competences .cp-cat { font-size: 10.5px; }
+  #competences .cp-cat { font-size: 10.5px; text-align: left; }
 }
 
 /* Reduced motion strict : aucune transition. Cette feuille ne porte plus

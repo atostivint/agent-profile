@@ -5,8 +5,10 @@
    elle vit dans le HTML statique de #contact et ne cree aucun slot.
    Depuis #126, le retournement ne se fait plus par un clic sur la scene (qui
    bloquait les liens du recto) mais par deux boutons dedies : le hint du
-   recto (#contact-flip) et la croix rouge du verso (#contact-flip-back). La
-   face cachee est inerte : hors arbre d accessibilite, hors ordre de
+   recto (#contact-flip) et la croix rouge du verso (#contact-flip-back). Depuis
+   #140, le recto est compact et le verso porte la meme carte en design XP
+   Luna ; les deux faces ont leur bouton vCard (.vcf), tous deux branches ici.
+   La face cachee est inerte : hors arbre d accessibilite, hors ordre de
    tabulation, sans clic. */
 
 (() => {
@@ -14,11 +16,12 @@
 
   const scene = document.getElementById('contact-card');
   const bouton = document.getElementById('contact-vcf');
+  const boutonsVcf = scene ? scene.querySelectorAll('.ccard-vcf') : [];
   const recto = scene ? scene.querySelector('.ccard-fui') : null;
   const verso = scene ? scene.querySelector('.ccard-xp') : null;
   const versVerso = document.getElementById('contact-flip');
   const versRecto = document.getElementById('contact-flip-back');
-  if (!scene || !bouton || !recto || !verso || !versVerso || !versRecto) return;
+  if (!scene || !bouton || !boutonsVcf.length || !recto || !verso || !versVerso || !versRecto) return;
 
   /* Garde d idempotence : un second chargement du fichier ne pose pas une
      deuxieme paire d ecouteurs et ne rechange pas l etat de la carte. */
@@ -86,15 +89,20 @@
     ].join('\r\n') + '\r\n';
   }
 
-  bouton.addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([vcard()], { type: 'text/vcard;charset=utf-8' }));
-    const lien = document.createElement('a');
-    lien.href = url;
-    lien.download = 'alexandre-tostivint.vcf';
-    document.body.appendChild(lien);
-    lien.click();
-    lien.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  /* Depuis #140, les deux faces portent la meme action vCard compacte :
+     le bouton du recto FUI et celui du verso XP Luna la declenchent tous
+     les deux, avec le meme contenu. */
+  boutonsVcf.forEach(boutonVcf => {
+    boutonVcf.addEventListener('click', () => {
+      const url = URL.createObjectURL(new Blob([vcard()], { type: 'text/vcard;charset=utf-8' }));
+      const lien = document.createElement('a');
+      lien.href = url;
+      lien.download = 'alexandre-tostivint.vcf';
+      document.body.appendChild(lien);
+      lien.click();
+      lien.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
   });
 
   /* Au repos, le verso est cache : inerte des l initialisation. */

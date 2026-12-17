@@ -108,6 +108,17 @@ html[lang="en"] .fr-only { display: none; }
     </div>
   </div>
 
+  <!-- Carte #125 : la rangee de liens facon Linktree. Chaque destination est
+       un <li> autonome dans cette liste, et l'ordre des <li> est l'ordre
+       d'affichage. Pour ajouter un lien, copier un <li> existant et changer
+       quatre choses : le href, l'icone (cartouche Phosphor 256, aria-hidden,
+       dessinee dans le meme langage que les autres), le libelle en paire
+       l-fr / l-en, et l'infobulle en paire data-tooltip-fr / data-tooltip-en.
+       Pour retirer un lien, supprimer son <li>. Aucune centralisation des
+       liens du hero n'existe dans data/content-model.json (le bloc hero du
+       modele ne porte pas de liste de liens, et le model gate impose ses
+       chemins declares) : la liste vit donc ici, dans un HTML clair et
+       commente, et la page reste complete sans JavaScript. -->
   <ul class="hero-links">
     <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf" data-tooltip-fr="Ouvre le CV en PDF" data-tooltip-en="Opens the PDF resume"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,88H152V32Z" class="i-veil"/><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>CV (PDF)</a></li>
     <li><a href="https://github.com/atostivint" data-tooltip-fr="Ouvre mon profil GitHub" data-tooltip-en="Opens my GitHub profile"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,104v8a48,48,0,0,1-48,48H136a32,32,0,0,1,32,32v40H104V192a32,32,0,0,1,32-32H112a48,48,0,0,1-48-48v-8a49.28,49.28,0,0,1,8.51-27.3A51.92,51.92,0,0,1,76,32a52,52,0,0,1,43.83,24h32.34A52,52,0,0,1,196,32a51.92,51.92,0,0,1,3.49,44.7A49.28,49.28,0,0,1,208,104Z" class="i-veil"/><path d="M208.3,75.68A59.74,59.74,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58,58,0,0,0,208.3,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.76,41.76,0,0,1,200,104Z"/></svg>GitHub</a></li>
@@ -116,30 +127,24 @@ html[lang="en"] .fr-only { display: none; }
          Les deux icones ci-dessous sont dessinees dans le meme langage que
          les Phosphor regular de la page (cartouche 256, trait de 16), en
          geometrie simple et verifiable : enveloppe pour Me joindre, puce
-         pour la page IA. L'infobox est le title que pro.js pose depuis les
-         paires data-tooltip-fr / data-tooltip-en, dans la langue du document. -->
+         pour la page A propos de cette page. L'infobox est le title que
+         pro.js pose depuis les paires data-tooltip-fr / data-tooltip-en,
+         dans la langue du document. -->
     <li><a href="#contact" data-tooltip-fr="Va à la section contact de cette page" data-tooltip-en="Goes to the contact section of this page"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M40,56h176a16,16,0,0,1,16,16v112a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56Zm0,16v112h176V72Z"/><path d="M40,72l88,64 88-64v16l-88,64-88-64Z"/></svg><span class="l-fr" lang="fr">Me joindre</span><span class="l-en" lang="en">Get in touch</span></a></li>
-    <li><a href="ia.html" data-tooltip-fr="Ouvre la page sur ma façon de travailler avec l'IA" data-tooltip-en="Opens the page on how I work with AI"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M72,56h112a16,16,0,0,1,16,16v112a16,16,0,0,1-16,16H72a16,16,0,0,1-16-16V72A16,16,0,0,1,72,56Zm0,16v112h112V72Z"/><path fill-rule="evenodd" d="M112,100h32a12,12,0,0,1,12,12v32a12,12,0,0,1-12,12h-32a12,12,0,0,1-12-12v-32a12,12,0,0,1,12-12Zm0,12v32h32v-32Z"/><path d="M83,32h10v24H83zM123,32h10v24h-10zM163,32h10v24h-10zM83,200h10v24H83zM123,200h10v24h-10zM163,200h10v24h-10zM32,83h24v10H32zM32,123h24v10H32zM32,163h24v10H32zM200,83h24v10h-24zM200,123h24v10h-24zM200,163h24v10h-24z"/></svg><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></a></li>
+    <!-- Carte #125 : le libelle "Comment je travaille avec l'IA" devient
+         "A propos de cette page". Le href reste ia.html, la page qui dit
+         comment je travaille avec l'IA ; l'infobulle la decrit, le libelle
+         la nomme autrement. -->
+    <li><a href="ia.html" data-tooltip-fr="Ouvre la page ia.html sur ma façon de travailler avec l'IA" data-tooltip-en="Opens the ia.html page on how I work with AI"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M72,56h112a16,16,0,0,1,16,16v112a16,16,0,0,1-16,16H72a16,16,0,0,1-16-16V72A16,16,0,0,1,72,56Zm0,16v112h112V72Z"/><path fill-rule="evenodd" d="M112,100h32a12,12,0,0,1,12,12v32a12,12,0,0,1-12,12h-32a12,12,0,0,1-12-12v-32a12,12,0,0,1,12-12Zm0,12v32h32v-32Z"/><path d="M83,32h10v24H83zM123,32h10v24h-10zM163,32h10v24h-10zM83,200h10v24H83zM123,200h10v24h-10zM163,200h10v24h-10zM32,83h24v10H32zM32,123h24v10H32zM32,163h24v10H32zM200,83h24v10h-24zM200,123h24v10h-24zM200,163h24v10h-24z"/></svg><span class="l-fr" lang="fr">À propos de cette page</span><span class="l-en" lang="en">About this page</span></a></li>
   </ul>
 
-  <!-- Carte #112 : le declencheur du mode sort de la rangee des liens. La
-       carte #59 le voulait a cote des actions ; la #112 le trouve trop
-       present dans la pile principale du hero et le relègue a une ligne
-       discrète, en retrait, sous les actions. Sans JavaScript il reste
-       masque par la feuille, et la touche X bascule le mode depuis
-       n'importe ou. -->
-  <p class="hero-mode">
-    <button type="button" class="mode-trigger" id="mode-trigger"
-              aria-haspopup="dialog" aria-controls="uac" aria-expanded="false"
-              aria-keyshortcuts="X"
-              title="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
-              data-tooltip-fr="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
-              data-tooltip-en="Opens the User Account Control window. The X key toggles directly.">
-        <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
-        <span class="mode-val" data-mode="humain"><span class="l-fr" lang="fr">Exécuter en tant qu'administrateur</span><span class="l-en" lang="en">Run as administrator</span></span>
-        <span class="mode-val" data-mode="xray"><span class="l-fr" lang="fr">Quitter le mode administrateur</span><span class="l-en" lang="en">Leave administrator mode</span></span>
-    </button>
-  </p>
+  <!-- Carte #125 : le declencheur du mode administrateur a quitte le hero.
+       La #112 l'avait deja sorti de la rangee des liens pour une ligne a
+       part ; la #125 le sort de la pile visible entierement et le cache
+       derriere une icone discrete en pied de page (voir .pied-mode plus
+       bas), la touche X restant le raccourci global. Seul le bouton change
+       de place : sa source d'etat #mode-etat reste ici, dans le header, et
+       pro.js retrouve le bouton par son id, ou qu'il soit. -->
 
   <!-- Carte #112 : la bande des commandes (bascule de theme posee par pro.js
        en tete, puis FR / EN) quitte le hero pour la barre de navigation.
@@ -194,7 +199,7 @@ html[lang="en"] .fr-only { display: none; }
         <span class="copy-fait"><span class="l-fr" lang="fr">Copié</span><span class="l-en" lang="en">Copied</span></span>
         <span class="copy-echec"><span class="l-fr" lang="fr">Copie impossible ici</span><span class="l-en" lang="en">Cannot copy here</span></span>
       </button>
-      <a class="agent-portal-link" href="ia.html"><span class="l-fr" lang="fr">Ouvrir la page IA</span><span class="l-en" lang="en">Open the AI page</span></a>
+      <a class="agent-portal-link" href="ia.html"><span class="l-fr" lang="fr">À propos de cette page</span><span class="l-en" lang="en">About this page</span></a>
     </div>
   </aside>
 
@@ -1615,7 +1620,32 @@ html[lang="en"] .fr-only { display: none; }
     <span class="pied-paire"><span aria-hidden="true">/</span>&nbsp;<a href="../llms.txt">llms.txt</a></span>
     <span class="pied-paire"><span aria-hidden="true">/</span>&nbsp;<a href="../humans.txt">humans.txt</a></span>
   </p>
-  <p class="agent-invite"><span class="l-fr" lang="fr">Un point précis à creuser ? Cette page le résume à dessein : votre agent trouvera le détail dans <a href="../llms.txt">llms.txt</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a>. Le bouton Exécuter en tant qu'administrateur ouvre le portail Agent et WebMCP de cette page, avec l'instruction à copier pour votre agent et le lien vers la page IA.</span><span class="l-en" lang="en">A specific point to dig into? This page summarises it on purpose: your agent will find the detail in <a href="../llms.txt">llms.txt</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves. The "Run as administrator" button opens this page's Agent and WebMCP portal, with the instruction to copy for your agent and the link to the AI page.</span></p>
+
+  <!-- Carte #125 : le declencheur du mode administrateur vit ici, en pied de
+       page, sous une icone discrete : le bouclier seul peint, le filet est
+       transparent et le cadre n'apparait qu'au survol ou au focus clavier.
+       Les libelles .mode-val restent dans le bouton avec la classe .sr-only :
+       ils portent le nom accessible, que la feuille fait suivre le mode
+       courant, sans rien peindre. pro.js retrouve le bouton par son id, ou
+       qu'il soit dans le document : le clic ouvre la boite en mode Humain et
+       repasse en Humain quand le mode Administrateur est actif, l'infobulle
+       suit le mode et la langue depuis #mode-etat, et la touche X bascule le
+       mode depuis n'importe ou. Sans JavaScript, la regle html:not(.js)
+       masque le bouton : aucune commande morte. -->
+  <p class="pied-mode">
+    <button type="button" class="mode-trigger" id="mode-trigger"
+            aria-haspopup="dialog" aria-controls="uac" aria-expanded="false"
+            aria-keyshortcuts="X"
+            title="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
+            data-tooltip-fr="Ouvre la fenêtre de contrôle de compte d'utilisateur. La touche X bascule directement."
+            data-tooltip-en="Opens the User Account Control window. The X key toggles directly.">
+      <svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
+      <span class="mode-val sr-only" data-mode="humain"><span class="l-fr" lang="fr">Exécuter en tant qu'administrateur</span><span class="l-en" lang="en">Run as administrator</span></span>
+      <span class="mode-val sr-only" data-mode="xray"><span class="l-fr" lang="fr">Quitter le mode administrateur</span><span class="l-en" lang="en">Leave administrator mode</span></span>
+    </button>
+  </p>
+
+  <p class="agent-invite"><span class="l-fr" lang="fr">Un point précis à creuser ? Cette page le résume à dessein : votre agent trouvera le détail dans <a href="../llms.txt">llms.txt</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a>. L'icône bouclier discrète de ce pied de page, ou la touche X, ouvre le portail Agent et WebMCP de cette page, avec l'instruction à copier pour votre agent et le lien À propos de cette page.</span><span class="l-en" lang="en">A specific point to dig into? This page summarises it on purpose: your agent will find the detail in <a href="../llms.txt">llms.txt</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves. The discreet shield icon in this footer, or the X key, opens this page's Agent and WebMCP portal, with the instruction to copy for your agent and the About this page link.</span></p>
   <div class="machine">
     <p class="machine-title"><span class="l-fr" lang="fr">Couche machine</span><span class="l-en" lang="en">Machine layer</span></p>
     <dl class="machine-dl">

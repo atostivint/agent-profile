@@ -1830,11 +1830,55 @@ html.is-locked {
    Elle prend l'accent du theme, comme les equerres des cadres de
    domains.css ; le voile du duotone suit --icon-veil comme partout
    ailleurs. L'icone est dans le flux du titre : elle suit ses retours a
-   la ligne au lieu de poser une colonne de grille de plus. */
+   la ligne au lieu de poser une colonne de grille de plus.
+   Carte #129 : l'icone passe a 2rem (32 px a la racine par defaut) pour
+   tenir tete au titre, et le survol de la carte la fait reagir d'un
+   petit tour, son voile se remplissant d'un cran. L'effet ne vit que
+   sous prefers-reduced-motion: no-preference : le controle 9 de la porte
+   compare des prises vivantes de la page a elle-meme, et une animation
+   de repos infinie y serait prise a des phases differentes. Sous
+   reduce, ni tour ni transition. */
 .missions h3 .i {
   color: var(--accent);
-  font-size: 1.15em;
-  margin-inline-end: .45rem;
+  font-size: 2rem;
+  margin-inline-end: .5rem;
+  vertical-align: middle;
+  transition: transform 260ms cubic-bezier(.2, .7, .3, 1);
+}
+
+.missions h3 .i .i-veil {
+  transition: opacity 260ms cubic-bezier(.2, .7, .3, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Carte #129 : will-change promote l'icone en couche dans les deux etats
+     de la porte. Sans lui, la section passe par opacity 0 sous data-rythme
+     dans le seul etat ou les modules tournent, et le SVG y est rasterise
+     par un autre chemin que dans l'etat modules bloques : le controle 9
+     mesure ce bruit sur les bords de l'icone, et il grandit avec sa
+     taille. Chiffres constates sur la machine de la carte, a un instant
+     donne : 42 pixels a delta 17 a 32 px, au-dessus du seuil de refus
+     (delta 3), alors qu'a 19 px le meme bruit restait en dessous. La
+     promotion des deux cotes aligne les deux chemins et ramene l ecart
+     sous le seuil. */
+  .missions h3 .i {
+    will-change: transform;
+  }
+
+  .missions li:hover h3 .i {
+    transform: rotate(-6deg) scale(1.06);
+  }
+
+  .missions li:hover h3 .i .i-veil {
+    opacity: calc(var(--icon-veil) + .18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .missions h3 .i,
+  .missions h3 .i .i-veil {
+    transition: none;
+  }
 }
 
 .missions p {
@@ -2643,13 +2687,9 @@ html.is-locked {
     border-top: 1px solid var(--rule);
   }
 
-  /* Carte #115 : cinq blocs dans une grille de deux colonnes laissent une
-     sixieme cellule vide en bas a droite. Le cinquieme prend toute la
-     largeur ; sa phrase est la plus longue des cinq, elle y gagne de la
-     lisibilite au lieu d'etre etiree dans une demi-colonne. */
-  .missions li:last-child {
-    grid-column: 1 / -1;
-  }
+  /* Carte #129 : six blocs dans la grille de deux colonnes font trois
+     rangees pleines, sans cellule vide ; le bloc pleine largeur que la
+     carte #115 avait pose pour le cinquieme tombe avec lui. */
 
   .contact-grid {
     display: grid;

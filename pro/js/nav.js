@@ -61,7 +61,14 @@
    data-rythme-etat sur chaque section de main > section. Aucun autre noeud
    n'est ecrit, aucune boite n'est peinte, et sans le module les attributs
    n'existent pas : la page garde le rendu de la carte #59, tout visible. Le
-   detail des trois sources et du calcul est dans la section du bas. */
+   detail des trois sources et du calcul est dans la section du bas.
+
+   Carte #122, le scroll-spy : la section courante est designee parmi toutes
+   les sections de main > section, pas parmi les seules entrees de la barre.
+   Quand la section a la ligne de lecture n'a pas d'entree (Reperes,
+   Competences, Missions, Realisations, Adequation), aucune entree n'est
+   surlignee : surligner la derniere entree franchie affirmrait le contraire
+   de ce qu'on lit. */
 (function () {
   'use strict';
 
@@ -252,32 +259,53 @@
      dans la bande quand son haut atteint 45%, donc elle a deja franchi la ligne
      au moment ou l'observateur parle, et le calcul ne peut pas accuser un tour
      de retard. Le calcul lui-meme est deterministe et ne depend pas de l'ordre
-     des notifications : la section courante est la derniere entree dont le haut
-     a franchi la ligne, donc une section hors liste (Reperes, Missions,
-     Realisations, Adequation) laisse la derniere entree listee en place au lieu
-     d'effacer le repere. */
+     des notifications.
+
+     Carte #122 : la section courante est designee parmi toutes les sections de
+     main > section, pas parmi les seules entrees de la barre. La section a la
+     ligne est la derniere dont le haut a franchi la ligne ; si elle a une
+     entree, c'est elle le repere, et si elle n'en a pas (Reperes, Competences,
+     Missions, Realisations, Adequation), aucune entree n'est surlignee.
+     Surligner la derniere entree franchie affirmrait le contraire de ce qu'on
+     lit : "Domaines" pendant Competences, "Certifications" pendant Adequation. */
   var SEUIL = 0.46;
   var actif = null;
   var io = null;
+
+  /* Toutes les sections de lecture, listees dans la barre ou non : c'est parmi
+     elles, et non parmi les seules entrees, que se designate la section
+     reellement visible. */
+  var sectionsLecture = document.querySelectorAll('main > section');
 
   function cleCourante() {
     /* Le debut du document n'a pas de section : c'est l'entree Profil, celle
        dont le fragment est top. Sans ce cas, la premiere section visible des
        le chargement volerait le repere des le premier pixel. */
     if (window.pageYOffset <= 2) { return entrees[0].cle; }
-    var seuil = window.innerHeight * SEUIL;
-    var cle = entrees[0].cle;
-    for (var k = 0; k < entrees.length; k++) {
-      var n = entrees[k].noeud;
-      if (n && n.getBoundingClientRect().top <= seuil) { cle = entrees[k].cle; }
-    }
     /* Tout en bas, la derniere section est celle qu'on lit, meme si sa hauteur
        ne suffit pas a atteindre la ligne. */
     if (window.innerHeight + window.pageYOffset >=
         document.documentElement.scrollHeight - 2) {
-      cle = entrees[entrees.length - 1].cle;
+      return entrees[entrees.length - 1].cle;
     }
-    return cle;
+    var seuil = window.innerHeight * SEUIL;
+    /* La section a la ligne de lecture : la derniere dont le haut a franchi
+       la ligne, parmi toutes les sections, listees ou non. */
+    var courante = null;
+    for (var k = 0; k < sectionsLecture.length; k++) {
+      if (sectionsLecture[k].getBoundingClientRect().top <= seuil) {
+        courante = sectionsLecture[k];
+      }
+    }
+    /* Dans le hero, avant la premiere section : Profil. */
+    if (!courante) { return entrees[0].cle; }
+    /* La section visible a une entree dans la barre : c'est elle le repere. */
+    for (var k = 0; k < entrees.length; k++) {
+      if (entrees[k].noeud === courante) { return entrees[k].cle; }
+    }
+    /* La section visible n'a pas d'entree : aucun repere, plutot qu'une entree
+       qui designerait une section qu'on n'est pas en train de lire. */
+    return null;
   }
 
   /* L'echo visible et le nom de section sr-only viennent de la meme entree, donc
@@ -360,8 +388,12 @@
       rootMargin: '-45% 0px -54% 0px',
       threshold: [0]
     });
-    for (i = 0; i < entrees.length; i++) {
-      if (entrees[i].noeud) { io.observe(entrees[i].noeud); }
+    /* Toutes les sections sont observees, pas seulement celles qui ont une
+       entree : le franchissement de la bande par une section hors liste change
+       aussi la section courante (desormais sans repere), et l'observateur doit
+       le signaler sans attendre un evenement de defilement. */
+    for (i = 0; i < sectionsLecture.length; i++) {
+      io.observe(sectionsLecture[i]);
     }
   }
 

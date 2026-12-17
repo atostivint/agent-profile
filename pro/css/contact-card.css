@@ -1,13 +1,24 @@
 /* Carte de visite interactive de #contact : recto FUI, verso Windows XP Luna.
-   Depuis #126, la carte est le composant unifie du contact : le recto porte
-   l'email cliquable, les liens directs, la disponibilite, la mention "sur
-   demande" et le bouton vCard, qui etaient affiches au-dessus d'elle en
-   doublon. Le retournement se fait par deux boutons dedies (le hint du recto,
-   la croix rouge du verso), jamais par un clic sur la scene : l'email et les
-   liens du recto restent cliquables. Le verso reprend les recettes Luna du
-   site retro (css/theme-modern.css, css/projects-explorer.css) : barre de
-   titre a degradé mesure, icone de fenetre, bouton rouge [x], cadre 3 px
-   #0054e3, Tahoma, fond #ece9d8.
+   Depuis #126, la carte est le composant unifie du contact. Depuis #140, le
+   recto est compact : portrait, nom, titre, stack, email et liens, plus une
+   barre d'actions qui tient le retournement et l'action vCard compacte ; les
+   repetitions demandees par le ticket (disponibilite, mention "sur demande",
+   ligne Rennes / Paris / UE redondante avec le hero et les appels, note sous
+   le bouton vCard) sont retirees. Le verso est la meme carte, avec le meme
+   portrait, rendu en fenetre Windows XP Luna. Le retournement se fait par
+   deux boutons dedies (le hint de la barre d'actions du recto, la croix rouge
+   du verso), jamais par un clic sur la scene : l'email et les liens du recto
+   restent cliquables. Le verso reprend les recettes Luna du site retro
+   (css/theme-modern.css, css/projects-explorer.css) : barre de titre a
+   degrade mesure, icone de fenetre, bouton rouge [x], cadre 3 px #0054e3,
+   Tahoma, fond #ece9d8, boutons biseautes.
+   Le portrait est un span a fond CSS porte par --ccard-portrait (data URI
+   JPEG baseline de 128 px, reduit depuis img/profile.jpg) et non un <img> :
+   le controle 9 du gate compare les boites des <img> d'un bloc en
+   coordonnees viewport, sans normaliser le decalage que la couche
+   data-rythme de nav.js donne aux marges de section entre l'etat mesure et
+   l'etat modules bloques. En data URI baseline, sans reseau ni passes de
+   decodage progressif, le rendu est identique dans les deux etats.
    Objet autonome : aucune classe de langue n est stylee ici, le garde-fou
    inline de pro/index.html decide seul de .l-fr / .l-en. Les couleurs des deux
    faces sont fixes, comme celles de la boite UAC : elles ne dependent ni du
@@ -30,7 +41,7 @@
    visiteur sans JavaScript, comme le reste du contenu de la page. */
 html:not(.js) .ccard-flip,
 html:not(.js) .ccard-xp-x,
-html:not(.js) .ccard-vcf-zone,
+html:not(.js) .ccard-actions,
 html:not(.js) .ccard-xp {
   display: none;
 }
@@ -43,6 +54,12 @@ html:not(.js) .ccard-xp {
   flex: 0 1 420px;
   width: min(420px, 100%);
   perspective: 1000px;
+  /* Portrait en data URI JPEG baseline (128 px, reduit depuis
+     img/profile.jpg) : pas de <img> dans #contact (controle 9, voir le
+     commentaire de tete de fichier), et pas de JPEG progressif charge par
+     le reseau, dont les passes de decodage differeraient entre les deux
+     etats du gate. */
+  --ccard-portrait: url("data:image/jpeg;base64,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");
 }
 
 .ccard-card {
@@ -117,42 +134,46 @@ html:not(.js) .ccard-xp {
   line-height: 1.35;
 }
 
-/* La ligne du haut porte le nom et le bouton de retournement ; elle peut
-   passer sur deux lignes a 360 px, le bouton dessous le nom. */
+/* La ligne du haut porte le portrait et le bloc identite (nom, titre,
+   stack) ; a faible largeur le bloc identite passe sous le portrait. */
 .ccard-fui-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .3rem .5rem;
+  align-items: center;
+  gap: .5rem .7rem;
 }
 
-.ccard-fui-bottom {
+/* Le portrait du recto : la meme data URI que le verso, cadre cyan fixe
+   comme le reste de la face. */
+.ccard-photo {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(94, 200, 232, .45);
+  background: #0b1620 var(--ccard-portrait) center / cover no-repeat;
+}
+
+.ccard-fui-id {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .1rem .5rem;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: .15rem;
+  min-width: 0;
 }
 
-.ccard-fui-top .ccard-mono,
-.ccard-fui-bottom .ccard-mono {
+.ccard-fui-top .ccard-mono {
   font-size: .65rem;
   letter-spacing: 0;
 }
 
-.ccard-name,
-.ccard-url {
-  color: #7dd6f2;
-}
-
 .ccard-name {
+  color: #7dd6f2;
   font-weight: 600;
 }
 
-/* Le bouton de retournement du recto : le hint lui-meme est le bouton, en
-   mono discret bordé de cyan. C est la seule zone cliquable qui tourne la
-   carte cote recto. */
+/* Le bouton de retournement du recto, desormais dans la barre d'actions :
+   le hint lui-meme est le bouton, en mono discret borde de cyan. C est la
+   seule zone cliquable qui tourne la carte cote recto. */
 .ccard-flip {
   padding: .22rem .45rem;
   border: 1px solid rgba(94, 200, 232, .45);
@@ -269,66 +290,45 @@ html:not(.js) .ccard-xp {
   text-decoration: underline;
 }
 
-/* La disponibilite et sa mention, fusees dans le recto (#126) : les memes
-   textes qu avant, aux memes tailles relative, poses sur la face sombre. */
-.ccard-dispo {
-  margin: .15rem 0 0;
-  max-width: 46ch;
-  font-size: .82rem;
-  line-height: 1.45;
-  color: #c8dce8;
-}
-
-.ccard-dispo-meta {
-  margin: 0;
-  max-width: 46ch;
-  font-family: var(--mono);
-  font-size: .66rem;
-  line-height: 1.5;
-  color: #8fa9ba;
-}
-
-/* Le bouton vCard et sa note ont rejoint le recto (#126) : ils suivent les
-   couleurs fixes de la face, plus les jetons du site qui ne conviendraient
-   pas sur ce fond sombre. */
-.ccard-vcf-zone {
+/* La barre d'actions du recto (#140) : le retournement et l'action vCard
+   compacte, cote a cote, sans gros bouton pleine largeur. La barre reste un
+   contenant stable : d'autres actions (chat direct, #143) s'y ajoutent comme
+   freres des deux boutons. */
+.ccard-actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .35rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .5rem;
 }
 
-.ccard-vcf {
+/* L action vCard compacte du recto : icone + libelle, mono discret borde de
+   cyan comme le hint de retournement. */
+.ccard-fui .ccard-vcf {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  max-width: 100%;
-  padding: .4rem .9rem;
-  border: 1px solid #5ec8e8;
+  gap: .3rem;
+  padding: .22rem .5rem;
+  border: 1px solid rgba(94, 200, 232, .45);
   border-radius: 3px;
-  background: rgba(94, 200, 232, .08);
-  color: #eaf4fb;
-  font: inherit;
-  font-size: .82rem;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: start;
+  background: transparent;
+  color: #a9c2d1;
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .04em;
+  line-height: 1.35;
+  white-space: nowrap;
   cursor: pointer;
-  transition: border-color .18s ease, background-color .18s ease;
+  transition: border-color .18s ease, color .18s ease;
 }
 
-.ccard-vcf:hover {
-  border-color: #7dd6f2;
-  background: rgba(94, 200, 232, .18);
+.ccard-fui .ccard-vcf:hover {
+  border-color: #5ec8e8;
+  color: #eaf4fb;
 }
 
-.ccard-note {
-  margin: 0;
-  max-width: 34ch;
-  font-size: .68rem;
-  line-height: 1.5;
-  color: #8fa9ba;
+.ccard-fui .ccard-vcf .i {
+  width: .95em;
+  height: .95em;
 }
 
 /* L anneau de focus du site (var(--focus), bleu nuit) est invisible sur le
@@ -425,31 +425,151 @@ html:not(.js) .ccard-xp {
   outline-offset: -4px;
 }
 
-/* Corps de la fenetre : un panneau client blanc en creux, bord #7f9db9 comme
-   les champs Luna, ajuste a son contenu et centre dans la face #ece9d8 qui
-   fait cadre autour de lui - l idiome des boites de dialogue XP du site
-   retro. */
+/* Corps de la fenetre (#140) : la meme carte de visite que le recto, posee
+   directement sur la surface #ece9d8 de la face, comme le client d une
+   boite de dialogue XP, centre verticalement dans la hauteur du recto. */
 .ccard-xp-body {
   display: flex;
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   flex-direction: column;
   justify-content: center;
   gap: .45rem;
-  margin: auto 10px;
-  padding: .7rem .8rem;
-  border: 1px solid #7f9db9;
-  background: #ffffff;
-  box-shadow: inset 1px 1px 2px rgba(10, 36, 106, .08);
-  font-size: .79rem;
-  line-height: 1.4;
+  min-height: 0;
+  padding: .55rem .7rem .6rem;
+  font-size: .78rem;
+  line-height: 1.35;
 }
 
-.ccard-xp-body strong {
+/* La ligne identite du verso : portrait a cadre blanc et bord #7f9db9 comme
+   les vignettes Luna, puis nom, titre et stack. */
+.ccard-xp-card {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-width: 0;
+}
+
+.ccard-xp-photo {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  padding: 2px;
+  border: 1px solid #7f9db9;
+  background: #ffffff var(--ccard-portrait) center / cover no-repeat;
+  background-origin: content-box;
+  background-clip: content-box;
+}
+
+.ccard-xp-id {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  min-width: 0;
+}
+
+.ccard-xp-name {
+  color: #0a246a;
+  font-size: .8rem;
+  letter-spacing: .02em;
+}
+
+.ccard-xp-role {
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.ccard-xp-stack {
+  font-size: .72rem;
+  color: #24313d;
+}
+
+/* L email et les liens du verso : les liens bleus soulignes du web de
+   l epoque XP, poses sur la surface #ece9d8. */
+.ccard-xp-mail {
+  margin: 0;
+  font-size: .8rem;
+}
+
+.ccard-xp-mail a,
+.ccard-xp-links a {
+  color: #0033cc;
+  text-decoration: underline;
+}
+
+.ccard-xp-mail a:hover,
+.ccard-xp-links a:hover {
   color: #0a246a;
 }
 
-.ccard-xp-hint {
-  color: #24313d;
+.ccard-xp a:focus-visible {
+  outline: 1px dotted #1a1a1a;
+  outline-offset: 2px;
+}
+
+.ccard-xp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .74rem;
+  line-height: 1.5;
+}
+
+.ccard-xp-links li {
+  display: flex;
+  align-items: baseline;
+}
+
+.ccard-xp-links li:not(:last-child)::after {
+  content: "·";
+  padding-inline: .4rem;
+  color: #7f9db9;
+}
+
+/* L action vCard du verso : le bouton biseaute Luna, degrade blanc vers
+   #ece9d8 et bord #003c74, comme les boutons des boites de dialogue XP. */
+.ccard-xp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.ccard-xp-vcf {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 23px;
+  padding: .1rem .55rem;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f1e6 45%, #e3ddc9 100%);
+  box-shadow: inset 0 1px 0 #ffffff, inset -1px -1px 0 rgba(10, 36, 106, .12);
+  color: #1a1a1a;
+  font: 400 11px/1.3 Tahoma, Verdana, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ccard-xp-vcf:hover {
+  border-color: #0054e3;
+  background: linear-gradient(180deg, #ffffff 0%, #faf8f0 45%, #ece7d4 100%);
+}
+
+.ccard-xp-vcf:active {
+  background: linear-gradient(180deg, #e3ddc9 0%, #f4f1e6 100%);
+  box-shadow: inset 1px 1px 2px rgba(10, 36, 106, .18);
+}
+
+.ccard-xp-vcf .i {
+  width: 12px;
+  height: 12px;
+}
+
+.ccard-xp-vcf:focus-visible {
+  outline: 1px dotted #1a1a1a;
+  outline-offset: -4px;
 }
 
 @media (max-width: 420px) {

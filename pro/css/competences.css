@@ -183,7 +183,8 @@
    plus de bordure d'accent ni de carre qui donnaient l'impression qu'il
    manquait une information sur la majorite des competences. La puce
    documentee reste un bouton : son infobox s'ouvre au survol et au focus,
-   avec un leger surlignage (fond --sel, texte --ink) qui ne cree pas de
+   avec un leger surlignage (fond --sel, texte --ink, filet --accent, le meme
+   survol que toutes les puces de la page depuis #124) qui ne cree pas de
    seconde classe visuelle au repos. La classe .cp-chip-plain reste dans le
    HTML comme reperage semantique pour le script, sans regle visuelle propre. */
 #competences .cp-chip {
@@ -204,11 +205,12 @@
 
 #competences .cp-chip-doc {
   cursor: pointer;
-  transition: background-color .16s ease, color .16s ease;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
 }
 
 #competences .cp-chip-doc:hover,
 #competences .cp-chip-doc.is-lu {
+  border-color: var(--accent);
   background-color: var(--sel);
   color: var(--ink);
 }

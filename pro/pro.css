@@ -292,28 +292,28 @@ html[data-ray="xray"][data-theme="light"] {
   --amb-y: 18%;
 }
 
-/* La grille du mode Administrateur : un fond de machine, pas un decor. Le
-   rideau est la seule facon de reveler la grille autour du pointeur sans
+/* La trame du mode Administrateur : un fond de machine, pas un decor. Le
+   rideau est la seule facon de reveler la trame autour du pointeur sans
    couche devant le texte : une couche fixe devrait porter un z-index, et
    l'echelle du contrat (10, 20, 25, 30, 40, 60) n'a pas de place pour un fond.
    Les deux halos passent devant le rideau, donc ils restent visibles partout.
    Sans pointeur fin, le rayon du rideau depasse la page (voir plus bas) et la
-   grille reste entiere. */
+   trame reste entiere. #124 : la trame est un semis de micro-points tous les
+   24 px, qui remplace l'ancien quadrillage de cahier (filets 32 px et lignes
+   de 4 px), trop presente derriere le texte. */
 [data-ray="xray"] body {
   background-image:
     radial-gradient(900px 460px at 50% -6%, var(--depth-1), transparent 70%),
     radial-gradient(760px 400px at 92% 6%, var(--depth-2), transparent 72%),
     radial-gradient(var(--amb-r) circle at var(--amb-x) var(--amb-y), transparent 0 34%, var(--bg) 78%),
-    repeating-linear-gradient(to bottom, var(--grille) 0 1px, transparent 1px 4px),
-    linear-gradient(to right, var(--grille) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grille) 1px, transparent 1px);
-  background-size: auto, auto, auto, auto, 32px 32px, 32px 32px;
-  background-position: 0 0, 0 0, 0 0, 0 0, -1px -1px, -1px -1px;
-  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, repeat;
+    radial-gradient(circle at 1px 1px, var(--grille) 1px, transparent 0);
+  background-size: auto, auto, auto, 24px 24px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 
 /* Sans pointeur fin, il n'y a pas de curseur a suivre : le rideau s'ouvre au
-   dela de la page et la grille du poste avance se montre entiere. */
+   dela de la page et la trame du poste avance se montre entiere. */
 @media (hover: none), (pointer: coarse) {
   :root {
     --amb-r: 2600px;
@@ -2423,6 +2423,12 @@ html.is-locked {
 
 .pied-links span {
   color: var(--ink-3);
+}
+
+/* #124 : le lien retro s'affiche en Tahoma, la police des fenetres qu'il
+   ouvre, seul dans la rangee du pied qui garde sa police habituelle. */
+#lien-retro {
+  font-family: Tahoma, "Segoe UI", sans-serif;
 }
 
 /* Carte #125 : le declencheur du mode administrateur en pied de page, cache

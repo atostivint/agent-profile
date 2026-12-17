@@ -958,9 +958,9 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
    peint. La carte #86 a deja retire la phrase d'attente qui occupait cette
    ligne ("definition a venir" en francais, "definition pending" en anglais) :
    une page publique n'annonce pas ce qu'elle n'a pas. La puce sans definition
-   garde son nom, en pastille sourde (cc-puce-nue), sans bouton qui n'ouvrirait
-   rien. Le libelle vient du registre, aucune phrase n'est inventee, et aucune
-   competence n'est retiree du vivier pour combler le trou. */
+   garde son nom, sur la puce plate commune (cc-puce-nue), sans bouton qui
+   n'ouvrirait rien. Le libelle vient du registre, aucune phrase n'est inventee,
+   et aucune competence n'est retiree du vivier pour combler le trou. */
 #slot-certs .cc-puces-titre {
   margin: .9rem 0 .45rem;
   font-family: var(--mono);
@@ -988,49 +988,55 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
 }
 
 /* La puce avec definition est un bouton : le geste (survol, focus, tap) ouvre
-   son infobox. La grammaire est celle des pastilles de la page (cc-statut,
-   cc-open) : mono, filet, fond de voile, rayon plein. Les teintes sont celles
-   deja mesurees AA ailleurs dans cette feuille, l'accent sur le voile clair en
-   clair comme en sombre. L'anneau de focus vient de pro.css (:focus-visible),
-   pas d'ici. */
+   son infobox. #124 : son gabarit est desormais l'unique gabarit de puce de
+   la page, celui de 03 Competences (#competences .cp-chip) : plat
+   rectangulaire, mono 11.5 px, padding 2 px 7 px, fond --rule-soft et texte
+   --ink-2, sans filet ni rayon au repos ; au survol, fond --sel, texte --ink
+   et filet --accent. Fini la pilule (rayon 999 px) et le fond de voile.
+   L'anneau de focus vient de pro.css (:focus-visible), pas d'ici. */
 #slot-certs .cc-puce-btn {
   display: inline-flex;
   align-items: center;
-  min-height: 1.9rem;
-  padding: .18rem .6rem .22rem;
-  font: inherit;
-  color: var(--accent);
-  background: var(--veil-1);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
+  max-width: 100%;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: var(--rule-soft);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
   cursor: pointer;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
 }
 
 #slot-certs .cc-puce-btn:hover {
-  background: var(--veil-2);
+  background: var(--sel);
+  color: var(--ink);
   border-color: var(--accent);
 }
 
+/* Le nom herite du gabarit de sa puce, comme dans les autres sections. */
 #slot-certs .cc-puce-nom {
-  font-family: var(--mono);
-  font-size: .72rem;
-  font-weight: 600;
-  line-height: 1.3;
+  font: inherit;
   color: inherit;
 }
 
-/* La puce sans definition : le meme gabarit de pastille, en sourdine, et rien
-   qui annonce une suite. Le filet passe en --rule-soft et le nom en encre
-   douce, les teintes des separateurs et des metadonnees discretes de la page.
-   Aucune hauteur reservee, aucun faux texte. */
+/* La puce sans definition : le meme gabarit plat, portee par le span du nom
+   lui-meme (le script pose cc-puce-nue sur .cc-puce-nom), et rien qui annonce
+   une suite. Aucune hauteur reservee, aucun faux texte. */
 #slot-certs .cc-puce-nue {
   display: inline-flex;
   align-items: center;
-  min-height: 1.9rem;
-  padding: .18rem .6rem .22rem;
-  border: 1px solid var(--rule-soft);
-  border-radius: 999px;
-  color: var(--ink-3);
+  max-width: 100%;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: var(--rule-soft);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
 }
 
 /* L'infobox flottante d'une puce. Calee par le script dans le viewport, jamais

@@ -10,7 +10,9 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 1rem;
-  align-items: start;
+  /* Cartes de meme hauteur sur une rangee : les pieds (tags + Ouvrir la fiche)
+     s'alignent en bas, quelle que soit la longueur du resume. */
+  align-items: stretch;
   list-style: none;
   margin: 1.2rem 0 0;
   padding: 0;
@@ -90,6 +92,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: .3rem;
+  /* Haut automatique : avec align-items: stretch, les tags et l'indication
+     qui les suit restent colles au bas de chaque carte. */
   margin: auto 0 0;
   padding-top: .65rem;
   border-top: 1px solid var(--rule-soft);
@@ -102,6 +106,13 @@
   font-family: var(--mono);
   font-size: .68rem;
   line-height: 1.4;
+}
+
+/* Apercu seulement : le nombre de tags restants, discreet, sans inventer de
+   libelle. La fenetre detaillee, elle, montre tous les tags du modele. */
+.rl-tag.rl-tag-plus {
+  border-color: var(--rule-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .rl-hint {
@@ -130,9 +141,13 @@
 
 .rl-dialog {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: min(100%, 44rem);
   max-height: calc(100vh - 2rem);
-  overflow: auto;
+  /* Aucun defilement ici : le cadre des equerres reste hors d'une boite
+     scrollable, sinon inset: -1px creait deux barres parasites sous Windows.
+     Le contenu seul defile, dans .rl-scroll, et seulement au-dela de max-height. */
   padding: 1.4rem;
   background: var(--panel);
   border: 1px solid var(--rule);
@@ -140,9 +155,17 @@
   box-shadow: 0 16px 48px rgba(4, 8, 12, .28);
 }
 
+.rl-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .rl-frame {
   position: absolute;
-  inset: -1px;
+  inset: 0;
   pointer-events: none;
 }
 
@@ -159,6 +182,7 @@
 .rl-br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
 
 .rl-dialog-head {
+  flex: none;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;

@@ -821,15 +821,24 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
 }
 
 /* Le niveau est ecrit dans la teinte de son propre palier, pas dans l'accent
-   general : c'est ce qui distingue deux hexagones cote a cote. */
+   general : c'est ce qui distingue deux hexagones cote a cote.
+
+   Carte #131 : le libelle rapetisse (.58 -> .5 rem, tracking .06 -> .03 em)
+   pour que PROFESSIONAL et PRACTITIONER gardent une marge nette a l'interieur
+   du trait. Mesure sur le nid le plus serre (hexagone de 124,8 px, nom sur
+   deux lignes, fenetre de 720 a 1040 px) : la marge passe de 16,3 a 22,8 px,
+   et le libelle reste double dans la carte HUD, ou il est compose plus grand.
+   La reduction porte aussi les rendus ou le texte en rem est gonfle alors que
+   l'hexagone reste lie a la largeur de la fenetre (grande taille de police par
+   defaut du navigateur, zoom texte) : c'est la qu'il debordait legerement. */
 #slot-certs .cc-hex-niveau {
   display: block;
   margin: 0;
   font-family: var(--mono);
-  font-size: .58rem;
+  font-size: .5rem;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: .06em;
+  letter-spacing: .03em;
   text-transform: uppercase;
   color: var(--cc-tier);
 }

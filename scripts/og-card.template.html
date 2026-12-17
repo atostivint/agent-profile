@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Carte de partage - gabarit</title>
+<!--
+  Gabarit de la carte de partage social (Open Graph / Twitter Card) du site.
+  Il est rendu en img/og-card.png (1200x630) par scripts/generate-social-images.mjs,
+  qui injecte les fontes et le portrait en data URI puis photographie le
+  gabarit avec Chromium headless. Relancer ce script apres toute retouche.
+
+  Alignement sur le skin sombre de /pro/ (pro/pro.css) : fond --s-bg #0c1116,
+  semis de micro-points tous les 24 px comme la trame de la carte #124,
+  accent --s-accent #5ec8e8, encres --s-ink #eaf0f6 / --s-ink-2 #bcc9d5 /
+  --s-ink-3 #a2b3c0, filet --s-rule #26333d. Fontes du depot (pro/fonts) :
+  Space Grotesk pour les titres, OpenMono pour le technique. Angles vifs
+  partout : aucune pilule arrondie, aucun feu tricolore.
+
+  Les faits affiches sont ceux de la section Reperes de pro/index.html :
+  plus de 10 ans dans l'IT dont 8+ dans le cloud, 300+ environnements clients
+  chez DoiT International (2020 a 2025), 6 certifications a jour (AWS et Azure).
+  Le logo AWS est le fichier officiel pro/visuels/aws-logo-transparent.svg
+  (carte #134, Wikimedia Commons, Apache 2.0), injecte par le script : le mot
+  est repeint dans la couleur de l'encre comme le fait pro/css/certs-coco.css,
+  le sourire orange de la marque est garde. La marque Azure est le trace
+  simple-icons (CC0 1.0) deja utilise dans pro/index.html (carte #133).
+-->
+<style>
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("{{FONT_SPACE_GROTESK}}") format("woff2");
+  font-weight: 300 700;
+}
+@font-face {
+  font-family: "OpenMono";
+  src: url("{{FONT_OPENMONO_REGULAR}}") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "OpenMono";
+  src: url("{{FONT_OPENMONO_SEMIBOLD}}") format("woff2");
+  font-weight: 600;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+  position: relative;
+  background-color: #0c1116;
+  background-image: radial-gradient(circle at 1px 1px, rgba(94, 200, 232, .07) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: #eaf0f6;
+  font-family: "Space Grotesk", sans-serif;
+}
+/* Cadre FUI : filet sobre et equerres cyan aux angles vifs. */
+.cadre { position: absolute; inset: 26px; border: 1px solid #26333d; }
+.equerre { position: absolute; width: 36px; height: 36px; border: 0 solid #5ec8e8; }
+.eq-haut-gauche { top: 26px; left: 26px; border-top-width: 3px; border-left-width: 3px; }
+.eq-haut-droit { top: 26px; right: 26px; border-top-width: 3px; border-right-width: 3px; }
+.eq-bas-gauche { bottom: 26px; left: 26px; border-bottom-width: 3px; border-left-width: 3px; }
+.eq-bas-droit { bottom: 26px; right: 26px; border-bottom-width: 3px; border-right-width: 3px; }
+
+.bloc-gauche { position: absolute; left: 88px; top: 112px; width: 730px; }
+.nom { font-size: 66px; font-weight: 700; letter-spacing: -1px; line-height: 1.05; }
+.titre-en { margin-top: 20px; font-size: 36px; font-weight: 500; color: #5ec8e8; }
+.titre-fr { margin-top: 8px; font-size: 26px; font-weight: 400; color: #a2b3c0; }
+.stack { margin-top: 30px; font-family: "OpenMono", monospace; font-size: 23px; color: #bcc9d5; }
+
+.portrait { position: absolute; right: 88px; top: 112px; width: 236px; height: 236px; }
+.portrait img { display: block; width: 236px; height: 236px; border: 1px solid #26333d; }
+.portrait .equerre { width: 26px; height: 26px; }
+.portrait .eq-haut-gauche { top: -9px; left: -9px; }
+.portrait .eq-haut-droit { top: -9px; right: -9px; }
+.portrait .eq-bas-gauche { bottom: -9px; left: -9px; }
+.portrait .eq-bas-droit { bottom: -9px; right: -9px; }
+
+.reperes {
+  position: absolute; left: 88px; top: 412px;
+  font-family: "OpenMono", monospace; font-size: 21px; color: #bcc9d5;
+}
+.reperes b { font-weight: 600; color: #5ec8e8; }
+
+.pied-regle { position: absolute; left: 88px; right: 88px; top: 496px; border-top: 1px solid #26333d; }
+.pied { position: absolute; left: 88px; right: 88px; top: 522px; display: flex; align-items: center; }
+.url { font-family: "OpenMono", monospace; font-size: 24px; font-weight: 600; color: #eaf0f6; }
+.machine { margin-left: 30px; font-family: "OpenMono", monospace; font-size: 17px; color: #a2b3c0; opacity: .8; }
+.logos { margin-left: auto; display: flex; align-items: center; gap: 30px; }
+.logos svg { display: block; }
+.logo-aws { height: 42px; width: auto; }
+.logo-aws path:first-of-type { fill: #eaf0f6; }
+.logo-azure { height: 34px; width: 34px; }
+.logo-azure path { fill: #eaf0f6; }
+</style>
+</head>
+<body>
+<div class="cadre"></div>
+<div class="equerre eq-haut-gauche"></div>
+<div class="equerre eq-haut-droit"></div>
+<div class="equerre eq-bas-gauche"></div>
+<div class="equerre eq-bas-droit"></div>
+
+<div class="bloc-gauche">
+  <p class="nom">Alexandre Tostivint</p>
+  <p class="titre-en">Senior Cloud Architect</p>
+  <p class="titre-fr">Architecte cloud senior</p>
+  <p class="stack">AWS · Azure · GCP · FinOps · Agents IA</p>
+</div>
+
+<div class="portrait">
+  <img src="{{PORTRAIT}}" alt="" width="236" height="236" />
+  <div class="equerre eq-haut-gauche"></div>
+  <div class="equerre eq-haut-droit"></div>
+  <div class="equerre eq-bas-gauche"></div>
+  <div class="equerre eq-bas-droit"></div>
+</div>
+
+<p class="reperes"><b>10+</b> ans IT · <b>8+</b> ans Cloud · <b>300+</b> environnements · <b>6</b> certifications</p>
+
+<div class="pied-regle"></div>
+<div class="pied">
+  <span class="url">alexandre.tostivint.bzh</span>
+  <span class="machine">WebMCP / llms.txt</span>
+  <span class="logos">
+    {{AWS_LOGO}}
+    <svg class="logo-azure" viewBox="-2 -2 28 28" aria-hidden="true" focusable="false"><path d="M22.379 23.343a1.62 1.62 0 0 0 1.536-2.14v.002L17.35 1.76A1.62 1.62 0 0 0 15.816.657H8.184A1.62 1.62 0 0 0 6.65 1.76L.086 21.204a1.62 1.62 0 0 0 1.536 2.139h4.741a1.62 1.62 0 0 0 1.535-1.103l.977-2.892 4.947 3.675c.28.208.618.32.966.32m-3.084-12.531 3.624 10.739a.54.54 0 0 1-.51.713v-.001h-.03a.54.54 0 0 1-.322-.106l-9.287-6.9h4.853m6.313 7.006c.116-.326.13-.694.007-1.058L9.79 1.76a1.722 1.722 0 0 0-.007-.02h6.034a.54.54 0 0 1 .512.366l6.562 19.445a.54.54 0 0 1-.338.684"/></svg>
+  </span>
+</div>
+</body>
+</html>

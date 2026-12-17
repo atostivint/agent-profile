@@ -15,10 +15,13 @@
    2. Les certifications du modele de contenu deviennent six hexagones en nid
       d'abeille (#72) : grand logo de l'emetteur, titre court et niveau dans
       l'hexagone, et une carte HUD qui donne le titre complet, la periode, le
-      statut, les competences liees du vivier et le lien de verification du
-      modele. Aucune donnee n'est ecrite ici : tout est lu dans
-      data/content-model.json, et a defaut dans la liste de la section, qui
-      vient du meme modele.
+      statut, les competences liees du vivier en puces compactes dont la
+      definition s'ouvre dans une infobox flottante au survol, au focus et au
+      tap (#119), et le lien de verification du modele. Sur petit ecran la
+      premiere certification est selectionnee et son panneau visible des le
+      chargement (#119, retour F06). Aucune donnee n'est ecrite ici : tout est
+      lu dans data/content-model.json, et a defaut dans la liste de la section,
+      qui vient du meme modele.
    3. Le clin d'oeil du pied devient un bouton qui ouvre une mini-fenetre style
       Windows avec la photo de Coco. Le focus est deplace dedans a l'ouverture,
       piege tant qu'elle est ouverte, et rendu au declencheur a la fermeture.
@@ -856,14 +859,19 @@
          disparait entierement, plutot que d'afficher des libelles sans source.
      La piste pour que cette table n'existe plus un jour : un champ
      certifications[].competences dans data/content-model.json, lu comme le font
-     deja parcours.experiences[].competences. Ce fichier n'est pas a moi. */
+     deja parcours.experiences[].competences. Ce fichier n'est pas a moi.
+
+     La carte #119 a enrichi chaque entree de trois a six cles, toutes prises
+     dans le vivier : la grille de puces compactes a de la place pour plus de
+     noms qu'un paragraphe empile, et le survol d'une puce donne sa definition
+     dans une infobox flottante plutot que de l'etaler sous le nom. */
   var LIENS = {
-    'solutions-architect-professional': ['iam', 'organizations', 'landing-zones'],
-    'devops-engineer-professional': ['terraform', 'github-actions', 'ci-cd'],
-    'developer-associate': ['lambda', 'python', 'cdk'],
-    'ai-practitioner': ['bedrock', 'rag', 'llmops'],
-    'azure-devops-engineer-expert': ['azure-devops', 'ci-cd', 'azure-arm'],
-    'azure-security-engineer-associate': ['entra-id', 'key-vault', 'chiffrement']
+    'solutions-architect-professional': ['iam', 'organizations', 'landing-zones', 'well-architected', 'conception-vpc-vnet', 'strategie-de-migration'],
+    'devops-engineer-professional': ['terraform', 'github-actions', 'ci-cd', 'kubernetes-eks-gke', 'flux-cd', 'cloudwatch'],
+    'developer-associate': ['lambda', 'python', 'cdk', 'step-functions', 'sns-sqs', 'dynamodb'],
+    'ai-practitioner': ['bedrock', 'rag', 'llmops', 'serveurs-mcp', 'harnais-d-agents', 'gouvernance-et-couts-de-l-ia'],
+    'azure-devops-engineer-expert': ['azure-devops', 'ci-cd', 'azure-arm', 'terraform', 'docker', 'github-actions'],
+    'azure-security-engineer-associate': ['entra-id', 'key-vault', 'chiffrement', 'active-directory', 'gestion-des-secrets', 'durcissement']
   };
 
   function niveauDe(nom) {
@@ -1142,8 +1150,11 @@
       page.appendChild(statut);
     }
 
-    /* Les puces du vivier. Le bloc entier disparait quand il n'y a rien a
-       montrer, titre compris : un titre suivi du vide serait une promesse. */
+    /* Les puces du vivier, en grille compacte (carte #119) : le nom seul sur la
+       puce, et la definition dans une infobox flottante qui s'ouvre au survol,
+       au focus et au tap, au lieu des paragraphes empiles sous le titre. Le bloc
+       entier disparait quand il n'y a rien a montrer, titre compris : un titre
+       suivi du vide serait une promesse. */
     if (cert.puces.length) {
       var titrePuces = noeud('p', 'cc-puces-titre');
       titrePuces.appendChild(paire('Comp\u00e9tences li\u00e9es', 'Related skills'));
@@ -1155,21 +1166,63 @@
 
         var libelle = noeud('span', 'cc-puce-nom');
         libelle.appendChild(paire(puce.nom.fr, puce.nom.en));
-        item.appendChild(libelle);
 
         /* L'etat sobre. La puce sans definition garde son nom et rien d'autre :
-           aucune phrase de remplacement, aucun texte d'attente. Le nom est ecrit
-           une fois, la ligne de puce reste la marque visuelle de l'item, et la
-           classe nue dit a la feuille de resserrer la ligne. Le registre porte
-           definition: null pour une partie de ses entrees, et une competence
-           muette vaut mieux qu'une page qui annonce une chose a venir. */
-        if (puce.definition) {
-          var definition = noeud('span', 'cc-puce-def');
-          definition.appendChild(paire(puce.definition.fr, puce.definition.en));
-          item.appendChild(definition);
-        } else {
-          item.className = 'cc-puce cc-puce-nue';
+           aucun bouton qui n'ouvrirait rien, aucune phrase de remplacement,
+           aucun texte d'attente. Le registre porte definition: null pour une
+           partie de ses entrees, et une competence muette vaut mieux qu'une
+           page qui annonce une chose a venir. */
+        if (!puce.definition) {
+          libelle.className = 'cc-puce-nom cc-puce-nue';
+          item.appendChild(libelle);
+          listePuces.appendChild(item);
+          return;
         }
+
+        /* La puce avec definition est un bouton : le geste ouvre son infobox.
+           Son nom accessible porte le nom et la definition, dans la langue de
+           la page, ecrit en data-* et pose par poserAttributsLangue() ; le
+           contenu visible n'est donc annonce qu'une fois. L'infobox est l'echo
+           visuel de ce meme texte : aria-hidden, elle ne se lit pas une seconde
+           fois, comme la boite de contexte des Reperes. */
+        var bouton = noeud('button', 'cc-puce-btn');
+        bouton.type = 'button';
+        bouton.setAttribute('data-cc-label-fr', net(puce.nom.fr + ' : ' + puce.definition.fr));
+        bouton.setAttribute('data-cc-label-en', net(puce.nom.en + ' : ' + puce.definition.en));
+        bouton.appendChild(libelle);
+
+        var tip = noeud('div', 'cc-puce-tip');
+        tip.setAttribute('aria-hidden', 'true');
+        tip.appendChild(paire(puce.definition.fr, puce.definition.en));
+        item.appendChild(bouton);
+        item.appendChild(tip);
+        tipsCerts.push(tip);
+
+        /* Le survol et le focus ouvrent, le clic epingle, et un clic ailleurs
+           ou Echap referme. La fermeture du survol est differee d'un dixieme de
+           seconde, comme celle des Reperes, pour ne pas clignoter au passage
+           d'un noeud a l'autre. */
+        bouton.addEventListener('mouseenter', function () {
+          window.clearTimeout(minuteurTip);
+          ouvrirTipCerts(tip, bouton);
+        });
+        bouton.addEventListener('mouseleave', planifierFermetureTip);
+        bouton.addEventListener('focus', function () {
+          ouvrirTipCerts(tip, bouton);
+        });
+        bouton.addEventListener('blur', function () {
+          if (!tipEpingle) {
+            planifierFermetureTip();
+          }
+        });
+        bouton.addEventListener('click', function () {
+          if (tipEpingle && tip.classList.contains('is-ouvert')) {
+            fermerTipsCerts();
+            return;
+          }
+          tipEpingle = true;
+          ouvrirTipCerts(tip, bouton);
+        });
 
         listePuces.appendChild(item);
       });
@@ -1194,10 +1247,11 @@
     return page;
   }
 
-  /* L'hexagone choisi. Le drapeau ouvrir n'est vrai qu'au geste : au chargement
-     la carte est remplie mais reste repliee sur mobile, ou elle prendrait tout
-     l'ecran pour une certification que personne n'a demandee. Sur desktop, la
-     feuille l'affiche de toute facon.
+  /* L'hexagone choisi. Le drapeau ouvrir etait le fait du seul geste ; la carte
+     #119 (retour F06) en fait aussi l'etat de repli du petit ecran : a 360 px la
+     premiere certification est selectionnee et son panneau de detail visible des
+     le chargement, pour que les preuves et le lien de verification ne paraissent
+     pas absents. Sur desktop, la feuille l'affiche de toute facon.
 
      Invariant de la carte #86, a garder : aria-expanded est ecrit sur un seul
      hexagone, et c'est la seule chose qui allume le trait d'accent de la feuille.
@@ -1219,16 +1273,93 @@
   var rang = 0;
   var ouvertParGeste = false;
 
+  /* L'infobox flottante d'une puce de competence (carte #119). Une seule ouverte
+     a la fois, calee par le script dans le viewport comme celle des Reperes :
+     sous la puce, a huit pixels de son bas, et recalee dans la fenetre quand elle
+     deborderait a droite ou en bas. Elle ne s'ouvre jamais au-dessus, pour la
+     meme raison mesuree par la carte #90 sur les Reperes. Le defilement la
+     referme, Echap aussi, et un clic hors d'une puce quand un tap l'a epinglee.
+     Changer d'hexagone la referme aussi : les pages cachees sont en display:
+     none, et une infobox restee ouverte ne doit pas reapparaitre avec sa page
+     sans un geste. */
+  var tipsCerts = [];
+  var tipEpingle = false;
+  var minuteurTip = null;
+  var ECART_TIP_PUCE = 8;
+
+  function placerTipCerts(tip, ancre) {
+    var r = ancre.getBoundingClientRect();
+    var vw = racine.clientWidth || window.innerWidth;
+    var vh = racine.clientHeight || window.innerHeight;
+    var marge = 12;
+    var largeur = tip.offsetWidth;
+    var hauteur = tip.offsetHeight;
+    var gauche = Math.max(marge, Math.min(r.left, vw - largeur - marge));
+    var haut = r.bottom + ECART_TIP_PUCE;
+    if (haut + hauteur > vh - marge) {
+      haut = Math.max(marge, vh - hauteur - marge);
+    }
+    tip.style.left = Math.round(gauche) + 'px';
+    tip.style.top = Math.round(haut) + 'px';
+  }
+
+  function ouvrirTipCerts(tip, ancre) {
+    window.clearTimeout(minuteurTip);
+    tipsCerts.forEach(function (autre) {
+      if (autre !== tip) {
+        autre.classList.remove('is-ouvert');
+      }
+    });
+    /* Une position provisoire sous l'ancre, posee avant l'affichage, puis la
+       pose exacte, puis une seconde apres la frame suivante : la boite n'a pas
+       encore de largeur au premier jet, et une boite qui parait au coin haut
+       gauche pendant une frame se voit. */
+    var r = ancre.getBoundingClientRect();
+    tip.style.left = Math.round(r.left) + 'px';
+    tip.style.top = Math.round(r.bottom + ECART_TIP_PUCE) + 'px';
+    tip.classList.add('is-ouvert');
+    placerTipCerts(tip, ancre);
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () {
+        if (tip.classList.contains('is-ouvert')) {
+          placerTipCerts(tip, ancre);
+        }
+      });
+    }
+  }
+
+  function fermerTipsCerts() {
+    window.clearTimeout(minuteurTip);
+    tipsCerts.forEach(function (tip) {
+      tip.classList.remove('is-ouvert');
+    });
+    tipEpingle = false;
+  }
+
+  /* Le survol d'une puce passe d'un noeud a l'autre (le bouton, son libelle) :
+     la fermeture est differee d'un dixieme de seconde, sinon la boite clignote.
+     Meme motif que la carte #67 et que les Reperes. */
+  function planifierFermetureTip() {
+    window.clearTimeout(minuteurTip);
+    minuteurTip = window.setTimeout(function () {
+      if (!tipEpingle) {
+        fermerTipsCerts();
+      }
+    }, 120);
+  }
+
   /* Le seuil lu ici est celui de la feuille, mot pour mot : au-dessus de 719 px
-     la carte est visible sans geste, en dessous elle attend qu'on la demande. */
+     la carte est visible sans geste, en dessous elle est ouverte par defaut sur
+     la premiere certification (F06), et le geste ne fait que changer de choix. */
   var petitEcran = window.matchMedia
     ? window.matchMedia('(max-width: 719px)')
     : null;
 
-  /* La carte repliee n'est montree a personne : tant qu'aucun geste ne l'a
-     demandee, aucun hexagone ne peut donc annoncer qu'il deplie quelque chose.
-     Le calcul est refait a chaque changement de largeur, sinon un passage de
-     1440 a 360 laisserait un aria-expanded vrai sur une carte invisible. */
+  /* Un seul hexagone annonce qu'il deplie la carte, celui du choix courant, et
+     seulement quand la carte est visible : sur grand ecran toujours, sur petit
+     ecran depuis que le defaut l'ouvre (F06) ou qu'un geste l'a demandee. Le
+     calcul est refait a chaque changement de largeur, sinon un passage de
+     1440 a 360 laisserait un aria-expanded faux sur une carte desormais visible. */
   function etats() {
     var montre = ouvertParGeste || !(petitEcran && petitEcran.matches);
     hexes.forEach(function (hex, j) {
@@ -1245,17 +1376,32 @@
       ouvertParGeste = true;
       hote.setAttribute('data-cc-hud', 'ouvert');
     }
+    /* Changer de page referme l'infobox des puces : elle vit dans la page
+       quittee, et la classe is-ouvert ne doit pas la ressusciter au retour. */
+    fermerTipsCerts();
     pages.forEach(function (page, j) {
       page.hidden = j !== i;
     });
     etats();
   }
 
+  /* Entrer sous le seuil ouvre la carte si aucun geste ne l'a encore fait : le
+     defaut mobile (F06) vaut au chargement comme apres un redimensionnement,
+     et il n'existe aucun geste qui la replie, donc elle ne se referme jamais
+     toute seule sur petit ecran. */
+  function basculerPetitEcran() {
+    if (petitEcran && petitEcran.matches && hote && !ouvertParGeste) {
+      ouvertParGeste = true;
+      hote.setAttribute('data-cc-hud', 'ouvert');
+    }
+    etats();
+  }
+
   if (petitEcran) {
     if (petitEcran.addEventListener) {
-      petitEcran.addEventListener('change', etats);
+      petitEcran.addEventListener('change', basculerPetitEcran);
     } else if (petitEcran.addListener) {
-      petitEcran.addListener(etats);
+      petitEcran.addListener(basculerPetitEcran);
     }
   }
 
@@ -1308,7 +1454,34 @@
     racineCartes.appendChild(hote);
     slots.certs.appendChild(racineCartes);
 
-    selectionner(0, false);
+    /* Le choix initial : la premiere certification. Sur petit ecran le panneau
+       de detail s'ouvre avec elle (F06) ; sur grand ecran la feuille l'affiche
+       de toute facon, et le drapeau resterait faux tant que rien n'est survole. */
+    selectionner(0, !!(petitEcran && petitEcran.matches));
+
+    /* Les gestes qui referment l'infobox des puces, poses une fois : le
+       defilement (la boite est en position fixed et resterait peinte par-dessus
+       les sections suivantes), Echap, et un clic hors d'une puce quand un tap
+       l'a epinglee. fermerTipsCerts ne fait rien quand rien n'est ouvert. */
+    window.addEventListener('scroll', fermerTipsCerts, { passive: true });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' || ev.key === 'Esc') {
+        fermerTipsCerts();
+      }
+    });
+    document.addEventListener('click', function (ev) {
+      if (!tipEpingle) {
+        return;
+      }
+      var noeudClique = ev.target;
+      while (noeudClique && noeudClique !== racineCartes) {
+        if (noeudClique.classList && noeudClique.classList.contains('cc-puce-btn')) {
+          return;
+        }
+        noeudClique = noeudClique.parentNode;
+      }
+      fermerTipsCerts();
+    });
 
     /* Classe d'etat sur la section qui porte le slot : c'est la feuille du
        module qui masque l'ancienne liste, et sans JavaScript la classe n'existe

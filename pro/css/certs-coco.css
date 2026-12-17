@@ -839,8 +839,12 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
    cases de la meme grille, trois rangees de deux, sans decalage ni translation.
    Rien ne peut donc depasser a droite : la colonne fait la moitie de la
    largeur disponible, et l'hexagone la remplit. La carte HUD se deplie sous le
-   nid au premier geste, et reste masquee jusque-la : a 360 px elle prendrait
-   tout l'ecran pour un hexagone qu'on n'a pas encore choisi. */
+   nid. Depuis la carte #119 (retour F06) elle y est ouverte par defaut sur la
+   premiere certification, des le chargement : les preuves et le lien de
+   verification ne doivent pas paraitre absents a 360 px. La regle ci-dessous ne
+   la masque donc que tant que le script n'a pas pose data-cc-hud="ouvert", et
+   comme le dessin la pose des le chargement sur petit ecran, elle ne s'applique
+   plus qu'en garde-fou : sans JavaScript, aucune carte n'existe de toute facon. */
 @media (max-width: 719px) {
   #slot-certs .cc-hexes {
     display: grid;
@@ -951,19 +955,20 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
    contenu (competences.registre). Le libelle et la definition viennent de la,
    jamais d'ici : ce module ne nomme aucune competence en dur.
 
-   Une puce peut n'avoir aucune definition : le modele porte definition: null
-   pour 86 des 116 entrees du registre, dont 9 des 18 puces que ce module peint.
-   Le brief de la carte citait un autre compte, 65 des 94 puces affichees ; ce
-   n'est pas le compte de cette carte et il n'est pas repris ici.
+   La carte #119 les fait passer de paragraphes empiles a une grille compacte de
+   pastilles : le nom seul sur la puce, et la definition dans une infobox
+   flottante qui s'ouvre au survol, au focus et au tap (placerTipCerts, cote
+   script). La carte de droite rapetisse d'autant et s'equilibre face aux six
+   hexagones, et le grand vide sous le nid (F17) avec elle.
 
-   La carte #86 a retire la phrase d'attente qui occupait cette ligne ("definition
-   a venir" en francais, "definition pending" en anglais, mesuree sur neuf puces
-   de quatre certifications) : une page publique n'annonce pas ce qu'elle n'a
-   pas.
-   La puce sans definition garde son nom et rien d'autre, et la ligne de puce
-   reste sa marque visuelle, donc la liste ne se vide pas d'un coup. Le libelle
-   vient du registre, aucune phrase n'est inventee, et aucune competence n'est
-   retiree du vivier pour combler le trou. */
+   Une puce peut n'avoir aucune definition : le modele porte definition: null
+   pour 86 des 116 entrees du registre, dont 17 des 36 puces que ce module
+   peint. La carte #86 a deja retire la phrase d'attente qui occupait cette
+   ligne ("definition a venir" en francais, "definition pending" en anglais) :
+   une page publique n'annonce pas ce qu'elle n'a pas. La puce sans definition
+   garde son nom, en pastille sourde (cc-puce-nue), sans bouton qui n'ouvrirait
+   rien. Le libelle vient du registre, aucune phrase n'est inventee, et aucune
+   competence n'est retiree du vivier pour combler le trou. */
 #slot-certs .cc-puces-titre {
   margin: .9rem 0 .45rem;
   font-family: var(--mono);
@@ -974,44 +979,108 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
   color: var(--ink-3);
 }
 
+/* La grille compacte : les pastilles se replient sur autant de lignes que la
+   carte en contient, au lieu de s'empiler en paragraphes un par ligne. */
 #slot-certs .cc-puces {
   display: flex;
-  flex-direction: column;
-  gap: .5rem;
+  flex-wrap: wrap;
+  gap: .4rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 #slot-certs .cc-puce {
-  padding-inline-start: .55rem;
-  border-inline-start: 2px solid var(--rule);
+  display: flex;
+  min-width: 0;
+}
+
+/* La puce avec definition est un bouton : le geste (survol, focus, tap) ouvre
+   son infobox. La grammaire est celle des pastilles de la page (cc-statut,
+   cc-open) : mono, filet, fond de voile, rayon plein. Les teintes sont celles
+   deja mesurees AA ailleurs dans cette feuille, l'accent sur le voile clair en
+   clair comme en sombre. L'anneau de focus vient de pro.css (:focus-visible),
+   pas d'ici. */
+#slot-certs .cc-puce-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: .18rem .6rem .22rem;
+  font: inherit;
+  color: var(--accent);
+  background: var(--veil-1);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#slot-certs .cc-puce-btn:hover {
+  background: var(--veil-2);
+  border-color: var(--accent);
 }
 
 #slot-certs .cc-puce-nom {
-  display: block;
   font-family: var(--mono);
   font-size: .72rem;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--accent);
+  color: inherit;
 }
 
-/* La puce sans definition : le nom, et la ligne de puce resserree autour de lui
-   pour que deux noms muets ne flottent pas a la distance d'un paragraphe
-   absent. Le filet passe en --rule-soft, la teinte des separateurs discrets de
-   la page : ce n'est plus une puce qui annonce une suite, c'est un item de
-   liste. Aucune hauteur minimale, aucun faux texte, aucun espace reserve. */
+/* La puce sans definition : le meme gabarit de pastille, en sourdine, et rien
+   qui annonce une suite. Le filet passe en --rule-soft et le nom en encre
+   douce, les teintes des separateurs et des metadonnees discretes de la page.
+   Aucune hauteur reservee, aucun faux texte. */
 #slot-certs .cc-puce-nue {
-  border-inline-start-color: var(--rule-soft);
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: .18rem .6rem .22rem;
+  border: 1px solid var(--rule-soft);
+  border-radius: 999px;
+  color: var(--ink-3);
 }
 
-#slot-certs .cc-puce-def {
+/* L'infobox flottante d'une puce. Calee par le script dans le viewport, jamais
+   plus large que la fenetre moins deux marges de douze, et jamais plus haute
+   que la fenetre. Meme grammaire que l'infobox des Reperes (.cc-rep-ctx) :
+   filet d'accent, fond de page, ombre portee, et z-index 25, la place d'une
+   couche de module dans son slot. Elle ne prend pas le pointeur : le survol de
+   la puce reste le survol de la puce. Rien ici ne la ferme, c'est le script
+   qui s'en charge (defilement, Echap, clic hors d'une puce, changement
+   d'hexagone). */
+#slot-certs .cc-puce-tip {
+  position: fixed;
+  z-index: 25;
+  top: 0;
+  left: 0;
+  display: none;
+  max-width: min(19rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 1.5rem);
+  overflow: hidden;
+  padding: .55rem .75rem .65rem;
+  border: 1px solid var(--accent);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: .8rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+}
+
+#slot-certs .cc-puce-tip.is-ouvert {
   display: block;
-  margin: .1rem 0 0;
-  font-size: .78rem;
-  line-height: 1.4;
-  color: var(--ink-2);
+}
+
+/* Sous 720 px la puce se tape au doigt : la cible monte a 2,4 rem, au-dessus
+   des 24 px du critere 2.5.8 AA, sans prendre la place d'un bouton pleine
+   largeur. */
+@media (max-width: 719px) {
+  #slot-certs .cc-puce-btn,
+  #slot-certs .cc-puce-nue {
+    min-height: 2.4rem;
+  }
 }
 
 /* Le lien de verification est le seul geste de la carte. Son anneau de focus

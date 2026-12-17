@@ -617,10 +617,12 @@ html[lang="en"] .fr-only {
   border-left: 2px solid var(--rule);
 }
 
-/* La rangee de liens : des pastilles fines, une par destination, qui se
-   replient en plusieurs lignes plutot que de deborder. La cible fait 44 px de
-   haut, comme la bande de commandes, donc le doigt ne rate pas un lien de la
-   ligne. */
+/* La rangee de liens : des puces rectangulaires plates, une par destination,
+   qui se replient en plusieurs lignes plutot que de deborder. La cible fait
+   44 px de haut, comme la bande de commandes, donc le doigt ne rate pas un
+   lien de la ligne. Carte #138 : finis les angles arrondis, la puce est
+   carree (2 px, comme les autres puces rectangulaires de la page) et le
+   survol pose un filet d'accent net. */
 .hero-links {
   display: flex;
   flex-wrap: wrap;
@@ -642,7 +644,7 @@ html[lang="en"] .fr-only {
   max-width: 100%;
   padding: .35rem .95rem .35rem .85rem;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--panel);
   color: var(--ink);
   text-decoration: none;
@@ -665,6 +667,57 @@ html[lang="en"] .fr-only {
 
 .hero-links a .i {
   margin-inline-end: .45rem;
+}
+
+/* Carte #138 : le bouton de bascule de langue de la rangee porte la meme
+   puce carree que les liens, en bouton. Sa paire l-fr / l-en est affichee par
+   la feuille de langue, comme partout ailleurs. Sans JavaScript il ne peut
+   pas basculer, donc il ne peint pas : pas de commande morte. */
+.hero-links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .35rem .95rem .35rem .85rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+}
+
+.hero-links button:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--sel);
+}
+
+.hero-links button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+html:not(.js) .hero-lang {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-links button {
+    transition: none;
+  }
+}
+
+/* Sous 560 px la rangee passe sur deux colonnes de largeur egale : le bouton
+   suit les liens et prend toute la largeur de sa colonne. */
+@media (max-width: 560px) {
+  .hero-links button {
+    width: 100%;
+    justify-content: flex-start;
+  }
 }
 
 .hero-top + .hero-links {

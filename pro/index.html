@@ -136,6 +136,14 @@ html[lang="en"] .fr-only { display: none; }
          comment je travaille avec l'IA ; l'infobulle la decrit, le libelle
          la nomme autrement. -->
     <li><a href="ia.html" data-tooltip-fr="Ouvre la page ia.html sur ma façon de travailler avec l'IA" data-tooltip-en="Opens the ia.html page on how I work with AI"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M72,56h112a16,16,0,0,1,16,16v112a16,16,0,0,1-16,16H72a16,16,0,0,1-16-16V72A16,16,0,0,1,72,56Zm0,16v112h112V72Z"/><path fill-rule="evenodd" d="M112,100h32a12,12,0,0,1,12,12v32a12,12,0,0,1-12,12h-32a12,12,0,0,1-12-12v-32a12,12,0,0,1,12-12Zm0,12v32h32v-32Z"/><path d="M83,32h10v24H83zM123,32h10v24h-10zM163,32h10v24h-10zM83,200h10v24H83zM123,200h10v24h-10zM163,200h10v24h-10zM32,83h24v10H32zM32,123h24v10H32zM32,163h24v10H32zM200,83h24v10h-24zM200,123h24v10h-24zM200,163h24v10h-24z"/></svg><span class="l-fr" lang="fr">À propos de cette page</span><span class="l-en" lang="en">About this page</span></a></li>
+    <!-- Carte #138 : bascule de langue dans la rangee du hero. Le libelle dit
+         l'action dans la langue de la page (English? en francais, Francais?
+         en anglais) par sa paire l-fr / l-en, que la feuille de langue
+         affiche ; le clic emprunte le meme mecanisme que les boutons FR / EN
+         de la nav : nav.js clique le bouton [data-lang-set] de la langue
+         opposee, et pro.js applique la bascule. Sans JavaScript le bouton ne
+         peut pas basculer, donc il ne peint pas (pro.css). -->
+    <li><button type="button" class="hero-lang" data-tooltip-fr="Passe la page en anglais" data-tooltip-en="Switches the page to French"><span class="l-fr" lang="fr">English?</span><span class="l-en" lang="en">Français?</span></button></li>
   </ul>
 
   <!-- Carte #125 : le declencheur du mode administrateur a quitte le hero.

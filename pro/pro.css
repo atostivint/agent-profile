@@ -1772,6 +1772,17 @@ html.is-locked {
   margin-block-end: .3rem;
 }
 
+/* Carte #115 : une icone Phosphor duotone par mission, devant le titre.
+   Elle prend l'accent du theme, comme les equerres des cadres de
+   domains.css ; le voile du duotone suit --icon-veil comme partout
+   ailleurs. L'icone est dans le flux du titre : elle suit ses retours a
+   la ligne au lieu de poser une colonne de grille de plus. */
+.missions h3 .i {
+  color: var(--accent);
+  font-size: 1.15em;
+  margin-inline-end: .45rem;
+}
+
 .missions p {
   margin: 0;
   font-size: .94rem;
@@ -2573,6 +2584,14 @@ html.is-locked {
 
   .missions li {
     border-top: 1px solid var(--rule);
+  }
+
+  /* Carte #115 : cinq blocs dans une grille de deux colonnes laissent une
+     sixieme cellule vide en bas a droite. Le cinquieme prend toute la
+     largeur ; sa phrase est la plus longue des cinq, elle y gagne de la
+     lisibilite au lieu d'etre etiree dans une demi-colonne. */
+  .missions li:last-child {
+    grid-column: 1 / -1;
   }
 
   .contact-grid {

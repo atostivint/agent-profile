@@ -190,7 +190,7 @@ Open to architect and tech-lead roles, and to consulting engagements. Ask me abo
 Please include, in the first message:
 
 1. The role, the scope, and whether it is direct or through an agency.
-2. Remote policy and location. I decline relocation outside France.
+2. Remote policy and location. Relocation outside France is open to discussion, case by case.
 3. The salary range. I do not discuss a move without it.
 4. The name of the end client, if there is one.
 

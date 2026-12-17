@@ -946,22 +946,23 @@ html[lang="en"] .fr-only { display: none; }
     object-fit: contain;
   }
 
-  /* Le badge de langage reprend le gabarit des puces de competences du
-     registre (module #39, .sr-chip) : monospace .74rem, rayon 3 px, fond
-     plein, pour que badge et puces se lisent comme une meme famille. Le chip
-     est un span interne au dd : aucun display n'est pose sur le dd lui-meme,
-     qui peut porter .en-only. */
+  /* #124 : le badge de langage reprend le gabarit unique des puces de
+     competences de la page (#competences .cp-chip) : monospace 11.5 px, plat
+     rectangulaire, padding 2 px 7 px, fond --rule-soft et texte --ink-2, sans
+     rayon ni hauteur reservee, pour que badge et puces se lisent comme une
+     meme famille. Le chip est un span interne au dd : aucun display n'est pose
+     sur le dd lui-meme, qui peut porter .en-only. */
   #projets .projet-lang {
     display: inline-flex;
     align-items: center;
-    min-height: 2rem;
     max-width: 100%;
-    padding: .15rem .5rem;
-    border-radius: 3px;
+    padding: 2px 7px;
+    border: 1px solid transparent;
+    border-radius: 0;
     background: var(--rule-soft);
     color: var(--ink-2);
     font-family: var(--mono);
-    font-size: .74rem;
+    font-size: 11.5px;
     line-height: 1.5;
     overflow-wrap: anywhere;
   }

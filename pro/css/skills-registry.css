@@ -14,11 +14,12 @@
    feuilles. Jamais .l-fr, .l-en, .fr-only, .en-only : la bascule de langue reste
    au garde-fou inline de la page, et le module cree ses propres paires .sr-pair.
 
-   Le gabarit est celui des puces de #domaines : monospace, .74rem, rayon 3 px,
-   min-height 2rem, remplissage leger. C'est ce qui rend la puce lisible sans en
-   faire un bouton, et c'est ce que #57 demande : la meme puce fine partout ou ce
-   module en pose. Les deux cibles tactiles montent a 44 px sous pointer:
-   coarse. */
+   Le gabarit est desormais (#124) celui, unique, des puces de #competences :
+   monospace 11.5 px, plat rectangulaire, remplissage 2 px 7 px, fond
+   --rule-soft et texte --ink-2, sans rayon ni filet au repos. C'est ce qui
+   rend la puce lisible sans en faire un bouton, et c'est ce que #57 demande :
+   la meme puce fine partout ou ce module en pose. Les deux cibles tactiles
+   montent a 44 px sous pointer: coarse. */
 
 /* ---------------------------------------------------------------- le slot */
 
@@ -78,28 +79,27 @@
 
 /* --------------------------------------------------------------- les puces */
 
-/* Une puce se lit comme une etiquette, pas comme un bouton : monospace, .74rem,
-   rayon 3 px, min-height 2rem. Ce sont exactement les valeurs des puces de
-   #domaines (#slot-domains .dm-chip et .dm-label dans domains.css), reprises ici
-   parce que #57 demande la meme puce partout ou ce module en pose, et que deux
-   gabarits voisins se voient. Aucun relief, aucune ombre.
+/* Une puce se lit comme une etiquette, pas comme un bouton. #124 : le gabarit
+   est celui, unique, de #competences (.cp-chip) : monospace 11.5 px, plat
+   rectangulaire (rayon 0), padding 2 px 7 px, sans min-height ni filet au
+   repos. Aucun relief, aucune ombre.
 
    Les etats sont ceux de #28, pour la meme raison : la puce sans definition est
-   une pastille pleine et plate, la puce qui porte une definition est en creux
-   avec un contour, celle qu'on lit prend le fond de selection et un
-   soulignement. La difference entre cliquable et inerte ne tient donc ni a la
-   seule couleur, ni a un title muet pour le doigt et le clavier : la puce inerte
-   dit son etat dans son texte lu (.sr-muet). */
+   une pastille pleine et plate, la puce qui porte une definition prend au
+   survol le fond de selection, le texte d'encre et le filet d'accent, et celle
+   qu'on lit garde ce meme etat, sans soulignement (#124). La difference entre
+   cliquable et inerte ne tient donc ni a la seule couleur, ni a un title muet
+   pour le doigt et le clavier : la puce inerte dit son etat dans son texte lu
+   (.sr-muet). */
 .sr-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
   max-width: 100%;
-  padding: .15rem .5rem;
+  padding: 2px 7px;
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-radius: 0;
   font-family: var(--mono);
-  font-size: .74rem;
+  font-size: 11.5px;
   line-height: 1.5;
   text-align: start;
   overflow-wrap: anywhere;
@@ -112,9 +112,8 @@
 }
 
 button.sr-chip {
-  border-color: var(--ink-3);
-  background: var(--panel);
-  color: var(--accent);
+  background: var(--rule-soft);
+  color: var(--ink-2);
   cursor: help;
   transition: background-color .16s ease, color .16s ease, border-color .16s ease;
 }
@@ -130,14 +129,12 @@ button.sr-chip:focus-visible {
   outline-offset: 2px;
 }
 
-/* L'etat de lecture : fond, contour et soulignement, donc pas seulement une
-   couleur. */
+/* L'etat de lecture : fond, contour et texte, donc pas seulement une couleur,
+   sans soulignement (#124 : une seule grammaire de puce sur la page). */
 button.sr-chip.is-active {
   border-color: var(--accent);
   background: var(--sel);
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: .18em;
 }
 
 button.sr-chip.is-active:hover {

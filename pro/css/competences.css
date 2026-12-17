@@ -10,10 +10,11 @@
    --veil-1, --veil-2, --shadow, --mono, --face), donc clair, sombre et les
    deux modes Administrateur sont servis sans couleur ecrite en dur ici. */
 
-/* L'inventaire est un sous-chapitre de Domaines : son conteneur de flux porte
-   la respiration des chapitres. La section n'est pas une enfant directe de
-   main, donc le rythme de lecture de nav.js (#74) ne la marque pas et le
-   contraste reste stable dans les quatre rendus. */
+/* #103 : l'inventaire n'est plus un sous-chapitre de Domaines. La section est
+   desormais une enfant directe de main et porte elle-meme .cp-wrap : elle entre
+   donc dans le rythme de nav.js (#74) comme les autres chapitres, et prend le
+   numero 03 dans la sequence 01-10. La classe garde la respiration de base,
+   que la couche data-rythme ouvre ensuite d'un cran comme pour ses voisines. */
 .cp-wrap {
   margin-block-start: clamp(2.8rem, 6vw, 5rem);
 }
@@ -298,4 +299,15 @@
   #competences .cp-tipcard { animation: none; }
   #competences .cp-toggle,
   #competences .cp-chip-doc { transition: none; }
+}
+
+/* #103 : la section entre dans le rythme (#74) mais garde la respiration de
+   base : la porte de pixels compare l etat module actif a l etat modules
+   bloques, ou nav.js ne pose pas data-rythme. Une marge de rythme plus grande
+   deplacerait le bloc hors de son slot et rendrait la porte rouge. */
+html[data-rythme="1"] main > section#competences {
+  margin-block-start: clamp(2.8rem, 6vw, 5rem);
+}
+html[data-rythme="1"] main > section#competences > .label::before {
+  display: none;
 }

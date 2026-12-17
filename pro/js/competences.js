@@ -28,13 +28,13 @@
      un fait sur la personne. */
   var MOTS = {
     fr: {
-      filtrer: 'Filtrer les competences',
+      filtrer: 'Filtrer les compétences',
       replier: 'Replier',
       afficher: 'Afficher',
-      affichees: 'competences affichees',
-      une: 'competence affichee',
+      affichees: 'compétences affichées',
+      une: 'compétence affichée',
       dans: 'dans',
-      categories: 'categories'
+      categories: 'catégories'
     },
     en: {
       filtrer: 'Filter skills',

@@ -29,6 +29,10 @@
   var ouvert = false;
   var entrees = [];
 
+  /* Apercu des cartes : six tags au plus, le reste se lit dans la fenetre.
+     Le compte est deduit du modele, aucune etiquette n'est inventee. */
+  var TAG_MAX_CARTE = 6;
+
   var MOTS = {
     fr: { ouvrir: 'Ouvrir la fiche', fermer: 'Fermer', demander: 'A demander' },
     en: { ouvrir: 'Open details', fermer: 'Close', demander: 'Ask me about' }
@@ -95,11 +99,18 @@
     return el;
   }
 
-  function dessinerTags(conteneur, entree) {
+  function dessinerTags(conteneur, entree, limite) {
     conteneur.textContent = '';
-    liste(entree.tags).forEach(function (tag) {
-      conteneur.appendChild(element('span', 'rl-tag', String(tag)));
-    });
+    var tags = liste(entree.tags);
+    var visibles = tags.length;
+    if (limite && visibles > limite) { visibles = limite; }
+    for (var i = 0; i < visibles; i += 1) {
+      conteneur.appendChild(element('span', 'rl-tag', String(tags[i])));
+    }
+    if (visibles < tags.length) {
+      /* Seul l'apercu tronque : la fenetre detaillee recoit toujours tout. */
+      conteneur.appendChild(element('span', 'rl-tag rl-tag-plus', '+' + (tags.length - visibles)));
+    }
   }
 
   function creerCarte(entree) {
@@ -124,7 +135,7 @@
     carte.appendChild(bi(entree.role, 'rl-resume', 'p'));
     carte.appendChild(tags);
     carte.appendChild(bi({ fr: MOTS.fr.ouvrir, en: MOTS.en.ouvrir }, 'rl-hint'));
-    dessinerTags(tags, entree);
+    dessinerTags(tags, entree, TAG_MAX_CARTE);
     return carte;
   }
 
@@ -207,7 +218,7 @@
   function relireTags() {
     if (grille) {
       [...grille.querySelectorAll('.rl-card')].forEach(function (carte) {
-        if (carte._rlTags && carte._rlEntree) { dessinerTags(carte._rlTags, carte._rlEntree); }
+        if (carte._rlTags && carte._rlEntree) { dessinerTags(carte._rlTags, carte._rlEntree, TAG_MAX_CARTE); }
       });
     }
     if (ouvert && dialogue._rlTags && dialogue._rlEntree) {
@@ -250,9 +261,14 @@
     image = element('img');
     image.alt = '';
     figure.appendChild(image);
+
+    /* Seul ce corps defile. Le dialogue reste une boite non scrollable, avec
+       le cadre des equerres : plus de double barre sur Windows. */
+    var defilement = element('div', 'rl-scroll');
+    defilement.appendChild(corps);
+    defilement.appendChild(figure);
     dialogue.appendChild(tete);
-    dialogue.appendChild(corps);
-    dialogue.appendChild(figure);
+    dialogue.appendChild(defilement);
     voile.appendChild(dialogue);
     document.body.appendChild(voile);
 

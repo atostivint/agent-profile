@@ -37,9 +37,8 @@
    module pose, #reperes.cc-rep-on > ul.facts pour la carte #73 et
    #certifications.cc-cards-on > ul.certs pour la #72, jamais pour styler ce
    noeud. Deux autres lignes nomment l'element racine, et seulement pour lire
-   son mode : html[data-ray="xray"] place le contexte du chiffre choisi dans sa
-   colonne sur une colonne large au lieu de le faire flotter, dans le seul rendu
-   ou la periode et la note sont du texte courant. Rien n'est jamais pose sur <html>, ni classe ni
+   son mode : html[data-ray="xray"] teinte les hexagones de #slot-certs dans
+   les rendus sombre et clair. Rien n'est jamais pose sur <html>, ni classe ni
    style. Le verrou de defilement sous la modale
    est donc tenu par le script seul, qui ne touche a <html> que le temps de la
    fenetre (scroll-behavior: auto, retire a la fermeture), et la barre de
@@ -168,7 +167,15 @@
   background-color: var(--bg);
 }
 
+/* Le dessin se cale au coin haut-droit de sa colonne, face au chiffre pose en
+   bas a gauche : les quatre micro-SVG partagent le meme retrait droit (1,1 rem)
+   que le chiffre et le libelle ont a gauche, et le rail garde une arete nette
+   des deux cotes au lieu de quatre dessins flottant au hazard. Sous 900 px la
+   regle du panneau mobile repasse le dessin en display: block, ce flex ne
+   s'y applique donc pas. */
 #slot-reperes .cc-rep-viz {
+  display: flex;
+  justify-content: flex-end;
   grid-row: 1;
   grid-column: var(--cc-i);
   padding: 1.15rem 1.1rem 0;
@@ -196,9 +203,9 @@
   cursor: pointer;
 }
 
-/* Le survol et le focus peignent un etat, pas une decoration : la colonne dont
-   l'infobox parle prend le fond de selection, et le focus garde son anneau. */
-#slot-reperes .cc-rep-hit:hover,
+/* Seul le focus clavier peint un etat sur la cellule : au survol, les quatre
+   chiffres restent calmes, sans fond qui change (correctif 01, retour
+   Alexandre). Le focus garde son fond de selection et son anneau. */
 #slot-reperes .cc-rep-hit:focus-visible {
   background-color: var(--sel);
 }
@@ -219,11 +226,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Les quatre chiffres portent la meme encre au repos, y compris celui que la
-   vue choisit a l'ouverture : le choix designe la colonne dont parle la boite,
-   il ne met pas un chiffre en avant par defaut. Seuls deux gestes, le survol et
-   le focus de la cellule, passent le chiffre en accent. */
-#slot-reperes .cc-rep-hit:hover .cc-rep-num,
+/* Les quatre chiffres portent la meme encre au repos comme au survol, y
+   compris celui que la vue choisit a l'ouverture : le choix designe la colonne
+   dont parle la boite, il ne met pas un chiffre en avant, et le survol ne
+   change plus rien (correctif 01, retour Alexandre). Seul le focus clavier
+   passe le chiffre en accent. */
 #slot-reperes .cc-rep-hit:focus-visible .cc-rep-num {
   color: var(--accent);
 }
@@ -293,37 +300,13 @@
   color: var(--ink-2);
 }
 
-/* Mode Administrateur : la note de contexte reste sur la surface, comme avant
-   la carte, au lieu d'attendre un survol. Le contexte du chiffre choisi se pose
-   alors dans sa colonne, en quatrieme rangee, et ne flotte plus. C'est le seul
-   rendu ou la periode et la note sont visibles sans geste ; elles restent
-   annoncees par le nom du bouton seul, donc ce rendu ne double pas non plus.
-
-   Ce placement dans la colonne du chiffre appartient aux colonnes larges, et
-   entre dans le meme seuil de 900 px que la grille des quatre chiffres. En
-   dessous, la bande d'onglets et le panneau de la requete suivante prennent le
-   relais. Tant que cette regle s'appliquait partout, sa specificite plus haute
-   battait le panneau mobile a 360 px : le contexte tenait dans 82 px sur 331,
-   soit un quart de largeur, et les trois colonnes vides laissaient voir le fond
-   bleu-gris de la grille a cote de la periode. La borne remet la periode et la
-   note dans l'unique colonne fluide, sur les quatre onglets et dans les deux
-   rendus. */
-@media (min-width: 900px) {
-  html[data-ray="xray"] #slot-reperes .cc-rep-ctx.is-selection {
-    position: static;
-    z-index: auto;
-    display: block;
-    grid-row: 4;
-    grid-column: var(--cc-i);
-    max-width: none;
-    max-height: none;
-    padding: .55rem 1.1rem 1.2rem;
-    border: 0;
-    border-block-start: 1px solid var(--rule-soft);
-    pointer-events: auto;
-    box-shadow: none;
-  }
-}
+/* Correctif 01 (retour Alexandre) : la regle qui posait le contexte du chiffre
+   choisi dans sa colonne en mode Administrateur (html[data-ray="xray"]
+   #slot-reperes .cc-rep-ctx.is-selection, en quatrieme rangee au-dela de
+   900 px) est supprimee. Le bloc de periode 2020 a 2025 qui apparaissait sous les
+   Repères en mode Admin ne se pose plus nulle part : le contexte reste
+   l'infobox flottante, ouverte au survol, au focus et au clic, et le panneau
+   sous la bande d'onglets sous 900 px. */
 
 /* Sous 900 px : jamais de grille carree de deux sur deux. Une bande de quatre
    onglets-chiffres sur une ligne, puis le panneau du chiffre choisi, qui porte
@@ -383,9 +366,9 @@
      * { box-sizing: border-box } sur toute la page : la geometrie mesuree est
      identique avec et sans une declaration locale, donc il n'y en a pas. La
      preuve est une mesure, pas une intention : ecarts gauche et droit egaux a
-     360 px. Le panneau vaut dans les deux rendus : la regle du mode
-     Administrateur qui pose le contexte dans une colonne est bornee a 900 px,
-     plus haut dans la feuille, et ne vient plus le reserrer ici. */
+     360 px. Le panneau vaut dans les deux rendus : depuis le correctif 01,
+     plus aucune regle ne pose le contexte dans une colonne au-dela de 900 px,
+     donc rien ne vient le reserrer ici. */
   #slot-reperes .cc-rep-ctx.is-selection {
     position: static;
     display: block;

@@ -87,8 +87,15 @@
 
   /* --------------------------------------------------------- outils communs */
 
+  /* Les blancs courants sont ramasses en une espace, mais les espaces
+     insecables (U+00A0) et fines insecables (U+202F) sont preservees : le
+     document s'en sert comme separateur de milliers dans le chiffre 2 000+
+     (F21), et les reduire a une espace standard l'elargirait a l'ecran. C'est
+     ce net qui lisait le document et reposait le chiffre dans la vue : sans
+     cette preservation, la vue affichait "2 000+" avec une espace large alors
+     que la liste source porte deja l'espace fine. */
   function net(texte) {
-    return (texte || '').replace(/\s+/g, ' ').trim();
+    return (texte || '').replace(/[^\S\u00a0\u202f]+/g, ' ').trim();
   }
 
   function noeud(balise, classe) {
@@ -720,9 +727,6 @@
          flux et lisible a l'oeil dans les quatre rendus et sous 900 px ; c'est
          l'annonce qui ne passe que par le bouton. */
       ctx.setAttribute('aria-hidden', 'true');
-      /* --cc-i sert au mode Administrateur, ou le contexte du chiffre choisi
-         se pose dans sa colonne au lieu de flotter. */
-      ctx.setAttribute('style', colonne);
       var periode = noeud('p', 'cc-rep-per');
       periode.appendChild(paire(entree.periode.fr, entree.periode.en));
       ctx.appendChild(periode);

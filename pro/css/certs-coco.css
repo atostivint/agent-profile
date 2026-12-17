@@ -239,18 +239,9 @@
   max-width: 26ch;
 }
 
-@media (min-width: 900px) {
-  /* La premiere et la derniere colonne tombent sur le bord du bloc, comme les
-     quatre chiffres de la section d'avant : sans cela le premier dessin serait
-     en retrait du titre du chapitre. */
-  #slot-reperes .cc-rep-premier {
-    padding-inline-start: 0;
-  }
-
-  #slot-reperes .cc-rep-dernier {
-    padding-inline-end: 0;
-  }
-}
+/* Les quatre colonnes gardent leur marge interieure dans le cadre FUI
+   (#105) : sans retrait a gauche et a droite, le premier chiffre et le
+   dernier libelle collaient directement au filet du cadre. */
 
 /* L'infobox flottante. Calee par le script dans le viewport, jamais plus large
    que la fenetre moins deux marges de douze, et jamais plus haute que la
@@ -401,7 +392,10 @@
     grid-row: 4;
     grid-column: 1 / -1;
     max-width: none;
-    padding: 0 1rem 1.1rem;
+    padding: .55rem 1rem .95rem;
+    border: 0;
+    border-block-start: 1px solid var(--rule-soft);
+    box-shadow: none;
   }
 }
 

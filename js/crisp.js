@@ -47,9 +47,17 @@
      would otherwise match the whole document and turn every click on the
      page into a chat trigger. */
   const LAUNCHER = '[data-crisp-open]:not(html):not(body)';
-  const CTA = 'a[href^="mailto:"], a[href="#contact"], a[href="#contact-fr"], ' +
-              '[data-nav="contact"], [data-ma-nav="contact"], [data-tool="contact"], ' +
-              '#desk-mail, ' + LAUNCHER;
+  /* The anchor and toolbar contact commands are chat triggers on the retro
+     portal only, the one page that carries them in static markup: on /pro/
+     the same click must keep its own meaning (open the mail client, reach
+     the contact section) instead of pulling the widget in. The marker is
+     the taskbar tray, the same one the systray balloon reads below: /pro/
+     has none, so only the launcher selector stays live there. The selector
+     string itself is unchanged on the portal, byte for byte. */
+  const PORTAL_CTA = 'a[href^="mailto:"], a[href="#contact"], a[href="#contact-fr"], ' +
+                     '[data-nav="contact"], [data-ma-nav="contact"], [data-tool="contact"], ' +
+                     '#desk-mail';
+  let CTA = LAUNCHER;
   const GUARD = 'html:not([data-crisp-open="true"]) #crisp-chatbox{display:none !important;}';
   const ICON = 'crisp-ic';
   /* A runtime that has not mounted its chatbox within this window never will
@@ -279,6 +287,9 @@
   };
 
   const listen = () => {
+    /* Read once the markup is parsed: the tray decides whether this page is
+       the retro portal, and with it whether the anchor commands count. */
+    if (document.querySelector('.tb-tray')) CTA = PORTAL_CTA + ', ' + LAUNCHER;
     document.addEventListener('click', onClick, true);
     document.addEventListener('profile-langchange', () => {
       sync();

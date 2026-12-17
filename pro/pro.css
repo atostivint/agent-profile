@@ -667,6 +667,43 @@ html[lang="en"] .fr-only {
   margin-inline-end: .45rem;
 }
 
+/* Carte #143 : le declencheur du chat direct est un bouton pose dans la
+   rangee des liens du hero ; il reprend la pastille de .hero-links a pour
+   rester dans le systeme existant. Sans JavaScript le widget ne peut pas
+   s'ouvrir, donc l'element de la rangee est masque, comme la carte masque
+   ses commandes (html:not(.js) dans contact-card.css). */
+.hero-links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .35rem .95rem .35rem .85rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--accent);
+  font: inherit;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+}
+
+.hero-links button:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--sel);
+}
+
+.hero-links button .i {
+  margin-inline-end: .3rem;
+  color: var(--accent);
+}
+
+html:not(.js) .hero-chat-item {
+  display: none;
+}
+
 .hero-top + .hero-links {
   /* Carte #125 : la rangee de liens remonte sous les colonnes, la pile du
      hero perd le declencheur du mode parti en pied de page. */
@@ -2706,6 +2743,40 @@ html.is-locked {
   box-shadow: inset 0 0 0 1px var(--inset);
 }
 
+/* Carte #143 : le bouton du chat direct rejoint la barre d'actions du recto
+   de la carte de visite, a cote du bouton vCard. Les couleurs fixes de la
+   face FUI sont reprises ici, dans la feuille de la page, pour que le bouton
+   ne depende pas de la feuille du module ; l'anneau de focus cyan du recto
+   le couvre deja (.ccard-fui button:focus-visible, contact-card.css). */
+.ccard-chat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .4rem .9rem;
+  border: 1px solid #5ec8e8;
+  border-radius: 3px;
+  background: rgba(94, 200, 232, .08);
+  color: #eaf4fb;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+
+.ccard-chat:hover {
+  border-color: #7dd6f2;
+  background: rgba(94, 200, 232, .18);
+}
+
+.ccard-chat .i {
+  margin-inline-end: .4rem;
+}
+
 /* ---------------------------------------------------------- largeurs larges */
 
 /* Au dela de 860 px la page a la place de deux colonnes, et les chapitres qui
@@ -2859,6 +2930,12 @@ html.is-locked {
   }
 
   .hero-links a {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  /* Carte #143 : le bouton du chat suit la meme largeur que les liens. */
+  .hero-links button {
     width: 100%;
     justify-content: flex-start;
   }

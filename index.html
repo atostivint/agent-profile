@@ -35,14 +35,16 @@
 <script>
 /* AT-PRO-DEFAULT-1: / opens the Pro skin. The Windows skin stays on the
    stable query route /index.html?skin=windows, which also works with JavaScript
-   disabled. An explicit stored choice is honoured; absence means Pro. The
-   harness embeds this page in an iframe, and must keep testing the legacy
-   skin, so an embedded load is never redirected. */
+   disabled. The bare /index.html file is the home route, not an explicit retro
+   request: only ?skin=windows selects the retro skin and writes the stored
+   choice, so a "home page" link can never strand a visitor on Windows XP.
+   An explicit stored choice is honoured; absence means Pro. The harness embeds
+   this page in an iframe, and must keep testing the legacy skin, so an
+   embedded load is never redirected. */
 (function () {
   try {
     var query = new URLSearchParams(window.location.search);
-    var explicit = /\/index\.html$/.test(window.location.pathname);
-    var forced = query.get('skin') === 'windows' || explicit;
+    var forced = query.get('skin') === 'windows';
     var embedded = window.self !== window.top;
     var stored = null;
     try { stored = localStorage.getItem('profile-skin'); } catch (e) {}

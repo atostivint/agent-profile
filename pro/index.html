@@ -14,8 +14,33 @@
      below reuses that already-declared URL; no hreflang value is invented. -->
 <link rel="canonical" href="https://alexandre.tostivint.bzh/" />
 <meta name="author" content="Alexandre Tostivint" />
-<meta name="theme-color" content="#fbf9f6" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)" />
+<!-- Partage social (carte #142) : la carte img/og-card.png est generee par
+     scripts/generate-social-images.mjs depuis scripts/og-card.template.html,
+     alignee sur le skin sombre de cette page. Les chiffres de la carte sont
+     ceux de la section Reperes : 10+ ans IT dont 8+ cloud, 300+ environnements
+     clients chez DoiT International, 6 certifications a jour. L'URL declaree
+     est la canonique de cette page, la racine du site (voir AT-SEO-1). -->
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Alexandre Tostivint | Architecte cloud senior (AWS, Azure, GCP)" />
+<meta property="og:description" content="Mon objectif est d&#x27;aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction." />
+<meta property="og:url" content="https://alexandre.tostivint.bzh/" />
+<meta property="og:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Alexandre Tostivint, architecte cloud senior : AWS, Azure, GCP, FinOps, agents IA ; 10+ ans IT, 8+ ans cloud, 300+ environnements, 6 certifications." />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Alexandre Tostivint | Architecte cloud senior (AWS, Azure, GCP)" />
+<meta name="twitter:description" content="Mon objectif est d&#x27;aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction." />
+<meta name="twitter:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
+<meta name="twitter:image:alt" content="Alexandre Tostivint, architecte cloud senior : AWS, Azure, GCP, FinOps, agents IA ; 10+ ans IT, 8+ ans cloud, 300+ environnements, 6 certifications." />
+<!-- #142 : theme-color aligne sur les vraies couleurs --bg de pro/pro.css
+     (clair #f4f7fa, sombre --s-bg #0c1116), plus sur les anciennes
+     #fbf9f6 / #131210. -->
+<meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0c1116" media="(prefers-color-scheme: dark)" />
 <link rel="preload" href="fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 <link rel="stylesheet" href="pro.css" />
 <!-- Modules du skin : une paire css/js par ticket du board, et un slot par
@@ -46,6 +71,8 @@ html[lang="fr"] .en-only { display: none; }
 html[lang="en"] .fr-only { display: none; }
 </style>
 <link rel="icon" href="../favicon.ico" />
+<!-- #142 : apple-touch-icon 180x180 genere par scripts/generate-social-images.mjs. -->
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <script>
 /* La langue et le mode mémorisés sont posés avant la première peinture. Sans
    stockage disponible, la page garde ses valeurs par défaut : français, mode

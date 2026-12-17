@@ -1,13 +1,17 @@
-/* Module retro-boot : pop-up et demarrage Windows XP. Carte #6, et elle seule.
-   Slot : #slot-retro-boot, place en fin de <body>, juste avant .boot-veil.
+/* Module retro-boot : pop-up et demarrage Windows XP. Carte #6, retouchee par
+   la carte #121 pour le declencheur. Slot : #slot-retro-boot, place en fin de
+   <body>, juste avant .boot-veil.
 
-   Ce que le module peint : une ligne discrete en fin de document, apres le
-   pied de page, qui mene a la page retro, et la sequence de demarrage que ce
-   lien declenche. Aucune regle de ce fichier ne vise #slot-retro-boot lui-meme
-   ni aucun element que le HTML porte deja : tout ce qui suit vise des classes
-   que le module fabrique. Sans JavaScript le slot reste vide, aucune de ces
-   regles ne s'applique, et la page de pro/ est identique au pixel a celle du
-   commit de reference.
+   Ce que le module peint : la sequence de demarrage, et rien d'autre depuis la
+   carte #121. Le declencheur est le lien "Voir la version retro" du pied de
+   page, porte par le HTML statique ; la ligne de lancement que le module
+   posait en fin de document a disparu, et il ne reste d'elle qu'un p.rb-lance
+   masque et vide, garde pour la declaration de forme du slot dans RACINES
+   (tests/pro-gate.mjs), hors du perimetre de la carte #121. Aucune regle de ce
+   fichier ne vise #slot-retro-boot lui-meme ni aucun element que le HTML porte
+   deja : tout ce qui suit vise des classes que le module fabrique. Sans
+   JavaScript le slot reste vide, aucune de ces regles ne s'applique, et la
+   page de pro/ est identique au pixel a celle du commit de reference.
 
    Empilement : l'ecran de demarrage est fixed et prend z-index 30, la valeur du
    slot dans pro/MODULES.md. Il passe devant #slot-nav (20) et devant le voile
@@ -17,88 +21,19 @@
    Les couleurs de la sequence sont ecrites en dur, pas en jetons du site :
    l'ecran de demarrage ne depend donc ni du rendu clair, ni du rendu sombre, ni
    du mode Administrateur, et son contraste se mesure une fois. Le declencheur,
-   lui, prend les jetons : il vit dans le flux du document, il doit suivre le
-   theme et le mode.
+   lui, n'est plus peint par cette feuille : c'est le lien du pied de page, qui
+   prend les jetons de pro.css et suit le theme et le mode.
 
    Polices : celles du depot, deja chargees par pro.css, Space Grotesk par
    var(--face) et OpenMono par var(--mono). Aucun fichier ni binaire ajoute. */
 
-/* ------------------------------------------------- le declencheur, en fin de page */
+/* ------------------------------------------------- le declencheur */
 
-/* Le point d'entree reste discret, et il reste dans le flux : pas de bouton
-   flottant, pas de barre fixe, donc rien a cacher au clavier et aucun recouvrement
-   avec la barre de navigation (#27, fixe, en bas de l'ecran).
-
-   Le talon de 5.5rem sous la pastille n'est pas decoratif : le slot du module est
-   le dernier element en flux du document, apres le talon de 78 px de la barre de
-   navigation, donc la pastille tombe dans la bande que la barre fixe occupe.
-
-   Contre-epreuve, et non etat commite : talon neutralise a 0 et page defilee au
-   fond, a 1440 sur 900. La pastille occupe alors de 865,9 a 900,4, la barre de 836
-   a 890, le recouvrement vaut 64,4 px, et elementFromPoint au centre de la
-   pastille rend nav-item, donc le clic part dans la barre. A 360 la barre se
-   replie a droite, de 229 a 349, donc le centre du lien echappe au recouvrement
-   meme sans talon : c'est a 1440 que la contre-epreuve est decisive.
-
-   Avec le talon tel qu'il est commite, a 1440, la pastille s'arrete a 812 et la
-   barre commence a 836 ; a 360, elle s'arrete a 692 et la barre commence a 716.
-   Soit 24 px d'ecart dans les deux cas, et elementFromPoint rend le texte du lien,
-   dans les deux themes. */
-
-#slot-retro-boot .rb-lance {
-  margin: 0;
-  padding: 0 var(--pad) 5.5rem;
-  text-align: center;
-}
-
-/* Le lien reste un lien : souligne comme ceux du pied de page, dans la couleur
-   du texte courant. Le lisere de la pastille ne porte pas l'identification, il ne
-   fait que cadrer, et c'est le soulignement qui dit que c'est cliquable, pas la
-   seule couleur (WCAG 1.4.1). Le lisere vaut 1.29 de contraste en clair et 1.47
-   en sombre, donc il ne pourrait pas la porter de toute facon ; le texte du lien,
-   lui, se mesure sur le pixel peint : 6.95 en clair, 8.8 en sombre. */
-#slot-retro-boot .rb-lien {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .45rem .9rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: .8125rem;
-  line-height: 1.4;
-  text-decoration-thickness: .06em;
-  text-underline-offset: .18em;
-  transition: border-color .15s ease, color .15s ease;
-}
-
-#slot-retro-boot .rb-lien:hover {
-  border-color: var(--ink-3);
-  color: var(--ink);
-}
-
-#slot-retro-boot .rb-lien:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* Le drapeau en quatre pixels : douze pixels de cote, quatre aplats, aucune
-   image et aucun fichier de plus. */
-#slot-retro-boot .rb-drapeau {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
-  background-image:
-    linear-gradient(#e8482a, #e8482a),
-    linear-gradient(#7db700, #7db700),
-    linear-gradient(#0b6db7, #0b6db7),
-    linear-gradient(#ffb900, #ffb900);
-  background-size: 6px 6px;
-  background-position: 0 0, 6px 0, 0 6px, 6px 6px;
-  background-repeat: no-repeat;
-}
+/* Carte #121 : plus aucune regle ici. Le declencheur est le lien "Voir la
+   version retro" du pied de page, mis en forme par pro.css ; l ancienne
+   pastille .rb-lien, son drapeau .rb-drapeau et la ligne .rb-lance sont
+   retires, et il ne reste de celle-ci qu un element masque et vide, garde
+   pour la declaration RACINES de la porte (tests/pro-gate.mjs). */
 
 /* ------------------------------------------------------------ l'ecran de demarrage */
 
@@ -319,10 +254,6 @@
    bretelles-la : si l'ecran s'ouvrait quand meme, rien n'y bougerait, et
    getAnimations() rendrait une liste vide. */
 @media (prefers-reduced-motion: reduce) {
-  #slot-retro-boot .rb-lien {
-    transition: none;
-  }
-
   #slot-retro-boot .rb-blocs {
     animation: none;
     transform: none;
@@ -331,12 +262,11 @@
 
 /* ---------------------------------------------------------------- cas particuliers */
 
-/* Une impression depuis le skin Pro ne doit sortir ni une page noire, ni une
-   pastille qui ne mene nulle part : sur le papier, un lien vers une sequence
-   animee n'existe pas. Les deux disparaissent, le reste de la page s'imprime. */
+/* Une impression depuis le skin Pro ne doit pas sortir une page noire : sur
+   le papier, une sequence animee n'existe pas. L'ecran disparaissant, le
+   reste de la page s'imprime. */
 @media print {
-  #slot-retro-boot .rb-ecran,
-  #slot-retro-boot .rb-lance {
+  #slot-retro-boot .rb-ecran {
     display: none;
   }
 }

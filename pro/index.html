@@ -1563,7 +1563,13 @@ html[lang="en"] .fr-only { display: none; }
 
 
 <footer class="pied">
-  <p class="coco"><span class="l-fr" lang="fr">Merci d'avoir lu jusqu'ici ! Si vous m'écrivez, demandez-moi des nouvelles de Coco (ma perruche ondulée, née en décembre 2019) : je saurai tout de suite que vous avez vraiment lu cette page.</span><span class="l-en" lang="en">Thanks for reading this far! If you write to me, ask how Coco is doing (my budgie, born in December 2019): I will know right away that you actually read this page.</span></p>
+  <!-- Carte #121 : le mot Coco est desormais un lien inline dans la phrase,
+       plus un bouton pose sous elle. Sans JavaScript il mene a la photo
+       (../img/coco.jpg) ; avec JavaScript le module certs-coco intercepte le
+       clic simple et ouvre sa fenetre Windows XP Luna, et un clic modifie
+       suit le lien. Les data-cc-label portent le nom accessible que le module
+       pose, dans la langue affichee. -->
+  <p class="coco"><span class="l-fr" lang="fr">Merci d'avoir lu jusqu'ici ! Si vous m'écrivez, demandez-moi des nouvelles de <a href="../img/coco.jpg" class="coco-lien" data-cc-label-fr="Afficher la photo de Coco" data-cc-label-en="Show Coco's photo">Coco</a> (ma perruche ondulée, née en décembre 2019) : je saurai tout de suite que vous avez vraiment lu cette page.</span><span class="l-en" lang="en">Thanks for reading this far! If you write to me, ask how <a href="../img/coco.jpg" class="coco-lien" data-cc-label-fr="Afficher la photo de Coco" data-cc-label-en="Show Coco's photo">Coco</a> is doing (my budgie, born in December 2019): I will know right away that you actually read this page.</span></p>
   <!-- Slot du module certs-coco (#33), partie fenetre Coco, colle a la phrase
        qui la nomme. Vide, donc sans boite. -->
   <div id="slot-coco" class="pro-slot" data-slot="certs-coco"></div>
@@ -1571,14 +1577,16 @@ html[lang="en"] .fr-only { display: none; }
     <span class="en-only" lang="en">If you quote or reuse this profile, cite it as:</span>
     <cite>Tostivint, Alexandre. <i>Alexandre Tostivint</i>.
     <a href="https://alexandre.tostivint.bzh/index.md">https://alexandre.tostivint.bzh/index.md</a></cite></p>
+  <!-- Carte #121 : le lien retro porte desormais le demarrage Windows XP
+       (module retro-boot, id lien-retro). Audit F17 : chaque separateur est
+       soude a son lien dans un meme item de la rangee flex, avec une espace
+       insécable, pour qu'un / ne tombe plus orphelin en fin de ligne sur
+       mobile. -->
   <p class="pied-links">
-    <a href="../index.html?skin=windows"><span class="l-fr" lang="fr">Voir la version rétro</span><span class="l-en" lang="en">See the retro version</span></a>
-    <span aria-hidden="true">/</span>
-    <a href="../index.md">index.md</a>
-    <span aria-hidden="true">/</span>
-    <a href="../llms.txt">llms.txt</a>
-    <span aria-hidden="true">/</span>
-    <a href="../humans.txt">humans.txt</a>
+    <a href="../index.html?skin=windows" id="lien-retro"><span class="l-fr" lang="fr">Voir la version rétro</span><span class="l-en" lang="en">See the retro version</span></a>
+    <span class="pied-paire"><span aria-hidden="true">/</span>&nbsp;<a href="../index.md">index.md</a></span>
+    <span class="pied-paire"><span aria-hidden="true">/</span>&nbsp;<a href="../llms.txt">llms.txt</a></span>
+    <span class="pied-paire"><span aria-hidden="true">/</span>&nbsp;<a href="../humans.txt">humans.txt</a></span>
   </p>
   <p class="agent-invite"><span class="l-fr" lang="fr">Un point précis à creuser ? Cette page le résume à dessein : votre agent trouvera le détail dans <a href="../llms.txt">llms.txt</a> et les outils WebMCP que sert <a href="../index.html">la page d'accueil</a>. Le bouton Exécuter en tant qu'administrateur ouvre le portail Agent et WebMCP de cette page, avec l'instruction à copier pour votre agent et le lien vers la page IA.</span><span class="l-en" lang="en">A specific point to dig into? This page summarises it on purpose: your agent will find the detail in <a href="../llms.txt">llms.txt</a> and the WebMCP tools that <a href="../index.html">the home page</a> serves. The "Run as administrator" button opens this page's Agent and WebMCP portal, with the instruction to copy for your agent and the link to the AI page.</span></p>
   <div class="machine">

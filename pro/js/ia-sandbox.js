@@ -1,4 +1,5 @@
-/* Sous-page /pro/ia.html : les quatre boutons de la sandbox WebMCP.
+/* Sous-page /pro/ia.html : la carte WebMCP a prompt copiable (carte #121),
+   puis les quatre boutons de la sandbox WebMCP.
 
    Les noms des quatre boutons viennent du module 03 du labo d'idees ; ils
    decrivent la forme d'une reponse et ne sont pas des outils appelables ici.
@@ -24,9 +25,136 @@
 (function () {
   'use strict';
 
+  /* ---------------------------------------- carte WebMCP (carte #121) */
+
+  /* La carte porte le prompt en clair, dans les deux langues : le texte
+     copie est celui que la personne voit, lu dans la page, pas une chaine
+     cachee du script. La langue du document choisit la paire, comme partout
+     sur la page, et l'annonce suit la meme langue. La copie reprend le
+     mecanisme de pro.js : navigator.clipboard d'abord, puis une zone de
+     texte selectionnee et document.execCommand('copy'). */
+  var promptCarte = document.getElementById('webmcp-prompt');
+  var boutonCarte = document.getElementById('webmcp-copie');
+  var annonceCarte = document.getElementById('webmcp-annonce');
+
+  if (promptCarte && boutonCarte) {
+    var langueCarte = (document.documentElement.lang || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr';
+    var etatCarte = '';
+    var minuteurCarte = 0;
+    var copieCarteEnCours = false;
+
+    var MOTS_CARTE = {
+      fr: { copie: 'prompt copie', echec: 'copie impossible ici' },
+      en: { copie: 'prompt copied', echec: 'cannot copy here' }
+    };
+
+    function textePromptCarte() {
+      var paire = promptCarte.querySelector(langueCarte === 'en' ? '.l-en' : '.l-fr');
+      if (!paire) { return ''; }
+      /* Le fichier est en CRLF : le presse-papiers recoit du LF, comme la
+         chaine que pro.js copie sur pro/index.html. */
+      return paire.textContent.replace(/\r\n/g, '\n').replace(/^\s+|\s+$/g, '');
+    }
+
+    function annonceCarteTexte() {
+      if (!annonceCarte || !etatCarte) { return; }
+      annonceCarte.textContent = MOTS_CARTE[langueCarte][etatCarte === 'copie' ? 'copie' : 'echec'];
+    }
+
+    function peindreEtatCarte(etat) {
+      etatCarte = etat;
+      boutonCarte.classList.toggle('is-copie', etat === 'copie');
+      boutonCarte.classList.toggle('is-echec', etat === 'echec');
+      annonceCarteTexte();
+    }
+
+    function repliSelectionCarte(texte) {
+      return new Promise(function (resoudre, rejeter) {
+        if (typeof document.execCommand !== 'function') {
+          rejeter(new Error('execCommand absent'));
+          return;
+        }
+        var zone = document.createElement('textarea');
+        zone.value = texte;
+        zone.setAttribute('readonly', '');
+        zone.setAttribute('aria-hidden', 'true');
+        zone.tabIndex = -1;
+        zone.className = 'sr-only';
+        document.body.appendChild(zone);
+        var selection = document.getSelection();
+        var garde = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+        var copie = false;
+        try {
+          zone.select();
+          copie = document.execCommand('copy');
+        } catch (err) {
+          copie = false;
+        }
+        document.body.removeChild(zone);
+        if (garde && selection) {
+          selection.removeAllRanges();
+          selection.addRange(garde);
+        }
+        if (copie) {
+          resoudre();
+        } else {
+          rejeter(new Error('copie refusee'));
+        }
+      });
+    }
+
+    function ecrirePressePapierCarte(texte) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(texte).catch(function () {
+          return repliSelectionCarte(texte);
+        });
+      }
+      return repliSelectionCarte(texte);
+    }
+
+    boutonCarte.addEventListener('click', function () {
+      if (copieCarteEnCours) { return; }
+      copieCarteEnCours = true;
+      ecrirePressePapierCarte(textePromptCarte())
+        .then(function () {
+          copieCarteEnCours = false;
+          peindreEtatCarte('copie');
+          /* Le succes est un retour court : deux secondes, puis le libelle
+             normal revient. L'annonce, elle, reste, et la bascule de langue
+             la reecrit. */
+          if (minuteurCarte) { window.clearTimeout(minuteurCarte); }
+          minuteurCarte = window.setTimeout(function () {
+            boutonCarte.classList.remove('is-copie', 'is-echec');
+          }, 2000);
+        })
+        .catch(function () {
+          copieCarteEnCours = false;
+          peindreEtatCarte('echec');
+        });
+    });
+
+    /* profile-langchange tombe a chaque application de la langue, init et
+       clic sur la langue active compris : l'auditeur compare avant d'agir,
+       et ne reecrit l'annonce que si une a deja eu lieu. */
+    document.addEventListener('profile-langchange', function (ev) {
+      var suivante = String((ev && ev.detail && ev.detail.lang) || '').slice(0, 2);
+      if (suivante !== 'fr' && suivante !== 'en') { return; }
+      if (suivante === langueCarte) { return; }
+      langueCarte = suivante;
+      annonceCarteTexte();
+    });
+  }
+
+  /* ---------------------------------------- sandbox WebMCP (carte #87) */
+
   var out = document.getElementById('sandbox-out');
   var annonce = document.getElementById('sandbox-annonce');
-  var boutons = [].slice.call(document.querySelectorAll('.mcp-tool-btn'));
+  /* Le selecteur exige data-tool : le bouton de copie de la carte WebMCP
+     (#121) reutilise la classe .mcp-tool-btn pour son dessin, mais ce n'est
+     pas un outil de la sandbox. Sans le filtre, rendre() lui poserait un
+     aria-pressed parasite, invalide sur un bouton qui n'est pas une bascule
+     (revue #121, constat mineur). */
+  var boutons = [].slice.call(document.querySelectorAll('.mcp-tool-btn[data-tool]'));
   if (!out || !boutons.length) return;
 
   var modele = null;

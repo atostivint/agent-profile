@@ -1,8 +1,11 @@
-/* Module retro-boot : pop-up et demarrage Windows XP. Carte #6, et elle seule.
-   Slot : #slot-retro-boot. Charge par pro/index.html en defer, apres pro.js.
+/* Module retro-boot : pop-up et demarrage Windows XP. Carte #6, retouchee par
+   la carte #121 pour le declencheur. Slot : #slot-retro-boot. Charge par
+   pro/index.html en defer, apres pro.js.
 
-   Ce que le module fait : il pose une ligne discrete en fin de document, apres
-   le pied de page, qui mene a la page retro. Le clic joue la sequence de
+   Ce que le module fait : depuis la carte #121 (retour image 26), la sequence
+   part du lien "Voir la version retro" du pied de page, porte par le HTML
+   statique, au lieu de la ligne que le module posait lui-meme en fin de
+   document. Le clic joue la sequence de
    demarrage validee le 14 decembre, et refaite par la carte #58 : ecran noir
    plein, portrait du depot liseré de bleu, titre Alexandre XP, et la barre de
    chargement bleue de Windows XP pendant DEUX SECONDES, puis la navigation. Le
@@ -29,10 +32,13 @@
    Quatre regles tenues ici, et pas ailleurs :
    - il n'ecrit que dans son slot, ne lit le DOM d'aucun autre module, ne touche
      ni pro.css, ni pro.js, ni index.html, ni un texte du document ;
+   - une exception ecrite, carte #121 : il lit le lien "Voir la version retro"
+     du pied de page (son href) et ecoute son clic, sans rien y ecrire ; c'est
+     le meme genre d'exception que la lecture croisee de #65, en lecture seule ;
    - les libelles vivent en paires l-fr / l-en dans le slot, et la feuille
      inline de langue decide laquelle s'affiche : le module ne style jamais
      .l-fr, .l-en, .fr-only, .en-only ;
-   - il est idempotent : garde en deuxieme instruction, et pro:module-ready ne
+   - il est idempotent : garde d'idempotence des l'entree, et pro:module-ready ne
      part qu'une fois ;
    - il n'ajoute aucun fichier au depot. Le portrait est celui de la page,
      img/profile.jpg, deja servi a l'accueil et a la boite du mode. Le son est
@@ -45,18 +51,28 @@
    s'il ne peut pas demarrer la sequence continue sans lui, sans bouton Son.
 
    Sous prefers-reduced-motion, la sequence est sautee : le gestionnaire de clic
-   sort sans rien annuler, le lien fait son travail, et l'ecran n'est jamais
-   ouvert, donc getAnimations() reste vide. */
+   sort sans rien annuler, le lien du pied de page fait son travail, et l'ecran
+   n'est jamais ouvert, donc getAnimations() reste vide. */
 (function () {
   'use strict';
 
   var slot = document.getElementById('slot-retro-boot');
   if (!slot || slot.getAttribute('data-rb-ready') === '1') { return; }
+
+  /* Carte #121 : le declencheur est le lien "Voir la version retro" du pied de
+     page, porte par le HTML statique (id lien-retro). Sans JavaScript il mene
+     directement a la page retro ; avec JavaScript le clic simple joue la
+     sequence puis navigue vers son href, et un clic modifie suit le lien comme
+     sans JavaScript. Le module ne fait que lire ce noeud et ecouter son clic :
+     il n'y ecrit rien. Sans lui, pas de sequence : sortie sans bruit. */
+  var declencheur = document.getElementById('lien-retro');
+  if (!declencheur) { return; }
   slot.setAttribute('data-rb-ready', '1');
 
-  /* Destination du lien, telle qu'elle est ecrite dans index.html pour la page
-     retro. Relative a pro/index.html, donc la racine du site. */
-  var DESTINATION = '../index.html';
+  /* Destination de repli, lue sur le declencheur sinon : la route stable de la
+     page retro (AT-PRO-DEFAULT-1). Relative a pro/index.html, donc la racine
+     du site. */
+  var DESTINATION = '../index.html?skin=windows';
 
   /* Un seul temps, celui de la maquette du ticket #6 : environ deux secondes,
      puis la navigation. Son prototype en dit 2 600, la prose et le commentaire
@@ -94,25 +110,15 @@
 
   /* ------------------------------------------------------------- le declencheur */
 
+  /* Carte #121 : la ligne de lancement que le module posait en fin de document
+     a disparu, le gros bouton "Rejouer le demarrage de Windows XP" avec elle.
+     L'element p.rb-lance reste neanmoins, masque et vide, en premier enfant du
+     slot : la porte declare la forme exacte du slot dans RACINES
+     (tests/pro-gate.mjs), tests/ n'est pas dans le perimetre de la carte #121,
+     et un enfant masque y est exempte de peinture mais declare. Son retrait
+     definitif se fera dans une carte qui porte tests/pro-gate.mjs. */
   var lance = element('p', 'rb-lance');
-
-  /* Un vrai lien, pas un bouton : sans JavaScript il n'est pas peint du tout
-     (c'est le pied de page qui porte le lien direct, et il fonctionne), et avec
-     JavaScript il reste un lien ouvrable dans un onglet, copiable, lisible par
-     un lecteur d'ecran avant le geste. Le clic est intercepte plus bas. */
-  var lien = element('a', 'rb-lien');
-  lien.href = DESTINATION;
-
-  var drapeau = element('span', 'rb-drapeau');
-  drapeau.setAttribute('aria-hidden', 'true');
-  lien.appendChild(drapeau);
-  /* Le libelle annonce la SEQUENCE, pas la destination : le pied de page porte
-     deja Voir la version retro vers la meme page, et deux libelles de destination
-     a quelques lignes d'ecart disent deux fois la meme chose. Le nom accessible
-     du lien dit donc ce que le clic fait, et la region vivante dit ou l'on va. */
-  lien.appendChild(libelle('Rejouer le démarrage de Windows XP', 'Replay the Windows XP startup'));
-
-  lance.appendChild(lien);
+  lance.hidden = true;
 
   /* --------------------------------------------------------------- l'ecran de boot */
 
@@ -364,7 +370,7 @@
   function arriver() {
     viderMinuteries();
     fermerSon();
-    window.location.assign(lien.getAttribute('href') || DESTINATION);
+    window.location.assign(declencheur.getAttribute('href') || DESTINATION);
   }
 
   /* Le garde de touche ne vaut que pour cet ecran : il se pose a l'ouverture, en
@@ -443,7 +449,7 @@
 
   passer.addEventListener('click', arriver);
 
-  lien.addEventListener('click', function (ev) {
+  declencheur.addEventListener('click', function (ev) {
     if (ev.defaultPrevented) { return; }
     if (ev.button && ev.button !== 0) { return; }
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) { return; }

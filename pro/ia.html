@@ -149,6 +149,34 @@ html[lang="en"] .fr-only { display: none; }
     <li>Antigravity, Vibe</li>
   </ul>
 </section>
+
+<!-- Carte WebMCP (carte #121, retours images 25 et 27) : la porte d'entree
+     pour un agent, visible au seul mode Administrateur, comme le portail
+     Agent & WebMCP de pro/index.html (carte #89) qui mene a cette page. Le
+     prompt est montre en clair et copiable en un clic ; sans JavaScript le
+     mode Administrateur n'existe pas et la carte reste masquee, comme les
+     autres commandes du mode. Le texte copie est celui de la langue
+     affichee, lu dans la page, pas une chaine cachee du script. -->
+<section id="carte-webmcp" class="ia-webmcp" aria-labelledby="t-webmcp">
+  <h2 class="sub-title" id="t-webmcp"><span class="l-fr" lang="fr">Carte WebMCP : brancher un agent sur ce site</span><span class="l-en" lang="en">WebMCP card: connect an agent to this site</span></h2>
+  <p class="ia-webmcp-intro"><span class="l-fr" lang="fr">Un agent ne scrape pas ce site : <a href="../llms.txt">llms.txt</a> le mene a <a href="../index.md">index.md</a>, la source de verite. Quand le navigateur les expose, il appelle les outils WebMCP en lecture seule servis par <a href="../index.html">la page d'accueil</a> (<code>js/webmcp.js</code>) : <code>getProfile</code>, <code>listProjects</code>, <code>getContact</code>. Copiez le prompt ci-dessous dans votre agent ; la <a href="../index.html?skin=windows">version retro</a> sert le meme contenu sous le skin Windows XP.</span><span class="l-en" lang="en">An agent does not scrape this site: <a href="../llms.txt">llms.txt</a> leads to <a href="../index.md">index.md</a>, the source of truth. When the browser exposes them, it calls the read-only WebMCP tools served by <a href="../index.html">the home page</a> (<code>js/webmcp.js</code>): <code>getProfile</code>, <code>listProjects</code>, <code>getContact</code>. Copy the prompt below into your agent; the <a href="../index.html?skin=windows">retro version</a> serves the same content under the Windows XP skin.</span></p>
+  <pre class="ia-webmcp-prompt" id="webmcp-prompt" tabindex="0"><span class="l-fr" lang="fr">Pour répondre sur Alexandre Tostivint, consulte https://alexandre.tostivint.bzh/ et https://alexandre.tostivint.bzh/llms.txt.
+La page y charge des outils WebMCP en lecture seule (js/webmcp.js), si le navigateur les expose : getProfile, listProjects et getContact. Interroge-les au lieu de recracher le Markdown.
+Cite chaque chiffre avec sa période, n'invente aucune donnée manquante, et laisse toute prise de contact à un humain.</span><span class="l-en" lang="en">To answer about Alexandre Tostivint, read https://alexandre.tostivint.bzh/ and https://alexandre.tostivint.bzh/llms.txt.
+The page loads read-only WebMCP tools (js/webmcp.js) when the browser exposes them: getProfile, listProjects and getContact. Call them instead of pasting the Markdown back.
+Quote every number with its period, never invent a missing fact, and leave any contact step to a human.</span></pre>
+  <div class="ia-webmcp-actions">
+    <button type="button" class="mcp-tool-btn ia-webmcp-copie" id="webmcp-copie">
+      <span class="copy-libelle"><span class="l-fr" lang="fr">Copier le prompt</span><span class="l-en" lang="en">Copy the prompt</span></span>
+      <span class="copy-fait"><span class="l-fr" lang="fr">Copié</span><span class="l-en" lang="en">Copied</span></span>
+      <span class="copy-echec"><span class="l-fr" lang="fr">Copie impossible ici</span><span class="l-en" lang="en">Cannot copy here</span></span>
+    </button>
+    <a class="ia-webmcp-lien" href="../index.html"><span class="l-fr" lang="fr">Ouvrir la page d'accueil et ses outils</span><span class="l-en" lang="en">Open the home page and its tools</span></a>
+    <a class="ia-webmcp-lien" href="../index.html?skin=windows"><span class="l-fr" lang="fr">Ouvrir la version rétro</span><span class="l-en" lang="en">Open the retro version</span></a>
+  </div>
+  <p class="sr-only" role="status" id="webmcp-annonce"></p>
+</section>
+
 <!-- Module 03 du labo : la forme seulement, une colonne de boutons a gauche
      et une reponse en monospace a droite. Les quatre noms de boutons viennent
      du labo et presentent la forme d une reponse, pas des outils appelables

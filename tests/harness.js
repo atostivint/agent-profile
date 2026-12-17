@@ -395,23 +395,42 @@
     try {
       const sitemapRes = await fetch(new URL('sitemap.xml', w().location.href), { cache: 'no-store' });
       const sitemapText = sitemapRes.status === 200 ? await sitemapRes.text() : '';
-      const locs = (sitemapText.match(/<loc>[^<]+<\/loc>/g) || []).map(x => x.slice(5, -6));
+      /* The sitemap is parsed as XML, not matched with regexes, and the
+         lastmod dates are no longer pinned: the frozen list broke on every
+         sitemap edit (#142 added /pro/ia.html and moved the homepage lastmod
+         to 2026-12-17, which turned chrome_and_removals red on a valid
+         file). The contract kept here is the set of advertised URLs, a well
+         formed urlset in the sitemap namespace, and one well formed
+         YYYY-MM-DD lastmod per entry; the dates themselves follow the pages
+         and are deliberately not frozen. */
       const expected = ['https://alexandre.tostivint.bzh/',
+                        'https://alexandre.tostivint.bzh/pro/ia.html',
                         'https://alexandre.tostivint.bzh/index.md',
                         'https://alexandre.tostivint.bzh/stats.html',
                         'https://alexandre.tostivint.bzh/projects.md',
                         'https://alexandre.tostivint.bzh/projects.html'];
-      /* Each date follows its own page: the homepage and index.md changed with
-         the 2026-12-12 content refresh (X link, sovereign role, dates), and
-         stats.html follows the 2026-12-10 figures snapshot. projects.md and
-         projects.html are the two pages added on 2026-12-05. One shared date
-         would claim a content change that did not happen. */
-      const lastmods = (sitemapText.match(/<lastmod>[^<]+<\/lastmod>/g) || []).map(x => x.slice(9, -10));
-      const expectedLastmods = ['2026-12-12', '2026-12-12', '2026-12-16', '2026-12-05', '2026-12-05'];
-      sitemapOk = sitemapRes.status === 200 && /<urlset[\s>]/.test(sitemapText) &&
-                  locs.length === expected.length && expected.every((u, i) => locs[i] === u) &&
-                  lastmods.length === expectedLastmods.length &&
-                  expectedLastmods.every((d, i) => lastmods[i] === d);
+      const xml = new DOMParser().parseFromString(sitemapText, 'application/xml');
+      const root = xml.documentElement;
+      const wellFormed = xml.getElementsByTagName('parsererror').length === 0 &&
+                         !!root && root.nodeName === 'urlset' &&
+                         root.namespaceURI === 'http://www.sitemaps.org/schemas/sitemap/0.9';
+      const entries = wellFormed ? Array.from(root.getElementsByTagName('url')) : [];
+      const locs = entries.map(u => {
+        const loc = u.getElementsByTagName('loc')[0];
+        return loc ? loc.textContent.trim() : '';
+      });
+      const lastmods = entries.map(u => {
+        const lm = u.getElementsByTagName('lastmod')[0];
+        return lm ? lm.textContent.trim() : '';
+      });
+      const datesOk = entries.length > 0 && lastmods.every(d =>
+        /^\d{4}-\d{2}-\d{2}$/.test(d) &&
+        !isNaN(Date.parse(d + 'T00:00:00Z')) &&
+        new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d);
+      const urlsOk = locs.length === expected.length &&
+                     new Set(locs).size === locs.length &&
+                     expected.every(u => locs.indexOf(u) >= 0);
+      sitemapOk = sitemapRes.status === 200 && wellFormed && urlsOk && datesOk;
       sitemapDetail = sitemapRes.status + '/' + locs.length + '/' + lastmods.join(',');
     } catch (e) { sitemapDetail = 'error'; }
     let ogImageServed = false;

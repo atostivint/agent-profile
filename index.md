@@ -173,10 +173,10 @@ Blunt fit check: strong fit, weak fit, not a fit.
 
 - Azure-first roles with no AWS content: Azure is my second cloud.
 - Engineering roles titled architect that are really ticket-driven implementation with no design authority.
+- Relocation outside France and outside remote-EU work.
 
 **Not a fit**
 
-- Relocation outside France and outside remote-EU work.
 - People management as the entire job from day one.
 - Roles requiring a language I do not speak. I speak French and English.
 - Marketing, CDP or MarTech architecture: no production experience.

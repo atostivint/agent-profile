@@ -2575,11 +2575,13 @@
       "points": {
         "fr": [
           "Des postes orientés Azure en priorité, sans contenu AWS : Azure est mon second cloud.",
-          "Des postes d'ingénieur intitulés architecte qui sont en réalité de l'implémentation guidée par tickets, sans autorité de conception."
+          "Des postes d'ingénieur intitulés architecte qui sont en réalité de l'implémentation guidée par tickets, sans autorité de conception.",
+          "Une relocalisation hors de France et hors télétravail dans l'UE."
         ],
         "en": [
           "Azure-first roles with no AWS content: Azure is my second cloud.",
-          "Engineering roles titled architect that are really ticket-driven implementation with no design authority."
+          "Engineering roles titled architect that are really ticket-driven implementation with no design authority.",
+          "Relocation outside France and outside remote-EU work."
         ]
       },
       "source": ["index.html[.retro-fit]", "index.md#Where I fit"]
@@ -2589,13 +2591,11 @@
       "libelle": {"fr": "Hors scope", "en": "Not a fit"},
       "points": {
         "fr": [
-          "Une relocalisation hors de France et hors télétravail dans l'UE.",
           "Le management de personnes comme unique métier dès le premier jour.",
           "Les postes exigeant une langue que je ne parle pas : je parle français et anglais.",
           "L'architecture marketing, CDP ou MarTech : aucune expérience en production."
         ],
         "en": [
-          "Relocation outside France and outside remote-EU work.",
           "People management as the entire job from day one.",
           "Roles requiring a language I do not speak. I speak French and English.",
           "Marketing, CDP or MarTech architecture: no production experience."

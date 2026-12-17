@@ -1,5 +1,5 @@
 /* Module certs-coco : reperes, nid d'hexagones de certifications, fenetre
-   Coco. Cartes #33, #72, #73 et #121, et elles seules. Slots : #slot-reperes,
+   Coco. Cartes #33, #72, #73, #121 et #134, et elles seules. Slots : #slot-reperes,
    #slot-certs, #slot-coco. Charge par pro/index.html en defer, apres pro.js.
 
    Trois responsabilites, et rien d'autre.
@@ -19,7 +19,10 @@
       definition s'ouvre dans une infobox flottante au survol, au focus et au
       tap (#119), et le lien de verification du modele. Sur petit ecran la
       premiere certification est selectionnee et son panneau visible des le
-      chargement (#119, retour F06). Aucune donnee n'est ecrite ici : tout est
+      chargement (#119, retour F06). Depuis #134 la carte ne change qu'au clic,
+      a Entree ou a Espace : ni le survol ni le focus ne selectionnent un
+      hexagone, pour que le lien de verification reste stable sous le curseur
+      quand la souris traverse le nid. Aucune donnee n'est ecrite ici : tout est
       lu dans data/content-model.json, et a defaut dans la liste de la section,
       qui vient du meme modele.
    3. Le mot Coco de la phrase du pied, lien inline pose par le HTML statique
@@ -75,11 +78,12 @@
      pas : mieux vaut pas d'image qu'une image fausse.
 
      Azure garde son PNG du depot, pose tel quel : son bleu se lit sur le fond
-     du nid dans les quatre rendus. AWS n'a plus de PNG : le mot et sa fleche
-     sont un SVG transparent local, peints par la feuille en masque rempli par
-     la teinte du niveau. Un fichier vide ici dit que la marque ne charge aucune
-     image, et le modificateur de classe suffit a la feuille pour choisir le bon
-     trace. */
+     du nid dans les quatre rendus. AWS n'a pas de PNG pose : depuis #134 son
+     logo est le vrai fichier officiel, visuels/aws-logo-transparent.svg
+     (Wikimedia Commons), que la feuille peint par masque en deux tons, le mot
+     dans la couleur du texte du theme et le sourire dans l'orange de la marque.
+     Un fichier vide ici dit que la marque ne charge aucune image, et le
+     modificateur de classe suffit a la feuille pour choisir le bon trace. */
   var LOGOS = [
     { motif: /^aws$/i, fichier: '', marque: 'aws' },
     { motif: /^(microsoft|azure)/i, fichier: '../img/azure_logo.png', marque: 'azure' }
@@ -1069,11 +1073,13 @@
     '<polygon class="cc-hex-trait" points="50,7 93,32 93,83 50,108 7,83 7,32" />' +
     '</svg>';
 
-  /* Un hexagone : la verification chez l'emetteur, le grand logo de l'emetteur
+  /* Un hexagone : le selecteur de la carte HUD, le grand logo de l'emetteur
      sur sa pastille, le titre court et le niveau. Le lien garde l'adresse du
      modele telle quelle, comme les six liens de la liste du document, et ne
      l'ouvre pas dans un onglet neuf : la page ne change pas la facon dont un
-     lien sortant se comporte.
+     lien sortant se comporte. Depuis #134 le clic simple ne la suit plus, il
+     selectionne l'hexagone et met a jour la carte, ou le lien de verification
+     porte la navigation ; un clic modifie suit l'adresse, comme avant.
 
      aria-expanded dit si la carte HUD montre cet hexagone ; sur mobile, ou la
      carte est repliee, il dit aussi qu'un geste la deplie. */
@@ -1093,9 +1099,9 @@
 
     /* Cette fonction ne choisit pas de couleur : elle nomme la marque et pose
        soit le PNG (Azure), soit un simple emplacement vide (AWS), que la feuille
-       remplit par un masque SVG local teinte par le niveau. Aucun des deux
-       n'ecrit de texte dans l'arbre d'accessibilite : l'emetteur est deja nomme
-       dans la fiche. */
+       remplit par le masque du logo officiel, mot dans la couleur du texte et
+       sourire orange. Aucun des deux n'ecrit de texte dans l'arbre
+       d'accessibilite : l'emetteur est deja nomme dans la fiche. */
     if (embleme) {
       if (!embleme.fichier) {
         var marque = noeud('span', 'cc-hex-logo cc-hex-logo--' + embleme.marque);
@@ -1260,18 +1266,20 @@
 
      Invariant de la carte #86, a garder : aria-expanded est ecrit sur un seul
      hexagone, et c'est la seule chose qui allume le trait d'accent de la feuille.
-     Le survol et le focus passent par selectionner(), donc ils ne peuvent pas
-     allumer un second hexagone : deux selecteurs qui peignent le meme trait, l'un
-     sur le survol et l'autre sur le focus, en allumaient deux des que la souris
-     et le clavier n'etaient pas sur le meme noeud.
+     Deux selecteurs qui peignaient le meme trait, l'un sur le survol et l'autre
+     sur le focus, en allumaient deux des que la souris et le clavier n'etaient
+     pas sur le meme noeud.
 
-     La contrepartie est ecrite au commentaire de l'invariant dans
-      pro/css/certs-coco.css, avec la raison de ne pas la "reparer" : le survol
-      d'un autre hexagone eteint le trait de celui qui a le focus. L'anneau de
-      :focus-visible, lui, vient de la regle globale de pro.css et reste sur
-      l'hexagone focalise quel que soit le choix : le focus et la carte sont deux
-      signaux distincts, l'outline et le stroke, et le clavier ne perd jamais sa
-      marque quand la souris deplace la selection. */
+     Carte #134 : seul le clic passe par selectionner(), avec Entree et Espace au
+     clavier. Ni le survol ni le focus ne selectionnent plus : traverser le nid a
+     la souris pour atteindre le lien de verification de la carte ne change plus
+     la certification affichee, et le lien reste cliquable. La contrepartie que
+     la carte #86 avait assumee (le survol eteignait le trait de l'hexagone qui a
+     le focus) disparait avec sa cause. L'anneau de :focus-visible, lui, vient de
+     la regle globale de pro.css et reste sur l'hexagone focalise quel que soit le
+     choix : le focus et la carte sont deux signaux distincts, l'outline et le
+     stroke, et le clavier ne perd jamais sa marque. Le commentaire de l'invariant
+     dans pro/css/certs-coco.css dit la meme chose cote feuille. */
   var hexes = [];
   var pages = [];
   var hote = null;
@@ -1429,22 +1437,26 @@
       var hex = hexagone(cert, i);
       (i < milieu ? rangee1 : rangee2).appendChild(hex);
       hexes.push(hex);
-      hex.addEventListener('mouseenter', function () {
-        selectionner(i, true);
-      });
-      hex.addEventListener('focus', function () {
-        selectionner(i, true);
-      });
-      /* Le geste : il choisit toujours l'hexagone. Sous 720 px il ne navigue
-         pas, et la carte depliee porte alors le bouton direct ; au-dessus, le
-         clic garde son sens de lien et ouvre la verification. Le seuil est
-         celui de la feuille, lu sur la meme requete, donc les deux ne peuvent
-         pas diverger. */
+      /* Carte #134 : le survol et le focus ne selectionnent plus. Le survol ne
+         fait que lever l'hexagone (feuille, CSS seul) et le focus garde son
+         anneau sans deplacer la carte : tant que la souris traverse le nid pour
+         atteindre le lien de verification, la certification affichee ne bouge
+         pas et le lien reste cliquable. Seul le clic choisit, et Entree et
+         Espace font de meme au clavier : Entree declenche le clic du lien,
+         Espace est intercepte ici car un lien ne l'active pas. Le clic simple ne
+         navigue plus, a aucune largeur : la verification se fait par le lien de
+         la carte, desormais stable. Un clic modifie (onglet neuf, copie
+         d'adresse) suit le lien, comme le declencheur Coco. */
       hex.addEventListener('click', function (ev) {
+        if (ev.button && ev.button !== 0) { return; }
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) { return; }
+        ev.preventDefault();
         selectionner(i, true);
-        if (petitEcran && petitEcran.matches) {
-          ev.preventDefault();
-        }
+      });
+      hex.addEventListener('keydown', function (ev) {
+        if (ev.key !== ' ' && ev.key !== 'Spacebar') { return; }
+        ev.preventDefault();
+        selectionner(i, true);
       });
 
       var page = pageHud(cert, i);
@@ -1461,7 +1473,7 @@
 
     /* Le choix initial : la premiere certification. Sur petit ecran le panneau
        de detail s'ouvre avec elle (F06) ; sur grand ecran la feuille l'affiche
-       de toute facon, et le drapeau resterait faux tant que rien n'est survole. */
+       de toute facon, et le drapeau resterait faux tant que rien n'est choisi. */
     selectionner(0, !!(petitEcran && petitEcran.matches));
 
     /* Les gestes qui referment l'infobox des puces, poses une fois : le

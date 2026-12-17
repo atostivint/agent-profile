@@ -692,8 +692,7 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
    la carte dit de qui elle parle, et le nid le dit aussi, sans couleur neuve.
 
    UN SEUL hexagone porte cette surbrillance, et c'est l'attribut qui la porte,
-   pas le survol : le script ecrit aria-expanded sur le seul hexagone choisi,
-   donc le survol, le focus et le clic ne peuvent pas en allumer deux a la fois.
+   pas le survol : le script ecrit aria-expanded sur le seul hexagone choisi.
    C'est la correction de la carte #86. Avant, trois selecteurs peignaient le
    meme trait (:hover, :focus-visible, [aria-expanded="true"]) et deux d'entre
    eux nommaient des noeuds differents : la souris posee sur un hexagone pendant
@@ -702,14 +701,17 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
    regle globale :focus-visible de pro.css, et cet anneau-la ne peint pas le
    trait de l'hexagone.
 
-   Dette assumee, ecrite ici pour que personne ne la "repare" : le survol eteint
-   le trait d'accent de l'hexagone qui a le focus clavier, parce que la souris
-   posee sur un autre hexagone deplace l'attribut, et que l'attribut est le seul
-   a peindre ce trait. L'anneau de focus, lui, subsiste : le clavier garde donc
-   sa marque, et c'est la consequence inevitable de l'invariant, pas un defaut a
-   corriger. Reposer deux selecteurs, l'un sur le survol et l'autre sur le
-   focus, rallumerait deux hexagones a la fois : exactement ce que la carte #86
-   a eteint. */
+   Carte #134 : ni le survol ni le focus ne deplacent plus le choix, seul le
+   clic (ou Entree, ou Espace) passe par selectionner(), donc la dette que la
+   carte #86 avait assumee disparait avec elle. Survoler un autre hexagone
+   n'eteint plus le trait de celui qui a le focus clavier, puisque la souris ne
+   deplace plus l'attribut ; traverser le nid pour atteindre le lien de la carte
+   ne change plus la certification affichee. L'anneau de :focus-visible reste
+   sur l'hexagone focalise quel que soit le choix : le focus et la carte sont
+   deux signaux distincts, l'outline et le stroke, et le clavier ne perd jamais
+   sa marque. Reposer un selecteur de survol ou de focus sur ce trait
+   rallumerait deux hexagones a la fois : exactement ce que la carte #86 a
+   eteint. */
 #slot-certs .cc-hex[aria-expanded="true"] .cc-hex-fond {
   stroke: var(--accent);
 }
@@ -726,7 +728,7 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
    quitte pendant 180 ms le cyan alors que la carte affiche deja l'autre
    certification. L'anneau de focus, lui, vient de la regle globale
    :focus-visible de pro.css et ne depend pas de aria-expanded : le clavier
-   garde sa marque me me quand la souris deplace le choix sur un autre hexagone.
+   garde sa marque meme quand un clic deplace le choix sur un autre hexagone.
    Ce sont deux signaux distincts, l'outline pour le focus, le stroke pour la
    carte : supprimer l'outline du focus non choisi ferait perdre WCAG 2.4.7. */
 
@@ -735,7 +737,13 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
    le survol de l'hexagone ; tous sont coupes quand la personne a demande
    moins de mouvement. Le survol ne change ni taille ni position de la
    boite au repos : il leve l'hexagone de 2 px, ce qui ne deplace aucun
-   texte et ne cree aucun chevauchement avec la rangee du dessus. */
+   texte et ne cree aucun chevauchement avec la rangee du dessus.
+
+   Carte #134 : ce survol est le seul retour du pointeur, et il est purement
+   visuel. Il ne selectionne rien, la carte HUD ne bouge pas quand la souris
+   traverse le nid ; seul le clic (ou Entree, ou Espace) change la
+   certification affichee, ce qui laisse le lien de verification de la carte
+   stable sous le curseur. */
 @media (prefers-reduced-motion: no-preference) {
   #slot-certs .cc-hex:hover {
     transform: translateY(-2px);
@@ -757,18 +765,24 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
 
    Les deux marques n'ont plus le meme chemin. Azure reste le PNG du depot,
    pose tel quel : son degrade bleu se lit directement sur le fond du nid, dans
-   les quatre rendus, sans plaque. AWS vient maintenant de
-   visuels/aws-logo-transparent.svg : un trace sans fond, le mot aws et sa
-   fleche, peint par masque dans la couleur de texte du rendu. La couleur est
-   donc --ink, blanc sur sombre (Humain et Administrateur), noir sur clair,
-   et le contraste suit les quatre etats deja mesures de pro.css, sans une
-   couleur en dur ni un filtre.
+   les quatre rendus, sans plaque. AWS vient de visuels/aws-logo-transparent.svg,
+   le vrai logo officiel (Wikimedia Commons, Amazon_Web_Services_Logo.svg) :
+   carte #134, il remplace le faux mot et la fausse fleche dessines a la main.
+   Peint par masque, il suit le theme sans une couleur en dur ni un filtre.
 
-   Le masque remplace la plaque blanche que la carte #86 avait laissee au seul
-   mot noir du PNG : plus de carre opaque, plus de remplissage, plus de bord,
-   y compris en Administrateur clair. Le SVG est local, servi par le depot comme
-   les autres visuels, et n'ajoute aucun appel reseau. Aucune phrase du module
-   ne change : le nom de l'emetteur reste ecrit en toutes lettres dans la fiche. */
+   Le masque decoupe le trace officiel et le fond le remplit en deux tons : un
+   degrade a arret franc peint le mot dans --ink (clair sur sombre, fonce sur
+   clair, dans les quatre rendus) et garde le sourire dans l'orange de la
+   marque, #ff9900. L'arret est pose a 57 % de la hauteur, dans le vide mesure
+   entre le bas du mot (95,1 sur 182 dans le viewBox) et le haut du sourire
+   (112 environ) : ni l'un ni l'autre n'est entame. Le rapport de la boite est
+   celui du viewBox (304 / 182), donc le masque remplit la boite exactement et
+   l'arret tombe ou il faut.
+
+   Plus de carre opaque, plus de plaque blanche, y compris en Administrateur
+   clair. Le SVG est local, servi par le depot comme les autres visuels, et
+   n'ajoute aucun appel reseau. Aucune phrase du module ne change : le nom de
+   l'emetteur reste ecrit en toutes lettres dans la fiche. */
 #slot-certs .cc-hex-logo {
   display: block;
   height: 2.4rem;
@@ -780,15 +794,19 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
   object-fit: contain;
 }
 
-/* Le mot et la fleche AWS sont un masque local : le SVG (transparence
-   partielle) decoupe le masque et le fond (background-color: var(--cc-tier))
-   remplit les trous. Le rendu clair pose un bleu fonce, le rendu sombre un
-   cyan clair, et l'Administrateur suit les siens. */
+/* Le logo AWS officiel est un masque local : le SVG decoupe le trace et le
+   degrade le remplit, mot en --ink au-dessus de l'arret, sourire orange en
+   dessous. max-width est retire ici plutot que herite des 88 % du PNG Azure :
+   une boite retrecie par ce plafond ne garderait plus le rapport du viewBox,
+   le masque serait centre verticalement et l'arret du degrade ne tomberait
+   plus dans le vide entre le mot et le sourire. */
 #slot-certs .cc-hex-logo--aws {
   display: block;
-  width: 4rem;
   height: 2.4rem;
-  background-color: var(--cc-tier);
+  width: auto;
+  max-width: none;
+  aspect-ratio: 304 / 182;
+  background: linear-gradient(to bottom, var(--ink) 0%, var(--ink) 57%, #ff9900 57%, #ff9900 100%);
   -webkit-mask: url('../visuels/aws-logo-transparent.svg') center / contain no-repeat;
   mask: url('../visuels/aws-logo-transparent.svg') center / contain no-repeat;
 }

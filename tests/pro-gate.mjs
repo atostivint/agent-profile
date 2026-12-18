@@ -487,7 +487,16 @@ function lancerChromium(exe, port) {
   const journal = [];
   enfant.stdout.on('data', morceau => journal.push(String(morceau)));
   enfant.stderr.on('data', morceau => journal.push(String(morceau)));
-  return { enfant, profil, journal };
+  /* La sortie complete du processus, attendue avant tout retrait du profil.
+     #161 : sous Windows, kill() rend la main avant que le processus ne soit
+     fini et que ses verrous ne soient relaches, et le rmSync qui suivait
+     immediatement echouait en silence, d'ou les repertoires pro-gate-chrome-*
+     qui s'accumulaient dans %TEMP%. */
+  const sortie = new Promise(resolve => {
+    enfant.once('exit', () => resolve(true));
+    enfant.once('error', () => resolve(true));
+  });
+  return { enfant, profil, journal, sortie };
 }
 
 async function attendreDevtools(lance) {
@@ -502,6 +511,48 @@ async function attendreDevtools(lance) {
   await dormir(60);
   const lignes = fs.readFileSync(fichier, 'utf8').split('\n');
   return { port: Number(lignes[0]), chemin: (lignes[1] || '').trim() };
+}
+
+/* Retrait d'un profil temporaire, avec retries espacees : un processus enfant
+   de Chromium peut tenir encore un verrou quelques instants apres la sortie du
+   parent, et sous Windows un verrou tenu fait echouer rmSync. Douze essais a
+   250 ms, puis abandon silencieux : un profil qui resiste ne doit pas faire
+   echouer la porte (#161), il restera a retirer a la main. */
+async function retirerProfil(profil) {
+  for (let essai = 0; essai < 12; essai += 1) {
+    try {
+      fs.rmSync(profil, { recursive: true, force: true });
+      return true;
+    } catch (erreur) {
+      await dormir(250);
+    }
+  }
+  return false;
+}
+
+/* Arret de Chromium puis retrait de son profil, dans cet ordre (#161). L'arret
+   propre passe par Browser.close tant que le socket de debogage est ouvert :
+   Chromium ferme alors lui-meme ses processus enfants et relache ses verrous,
+   ce qu'un kill ne garantit pas. Vient ensuite l'attente de la sortie complete
+   du processus, l'evenement exit et non l'appel a kill(), bornee par un delai
+   avec kill en repli, puis le retrait du profil qui reessaie si un verrou
+   persiste. Rien de tout cela ne fait echouer la porte : un profil qui
+   resiste est laisse la, sans bruit. */
+async function arreterChromium(lance, bureau) {
+  if (bureau) {
+    try {
+      /* Borne : un socket deja mort peut laisser la promesse sans reponse. */
+      await Promise.race([bureau.envoyer('Browser.close'), dormir(5000).then(() => 'delai')]);
+    } catch (erreur) { /* deja mort */ }
+  } else {
+    try { lance.enfant.kill(); } catch (erreur) { /* deja mort */ }
+  }
+  const sorti = await Promise.race([lance.sortie, dormir(8000).then(() => false)]);
+  if (!sorti) {
+    try { lance.enfant.kill(); } catch (erreur) { /* deja mort */ }
+    await Promise.race([lance.sortie, dormir(8000).then(() => false)]);
+  }
+  await retirerProfil(lance.profil);
 }
 
 const entrees = new Map();
@@ -1908,8 +1959,7 @@ async function main() {
         devtools = await attendreDevtools(chromium);
         break;
       } catch (erreur) {
-        try { chromium.enfant.kill(); } catch (autre) { /* deja mort */ }
-        try { fs.rmSync(chromium.profil, { recursive: true, force: true }); } catch (autre) { /* deja retire */ }
+        await arreterChromium(chromium, null);
         chromium = null;
       }
     }
@@ -2175,11 +2225,10 @@ async function main() {
     for (const etat of ouverts) {
       if (etat && etat.fermer) await etat.fermer();
     }
+    /* Chromium est arrete tant que le socket de debogage est ouvert : l'arret
+       propre par Browser.close passe par ce socket (#161). */
+    if (chromium) await arreterChromium(chromium, bureau);
     if (bureau) bureau.fermer();
-    if (chromium) {
-      try { chromium.enfant.kill(); } catch (erreur) { /* deja mort */ }
-      try { fs.rmSync(chromium.profil, { recursive: true, force: true }); } catch (erreur) { /* profil deja retire */ }
-    }
     if (serveur) {
       const port = serveur.address() ? serveur.address().port : null;
       await new Promise(resolve => serveur.close(resolve));

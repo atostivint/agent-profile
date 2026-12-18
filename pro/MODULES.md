@@ -31,6 +31,27 @@ avec `bubbles: false` : un auditeur posé sur `window` ne reçoit rien. La carte
 dans `pro.js`, parce que la page ne le faisait pas : c'est une réparation de contrat, faite une fois, et
 pas un droit d'entrée dans `pro.js`.
 
+La carte #155 a de même touché `pro/pro.js` (+228) et `pro/pro.css` (+11) pour y loger le helper
+partagé `window.proFenetreDeplacable` : le drag des quatre fenêtres du mode pro par leur barre de
+titre, UAC, Coco, Explorateur et Réalisations. Le helper est la fonction `rendreDeplacable`
+(`pro/pro.js:530`), exposée sur `window` en `pro/pro.js:702` ; `pro.js` l'applique lui-même à la
+boîte UAC (`pro/pro.js:705`), et les trois modules l'attrapent derrière un `if` avec dégradation
+gracieuse, `: null` quand il manque : `pro/js/certs-coco.js:1484`, `pro/js/explorer-anim.js:584`
+et `pro/js/realisations.js:286`. Le côté `pro.css` de l'exception est mince : `position: relative`
+sur la boîte UAC pour que le décalage en `left`/`top` ne la sorte pas du centrage de la grille du
+voile, et `cursor: move`, `touch-action: none`, `user-select: none` sur `.uac-titlebar`. Quatre
+raisons justifient l'emplacement, une phrase chacune. La carte #155 plaçait elle-même la fenêtre
+UAC et sa logique dans `pro/pro.js`, où vit son `ouvrirBoite` (`pro/pro.js:720`), et demandait le
+curseur de drag sur `.uac-titlebar`, que `pro.css` peint. Un helper logé dans un fichier de module
+créerait une dépendance de travers entre modules : les trois appelants sont trois modules
+distincts, et le contrat leur interdit de dépendre l'un de l'autre. Un nouveau fichier partagé
+exigerait une balise `script` de plus dans `index.html`, hors scope déclaré et aux lignes figées,
+et c'est précisément le cas où le contrôle 8 cesse d'exiger l'égalité géométrique à la référence
+(`changementDePage`, `tests/pro-gate.mjs`) : la preuve ne reposerait plus que sur le contrôle 9.
+Enfin `pro.js` est chargé en `defer` avant tous les modules (`index.html:2001`, puis
+`index.html:2005` à `index.html:2015`) : seul point partagé sans toucher la page, comme le
+commentaire du helper le dit (`pro/pro.js:700`). Comme pour #28, c'est une exception écrite ici,aite une fois, et pas un droit d'entrée dans `pro.js`.
+
 Écrire hors de son slot est permis dans quatre cas. Un module pose une **classe d'état
 sur sa propre section** pour masquer l'ancienne présentation, sans `:has()` : un moteur qui rejette ce
 sélecteur afficherait les deux présentations au lieu de retomber sur l'ancienne, et #28 l'a mesuré sur six

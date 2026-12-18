@@ -484,13 +484,16 @@ html.ap-crt-off .ap-crt-line { visibility: visible; animation: ap-crt-line .62s 
   <!-- AT-WATERMARK-1: the desktop reads as an evaluation build, the way a
        Windows preview release marks its desktop: the edition line on top, the
        evaluation notice and the build under it, right aligned in the top
-       right corner of the wallpaper. The build is the short hash of the
-       commit this page was generated from (git rev-parse --short HEAD), so it
-       is bumped by the release commit that changes the page. Decorative
-       label only: no link, no control, no tab stop, pointer-events none. -->
+       right corner of the wallpaper. The build is a placeholder (0000000) in
+       the source, never a frozen hash: the deploy workflow
+       (.github/workflows/deploy-pages.yml, AT-BUILD-INFO-3) derives it to the
+       short hash of the deployed commit ($GITHUB_SHA), and js/watermark.js
+       refines it from data/build-info.json when the page is served over http.
+       Decorative label only: no link, no control, no tab stop, pointer-events
+       none. -->
   <div class="desk-version" id="desk-version" role="note">
     <span class="dv-line">agent-profile Insider Preview</span>
-    <span class="dv-line"><span data-en="Evaluation copy. Build" data-fr="Version d'évaluation. Build">Evaluation copy. Build</span> <span class="dv-build">89a4ec8</span></span>
+    <span class="dv-line"><span data-en="Evaluation copy. Build" data-fr="Version d'évaluation. Build">Evaluation copy. Build</span> <span class="dv-build">0000000</span></span>
   </div>
 
   <main id="main-content" tabindex="-1">

@@ -613,18 +613,30 @@ handshake_agent=machine-signal
 </nav>
 <div class="retro-scroll">
 <section class="retro-view" id="view-accueil" role="tabpanel" aria-labelledby="tab-accueil" data-tab-view="accueil">
-<!-- AT-V2-COHESION-1 (revue C N10, BLUF): the three figures open the tab,
+<!-- AT-V2-COHESION-1 (revue C N10, BLUF): the figures open the tab,
      before the lede, because they are the sentence a reader needs first. Each
      figure is its own element (.retro-kpi) so the number takes the accent,
      800 and tabular figures at 24px, while the caption stays one calm line of
-     two at most under it. -->
+     two at most under it. AT-MODEL-153 (at-agent-profile#153): the strip is
+     the preuves[] block of data/content-model.json, four figures since the
+     model carries four (the 2K+ customer accounts of the Pro page joined
+     them); the caption is preuves[].libelle and the line under it
+     preuves[].periode, both read from the model by js/model-content.js, and
+     the static markup here is the no-JavaScript fallback, kept identical to
+     the model by tests/legacy-model-gate.mjs. -->
 <ul class="retro-box retro-facts">
 <li class="retro-fact"><strong class="retro-kpi">300+</strong>
-<span class="retro-kpi-cap">customer environments at DoiT International, 2020-2025</span></li>
+<span class="retro-kpi-cap">customer environments at DoiT International</span>
+<span class="retro-kpi-per">2020 to 2025</span></li>
 <li class="retro-fact"><strong class="retro-kpi">10+</strong>
-<span class="retro-kpi-cap">Well-Architected reviews across EMEA</span></li>
+<span class="retro-kpi-cap">Well-Architected reviews across EMEA</span>
+<span class="retro-kpi-per">DoiT International, 2020 to 2025</span></li>
 <li class="retro-fact"><strong class="retro-kpi">6</strong>
-<span class="retro-kpi-cap">current certifications, AWS and Azure</span></li>
+<span class="retro-kpi-cap">current certifications, AWS and Azure</span>
+<span class="retro-kpi-per">current as of 2026-12-12</span></li>
+<li class="retro-fact"><strong class="retro-kpi">2K+</strong>
+<span class="retro-kpi-cap">customer accounts, with 70+ customers led alongside Sales and Product</span>
+<span class="retro-kpi-per">2020 to 2025</span></li>
 </ul>
 <div class="retro-intro" id="about-me">
 <div class="retro-intro-copy">
@@ -688,14 +700,14 @@ handshake_agent=machine-signal
 <h3 id="case-lab">Self-hosted k3s platform and AI tooling</h3>
 <span class="retro-meta">Independent - May 2025 to Nov 2026</span>
 </div>
-<p>Multi-node k3s cluster with Helm, GitOps through Flux, PostgreSQL and MCP servers for AI agents, monitored with Grafana and Grafana Alloy, managed as code with Ansible, Terraform (DNS, AWS SES, Proxmox) and GitHub Actions. It hosts mail and other personal services, eighteen open-source projects come out of it, and it backs my CKA preparation, with the Azure DevOps and Security certifications renewed.</p>
+<p>Multi-node k3s cluster with Helm, Flux, PostgreSQL and MCP servers for AI agents, monitored with Grafana, managed as code with Ansible, Terraform (DNS, AWS SES and Proxmox) and GitHub Actions. It hosts mail and other personal services, eighteen open-source projects come out of it, and it backs my CKA preparation, with the Azure DevOps and Security certifications renewed.</p>
 </article>
 <article class="retro-box retro-case" aria-labelledby="case-doit">
 <div class="retro-case-head">
 <h3 id="case-doit">Reseller platform, governance and AWS migrations</h3>
 <span class="retro-meta">DoiT International - Nov 2020 to May 2025</span>
 </div>
-<p>Onboarding of 2K+ customer accounts, with 70+ customers led alongside Sales and Product, in Python CDK, Terraform, Pulumi and GitHub Actions. 10+ AWS Well-Architected Reviews across EMEA, AWS MAP subject matter expert for France and EMEA, and datacentre to AWS migrations.</p>
+<p>Onboarding of 2K+ customer accounts, with 70+ customers led alongside Sales and Product, in Python CDK, Terraform, Pulumi and GitHub Actions. 10+ AWS Well-Architected Reviews across EMEA, and AWS MAP subject matter expert for France and EMEA.</p>
 </article>
 <article class="retro-box retro-case" aria-labelledby="case-cloudreach">
 <div class="retro-case-head">
@@ -841,7 +853,7 @@ handshake_agent=machine-signal
 <p class="retro-note">Please include, in the first message:</p>
 <ol>
 <li>The role, the scope, and whether it is direct or through an agency.</li>
-<li>Remote policy and location: Rennes, Paris, or fully remote in the EU; relocation outside France is open to discussion, case by case.</li>
+<li>Remote policy and location: Rennes, Paris, or fully remote in the EU.</li>
 <li>The salary range. I do not discuss a move without it.</li>
 <li>The name of the end client, if there is one.</li>
 </ol>
@@ -873,7 +885,7 @@ handshake_agent=machine-signal
 <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
 </ul>
 <p class="retro-contact-actions">
-<button type="button" class="retro-btn-primary" data-crisp-open>Open the live chat (Crisp)</button>
+<button type="button" class="retro-btn-primary" data-crisp-open>Open the direct chat (Crisp)</button>
 </p>
 </section>
 </section>
@@ -907,17 +919,30 @@ handshake_agent=machine-signal
 </nav>
 <div class="retro-scroll">
 <section class="retro-view" id="view-accueil-fr" role="tabpanel" aria-labelledby="tab-accueil-fr" data-tab-view="accueil">
-<!-- AT-V2-COHESION-1 (revue C N10, BLUF) : les trois chiffres ouvrent l'onglet,
+<!-- AT-V2-COHESION-1 (revue C N10, BLUF) : les chiffres ouvrent l'onglet,
      avant le chapeau. Chaque chiffre a son propre element (.retro-kpi) pour
      prendre l'accent, la graisse 800 et les chiffres tabulaires a 24px, la
-     legende restant sous lui, sur deux lignes au plus. -->
+     legende restant sous lui, sur deux lignes au plus. AT-MODEL-153
+     (at-agent-profile#153) : la bande est le bloc preuves[] de
+     data/content-model.json, quatre chiffres depuis que le modele en porte
+     quatre (les 2 000+ comptes clients de la page Pro les ont rejoints) ;
+     la legende est preuves[].libelle et la ligne dessous preuves[].periode,
+     lus dans le modele par js/model-content.js, et le balisage statique ici
+     est le repli sans JavaScript, tenu identique au modele par
+     tests/legacy-model-gate.mjs. -->
 <ul class="retro-box retro-facts">
 <li class="retro-fact"><strong class="retro-kpi">300+</strong>
-<span class="retro-kpi-cap">environnements clients chez DoiT International, 2020-2025</span></li>
+<span class="retro-kpi-cap">environnements clients chez DoiT International</span>
+<span class="retro-kpi-per">2020 à 2025</span></li>
 <li class="retro-fact"><strong class="retro-kpi">10+</strong>
-<span class="retro-kpi-cap">revues Well-Architected en EMEA</span></li>
+<span class="retro-kpi-cap">revues Well-Architected en EMEA</span>
+<span class="retro-kpi-per">DoiT International, 2020 à 2025</span></li>
 <li class="retro-fact"><strong class="retro-kpi">6</strong>
-<span class="retro-kpi-cap">certifications à jour, AWS et Azure</span></li>
+<span class="retro-kpi-cap">certifications à jour, AWS et Azure</span>
+<span class="retro-kpi-per">à jour au 2026-12-12</span></li>
+<li class="retro-fact"><strong class="retro-kpi">2 000+</strong>
+<span class="retro-kpi-cap">comptes clients, dont 70+ clients pilotés avec les équipes commerciales et Produit</span>
+<span class="retro-kpi-per">2020 à 2025</span></li>
 </ul>
 <div class="retro-intro" id="about-me-fr">
 <div class="retro-intro-copy">
@@ -983,14 +1008,14 @@ handshake_agent=machine-signal
 <h3 id="case-lab-fr">Plateforme k3s auto-hébergée et outillage IA</h3>
 <span class="retro-meta">Indépendant - mai 2025 à nov. 2026</span>
 </div>
-<p>Cluster k3s multi-nœuds avec Helm, GitOps via Flux, PostgreSQL et des serveurs MCP pour agents IA, supervisé avec Grafana et Grafana Alloy, géré comme code avec Ansible, Terraform (DNS, AWS SES, Proxmox) et GitHub Actions. Il héberge la messagerie et d'autres services personnels, dix-huit projets open source en sortent, et il adosse ma préparation du CKA, certifications Azure DevOps et Security renouvelées.</p>
+<p>Cluster k3s multi-nœuds avec Helm, Flux, PostgreSQL et des serveurs MCP pour agents IA, supervisé avec Grafana et géré comme code avec Ansible, Terraform (DNS, AWS SES, Proxmox) et GitHub Actions. Il héberge la messagerie et d'autres services personnels, dix-huit projets open source en sortent, et il adosse ma préparation du CKA, certifications Azure DevOps et Security renouvelées.</p>
 </article>
 <article class="retro-box retro-case" aria-labelledby="case-doit-fr">
 <div class="retro-case-head">
 <h3 id="case-doit-fr">Plateforme de revente, gouvernance et migrations AWS</h3>
 <span class="retro-meta">DoiT International - nov. 2020 à mai 2025</span>
 </div>
-<p>Intégration de 2 000+ comptes clients, dont 70+ clients pilotés avec les équipes commerciales et Produit, en Python CDK, Terraform, Pulumi et GitHub Actions. Plus de 10 AWS Well-Architected Reviews en EMEA, expert référent AWS MAP pour la France et l'EMEA, et des migrations de datacenters vers AWS.</p>
+<p>Intégration de 2 000+ comptes clients, dont 70+ clients pilotés avec les équipes commerciales et Produit, en Python CDK, Terraform, Pulumi et GitHub Actions. Plus de 10 AWS Well-Architected Reviews en EMEA, et expert référent AWS MAP pour la France et l'EMEA.</p>
 </article>
 <article class="retro-box retro-case" aria-labelledby="case-cloudreach-fr">
 <div class="retro-case-head">
@@ -1132,7 +1157,7 @@ handshake_agent=machine-signal
 <p class="retro-note">Merci d'indiquer, dans le premier message :</p>
 <ol>
 <li>Le poste, le périmètre, et s'il est direct ou via un cabinet.</li>
-<li>La politique de télétravail et la localisation : Rennes, Paris, ou télétravail complet dans l'UE ; une relocalisation hors de France est à discuter, au cas par cas.</li>
+<li>La politique de télétravail et la localisation : Rennes, Paris, ou télétravail complet dans l'UE.</li>
 <li>La fourchette de salaire. Je ne discute pas d'un changement sans elle.</li>
 <li>Le nom du client final, s'il y en a un.</li>
 </ol>
@@ -1726,6 +1751,13 @@ handshake_agent=machine-signal
     </div>
   </div>
 </div>
+<!-- AT-MODEL-153 (at-agent-profile#153): hydrates the metier blocks of both
+     language layers from data/content-model.json, the same central source the
+     Pro page reads through its pro/js modules. Loaded first so the content is
+     on its way before the other scripts read the page; it writes in place and
+     fails closed, so without it (no JavaScript, no network) the static markup
+     below stays, kept identical to the model by tests/legacy-model-gate.mjs. -->
+<script defer src="../js/model-content.js"></script>
 <script defer src="../js/pro-return.js"></script>
 <script defer src="../js/core.js"></script>
 <script defer src="../js/lang.js"></script>

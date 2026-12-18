@@ -4,9 +4,9 @@
 
    Trois responsabilites, et rien d'autre.
    1. Les quatre chiffres de la section Reperes deviennent la vue de la carte
-      #73 dans #slot-reperes : dessin anime par chiffre, chiffre en gros, et
-      periode et contexte dans une infobox flottante au survol, au focus et au
-      tap. Les quatre entrees sont lues dans ul.facts, la liste du document :
+      #73 dans #slot-reperes : dessin anime par chiffre, chiffre en gros et
+      libelle sous le chiffre, sans infobox au survol ni au clic. Les quatre
+      entrees sont lues dans ul.facts, la liste du document :
       aucun chiffre, aucune periode et aucune note ne sont ecrits ici. Les
       compteurs s'incrementent une seule fois, a la premiere entree du bloc
       dans le viewport, puis gardent leur valeur finale, qui est celle du
@@ -137,9 +137,8 @@
   /* ------------------------------------------- 1. reperes : la vue (#73) */
 
   /* La carte #73 demande une vue, et plus seulement des compteurs : quatre
-     chiffres plus grands, un micro-SVG anime par chiffre, et la periode et la
-     note de contexte deportees dans une infobox flottante qui s'ouvre au
-     survol, au focus et au tap. La source ne change pas : les quatre entrees
+     chiffres plus grands, un micro-SVG anime par chiffre, et le libelle sous
+     le chiffre. La source ne change pas : les quatre entrees
      sont lues dans ul.facts, la liste que pro/index.html porte deja, donc
      aucun chiffre, aucune periode et aucune note ne sont ecrits ici. Sans
      JavaScript la liste reste entiere ; c'est la feuille qui la masque, sous
@@ -153,12 +152,12 @@
      annoncee : c'est la condition du remplissage, et la porte ne compare plus
      le bloc #reperes au pixel des que ce slot a des enfants.
 
-     Le clavier et le doigt font la meme chose partout : choisir un chiffre.
-     Ce que le choix montre depend de la largeur, et de la largeur seule : sur
-     une colonne large, l'infobox flottante, au survol comme au focus comme au
-     clic qui l'epingle ; sous 900 px, le panneau pose sous la bande de quatre
-     onglets, qui porte le dessin, le libelle et le contexte du chiffre choisi,
-     sans jamais une grille de deux sur deux. */
+     Sous 900 px, une bande de quatre onglets-chiffres sur une ligne, puis le
+     panneau du chiffre choisi, qui porte son dessin et son libelle, sans
+     jamais une grille de deux sur deux. Au-dela, les quatre colonnes portent
+     chacune son dessin, son chiffre et son libelle, et rien ne s'ouvre au
+     survol ni au clic : la periode reste portee par le nom accessible du
+     bouton. */
 
   /* Le micro-SVG de chaque chiffre, choisi par la valeur du chiffre et non par
      son rang dans la liste : un nombre que cette table ne connait pas ne recoit
@@ -374,130 +373,12 @@
     hits: [],
     viz: [],
     lbl: [],
-    ctx: [],
-    choisi: 0,
-    epingle: false
+    choisi: 0
   };
   var numeros = [];
-  var minuteurFermeture = null;
-
-  /* Sous 900 px, la feuille empile : la bande de quatre onglets en haut, et le
-     panneau du chiffre choisi dessous. Au-dessus, les quatre colonnes et
-     l'infobox flottante. Le seuil est lu ici et dans la feuille, mot pour mot. */
-  var sousRail = window.matchMedia ? window.matchMedia('(max-width: 899px)') : null;
-
-  function enPetit() {
-    return !!(sousRail && sousRail.matches);
-  }
-
-  /* Le placement de l'infobox : sous la cellule, a huit pixels de son bas, et
-     recalee dans la fenetre quand elle deborderait a droite ou en bas.
-
-     La carte #90 a renverse le sens d'ouverture, et c'est une mesure qui l'a
-     demande : ouverte au-dessus, la boite recouvrait le micro-SVG de la cellule
-     et le titre de la section a 1440 px. Elle ne s'ouvre donc plus jamais
-     au-dessus, meme quand la place manque en dessous : la branche de repli qui
-     la renvoyait en haut a ete retiree apres la revue, parce qu'elle
-     reintroduisait le defaut pour un geste banal, defiler la section vers le bas
-     puis survoler une puce. Mesure sur une puce a 815-859 dans une fenetre de
-     900 : avant, la boite sortait en 709-807, donc au-dessus, et recouvrait le
-     titre (719-747) et le micro-SVG (769-815) ; apres, elle est ramenee dans la
-     fenetre et sort en 790-888, le titre reste degage.
-
-     Ce que ce choix coute, dit franchement, et mesure. Dans le cas ordinaire, ou
-     la puce est au milieu de la fenetre, la boite ouverte dessous couvre le
-     libelle de la colonne survolee : mesure a 1440 px, une boite de 498 a 596
-     sur un libelle de 490 a 581. C'est le transfert d'occlusion constate en
-     revue, et il est assume : le libelle du chiffre survole n'est plus lisible
-     en entier tant que la boite est ouverte, mais il reste le nom accessible du
-     bouton, donc il est annonce, et la boite dit la periode et la note de ce
-     meme chiffre. Dans le cas extreme, ou la puce est a quarante pixels du bas
-     de la fenetre, aucune position ne peut satisfaire les deux contraintes a la
-     fois : tenir sous la puce demande de commencer a 815, tenir dans la fenetre
-     demande de finir a 888 au plus, et la boite mesure 98 px ; la derniere
-     branche garde donc le bas de la fenetre et le bas du micro-SVG est couvert
-     sur ces vingt-cinq pixels. Le titre, lui, ne l'est jamais, et c'est le
-     critere de la carte : un en-tete de section masque coute plus qu'un dessin
-     dont le chiffre et le libelle restent lisibles. Ce cas ne survit pas au
-     geste : le defilement ferme la boite (voir l'ecouteur pose avec les deux
-     autres gestes, plus bas).
-
-     L'appelant a pose une position provisoire sous l'ancre avant l'affichage :
-     ce n'est qu'une frame, la pose exacte suit. */
-  var ECART_TIP = 8;
-
-  function placer(ctx, ancre) {
-    var r = ancre.getBoundingClientRect();
-    var vw = racine.clientWidth || window.innerWidth;
-    var vh = racine.clientHeight || window.innerHeight;
-    var marge = 12;
-    var largeur = ctx.offsetWidth;
-    var hauteur = ctx.offsetHeight;
-    var gauche = Math.max(marge, Math.min(r.left, vw - largeur - marge));
-    var haut = r.bottom + ECART_TIP;
-    if (haut + hauteur > vh - marge) {
-      haut = Math.max(marge, vh - hauteur - marge);
-    }
-    ctx.style.left = Math.round(gauche) + 'px';
-    ctx.style.top = Math.round(haut) + 'px';
-  }
-
-  function ouvrirTip(i) {
-    if (enPetit() || !vue.ctx[i]) {
-      return;
-    }
-    window.clearTimeout(minuteurFermeture);
-    var ancre = vue.hits[i];
-    var r = ancre.getBoundingClientRect();
-    vue.ctx.forEach(function (ctx, j) {
-      if (j !== i) {
-        ctx.classList.remove('is-ouvert');
-      }
-    });
-    var ctx = vue.ctx[i];
-    /* Une position provisoire sous l'ancre, posee avant l'affichage : la boite
-       n'a pas encore de largeur, et une boite qui parait au coin haut gauche
-       pendant une frame se voit. Provisoire veut dire du meme cote que la pose
-       finale, sinon la boite saute d'un bord a l'autre d'une frame a l'autre. La
-       pose exacte suit, puis une seconde apres la frame suivante, pour une mise
-       en page qui se stabilise. */
-    ctx.style.left = Math.round(r.left) + 'px';
-    ctx.style.top = Math.round(r.bottom + ECART_TIP) + 'px';
-    ctx.classList.add('is-ouvert');
-    placer(ctx, ancre);
-    if (window.requestAnimationFrame) {
-      window.requestAnimationFrame(function () {
-        if (ctx.classList.contains('is-ouvert')) {
-          placer(ctx, ancre);
-        }
-      });
-    }
-  }
-
-  function fermerTip() {
-    window.clearTimeout(minuteurFermeture);
-    vue.ctx.forEach(function (ctx) {
-      ctx.classList.remove('is-ouvert');
-    });
-    vue.epingle = false;
-  }
-
-  /* Le survol d'une colonne passe d'un noeud a l'autre (le dessin, le chiffre,
-     le libelle) : la fermeture est donc differee d'un dixieme de seconde, sinon
-     la boite clignote au passage d'un noeud au suivant. Meme motif que la carte
-     #67. */
-  function planifierFermeture() {
-    window.clearTimeout(minuteurFermeture);
-    minuteurFermeture = window.setTimeout(function () {
-      if (!vue.epingle) {
-        fermerTip();
-      }
-    }, 120);
-  }
 
   /* Choisir, c'est le meme geste au clavier, a la souris et au doigt : la
-     colonne choisie est celle dont l'infobox parle, et celle que la bande
-     mobile deplie. */
+     colonne choisie est celle que la bande mobile deplie sous 900 px. */
   function choisirRepere(i) {
     vue.choisi = i;
     vue.hits.forEach(function (hit, j) {
@@ -510,22 +391,16 @@
     vue.lbl.forEach(function (lbl, j) {
       lbl.classList.toggle('is-selection', j === i);
     });
-    vue.ctx.forEach(function (ctx, j) {
-      ctx.classList.toggle('is-selection', j === i);
-    });
   }
 
   /* Le nom accessible du bouton, qui est la phrase entiere du chiffre : le
-     chiffre, son libelle, sa periode et son contexte, dans une langue et une
-     seule. Il est ecrit en data-cc-label-fr / -en sur le bouton et pose par
+     chiffre, son libelle et sa periode, dans une langue et une seule. Il est
+     ecrit en data-cc-label-fr / -en sur le bouton et pose par
      poserAttributsLangue().
 
-     C'est le seul chemin d'annonce, et il l'est devenu par la correction de la
-     revue : le libelle et la boite de contexte portent aria-hidden, donc le
-     lecteur d'ecran qui tabule entend la phrase une fois, par le bouton, et
-     n'a pas a la retrouver dans l'echo visuel. Avant, le paragraphe du libelle
-     la redisait sous le bouton, et la boite en ajoutait une de plus par champ
-     quand elle s'ouvrait. */
+     C'est le seul chemin d'annonce : le libelle peint porte aria-hidden, donc
+     le lecteur d'ecran qui tabule entend la phrase une fois, par le bouton, et
+     n'a pas a la retrouver dans l'echo visuel. */
   function nomDe(entree, suffixe) {
     var num = entree.num[suffixe] || '';
     var label = entree.label[suffixe] || '';
@@ -754,61 +629,14 @@
       rail.appendChild(lbl);
       vue.lbl.push(lbl);
 
-      /* Le contexte : la periode, puis la note quand la section en porte une.
-         C'est le meme noeud qui sert d'infobox flottante sur une colonne large
-         et de panneau sous la bande mobile, donc la periode et la note ne sont
-         ecrites qu'une fois par chiffre. */
-      var ctx = noeud('div', 'cc-rep-ctx' + bord);
-      /* Meme raison que le libelle : la periode et la note sont dans le nom du
-         bouton, donc la boite les peint sans les redire. Elle reste dans le
-         flux et lisible a l'oeil dans les quatre rendus et sous 900 px ; c'est
-         l'annonce qui ne passe que par le bouton. */
-      ctx.setAttribute('aria-hidden', 'true');
-      var periode = noeud('p', 'cc-rep-per');
-      periode.appendChild(paire(entree.periode.fr, entree.periode.en));
-      ctx.appendChild(periode);
-      if (entree.note && (entree.note.fr || entree.note.en)) {
-        var note = noeud('p', 'cc-rep-note');
-        note.appendChild(paire(entree.note.fr, entree.note.en));
-        ctx.appendChild(note);
-      }
-      rail.appendChild(ctx);
-      vue.ctx.push(ctx);
-
-      /* Le survol, le focus et le clic. Le survol et le focus ouvrent, le clic
-         epingle, et un clic ailleurs ou Echap referme. Sous 900 px, ouvrir ne
-         fait rien : le panneau est deja la. */
-      [viz, hit, lbl].forEach(function (cible) {
-        if (!cible) {
-          return;
-        }
-        cible.addEventListener('mouseenter', function () {
-          window.clearTimeout(minuteurFermeture);
-          ouvrirTip(i);
-        });
-        cible.addEventListener('mouseleave', planifierFermeture);
-      });
-
+      /* Le focus et le clic choisissent le chiffre : sous 900 px c'est lui qui
+         deplie le panneau du dessin et du libelle sous la bande ; au-dela,
+         rien ne s'ouvre, au survol comme au clic. */
       hit.addEventListener('focus', function () {
         choisirRepere(i);
-        ouvrirTip(i);
-      });
-      hit.addEventListener('blur', function () {
-        if (!vue.epingle) {
-          planifierFermeture();
-        }
       });
       hit.addEventListener('click', function () {
         choisirRepere(i);
-        if (enPetit()) {
-          return;
-        }
-        if (vue.epingle && vue.ctx[i].classList.contains('is-ouvert')) {
-          fermerTip();
-          return;
-        }
-        vue.epingle = true;
-        ouvrirTip(i);
       });
     });
 
@@ -818,45 +646,6 @@
     vue.rail = rail;
 
     choisirRepere(0);
-
-    /* Le defilement ferme l'infobox, au survol comme au focus, et sans delai :
-       la boite est en position fixed, donc elle resterait peinte a l'ecran par
-       dessus les sections suivantes pendant que la page defile dessous. La revue
-       de la carte #73 l'a mesuree flottant seule au-dessus de 06 Parcours.
-
-       L'ecouteur est passif, pose une fois avec les deux autres gestes, et
-       fermerTip() reste le seul point de sortie : un etat ouvert se ferme par la
-       meme porte, quelle qu'en soit la cause. */
-    window.addEventListener('scroll', fermerTip, { passive: true });
-
-    /* Echap referme l'infobox epinglee, et un clic hors de la vue aussi. Les
-       deux ecouteurs sont poses une fois, sur document, et ne font rien quand
-       rien n'est ouvert. */
-    document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' || ev.key === 'Esc') {
-        fermerTip();
-      }
-    });
-    document.addEventListener('click', function (ev) {
-      if (!vue.epingle) {
-        return;
-      }
-      if (racineRep.contains(ev.target)) {
-        return;
-      }
-      fermerTip();
-    });
-
-    if (sousRail) {
-      var basculer = function () {
-        fermerTip();
-      };
-      if (sousRail.addEventListener) {
-        sousRail.addEventListener('change', basculer);
-      } else if (sousRail.addListener) {
-        sousRail.addListener(basculer);
-      }
-    }
 
     /* Classe d'etat sur la section qui porte le slot : c'est la feuille du
        module qui masque l'ancienne liste, et sans JavaScript la classe n'existe

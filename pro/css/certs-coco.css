@@ -69,19 +69,15 @@
    pose plus bas. Les quatre colonnes
    portent, de haut en bas : le dessin, le chiffre, le libelle.
 
-   La periode et la note de contexte ne sont plus sous le chiffre : elles
-   vivent dans .cc-rep-ctx, qui est une infobox flottante sur une colonne large
-   et le panneau sous la bande mobile. Le meme noeud sert aux deux, donc la
-   periode et la note ne sont ecrites qu'une fois par chiffre.
+   Rien ne s'ouvre au survol ni au clic : la periode reste portee par le nom
+   accessible du bouton, et le libelle peint porte aria-hidden.
 
-   Le libelle et le contexte sont peints une fois chacun et annonces une fois :
-   ce qui est ecrit deux fois, c'est le document, qui porte les quatre entrees
-   dans ul.facts, et la vue, qui les reprend dans son slot ; le nom accessible
-   du bouton en est une troisieme occurrence, et c'est celle qui parle. Il porte
-   le chiffre, le libelle, la periode et la note, et .cc-rep-lbl comme
-   .cc-rep-ctx portent aria-hidden : l'echo visuel ne peut donc pas etre lu une
-   seconde fois. La feuille ne peut pas poser aria-hidden, c'est le script qui
-   le pose ; ici on ne fait que peindre ce qu'il a decide.
+   Le libelle est peint une fois et annonce une fois : ce qui est ecrit deux
+   fois, c'est le document, qui porte les quatre entrees dans ul.facts, et la
+   vue, qui les reprend dans son slot ; le nom accessible du bouton en est une
+   troisieme occurrence, et c'est celle qui parle. Il porte le chiffre, le
+   libelle et la periode. La feuille ne peut pas poser aria-hidden, c'est le
+   script qui le pose ; ici on ne fait que peindre ce qu'il a decide.
 
    Les chiffres prennent la face a chasse fixe du depot, OpenMono, a sa seule
    graisse reelle (600) : demander 700 ferait synthetiser un gras que la fonte
@@ -269,10 +265,9 @@
 }
 
 /* Les quatre chiffres portent la meme encre au repos comme au survol, y
-   compris celui que la vue choisit a l'ouverture : le choix designe la colonne
-   dont parle la boite, il ne met pas un chiffre en avant, et le survol ne
-   change plus rien (correctif 01, retour Alexandre). Seul le focus clavier
-   passe le chiffre en accent. */
+   compris celui que la vue choisit a l'ouverture : le choix ne met pas un
+   chiffre en avant, et le survol ne change plus rien (correctif 01, retour
+   Alexandre). Seul le focus clavier passe le chiffre en accent. */
 #slot-reperes .cc-rep-hit:focus-visible .cc-rep-num {
   color: var(--accent);
 }
@@ -292,67 +287,9 @@
    (#105) : sans retrait a gauche et a droite, le premier chiffre et le
    dernier libelle collaient directement au filet du cadre. */
 
-/* L'infobox flottante. Calee par le script dans le viewport, jamais plus large
-   que la fenetre moins deux marges de douze, et jamais plus haute que la
-   fenetre. Elle ne prend pas le pointeur : le survol du chiffre reste le survol
-   du chiffre. Le filet d'accent et le fond de page la rendent lisible dans les
-   quatre rendus sans une couleur en dur. L'echelle d'empilement du contrat lui
-   donne 25, la place d'une couche de module dans son slot. */
-#slot-reperes .cc-rep-ctx {
-  position: fixed;
-  z-index: 25;
-  top: 0;
-  left: 0;
-  display: none;
-  max-width: min(19rem, calc(100vw - 1.5rem));
-  max-height: calc(100vh - 1.5rem);
-  overflow: hidden;
-  padding: .55rem .75rem .65rem;
-  border: 1px solid var(--accent);
-  background-color: var(--bg);
-  color: var(--ink);
-  font-size: .8rem;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-  pointer-events: none;
-  box-shadow: var(--shadow);
-}
-
-#slot-reperes .cc-rep-ctx.is-ouvert {
-  display: block;
-}
-
-/* L'infobox flottante ne reste jamais ouverte pour elle-meme : elle s'ouvre sous
-   sa cellule depuis la carte #90 (le placement vit dans placer(), cote script),
-   et le defilement de la fenetre la referme par fermerTip(), seul point de
-   sortie. Rien ici ne la ferme : une feuille ne lit pas le defilement, et c'est
-   voulu. La regle du panneau mobile est plus bas, dans la requete a 899 px. */
-
-#slot-reperes .cc-rep-per {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: .7rem;
-  line-height: 1.5;
-  letter-spacing: .02em;
-  color: var(--ink-3);
-}
-
-#slot-reperes .cc-rep-note {
-  margin: .3rem 0 0;
-  color: var(--ink-2);
-}
-
-/* Correctif 01 (retour Alexandre) : la regle qui posait le contexte du chiffre
-   choisi dans sa colonne en mode Administrateur (html[data-ray="xray"]
-   #slot-reperes .cc-rep-ctx.is-selection, en quatrieme rangee au-dela de
-   900 px) est supprimee. Le bloc de periode 2020 a 2025 qui apparaissait sous les
-   Repères en mode Admin ne se pose plus nulle part : le contexte reste
-   l'infobox flottante, ouverte au survol, au focus et au clic, et le panneau
-   sous la bande d'onglets sous 900 px. */
-
 /* Sous 900 px : jamais de grille carree de deux sur deux. Une bande de quatre
    onglets-chiffres sur une ligne, puis le panneau du chiffre choisi, qui porte
-   son dessin, son libelle et son contexte. Le meme bouton sert d'onglet et de
+   son dessin et son libelle. Le meme bouton sert d'onglet et de
    chiffre : rien n'est duplique, et un seul geste choisit. */
 @media (max-width: 899px) {
   #slot-reperes .cc-rep-hit {
@@ -373,8 +310,7 @@
   }
 
   #slot-reperes .cc-rep-viz,
-  #slot-reperes .cc-rep-lbl,
-  #slot-reperes .cc-rep-ctx {
+  #slot-reperes .cc-rep-lbl {
     display: none;
   }
 
@@ -397,36 +333,6 @@
     grid-column: 1 / -1;
     padding: .5rem 1rem .25rem;
     max-width: none;
-  }
-
-  /* Le cadre de detail du panneau mobile. La carte #90 y a corrige l'asymetrie
-     que la revue de la carte #73 avait vue a 360 px : une boite a filet
-     d'accent collee au bord gauche, avec du fond a droite. La cause est la
-     largeur maximale de l'infobox flottante, heritee de la regle generale,
-     min(19rem, 100vw - 1.5rem), soit 304 px a 360 px pour un rail de 331 px :
-     une boite de bloc plus etroite que son contenant s'aligne a gauche et
-     laisse tout l'ecart d'un seul cote, mesure 0 px a gauche et 27 px a droite.
-
-     Ici la boite n'est plus flottante, elle est dans le flux et occupe sa piste
-     de grille entiere : c'est la largeur maximale qui tombe, et elle seule. Le
-     rembourrage horizontal reste egal de deux cotes, et le filet d'un pixel se
-     paie des deux cotes aussi, parce que css/base.css pose deja
-     * { box-sizing: border-box } sur toute la page : la geometrie mesuree est
-     identique avec et sans une declaration locale, donc il n'y en a pas. La
-     preuve est une mesure, pas une intention : ecarts gauche et droit egaux a
-     360 px. Le panneau vaut dans les deux rendus : depuis le correctif 01,
-     plus aucune regle ne pose le contexte dans une colonne au-dela de 900 px,
-     donc rien ne vient le reserrer ici. */
-  #slot-reperes .cc-rep-ctx.is-selection {
-    position: static;
-    display: block;
-    grid-row: 4;
-    grid-column: 1 / -1;
-    max-width: none;
-    padding: .55rem 1rem .95rem;
-    border: 0;
-    border-block-start: 1px solid var(--rule-soft);
-    box-shadow: none;
   }
 }
 

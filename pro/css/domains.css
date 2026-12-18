@@ -124,15 +124,29 @@ html #slot-domains [hidden] {
 
 /* Quatre panneaux cote a cote dans le cadre unique, a egalite au repos, sans
    entre-deux : un seul filet de --rule separe deux panneaux voisins, comme sur
-   la maquette. Celui qui est ouvert prend 3.4 fois la place d'un panneau ferme
-   et change de fond ; la transition porte sur flex, donc la largeur s'anime
-   pendant que le contenu se pose. */
+   la maquette. Celui qui est ouvert prend 2.8 parts contre 1 pour chacun des
+   trois fermes et change de fond ; la transition porte sur flex, donc la
+   largeur s'anime.
+
+   #151 : le deck est un conteneur de requete en ligne (container-type), ce qui
+   permet a ses descendants de calculer en cqw la largeur qu'un panneau aura
+   une fois l'animation finie : ouverte (2.8/5.8 du deck moins les trois filets)
+   ou fermee (1/5.8). Le contenu interne se pose donc une fois, a sa geometrie
+   finale, et le panneau qui s'anime le decoupe par son debord masque au lieu
+   de le re-envelopper a chaque frame. Un moteur sans unites de conteneur
+   ignore les declarations en cqw et garde le comportement d'avant.
+
+   Le "3 px" soustrait dans ces calc est la somme des trois filets de 1 px
+   portes a droite des panneaux (le dernier n'en porte pas) : si le scheme des
+   filets change, ces calc doivent suivre, sinon les largeurs figees deriveront
+   de la geometrie reelle des panneaux. */
 #slot-domains .dm-deck {
   display: flex;
   gap: 0;
   align-items: stretch;
   min-height: 216px;
   min-width: 0;
+  container-type: inline-size;
 }
 
 #slot-domains .dm-pane {
@@ -226,9 +240,19 @@ html #slot-domains [hidden] {
   fill: none;
 }
 
+/* #151 : la largeur du nom est figee sur la geometrie du panneau FERME,
+   calculee sur la largeur du deck : contenu du panneau ferme (1/5.8 du deck
+   moins les trois filets) moins le rembourrage lateral du bouton (2 x .85rem).
+   Pendant l'animation du flex le nom garde cette largeur et le panneau le
+   decoupe par son debord masque, au lieu de le re-envelopper a chaque frame.
+   Pas de max-width : il briderait la largeur figee sur la largeur du panneau
+   en cours d'animation et reintroduirait le re-enveloppement. Sans unites de
+   conteneur, la declaration en cqw est ignoree et le nom garde sa largeur
+   automatique d'avant. */
 #slot-domains .dm-pane-name {
+  width: auto;
+  width: calc((100cqw - 3px) / 5.8 - 1.7rem);
   min-width: 0;
-  max-width: 100%;
   font-size: .82rem;
   font-weight: 600;
   line-height: 1.3;
@@ -237,9 +261,21 @@ html #slot-domains [hidden] {
 
 /* Le losange du panneau ouvert est a droite de la ligne de titre, donc le nom
    lui laisse la place ; ferme, le losange est au-dessus et le nom prend toute
-   la largeur, ce qui evite de couper un mot au milieu. */
+   la largeur, ce qui evite de couper un mot au milieu.
+
+   #151 : ouvert, le nom est fige sur la geometrie du panneau OUVERT : contenu
+   du panneau ouvert (2.8/5.8 du deck moins les trois filets) moins le
+   rembourrage du bouton, l'icone (20 px) et l'entre-deux (.5rem). Le min-width
+   identique empeche le flex de le retrecir pendant que le bouton est encore
+   etroit : la largeur tient pendant toute l'animation. Les deux declarations
+   en cqw sont ignorees ensemble par un moteur qui ne les connait pas, qui
+   garde le comportement d'avant. */
 #slot-domains .dm-pane.is-open .dm-pane-name {
   flex: 1 1 auto;
+  width: auto;
+  width: calc((100cqw - 3px) * 2.8 / 5.8 - 1.7rem - 20px - .5rem);
+  min-width: 0;
+  min-width: calc((100cqw - 3px) * 2.8 / 5.8 - 1.7rem - 20px - .5rem);
   padding-inline-end: 1.1rem;
   font-size: .95rem;
 }
@@ -270,9 +306,46 @@ html #slot-domains [hidden] {
 
 /* --------------------------------------------------------- le corps ouvert */
 
+/* #151 : le corps est pose a la largeur du panneau OUVERT, calculee sur la
+   largeur du deck, pas a celle du panneau qui l'heberge. Pendant l'animation
+   du flex il garde cette largeur et le panneau le decoupe par son debord
+   masque : la portee et la grille de puces se posent une fois, a leur
+   geometrie finale, et ne se re-enveloppent plus a chaque frame. Sans unites
+   de conteneur, la declaration en cqw est ignoree et le corps garde sa
+   largeur automatique d'avant.
+
+   Le corps reste dans le flux meme quand le panneau est ferme : c'est
+   visibility (et opacity) qui le masque, dans la regle de base ci-dessous et
+   sa contre-regle du panneau ouvert ; le script ne pose plus l'attribut hidden
+   sur le corps. Les quatre corps pesant dans la balance, la hauteur du deck
+   est le maximum des quatre
+   dans TOUS les etats, y compris pendant la transition : aucun saut vertical
+   quand on passe d'un panneau a l'autre. visibility les retire aussi de
+   l'arbre d'accessibilite et de l'ordre de tabulation tant que le panneau est
+   ferme. La transition de visibility est retardee a la fin du fondu pour que
+   le corps reste visible pendant qu'il s'efface, et immediate a l'ouverture. */
 #slot-domains .dm-pane-body {
+  width: 100%;
+  width: calc((100cqw - 3px) * 2.8 / 5.8);
   min-width: 0;
   padding: 0 .85rem .7rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .18s ease, visibility 0s linear .18s;
+}
+
+#slot-domains .dm-pane.is-open .dm-pane-body {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .22s ease .05s, visibility 0s;
+}
+
+/* Le wrapper interne du corps : une boite de plus entre le corps et son
+   contenu, qui porte le debord masque et le rembourrage sur mobile (le repli
+   en grid-template-rows ne doit pas buter sur un rembourrage bas).
+   Sur desktop c'est un simple bloc, sans effet sur la geometrie. */
+#slot-domains .dm-body-in {
+  min-width: 0;
 }
 
 /* La portee du domaine est la premiere phrase que la page publie pour lui,
@@ -490,6 +563,8 @@ html #slot-domains [hidden] {
   #slot-domains .dm-pane-name,
   #slot-domains .dm-pane.is-open .dm-pane-name {
     flex: 1 1 calc(100% - 3.2rem);
+    width: auto;
+    min-width: 0;
     padding-inline-end: 1.4rem;
     font-size: .86rem;
     line-height: 1.25;
@@ -500,8 +575,39 @@ html #slot-domains [hidden] {
     right: .8rem;
   }
 
-  #slot-domains .dm-pane-body {
-    padding: 0 .75rem .6rem;
+  /* #151 : sur mobile les bandeaux sont empiles et le panneau ouvert se
+     deplie sur place. Le corps n'apparait plus d'un coup (hidden) : il se
+     deplie en animant grid-template-rows de 0fr a 1fr, le wrapper interne
+     masquant ce qui depasse. La hauteur pousse le contenu dessous
+     progressivement au lieu de le sauter d'un coup. Les largeurs figees du
+     desktop sont annulees : ici la largeur ne s'anime pas. */
+  #slot-domains .dm-pane-body,
+  #slot-domains .dm-pane.is-open .dm-pane-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    width: auto;
+    padding: 0;
+    transition: grid-template-rows .32s cubic-bezier(.22, 1, .36, 1),
+      opacity .18s ease, visibility 0s linear .32s;
+  }
+
+  #slot-domains .dm-pane.is-open .dm-pane-body {
+    grid-template-rows: 1fr;
+    transition: grid-template-rows .32s cubic-bezier(.22, 1, .36, 1),
+      opacity .22s ease .05s, visibility 0s;
+  }
+
+  #slot-domains .dm-body-in {
+    overflow: hidden;
+    min-height: 0;
+    padding: 0 .75rem;
+  }
+
+  /* Le rembourrage bas du corps vit desormais sur la rangee de puces : dans
+     le wrapper masque, une marge est contenue la ou un rembourrage bas
+     empecherait le repli a zero. */
+  #slot-domains .dm-chips {
+    margin-bottom: .6rem;
   }
 
   #slot-domains .dm-portee {
@@ -546,9 +652,17 @@ html #slot-domains [hidden] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* #151 r151 : le selecteur du panneau ouvert est cite expressement. Sans lui,
+     la regle ".dm-pane.is-open .dm-pane-body" (specificite 1-3-0, desktop et
+     mobile) garde la main sur la transition du corps ouvert, quel que soit
+     l'ordre du fichier : le fondu et le depliage survivaient au reduced-motion
+     sur les moteurs qui ne bornent pas les durees au niveau moteur. */
   #slot-domains .dm-pane,
   #slot-domains .dm-pane-pip,
-  #slot-domains .dm-chip {
+  #slot-domains .dm-chip,
+  #slot-domains .dm-pane-body,
+  #slot-domains .dm-pane.is-open .dm-pane-body,
+  #slot-domains .dm-body-in {
     transition: none;
   }
   #slot-domains .dm-portee {

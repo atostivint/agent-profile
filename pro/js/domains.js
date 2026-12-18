@@ -331,14 +331,22 @@
     corps.id = 'dm-panneau-' + i;
     corps.setAttribute('role', 'group');
     corps.setAttribute('aria-labelledby', bouton.id);
-    corps.hidden = true;
+
+    /* #151 : un wrapper entre le corps et son contenu. Il porte le debord
+       masque et le rembourrage sur mobile, ou le corps s'anime en
+       grid-template-rows ; sur desktop il est un simple bloc. Le corps ne
+       porte plus l'attribut hidden : ferme, c'est la feuille qui le masque
+       (visibility) tout en le laissant dans le flux, pour que la hauteur du
+       deck ne change pas d'un panneau a l'autre. */
+    var dedans = h('div', 'dm-body-in');
+    corps.appendChild(dedans);
 
     /* La portee est la premiere phrase que la page publie pour ce domaine,
        clonee dans les deux langues : aucune phrase ecrite ici. */
     if (d.portee) {
       var porteeEl = h('p', 'dm-portee');
       clonePaire(d.portee).forEach(function (n) { porteeEl.appendChild(n); });
-      corps.appendChild(porteeEl);
+      dedans.appendChild(porteeEl);
     }
 
     /* #106 : une seule rangee plate, les six competences phares du domaine,
@@ -399,7 +407,7 @@
       grille.appendChild(li);
     });
 
-    corps.appendChild(grille);
+    dedans.appendChild(grille);
     var total = grille.querySelectorAll('.dm-item').length;
 
     panneau.appendChild(corps);
@@ -408,7 +416,6 @@
     return {
       el: panneau,
       bouton: bouton,
-      corps: corps,
       total: total
     };
   });
@@ -468,6 +475,12 @@
   }
 
   function montrer(puce, epingler, annoncer) {
+    /* #151 : une puce d'un panneau qui se ferme ne rouvre pas l'infobox.
+       Ferme, le corps reste dans le flux le temps du fondu (visibility
+       retardee) : ses puces restent un instant sous le pointeur ou dans
+       l'ordre de tabulation, et l'infobox ne doit pas s'y rallumer. */
+    var panneau = puce.closest ? puce.closest('.dm-pane') : null;
+    if (panneau && !panneau.classList.contains('is-open')) { return; }
     var li = puce.parentNode;
     var bulle = li ? li.querySelector('.dm-tip') : null;
     var nomDit = texte(puce);
@@ -552,10 +565,42 @@
       var ici = ouvert === i;
       p.el.classList.toggle('is-open', ici);
       p.bouton.setAttribute('aria-expanded', ici ? 'true' : 'false');
-      p.corps.hidden = !ici;
+      /* #151 : le corps n'est plus bascule par l'attribut hidden. La feuille
+         le masque par visibility dans la regle de base du corps et le rend
+         visible sous .dm-pane.is-open : ferme, il est retire de l'arbre
+         d'accessibilite et de la tabulation sans sortir du flux, et la
+         hauteur du deck reste la meme dans les quatre etats. */
     });
     cacher();
     if (dire) { annoncerEtat(); }
+  }
+
+  /* #151 : garde de hauteur du deck, desktop seulement. La hauteur naturelle
+     d'un panneau (tete + corps) depend de son domaine : titres qui s'enveloppent
+     differemment, rangees de puces plus ou moins nombreuses. Sous la largeur ou
+     le plancher de la feuille (216 px) ne suffit plus, le deck suivrait le
+     maximum du moment et sauterait quand la configuration dominante change.
+     La garde mesure le pire cas : les quatre panneaux FERMES, la tete fermee
+     (colonne, nom enveloppe) etant toujours plus haute que la tete ouverte
+     (rangee, une ligne). Elle le pose en min-height : le deck a la meme hauteur
+     dans tous les etats, a toute largeur desktop. Tout se mesure dans le meme
+     tour, avant la prochaine peinture : rien ne clignote. Sur mobile la garde
+     s'efface : la hauteur y suit l'accordéon, anime par la feuille. */
+  function garderHauteur() {
+    deck.style.minHeight = '';
+    if (window.innerWidth < 768) { return; }
+    var plancher = parseFloat(window.getComputedStyle(deck).minHeight) || 0;
+    var tetes = panneaux.map(function (p) { return p.el.querySelector('.dm-pane-head'); });
+    var corps = panneaux.map(function (p) { return p.el.querySelector('.dm-pane-body'); });
+    panneaux.forEach(function (p) { p.el.classList.remove('is-open'); });
+    tetes.forEach(function (t) { t.style.flex = '0 0 auto'; });
+    var requis = plancher;
+    panneaux.forEach(function (p, i) {
+      requis = Math.max(requis, tetes[i].offsetHeight + corps[i].offsetHeight);
+    });
+    tetes.forEach(function (t) { t.style.flex = ''; });
+    panneaux.forEach(function (p, i) { p.el.classList.toggle('is-open', ouvert === i); });
+    deck.style.minHeight = Math.ceil(requis) + 'px';
   }
 
   /* Un libelle sans definition referme l'infobox : elle ne garde pas le texte
@@ -584,6 +629,8 @@
   window.addEventListener('scroll', cacher, true);
   window.addEventListener('scrollend', cacher, true);
   window.addEventListener('resize', cacher);
+  /* #151 : la largeur change, le pire cas de hauteur aussi. */
+  window.addEventListener('resize', garderHauteur);
 
   /* La langue change : les paires de spans basculent seules, l'infobox et les
      annonces se remettent a jour ici. La garde evite le double travail quand
@@ -608,6 +655,9 @@
       }
     }
     if (annonceEtat.textContent) { annoncerEtat(); }
+    /* #151 : les titres changent de langue, leurs enveloppes donc la hauteur
+       du pire cas. */
+    garderHauteur();
   }
 
   document.addEventListener('profile-langchange', relire);
@@ -627,6 +677,13 @@
   slot.appendChild(racineModule);
 
   appliquer(false);
+  /* #151 : la garde de hauteur se pose au montage, puis se recompute quand les
+     polices arrivees changent les enveloppes, et quand la langue change les
+     titres (relire, plus bas). */
+  garderHauteur();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { garderHauteur(); });
+  }
 
   /* L'ancienne presentation est masquee par la feuille sous cette classe
      d'etat, posee sur ma propre section. Elle remplace six selecteurs :has() :

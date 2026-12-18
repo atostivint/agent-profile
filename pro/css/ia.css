@@ -1,16 +1,71 @@
-/* Sous-page /pro/ia.html : la coquille de la page, et rien du bloc.
+/* Sous-page /pro/ia.html : le design FUI de la page (carte at-agent-profile#154),
+   en plus du lien de retour et de l espace du titre qu elle portait deja.
 
-   Le bloc lui-meme garde les classes de pro/pro.css (.lede, .facts,
-   .fact-num, .fact-label, .fact-meta, .fact-note, .sub-title, .tags, .tag,
-   .xray-sources), plus .hero, .switches et .pied pour la coquille : la page
-   se peint donc comme la page Pro, et ce fichier n'a que deux choses a dire,
-   le lien de retour et l'espace du titre. Aucun style de .l-fr, .l-en,
-   .fr-only ni .en-only ici : la feuille inline de la page reste la seule a
-   decider de la langue peinte (pro/MODULES.md).
+   La maquette validee le 2026-12-18 demande des angles vifs, quatre equerres,
+   des barres proportionnelles, un schema de workflow, une jauge de cache et des
+   blocs de chiffres : tout cela vit ici, sous des classes prefixees ia- pour ne
+   jamais entrer en collision avec les classes de pro/pro.css ni avec les
+   feuilles des autres modules. Les couleurs restent les jetons de pro.css
+   (--bg, --panel, --rule, --rule-soft, --ink, --ink-2, --ink-3, --accent,
+   --focus, --mono, --face, --measure) : les quatre rendus du skin Pro (clair et
+   sombre croises avec Humain et Administrateur) peignent donc la page sans une
+   deuxieme palette a tenir a jour. Seuls deux accents d appoint sont ajoutes,
+   --ia-2 (vert) et --ia-3 (ambre), pour distinguer Vibe, Antigravity et les
+   segments des jauges, avec une valeur par rendu, mesuree pour garder le
+   contraste AA sur le pixel peint.
 
-   Aucune transition, aucune animation, aucune duree : le bloc ne bouge pas,
-   donc prefers-reduced-motion n'a rien a eteindre de ce cote, et les deux
-   bascules de la bande gardent celles que pro.css leur donne. */
+   Aucune regle ne touche .l-fr, .l-en, .fr-only ni .en-only : la feuille inline
+   de la page reste la seule a decider de la langue peinte (pro/MODULES.md).
+   Aucune transition, aucune animation, aucun z-index : la page ne bouge pas,
+   donc prefers-reduced-motion n a rien a eteindre de ce cote, et l echelle
+   d empilement du contrat n a pas de nouvelle couche. Les largeurs de barres
+   sont proportionnelles aux valeurs publiees, calculees contre le maximum de
+   chaque serie.
+
+   Les chiffres affiches sont ceux de data/stats.json (source de verite unique,
+   instantane verifie au 2026-12-18) : cette feuille ne porte aucun chiffre,
+   seulement leur presentation. */
+
+/* ---------------------------------------------------- accents d appoint */
+
+/* Le clair editorial est la valeur de base, comme dans pro.css : elle sert au
+   rendu sans JavaScript sur une machine qui demande le clair, et au choix
+   clair memorise. */
+:root {
+  --ia-2: #059669;
+  --ia-3: #b45309;
+}
+
+/* Le defaut de la page avec JavaScript : sombre. */
+html.js:not([data-theme="light"]) {
+  --ia-2: #34d399;
+  --ia-3: #f59e0b;
+}
+
+/* Sans JavaScript, la page suit le systeme, comme le reste du skin. */
+@media (prefers-color-scheme: dark) {
+  html:not(.js) {
+    --ia-2: #34d399;
+    --ia-3: #f59e0b;
+  }
+}
+
+/* Mode Administrateur, sombre puis clair : des appoints plus francs sur le
+   fond de machine, et plus profonds sur le papier froid, pour garder le
+   contraste la ou la trame et les halos se superposent. Ces blocs viennent
+   apres le defaut sombre, a specificite egale, pour gagner dans les deux
+   rendus du mode. */
+html[data-ray="xray"]:not([data-theme="light"]) {
+  --ia-2: #4ade80;
+  --ia-3: #fbbf24;
+}
+
+html[data-ray="xray"][data-theme="light"] {
+  --ia-2: #047857;
+  --ia-3: #92400e;
+}
+
+/* ------------------------------------------------------- coquille de page */
 
 .ia-retour {
   margin: 0 0 .9rem;
@@ -43,4 +98,591 @@
    pose dans la page Pro, que cette page n'a pas. */
 .ia-tete h1 {
   margin-block: .1rem .9rem;
+}
+
+.ia-eyebrow {
+  margin: 0 0 .5rem;
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ia-meta {
+  max-width: var(--measure);
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .72rem;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.ia-meta strong {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+/* Numero d etiquette de section, dans l esprit FUI de la maquette. */
+.ia-sec {
+  margin: 0 0 .3rem;
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------- cadre a quatre equerres */
+
+/* angles vifs : aucun rayon, une bordure d un pixel, et quatre equerres
+   d accent posees par un pseudo-element qui couvre le cadre. Huit degradés
+   lineaires (deux traits par coin) plutot que quatre boites : aucun enfant
+   supplementaire dans le flux, et le pseudo-element, positionne, peint au
+   dessus du contenu sans le masquer (pointer-events: none). */
+.ia-fui {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--panel);
+}
+
+.ia-fui::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-size:
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px;
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom;
+}
+
+.ia-fui-pad {
+  padding: 1.25rem;
+}
+
+/* ------------------------------------------------------- 01 : quatre chiffres */
+
+.ia-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ia-kpi {
+  padding: 1.25rem 1.1rem;
+  border-right: 1px solid var(--rule-soft);
+}
+
+.ia-kpi:last-child {
+  border-right: 0;
+}
+
+.ia-kpi-num {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+/* L unite (Md, ms, %) est portee par sa propre classe : un selecteur
+descendant sur span atteindrait les paires de langue, que cette feuille ne
+doit jamais styler. */
+.ia-kpi-num .ia-unit {
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.ia-kpi-num-sm {
+  font-size: 1.5rem;
+}
+
+.ia-kpi-lbl {
+  margin: .5rem 0 .25rem;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ia-kpi-sub {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------- cartes et colonnes */
+
+.ia-card {
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--panel);
+  padding: 1.25rem;
+}
+
+.ia-card-h {
+  margin: 0 0 .35rem;
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ia-card-h-gap {
+  margin-top: 1.6rem;
+}
+
+.ia-card-note {
+  margin: 0 0 .9rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.ia-para {
+  max-width: var(--measure);
+  margin: 0 0 .9rem;
+  font-size: .92rem;
+  color: var(--ink-2);
+}
+
+.ia-para code {
+  font-family: var(--mono);
+  font-size: .85em;
+}
+
+.ia-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.ia-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* ------------------------------------------------------- 02 : plateformes */
+
+.ia-plat-grid {
+  display: grid;
+  gap: .9rem;
+}
+
+.ia-plat-row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) 11rem;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ia-plat-name {
+  font-weight: 600;
+  font-size: .92rem;
+}
+
+.ia-plat-detail {
+  display: block;
+  font-family: var(--mono);
+  font-size: .68rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.ia-plat-track {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  background: var(--rule-soft);
+}
+
+.ia-plat-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.ia-plat-fill.is-vibe {
+  background: var(--ia-2);
+}
+
+.ia-plat-fill.is-ag {
+  background: var(--ia-3);
+}
+
+.ia-plat-val {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ia-plat-sub {
+  display: block;
+  font-size: .66rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------- 03 : schema SVG */
+
+/* Le schema defile sur son propre axe sous 620 px plutot que de retrecir ses
+   textes jusqu a l illisible ; les equerres du cadre restent fixes, le
+   defilement vit dans l enfant. */
+.ia-wf-scroll {
+  overflow-x: auto;
+  padding: 1.25rem;
+}
+
+.ia-wf-svg {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+}
+
+.ia-wf-svg .wf-bx {
+  fill: var(--bg);
+  stroke: var(--rule);
+}
+
+.ia-wf-svg .wf-bx-accent {
+  stroke: var(--accent);
+}
+
+.ia-wf-svg .wf-arr {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.ia-wf-svg .wf-head {
+  fill: var(--accent);
+}
+
+.ia-wf-svg text {
+  font-family: var(--mono);
+}
+
+.ia-wf-svg .wf-kick {
+  fill: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ia-wf-svg .wf-kick-green {
+  fill: var(--ia-2);
+}
+
+.ia-wf-svg .wf-name {
+  fill: var(--ink);
+  font-family: var(--face);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ia-wf-svg .wf-line {
+  fill: var(--ink-2);
+  font-family: var(--face);
+  font-size: 12.5px;
+}
+
+.ia-wf-svg .wf-meta {
+  fill: var(--ink-3);
+  font-size: 10.5px;
+}
+
+/* ------------------------------------------------------- listes a barres */
+
+/* Largeurs posees en ligne dans la page, calculees contre le maximum de
+   chaque serie : la barre est proportionnelle a la valeur publiee. */
+.ia-bars {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ia-bar-item {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 3.5rem;
+  align-items: center;
+  gap: .6rem;
+}
+
+.ia-bar-k {
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: .75rem;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ia-bar-t {
+  height: 6px;
+  background: var(--rule-soft);
+}
+
+.ia-bar-f {
+  height: 100%;
+  background: var(--accent);
+}
+
+.ia-bar-f.is-vibe {
+  background: var(--ia-2);
+}
+
+.ia-bar-v {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--ink-3);
+  text-align: right;
+}
+
+/* ------------------------------------------------------- jauges segmentees */
+
+/* Le trou de 2 px entre segments laisse voir le fond du panneau : chaque
+   segment garde son contraste contre ce fond, plutot que contre son voisin. */
+.ia-seg {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  margin: 0 0 .9rem;
+}
+
+.ia-seg-cache {
+  background: var(--accent);
+}
+
+.ia-seg-in {
+  background: var(--ia-2);
+}
+
+.ia-seg-out {
+  background: var(--ia-3);
+}
+
+.ia-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem .9rem;
+  margin-bottom: .2rem;
+  font-family: var(--mono);
+  font-size: .72rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.ia-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: .4rem;
+  vertical-align: middle;
+}
+
+/* ------------------------------------------------------- puces et mois */
+
+.ia-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ia-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .2rem .55rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: var(--rule-soft);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: .72rem;
+}
+
+.ia-chip b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ia-months {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  gap: .5rem;
+  height: 110px;
+  padding-top: .9rem;
+}
+
+.ia-m-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .25rem;
+  height: 100%;
+}
+
+.ia-m-bar-wrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+}
+
+.ia-m-bar {
+  width: 70%;
+  max-width: 38px;
+  background: var(--accent);
+}
+
+.ia-m-bar.is-vibe {
+  background: var(--ia-2);
+}
+
+.ia-m-num {
+  font-family: var(--mono);
+  font-size: .66rem;
+  color: var(--ink-2);
+}
+
+.ia-m-lbl {
+  font-family: var(--mono);
+  font-size: .66rem;
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------- blocs 2 x 2 */
+
+.ia-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+/* ------------------------------------------------------- liens d action */
+
+.ia-act-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+/* 44 px de haut comme les autres commandes du skin : la cible au doigt ne
+   depend pas de la longueur du libelle. */
+.ia-act-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: .75rem;
+  text-decoration: none;
+}
+
+.ia-act-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------- note de perimetre */
+
+.ia-footnote {
+  max-width: var(--measure);
+  margin: 2.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-soft);
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------- responsive */
+
+/* Sous 880 px les deux colonnes se replient et les quatre chiffres passent
+   sur deux rangs, comme le mode mobile de la maquette. */
+@media (max-width: 880px) {
+  .ia-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .ia-kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ia-kpi {
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .ia-kpi:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .ia-kpi:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+}
+
+/* Sous 560 px (le cas 375 px de la recette) : la ligne plateforme empile sa
+   barre sous le nom et la valeur, les etiquettes de barres retrecissent et la
+   legende passe sur une colonne. */
+@media (max-width: 560px) {
+  .ia-plat-row {
+    grid-template-columns: 1fr auto;
+    gap: .4rem .8rem;
+  }
+
+  .ia-plat-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .ia-bar-item {
+    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) 3rem;
+  }
+
+  .ia-legend {
+    grid-template-columns: 1fr;
+  }
 }

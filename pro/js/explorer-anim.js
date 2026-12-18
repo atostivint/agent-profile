@@ -18,16 +18,32 @@
    lit et ne modifie que son slot. Il n'ecrit aucun texte hors de la page : les
    deux langues sont ecrites ensemble, par paires .l-fr / .l-en, et c'est le
    garde-fou inline de pro/index.html qui decide laquelle s'affiche. Il ne pose
-   aucune couleur et aucun z-index. Depuis la carte #117, la legende n'est plus
-   le nom du visuel ; depuis la carte #130, la table LEGENDES porte une note de
-   lecture du visuel, complementaire de l'accroche du projet et non redondante
-   avec elle, avec repli par famille (LEGENDES_DEFAUT).
+   aucun z-index hors de l'echelle du contrat, et aucune couleur en dur hormis
+   le scrim du voile de la carte #148, emprunte a .cc-veil. Depuis la carte
+   #117, la legende n'est plus le nom du visuel ; depuis la carte #130, la table
+   LEGENDES porte une note de lecture du visuel, complementaire de l'accroche du
+   projet et non redondante avec elle, avec repli par famille (LEGENDES_DEFAUT).
 
    Ce qu'il rend quand le depot n'a pas encore le fichier. pro/visuels/ est
    ecrit par les cartes D1 a D9, pas par celle-ci. Un 404, une reponse non 2xx
    ou un reseau muet retirent le visuel et laissent la legende seule : aucune
    exception, rien de casse dans le reste de la page, et la figure se repare
-   d'elle-meme au prochain clic sur le meme projet. */
+   d'elle-meme au prochain clic sur le meme projet.
+
+   Carte #148 : le schema se lit aussi en grand. Un bouton Agrandir le schema,
+   pose dans une rangee d'outils sous le cadre et injecte par ce module, donc
+   absent sans JavaScript, ouvre le dessin dans une fenetre modale au design FUI
+   du site : voile fixed a z-index 25, la place d'un voile de module sur
+   l'echelle du contrat, cadre a angles vifs sur fond --panel, barre de titre au
+   nom du projet et bouton fermer. Le SVG est deplace dans la fenetre puis rendu
+   a sa boite a la fermeture, pas clone : les fichiers de pro/visuels/ portent
+   des ids, et une copie les dupliquerait. Fermeture par le bouton, par clic sur
+   le fond assombri ou par Echap, avec retour du focus au declencheur ; le
+   defilement de la page est verrouille par les gestes le temps de l'ouverture,
+   comme la fenetre Coco de #33, et le raccourci X de pro.js est neutralise
+   tant que le voile est ouvert. Le voile est pose une fois, dans la racine du
+   module : il survit aux redessins de la figure et ne compte pas comme enfant
+   du slot. */
 (function () {
   'use strict';
 
@@ -172,6 +188,26 @@
   var courant = null;
   var marque = 0;
   var icones = null;
+
+  /* Carte #148 : la fenetre agrandie. Le voile est pose une fois, a la
+     premiere ouverture, dans la racine du module : il survit aux redessins de
+     la figure et reste un petit-fils du slot, qui ne porte toujours que son
+     enfant declare. Tant que personne n'a clique, rien de tout cela n'existe.
+     Le dessin ouvert est deplace dans la fenetre (svgDeplace) et rendu a sa
+     boite (boiteSource) a la fermeture. */
+  var voile = null;
+  var fenetre = null;
+  var corpsFenetre = null;
+  var titreFenetre = null;
+  var boutonFermer = null;
+  var declencheur = null;
+  var svgDeplace = null;
+  var boiteSource = null;
+  var langueModale = null;
+  var gardeXPose = false;
+  var verrouPose = false;
+  var ancreDefilement = null;
+  var ancienScrollBehavior = '';
 
   function net(texte) {
     return String(texte || '').replace(/\s+/g, ' ').trim();
@@ -404,9 +440,12 @@
     boite.insertBefore(document.importNode(dessin, true), avant || null);
   }
 
-  function chargerSchema(fichier, boite, generation) {
+  function chargerSchema(fichier, boite, generation, outils) {
     if (typeof fetch !== 'function') {
       masquer(boite);
+      if (outils) {
+        masquer(outils);
+      }
       return;
     }
     fetch(VISUELS + fichier + '.svg', { credentials: 'same-origin' })
@@ -421,10 +460,20 @@
           return;
         }
         injecterSvg(texte, boite, null);
+        /* Le dessin est la : le bouton d'agrandissement s'active. Tant qu'il
+           n'est pas la, le bouton reste desactive plutot que de ne rien faire
+           au clic. */
+        var bouton = outils ? outils.querySelector('.ea-agrandir') : null;
+        if (bouton) {
+          bouton.disabled = false;
+        }
       })
       .catch(function () {
         if (generation === marque) {
           masquer(boite);
+          if (outils) {
+            masquer(outils);
+          }
         }
       });
   }
@@ -467,6 +516,336 @@
     }
   }
 
+  /* ------------------------------------------- fenetre agrandie (carte #148) */
+
+  function languePage() {
+    return document.documentElement.lang === 'en' ? 'en' : 'fr';
+  }
+
+  /* Le nom du projet dans la barre de titre : celui que la feuille de l'arbre
+     porte deja (.leaf-name), dans le meme DOM que ce module lit deja pour
+     l'icone de repli ; le slug en repli. Un nom propre, identique dans les
+     deux langues, donc une seule chaine suffit. */
+  function nomProjet(feuille, slug) {
+    var etiquette = feuille ? feuille.querySelector('.leaf-name') : null;
+    var nom = etiquette ? net(etiquette.textContent) : '';
+    return nom || slug;
+  }
+
+  /* Le voile, la fenetre et leurs ecouteurs ne sont poses qu'au premier clic :
+     tant que personne n'a demande le grand format, le module n'a rien ajoute
+     hors de sa figure, et la porte ne mesure rien de plus qu'avant. */
+  function ensureVoile() {
+    if (voile || !racine) {
+      return;
+    }
+    voile = document.createElement('div');
+    voile.className = 'ea-veil';
+    voile.hidden = true;
+
+    fenetre = document.createElement('div');
+    fenetre.className = 'ea-win';
+    fenetre.setAttribute('role', 'dialog');
+    fenetre.setAttribute('aria-modal', 'true');
+    /* Le dialogue se nomme par le titre de sa barre, le nom du projet, plutot
+       que par un aria-label fige dans une langue. */
+    fenetre.setAttribute('aria-labelledby', 'ea-win-titre');
+
+    var barre = document.createElement('div');
+    barre.className = 'ea-win-barre';
+    titreFenetre = document.createElement('span');
+    titreFenetre.className = 'ea-win-titre';
+    titreFenetre.id = 'ea-win-titre';
+    barre.appendChild(titreFenetre);
+
+    boutonFermer = document.createElement('button');
+    boutonFermer.type = 'button';
+    boutonFermer.className = 'ea-win-fermer';
+    var croix = document.createElement('span');
+    croix.setAttribute('aria-hidden', 'true');
+    croix.textContent = '×';
+    boutonFermer.appendChild(croix);
+    barre.appendChild(boutonFermer);
+    fenetre.appendChild(barre);
+
+    corpsFenetre = document.createElement('div');
+    corpsFenetre.className = 'ea-win-corps';
+    fenetre.appendChild(corpsFenetre);
+
+    voile.appendChild(fenetre);
+    racine.appendChild(voile);
+
+    boutonFermer.addEventListener('click', function () {
+      fermerModale();
+    });
+    /* Le clic sur le fond assombri ferme, le clic dans la fenetre n'y touche
+       pas : seule la cible qui est le voile lui-meme compte. */
+    voile.addEventListener('click', function (ev) {
+      if (ev.target === voile) {
+        fermerModale();
+      }
+    });
+
+    /* Echap ferme la fenetre et rend le focus au declencheur, et Tab reste
+       dans la fenetre : le piege est sur document parce qu'un focus qui
+       sortirait de la boite ne remonterait plus jusqu'au voile. Il ne fait
+       rien quand la fenetre est fermee, donc il ne peut pas gener la boite du
+       mode. */
+    document.addEventListener('keydown', function (ev) {
+      if (!voile || voile.hidden) {
+        return;
+      }
+      if (ev.key === 'Escape' || ev.key === 'Esc') {
+        ev.preventDefault();
+        fermerModale();
+        return;
+      }
+      if (ev.key !== 'Tab') {
+        return;
+      }
+      var pieges = focusablesFenetre();
+      if (!pieges.length) {
+        ev.preventDefault();
+        return;
+      }
+      var premier = pieges[0];
+      var dernier = pieges[pieges.length - 1];
+      var dedans = fenetre.contains(document.activeElement);
+      if (ev.shiftKey && (!dedans || document.activeElement === premier)) {
+        ev.preventDefault();
+        dernier.focus();
+      } else if (!ev.shiftKey && (!dedans || document.activeElement === dernier)) {
+        ev.preventDefault();
+        premier.focus();
+      }
+    });
+
+    /* Le nom accessible du bouton fermer suit la langue de la page. L'evenement
+       tombe a chaque application de la langue, init comprise : l'auditeur
+       compare la langue demandee a la derniere appliquee avant d'ecrire, et
+       n'ecrire que des attributs ne boucle pas. En pratique la bascule est
+       impossible voile ouvert (le voile couvre la bascule et le focus est
+       piege), mais le garde coute moins cher que le mensonge. */
+    document.addEventListener('profile-langchange', function (ev) {
+      if (!voile || voile.hidden) {
+        return;
+      }
+      var demandee = ev.detail && ev.detail.lang === 'en' ? 'en' : 'fr';
+      if (demandee === langueModale) {
+        return;
+      }
+      poserLabelsModale();
+    });
+  }
+
+  function poserLabelsModale() {
+    if (!boutonFermer) {
+      return;
+    }
+    langueModale = languePage();
+    boutonFermer.setAttribute('aria-label', langueModale === 'en' ? 'Close' : 'Fermer');
+  }
+
+  function focusablesFenetre() {
+    return Array.prototype.slice
+      .call(fenetre.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])'))
+      .filter(function (e) {
+        return !e.disabled && e.tabIndex >= 0 && e.offsetParent !== null;
+      });
+  }
+
+  function ouvrirModale(boite, bouton, nom) {
+    var svg = boite ? boite.querySelector('svg') : null;
+    if (!svg || (voile && !voile.hidden)) {
+      return;
+    }
+    ensureVoile();
+    if (!voile) {
+      return;
+    }
+    declencheur = bouton || null;
+    boiteSource = boite;
+    svgDeplace = svg;
+    titreFenetre.textContent = nom;
+    poserLabelsModale();
+    /* Le dessin est deplace, pas clone : les fichiers de pro/visuels/ portent
+       des ids (degrades, clips), et une copie les dupliquerait dans le
+       document. La boite se vide le temps de l'ouverture, derriere le voile,
+       et le dessin est rendu a sa place a la fermeture. */
+    corpsFenetre.appendChild(svg);
+    verrouillerDefilement();
+    poserGardeX();
+    voile.hidden = false;
+    boutonFermer.focus();
+  }
+
+  /* Le focus revient au declencheur qui a ouvert la fenetre, sauf quand la
+     figure se redessine sous elle : le declencheur est alors efface par le
+     redessin, et rendre appelle fermerModale(false). */
+  function fermerModale(rendreFocus) {
+    if (!voile || voile.hidden) {
+      return;
+    }
+    voile.hidden = true;
+    if (svgDeplace && boiteSource) {
+      boiteSource.appendChild(svgDeplace);
+    }
+    svgDeplace = null;
+    boiteSource = null;
+    retirerGardeX();
+    libererDefilement();
+    if (rendreFocus !== false && declencheur && document.contains(declencheur)) {
+      declencheur.focus();
+    }
+    declencheur = null;
+  }
+
+  /* Le raccourci global X de pro.js bascule le mode depuis n'importe ou. Sous
+     un dialogue aria-modal, cette bascule changerait le theme de la page
+     derriere la fenetre, et l'aria-modal deviendrait un mensonge sur un chemin
+     clavier reel. Le garde avale la touche en phase de capture, avant le
+     raccourci, et n'existe que tant que le voile est ouvert : pose a
+     l'ouverture, retire a la fermeture. Meme protection que la fenetre Coco de
+     #33, qui ne demande rien a pro.js. */
+  function bloquerRaccourci(ev) {
+    if (ev.key !== 'x' && ev.key !== 'X') {
+      return;
+    }
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) {
+      return;
+    }
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+  }
+
+  function poserGardeX() {
+    if (gardeXPose) {
+      return;
+    }
+    gardeXPose = true;
+    document.addEventListener('keydown', bloquerRaccourci, true);
+  }
+
+  function retirerGardeX() {
+    if (!gardeXPose) {
+      return;
+    }
+    gardeXPose = false;
+    document.removeEventListener('keydown', bloquerRaccourci, true);
+  }
+
+  /* Le fond ne defile pas sous la modale, et la barre de defilement reste en
+     place. Pas d'overflow: hidden sur <html> : mesure sur #33, la barre
+     disparait, le viewport s'elargit de sa largeur et les elements fixed se
+     recentrent sous le voile. Le verrou est donc tenu par les gestes, comme la
+     fenetre Coco : molette et touchmove avales, touches de defilement avalees,
+     et position rappelee des qu'elle bouge malgre tout, ce qui couvre le
+     glisser du pouce de la barre. Le corps de la fenetre, lui, defile quand le
+     dessin depasse la hauteur du viewport : un geste n'est rendu que si la
+     fenetre peut lui-meme le consommer. scroll-behavior passe en auto le temps
+     du verrou, seule ecriture transitoire sur l'element racine, que le contrat
+     autorise et que la fermeture retire. */
+  var TOUCHES_DEFILEMENT = {
+    PageDown: 1, PageUp: 1, Home: 1, End: 1, ArrowUp: 1, ArrowDown: 1,
+    ArrowLeft: 1, ArrowRight: 1, ' ': 1, Spacebar: 1
+  };
+
+  function defilementInterne(cible) {
+    if (!fenetre || !cible || !fenetre.contains(cible)) {
+      return false;
+    }
+    var e = cible.nodeType === 1 ? cible : cible.parentElement;
+    while (e) {
+      var style = window.getComputedStyle(e);
+      var debord = style.overflowY;
+      if ((debord === 'auto' || debord === 'scroll') && e.scrollHeight > e.clientHeight + 1) {
+        return true;
+      }
+      if (e === fenetre) {
+        break;
+      }
+      e = e.parentElement;
+    }
+    return false;
+  }
+
+  function bloquerMolette(ev) {
+    if (defilementInterne(ev.target)) {
+      return;
+    }
+    ev.preventDefault();
+  }
+
+  function bloquerTactile(ev) {
+    if (defilementInterne(ev.target)) {
+      return;
+    }
+    ev.preventDefault();
+  }
+
+  function bloquerTouchesDefilement(ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) {
+      return;
+    }
+    if (!TOUCHES_DEFILEMENT[ev.key]) {
+      return;
+    }
+    /* Espace active le controle qui a le focus sans defiler la page : on le
+       laisse faire. Les fleches et les touches de page, non. */
+    if ((ev.key === ' ' || ev.key === 'Spacebar') && ev.target && ev.target.closest
+      && ev.target.closest('button, a[href], input, select, textarea')) {
+      return;
+    }
+    if (defilementInterne(ev.target)) {
+      return;
+    }
+    ev.preventDefault();
+  }
+
+  function rappelerPosition() {
+    if (ancreDefilement === null) {
+      return;
+    }
+    var actuel = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (Math.abs(actuel - ancreDefilement) > 0.5) {
+      window.scrollTo(0, ancreDefilement);
+    }
+  }
+
+  function verrouillerDefilement() {
+    if (verrouPose) {
+      return;
+    }
+    verrouPose = true;
+    ancreDefilement = window.pageYOffset || document.documentElement.scrollTop || 0;
+    ancienScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    document.addEventListener('wheel', bloquerMolette, { passive: false });
+    document.addEventListener('touchmove', bloquerTactile, { passive: false });
+    document.addEventListener('keydown', bloquerTouchesDefilement, true);
+    document.addEventListener('scroll', rappelerPosition, { passive: true });
+  }
+
+  function libererDefilement() {
+    if (!verrouPose) {
+      return;
+    }
+    verrouPose = false;
+    document.removeEventListener('wheel', bloquerMolette, { passive: false });
+    document.removeEventListener('touchmove', bloquerTactile, { passive: false });
+    document.removeEventListener('keydown', bloquerTouchesDefilement, true);
+    document.removeEventListener('scroll', rappelerPosition, { passive: true });
+    document.documentElement.style.scrollBehavior = ancienScrollBehavior;
+    ancienScrollBehavior = '';
+    ancreDefilement = null;
+    /* Un style inline redevenu vide laisserait un style="" sur l'element
+       racine : on retire l'attribut plutot que de laisser ce residu. */
+    if (document.documentElement.getAttribute('style') !== null
+      && document.documentElement.style.length === 0) {
+      document.documentElement.removeAttribute('style');
+    }
+  }
+
   /* ---------------------------------------------------------------- rendre */
 
   function rendre(slug, feuille) {
@@ -478,7 +857,21 @@
       racine.className = 'ea-root';
       slot.appendChild(racine);
     }
-    racine.textContent = '';
+    /* La racine garde son voile d'une figure a l'autre (carte #148) : pose une
+       fois a la premiere ouverture, il survit aux redessins, et le slot ne
+       porte toujours que son enfant declare. Un textContent = '' l'emporterait
+       avec la figure. Si la fenetre est ouverte quand la figure se redessine,
+       elle se ferme d'abord, sans rendre le focus a un declencheur que le
+       redessin efface. */
+    if (voile && !voile.hidden) {
+      fermerModale(false);
+    }
+    var enfants = Array.prototype.slice.call(racine.childNodes);
+    for (var i = 0; i < enfants.length; i += 1) {
+      if (enfants[i] !== voile) {
+        racine.removeChild(enfants[i]);
+      }
+    }
     racine.removeAttribute('data-degrade');
 
     var famille = familleDe(slug);
@@ -493,7 +886,38 @@
       var boite = document.createElement('div');
       boite.className = 'ea-schema';
       figure.appendChild(boite);
-      chargerSchema(SCHEMAS[slug], boite, generation);
+
+      /* Carte #148 : la rangee d'outils et son bouton ouvrent le schema en
+         grand, dans la fenetre modale du module. Pose par le module, donc
+         absent sans JavaScript ; le libelle est une paire l-fr / l-en comme le
+         reste de la figure, et le bouton reste desactive tant que le dessin
+         n'est pas la. La rangee vit hors de la boite : la regle
+         .ea-schema:empty doit pouvoir masquer la boite seule quand le fichier
+         manque, sans emporter le bouton avec elle. */
+      var outils = document.createElement('div');
+      outils.className = 'ea-outils';
+      var bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.className = 'ea-agrandir';
+      bouton.disabled = true;
+      bouton.setAttribute('aria-haspopup', 'dialog');
+      bouton.appendChild(paire('l-fr', 'fr', 'Agrandir le schéma'));
+      bouton.appendChild(paire('l-en', 'en', 'Enlarge diagram'));
+      outils.appendChild(bouton);
+      figure.appendChild(outils);
+
+      var nom = nomProjet(feuille, slug);
+      bouton.addEventListener('click', function () {
+        ouvrirModale(boite, bouton, nom);
+      });
+      /* Le cadre du schema est cliquable aussi : meme geste, meme ouverture.
+         Tant que le dessin n'est pas la, la boite est masquee et le clic
+         n'atteint rien. */
+      boite.addEventListener('click', function () {
+        ouvrirModale(boite, bouton, nom);
+      });
+
+      chargerSchema(SCHEMAS[slug], boite, generation, outils);
     } else if (famille === 'busybar') {
       figure.appendChild(fausseBar(slug, generation));
     } else {

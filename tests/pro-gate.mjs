@@ -78,8 +78,8 @@
    touchant, par exemple masquer un titre, rend la porte verte sur ce point. Le
    controle 9 ne le rattrape pas, il ne compare que la page a elle-meme modules
    bloques, donc il ne voit que ce qu'un module deplace hors de ses slots. Une
-   casse statique dans un commit qui touche pro/index.html se lit dans une prise
-   (pro/tools/captures-manifest.json), dans une passe visuelle, ou dans une revue,
+   casse statique dans un commit qui touche la page (index.html) se lit dans une
+   prise (pro/tools/captures-manifest.json), dans une passe visuelle, ou dans une revue,
    pas ici.
 
    Pourquoi la comparaison est faite bloc par bloc. Deux arbres de hauteurs
@@ -111,10 +111,23 @@ import { fileURLToPath } from 'node:url';
 const ICI = fileURLToPath(import.meta.url);
 const DEPOT = path.resolve(path.dirname(ICI), '..');
 const PAGE = 'index.html';
-/* Ou la page Pro vit dans l arbre de reference (merge-base avec main) : tant
-   que #152 n y est pas fusionne, main sert encore le skin Pro sous /pro/.
-   La navigation de reference vise PAGE_REF, la page mesuree vise PAGE. */
-const PAGE_REF = 'pro/index.html';
+/* Ou la page Pro vit dans l arbre de reference (merge-base avec main) : la
+   navigation de reference la vise sous le prefixe /ref/ du serveur local, qui mappe
+   /ref/* vers cet arbre et / vers l arbre mesure. PAGE_REF est le chemin de la page
+   Pro DANS l arbre de reference, PAGE dans l arbre mesure.
+   #158 : PAGE_REF valait 'pro/index.html', qui est depuis #152 la page de repli dont
+   le meta refresh url=/ (URL absolue) quitte le prefixe /ref/ et retombe sur la page
+   MESUREE : le controle 8 comparait la page a elle-meme, vert et vacu sur toute
+   branche divergente de main migre, sans jamais pouvoir rougir sur un ecart de
+   reference. La page Pro etant desormais a la racine dans les deux arbres, la
+   reference vise la meme racine que la page mesuree ; tous les chemins d assets de
+   la page sont relatifs, donc charges depuis /ref/ ils restent dans l arbre de
+   reference. Limite assumee et dite : sur une branche dont le merge-base est
+   anterieur a #152, la racine de l arbre de reference n est plus la page Pro (c
+   etait l ancienne page statique du site) et le controle 8 rougit bruyamment au
+   lieu de comparer la page a elle-meme ; ces branches sont fusionnees ou a rebaser.
+   */
+const PAGE_REF = 'index.html';
 const CONTRAT = 'pro/MODULES.md';
 
 /* Les arguments sont lus avant la reference, parce que la reference en depend :
@@ -203,9 +216,12 @@ const REF = REFERENCE.ref;
    branche, pas sur le dernier commit. Quand la porte mesure un arbre que ce
    commit ne decrit pas ("--racine" d'une copie, banc de mutants), le signal
    devient la page elle-meme, comparee a celle de l'arbre mesure (DEPOT), fins
-   de ligne mises a part : depuis #152 la page de la reference vit a PAGE_REF
-   et ses chemins different de ceux de la page mesuree, donc la comparer a
-   REF:PAGE dirait "differente" pour toujours et ne mesurait plus rien.
+   de ligne mises a part. La comparaison vise l'arbre de travail et non le blob
+   REF:PAGE : une copie --racine derive de l'arbre de travail, et la comparer a la
+   base dirait "differente" des que la branche a touche la page, ce qui dispenserait
+   l'egalite geometrique precisement sur les mutants qui la cassent par une feuille.
+   Depuis #158 PAGE_REF vaut PAGE : la page de la reference et la page mesuree
+   portent le meme chemin dans leurs arbres respectifs.
 
    Ce que la porte ne pretend pas : rendre PRO_GATE_REF inoffensive. Poser
    PRO_GATE_REF=<le commit mesure> fait comparer la page a elle-meme. Ce cas est

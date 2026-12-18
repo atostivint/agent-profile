@@ -28,6 +28,10 @@
   var declencheur = null;
   var ouvert = false;
   var entrees = [];
+  /* #155 : le controleur de drag du dialogue, pose dans installer() par le
+     helper de pro.js (charge avant ce module en defer). Null si pro.js est
+     absent : le dialogue garde alors son comportement d'avant. */
+  var dragDialogue = null;
 
   /* Apercu des cartes : six tags au plus, le reste se lit dans la fenetre.
      Le compte est deduit du modele, aucune etiquette n'est inventee. */
@@ -203,6 +207,10 @@
     declencheur = carte;
     ouvert = true;
     voile.hidden = false;
+    /* #155 : la position reprise a zero a chaque ouverture. */
+    if (dragDialogue) {
+      dragDialogue.reinitialiser();
+    }
     fermerBouton.focus();
   }
 
@@ -271,6 +279,13 @@
     dialogue.appendChild(defilement);
     voile.appendChild(dialogue);
     document.body.appendChild(voile);
+
+    /* #155 : le dialogue se deplace en attrapant sa tete, la bande qui porte
+       le bouton fermer, qui tient lieu de barre de titre. Le helper vient de
+       pro.js ; sans lui, rien ne change. */
+    dragDialogue = window.proFenetreDeplacable
+      ? window.proFenetreDeplacable(dialogue, tete)
+      : null;
 
     grille.addEventListener('click', function (ev) {
       var carte = ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('.rl-card') : null;

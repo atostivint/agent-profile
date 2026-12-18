@@ -1409,6 +1409,11 @@
   var annonce = null;
   var annonceEtat = null;
   var xProtege = false;
+  /* #155 : le controleur de drag de la fenetre, pose par le helper de pro.js
+     (charge avant ce module en defer). Null tant que la fenetre n'est pas
+     construite, et null aussi si pro.js est absent : la fenetre garde alors
+     son comportement d'avant. */
+  var dragCoco = null;
 
   function construireCoco() {
     /* Carte #121 : le declencheur n'est plus un bouton que le module posait
@@ -1473,6 +1478,12 @@
 
     voile.appendChild(fenetre);
     racineCoco.appendChild(voile);
+
+    /* #155 : la fenetre se deplace en attrapant sa barre de titre. Le helper
+       vient de pro.js ; sans lui, rien ne change. */
+    dragCoco = window.proFenetreDeplacable
+      ? window.proFenetreDeplacable(fenetre, barre)
+      : null;
 
     /* L'annonce : la fenetre s'ouvre et se ferme sur place, et le focus seul ne
        le dit pas a un lecteur d'ecran. La region est vide au chargement, donc
@@ -1749,6 +1760,10 @@
     poserGardeX();
     voile.hidden = false;
     fenetre.hidden = false;
+    /* #155 : la position reprise a zero a chaque ouverture. */
+    if (dragCoco) {
+      dragCoco.reinitialiser();
+    }
     declencheurs.forEach(function (lien) {
       lien.setAttribute('aria-expanded', 'true');
     });

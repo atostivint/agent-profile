@@ -480,6 +480,230 @@
     }, { passive: true });
   })();
 
+  /* --------------------------------- les fenetres deplacables (carte #155) */
+
+  /* Quatre fenetres de la page se deplacent en attrapant leur barre de titre :
+     la boite du mode UAC ici, et celles des modules Coco, Explorateur et
+     Realisations, qui appellent le meme helper pose sur window plus bas. Un
+     module charge sans pro.js garde son comportement d'avant : chaque appel
+     est garde derriere un if.
+
+     Le geste tient en quatre regles. Le drag ne commence qu'au-dela d'un seuil
+     de quatre pixels, donc un clic simple sur la barre ne bouge rien. La
+     capture du pointeur sur la barre retargette pointerup : le clic qui suit
+     un drag tombe sur la barre, jamais sur le voile, qui le prendrait pour une
+     fermeture. La position est bornee dans le viewport a chaque mouvement puis
+     re-calee sur resize, donc la fenetre ne peut pas etre perdue hors ecran.
+     Et la position est reinitialisee a chaque ouverture : le module appelle
+     reinitialiser() dans sa fonction d'ouverture, le comportement d'avant est
+     conserve.
+
+     Souris et tactile passent par les pointer events ; la barre porte
+     touch-action: none dans la feuille pour que le moteur ne vole pas le
+     geste, et cursor: move, qui ne depend d'aucun jeton donc reste le meme
+     dans les trois rendus. Le decalage passe par left / top en position
+     relative : la fenetre reste l'element centre que la grille du voile a
+     pose, et le decalage s'y ajoute sans la sortir du flux. Aucun texte
+     n'est ecrit ici. */
+  var SEUIL_DRAG = 4;
+  var MARGE_DRAG = 8;
+  var fenetresDeplacables = [];
+  var resizeDragPose = false;
+
+  function viewportDrag() {
+    var el = document.documentElement;
+    return {
+      w: el.clientWidth || window.innerWidth,
+      h: el.clientHeight || window.innerHeight
+    };
+  }
+
+  /* Borne le coin haut gauche desire pour que la fenetre reste atteignable :
+     entierement dans le viewport quand elle y tient, sinon entre les deux
+     bords, de sorte qu'un cote reste toujours visible et attrapable. */
+  function bornerDrag(desire, taille, vue) {
+    var lo = Math.min(MARGE_DRAG, vue - MARGE_DRAG - taille);
+    var hi = Math.max(MARGE_DRAG, vue - MARGE_DRAG - taille);
+    return Math.min(Math.max(desire, lo), hi);
+  }
+
+  function rendreDeplacable(fenetre, barre) {
+    if (!fenetre || !barre || !barre.addEventListener) {
+      return null;
+    }
+    /* Repli si la feuille n'a pas pose la position : sans elle left / top
+       ne decaleraient rien. */
+    if (window.getComputedStyle &&
+        window.getComputedStyle(fenetre).position === 'static') {
+      fenetre.style.position = 'relative';
+    }
+    var etat = { ox: 0, oy: 0 };
+
+    function appliquer() {
+      fenetre.style.left = etat.ox + 'px';
+      fenetre.style.top = etat.oy + 'px';
+    }
+
+    /* Le resize ne touche que ce qui est sorti du viewport. */
+    function recaler() {
+      if (!fenetre.getClientRects().length) {
+        return;
+      }
+      var rect = fenetre.getBoundingClientRect();
+      var vue = viewportDrag();
+      var gauche = bornerDrag(rect.left, rect.width, vue.w);
+      var haut = bornerDrag(rect.top, rect.height, vue.h);
+      if (gauche !== rect.left || haut !== rect.top) {
+        etat.ox += gauche - rect.left;
+        etat.oy += haut - rect.top;
+        appliquer();
+      }
+    }
+
+    function reinitialiser() {
+      etat.ox = 0;
+      etat.oy = 0;
+      fenetre.style.left = '';
+      fenetre.style.top = '';
+    }
+
+    var geste = null;
+
+    function surDown(ev) {
+      if (ev.button !== 0 || ev.isPrimary === false || geste) {
+        return;
+      }
+      /* Un controle dans la barre, le bouton fermer, garde son geste. */
+      var interactif = ev.target && ev.target.closest
+        ? ev.target.closest('button, a, input, select, textarea, [contenteditable], [role="button"]')
+        : null;
+      if (interactif && barre.contains(interactif)) {
+        return;
+      }
+      geste = {
+        id: ev.pointerId,
+        x: ev.clientX,
+        y: ev.clientY,
+        rect: fenetre.getBoundingClientRect(),
+        ox: etat.ox,
+        oy: etat.oy,
+        drag: false
+      };
+      try {
+        barre.setPointerCapture(ev.pointerId);
+      } catch (err) {
+        /* pointeur deja parti : le geste continue sans capture */
+      }
+    }
+
+    function surMove(ev) {
+      if (!geste || ev.pointerId !== geste.id) {
+        return;
+      }
+      var dx = ev.clientX - geste.x;
+      var dy = ev.clientY - geste.y;
+      if (!geste.drag) {
+        if (Math.abs(dx) + Math.abs(dy) < SEUIL_DRAG) {
+          return;
+        }
+        geste.drag = true;
+      }
+      if (ev.cancelable) {
+        ev.preventDefault();
+      }
+      var vue = viewportDrag();
+      var gauche = bornerDrag(geste.rect.left + dx, geste.rect.width, vue.w);
+      var haut = bornerDrag(geste.rect.top + dy, geste.rect.height, vue.h);
+      etat.ox = geste.ox + (gauche - geste.rect.left);
+      etat.oy = geste.oy + (haut - geste.rect.top);
+      appliquer();
+    }
+
+    var avalerProchainClic = false;
+
+    function surUp(ev) {
+      if (!geste || ev.pointerId !== geste.id) {
+        return;
+      }
+      var etaitDrag = geste.drag;
+      geste = null;
+      try {
+        barre.releasePointerCapture(ev.pointerId);
+      } catch (err) {
+        /* capture deja liberee */
+      }
+      if (etaitDrag) {
+        /* Le clic qui suit un drag n'est pas un clic : on arme un garde qui
+           l'avale en phase de capture s'il vise un ancetre de la fenetre,
+           c'est-a-dire le voile, qui le prendrait pour une fermeture, meme si
+           la capture du pointeur a echoue. Un clic porte ailleurs, sur une
+           autre commande de la page, n'est pas touche. Un simple clic sur la
+           barre, sous le seuil, n'arme pas ce garde. */
+        avalerProchainClic = true;
+        document.addEventListener('click', avalerClic, true);
+        window.setTimeout(retirerAvalerClic, 400);
+      }
+    }
+
+    function avalerClic(ev) {
+      var cible = ev.target;
+      if (cible && cible !== fenetre && !fenetre.contains(cible) &&
+          cible.contains && cible.contains(fenetre)) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+      retirerAvalerClic();
+    }
+
+    function retirerAvalerClic() {
+      if (!avalerProchainClic) {
+        return;
+      }
+      avalerProchainClic = false;
+      document.removeEventListener('click', avalerClic, true);
+    }
+
+    barre.addEventListener('pointerdown', surDown);
+    /* move et up sont ecoutes sur document : la capture les retargette sur la
+       barre, qui les laisse remonter, et sans capture un geste qui sort de la
+       barre est quand meme suivi jusqu'au bout. */
+    document.addEventListener('pointermove', surMove);
+    document.addEventListener('pointerup', surUp);
+    document.addEventListener('pointercancel', surUp);
+
+    /* Un drag natif qui demarrerait pendant le geste (l'image de la fenetre,
+       portee sous le point d'accroche par le saut de la fenetre lors d'un
+       mouvement rapide) annulerait la capture du pointeur et tuerait le
+       deplacement : il est empeche tant que le geste est actif. Hors geste,
+       le comportement natif est inchange. */
+    function surDragstart(ev) {
+      if (geste) {
+        ev.preventDefault();
+      }
+    }
+    fenetre.addEventListener('dragstart', surDragstart);
+
+    etat.recaler = recaler;
+    etat.reinitialiser = reinitialiser;
+    fenetresDeplacables.push(etat);
+    if (!resizeDragPose) {
+      resizeDragPose = true;
+      window.addEventListener('resize', function () {
+        fenetresDeplacables.forEach(function (f) {
+          f.recaler();
+        });
+      });
+    }
+    return etat;
+  }
+
+  /* Les modules attrapent le helper ici, charges apres pro.js en defer ;
+     chacun garde son appel derriere un if. */
+  window.proFenetreDeplacable = rendreDeplacable;
+
+  /* La boite du mode UAC est la premiere des quatre fenetres. */
+  var dragUac = rendreDeplacable(boite, boite ? boite.querySelector('.uac-titlebar') : null);
+
   /* ------------------------------------------------- la boite du mode UAC */
 
   function focusables() {
@@ -501,6 +725,10 @@
     voile.hidden = false;
     root.classList.add('is-locked');
     reglerDetails(false);
+    /* #155 : la position reprise a zero a chaque ouverture. */
+    if (dragUac) {
+      dragUac.reinitialiser();
+    }
     if (declencheurMode) {
       declencheurMode.setAttribute('aria-expanded', 'true');
     }

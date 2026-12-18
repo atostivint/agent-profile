@@ -1219,6 +1219,9 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
    arrets tiennent le blanc a 4,68 au repos et 5,33 au survol. Le titre et la
    croix restent donc AA dans tous les etats. */
 #slot-coco .cc-win {
+  /* #155 : position relative pour que le drag de la barre de titre pose son
+     decalage en left / top sans sortir la fenetre du centrage du voile. */
+  position: relative;
   width: min(23rem, 100%);
   max-height: calc(100vh - 2rem);
   max-height: calc(100dvh - 2rem);
@@ -1248,6 +1251,13 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
     #003dd9 100%);
   border-bottom: 1px solid #0a246a;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+  /* #155 : la barre attrape la fenetre au drag, souris et tactile. Meme
+     raisonnement que .uac-titlebar : le curseur move ne depend d'aucun jeton,
+     donc il reste le meme dans les trois rendus, et la fenetre XP garde ses
+     couleurs en dur dans les quatre. */
+  cursor: move;
+  touch-action: none;
+  user-select: none;
 }
 
 #slot-coco .cc-titre {

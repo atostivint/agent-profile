@@ -4,8 +4,9 @@
    pro:module-ready : cette carte n est pas un module de la table MODULES.md,
    elle vit dans le HTML statique de #contact et ne cree aucun slot.
    Depuis #126, le retournement ne se fait plus par un clic sur la scene (qui
-   bloquait les liens du recto) mais par deux boutons dedies : le hint du
-   recto (#contact-flip) et la croix rouge du verso (#contact-flip-back). Depuis
+   bloquait les liens du recto) mais par deux boutons dedies : le bouton
+   Retourner du recto (#contact-flip) et la croix rouge du verso
+   (#contact-flip-back). Depuis
    #140, le recto est compact et le verso porte la meme carte en design XP
    Luna ; les deux faces ont leur bouton vCard (.vcf), tous deux branches ici.
    Depuis #149, le bouton Retourner du recto porte un libelle court visible

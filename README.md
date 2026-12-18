@@ -25,8 +25,46 @@ authoritative file is [`index.md`](index.md); everything else here is support.
 
 ## Publish
 
-Push to `main`. GitHub Pages serves the root directory; there is no build step
-and no generated page to keep in sync.
+Push to `main`. The deploy workflow (`.github/workflows/deploy-pages.yml`,
+AT-BUILD-INFO-3) stages the site and publishes it as the GitHub Pages
+artifact; there is still no build step for the pages themselves and no
+generated page to keep in sync.
+
+Manual actions left to the repository owner, in the repo settings
+(Settings > Pages); none of them can be done from git:
+
+1. Switch the source from "Deploy from a branch" (branch `main`, / root) to
+   "GitHub Actions". Until this switch the workflow runs but publishes
+   nothing, and the branch source keeps serving the last push.
+2. Once switched, two consequences to accept: `.nojekyll` becomes inert (an
+   Actions deployment never runs Jekyll; keep the file, a branch source would
+   still need it), and a CI outage now blocks publication, where the branch
+   source kept serving the last push.
+
+## Build stamp (data/build-info.json)
+
+The build hash is never written by hand in a commit any more. At deploy time
+the workflow runs `tools/update-build-info.sh`, which writes
+`data/build-info.json` from the checked-out HEAD, the deployed commit, so
+build = $GITHUB_SHA; it also derives the no-JavaScript fallback of the
+watermark in `index.html` (the `0000000` placeholder of the `.dv-build` span)
+to the same short hash, in the staged copy only. A page read without
+JavaScript therefore announces the deployed build, not an old frozen one, and
+`js/watermark.js` refines the hash and adds the date from
+`data/build-info.json` when the page is served over http. The repository
+files are never modified by the deploy.
+
+The script lives in `tools/` because `.orchestrator/` is gitignored and
+invisible to the CI. Locally, from anywhere inside the repository:
+
+    bash tools/update-build-info.sh            # write the file from HEAD
+    bash tools/update-build-info.sh --check    # exit 1 when it is stale
+    bash tools/update-build-info.sh --print    # print the JSON, write nothing
+
+`--check` ignores CR bytes, so it holds on a CRLF checkout
+(core.autocrlf=true). A commit cannot contain its own hash, so the committed
+file names the commit before it; that is harmless now that the deployed stamp
+is regenerated at deploy time and never read from the commit.
 
 ## Model gate
 

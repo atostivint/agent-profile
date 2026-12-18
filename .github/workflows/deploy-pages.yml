@@ -1,0 +1,75 @@
+# AT-BUILD-INFO-3 (at-agent-profile#25): GitHub Pages deployment.
+#
+# The build stamp is generated HERE, at deploy time, never written by hand in
+# a commit. tools/update-build-info.sh writes data/build-info.json from the
+# checked-out HEAD, which is the deployed commit, so build = $GITHUB_SHA.
+# The no-JavaScript fallback of the watermark in index.html (the 0000000
+# placeholder of the .dv-build span) is derived to the same short hash in the
+# staged copy, so a page read without JavaScript never announces an old
+# frozen build. The repository files are never modified: everything happens
+# in the runner workspace and in the staged artifact.
+#
+# Manual one-time step left to the repository owner, not doable from git:
+# switch the Pages source from "Deploy from a branch" (main / root) to
+# "GitHub Actions" in the repository settings (Settings > Pages). Until that
+# switch this workflow runs but publishes nothing. Once switched: .nojekyll
+# becomes inert (an Actions deployment never runs Jekyll) and a CI outage
+# blocks publication, where a branch source kept serving the last push.
+
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Stamp the build (build = $GITHUB_SHA)
+        run: |
+          # actions/checkout leaves a detached HEAD; put the branch name back
+          # so the stamp records a meaningful ref.
+          git checkout -B "$GITHUB_REF_NAME"
+          bash tools/update-build-info.sh
+          short=$(git rev-parse --short=7 HEAD)
+          # Derive the no-JS fallback of the watermark: the 0000000 placeholder
+          # of the .dv-build span, and only that span (the comment above it
+          # names the placeholder too, so the substitution targets the markup).
+          sed -i "s|class=\"dv-build\">0000000|class=\"dv-build\">$short|" index.html
+          grep -q "class=\"dv-build\">$short<" index.html
+
+      - name: Stage the site
+        run: |
+          # The same files the branch source serves today, minus the git
+          # internals, this workflow directory (nothing links to /.github/)
+          # and the staging directory itself.
+          rsync -a --exclude=.git --exclude=.github --exclude=_site ./ _site/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -90,21 +90,32 @@ hors slots, dans le flux de leur section ou de leur page.
 
 | Carte | Page | CSS | JS | Slots | Emplacement |
 | ----- | ---- | --- | -- | ----- | ----------- |
-| #60, branchée par #75 | `ia.html`, le bloc "Comment je travaille avec l'IA" sorti de Missions | `css/ia.css`, la coquille de la page seulement | aucun, `pro.js` pour la langue et le thème | aucun | page autonome sous `pro/`, ouverte par la pastille du hero de `index.html`, qui ne lie pas `css/ia.css` |
+| #60, branchée par #75, refondue par #154 | `pro/ia.html`, la page "Comment je travaille avec l'IA" (le bloc sorti de Missions, refondu par #154 ; télémétrie de `data/stats.json`) | `css/ia.css`, le design FUI complet de la page depuis #154 (cadre à quatre équerres, barres proportionnelles, jauges segmentées, grilles responsive, jetons `--ia-2`/`--ia-3`), plus le lien de retour et l'espace du titre | aucun, `pro.js` pour la langue et le thème | aucun | page autonome sous `pro/`, ouverte par la pastille du hero de `index.html`, qui ne lie pas `css/ia.css` |
 | #87 | `pro/ia.html`, les quatre boutons de la sandbox WebMCP | `css/ia-sandbox.css` | `js/ia-sandbox.js` | aucun | page autonome sous `pro/`, chargée par `ia.html` seulement : `index.html` ne lie ni l'un ni l'autre |
 | #95 | `index.html`, section `#competences`, l'inventaire filtrable | `css/competences.css` | `js/competences.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
 | #96 | `index.html`, section `#realisations`, les cartes data-driven | `css/realisations.css` | `js/realisations.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
 | #97 | `index.html`, section `#fit`, le bloc `#fit-matrix` | `css/fit-matrix.css` | `js/fit-matrix.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
 | #88 | `index.html`, section `#contact`, la carte `#contact-card` et la vCard | `css/contact-card.css` | `js/contact-card.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le HTML statique de sa section |
 
-Ce que la page emprunte à la page Pro, et ce qu'elle ne partage pas. Le bloc garde les classes de
-`pro/pro.css` (`.facts`, `.fact-num`, `.fact-label`, `.fact-meta`, `.fact-note`, `.sub-title`, `.tags`,
-`.tag`, `.xray-sources`), donc il se peint comme dans `#missions` sans deuxième définition à tenir à jour :
-`css/ia.css` ne dit que le lien de retour et l'espace du titre. Elle porte la même feuille de garde inline
-que `index.html`, dernière lue, et ne style aucun `.l-fr`, `.l-en`, `.fr-only`, `.en-only` : la règle de
-langue de ce fichier vaut aussi pour elle. La porte de `tests/pro-gate.mjs` mesure `index.html` : elle
-ne voit donc ni cette feuille, ni cette page, et une capture reste la preuve du rendu de la page, comme
-pour toute page qui n'a pas de porte.
+Ce que la page emprunte à la page Pro, et ce qu'elle ne partage pas. Depuis la refonte #154, elle ne
+reprend plus les classes de `#missions` : `.facts`, `.fact-num`, `.fact-label`, `.fact-meta`, `.fact-note`,
+`.tags` et `.tag` n'y apparaissent plus (zéro occurrence dans `pro/ia.html`). Elle emprunte à `pro/pro.css`
+ses classes de structure (`.skip`, `.hero`, `.lede`, `.switches`, `.switch-lang`, `.switch-btn`, `.sr-only`,
+`.sub-title`, `.xray-sources`, `.pied`, `.pied-links`), et `css/ia.css` porte désormais le design FUI
+complet de la page, pas seulement sa coquille : le commentaire d'en-tête de `pro/css/ia.css` (ligne 1) le
+déclare, le cadre à quatre équerres est peint par huit dégradés sur le pseudo-élément `.ia-fui::before`
+(ligne 150, cadre lui-même ligne 143), les barres sont proportionnelles (`.ia-plat-fill` ligne 325,
+`.ia-bar-f` ligne 454, largeurs posées en ligne dans la page contre le maximum de chaque série), les jauges
+sont segmentées (`.ia-seg` ligne 474), le schéma de workflow SVG est stylé (`.ia-wf-svg` ligne 364), les
+grilles replient à 880 px puis 560 px (lignes 645 et 670), et les jetons `--ia-2`/`--ia-3` sont définis
+pour les quatre rendus clair/sombre croisés avec Humain/Administrateur, plus le repli sans JavaScript
+(lignes 34, 40, 46, 58 et 63), en plus du lien de retour et de l'espace du titre que la feuille portait
+déjà. La feuille ne porte aucun chiffre : les valeurs affichées sont celles de `data/stats.json`, source de
+vérité unique (instantané vérifié au 2026-12-18). Elle porte la même feuille de garde inline que
+`index.html`, dernière lue, et ne style aucun `.l-fr`, `.l-en`, `.fr-only`, `.en-only` : la règle de langue
+de ce fichier vaut aussi pour elle. La porte de `tests/pro-gate.mjs` mesure `index.html`
+(`PAGE = 'index.html'`, `tests/pro-gate.mjs:113`) : elle ne voit donc ni cette feuille, ni cette page, et
+une capture reste la preuve du rendu de la page, comme pour toute page qui n'a pas de porte.
 
 ## Chargement, événements, empilement
 

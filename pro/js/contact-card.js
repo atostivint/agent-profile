@@ -4,10 +4,14 @@
    pro:module-ready : cette carte n est pas un module de la table MODULES.md,
    elle vit dans le HTML statique de #contact et ne cree aucun slot.
    Depuis #126, le retournement ne se fait plus par un clic sur la scene (qui
-   bloquait les liens du recto) mais par deux boutons dedies : le hint du
-   recto (#contact-flip) et la croix rouge du verso (#contact-flip-back). Depuis
+   bloquait les liens du recto) mais par deux boutons dedies : le bouton
+   Retourner du recto (#contact-flip) et la croix rouge du verso
+   (#contact-flip-back). Depuis
    #140, le recto est compact et le verso porte la meme carte en design XP
    Luna ; les deux faces ont leur bouton vCard (.vcf), tous deux branches ici.
+   Depuis #149, le bouton Retourner du recto porte un libelle court visible
+   (Retourner / Flip) : son aria-label reprend ce verbe, pour que le nom
+   accessible contienne le libelle visible (label in name).
    La face cachee est inerte : hors arbre d accessibilite, hors ordre de
    tabulation, sans clic. */
 
@@ -30,11 +34,11 @@
 
   const LIBELLES = {
     fr: {
-      verso: 'Afficher le verso Windows XP de la carte de visite',
+      verso: 'Retourner la carte : afficher le verso Windows XP',
       recto: 'Revenir au recto FUI de la carte de visite',
     },
     en: {
-      verso: 'Show the Windows XP back of the business card',
+      verso: 'Flip the card: show the Windows XP back',
       recto: 'Return to the FUI front of the business card',
     },
   };

@@ -47,6 +47,20 @@
     }
   };
 
+  /* #147 : les categories AWS, Azure et GCP troquent l'icone Phosphor generique
+     du HTML statique contre leur vrai logo officiel. Le script ne remplace que
+     le noeud svg : aucun texte n'est ecrit, le nom de la categorie reste celui
+     de la page, et sans JavaScript le HTML statique est intact. AWS reuse le
+     SVG officiel deja present dans le depot (pro/visuels/, carte #134, section
+     08), peint par masque dans competences.css ; Azure et GCP viennent des SVG
+     officiels ajoutes dans pro/img/ par cette meme carte. Le garde dataset
+     rend le remplacement idempotent si le fichier est rejoue. */
+  var LOGOS = {
+    'AWS': { sorte: 'masque' },
+    'Azure': { sorte: 'image', src: 'img/azure-logo.svg' },
+    'GCP': { sorte: 'image', src: 'img/google-cloud-logo.svg' }
+  };
+
   function langue() { return racine.lang === 'en' ? 'en' : 'fr'; }
   function mot(cle) { return MOTS[langue()][cle]; }
 
@@ -63,6 +77,42 @@
   function norm(s) {
     return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  /* #147 : une categorie reconnue par le texte de son span .l-fr (lu dans le
+     noeud, pas dans le texte peint, donc stable quand la langue bascule)
+     recoit son logo officiel a la place de l'icone du HTML statique. L'element
+     neuf garde la classe .cp-cat-ico : l'alignement du milieu (#128), le
+     passage a gauche sur mobile et la boite de 20 px (#133) viennent de la
+     feuille, qui ne fait que suivre le rapport de chaque logo. L'image est
+     decorative : alt vide et aria-hidden, le nom de la categorie est deja
+     ecrit a cote. */
+  function poserLogos() {
+    var categories = table.querySelectorAll('.cp-cat');
+    for (var i = 0; i < categories.length; i += 1) {
+      var cat = categories[i];
+      if (cat.dataset.logoPose === '1') { continue; }
+      var etiquette = cat.querySelector('.l-fr');
+      var nom = etiquette ? (etiquette.textContent || '').trim() : '';
+      var logo = LOGOS[nom];
+      if (!logo) { continue; }
+      var ancienne = cat.querySelector('.cp-cat-ico');
+      if (!ancienne) { continue; }
+      var neuf;
+      if (logo.sorte === 'masque') {
+        neuf = document.createElement('span');
+        neuf.className = 'cp-cat-ico cp-logo-aws';
+      } else {
+        neuf = document.createElement('img');
+        neuf.className = 'cp-cat-ico cp-logo-img';
+        neuf.setAttribute('src', logo.src);
+        neuf.setAttribute('alt', '');
+        neuf.setAttribute('decoding', 'async');
+      }
+      neuf.setAttribute('aria-hidden', 'true');
+      cat.replaceChild(neuf, ancienne);
+      cat.dataset.logoPose = '1';
+    }
   }
 
   /* #106 : l'inventaire est ouvert directement sur le fond, sous le simple
@@ -224,5 +274,6 @@
     });
   }
 
+  poserLogos();
   relire();
 })();

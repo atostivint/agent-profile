@@ -566,9 +566,10 @@
       p.el.classList.toggle('is-open', ici);
       p.bouton.setAttribute('aria-expanded', ici ? 'true' : 'false');
       /* #151 : le corps n'est plus bascule par l'attribut hidden. La feuille
-         le masque par visibility sous .dm-pane:not(.is-open), ce qui le
-         retire de l'arbre d'accessibilite et de la tabulation sans le sortir
-         du flux : la hauteur du deck reste la meme dans les quatre etats. */
+         le masque par visibility dans la regle de base du corps et le rend
+         visible sous .dm-pane.is-open : ferme, il est retire de l'arbre
+         d'accessibilite et de la tabulation sans sortir du flux, et la
+         hauteur du deck reste la meme dans les quatre etats. */
     });
     cacher();
     if (dire) { annoncerEtat(); }

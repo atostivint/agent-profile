@@ -134,7 +134,12 @@ html #slot-domains [hidden] {
    ou fermee (1/5.8). Le contenu interne se pose donc une fois, a sa geometrie
    finale, et le panneau qui s'anime le decoupe par son debord masque au lieu
    de le re-envelopper a chaque frame. Un moteur sans unites de conteneur
-   ignore les declarations en cqw et garde le comportement d'avant. */
+   ignore les declarations en cqw et garde le comportement d'avant.
+
+   Le "3 px" soustrait dans ces calc est la somme des trois filets de 1 px
+   portes a droite des panneaux (le dernier n'en porte pas) : si le scheme des
+   filets change, ces calc doivent suivre, sinon les largeurs figees deriveront
+   de la geometrie reelle des panneaux. */
 #slot-domains .dm-deck {
   display: flex;
   gap: 0;
@@ -310,8 +315,10 @@ html #slot-domains [hidden] {
    largeur automatique d'avant.
 
    Le corps reste dans le flux meme quand le panneau est ferme : c'est
-   visibility (et opacity) qui le masque, plus l'attribut hidden. Les quatre
-   corps pesant dans la balance, la hauteur du deck est le maximum des quatre
+   visibility (et opacity) qui le masque, dans la regle de base ci-dessous et
+   sa contre-regle du panneau ouvert ; le script ne pose plus l'attribut hidden
+   sur le corps. Les quatre corps pesant dans la balance, la hauteur du deck
+   est le maximum des quatre
    dans TOUS les etats, y compris pendant la transition : aucun saut vertical
    quand on passe d'un panneau a l'autre. visibility les retire aussi de
    l'arbre d'accessibilite et de l'ordre de tabulation tant que le panneau est
@@ -645,10 +652,16 @@ html #slot-domains [hidden] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* #151 r151 : le selecteur du panneau ouvert est cite expressement. Sans lui,
+     la regle ".dm-pane.is-open .dm-pane-body" (specificite 1-3-0, desktop et
+     mobile) garde la main sur la transition du corps ouvert, quel que soit
+     l'ordre du fichier : le fondu et le depliage survivaient au reduced-motion
+     sur les moteurs qui ne bornent pas les durees au niveau moteur. */
   #slot-domains .dm-pane,
   #slot-domains .dm-pane-pip,
   #slot-domains .dm-chip,
   #slot-domains .dm-pane-body,
+  #slot-domains .dm-pane.is-open .dm-pane-body,
   #slot-domains .dm-body-in {
     transition: none;
   }

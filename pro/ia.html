@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="fr" data-ray="humain"
       data-title-fr="Comment je travaille avec l'IA | Alexandre Tostivint"
-      data-desc-fr="Ce que montre l'instantané figé du 2026-12-13 : sessions par agent, appels par outil, sessions par modèle et mémoire de projet, chaque valeur avec sa période et sa source."
+      data-desc-fr="L'instantané vérifié au 2026-12-18 : 3 076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source."
       data-title-en="How I work with AI | Alexandre Tostivint"
-      data-desc-en="What the frozen snapshot of 2026-12-13 shows: sessions per agent, calls per tool, sessions per model and project memory, each value with its period and its source.">
+      data-desc-en="The snapshot verified on 2026-12-18: 3 076 OpenCode, Vibe and Antigravity sessions, local Hex voice control and self-hosted Hindsight memory, every value with its period and its source.">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Comment je travaille avec l'IA | Alexandre Tostivint</title>
-<meta name="description" content="Ce que montre l'instantané figé du 2026-12-13 : sessions par agent, appels par outil, sessions par modèle et mémoire de projet, chaque valeur avec sa période et sa source." />
+<meta name="description" content="L'instantané vérifié au 2026-12-18 : 3 076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source." />
 <meta name="author" content="Alexandre Tostivint" />
 <!-- Partage social (carte #142) : memes balises que pro/index.html, avec
      l'URL de cette page. La carte img/og-card.png est generee par
@@ -17,7 +17,7 @@
      decrivent le partage de lien. -->
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Comment je travaille avec l'IA | Alexandre Tostivint" />
-<meta property="og:description" content="Ce que montre l&#x27;instantané figé du 2026-12-13 : sessions par agent, appels par outil, sessions par modèle et mémoire de projet, chaque valeur avec sa période et sa source." />
+<meta property="og:description" content="L&#x27;instantané vérifié au 2026-12-18 : 3 076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source." />
 <meta property="og:url" content="https://alexandre.tostivint.bzh/pro/ia.html" />
 <meta property="og:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
 <meta property="og:image:type" content="image/png" />
@@ -28,7 +28,7 @@
 <meta property="og:locale:alternate" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Comment je travaille avec l'IA | Alexandre Tostivint" />
-<meta name="twitter:description" content="Ce que montre l&#x27;instantané figé du 2026-12-13 : sessions par agent, appels par outil, sessions par modèle et mémoire de projet, chaque valeur avec sa période et sa source." />
+<meta name="twitter:description" content="L&#x27;instantané vérifié au 2026-12-18 : 3 076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source." />
 <meta name="twitter:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
 <meta name="twitter:image:alt" content="Alexandre Tostivint, architecte cloud senior : AWS, Azure, GCP, FinOps, agents IA ; 10+ ans IT, 8+ ans cloud, 300+ environnements, 6 certifications." />
 <!-- #142 : theme-color aligne sur les vraies couleurs --bg de pro/pro.css
@@ -38,13 +38,17 @@
 <meta name="theme-color" content="#0c1116" media="(prefers-color-scheme: dark)" />
 <link rel="preload" href="fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 <link rel="stylesheet" href="pro.css" />
-<!-- Une seule feuille de plus, et elle ne porte que la coquille : le lien de
-     retour et l espace du titre. Le bloc garde les classes de pro.css, donc
-     il se peint comme dans la section Missions de pro/index.html, sans une
-     deuxieme definition a tenir a jour. -->
+<!-- Carte at-agent-profile#154 : la page porte desormais son design FUI
+     (angles vifs, quatre equerres, barres proportionnelles, schema de
+     workflow, jauges) dans css/ia.css, en plus du lien de retour et de
+     l'espace du titre. Les jetons de couleur viennent de pro.css, donc les
+     quatre rendus (clair / sombre croises avec Humain / Administrateur)
+     restent ceux du skin Pro. -->
 <link rel="stylesheet" href="css/ia.css" />
-<!-- La sandbox WebMCP a sa propre feuille, pour ne rien ajouter a ia.css :
-     elle ne porte que la boite de la demonstration et ses boutons. -->
+<!-- La sandbox WebMCP et la carte a prompt copiable gardent leur propre
+     feuille, pour ne rien ajouter a ia.css : elle ne porte que la boite de
+     la demonstration, ses boutons et la carte visible au seul mode
+     Administrateur. -->
 <link rel="stylesheet" href="css/ia-sandbox.css" />
 <style>
 /* Garde-fou de langue : il ne depend pas de pro.css. Si la feuille externe
@@ -96,12 +100,16 @@ html[lang="en"] .fr-only { display: none; }
 
 <header class="hero ia-tete">
   <p class="ia-retour"><a href="index.html"><span class="l-fr" lang="fr">Retour au profil</span><span class="l-en" lang="en">Back to the profile</span></a></p>
+  <p class="ia-eyebrow"><span class="l-fr" lang="fr">À propos de cette page · Télémétrie vérifiée</span><span class="l-en" lang="en">About this page · Verified telemetry</span></p>
   <h1 id="t-ia"><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></h1>
-  <p class="lede"><span class="l-fr" lang="fr">Je travaille au quotidien avec des agents de code et d'orchestration : OpenCode, Antigravity, Vibe et Hermes se partagent l'exploration, l'écriture et la revue, avec une mémoire de travail écrite et des garde-fous de vérification avant publication. Ce qui suit est un instantané figé, arrêté au 2026-12-13 ; les sources sont listées en bas de page.</span><span class="l-en" lang="en">I work with code and orchestration agents every day: OpenCode, Antigravity, Vibe and Hermes share exploration, writing and review, backed by a written working memory and verification guardrails before anything ships. What follows is a fixed snapshot, cut on 2026-12-13; the sources are listed at the bottom of the page.</span></p>
+  <p class="lede"><span class="l-fr" lang="fr">Je n'utilise pas l'IA comme un gadget de chat, mais comme une chaîne d'ingénierie multi-agents pilotée en grande partie <strong>à la voix</strong> (Hex, en inférence GPU locale) : <strong>Antigravity</strong> pour le cadrage produit, les maquettes et la revue visuelle ; <strong>OpenCode</strong> et <strong>Mistral Vibe</strong> pour l'orchestration parallèle (workers, reviewers, exploration) ; et des garde-fous automatisés avant toute mise en ligne. Pas de chatbot qui parle à ma place ici : j'expose des données propres pour <em>votre</em> propre agent.</span><span class="l-en" lang="en">I do not use AI as a chat gadget, but as a multi-agent engineering chain largely driven <strong>by voice</strong> (Hex, on local GPU inference): <strong>Antigravity</strong> for product framing, mockups and visual review; <strong>OpenCode</strong> and <strong>Mistral Vibe</strong> for parallel orchestration (workers, reviewers, exploration); and automated guardrails before anything ships. No chatbot speaking in my place here: I expose clean data for <em>your</em> own agent.</span></p>
+  <p class="ia-meta"><span class="l-fr" lang="fr">Instantané arrêté au <strong>2026-12-18</strong> · Sources : <strong>opencode.db</strong> (table session_v2) · <strong>~/.vibe</strong> · <strong>~/.gemini/antigravity</strong> · <strong>Hex</strong> (usage.json &amp; history.json) · <strong>Hindsight</strong> auto-hébergé</span><span class="l-en" lang="en">Snapshot cut off on <strong>2026-12-18</strong> · Sources: <strong>opencode.db</strong> (session_v2 table) · <strong>~/.vibe</strong> · <strong>~/.gemini/antigravity</strong> · <strong>Hex</strong> (usage.json &amp; history.json) · self-hosted <strong>Hindsight</strong></span></p>
   <!-- La bande des commandes est la meme que celle de pro/index.html, moins le
        declencheur du mode, qui n a pas de section a reveler ici. pro.js pose la
        bascule Clair / Sombre en tete de cette bande, avec sa cle de memoire,
-       donc le theme suit exactement le meme mecanisme que la page Pro. -->
+       donc le theme suit exactement le meme mecanisme que la page Pro. Le mode
+       Administrateur reste joignable par la touche X, comme sur toute page qui
+       charge pro.js. -->
   <div class="switches">
     <div class="switch-lang" role="group" aria-label="Langue de la page" data-label-fr="Langue de la page" data-label-en="Page language">
       <button type="button" class="switch-btn" data-lang-set="fr" aria-pressed="true" lang="fr" title="Français">FR</button>
@@ -113,89 +121,372 @@ html[lang="en"] .fr-only { display: none; }
 
 <main id="contenu">
 
-<!-- Carte #60 : le bloc "Comment je travaille avec l IA" sort de la section
-     Missions de pro/index.html et devient cette page. Carte #91 : le texte
-     interne de cette page est retire. Les quatre chiffres, leurs libelles, les
-     quatre sous-blocs et leurs puces sont inchanges, la liste de sources aussi.
-     L intro est reecrite pour une page et non pour un extrait de section, et
-     trois notes disparaissent : le cout du volume publie, la banque de memoire
-     partagee entre projets et l absence de repartition par application. La
-     quatrieme valeur perd sa mention de diff git. Le sous-titre Sessions par
-     agent nomme les roles d orchestration, et la note de sources dit d ou
-     viennent les pages de memoire. Aucun chiffre nouveau ; deux mentions
-     chiffrees internes disparaissent avec leurs notes, le cout du volume
-     publie et le compte de diffs git indexes. La hierarchie des titres reste
-     celle d une page : le titre du bloc est le titre de la page, ses quatre
-     sous-titres sont un niveau en dessous. -->
-<section id="travail-ia" aria-labelledby="t-ia">
-  <ul class="facts">
-    <li>
-      <p class="fact-num">138</p>
-      <p class="fact-label"><span class="l-fr" lang="fr">sessions ouvertes</span><span class="l-en" lang="en">sessions opened</span></p>
-      <p class="fact-meta"><span class="l-fr" lang="fr">opencode.db, du 2026-11-16 au 2026-12-12</span><span class="l-en" lang="en">opencode.db, 2026-11-16 to 2026-12-12</span></p>
-    </li>
-    <li>
-      <p class="fact-num">386</p>
-      <p class="fact-label"><span class="l-fr" lang="fr">messages utilisateur, les prompts</span><span class="l-en" lang="en">user messages, the prompts</span></p>
-      <p class="fact-meta"><span class="l-fr" lang="fr">données arrêtées au 2026-12-13</span><span class="l-en" lang="en">data cut off on 2026-12-13</span></p>
-    </li>
-    <li>
-      <p class="fact-num">1 221 247 470</p>
-      <p class="fact-label"><span class="l-fr" lang="fr">tokens lus en cache</span><span class="l-en" lang="en">tokens read from cache</span></p>
-      <p class="fact-meta"><span class="l-fr" lang="fr">la lecture du cache domine le volume de tokens</span><span class="l-en" lang="en">cache read dominates the token volume</span></p>
-    </li>
-    <li>
-      <p class="fact-num">20</p>
-      <p class="fact-label"><span class="l-fr" lang="fr">pages de mémoire de projet</span><span class="l-en" lang="en">project memory pages</span></p>
-      <p class="fact-meta"><span class="l-fr" lang="fr">221 documents de conversation</span><span class="l-en" lang="en">221 conversation documents</span></p>
-    </li>
-  </ul>
+<!-- Carte at-agent-profile#154 : refonte complete de la page selon la maquette
+     validee le 2026-12-18. Toutes les valeurs sont celles de la mission,
+     verifiees localement au 2026-12-18, et leur pendant structure vit dans
+     data/stats.json, source de verite unique des statistiques IA, Hex et
+     Hindsight. Chaque chiffre garde sa periode et sa source. Le design suit la
+     maquette FUI : angles vifs, quatre equerres, barres proportionnelles,
+     schema de workflow, jauge de cache. Aucune donnee personnelle, aucun nom de
+     banque privee, aucun hostname interne. -->
 
-  <h2 class="sub-title"><span class="l-fr" lang="fr">Sessions par agent (rôles d'orchestration)</span><span class="l-en" lang="en">Sessions per agent (orchestration roles)</span></h2>
-  <ul class="tags"><li class="tag">worker 75</li><li class="tag">reviewer 43</li><li class="tag">explore 15</li><li class="tag">build 3</li><li class="tag">orchestrator 2</li></ul>
-
-  <h2 class="sub-title"><span class="l-fr" lang="fr">Appels par outil</span><span class="l-en" lang="en">Calls per tool</span></h2>
-  <ul class="tags"><li class="tag">shell 1631</li><li class="tag">execute 1660</li><li class="tag">read 693</li><li class="tag">edit 548</li><li class="tag">grep 217</li><li class="tag">subagent 162</li><li class="tag">hindsight_search_pages 147</li><li class="tag">write 72</li><li class="tag">question 68</li><li class="tag">todowrite 62</li></ul>
-
-  <h2 class="sub-title"><span class="l-fr" lang="fr">Sessions par modèle</span><span class="l-en" lang="en">Sessions per model</span></h2>
-  <ul class="tags"><li class="tag">deepseek-v4.1-flash 50</li><li class="tag">hy4-flash-free 51</li><li class="tag">glm-5.3 13</li><li class="tag">gemini-4-argon 7</li><li class="tag">mistral-large-4 4</li><li class="tag">deepseek-v4-pro 3</li><li class="tag">gpt-6-luna 3</li><li class="tag">zai-glm-5-3 2</li><li class="tag">mistral-large-4-0-3 2</li><li class="tag">subq-savant-1.4-free 1</li><li class="tag">kimi-k3.1-pro 1</li><li class="tag">hy4-flash 1</li></ul>
-
-  <h2 class="sub-title"><span class="l-fr" lang="fr">Sources de sessions</span><span class="l-en" lang="en">Session sources</span></h2>
-  <ul class="tags">
-    <li class="tag"><span class="l-fr" lang="fr">opencode.db, 138 sessions, du 2026-11-16 au 2026-12-12</span><span class="l-en" lang="en">opencode.db, 138 sessions, 2026-11-16 to 2026-12-12</span></li>
-    <li class="tag"><span class="l-fr" lang="fr">Antigravity, 31 fichiers de conversation, du 2026-07-10 au 2026-12-06</span><span class="l-en" lang="en">Antigravity, 31 conversation files, 2026-07-10 to 2026-12-06</span></li>
-    <li class="tag"><span class="l-fr" lang="fr">Vibe, 158 dossiers de session, dont 140 sessions et 18 sous-sessions, du 2026-11-18 au 2026-12-06</span><span class="l-en" lang="en">Vibe, 158 session folders, of which 140 sessions and 18 child sessions, 2026-11-18 to 2026-12-06</span></li>
-  </ul>
-  <p class="fact-note"><span class="l-fr" lang="fr">Les 20 pages de mémoire de projet viennent d'une banque partagée entre plusieurs projets, pas de ce dépôt seul.</span><span class="l-en" lang="en">The 20 project memory pages come from a bank shared across several projects, not from this repository alone.</span></p>
-
-  <ul class="xray-sources" aria-label="Sources de la page Travail avec l'IA" data-label-fr="Sources de la page Travail avec l'IA" data-label-en="AI work page sources">
-    <li>stats.html</li>
-    <li>opencode.db</li>
-    <li>Antigravity, Vibe</li>
-  </ul>
+<!-- 01 : les quatre chiffres cles -->
+<section id="volume" aria-labelledby="t-volume">
+  <p class="ia-sec"><span class="l-fr" lang="fr">01 · Volume réel mesuré</span><span class="l-en" lang="en">01 · Real measured volume</span></p>
+  <h2 id="t-volume"><span class="l-fr" lang="fr">Quatre repères sur mon usage local</span><span class="l-en" lang="en">Four benchmarks of my local usage</span></h2>
+  <div class="ia-fui">
+    <div class="ia-kpis">
+      <div class="ia-kpi">
+        <p class="ia-kpi-num">3 076</p>
+        <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">sessions ouvertes</span><span class="l-en" lang="en">sessions opened</span></p>
+        <p class="ia-kpi-sub"><span class="l-fr" lang="fr">OpenCode · Vibe · Antigravity, du 2026-07-10 au 2026-12-18</span><span class="l-en" lang="en">OpenCode · Vibe · Antigravity, 2026-07-10 to 2026-12-18</span></p>
+      </div>
+      <div class="ia-kpi">
+        <p class="ia-kpi-num"><span class="l-fr" lang="fr">9,70<span class="ia-unit"> Md</span></span><span class="l-en" lang="en">9.70<span class="ia-unit"> B</span></span></p>
+        <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">tokens traités</span><span class="l-en" lang="en">tokens processed</span></p>
+        <p class="ia-kpi-sub"><span class="l-fr" lang="fr">9 699 624 969 au total, 94,9 % lus en cache (opencode.db)</span><span class="l-en" lang="en">9 699 624 969 in total, 94,9 % read from cache (opencode.db)</span></p>
+      </div>
+      <div class="ia-kpi">
+        <p class="ia-kpi-num">4 077</p>
+        <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">prompts utilisateur</span><span class="l-en" lang="en">user prompts</span></p>
+        <p class="ia-kpi-sub"><span class="l-fr" lang="fr">62 244 tours assistant (opencode.db)</span><span class="l-en" lang="en">62 244 assistant turns (opencode.db)</span></p>
+      </div>
+      <div class="ia-kpi">
+        <p class="ia-kpi-num">21 757<span class="ia-unit"> +</span></p>
+        <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">appels d'outils</span><span class="l-en" lang="en">tool calls</span></p>
+        <p class="ia-kpi-sub"><span class="l-fr" lang="fr">somme du top 10 (opencode.db), le total tous outils est supérieur</span><span class="l-en" lang="en">top-10 sum (opencode.db), the all-tool total is higher</span></p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- Carte WebMCP (carte #121, retours images 25 et 27) : la porte d'entree
-     pour un agent, visible au seul mode Administrateur, comme le portail
-     Agent & WebMCP de pro/index.html (carte #89) qui mene a cette page. Le
-     prompt est montre en clair et copiable en un clic ; sans JavaScript le
-     mode Administrateur n'existe pas et la carte reste masquee, comme les
-     autres commandes du mode. Le texte copie est celui de la langue
-     affichee, lu dans la page, pas une chaine cachee du script. -->
-<section id="carte-webmcp" class="ia-webmcp" aria-labelledby="t-webmcp">
-  <h2 class="sub-title" id="t-webmcp"><span class="l-fr" lang="fr">Carte WebMCP : brancher un agent sur ce site</span><span class="l-en" lang="en">WebMCP card: connect an agent to this site</span></h2>
-  <p class="ia-webmcp-intro"><span class="l-fr" lang="fr">Un agent ne scrape pas ce site : <a href="../llms.txt">llms.txt</a> le mene a <a href="../index.md">index.md</a>, la source de verite. Quand le navigateur les expose, il appelle les outils WebMCP en lecture seule servis par <a href="../index.html">la page d'accueil</a> (<code>js/webmcp.js</code>) : <code>getProfile</code>, <code>listProjects</code>, <code>getContact</code>. Copiez le prompt ci-dessous dans votre agent ; la <a href="../index.html?skin=windows">version retro</a> sert le meme contenu sous le skin Windows XP.</span><span class="l-en" lang="en">An agent does not scrape this site: <a href="../llms.txt">llms.txt</a> leads to <a href="../index.md">index.md</a>, the source of truth. When the browser exposes them, it calls the read-only WebMCP tools served by <a href="../index.html">the home page</a> (<code>js/webmcp.js</code>): <code>getProfile</code>, <code>listProjects</code>, <code>getContact</code>. Copy the prompt below into your agent; the <a href="../index.html?skin=windows">retro version</a> serves the same content under the Windows XP skin.</span></p>
-  <pre class="ia-webmcp-prompt" id="webmcp-prompt" tabindex="0"><span class="l-fr" lang="fr">Pour répondre sur Alexandre Tostivint, lis directement https://alexandre.tostivint.bzh/llms.txt puis https://alexandre.tostivint.bzh/index.md (et https://alexandre.tostivint.bzh/projects.md pour les projets open source). Si ton navigateur expose les outils WebMCP de la page d'accueil (getProfile, listProjects, getContact), utilise-les en priorité. Réponds de façon synthétique à ma question, cite chaque chiffre avec sa période, n'invente aucune donnée manquante, et laisse toute prise de contact à un humain.</span><span class="l-en" lang="en">To answer about Alexandre Tostivint, read https://alexandre.tostivint.bzh/llms.txt directly, then https://alexandre.tostivint.bzh/index.md (and https://alexandre.tostivint.bzh/projects.md for the open source projects). If your browser exposes the home page's WebMCP tools (getProfile, listProjects, getContact), use them first. Answer my question concisely, cite every figure with its period, never invent missing data, and leave any contact step to a human.</span></pre>
-  <div class="ia-webmcp-actions">
-    <button type="button" class="mcp-tool-btn ia-webmcp-copie" id="webmcp-copie">
-      <span class="copy-libelle"><span class="l-fr" lang="fr">Copier le prompt</span><span class="l-en" lang="en">Copy the prompt</span></span>
-      <span class="copy-fait"><span class="l-fr" lang="fr">Copié</span><span class="l-en" lang="en">Copied</span></span>
-      <span class="copy-echec"><span class="l-fr" lang="fr">Copie impossible ici</span><span class="l-en" lang="en">Cannot copy here</span></span>
-    </button>
-    <a class="ia-webmcp-lien" href="../index.html"><span class="l-fr" lang="fr">Ouvrir la page d'accueil et ses outils</span><span class="l-en" lang="en">Open the home page and its tools</span></a>
-    <a class="ia-webmcp-lien" href="../index.html?skin=windows"><span class="l-fr" lang="fr">Ouvrir la version rétro</span><span class="l-en" lang="en">Open the retro version</span></a>
+<!-- 02 : repartition par plateforme -->
+<section id="plateformes" aria-labelledby="t-plateformes">
+  <p class="ia-sec"><span class="l-fr" lang="fr">02 · Répartition par environnement</span><span class="l-en" lang="en">02 · Split by environment</span></p>
+  <h2 id="t-plateformes"><span class="l-fr" lang="fr">Trois outils complémentaires, mesurés sur la même machine</span><span class="l-en" lang="en">Three complementary tools, measured on the same machine</span></h2>
+  <div class="ia-card ia-plat-grid">
+    <div class="ia-plat-row">
+      <div class="ia-plat-name">OpenCode <span class="ia-plat-detail"><span class="l-fr" lang="fr">825 sessions racines · 1 184 sous-sessions</span><span class="l-en" lang="en">825 root sessions · 1 184 child sessions</span></span></div>
+      <div class="ia-plat-track"><div class="ia-plat-fill" style="width: 65.3%"></div></div>
+      <div class="ia-plat-val">2 009 <span class="ia-plat-sub"><span class="l-fr" lang="fr">65,3 % · du 2026-08-19 au 2026-12-18</span><span class="l-en" lang="en">65,3 % · 2026-08-19 to 2026-12-18</span></span></div>
+    </div>
+    <div class="ia-plat-row">
+      <div class="ia-plat-name">Mistral Vibe <span class="ia-plat-detail"><span class="l-fr" lang="fr">Orchestration et workers parallèles</span><span class="l-en" lang="en">Orchestration and parallel workers</span></span></div>
+      <div class="ia-plat-track"><div class="ia-plat-fill is-vibe" style="width: 30.8%"></div></div>
+      <div class="ia-plat-val">947 <span class="ia-plat-sub"><span class="l-fr" lang="fr">30,8 % · du 2026-12-02 au 2026-12-18</span><span class="l-en" lang="en">30,8 % · 2026-12-02 to 2026-12-18</span></span></div>
+    </div>
+    <div class="ia-plat-row">
+      <div class="ia-plat-name">Antigravity <span class="ia-plat-detail"><span class="l-fr" lang="fr">49 espaces brain · maquettes et revue visuelle</span><span class="l-en" lang="en">49 brain spaces · mockups and visual review</span></span></div>
+      <div class="ia-plat-track"><div class="ia-plat-fill is-ag" style="width: 3.9%; min-width: 10px;"></div></div>
+      <div class="ia-plat-val">120 <span class="ia-plat-sub"><span class="l-fr" lang="fr">3,9 % · du 2026-07-10 au 2026-12-18</span><span class="l-en" lang="en">3,9 % · 2026-07-10 to 2026-12-18</span></span></div>
+    </div>
   </div>
-  <p class="sr-only" role="status" id="webmcp-annonce"></p>
+</section>
+
+<!-- 03 : schema de workflow. Deux SVG, un par langue : la feuille inline de
+     garde n en peint qu'un a la fois, et chacun porte son propre aria-label
+     dans sa langue. -->
+<section id="methode" aria-labelledby="t-methode">
+  <p class="ia-sec"><span class="l-fr" lang="fr">03 · Méthode</span><span class="l-en" lang="en">03 · Method</span></p>
+  <h2 id="t-methode"><span class="l-fr" lang="fr">Comment ce site est conçu, codé et vérifié</span><span class="l-en" lang="en">How this site is designed, coded and verified</span></h2>
+  <div class="ia-fui">
+    <div class="ia-wf-scroll">
+      <span class="l-fr" lang="fr"><svg class="ia-wf-svg" lang="fr" viewBox="0 0 880 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma de la méthode : Antigravity pour le cadrage et les maquettes, OpenCode et Mistral Vibe pour l'exécution parallèle, puis les gates de vérification et la source unique.">
+        <rect class="wf-bx" x="1" y="16" width="248" height="122" />
+        <text class="wf-kick" x="18" y="42">01 · CADRAGE &amp; MAQUETTES</text>
+        <text class="wf-name" x="18" y="66">Antigravity (Architecte)</text>
+        <text class="wf-line" x="18" y="90">· Maquettes HTML/SVG validées</text>
+        <text class="wf-line" x="18" y="110">· Découpage en tickets atomiques</text>
+        <text class="wf-meta" x="18" y="128">120 sessions · 49 espaces brain</text>
+        <line class="wf-arr" x1="250" y1="77" x2="312" y2="77" />
+        <polygon class="wf-head" points="312,72 322,77 312,82" />
+        <rect class="wf-bx wf-bx-accent" x="323" y="16" width="248" height="122" />
+        <text class="wf-kick" x="340" y="42">02 · EXÉCUTION PARALLÈLE</text>
+        <text class="wf-name" x="340" y="66">OpenCode &amp; Mistral Vibe</text>
+        <text class="wf-line" x="340" y="90">· Board Kanzo + worktrees isolés</text>
+        <text class="wf-line" x="340" y="110">· Rôles worker / reviewer / explore</text>
+        <text class="wf-meta" x="340" y="128">2 956 sessions cumulées</text>
+        <line class="wf-arr" x1="572" y1="77" x2="622" y2="77" />
+        <polygon class="wf-head" points="622,72 632,77 622,82" />
+        <rect class="wf-bx" x="633" y="16" width="246" height="122" />
+        <text class="wf-kick wf-kick-green" x="650" y="42">03 · GARDE-FOUS &amp; VÉRITÉ</text>
+        <text class="wf-name" x="650" y="66">Gates &amp; source unique</text>
+        <text class="wf-line" x="650" y="90">· data/content-model.json</text>
+        <text class="wf-line" x="650" y="110">· pro-gate (9/9) + model-gate (10/10)</text>
+        <text class="wf-meta" x="650" y="128">llms.txt · WebMCP · agent.json</text>
+      </svg></span>
+      <span class="l-en" lang="en"><svg class="ia-wf-svg" lang="en" viewBox="0 0 880 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Method schema: Antigravity for framing and mockups, OpenCode and Mistral Vibe for parallel execution, then verification gates and the single source.">
+        <rect class="wf-bx" x="1" y="16" width="248" height="122" />
+        <text class="wf-kick" x="18" y="42">01 · FRAMING &amp; MOCKUPS</text>
+        <text class="wf-name" x="18" y="66">Antigravity (Architect)</text>
+        <text class="wf-line" x="18" y="90">· Validated HTML/SVG mockups</text>
+        <text class="wf-line" x="18" y="110">· Split into atomic tickets</text>
+        <text class="wf-meta" x="18" y="128">120 sessions · 49 brain spaces</text>
+        <line class="wf-arr" x1="250" y1="77" x2="312" y2="77" />
+        <polygon class="wf-head" points="312,72 322,77 312,82" />
+        <rect class="wf-bx wf-bx-accent" x="323" y="16" width="248" height="122" />
+        <text class="wf-kick" x="340" y="42">02 · PARALLEL EXECUTION</text>
+        <text class="wf-name" x="340" y="66">OpenCode &amp; Mistral Vibe</text>
+        <text class="wf-line" x="340" y="90">· Kanzo board + isolated worktrees</text>
+        <text class="wf-line" x="340" y="110">· worker / reviewer / explore roles</text>
+        <text class="wf-meta" x="340" y="128">2 956 cumulative sessions</text>
+        <line class="wf-arr" x1="572" y1="77" x2="622" y2="77" />
+        <polygon class="wf-head" points="622,72 632,77 622,82" />
+        <rect class="wf-bx" x="633" y="16" width="246" height="122" />
+        <text class="wf-kick wf-kick-green" x="650" y="42">03 · GUARDRAILS &amp; TRUTH</text>
+        <text class="wf-name" x="650" y="66">Gates &amp; single source</text>
+        <text class="wf-line" x="650" y="90">· data/content-model.json</text>
+        <text class="wf-line" x="650" y="110">· pro-gate (9/9) + model-gate (10/10)</text>
+        <text class="wf-meta" x="650" y="128">llms.txt · WebMCP · agent.json</text>
+      </svg></span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 : telemetrie detaillee -->
+<section id="telemetrie" aria-labelledby="t-telemetrie">
+  <p class="ia-sec"><span class="l-fr" lang="fr">04 · Télémétrie détaillée (opencode.db &amp; Vibe)</span><span class="l-en" lang="en">04 · Detailed telemetry (opencode.db &amp; Vibe)</span></p>
+  <h2 id="t-telemetrie"><span class="l-fr" lang="fr">Rôles, outils, cache et modèles</span><span class="l-en" lang="en">Roles, tools, cache and models</span></h2>
+  <div class="ia-cols">
+    <div class="ia-card">
+      <h3 class="ia-card-h"><span class="l-fr" lang="fr">Rôles d'orchestration (OpenCode)</span><span class="l-en" lang="en">Orchestration roles (OpenCode)</span></h3>
+      <p class="ia-card-note"><span class="l-fr" lang="fr">opencode.db, table session_v2 · du 2026-08-19 au 2026-12-18</span><span class="l-en" lang="en">opencode.db, session_v2 table · 2026-08-19 to 2026-12-18</span></p>
+      <ul class="ia-bars">
+        <li class="ia-bar-item"><span class="ia-bar-k">worker</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:100%"></span></span><span class="ia-bar-v">868</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">hindsight-survey</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:50.6%"></span></span><span class="ia-bar-v">439</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">build</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:23.5%"></span></span><span class="ia-bar-v">204</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">reviewer</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:23.5%"></span></span><span class="ia-bar-v">204</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">explore</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:9.3%"></span></span><span class="ia-bar-v">81</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">orchestrator</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:6%"></span></span><span class="ia-bar-v">52</span></li>
+      </ul>
+
+      <h3 class="ia-card-h ia-card-h-gap"><span class="l-fr" lang="fr">Top appels d'outils (OpenCode)</span><span class="l-en" lang="en">Top tool calls (OpenCode)</span></h3>
+      <p class="ia-card-note"><span class="l-fr" lang="fr">opencode.db, table session_v2 · du 2026-08-19 au 2026-12-18</span><span class="l-en" lang="en">opencode.db, session_v2 table · 2026-08-19 to 2026-12-18</span></p>
+      <ul class="ia-bars">
+        <li class="ia-bar-item"><span class="ia-bar-k">execute</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:100%"></span></span><span class="ia-bar-v">8 566</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">shell</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:53.5%"></span></span><span class="ia-bar-v">4 586</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">read</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:36.3%"></span></span><span class="ia-bar-v">3 111</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">edit</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:22.2%"></span></span><span class="ia-bar-v">1 903</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">grep</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:12.8%"></span></span><span class="ia-bar-v">1 099</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k"><span class="l-fr" lang="fr">hindsight (mémoire)</span><span class="l-en" lang="en">hindsight (memory)</span></span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:12.8%"></span></span><span class="ia-bar-v">1 094</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">subagent</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:6.7%"></span></span><span class="ia-bar-v">572</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">todowrite</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:4.1%"></span></span><span class="ia-bar-v">352</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">glob</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:3%"></span></span><span class="ia-bar-v">261</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">write</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:2.5%"></span></span><span class="ia-bar-v">213</span></li>
+      </ul>
+    </div>
+
+    <div class="ia-stack">
+      <div class="ia-card">
+        <h3 class="ia-card-h"><span class="l-fr" lang="fr">Efficacité du prompt caching (FinOps LLM)</span><span class="l-en" lang="en">Prompt caching efficiency (LLM FinOps)</span></h3>
+        <p class="ia-card-note"><span class="l-fr" lang="fr">opencode.db · du 2026-08-19 au 2026-12-18 · 9 699 624 969 tokens au total</span><span class="l-en" lang="en">opencode.db · 2026-08-19 to 2026-12-18 · 9 699 624 969 tokens in total</span></p>
+        <div class="ia-seg" role="img" aria-label="Répartition des tokens : 94,9 % lus en cache, 4,7 % en entrée, 0,2 % de raisonnement, 0,2 % en sortie, 0,02 % d'écriture cache." data-label-fr="Répartition des tokens : 94,9 % lus en cache, 4,7 % en entrée, 0,2 % de raisonnement, 0,2 % en sortie, 0,02 % d'écriture cache." data-label-en="Token split: 94,9 % read from cache, 4,7 % input, 0,2 % reasoning, 0,2 % output, 0,02 % cache write.">
+          <div class="ia-seg-cache" style="flex: 94.9"></div>
+          <div class="ia-seg-in" style="flex: 4.65"></div>
+          <div class="ia-seg-out" style="flex: 0.45; min-width: 4px;"></div>
+        </div>
+        <div class="ia-legend">
+          <div><span class="ia-dot" style="background: var(--accent)"></span><span class="l-fr" lang="fr">Cache lu : <strong>9 202 657 953</strong> (94,9 %)</span><span class="l-en" lang="en">Cache read: <strong>9 202 657 953</strong> (94,9 %)</span></div>
+          <div><span class="ia-dot" style="background: var(--ia-2)"></span><span class="l-fr" lang="fr">Entrée : <strong>451 764 897</strong> (4,7 %)</span><span class="l-en" lang="en">Input: <strong>451 764 897</strong> (4,7 %)</span></div>
+          <div><span class="ia-dot" style="background: var(--ia-3)"></span><span class="l-fr" lang="fr">Raisonnement : <strong>24 002 759</strong> (0,2 %)</span><span class="l-en" lang="en">Reasoning: <strong>24 002 759</strong> (0,2 %)</span></div>
+          <div><span class="ia-dot" style="background: var(--ink-3)"></span><span class="l-fr" lang="fr">Sortie : <strong>19 529 403</strong> (0,2 %)</span><span class="l-en" lang="en">Output: <strong>19 529 403</strong> (0,2 %)</span></div>
+          <div><span class="ia-dot" style="background: var(--rule)"></span><span class="l-fr" lang="fr">Écriture cache : <strong>1 669 957</strong> (0,02 %)</span><span class="l-en" lang="en">Cache write: <strong>1 669 957</strong> (0,02 %)</span></div>
+        </div>
+      </div>
+
+      <div class="ia-card">
+        <h3 class="ia-card-h"><span class="l-fr" lang="fr">Montée en charge mensuelle (sessions)</span><span class="l-en" lang="en">Monthly ramp-up (sessions)</span></h3>
+        <div class="ia-months">
+          <div class="ia-m-col">
+            <div class="ia-m-bar-wrap"><span class="ia-m-num">21</span><div class="ia-m-bar" style="height:4px;"></div></div>
+            <span class="ia-m-lbl">2026-08</span>
+          </div>
+          <div class="ia-m-col">
+            <div class="ia-m-bar-wrap"><span class="ia-m-num">18</span><div class="ia-m-bar" style="height:3px;"></div></div>
+            <span class="ia-m-lbl">2026-09</span>
+          </div>
+          <div class="ia-m-col">
+            <div class="ia-m-bar-wrap"><span class="ia-m-num">452</span><div class="ia-m-bar" style="height:28px;"></div></div>
+            <span class="ia-m-lbl">2026-10</span>
+          </div>
+          <div class="ia-m-col">
+            <div class="ia-m-bar-wrap"><span class="ia-m-num">1 258</span><div class="ia-m-bar" style="height:72px;"></div></div>
+            <span class="ia-m-lbl">2026-11</span>
+          </div>
+          <div class="ia-m-col">
+            <div class="ia-m-bar-wrap">
+              <span class="ia-m-num">1 207</span>
+              <div class="ia-m-bar is-vibe" style="height:54px;" data-tooltip-fr="Vibe : 947" data-tooltip-en="Vibe: 947"></div>
+              <div class="ia-m-bar" style="height:15px;" data-tooltip-fr="OpenCode : 260" data-tooltip-en="OpenCode: 260"></div>
+            </div>
+            <span class="ia-m-lbl">2026-12</span>
+          </div>
+        </div>
+        <p class="ia-card-note"><span class="l-fr" lang="fr">Décembre en cours (arrêté au 2026-12-18) : 260 OpenCode (cyan) + 947 Mistral Vibe (vert). La courbe compte les sessions OpenCode (total 2 009) ; Antigravity n'y figure pas.</span><span class="l-en" lang="en">December in progress (cut off on 2026-12-18): 260 OpenCode (cyan) + 947 Mistral Vibe (green). The curve counts OpenCode sessions (total 2 009); Antigravity is not in it.</span></p>
+      </div>
+
+      <div class="ia-card">
+        <h3 class="ia-card-h"><span class="l-fr" lang="fr">Modèles les plus utilisés (OpenCode + Vibe)</span><span class="l-en" lang="en">Most used models (OpenCode + Vibe)</span></h3>
+        <p class="ia-card-note"><span class="l-fr" lang="fr">sessions par modèle · instantané au 2026-12-18</span><span class="l-en" lang="en">sessions per model · snapshot on 2026-12-18</span></p>
+        <ul class="ia-chips">
+          <li class="ia-chip">deepseek-v4.1-flash <b>1 071</b></li>
+          <li class="ia-chip">hy4-flash <b>628</b></li>
+          <li class="ia-chip">mistral-large-4 <b>237</b></li>
+          <li class="ia-chip">beam-free <b>81</b></li>
+          <li class="ia-chip">glm-5.3 <b>26</b></li>
+          <li class="ia-chip">Ornith-1.5-35B <span class="l-fr" lang="fr">(local)</span><span class="l-en" lang="en">(local)</span> <b>22</b></li>
+          <li class="ia-chip">nemotron-3.5-super-vl <b>20</b></li>
+          <li class="ia-chip">mistral-medium-3.5 <b>10</b></li>
+          <li class="ia-chip">mistral-5-0-flash <b>7</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 : pilotage vocal local (Hex) -->
+<section id="voix" aria-labelledby="t-voix">
+  <p class="ia-sec"><span class="l-fr" lang="fr">05 · Pilotage vocal 100 % local (Hex)</span><span class="l-en" lang="en">05 · 100 % local voice control (Hex)</span></p>
+  <h2 id="t-voix"><span class="l-fr" lang="fr">Dicter aux agents sans clavier ni API cloud</span><span class="l-en" lang="en">Dictating to agents without a keyboard or a cloud API</span></h2>
+  <div class="ia-cols">
+    <div class="ia-fui ia-fui-pad">
+      <div class="ia-mini-grid">
+        <div>
+          <p class="ia-kpi-num ia-kpi-num-sm">1 022</p>
+          <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">dictées locales</span><span class="l-en" lang="en">local dictations</span></p>
+          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">du 2026-12-05 au 2026-12-18 (13 jours)</span><span class="l-en" lang="en">2026-12-05 to 2026-12-18 (13 days)</span></p>
+        </div>
+        <div>
+          <p class="ia-kpi-num ia-kpi-num-sm">59 666</p>
+          <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">mots dictés</span><span class="l-en" lang="en">words dictated</span></p>
+          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">~133 mots/min · 7,5 h d'audio</span><span class="l-en" lang="en">~133 words/min · 7,5 h of audio</span></p>
+        </div>
+        <div>
+          <p class="ia-kpi-num ia-kpi-num-sm">513<span class="ia-unit"> ms</span></p>
+          <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">inférence moyenne</span><span class="l-en" lang="en">average inference</span></p>
+          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">100 % local sur GPU (zéro API cloud)</span><span class="l-en" lang="en">100 % local on GPU (zero cloud API)</span></p>
+        </div>
+        <div>
+          <p class="ia-kpi-num ia-kpi-num-sm">69<span class="ia-unit"> %</span></p>
+          <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">vers des agents IA</span><span class="l-en" lang="en">to AI agents</span></p>
+          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">Antigravity · OpenCode · Vibe (707 sur 1 022)</span><span class="l-en" lang="en">Antigravity · OpenCode · Vibe (707 of 1 022)</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ia-card">
+      <h3 class="ia-card-h"><span class="l-fr" lang="fr">Applications pilotées à la voix</span><span class="l-en" lang="en">Voice-driven applications</span></h3>
+      <p class="ia-card-note"><span class="l-fr" lang="fr">Hex usage.json &amp; history.json · du 2026-12-05 au 2026-12-18</span><span class="l-en" lang="en">Hex usage.json &amp; history.json · 2026-12-05 to 2026-12-18</span></p>
+      <ul class="ia-bars">
+        <li class="ia-bar-item"><span class="ia-bar-k">Antigravity</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:100%;background:var(--ia-3)"></span></span><span class="ia-bar-v">344</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">OpenCode Desktop</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:55.5%"></span></span><span class="ia-bar-v">191</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">Mistral Vibe</span><span class="ia-bar-t"><span class="ia-bar-f is-vibe" style="display:block;width:50%"></span></span><span class="ia-bar-v">172</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k"><span class="l-fr" lang="fr">Autres</span><span class="l-en" lang="en">Other</span></span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:91.6%;background:var(--ink-3)"></span></span><span class="ia-bar-v">315</span></li>
+      </ul>
+      <h3 class="ia-card-h ia-card-h-gap"><span class="l-fr" lang="fr">Modèles STT locaux (GGUF)</span><span class="l-en" lang="en">Local STT models (GGUF)</span></h3>
+      <ul class="ia-chips">
+        <li class="ia-chip">Cohere Transcribe 2 Nano <b>531</b></li>
+        <li class="ia-chip">Whisper large-v3-turbo <b>371</b></li>
+        <li class="ia-chip">Cohere Transcribe 2 <b>120</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 06 : memoire persistante (Hindsight auto-heberge, ingestion locale BC-250).
+     Rectification d'Alexandre du 2026-12-18 08:30 : aucune mention de l'ancien
+     outil de memoire non retenu sur ce projet, aucune donnee personnelle, aucun
+     nom de banque privee, aucun hostname interne : seuls l'architecture et les
+     volumes aggregates sont publies. -->
+<section id="memoire" aria-labelledby="t-memoire">
+  <p class="ia-sec"><span class="l-fr" lang="fr">06 · Mémoire persistante (Hindsight auto-hébergé)</span><span class="l-en" lang="en">06 · Persistent memory (self-hosted Hindsight)</span></p>
+  <h2 id="t-memoire"><span class="l-fr" lang="fr">Mémoire long terme des agents, ingestion 100 % locale</span><span class="l-en" lang="en">Long-term agent memory, 100 % local ingestion</span></h2>
+  <div class="ia-cols">
+    <div class="ia-fui ia-fui-pad">
+      <div class="ia-mini-grid">
+        <div>
+          <p class="ia-kpi-num ia-kpi-num-sm">116 208</p>
+          <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">nœuds mémoire</span><span class="l-en" lang="en">memory nodes</span></p>
+          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">58 456 faits · 35 085 observations · 22 667 expériences</span><span class="l-en" lang="en">58 456 world facts · 35 085 observations · 22 667 experiences</span></p>
+        </div>
+        <div>
+          <p class="ia-kpi-num ia-kpi-num-sm">5 530</p>
+          <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">documents ingérés</span><span class="l-en" lang="en">ingested documents</span></p>
+          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">historique Git, audits de code, transcriptions</span><span class="l-en" lang="en">Git history, code audits, transcripts</span></p>
+        </div>
+        <div>
+          <p class="ia-kpi-num ia-kpi-num-sm">64</p>
+          <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">banques isolées</span><span class="l-en" lang="en">isolated banks</span></p>
+          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">une par dépôt, partagée entre worktrees</span><span class="l-en" lang="en">one per repository, shared across worktrees</span></p>
+        </div>
+        <div>
+          <p class="ia-kpi-num ia-kpi-num-sm">1 094</p>
+          <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">consultations agents</span><span class="l-en" lang="en">agent consultations</span></p>
+          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">720 recherche · 374 lecture · 439 sessions survey</span><span class="l-en" lang="en">720 search · 374 read · 439 survey sessions</span></p>
+        </div>
+      </div>
+      <p class="ia-card-note"><span class="l-fr" lang="fr">Compteurs agrégés de l'instance Hindsight auto-hébergée, vérifiés au 2026-12-18.</span><span class="l-en" lang="en">Aggregated counters of the self-hosted Hindsight instance, verified on 2026-12-18.</span></p>
+    </div>
+
+    <div class="ia-card">
+      <h3 class="ia-card-h"><span class="l-fr" lang="fr">Architecture : Hindsight + ingestion LLM locale sur BC-250</span><span class="l-en" lang="en">Architecture: Hindsight + local LLM ingestion on BC-250</span></h3>
+      <p class="ia-para"><span class="l-fr" lang="fr">Le plugin <code>hindsight-coding-agents</code> s'appuie sur une instance <strong>Hindsight auto-hébergée</strong> : banques isolées par dépôt (partagées entre worktrees Git), ingestion automatique en arrière-plan (historique Git, audits de code, transcriptions), recherche hybride côté serveur sur des pages de synthèse maintenues à jour, synthèse profonde (reflect) et correction des faits obsolètes.</span><span class="l-en" lang="en">The <code>hindsight-coding-agents</code> plugin relies on a <strong>self-hosted Hindsight instance</strong>: isolated banks per repository (shared across Git worktrees), automatic background ingestion (Git history, code audits, transcripts), server-side hybrid search over maintained summary pages, deep synthesis (reflect) and correction of stale facts.</span></p>
+      <p class="ia-para"><span class="l-fr" lang="fr">L'extraction et la consolidation des faits tournent <strong>100 % en local sur une carte AMD BC-250</strong>, réveillée à la demande et éteinte en inactivité par <a href="https://github.com/atostivint/bc250-gateway">bc250-gateway</a> (projet open source, lien GitHub public) : zéro coût d'API cloud pour l'ingestion.</span><span class="l-en" lang="en">Fact extraction and consolidation run <strong>100 % locally on an AMD BC-250 card</strong>, woken on demand and shut down when idle by <a href="https://github.com/atostivint/bc250-gateway">bc250-gateway</a> (open source project, public GitHub link): zero cloud API cost for ingestion.</span></p>
+      <div class="ia-seg" role="img" aria-label="Répartition des 116 208 nœuds mémoire : 50,3 % de faits, 30,2 % d'observations, 19,5 % d'expériences." data-label-fr="Répartition des 116 208 nœuds mémoire : 50,3 % de faits, 30,2 % d'observations, 19,5 % d'expériences." data-label-en="Split of the 116 208 memory nodes: 50,3 % facts, 30,2 % observations, 19,5 % experiences.">
+        <div class="ia-seg-cache" style="flex: 50.3"></div>
+        <div class="ia-seg-in" style="flex: 30.2"></div>
+        <div class="ia-seg-out" style="flex: 19.5"></div>
+      </div>
+      <div class="ia-legend">
+        <div><span class="ia-dot" style="background: var(--accent)"></span><span class="l-fr" lang="fr">Faits (world) : <strong>58 456</strong></span><span class="l-en" lang="en">Facts (world): <strong>58 456</strong></span></div>
+        <div><span class="ia-dot" style="background: var(--ia-2)"></span><span class="l-fr" lang="fr">Observations : <strong>35 085</strong></span><span class="l-en" lang="en">Observations: <strong>35 085</strong></span></div>
+        <div><span class="ia-dot" style="background: var(--ia-3)"></span><span class="l-fr" lang="fr">Expériences : <strong>22 667</strong></span><span class="l-en" lang="en">Experiences: <strong>22 667</strong></span></div>
+        <div><span class="ia-dot" style="background: var(--ink-3)"></span><span class="l-fr" lang="fr">Ingestion : <strong>BC-250 local</strong></span><span class="l-en" lang="en">Ingestion: <strong>local BC-250</strong></span></div>
+      </div>
+      <p class="ia-card-note"><span class="l-fr" lang="fr">Confidentialité : seuls l'architecture et les volumes d'appels agrégés sont publiés. Aucune donnée personnelle, aucun nom de banque privée, aucun hostname interne.</span><span class="l-en" lang="en">Privacy: only the architecture and the aggregated call volumes are published. No personal data, no private bank name, no internal hostname.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 : couche machine. Les liens restent visibles dans les deux modes, comme
+     dans le pied de page ; la carte au prompt copiable garde le contrat de la
+     carte #121 : elle ne vit qu'au mode Administrateur (touche X), porte par la
+     regle html[data-ray="xray"] .ia-webmcp de css/ia-sandbox.css. -->
+<section id="couche-machine" aria-labelledby="t-machine">
+  <p class="ia-sec"><span class="l-fr" lang="fr">07 · Brancher votre propre agent sur ce site</span><span class="l-en" lang="en">07 · Connect your own agent to this site</span></p>
+  <h2 id="t-machine"><span class="l-fr" lang="fr">Couche machine : llms.txt, Agent Card et WebMCP</span><span class="l-en" lang="en">Machine layer: llms.txt, Agent Card and WebMCP</span></h2>
+  <div class="ia-card">
+    <p class="ia-para"><span class="l-fr" lang="fr">Plutôt qu'un chatbot gadget, le site expose ses faits en lecture seule via des fichiers Markdown et JSON structurés, une Agent Card A2A et des outils WebMCP natifs. En mode Administrateur (touche X), la carte ci-dessous donne le prompt à copier dans votre assistant.</span><span class="l-en" lang="en">Rather than a gadget chatbot, the site exposes its facts read-only through structured Markdown and JSON files, an A2A Agent Card and native WebMCP tools. In Administrator mode (X key), the card below gives the prompt to copy into your assistant.</span></p>
+    <div class="ia-act-row">
+      <a class="ia-act-btn" href="../llms.txt">llms.txt</a>
+      <a class="ia-act-btn" href="../index.md">index.md</a>
+      <a class="ia-act-btn" href="../.well-known/agent.json">/.well-known/agent.json</a>
+      <a class="ia-act-btn" href="../.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a>
+    </div>
+  </div>
+
+  <!-- Carte WebMCP (carte #121) : porte d'entree pour un agent, visible au seul
+       mode Administrateur, comme le portail Agent & WebMCP de pro/index.html
+       (carte #89) qui mene a cette page. Le prompt est montre en clair et
+       copiable en un clic ; sans JavaScript le mode Administrateur n'existe pas
+       et la carte reste masquee, comme les autres commandes du mode. Le texte
+       copie est celui de la langue affichee, lu dans la page, pas une chaine
+       cachee du script. -->
+  <section id="carte-webmcp" class="ia-webmcp" aria-labelledby="t-webmcp">
+    <h3 class="ia-card-h" id="t-webmcp"><span class="l-fr" lang="fr">Carte WebMCP : le prompt à copier</span><span class="l-en" lang="en">WebMCP card: the prompt to copy</span></h3>
+    <p class="ia-webmcp-intro"><span class="l-fr" lang="fr">Un agent ne scrape pas ce site : <a href="../llms.txt">llms.txt</a> le mene a <a href="../index.md">index.md</a>, la source de verite. Quand le navigateur les expose, il appelle les outils WebMCP en lecture seule servis par <a href="../index.html">la page d'accueil</a> (<code>js/webmcp.js</code>) : <code>getProfile</code>, <code>listProjects</code>, <code>getContact</code>.</span><span class="l-en" lang="en">An agent does not scrape this site: <a href="../llms.txt">llms.txt</a> leads to <a href="../index.md">index.md</a>, the source of truth. When the browser exposes them, it calls the read-only WebMCP tools served by <a href="../index.html">the home page</a> (<code>js/webmcp.js</code>): <code>getProfile</code>, <code>listProjects</code>, <code>getContact</code>.</span></p>
+    <pre class="ia-webmcp-prompt" id="webmcp-prompt" tabindex="0"><span class="l-fr" lang="fr">Pour répondre sur Alexandre Tostivint, lis directement https://alexandre.tostivint.bzh/llms.txt puis https://alexandre.tostivint.bzh/index.md (et https://alexandre.tostivint.bzh/projects.md pour les projets open source). Si ton navigateur expose les outils WebMCP de la page d'accueil (getProfile, listProjects, getContact), utilise-les en priorité. Réponds de façon synthétique à ma question, cite chaque chiffre avec sa période, n'invente aucune donnée manquante, et laisse toute prise de contact à un humain.</span><span class="l-en" lang="en">To answer about Alexandre Tostivint, read https://alexandre.tostivint.bzh/llms.txt directly, then https://alexandre.tostivint.bzh/index.md (and https://alexandre.tostivint.bzh/projects.md for the open source projects). If your browser exposes the home page's WebMCP tools (getProfile, listProjects, getContact), use them first. Answer my question concisely, cite every figure with its period, never invent missing data, and leave any contact step to a human.</span></pre>
+    <div class="ia-webmcp-actions">
+      <button type="button" class="mcp-tool-btn ia-webmcp-copie" id="webmcp-copie">
+        <span class="copy-libelle"><span class="l-fr" lang="fr">Copier le prompt</span><span class="l-en" lang="en">Copy the prompt</span></span>
+        <span class="copy-fait"><span class="l-fr" lang="fr">Copié</span><span class="l-en" lang="en">Copied</span></span>
+        <span class="copy-echec"><span class="l-fr" lang="fr">Copie impossible ici</span><span class="l-en" lang="en">Cannot copy here</span></span>
+      </button>
+      <a class="ia-webmcp-lien" href="../index.html"><span class="l-fr" lang="fr">Ouvrir la page d'accueil et ses outils</span><span class="l-en" lang="en">Open the home page and its tools</span></a>
+      <a class="ia-webmcp-lien" href="../index.html?skin=windows"><span class="l-fr" lang="fr">Ouvrir la version rétro</span><span class="l-en" lang="en">Open the retro version</span></a>
+    </div>
+    <p class="sr-only" role="status" id="webmcp-annonce"></p>
+  </section>
 </section>
 
 <!-- Module 03 du labo : la forme seulement, une colonne de boutons a gauche
@@ -204,10 +495,10 @@ html[lang="en"] .fr-only { display: none; }
      ici : les vrais outils WebMCP sont getProfile, listProjects et getContact,
      servis par js/webmcp.js sur la page d accueil. Les valeurs du labo etaient
      ecrites a la main et ne sont pas recopiees : js/ia-sandbox.js reconstruit
-     des exemples depuis data/content-model.json. Le point d entree en un clic
-     existe deja : en mode Administrateur, le bouton "Ouvrir la page IA" de
-     pro/index.html mene a cette page. -->
+     des exemples depuis data/content-model.json. La sandbox est conservee telle
+     quelle par la carte at-agent-profile#154. -->
 <section id="sandbox-webmcp" class="ia-sandbox" aria-labelledby="t-sandbox">
+  <p class="ia-sec"><span class="l-fr" lang="fr">08 · Sandbox interactive</span><span class="l-en" lang="en">08 · Interactive sandbox</span></p>
   <h2 class="sub-title" id="t-sandbox"><span class="l-fr" lang="fr">Sandbox WebMCP : exemples de réponses</span><span class="l-en" lang="en">WebMCP sandbox: example responses</span></h2>
   <p class="ia-sandbox-intro">
     <span class="l-fr" lang="fr">Un agent ne scrape pas cette page : <a href="../llms.txt">llms.txt</a> le mène à <a href="../index.md">index.md</a>, la source de vérité. Quand le navigateur les expose, il appelle les outils servis par <code>js/webmcp.js</code> : <code>getProfile</code>, <code>listProjects</code>, <code>getContact</code>. La sandbox simule ces réponses depuis <code>data/content-model.json</code>, sans outil appelé ici.</span>
@@ -227,6 +518,17 @@ html[lang="en"] .fr-only { display: none; }
   <p class="ia-sandbox-statique"><span class="l-fr" lang="fr">Sans JavaScript, la démonstration n'affiche aucune réponse : les boutons et le panneau sont masqués plutôt que laissés inertes. Les règles pour agents et les faits restent lisibles dans <a href="../index.md">index.md</a> et <a href="../llms.txt">llms.txt</a>.</span><span class="l-en" lang="en">Without JavaScript the demo shows no response: the buttons and panel are hidden rather than left inert. The agent rules and the facts remain readable in <a href="../index.md">index.md</a> and <a href="../llms.txt">llms.txt</a>.</span></p>
   <p class="sr-only" role="status" id="sandbox-annonce"></p>
 </section>
+
+<p class="ia-footnote"><span class="l-fr" lang="fr">Périmètre : instantané local vérifié le 2026-12-18 (opencode.db table session_v2 : 2 009 sessions, du 2026-08-19 au 2026-12-18 ; ~/.vibe/logs/session/unified : 947 sessions, du 2026-12-02 au 2026-12-18 ; ~/.gemini/antigravity/conversations : 120 sessions, du 2026-07-10 au 2026-12-18 ; Hex usage.json et history.json : 1 022 dictées et 59 666 mots, du 2026-12-05 au 2026-12-18 ; instance Hindsight auto-hébergée : compteurs agrégés au 2026-12-18). Aucune valeur estimée ou inventée. Données structurées : <a href="../data/stats.json">data/stats.json</a>.</span><span class="l-en" lang="en">Scope: local snapshot verified on 2026-12-18 (opencode.db session_v2 table: 2 009 sessions, 2026-08-19 to 2026-12-18; ~/.vibe/logs/session/unified: 947 sessions, 2026-12-02 to 2026-12-18; ~/.gemini/antigravity/conversations: 120 sessions, 2026-07-10 to 2026-12-18; Hex usage.json and history.json: 1 022 dictations and 59 666 words, 2026-12-05 to 2026-12-18; self-hosted Hindsight instance: aggregated counters on 2026-12-18). No estimated or invented value. Structured data: <a href="../data/stats.json">data/stats.json</a>.</span></p>
+
+<ul class="xray-sources" aria-label="Sources de la page Travail avec l'IA" data-label-fr="Sources de la page Travail avec l'IA" data-label-en="AI work page sources">
+  <li>data/stats.json</li>
+  <li>opencode.db (table session_v2)</li>
+  <li>~/.vibe/logs/session/unified</li>
+  <li>~/.gemini/antigravity/conversations</li>
+  <li><span class="l-fr" lang="fr">Hex usage.json et history.json</span><span class="l-en" lang="en">Hex usage.json and history.json</span></li>
+  <li><span class="l-fr" lang="fr">instance Hindsight auto-hébergée (compteurs agrégés)</span><span class="l-en" lang="en">self-hosted Hindsight instance (aggregated counters)</span></li>
+</ul>
 </main>
 
 <footer class="pied">
@@ -247,8 +549,8 @@ html[lang="en"] .fr-only { display: none; }
 <!-- pro.js porte les gestes de la page : la bascule FR / EN avec sa memoire,
      la bascule Clair / Sombre posee dans la bande ci-dessus, le raccourci X du
      mode, et le halo du fond. Il sort sans bruit de ce qu il ne trouve pas :
-     ni declencheur de mode, ni boite, ni bouton de copie, ni explorateur ici,
-     et aucune de ces absences ne peint une commande morte. -->
+     ni declencheur de mode, ni boite, ni bouton de copie du profil, ni
+     explorateur ici, et aucune de ces absences ne peint une commande morte. -->
 <script src="pro.js" defer></script>
 <script src="js/ia-sandbox.js" defer></script>
 </body>

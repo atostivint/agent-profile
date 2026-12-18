@@ -1,20 +1,212 @@
 {
-  "source": "stats.html",
-  "about": "Figures published in the System Properties sheet. Every value is copied from the rendered page; none is estimated or recomputed here.",
-  "store": "opencode.db",
-  "storeType": "session store, SQLite",
-  "period": {
-    "from": "2026-11-16",
-    "to": "2026-12-03"
+  "snapshot": "2026-12-18",
+  "about": {
+    "fr": "Source de verite unique des statistiques IA, Hex et Hindsight publiees sur pro/ia.html. Instantane local verifie le 2026-12-18 par le bureau : aucune valeur estimee, recomposee ou inventee, et chaque chiffre porte sa periode et sa source.",
+    "en": "Single source of truth for the AI, Hex and Hindsight statistics published on pro/ia.html. Local snapshot verified on 2026-12-18 by the office: no estimated, recomputed or invented value, and every figure carries its period and its source."
   },
-  "dataCutOff": "2026-12-04",
-  "sessions": 126,
-  "prompts": 341,
-  "tokens": {
-    "cacheRead": 1136431086,
-    "input": 45741469,
-    "output": 1823905,
-    "reasoning": 1747773,
-    "cacheWrite": 261029
+  "sessions": {
+    "label": {
+      "fr": "sessions IA consolidees (OpenCode, Mistral Vibe, Antigravity)",
+      "en": "consolidated AI sessions (OpenCode, Mistral Vibe, Antigravity)"
+    },
+    "total": 3076,
+    "period": { "from": "2026-07-10", "to": "2026-12-18" },
+    "platforms": [
+      {
+        "id": "opencode",
+        "name": "OpenCode",
+        "store": "opencode.db, table session_v2",
+        "sessions": 2009,
+        "rootSessions": 825,
+        "childSessions": 1184,
+        "period": { "from": "2026-08-19", "to": "2026-12-18" },
+        "prompts": 4077,
+        "assistantTurns": 62244
+      },
+      {
+        "id": "vibe",
+        "name": "Mistral Vibe",
+        "store": "~/.vibe/logs/session/unified",
+        "sessions": 947,
+        "period": { "from": "2026-12-02", "to": "2026-12-18" }
+      },
+      {
+        "id": "antigravity",
+        "name": "Antigravity",
+        "store": "~/.gemini/antigravity/conversations",
+        "sessions": 120,
+        "brainSpaces": 49,
+        "period": { "from": "2026-07-10", "to": "2026-12-18" }
+      }
+    ],
+    "monthly": {
+      "scope": {
+        "fr": "sessions OpenCode par mois (la courbe totalise 2 009) ; Mistral Vibe demarre en decembre 2026 et Antigravity n'y figure pas",
+        "en": "OpenCode sessions per month (the curve totals 2,009); Mistral Vibe starts in December 2026 and Antigravity is not in it"
+      },
+      "opencode": [
+        { "month": "2026-08", "sessions": 21 },
+        { "month": "2026-09", "sessions": 18 },
+        { "month": "2026-10", "sessions": 452 },
+        { "month": "2026-11", "sessions": 1258 },
+        {
+          "month": "2026-12",
+          "sessions": 260,
+          "note": {
+            "fr": "mois en cours, arrete au 2026-12-18",
+            "en": "month in progress, cut off on 2026-12-18"
+          }
+        }
+      ],
+      "vibe": [
+        {
+          "month": "2026-12",
+          "sessions": 947,
+          "note": {
+            "fr": "mois en cours, arrete au 2026-12-18",
+            "en": "month in progress, cut off on 2026-12-18"
+          }
+        }
+      ]
+    },
+    "rolesOpenCode": {
+      "store": "opencode.db, table session_v2",
+      "period": { "from": "2026-08-19", "to": "2026-12-18" },
+      "entries": [
+        { "role": "worker", "sessions": 868 },
+        { "role": "hindsight-survey", "sessions": 439 },
+        { "role": "build", "sessions": 204 },
+        { "role": "reviewer", "sessions": 204 },
+        { "role": "explore", "sessions": 81 },
+        { "role": "orchestrator", "sessions": 52 }
+      ]
+    },
+    "topToolsOpenCode": {
+      "store": "opencode.db, table session_v2",
+      "period": { "from": "2026-08-19", "to": "2026-12-18" },
+      "entries": [
+        { "tool": "execute", "calls": 8566 },
+        { "tool": "shell", "calls": 4586 },
+        { "tool": "read", "calls": 3111 },
+        { "tool": "edit", "calls": 1903 },
+        { "tool": "grep", "calls": 1099 },
+        { "tool": "hindsight (search + read)", "calls": 1094 },
+        { "tool": "subagent", "calls": 572 },
+        { "tool": "todowrite", "calls": 352 },
+        { "tool": "glob", "calls": 261 },
+        { "tool": "write", "calls": 213 }
+      ]
+    },
+    "topModels": {
+      "scope": {
+        "fr": "OpenCode + Mistral Vibe",
+        "en": "OpenCode + Mistral Vibe"
+      },
+      "entries": [
+        { "model": "deepseek-v4.1-flash", "sessions": 1071 },
+        { "model": "hy4-flash", "sessions": 628 },
+        { "model": "mistral-large-4", "sessions": 237 },
+        { "model": "beam-free", "sessions": 81 },
+        { "model": "glm-5.3", "sessions": 26 },
+        { "model": "Ornith-1.5-35B", "sessions": 22, "local": true },
+        { "model": "nemotron-3.5-super-vl", "sessions": 20 },
+        { "model": "mistral-medium-3.5", "sessions": 10 },
+        { "model": "mistral-5-0-flash", "sessions": 7 }
+      ]
+    }
+  },
+  "tokensOpenCode": {
+    "store": "opencode.db, table session_v2",
+    "period": { "from": "2026-08-19", "to": "2026-12-18" },
+    "total": 9699624969,
+    "cacheRead": 9202657953,
+    "cacheReadSharePercent": 94.9,
+    "input": 451764897,
+    "reasoning": 24002759,
+    "output": 19529403,
+    "cacheWrite": 1669957
+  },
+  "hex": {
+    "about": {
+      "fr": "Pilotage vocal 100 % local : dictees traitees par inference GPU locale, zero API cloud.",
+      "en": "100 % local voice control: dictations processed by local GPU inference, zero cloud API."
+    },
+    "store": "Hex, usage.json & history.json",
+    "period": { "from": "2026-12-05", "to": "2026-12-18", "days": 13 },
+    "dictations": 1022,
+    "wordsDictated": 59666,
+    "audioHours": 7.5,
+    "wordsPerMinute": 133,
+    "avgInferenceMs": 513,
+    "apps": [
+      { "app": "Antigravity", "dictations": 344 },
+      { "app": "OpenCode Desktop", "dictations": 191 },
+      { "app": "Mistral Vibe", "dictations": 172 },
+      { "app": "autres", "dictations": 315 }
+    ],
+    "shareToAiAgentsPercent": 69,
+    "shareToAiAgentsScope": {
+      "fr": "Antigravity, OpenCode Desktop et Mistral Vibe, soit 707 dictées sur 1 022",
+      "en": "Antigravity, OpenCode Desktop and Mistral Vibe, that is 707 dictations out of 1,022"
+    },
+    "sttModels": [
+      { "model": "Cohere Transcribe 2 Nano", "dictations": 531 },
+      { "model": "Whisper large-v3-turbo", "dictations": 371 },
+      { "model": "Cohere Transcribe 2", "dictations": 120 }
+    ],
+    "sttFormat": "GGUF, local"
+  },
+  "hindsight": {
+    "about": {
+      "fr": "Memoire persistante des agents : instance Hindsight auto-hebergee (plugin hindsight-coding-agents), compteurs aggregates verifies au 2026-12-18.",
+      "en": "Persistent agent memory: self-hosted Hindsight instance (hindsight-coding-agents plugin), aggregated counters verified on 2026-12-18."
+    },
+    "snapshot": "2026-12-18",
+    "nodes": {
+      "total": 116208,
+      "worldFacts": 58456,
+      "observations": 35085,
+      "experiences": 22667
+    },
+    "documentsIngested": 5530,
+    "documentsScope": {
+      "fr": "historique Git, audits de code et transcriptions",
+      "en": "Git history, code audits and transcripts"
+    },
+    "memoryBanks": 64,
+    "memoryBanksScope": {
+      "fr": "une banque isolee par depot, partagee entre worktrees Git",
+      "en": "one isolated bank per repository, shared across Git worktrees"
+    },
+    "consultations": {
+      "total": 1094,
+      "searchPages": 720,
+      "readPage": 374
+    },
+    "surveySessionsOpenCode": 439,
+    "architecture": {
+      "fr": [
+        "banques isolees par depot, partagees entre worktrees Git",
+        "ingestion automatique en arriere-plan : historique Git, audits de code, transcriptions",
+        "recherche hybride cote serveur sur des pages de synthese maintenues a jour, synthese profonde (reflect) et correction des faits obsoletes"
+      ],
+      "en": [
+        "isolated banks per repository, shared across Git worktrees",
+        "automatic background ingestion: Git history, code audits, transcripts",
+        "server-side hybrid search over maintained summary pages, deep synthesis (reflect) and correction of stale facts"
+      ]
+    },
+    "ingestion": {
+      "mode": {
+        "fr": "instance Hindsight auto-hebergee ; ingestion et consolidation LLM tournant 100 % en local sur une carte AMD BC-250, reveillee a la demande et eteinte en inactivite par le projet open source bc250-gateway ; zero cout d'API cloud pour l'ingestion",
+        "en": "self-hosted Hindsight instance; LLM ingestion and consolidation running 100 % locally on an AMD BC-250 card, woken on demand and shut down when idle by the open source project bc250-gateway; zero cloud API cost for ingestion"
+      },
+      "gateway": "bc250-gateway",
+      "gatewayUrl": "https://github.com/atostivint/bc250-gateway"
+    },
+    "privacy": {
+      "fr": "Confidentialite : seuls l'architecture et les volumes d'appels aggregates sont publies. Aucune donnee personnelle, aucun nom de banque privee, aucun hostname interne.",
+      "en": "Privacy: only the architecture and the aggregated call volumes are published. No personal data, no private bank name, no internal hostname."
+    }
   }
 }

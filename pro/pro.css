@@ -50,7 +50,7 @@
 
 /* Le rendu d'un moteur sans JavaScript reste le clair editorial : la porte #42
    compare cet etat a l'arbre parent, et l'attribut qui ferait basculer le
-   defaut avant la premiere peinture vit dans pro/index.html, fichier de la
+   defaut avant la premiere peinture vit dans index.html (racine), fichier de la
    carte #46. Le sombre par defaut arrive avec la classe js, posee par le script
    en tete de page pendant l'analyse du document, donc avant la premiere
    peinture : aucun flash, et un choix clair memorise est repose par pro.js. */
@@ -1909,7 +1909,7 @@ html.is-locked {
 }
 
 /* La carte #89 a retire du document les notes qui portaient ce role : plus de
-   .xray-only, plus de liste .xray-sources dans pro/index.html. La regle qui
+   .xray-only, plus de liste .xray-sources dans index.html (racine). La regle qui
    les montrait au mode avance est donc tombee avec elles, et .xray-sources
    garde plus bas la sienne, parce que pro/ia.html porte encore la classe. */
 

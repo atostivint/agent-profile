@@ -52,7 +52,7 @@
       var paire = promptCarte.querySelector(langueCarte === 'en' ? '.l-en' : '.l-fr');
       if (!paire) { return ''; }
       /* Le fichier est en CRLF : le presse-papiers recoit du LF, comme la
-         chaine que pro.js copie sur pro/index.html. */
+         chaine que pro.js copie sur index.html (racine). */
       return paire.textContent.replace(/\r\n/g, '\n').replace(/^\s+|\s+$/g, '');
     }
 

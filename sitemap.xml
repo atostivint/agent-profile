@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://alexandre.tostivint.bzh/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://alexandre.tostivint.bzh/pro/ia.html</loc>
@@ -13,7 +13,11 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://alexandre.tostivint.bzh/stats.html</loc>
+    <loc>https://alexandre.tostivint.bzh/legacy/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://alexandre.tostivint.bzh/legacy/stats.html</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
@@ -21,7 +25,7 @@
     <lastmod>2026-12-05</lastmod>
   </url>
   <url>
-    <loc>https://alexandre.tostivint.bzh/projects.html</loc>
+    <loc>https://alexandre.tostivint.bzh/legacy/projects.html</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

@@ -25,7 +25,7 @@
    l'etat modules bloques. En data URI baseline, sans reseau ni passes de
    decodage progressif, le rendu est identique dans les deux etats.
    Objet autonome : aucune classe de langue n est stylee ici, le garde-fou
-   inline de pro/index.html decide seul de .l-fr / .l-en. Les couleurs des deux
+   inline de index.html (racine) decide seul de .l-fr / .l-en. Les couleurs des deux
    faces sont fixes, comme celles de la boite UAC : elles ne dependent ni du
    theme clair/sombre, ni du mode Administrateur, et se mesurent une fois. */
 

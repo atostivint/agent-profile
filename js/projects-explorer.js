@@ -389,7 +389,7 @@
     button.setAttribute('aria-controls', 'proj-detail');
     button.setAttribute('aria-expanded', 'false');
     const ico = node('img');
-    ico.setAttribute('src', project.icon);
+    ico.setAttribute('src', srcCatalogue(project.icon));
     ico.setAttribute('alt', '');
     ico.setAttribute('width', '32');
     ico.setAttribute('height', '32');
@@ -445,7 +445,7 @@
     img.setAttribute('decoding', 'async');
     if (header && header.src) {
       img.className = 'proj-hero-img';
-      img.setAttribute('src', header.src);
+      img.setAttribute('src', srcCatalogue(header.src));
       if (header.width) img.setAttribute('width', String(header.width));
       if (header.height) img.setAttribute('height', String(header.height));
       const altEn = header.altEn || project.name;
@@ -454,7 +454,7 @@
       img.setAttribute('data-alt-fr', altFr);
       img.setAttribute('alt', langNow() === 'fr' ? altFr : altEn);
     } else {
-      img.setAttribute('src', project.icon);
+      img.setAttribute('src', srcCatalogue(project.icon));
       img.setAttribute('width', '96');
       img.setAttribute('height', '96');
       img.setAttribute('alt', '');
@@ -612,10 +612,18 @@
       if (cell) cell.hidden = true; else statusCount.hidden = true;
     }
   };
+  /* Les chemins du catalogue (icon, header.src) sont relatifs a la racine
+     du site ; cette page est servie a /legacy/ depuis at-agent-profile#152,
+     donc un chemin relatif y est prefixe par '../'. Un chemin deja absolu
+     (racine ou URL complete) est laisse tel quel. */
+  const srcCatalogue = chemin => {
+    const c = String(chemin == null ? '' : chemin);
+    return /^(?:[a-z]+:)?\/\//i.test(c) || c.charAt(0) === '/' ? c : '../' + c.replace(/^\.\//, '');
+  };
   const boot = async () => {
     let catalogue = null;
     try {
-      const res = await fetch('data/projects.json', { cache: 'no-store' });
+      const res = await fetch('../data/projects.json', { cache: 'no-store' });
       if (res.ok) catalogue = await res.json();
     } catch (e) { catalogue = null; }
     if (!catalogue || !Array.isArray(catalogue.projects) || !catalogue.projects.length) { failed(); return; }

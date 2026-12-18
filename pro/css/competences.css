@@ -1,7 +1,7 @@
 
 /* Module competences (#95) : inventaire complet en table FUI a deux colonnes,
    avec filtre instantane, repli et infobox flottante. Feuille chargee par
-   pro/index.html juste apres css/domains.css, avant le garde-fou de langue.
+   index.html (racine) juste apres css/domains.css, avant le garde-fou de langue.
 
    Cette feuille ne vise que #competences et ses descendants. Elle ne style
    jamais .l-fr, .l-en, .fr-only ni .en-only : la bascule de langue reste au

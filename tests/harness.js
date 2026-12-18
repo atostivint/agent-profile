@@ -140,7 +140,7 @@
     const socialOk = meta('property', 'og:type') === 'profile' &&
                      meta('property', 'og:title') === title &&
                      meta('property', 'og:description') === description &&
-                     meta('property', 'og:url') === 'https://alexandre.tostivint.bzh/' &&
+                     meta('property', 'og:url') === 'https://alexandre.tostivint.bzh/legacy/' &&
                      meta('name', 'twitter:card') === 'summary_large_image' &&
                      meta('name', 'twitter:title') === title &&
                      meta('name', 'twitter:description') === description &&
@@ -375,7 +375,7 @@
       iconServed = iconRes.status === 200;
     } catch (e) { iconServed = false; }
     try {
-      const robotsRes = await fetch(new URL('robots.txt', w().location.href), { cache: 'no-store' });
+      const robotsRes = await fetch(new URL('/robots.txt', w().location.href), { cache: 'no-store' });
       const robotsText = robotsRes.status === 200 ? await robotsRes.text() : '';
       const hasSitemap = /^Sitemap:\s*https:\/\/alexandre\.tostivint\.bzh\/sitemap\.xml\s*$/m.test(robotsText);
       const hasAiBots = ['OAI-SearchBot', 'GPTBot', 'PerplexityBot', 'ClaudeBot']
@@ -384,7 +384,7 @@
       robotsDetail = robotsRes.status + '/' + hasSitemap + '/' + hasAiBots;
     } catch (e) { robotsDetail = 'error'; }
     try {
-      const llmsRes = await fetch(new URL('llms.txt', w().location.href), { cache: 'no-store' });
+      const llmsRes = await fetch(new URL('/llms.txt', w().location.href), { cache: 'no-store' });
       const llmsText = llmsRes.status === 200 ? await llmsRes.text() : '';
       llmsOk = llmsRes.status === 200 &&
                llmsText.indexOf('https://alexandre.tostivint.bzh/index.md') >= 0 &&
@@ -393,7 +393,7 @@
       llmsDetail = llmsRes.status + '/' + llmsOk;
     } catch (e) { llmsDetail = 'error'; }
     try {
-      const sitemapRes = await fetch(new URL('sitemap.xml', w().location.href), { cache: 'no-store' });
+      const sitemapRes = await fetch(new URL('/sitemap.xml', w().location.href), { cache: 'no-store' });
       const sitemapText = sitemapRes.status === 200 ? await sitemapRes.text() : '';
       /* The sitemap is parsed as XML, not matched with regexes, and the
          lastmod dates are no longer pinned: the frozen list broke on every
@@ -406,9 +406,10 @@
       const expected = ['https://alexandre.tostivint.bzh/',
                         'https://alexandre.tostivint.bzh/pro/ia.html',
                         'https://alexandre.tostivint.bzh/index.md',
-                        'https://alexandre.tostivint.bzh/stats.html',
+                        'https://alexandre.tostivint.bzh/legacy/',
+                        'https://alexandre.tostivint.bzh/legacy/stats.html',
                         'https://alexandre.tostivint.bzh/projects.md',
-                        'https://alexandre.tostivint.bzh/projects.html'];
+                        'https://alexandre.tostivint.bzh/legacy/projects.html'];
       const xml = new DOMParser().parseFromString(sitemapText, 'application/xml');
       const root = xml.documentElement;
       const wellFormed = xml.getElementsByTagName('parsererror').length === 0 &&
@@ -436,7 +437,7 @@
     let ogImageServed = false;
     let ogImageDetail = 'not fetched';
     try {
-      const ogSrc = new URL('img/og-card.png', w().location.href);
+      const ogSrc = new URL('/img/og-card.png', w().location.href);
       const ogRes = await fetch(ogSrc, { cache: 'no-store' });
       const ogType = ogRes.headers.get('content-type') || '';
       const ogImg = new (w().Image)();
@@ -975,7 +976,7 @@
   function load(src) {
     return new Promise(resolve => {
       frame.onload = () => { watch(w()); setTimeout(resolve, 160); };
-      frame.src = src || 'index.html';
+      frame.src = src || 'legacy/index.html';
     });
   }
 
@@ -1025,7 +1026,7 @@
   }
 
   async function run() {
-    await load('index.html');
+    await load('legacy/index.html');
     for (const [name, fn] of tests) {
       let result;
       try { result = await fn(); }

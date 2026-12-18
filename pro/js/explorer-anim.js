@@ -1,6 +1,6 @@
 /* Module explorer-anim : visuels et animations cas par cas dans l'explorateur.
    Carte #34, et elle seule. Slot : #slot-explorer-anim.
-   Charge par pro/index.html en defer, apres pro.js, donc la selection de depart
+   Charge par index.html (la page Pro, racine du site) en defer, apres pro.js, donc la selection de depart
    de l'explorateur est deja posee quand le module demarre.
 
    Ce qu'il fait. Il lit la feuille de projet selectionnee dans l'arbre, et rend
@@ -17,7 +17,7 @@
    qui remontent tous deux), il ne pilote rien, et pro.js ne change pas. Il ne
    lit et ne modifie que son slot. Il n'ecrit aucun texte hors de la page : les
    deux langues sont ecrites ensemble, par paires .l-fr / .l-en, et c'est le
-   garde-fou inline de pro/index.html qui decide laquelle s'affiche. Il ne pose
+   garde-fou inline de index.html (racine) qui decide laquelle s'affiche. Il ne pose
    aucun z-index hors de l'echelle du contrat, et aucune couleur en dur hormis
    le scrim du voile de la carte #148, emprunte a .cc-veil. Depuis la carte
    #117, la legende n'est plus le nom du visuel ; depuis la carte #130, la table
@@ -89,8 +89,8 @@
     'opencode-a2a': 'd8-opencode-a2a',
     'hermes-compute-priority': 'd9-hermes-compute-priority'
   };
-  var PROJETS = '../data/projects.json';
-  var VISUELS = 'visuels/';
+  var PROJETS = 'data/projects.json';
+  var VISUELS = 'pro/visuels/';
 
   /* Une note de lecture par projet (carte #130) : une courte phrase, dans les
      deux langues, qui dit ce qu'on REGARDE dans le visuel, en complement de
@@ -295,9 +295,9 @@
     ecran.className = 'ea-bar-ecran';
     var affiche = document.createElement('source');
     affiche.setAttribute('media', '(prefers-reduced-motion: reduce)');
-    affiche.setAttribute('srcset', '../img/projects/anim/' + slug + '-poster.webp');
+    affiche.setAttribute('srcset', 'img/projects/anim/' + slug + '-poster.webp');
     ecran.appendChild(affiche);
-    var vue = image('', '../img/projects/anim/' + slug + '.webp', 288, 64);
+    var vue = image('', 'img/projects/anim/' + slug + '.webp', 288, 64);
     /* Des qu'une image est reellement montee, le boitier passe en etat
        a-ecran : la feuille masque les deux bandes du scanner de demo. */
     function monter() {
@@ -378,7 +378,7 @@
           break;
         }
       }
-      var source = trouve && trouve.icon ? '../' + String(trouve.icon).replace(/^\.\//, '') : '';
+      var source = trouve && trouve.icon ? String(trouve.icon).replace(/^\.\//, '') : '';
       if (!source) {
         return;
       }
@@ -881,7 +881,7 @@
     figure.className = 'ea-figure';
 
     if (famille === 'capture') {
-      figure.appendChild(image('ea-capture', '../img/projects/headers/' + slug + '.webp'));
+      figure.appendChild(image('ea-capture', 'img/projects/headers/' + slug + '.webp'));
     } else if (famille === 'schema') {
       var boite = document.createElement('div');
       boite.className = 'ea-schema';

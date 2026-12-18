@@ -13,13 +13,16 @@
   const hostOf = href => {
     try { return new URL(href, location.href).hostname; } catch (e) { return ''; }
   };
-  /* Les donnees vivent a la racine du site ; la page Pro est sous /pro/. */
-  const base = () => location.pathname.indexOf('/pro/') >= 0 ? '../' : '';
+  /* Les donnees vivent a la racine du site ; les pages sous /legacy/ et /pro/
+     y accedent par '../' (at-agent-profile#152 : la page Pro est la racine /). */
+  const sousDossier = () => location.pathname.indexOf('/legacy/') >= 0 || location.pathname.indexOf('/pro/') >= 0;
+  const base = () => sousDossier() ? '../' : '';
   const donnees = nom => fetch(base() + 'data/' + nom, { cache: 'no-store' });
-  /* Les outils sont synchrones. Sur /pro/, ils ne s'enregistrent qu'une fois
-     le modele la : aucun appel ne peut tomber sur un profil vide. La racine
-     garde l'enregistrement synchrone attendu par le harnais, ses faits
-     venant du JSON-LD et du commentaire machine-signal. */
+  /* Les outils sont synchrones. Sur la page Pro (racine / desormais, et /pro/),
+     ils ne s'enregistrent qu'une fois le modele la : aucun appel ne peut tomber
+     sur un profil vide. La page retro (/legacy/) garde l'enregistrement
+     synchrone attendu par le harnais, ses faits venant du JSON-LD et du
+     commentaire machine-signal. */
   let modele = null;
   const chargement = donnees('content-model.json')
     .then(rep => rep.ok ? rep.json() : null)
@@ -302,7 +305,7 @@
 
   const tools = [{
     name: 'getProfile',
-    description: 'Read only. Returns the profile facts the site publishes: name, role, base city, the locations he is open to, availability wording (never a rate, salary, start date or notice period), primary and secondary clouds, languages, the three selected work entries (from data/content-model.json when loaded, from the cases already published on the root page at first call), and the canonical links. On /pro/ the tools are registered only after the model arrives, so the first call already carries the real facts.',
+    description: 'Read only. Returns the profile facts the site publishes: name, role, base city, the locations he is open to, availability wording (never a rate, salary, start date or notice period), primary and secondary clouds, languages, the three selected work entries (from data/content-model.json when loaded, from the cases already published on the root page at first call), and the canonical links. On the Pro page (site root since at-agent-profile#152) the tools are registered only after the model arrives, so the first call already carries the real facts.',
     annotations: { readOnlyHint: true },
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     execute: getProfile
@@ -330,9 +333,10 @@
       }
     });
   };
-  if (location.pathname.indexOf('/pro/') >= 0) {
-    chargement.then(modele => { if (modele) enregistrer(); });
-  } else {
+  if (location.pathname.indexOf('/legacy/') >= 0) {
+    /* Page retro : enregistrement synchrone, comme la racine l'etait avant #152. */
     enregistrer();
+  } else {
+    chargement.then(modele => { if (modele) enregistrer(); });
   }
 })();

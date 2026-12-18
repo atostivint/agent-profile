@@ -15,7 +15,7 @@
    aucune ne peut deborder du module, et sans JavaScript aucune ne correspond a
    quoi que ce soit, donc le rendu sans script est identique a l'arbre de
    reference (controle 8 de tests/pro-gate.mjs, egalite geometrique exigee
-   tant que pro/index.html n'est pas touche).
+   tant que index.html (racine) n'est pas touche).
 
    Géometrie (#136) : chaque rangee est une grille a trois colonnes,
    minmax(0, 1fr) 40px minmax(0, 1fr). Les minmax(0, 1fr) des deux cotes

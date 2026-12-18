@@ -8,8 +8,9 @@
  * in from black after the CRT shutdown. Under prefers-reduced-motion the flag
  * is skipped and navigation is immediate.
  *
- * The Pro skin is reached through ./pro/, a plain link in the taskbar tray,
- * so every command here degrades to a real link when JavaScript is absent.
+ * The Pro skin is the site root, reached through ../ from /legacy/, a plain
+ * link in the taskbar tray, so every command here degrades to a real link when
+ * JavaScript is absent (at-agent-profile#152).
  */
 (() => {
   'use strict';
@@ -18,7 +19,7 @@
   const Profile = window.Profile || (window.Profile = {});
   if (!dialog) return;
 
-  const PRO = './pro/';
+  const PRO = '../';
   const FLAG = 'ap-pro-return';
   let opener = null;
   let leaving = false;

@@ -1,6 +1,6 @@
 /* Module certs-coco : reperes, nid d'hexagones de certifications, fenetre Coco.
    Cartes #33, #72 et #73, et elles seules. Feuille chargee par
-   pro/index.html, quatrieme des six modules, donc apres pro.css et avant le
+   index.html (racine), quatrieme des six modules, donc apres pro.css et avant le
    garde-fou de langue inline qui reste la derniere feuille lue.
 
    Cette feuille ne style ni .l-fr, ni .l-en, ni .fr-only, ni .en-only : les

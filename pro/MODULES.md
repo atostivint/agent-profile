@@ -1,10 +1,16 @@
 # Modules du skin Pro
 
+Note at-agent-profile#152 (2026-12-18) : la page Pro est desormais servie a la
+racine du site (`index.html`, URL `/`) ; le skin Windows XP vit dans `legacy/`.
+Les chemins `pro/css/`, `pro/js/`, `pro/fonts/`, `pro/visuels/` de cette table
+n ont pas bouge : seuls la page et ses liens ont change de place. `pro/index.html`
+n est plus qu un repli qui redirige vers `/`.
+
 Une carte occupe une paire de fichiers et ses slots : un par module, trois pour #33.
 
 ## La règle
 
-1 carte = 1 paire `pro/css/<nom>.css` + `pro/js/<nom>.js` chargée par `pro/index.html`, plus ses slots.
+1 carte = 1 paire `pro/css/<nom>.css` + `pro/js/<nom>.js` chargée par `index.html`, plus ses slots.
 Un slot est un `div` `.pro-slot` avec un id `#slot-<nom>`, ou `#slot-<sous-partie>` quand un module en a
 plusieurs, et un `data-slot` nommant le module. Vide, il ne crée aucune boîte : `.pro-slot { display:
 contents }` en fin de `pro/pro.css`, aucun pixel ne bouge, mais il reste un noeud `generic` sans nom dans
@@ -53,7 +59,7 @@ Retraits autorisés, et il n'y en a qu'un :
 | ----- | -------------- | -------- | -------- |
 | #28 | `ul.bars` de `#domaines` | les quatre compteurs, dans les touches de légende (`#slot-domains`) | la carte demande qu'aucune barre de progression ne subsiste |
 
-Les lignes de slot de `pro/index.html` sont figées : #35 les a posées là où chaque carte en a besoin, et
+Les lignes de slot de `index.html` sont figées : #35 les a posées là où chaque carte en a besoin, et
 six tickets sur ce fichier sont six conflits. Un ancrage qui ne convient pas se demande à l'intégrateur,
 qui réordonne une fois, après les six lots.
 
@@ -84,19 +90,19 @@ hors slots, dans le flux de leur section ou de leur page.
 
 | Carte | Page | CSS | JS | Slots | Emplacement |
 | ----- | ---- | --- | -- | ----- | ----------- |
-| #60, branchée par #75 | `ia.html`, le bloc "Comment je travaille avec l'IA" sorti de Missions | `css/ia.css`, la coquille de la page seulement | aucun, `pro.js` pour la langue et le thème | aucun | page autonome sous `pro/`, ouverte par la pastille du hero de `pro/index.html`, qui ne lie pas `css/ia.css` |
-| #87 | `pro/ia.html`, les quatre boutons de la sandbox WebMCP | `css/ia-sandbox.css` | `js/ia-sandbox.js` | aucun | page autonome sous `pro/`, chargée par `ia.html` seulement : `pro/index.html` ne lie ni l'un ni l'autre |
-| #95 | `pro/index.html`, section `#competences`, l'inventaire filtrable | `css/competences.css` | `js/competences.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
-| #96 | `pro/index.html`, section `#realisations`, les cartes data-driven | `css/realisations.css` | `js/realisations.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
-| #97 | `pro/index.html`, section `#fit`, le bloc `#fit-matrix` | `css/fit-matrix.css` | `js/fit-matrix.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
-| #88 | `pro/index.html`, section `#contact`, la carte `#contact-card` et la vCard | `css/contact-card.css` | `js/contact-card.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le HTML statique de sa section |
+| #60, branchée par #75 | `ia.html`, le bloc "Comment je travaille avec l'IA" sorti de Missions | `css/ia.css`, la coquille de la page seulement | aucun, `pro.js` pour la langue et le thème | aucun | page autonome sous `pro/`, ouverte par la pastille du hero de `index.html`, qui ne lie pas `css/ia.css` |
+| #87 | `pro/ia.html`, les quatre boutons de la sandbox WebMCP | `css/ia-sandbox.css` | `js/ia-sandbox.js` | aucun | page autonome sous `pro/`, chargée par `ia.html` seulement : `index.html` ne lie ni l'un ni l'autre |
+| #95 | `index.html`, section `#competences`, l'inventaire filtrable | `css/competences.css` | `js/competences.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
+| #96 | `index.html`, section `#realisations`, les cartes data-driven | `css/realisations.css` | `js/realisations.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
+| #97 | `index.html`, section `#fit`, le bloc `#fit-matrix` | `css/fit-matrix.css` | `js/fit-matrix.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
+| #88 | `index.html`, section `#contact`, la carte `#contact-card` et la vCard | `css/contact-card.css` | `js/contact-card.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le HTML statique de sa section |
 
 Ce que la page emprunte à la page Pro, et ce qu'elle ne partage pas. Le bloc garde les classes de
 `pro/pro.css` (`.facts`, `.fact-num`, `.fact-label`, `.fact-meta`, `.fact-note`, `.sub-title`, `.tags`,
 `.tag`, `.xray-sources`), donc il se peint comme dans `#missions` sans deuxième définition à tenir à jour :
 `css/ia.css` ne dit que le lien de retour et l'espace du titre. Elle porte la même feuille de garde inline
-que `pro/index.html`, dernière lue, et ne style aucun `.l-fr`, `.l-en`, `.fr-only`, `.en-only` : la règle de
-langue de ce fichier vaut aussi pour elle. La porte de `tests/pro-gate.mjs` mesure `pro/index.html` : elle
+que `index.html`, dernière lue, et ne style aucun `.l-fr`, `.l-en`, `.fr-only`, `.en-only` : la règle de
+langue de ce fichier vaut aussi pour elle. La porte de `tests/pro-gate.mjs` mesure `index.html` : elle
 ne voit donc ni cette feuille, ni cette page, et une capture reste la preuve du rendu de la page, comme
 pour toute page qui n'a pas de porte.
 
@@ -106,7 +112,7 @@ Les onze CSS sont liés dans le `<head>` après `pro.css` et avant le garde-fou 
 lue ; les onze JS en `defer`, après `pro.js`. Les sept paires de la table y sont, ainsi que les quatre
 paires hors slots tracées plus haut (#95, #96, #97, #88) : celles-ci vivent dans le flux de leur
 section, n'ouvrent aucun slot et ne dispatchent aucun événement. La page `pro/ia.html` charge sa propre
-paire #87, et `pro/index.html` ne la lit pas. Un slot absent ne casse rien : chaque fichier de table
+paire #87, et `index.html` ne la lit pas. Un slot absent ne casse rien : chaque fichier de table
 sort sans bruit si l'un de ses slots manque. Entre modules de table, un seul événement,
 `pro:module-ready`, dispatché sur `document` à la fin d'une init, avec `detail = { module: 'nav', slot:
 '#slot-nav' }` : sept annonces pour sept modules, aucune des quatre paires hors slots, aucune de la page
@@ -181,7 +187,7 @@ trois casses passaient au vert : une deuxième infobulle dans une puce déjà
 servie, une puce retirée compensée par une autre doublée, et une infobulle
 déplacée sur la puce soeur. Les trois sont des mutants du banc. Depuis #51, aucune variable
 d'environnement ne désigne la page lue : `MODEL_GATE_PAGE` est refusée, code 2, avec un message qui la
-nomme. Le dixième contrôle lit `pro/index.html` du dépôt, sauf les octets que le banc fait entrer par
+nomme. Le dixième contrôle lit `index.html` du dépôt, sauf les octets que le banc fait entrer par
 l'entrée standard quand `MODEL_GATE_BANC` porte leur empreinte sha256, donc un jeton ne peut pas nommer
 une page qu'il ne décrit pas. Le rapport imprime `page : <origine>, sha256 <empreinte>` à chaque
 exécution, verte ou rouge, et une page hors dépôt s'y lit au lieu d'y passer inaperçue.
@@ -191,7 +197,7 @@ Les deux figures du registre (116 entrées, 86 sans définition) vivent dans
 figures que la carte #37 y a déplacées.
 
 Conséquence de lecture, écrite ici parce qu'elle surprend : les vingt-neuf
-infobulles de `#domaines` **restent** dans `pro/index.html`, et le panneau de
+infobulles de `#domaines` **restent** dans `index.html`, et le panneau de
 #28 n'est **pas** alimenté par le registre. `pro/js/domains.js` ne lit pas
 `data/content-model.json` : à sa propre initialisation, il décide qu'une puce est
 un bouton et ce qu'elle dit en lisant les `.tag-tip-text` de la page, qu'il clone.
@@ -226,7 +232,7 @@ annonce, mesuré sur la page servie :
 
 | Région vivante | Où elle vit | Ce qu'elle annonce |
 | -------------- | ----------- | ------------------ |
-| `#mode-annonce` | en-tête de `pro/index.html`, écrite par `pro.js` | le nom du mode appliqué à la bascule, Humain ou Administrateur |
+| `#mode-annonce` | en-tête de `index.html`, écrite par `pro.js` | le nom du mode appliqué à la bascule, Humain ou Administrateur |
 | `#copie-annonce` | en-tête, écrite par `pro.js` | le résultat de la copie du profil, copié ou copie impossible |
 | `#langue-annonce` | en-tête, écrite par `pro.js` | la langue appliquée, Français ou English |
 | `#apercu-annonce` | aperçu de l'explorateur, écrite par `pro.js` | le projet affiché dans l'aperçu, projet n sur total |
@@ -290,7 +296,7 @@ la non-régression de l'autre page, jamais le comportement d'un module. C'est po
 node tests/pro-gate.mjs
 ```
 
-Elle couvre, mesuré sur `pro/index.html` servi en local : tous les slots que la page porte, leur
+Elle couvre, mesuré sur `index.html` servi en local : tous les slots que la page porte, leur
 `data-slot`, leur `display: contents` quand ils sont vides, les enfants exacts de chacun, et la feuille qui
 pose une boîte quand un slot rempli en porte une ; un
 `pro:module-ready` par module qui peint et aucun pour une coquille ; l'idempotence du rejeu de chaque
@@ -322,14 +328,14 @@ L'égalité géométrique et au pixel à la référence, elle, ne s'applique qu'
 page. Une carte dont le livrable est du texte ne peut pas la satisfaire : #46 a posé du texte statique dans
 `#missions`, la porte l'a refusée sur `section#missions 676x1718 contre 676x836` alors que le contrôle 9
 rendait 0 pixel, et aucune carte de contenu n'aurait pu passer. La porte lit donc ce que la branche a changé
-dans la page (`git diff --name-only <référence> <commit mesuré>`) et, quand `pro/index.html` est du lot,
+dans la page (`git diff --name-only <référence> <commit mesuré>`) et, quand `index.html` est du lot,
 remplace l'égalité par une ligne qui nomme le fichier et rappelle que le contrôle 9 (modules bloqués, 0 pixel)
 reste la preuve que l'ajout est statique. Cette ligne sort aussi en entête, avant les neuf contrôles, pour
 que le contrôle 8 ne puisse pas l'effacer en échouant sur autre chose. Quand la porte mesure un arbre que
 le commit ne décrit pas (`--racine` d'une copie ou d'une extraction, banc de mutants), le signal devient la
 page elle-même, comparée à celle de la référence, fins de ligne mises à part.
 
-Ce que ce choix laisse passer, dit franchement. Un commit qui touche `pro/index.html` n'est plus comparé à la
+Ce que ce choix laisse passer, dit franchement. Un commit qui touche `index.html` n'est plus comparé à la
 référence du tout : y casser le rendu statique, par exemple masquer le titre du header, rend la porte verte
 sur ce point, et le contrôle 9 ne le rattrape pas, puisqu'il ne compare que la page à elle-même modules
 bloqués. Une casse statique dans un commit qui touche la page se lit dans une prise
@@ -417,7 +423,7 @@ contrôle 8, et le contrôle 3 nomme la feuille réellement peinte au lieu d'une
 détection nouvelle du contrôle 3, qui mordait déjà sur le garde : c'est une maille plus fine, et un compte
 qui ne peut plus être vrai à zéro.
 
-Elle ne couvre pas : une casse statique introduite dans un commit qui touche `pro/index.html`, puisque
+Elle ne couvre pas : une casse statique introduite dans un commit qui touche `index.html`, puisque
 l'égalité y est remplacée par une ligne (c'est écrit plus haut, et c'est ce qui laisse passer un titre
 masqué) ; le rendu d'une section qu'un module repeint (elle porte un slot peint, la porte
 l'écarte et le dit), les images rasterisées (masquées de la comparaison, leurs boîtes restent comparées),

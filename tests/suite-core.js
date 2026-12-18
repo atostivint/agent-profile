@@ -79,7 +79,7 @@ window.__TESTS.push(
       let mandrivaServed = 0;
       let mandrivaSize = '';
       try {
-        const murl = new URL('img/mandriva-wallpaper.png', w().location.href);
+        const murl = new URL('/img/mandriva-wallpaper.png', w().location.href);
         mandrivaServed = (await fetch(murl, { cache: 'no-store' })).status;
         const mimg = new (w().Image)();
         mimg.src = murl.href;
@@ -113,7 +113,7 @@ window.__TESTS.push(
         'hi16-app-kfm.png', 'hi16-app-konqueror.png', 'hi32-app-konqueror.png'];
       const konqServed = [];
       for (const file of konqFiles) {
-        try { konqServed.push((await fetch(new URL('img/kde3/' + file, w().location.href), { cache: 'no-store' })).status); }
+        try { konqServed.push((await fetch(new URL('/img/kde3/' + file, w().location.href), { cache: 'no-store' })).status); }
         catch (e) { konqServed.push(0); }
       }
       const konqAssetsOk = konqServed.length === konqFiles.length && konqServed.every(s => s === 200);
@@ -173,7 +173,7 @@ window.__TESTS.push(
                      konqFmOk && projKdeClosed;
       const kdePages = [];
       const kdePagesApp = [];
-      for (const page of ['index.html', 'stats.html', 'projects.html']) {
+      for (const page of ['legacy/index.html', 'legacy/stats.html', 'legacy/projects.html']) {
         await load(page);
         kdePages.push(page + ':' + w().document.documentElement.getAttribute('data-theme'));
         /* AT-KDE3-3: all three pages name Konqueror in kde3, so the Mandriva
@@ -185,11 +185,11 @@ window.__TESTS.push(
            Konqueror one. */
         let namesKonq = false;
         let appIco = '';
-        if (page === 'index.html') {
+        if (page === 'legacy/index.html') {
           namesKonq = ((q('.title-kde3') || {}).textContent || '').indexOf('Konqueror') >= 0;
           appIco = (q('.konq-win-icon img') || {}).getAttribute
             ? q('.konq-win-icon img').getAttribute('src') : '';
-        } else if (page === 'stats.html') {
+        } else if (page === 'legacy/stats.html') {
           namesKonq = (w().getComputedStyle(q('.tb-title'), '::after').content || '').indexOf('Konqueror') >= 0;
           appIco = w().getComputedStyle(q('.tb-ico img')).content || '';
         } else {
@@ -197,7 +197,7 @@ window.__TESTS.push(
           appIco = w().getComputedStyle(q('.bar-ico')).content || '';
         }
         kdePagesApp.push(page + ':' + namesKonq + '/' + appIco);
-        if (page === 'stats.html') {
+        if (page === 'legacy/stats.html') {
           /* the harness iframe makes the page embedded, so the parent panel
              owns the chrome there: the probe lifts that flag for the length of
              one read, then puts it back. */
@@ -215,14 +215,14 @@ window.__TESTS.push(
           if (held) root.setAttribute('data-embedded', held);
         }
       }
-      await load('index.html');
+      await load('legacy/index.html');
       const kdePagesOk = kdePages.every(x => x.endsWith(':kde3')) &&
                          kdePagesApp.every(x => x.indexOf(':true') > 0) &&
-                         kdePagesApp.filter(x => x.indexOf('projects.html:') === 0)
+                         kdePagesApp.filter(x => x.indexOf('legacy/projects.html:') === 0)
                            .every(x => x.indexOf('hi16-app-kfm.png') > 0) &&
-                         kdePagesApp.filter(x => x.indexOf('stats.html:') === 0)
+                         kdePagesApp.filter(x => x.indexOf('legacy/stats.html:') === 0)
                            .every(x => x.indexOf('hi16-app-konqueror.png') > 0) &&
-                         kdePagesApp.filter(x => x.indexOf('index.html:') === 0)
+                         kdePagesApp.filter(x => x.indexOf('legacy/index.html:') === 0)
                            .every(x => x.indexOf('hi16-app-konqueror.png') > 0);
       const metadata = await metadataChecks();
       const webmcp = await webmcpChecks();
@@ -357,7 +357,7 @@ window.__TESTS.push(
                         xmasOpt.getAttribute('aria-checked') === 'true';
       let xmasServed = 0;
       try {
-        const xurl = new URL('css/theme-xmas.css', w().location.href);
+        const xurl = new URL('/css/theme-xmas.css', w().location.href);
         xmasServed = (await fetch(xurl, { cache: 'no-store' })).status;
       } catch (e) { xmasServed = 0; }
       /* AT-XMAS-DEFAULT-1: the opening theme hands the weather to the taskbar.
@@ -692,7 +692,7 @@ window.__TESTS.push(
       const storedMatch = storedOk &&
                           Math.abs(storedPos.cv.x - Math.round(d1.left - deskR.left)) <= 1 &&
                           Math.abs(storedPos.cv.y - Math.round(d1.top - deskR.top)) <= 1;
-      await load('index.html');
+      await load('legacy/index.html');
       const dragEl2 = q('#desk-cv');
       const d2 = dragEl2.getBoundingClientRect();
       const deskR2 = q('#desk').getBoundingClientRect();
@@ -700,7 +700,7 @@ window.__TESTS.push(
                          Math.abs((d2.left - deskR2.left) - storedPos.cv.x) <= 2 &&
                          Math.abs((d2.top - deskR2.top) - storedPos.cv.y) <= 2;
       w().localStorage.removeItem('profile-desk-layout');
-      await load('index.html');
+      await load('legacy/index.html');
       const cleanOk = w().localStorage.getItem('profile-desk-layout') === null &&
                       !q('#desk-cv').classList.contains('is-floating');
       const dragOk = movedOk && storedOk && storedMatch && restoredOk && cleanOk;
@@ -761,7 +761,7 @@ window.__TESTS.push(
       await setTheme('xp');
       const barXp = barInfo();
       let barServed = 0;
-      try { barServed = (await fetch(new URL('img/xp/xp-shield.png', w().location.href), { cache: 'no-store' })).status; } catch (e) { barServed = 0; }
+      try { barServed = (await fetch(new URL('/img/xp/xp-shield.png', w().location.href), { cache: 'no-store' })).status; } catch (e) { barServed = 0; }
       const barXpOk = !!barXp && barXp.shown && barXp.bg === 'rgb(255, 255, 225)' &&
                       barXp.fg === 'rgb(0, 0, 0)' && barXp.border === 'rgb(172, 168, 153)/1px/solid' &&
                       barXp.font === '11px/Tahoma' && barXp.padTop === '4px' &&

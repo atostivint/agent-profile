@@ -12,7 +12,7 @@
 
    Ce que cette feuille ne fait pas. Elle ne style ni .l-fr ni .l-en, ni
    .fr-only ni .en-only : le masquage de langue reste au garde-fou inline de
-   pro/index.html, et une regle de module qui y toucherait battrait ce
+   index.html (racine), et une regle de module qui y toucherait battrait ce
    garde-fou par specificite (controle 4 de la porte). Elle ne pose aucun
    z-index hors de l'echelle du contrat : la figure est dans le flux, et seul
    le voile de la carte #148 revendique une couche, 25, la place d'un voile de

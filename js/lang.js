@@ -11,8 +11,8 @@
   const langToggleImg = langToggle && langToggle.querySelector('img');
   const langToggleLbl = langToggle && langToggle.querySelector('.desk-lbl');
   const LANG_TOGGLE = {
-    fr: { target: 'en', flag: 'img/icons/xp/flag-us.ico', action: "Passer à l'anglais", label: 'English' },
-    en: { target: 'fr', flag: 'img/icons/xp/flag-fr.ico', action: 'Switch to French', label: 'Français' }
+    fr: { target: 'en', flag: '../img/icons/xp/flag-us.ico', action: "Passer à l'anglais", label: 'English' },
+    en: { target: 'fr', flag: '../img/icons/xp/flag-fr.ico', action: 'Switch to French', label: 'Français' }
   };
   const setLangToggle = lang => {
     if (!langToggle) return;

@@ -10,7 +10,7 @@
 <title>Comment je travaille avec l'IA | Alexandre Tostivint</title>
 <meta name="description" content="L'instantané vérifié au 2026-12-18 : 3 076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source." />
 <meta name="author" content="Alexandre Tostivint" />
-<!-- Partage social (carte #142) : memes balises que pro/index.html, avec
+<!-- Partage social (carte #142) : memes balises que index.html (la page Pro, racine), avec
      l'URL de cette page. La carte img/og-card.png est generee par
      scripts/generate-social-images.mjs depuis scripts/og-card.template.html.
      Page indexable, listee dans sitemap.xml depuis #142 : ces balises
@@ -67,7 +67,7 @@ html[lang="en"] .fr-only { display: none; }
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <script>
 /* La langue, le mode et le theme memorises sont poses avant la premiere
-   peinture, comme dans pro/index.html, plus la cle du theme. Le sombre est le
+   peinture, comme dans index.html (racine), plus la cle du theme. Le sombre est le
    defaut de la feuille depuis la carte #43 (html.js, sans attribut), donc seul
    un choix clair memorise demande une pose, et la poser ici evite un clair
    qui arriverait apres un premier rendu sombre. pro.js relit la meme cle a son
@@ -99,12 +99,12 @@ html[lang="en"] .fr-only { display: none; }
 <a class="skip" href="#contenu"><span class="l-fr" lang="fr">Aller au contenu</span><span class="l-en" lang="en">Skip to content</span></a>
 
 <header class="hero ia-tete">
-  <p class="ia-retour"><a href="index.html"><span class="l-fr" lang="fr">Retour au profil</span><span class="l-en" lang="en">Back to the profile</span></a></p>
+  <p class="ia-retour"><a href="../"><span class="l-fr" lang="fr">Retour au profil</span><span class="l-en" lang="en">Back to the profile</span></a></p>
   <p class="ia-eyebrow"><span class="l-fr" lang="fr">À propos de cette page · Télémétrie vérifiée</span><span class="l-en" lang="en">About this page · Verified telemetry</span></p>
   <h1 id="t-ia"><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></h1>
   <p class="lede"><span class="l-fr" lang="fr">Je n'utilise pas l'IA comme un gadget de chat, mais comme une chaîne d'ingénierie multi-agents pilotée en grande partie <strong>à la voix</strong> (Hex, en inférence GPU locale) : <strong>Antigravity</strong> pour le cadrage produit, les maquettes et la revue visuelle ; <strong>OpenCode</strong> et <strong>Mistral Vibe</strong> pour l'orchestration parallèle (workers, reviewers, exploration) ; et des garde-fous automatisés avant toute mise en ligne. Pas de chatbot qui parle à ma place ici : j'expose des données propres pour <em>votre</em> propre agent.</span><span class="l-en" lang="en">I do not use AI as a chat gadget, but as a multi-agent engineering chain largely driven <strong>by voice</strong> (Hex, on local GPU inference): <strong>Antigravity</strong> for product framing, mockups and visual review; <strong>OpenCode</strong> and <strong>Mistral Vibe</strong> for parallel orchestration (workers, reviewers, exploration); and automated guardrails before anything ships. No chatbot speaking in my place here: I expose clean data for <em>your</em> own agent.</span></p>
   <p class="ia-meta"><span class="l-fr" lang="fr">Instantané arrêté au <strong>2026-12-18</strong> · Sources : <strong>opencode.db</strong> (table session_v2) · <strong>~/.vibe</strong> · <strong>~/.gemini/antigravity</strong> · <strong>Hex</strong> (usage.json &amp; history.json) · <strong>Hindsight</strong> auto-hébergé</span><span class="l-en" lang="en">Snapshot cut off on <strong>2026-12-18</strong> · Sources: <strong>opencode.db</strong> (session_v2 table) · <strong>~/.vibe</strong> · <strong>~/.gemini/antigravity</strong> · <strong>Hex</strong> (usage.json &amp; history.json) · self-hosted <strong>Hindsight</strong></span></p>
-  <!-- La bande des commandes est la meme que celle de pro/index.html, moins le
+  <!-- La bande des commandes est la meme que celle de index.html (racine), moins le
        declencheur du mode, qui n a pas de section a reveler ici. pro.js pose la
        bascule Clair / Sombre en tete de cette bande, avec sa cle de memoire,
        donc le theme suit exactement le meme mecanisme que la page Pro. Le mode
@@ -466,7 +466,7 @@ html[lang="en"] .fr-only { display: none; }
   </div>
 
   <!-- Carte WebMCP (carte #121) : porte d'entree pour un agent, visible au seul
-       mode Administrateur, comme le portail Agent & WebMCP de pro/index.html
+       mode Administrateur, comme le portail Agent & WebMCP de index.html (racine)
        (carte #89) qui mene a cette page. Le prompt est montre en clair et
        copiable en un clic ; sans JavaScript le mode Administrateur n'existe pas
        et la carte reste masquee, comme les autres commandes du mode. Le texte
@@ -483,7 +483,7 @@ html[lang="en"] .fr-only { display: none; }
         <span class="copy-echec"><span class="l-fr" lang="fr">Copie impossible ici</span><span class="l-en" lang="en">Cannot copy here</span></span>
       </button>
       <a class="ia-webmcp-lien" href="../index.html"><span class="l-fr" lang="fr">Ouvrir la page d'accueil et ses outils</span><span class="l-en" lang="en">Open the home page and its tools</span></a>
-      <a class="ia-webmcp-lien" href="../index.html?skin=windows"><span class="l-fr" lang="fr">Ouvrir la version rétro</span><span class="l-en" lang="en">Open the retro version</span></a>
+      <a class="ia-webmcp-lien" href="../legacy/"><span class="l-fr" lang="fr">Ouvrir la version rétro</span><span class="l-en" lang="en">Open the retro version</span></a>
     </div>
     <p class="sr-only" role="status" id="webmcp-annonce"></p>
   </section>
@@ -533,7 +533,7 @@ html[lang="en"] .fr-only { display: none; }
 
 <footer class="pied">
   <p class="pied-links">
-    <a href="index.html"><span class="l-fr" lang="fr">Retour au profil</span><span class="l-en" lang="en">Back to the profile</span></a>
+    <a href="../"><span class="l-fr" lang="fr">Retour au profil</span><span class="l-en" lang="en">Back to the profile</span></a>
     <span aria-hidden="true">/</span>
     <a href="../index.md">index.md</a>
     <span aria-hidden="true">/</span>

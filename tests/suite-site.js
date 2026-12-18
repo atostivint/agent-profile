@@ -11,7 +11,7 @@ window.__TESTS.push(
          label in the current language, the URL the click produces, and a
          reload of the bare URL to prove localStorage still drives the first
          paint. */
-      await load('index.html?lang=fr');
+      await load('legacy/index.html?lang=fr');
       const stored = () => { try { return w().localStorage.getItem('profile-lang'); } catch (e) { return null; } };
       const snap = () => {
         const t = q('#desk-lang');
@@ -79,7 +79,7 @@ window.__TESTS.push(
       const roundTrip = headingBackFr === 'Alexandre Tostivint' && urlBackFr === 'fr' && backFr.file === 'flag-us.ico' &&
                         stored() === 'fr';
       /* Persistence: no ?lang in the URL, so localStorage alone has to decide. */
-      await load('index.html');
+      await load('legacy/index.html');
       const keptLang = w().document.documentElement.lang;
       const keptHeading = heading();
       const kept = snap();
@@ -161,11 +161,11 @@ window.__TESTS.push(
           clicks.push(t + ':' + (open && restHidden && one && w().location.hash === '#' + t));
         }
         /* A shared link opens its tab, and the bare URL opens Accueil again. */
-        await load('index.html?v2=1#competences');
+        await load('legacy/index.html?v2=1#competences');
         const deepLink = activeTab() === 'competences' && visible(viewOf('competences')) &&
                          viewOf('accueil') !== null && viewOf('accueil').hasAttribute('hidden') &&
                          shownTabs().length === 1 && w().location.hash === '#competences';
-        await load('index.html');
+        await load('legacy/index.html');
         const homeLink = activeTab() === 'accueil' && shownTabs().length === 1 &&
                          w().location.hash === '';
         /* Arrow keys walk the tablist: the panel, the hash, aria-selected and
@@ -551,7 +551,7 @@ window.__TESTS.push(
          themselves, not only in the rendered text. index.html is first because
          it carries the four tabs now, and AT-V2-PORTAL-1 adds the tab script
          next to the finder script whose answers are read from the page. */
-      const files = ['index.html', 'stats.html', 'projects.html', 'tests.html', 'index.md', 'AGENTS.md', 'css/portfolio.css', 'js/skills-filter.js', 'js/v2-tabs.js'];
+      const files = ['legacy/index.html', 'legacy/stats.html', 'legacy/projects.html', 'index.html', 'tests.html', 'index.md', 'AGENTS.md', 'css/portfolio.css', 'js/skills-filter.js', 'js/v2-tabs.js'];
       const badFiles = [];
       const missingFiles = [];
       for (const f of files) {

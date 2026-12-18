@@ -2,7 +2,7 @@
    infobox flottante. Carte #67, posee sur la refonte #55 dont il reprend les
    contrats, et qui remplace le donut a quatre parts.
    Slot : #slot-domains, place en fin de <section id="domaines">, apres les
-   sources de la couche machine. Charge par pro/index.html en defer, apres pro.js.
+   sources de la couche machine. Charge par index.html (la page Pro, racine du site) en defer, apres pro.js.
 
    Ce que fait ce fichier, et rien d'autre :
    1. Il lit la section existante (les quatre .domain-group, leurs quatorze

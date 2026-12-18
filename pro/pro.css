@@ -1276,6 +1276,9 @@ html[data-ray="xray"] .agent-portal {
 
   display: flex;
   flex-direction: column;
+  /* #155 : position relative pour que le drag de la carte pose son decalage
+     en left / top sans sortir la boite du centrage de la grille du voile. */
+  position: relative;
   width: min(30rem, 100%);
   max-height: calc(100dvh - 2rem);
   overflow: auto;
@@ -1321,6 +1324,14 @@ html[data-ray="xray"] .agent-portal {
     var(--uac-titre-1) 0%,
     #eef4fa 45%,
     var(--uac-titre-2) 100%);
+  /* #155 : la barre attrape la boite au drag, souris et tactile. Le curseur
+     move ne lit aucun jeton : il reste le meme dans les rendus clair, sombre
+     et Administrateur. touch-action: none laisse les pointer events mener le
+     geste au lieu du defilement, et user-select: none empeche la selection du
+     titre pendant le drag. */
+  cursor: move;
+  touch-action: none;
+  user-select: none;
 }
 
 .uac-titre {

@@ -321,6 +321,9 @@
 #slot-explorer-anim .ea-win {
   display: flex;
   flex-direction: column;
+  /* #155 : position relative pour que le drag de la barre de titre pose son
+     decalage en left / top sans sortir la fenetre du centrage du voile. */
+  position: relative;
   width: 100%;
   max-width: min(92vw, 1100px);
   max-height: calc(100vh - 2rem);
@@ -340,6 +343,12 @@
   gap: .75rem;
   padding: .5rem .75rem;
   border-bottom: 1px solid var(--accent);
+  /* #155 : la barre attrape la fenetre au drag, souris et tactile. Le
+     curseur move ne lit aucun jeton de theme : il reste le meme dans les
+     rendus clair, sombre et Administrateur. */
+  cursor: move;
+  touch-action: none;
+  user-select: none;
 }
 
 #slot-explorer-anim .ea-win-titre {

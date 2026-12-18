@@ -187,6 +187,13 @@
   align-items: flex-start;
   gap: 1rem;
   margin-bottom: .9rem;
+  /* #155 : tete de dialogue = barre de titre, elle attrape la fenetre au
+     drag, souris et tactile. Le curseur move ne lit aucun jeton de theme :
+     il reste le meme dans les rendus clair, sombre et Administrateur. Le
+     bouton fermer, dedans, garde son curseur pointer. */
+  cursor: move;
+  touch-action: none;
+  user-select: none;
 }
 
 .rl-dialog-title { margin: 0; font-size: 1.2rem; line-height: 1.25; }

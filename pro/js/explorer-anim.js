@@ -205,6 +205,10 @@
   var boiteSource = null;
   var langueModale = null;
   var gardeXPose = false;
+  /* #155 : le controleur de drag de la fenetre, pose au premier ensureVoile
+     par le helper de pro.js (charge avant ce module en defer). Null si pro.js
+     est absent : la fenetre garde alors son comportement d'avant. */
+  var dragModale = null;
   var verrouPose = false;
   var ancreDefilement = null;
   var ancienScrollBehavior = '';
@@ -575,6 +579,12 @@
     voile.appendChild(fenetre);
     racine.appendChild(voile);
 
+    /* #155 : la fenetre se deplace en attrapant sa barre de titre. Le helper
+       vient de pro.js ; sans lui, rien ne change. */
+    dragModale = window.proFenetreDeplacable
+      ? window.proFenetreDeplacable(fenetre, barre)
+      : null;
+
     boutonFermer.addEventListener('click', function () {
       fermerModale();
     });
@@ -662,6 +672,10 @@
     ensureVoile();
     if (!voile) {
       return;
+    }
+    /* #155 : la position reprise a zero a chaque ouverture. */
+    if (dragModale) {
+      dragModale.reinitialiser();
     }
     declencheur = bouton || null;
     boiteSource = boite;

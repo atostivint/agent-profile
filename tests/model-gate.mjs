@@ -28,7 +28,7 @@
    on standard input with their sha256 in MODEL_GATE_BANC. The gate keeps the
    piped bytes only when the token carries their digest, and it names the origin
    and the digest of the page it read in every report. Anywhere else the page is
-   pro/index.html. No environment variable names a file any more:
+   index.html. No environment variable names a file any more:
    MODEL_GATE_PAGE pointed at whatever a launcher wanted, which turned the tenth
    control into a stamp, so naming a file that way is now refused outright.
 
@@ -806,7 +806,7 @@ function executerControles() {
      une seule, des cles stables et uniques, des references qui resolvent, et une
      page qui ne dit pas autre chose que le registre. C'est ce dernier point qui
      remplace le retrait des vingt-neuf infobulles : le module #28 les lit a
-     l'initialisation de la page, donc elles restent dans pro/index.html, et ce
+     l'initialisation de la page, donc elles restent dans index.html, et ce
      controle interdit qu'elles divergent du registre. Une definition qui ne
      s'affiche pas, ou qui s'affiche autrement dans une section, est une faute,
      pas un detail de rendu. */
@@ -939,7 +939,7 @@ function executerControles() {
     const lue = lirePage();
     for (const refus of lue.refus) constats.push(refus);
     if (!lue.tampon) {
-      constats.push('pro/index.html introuvable : la page et le registre ne peuvent plus etre compares');
+      constats.push('index.html introuvable : la page et le registre ne peuvent plus etre compares');
       return '';
     }
     const html = lue.tampon.toString('utf8');
@@ -956,7 +956,7 @@ function executerControles() {
     const debutSection = html.indexOf('<section id="domaines"');
     const finSection = html.indexOf('<section id="missions"');
     if (debutSection < 0 || finSection <= debutSection) {
-      constats.push('pro/index.html : la section #domaines est introuvable, donc la comparaison entre la page et le registre ne peut pas avoir lieu');
+      constats.push('index.html : la section #domaines est introuvable, donc la comparaison entre la page et le registre ne peut pas avoir lieu');
       return '';
     }
     const section = html.slice(debutSection, finSection);
@@ -1015,7 +1015,7 @@ function executerControles() {
       });
     });
     if (releve.length !== tagsModele) {
-      constats.push('pro/index.html : ' + releve.length + ' puces de #domaines pour ' + tagsModele +
+      constats.push('index.html : ' + releve.length + ' puces de #domaines pour ' + tagsModele +
         ' etiquettes dans le modele. Une puce a disparu, ou une etiquette a ete ajoutee sans sa puce');
     }
     let bullesVues = 0;
@@ -1025,23 +1025,23 @@ function executerControles() {
     const premiers = new Map();
     for (const puce of releve) {
       if (!puce.cle) {
-        constats.push('pro/index.html : une puce de #domaines ne porte pas data-skill, donc elle ne nomme aucune competence, et la place ' +
+        constats.push('index.html : une puce de #domaines ne porte pas data-skill, donc elle ne nomme aucune competence, et la place ' +
           (puce.rang + 1) + ' n est plus rattachee a rien. Classes "' + puce.classes + '", texte "' + puce.texte + '"');
         continue;
       }
       if (!premiers.has(puce.cle)) premiers.set(puce.cle, puce.rang);
       const fiche = parCle.get(puce.cle);
       if (!fiche) {
-        constats.push('pro/index.html : data-skill="' + puce.cle + '" ne correspond a aucune cle du registre');
+        constats.push('index.html : data-skill="' + puce.cle + '" ne correspond a aucune cle du registre');
         continue;
       }
       if (puce.bulles > 1) {
-        constats.push('pro/index.html : la puce ' + puce.cle + ' (place ' + (puce.rang + 1) + ') porte ' +
+        constats.push('index.html : la puce ' + puce.cle + ' (place ' + (puce.rang + 1) + ') porte ' +
           puce.bulles + ' infobulles. Une puce, une infobulle : la phrase en trop n a pas de source dans le registre et elle est rendue quand meme');
       }
       const nom = paireDe(puce.corpsSansBulle);
       if (nom.fr !== fiche.libelle.fr.trim() || nom.en !== fiche.libelle.en.trim()) {
-        constats.push('pro/index.html : le libelle de la puce ' + puce.cle + ' ne suit pas le registre. Page : ' +
+        constats.push('index.html : le libelle de la puce ' + puce.cle + ' ne suit pas le registre. Page : ' +
           JSON.stringify([nom.fr, nom.en]) + ' / Registre : ' + JSON.stringify([fiche.libelle.fr, fiche.libelle.en]) +
           '. Un libelle, une source : corriger la page ou le registre, pas les deux. Le texte compare est le corps entier de la puce, infobulle retiree');
       }
@@ -1055,11 +1055,11 @@ function executerControles() {
       porteurs.get(puce.cle).push(puce.rang);
       const bulle = paireDe(puce.bulle);
       if (fiche.definition === null) {
-        constats.push('pro/index.html : la puce ' + puce.cle + ' porte une infobulle que le registre ne connait pas (definition: null)');
+        constats.push('index.html : la puce ' + puce.cle + ' porte une infobulle que le registre ne connait pas (definition: null)');
         continue;
       }
       if (bulle.fr !== fiche.definition.fr.trim() || bulle.en !== fiche.definition.en.trim()) {
-        constats.push('pro/index.html : l infobulle de ' + puce.cle + ' ne dit pas ce que dit le registre. Page : ' +
+        constats.push('index.html : l infobulle de ' + puce.cle + ' ne dit pas ce que dit le registre. Page : ' +
           JSON.stringify(bulle.fr.slice(0, 60)) + ' / Registre : ' + JSON.stringify(fiche.definition.fr.slice(0, 60)) +
           '. Une competence, une definition : corriger l un des deux');
       }
@@ -1078,13 +1078,13 @@ function executerControles() {
     for (const [cle, attendu] of etiquettesParCle) {
       const vu = pucesParCle.get(cle) || 0;
       if (vu !== attendu) {
-        constats.push('pro/index.html : la cle ' + cle + ' est citee ' + attendu +
+        constats.push('index.html : la cle ' + cle + ' est citee ' + attendu +
           ' fois dans competences.entrees[].tags et ' + vu + ' fois dans #domaines. Chaque etiquette a sa puce, une pour une, et le compte total ne le dit pas');
       }
     }
     for (const [cle, vu] of pucesParCle) {
       if (!etiquettesParCle.has(cle)) {
-        constats.push('pro/index.html : la puce ' + cle + ' ne correspond a aucune etiquette du modele, et ' + vu + ' puce(s) la portent');
+        constats.push('index.html : la puce ' + cle + ' ne correspond a aucune etiquette du modele, et ' + vu + ' puce(s) la portent');
       }
     }
 
@@ -1097,19 +1097,19 @@ function executerControles() {
       const rangs = porteurs.get(cle) || [];
       if (!rangs.length) continue;
       if (rangs.length > 1) {
-        constats.push('pro/index.html : la cle ' + cle + ' porte ' + rangs.length + ' infobulles, aux places ' +
+        constats.push('index.html : la cle ' + cle + ' porte ' + rangs.length + ' infobulles, aux places ' +
           rangs.map(rang => rang + 1).join(' et ') + '. Une definition s ecrit une fois en page');
         continue;
       }
       if (rangs[0] !== premiers.get(cle)) {
-        constats.push('pro/index.html : l infobulle de ' + cle + ' est sur la puce de la place ' + (rangs[0] + 1) +
+        constats.push('index.html : l infobulle de ' + cle + ' est sur la puce de la place ' + (rangs[0] + 1) +
           ' alors que la premiere puce de cette cle est la place ' + (premiers.get(cle) + 1) +
           '. C est la premiere puce qui fait le bouton de #28, donc cette infobulle retire la fiche a la puce que le lecteur voit d abord');
       }
     }
     for (const cle of clesTagDefinies) {
       if (!clesAvecBulle.has(cle)) {
-        constats.push('pro/index.html : la competence ' + cle + ' a une definition dans le registre et aucune infobulle en page. La fiche de #domaines ne peut plus la dire');
+        constats.push('index.html : la competence ' + cle + ' a une definition dans le registre et aucune infobulle en page. La fiche de #domaines ne peut plus la dire');
       }
     }
     /* Le total, compte sur les elements .tag-tip-text eux-memes et non sur les
@@ -1117,7 +1117,7 @@ function executerControles() {
        phrase rendue de plus, et un compte des puces ne la voit pas. */
     const bullesEnPage = (section.match(/class="tag-tip-text"/g) || []).length;
     if (bullesEnPage !== clesTagDefinies.size) {
-      constats.push('pro/index.html : ' + bullesEnPage + ' elements .tag-tip-text dans #domaines pour ' + clesTagDefinies.size +
+      constats.push('index.html : ' + bullesEnPage + ' elements .tag-tip-text dans #domaines pour ' + clesTagDefinies.size +
         ' competences qui portent une definition. Le nombre attendu est celui des cles definies, pas un chiffre ecrit ici');
     }
     if (constats.length) return '';
@@ -1149,7 +1149,7 @@ function executerControles() {
    du banc, jeton compris, reste possible : c est la limite de tout controle qui
    tourne sur la meme machine que celui qui l appelle, et l empreinte imprimee
    dit alors exactement quelle page a ete lue. */
-const PAGE_DEPOT = 'pro/index.html';
+const PAGE_DEPOT = 'index.html';
 let pageLue = null;
 
 function empreinteDe(tampon) {
@@ -1559,7 +1559,7 @@ const MUTANTS = [
     marqueur: m => 'compteur meta.compteurs.registreSansDefinition annonce ' + m.meta.compteurs.registreSansDefinition + ', la lecture derivee de ce gate en trouve ' + (m.competences.registre.filter(e => e.definition === null).length - 1),
   },
   /* Les trois casses de page que la revue du tour 2 a trouvees vertes. Elles ne
-     touchent pas le modele : elles touchent pro/index.html, que le dixieme
+     touchent pas le modele : elles touchent index.html, que le dixieme
      controle compare au registre, et le banc les fait tourner sur une copie. */
   {
     nom: 'une deuxieme infobulle dans une puce qui en porte deja une',
@@ -1621,7 +1621,7 @@ const ARGUMENTS = [
   /* Le trou que cette carte ferme, eprouve comme les autres garde-fous : une
      variable d environnement qui designe une page ne peut plus faire lire autre
      chose que la page du depot, pas meme la page du depot elle-meme. */
-  { nom: 'variable d environnement qui designe une page, refusee', args: [], env: { MODEL_GATE_PAGE: 'pro/index.html' }, code: 2, marqueur: 'MODEL_GATE_PAGE ne designe plus de page' },
+  { nom: 'variable d environnement qui designe une page, refusee', args: [], env: { MODEL_GATE_PAGE: 'index.html' }, code: 2, marqueur: 'MODEL_GATE_PAGE ne designe plus de page' },
 ];
 
 function blocKo(sortie, controle) {
@@ -1687,7 +1687,7 @@ function lancerMutants() {
       let apres = '';
       try {
         if (surLaPage) {
-          const html = fs.readFileSync(path.resolve(RACINE, 'pro', 'index.html'), 'utf8');
+          const html = fs.readFileSync(path.resolve(RACINE, 'index.html'), 'utf8');
           avant = mutant.constatPage(html);
           fs.writeFileSync(fichierPage, mutant.page(html), 'utf8');
           tamponPage = fs.readFileSync(fichierPage);

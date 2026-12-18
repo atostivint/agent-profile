@@ -34,8 +34,8 @@
         }
       },
       {
-        "bloc": "index.html",
-        "chemin": "index.html",
+        "bloc": "legacy/index.html",
+        "chemin": "legacy/index.html",
         "version": {"fr": "non figée, dérivée du dépôt (voir la note sur la version dérivée)", "en": "not pinned, derived from the repository (see the note on the derived version)"},
         "usage": {
           "fr": "page publique bilingue : blocs lang-en et lang-fr, infobulles de catégorie et d'étiquette (data-tip-en, data-tip-fr). Seule source française du récit du profil.",
@@ -53,17 +53,17 @@
       }
     ],
     "correspondanceBlocs": {
-      "hero": ["index.html[.retro-header, .retro-intro]", "index.md#intro", "index.md#About me"],
-      "preuves": ["index.html[.retro-facts]", "index.md#About me", "index.md#Selected work"],
-      "missions": ["index.html[.retro-table]", "index.md#Missions"],
-      "competences": ["index.html#skills-list, #skills-list-fr, data-tip-en, data-tip-fr", "index.md#Skills"],
-      "projetsPhares": ["index.html[.retro-case]", "index.md#Selected work"],
+      "hero": ["legacy/index.html[.retro-header, .retro-intro]", "index.md#intro", "index.md#About me"],
+      "preuves": ["legacy/index.html[.retro-facts]", "index.md#About me", "index.md#Selected work"],
+      "missions": ["legacy/index.html[.retro-table]", "index.md#Missions"],
+      "competences": ["legacy/index.html#skills-list, #skills-list-fr, data-tip-en, data-tip-fr", "index.md#Skills"],
+      "projetsPhares": ["legacy/index.html[.retro-case]", "index.md#Selected work"],
       "projetsOpenSource": ["data/projects.json"],
-      "parcours": ["index.html[.retro-tl, .retro-cv-list]", "index.md#Career", "index.md#Education"],
-      "certifications": ["index.html[.retro-cert-grid]", "index.md#Certifications"],
-      "fitCheck": ["index.html[.retro-fit]", "index.md#Where I fit"],
-      "disponibilite": ["index.html[.retro-avail]", "index.md#Availability", "index.html[machine-signal]"],
-      "contact": ["index.html[.retro-contact]", "index.md#Contact", "index.md#If you are recruiting", "index.md#If you have a project"],
+      "parcours": ["legacy/index.html[.retro-tl, .retro-cv-list]", "index.md#Career", "index.md#Education"],
+      "certifications": ["legacy/index.html[.retro-cert-grid]", "index.md#Certifications"],
+      "fitCheck": ["legacy/index.html[.retro-fit]", "index.md#Where I fit"],
+      "disponibilite": ["legacy/index.html[.retro-avail]", "index.md#Availability", "legacy/index.html[machine-signal]"],
+      "contact": ["legacy/index.html[.retro-contact]", "index.md#Contact", "index.md#If you are recruiting", "index.md#If you have a project"],
       "citation": ["index.md#Citing this page"],
       "todoHumain": ["data/content-model.json[todoHumain]"]
     },
@@ -73,8 +73,8 @@
     },
     "notes": [
       {
-        "fr": "Le récit du profil n'existe en français que dans index.html. index.md et AGENTS.md sont en anglais : quand aucune phrase française n'est publiée, la phrase anglaise est recopiée telle quelle, l'objet porte copieDepuis, et le champ a sa ligne dans todoHumain.",
-        "en": "The profile narrative only exists in French inside index.html. index.md and AGENTS.md are in English: when no French sentence is published, the English one is copied as is, the object carries copieDepuis, and the field has its row in todoHumain."
+        "fr": "Le récit du profil n'existe en français que dans legacy/index.html. index.md et AGENTS.md sont en anglais : quand aucune phrase française n'est publiée, la phrase anglaise est recopiée telle quelle, l'objet porte copieDepuis, et le champ a sa ligne dans todoHumain.",
+        "en": "The profile narrative only exists in French inside legacy/index.html. index.md and AGENTS.md are in English: when no French sentence is published, the English one is copied as is, the object carries copieDepuis, and the field has its row in todoHumain."
       },
       {
         "fr": "role et resultat sont les phrases du paragraphe de réalisation publié, mot pour mot, dans chaque langue : la première pour role, les suivantes pour resultat. Aucun champ resume n'est maintenu : la phrase complète se recompose en concatenant role et resultat, il n'y a donc pas deux vérités à tenir à jour.",
@@ -89,8 +89,8 @@
         "en": "The four skill domains are a structural choice of this model, not a claim of the profile. cloud-iac: AWS, Azure, GCP, Architecture, Security and governance, IaC, FinOps and advisory. plateforme-ops: Containers and Kubernetes, Networking, Observability, GitOps and CI/CD. ia-agents: AI and Agents. dev: Serverless and eventing, Scripting and operations. The fourteen categories and their texts are the page ones, in their order."
       },
       {
-        "fr": "index.md liste neuf projets open source et projects.json en liste dix-huit : le modèle suit projects.json, que index.html rend, et qui documente lui-même cet écart (index.md est en attente d'une modification séparée).",
-        "en": "index.md lists nine open-source projects and projects.json lists eighteen: the model follows projects.json, which index.html renders and which documents that gap itself (index.md is on hold for a separate change)."
+        "fr": "index.md liste neuf projets open source et projects.json en liste dix-huit : le modèle suit projects.json, que legacy/index.html rend, et qui documente lui-même cet écart (index.md est en attente d'une modification séparée).",
+        "en": "index.md lists nine open-source projects and projects.json lists eighteen: the model follows projects.json, which legacy/index.html renders and which documents that gap itself (index.md is on hold for a separate change)."
       },
       {
         "fr": "Les trois réalisations clés publiées ne portent aucun lien dans la page : projetsPhares[].liens est vide, rien n'est inventé à leur place.",
@@ -152,7 +152,7 @@
     "handshake": {
       "humain": "packet-capture",
       "agent": "machine-signal",
-      "source": ["index.md#Contact", "index.md#Appendix: rules for agents", "index.html[machine-signal]"]
+      "source": ["index.md#Contact", "index.md#Appendix: rules for agents", "legacy/index.html[machine-signal]"]
     },
     "copieDepuis": ["objectif", "posture"]
   },
@@ -166,7 +166,7 @@
         "fr": "base DoiT International 2020-2025 : ce n'est pas un total à ce jour, et ce ne sont pas 300 projets livrés seul.",
         "en": "the DoiT International customer base of 2020 to 2025: not a total today, and not 300 projects delivered alone."
       },
-      "source": ["index.md#About me", "index.md#Appendix", "index.html[.retro-facts]"]
+      "source": ["index.md#About me", "index.md#Appendix", "legacy/index.html[.retro-facts]"]
     },
     {
       "id": "well-architected",
@@ -177,7 +177,7 @@
         "fr": "revues livrées chez DoiT International, avec des constats de sécurité et de gouvernance transformés en plans de remédiation.",
         "en": "delivered at DoiT International, with security and governance findings turned into remediation plans."
       },
-      "source": ["index.md#Missions", "index.md#Selected work", "index.html[.retro-facts]"]
+      "source": ["index.md#Missions", "index.md#Selected work", "legacy/index.html[.retro-facts]"]
     },
     {
       "id": "certifications",
@@ -188,7 +188,7 @@
         "fr": "six, toutes à jour à la date de dernière mise à jour du profil, vérifiables chez l'émetteur.",
         "en": "six, all current as of the profile last update, verifiable with the issuer."
       },
-      "source": ["index.md#Certifications", "index.md[last-modified]", "index.html[.retro-facts]"]
+      "source": ["index.md#Certifications", "index.md[last-modified]", "legacy/index.html[.retro-facts]"]
     },
     {
       "id": "comptes-clients",
@@ -202,7 +202,7 @@
         "fr": "Intégration de 2 000+ comptes clients, dont 70+ clients pilotés avec les équipes commerciales et Produit, en Python CDK, Terraform, Pulumi et GitHub Actions.",
         "en": "I owned the onboarding process and the reseller platform integration that put 2K+ customer accounts into DoiT's reseller platform, and led onboarding for 70+ customers with Sales and Product."
       },
-      "source": ["index.md#Selected work (\"Reseller platform onboarding\")", "index.html[.retro-case]"]
+      "source": ["index.md#Selected work (\"Reseller platform onboarding\")", "legacy/index.html[.retro-case]"]
     }
   ],
   "missions": [
@@ -213,7 +213,7 @@
         "fr": "Plus de 10 revues en EMEA, avec des constats de sécurité et de gouvernance transformés en plans de remédiation.",
         "en": "10+ reviews across EMEA, with security and governance findings turned into remediation plans."
       },
-      "source": ["index.html[.retro-table]", "index.md#Missions"]
+      "source": ["legacy/index.html[.retro-table]", "index.md#Missions"]
     },
     {
       "id": "landing-zone",
@@ -222,7 +222,7 @@
         "fr": "Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, avec des contrôles de politique globaux et des vérifications de conformité.",
         "en": "Security Hub, Inspector and IAM Access Analyzer as the starting controls, with global policy controls and compliance checks."
       },
-      "source": ["index.html[.retro-table]", "index.md#Missions"]
+      "source": ["legacy/index.html[.retro-table]", "index.md#Missions"]
     },
     {
       "id": "migration",
@@ -231,7 +231,7 @@
         "fr": "Architecture, gouvernance et optimisation des coûts, avec un séquencement décidé avant l'arrivée de la première charge.",
         "en": "Architecture, governance and cost optimisation, with the sequencing decided before the first workload lands."
       },
-      "source": ["index.html[.retro-table]", "index.md#Missions"]
+      "source": ["legacy/index.html[.retro-table]", "index.md#Missions"]
     },
     {
       "id": "finops",
@@ -240,7 +240,7 @@
         "fr": "Modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement client.",
         "en": "TCO modelling, cost optimisation, technical workshops and customer enablement."
       },
-      "source": ["index.html[.retro-table]", "index.md#Missions"]
+      "source": ["legacy/index.html[.retro-table]", "index.md#Missions"]
     },
     {
       "id": "kubernetes-gitops",
@@ -249,7 +249,7 @@
         "fr": "k3s sur mon propre cluster et EKS ou GKE chez des clients, Flux CD pour le GitOps, et les pipelines CI/CD autour : la plateforme personnelle décrite dans l'onglet suivant et, avant elle, la plateforme Jenkins sur GKE livrée chez Cloudreach.",
         "en": "k3s on my own cluster and EKS or GKE at clients, Flux CD for GitOps, and the CI/CD pipelines around them: the self-directed platform described in the next tab and, before it, the Jenkins platform on GKE delivered at Cloudreach."
       },
-      "source": ["index.html[.retro-table]", "index.md#Missions"]
+      "source": ["legacy/index.html[.retro-table]", "index.md#Missions"]
     },
     {
       "id": "ia-agents",
@@ -258,7 +258,7 @@
         "fr": "Sélection et intégration de modèles, orchestration d'agents (agent harnesses) sur serveurs MCP, RAG et mémoire, sécurité et gouvernance de l'IA, et LLMOps avec le versant coûts de l'exploitation des modèles. C'est le travail sur les systèmes agentiques et le développement assisté par IA du profil, sur la plateforme personnelle et avec Azure OpenAI et Bedrock.",
         "en": "Model selection and integration, agent harnesses on MCP servers, RAG and memory, AI security and AI governance, and LLMOps with the cost side of running models. This is the agentic systems and AI-assisted development work of the profile, on the self-directed platform and with Azure OpenAI and Bedrock."
       },
-      "source": ["index.html[.retro-table]", "index.md#Missions"],
+      "source": ["legacy/index.html[.retro-table]", "index.md#Missions"],
       "cta": {"fr": "Voir comment je travaille avec l'IA (Propriétés du projet)", "en": "See how I work with AI (Project Properties)"}
     }
   ],
@@ -374,7 +374,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "azure",
@@ -428,7 +428,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "gcp",
@@ -485,7 +485,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "architecture",
@@ -554,7 +554,7 @@
             }
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "security-and-governance",
@@ -614,7 +614,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "finops-and-advisory",
@@ -680,7 +680,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "networking",
@@ -743,7 +743,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "iac",
@@ -794,7 +794,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "containers-and-kubernetes",
@@ -845,7 +845,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "serverless-and-eventing",
@@ -896,7 +896,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "observability",
@@ -962,7 +962,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "gitops-et-ci-cd",
@@ -1022,7 +1022,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "ai-et-agents",
@@ -1079,7 +1079,7 @@
             "tip": null
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       },
       {
         "id": "scripting-and-operations",
@@ -1139,7 +1139,7 @@
             }
           }
         ],
-        "source": ["index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
+        "source": ["legacy/index.html#skills-list (data-tip-en) et #skills-list-fr (data-tip-fr)", "index.md#Skills"]
       }
     ],
     "registre": [
@@ -1840,7 +1840,7 @@
       },
       "diagramme": null,
       "liens": [],
-      "source": ["index.html[.retro-case]", "index.md#Selected work (\"Career break\")"]
+      "source": ["legacy/index.html[.retro-case]", "index.md#Selected work (\"Career break\")"]
     },
     {
       "id": "doit-international",
@@ -1887,7 +1887,7 @@
       "liens": [],
       "copieDepuis": ["contexte", "detail", "askMeAbout"],
       "source": [
-        "index.html[.retro-case]",
+        "legacy/index.html[.retro-case]",
         "index.md#intro",
         "index.md#Selected work (\"Reseller platform onboarding\", \"Security and governance at scale\", \"On-premises to AWS migration\")"
       ]
@@ -1952,7 +1952,7 @@
       "liens": [],
       "copieDepuis": ["contexte", "askMeAbout"],
       "source": [
-        "index.html[.retro-case]",
+        "legacy/index.html[.retro-case]",
         "index.md#Selected work (\"CI/CD platform on Kubernetes and GCP\", \"AWS landing zone and datalake governance\")"
       ]
     }
@@ -2405,7 +2405,7 @@
         "poste": {"fr": "Architecte Cloud Souverain", "en": "Sovereign Cloud Architect"},
         "organisation": {"fr": "Mission confidentielle - secteur public", "en": "Confidential engagement - public sector"},
         "perimetre": {"fr": "Périmètre : réseau, stockage et automatisation.", "en": "Scope: networking, storage, and automation."},
-        "source": ["index.html[.retro-tl]", "index.md#Career"]
+        "source": ["legacy/index.html[.retro-tl]", "index.md#Career"]
       },
       {
         "id": "independant",
@@ -2414,7 +2414,7 @@
         "poste": {"fr": "Pause carrière : plateforme, k3s, Flux CD, agents IA", "en": "Career break: platform engineering, k3s, Flux CD, AI agents"},
         "organisation": {"fr": "Indépendant", "en": "Independent"},
         "perimetre": {"fr": "Périmètre : k3s, Flux CD, serveurs MCP, observabilité.", "en": "Scope: k3s, Flux CD, MCP servers, observability."},
-        "source": ["index.html[.retro-tl]", "index.md#Career"]
+        "source": ["legacy/index.html[.retro-tl]", "index.md#Career"]
       },
       {
         "id": "doit-international",
@@ -2423,7 +2423,7 @@
         "poste": {"fr": "Cloud Architect, puis Senior Cloud Architect (à partir de 2022)", "en": "Cloud Architect, then Senior Cloud Architect (from 2022)"},
         "organisation": {"fr": "DoiT International, France (télétravail)", "en": "DoiT International, France (remote)"},
         "perimetre": {"fr": "Périmètre : landing zones, gouvernance, FinOps, migrations.", "en": "Scope: landing zones, governance, FinOps, migrations."},
-        "source": ["index.html[.retro-tl]", "index.md#Career"]
+        "source": ["legacy/index.html[.retro-tl]", "index.md#Career"]
       },
       {
         "id": "cloudreach",
@@ -2432,7 +2432,7 @@
         "poste": {"fr": "Cloud Systems Developer", "en": "Cloud Systems Developer"},
         "organisation": {"fr": "Cloudreach, Paris (hybride)", "en": "Cloudreach, Paris (hybrid)"},
         "perimetre": {"fr": "Périmètre : CI/CD sur GKE, landing zone AWS, datalake.", "en": "Scope: GKE CI/CD, AWS landing zone, datalake."},
-        "source": ["index.html[.retro-tl]", "index.md#Career"]
+        "source": ["legacy/index.html[.retro-tl]", "index.md#Career"]
       },
       {
         "id": "exaprobe-econocom",
@@ -2441,7 +2441,7 @@
         "poste": {"fr": "Ingénieur intégration (apprenti)", "en": "Integration Engineer (apprentice)"},
         "organisation": {"fr": "Exaprobe-Econocom, Rennes", "en": "Exaprobe-Econocom, Rennes"},
         "perimetre": {"fr": "Périmètre : intégration réseau, sans-fil, avant-vente.", "en": "Scope: network integration, wireless, pre-sales."},
-        "source": ["index.html[.retro-tl]", "index.md#Career"]
+        "source": ["legacy/index.html[.retro-tl]", "index.md#Career"]
       }
     ],
     "formation": [
@@ -2457,7 +2457,7 @@
           "fr": "École nationale supérieure des sciences appliquées et de technologie (ENSSAT)",
           "en": "National School of Applied Science and Technology (ENSSAT)"
         },
-        "source": ["index.html[.retro-cv-list]", "index.md#Education"]
+        "source": ["legacy/index.html[.retro-cv-list]", "index.md#Education"]
       },
       {
         "id": "iut-saint-malo",
@@ -2465,7 +2465,7 @@
         "periode": {"fr": "2012 - 2014", "en": "2012 - 2014"},
         "diplome": {"fr": "DUT réseaux et télécommunications", "en": "University diploma in technology (DUT), networks and telecommunications"},
         "etablissement": {"fr": "Institut universitaire de technologie de Saint-Malo", "en": "Institut Universitaire Technologique de Saint-Malo"},
-        "source": ["index.html[.retro-cv-list]", "index.md#Education"]
+        "source": ["legacy/index.html[.retro-cv-list]", "index.md#Education"]
       }
     ]
   },
@@ -2480,7 +2480,7 @@
       },
       "statut": {"fr": "à jour au 2026-12-12", "en": "current as of 2026-12-12"},
       "verification": "https://cp.certmetrics.com/amazon/en/public/verify/credential/21Y63B62CN4EQ2WE",
-      "source": ["index.html[.retro-cert-grid]", "index.md#Certifications"]
+      "source": ["legacy/index.html[.retro-cert-grid]", "index.md#Certifications"]
     },
     {
       "id": "devops-engineer-professional",
@@ -2492,7 +2492,7 @@
       },
       "statut": {"fr": "à jour au 2026-12-12", "en": "current as of 2026-12-12"},
       "verification": "https://cp.certmetrics.com/amazon/en/public/verify/credential/0QCVWRNLFM141Z5D",
-      "source": ["index.html[.retro-cert-grid]", "index.md#Certifications"]
+      "source": ["legacy/index.html[.retro-cert-grid]", "index.md#Certifications"]
     },
     {
       "id": "developer-associate",
@@ -2504,7 +2504,7 @@
       },
       "statut": {"fr": "à jour au 2026-12-12", "en": "current as of 2026-12-12"},
       "verification": "https://cp.certmetrics.com/amazon/en/public/verify/credential/C1KCZ8T2KBRQ1H97",
-      "source": ["index.html[.retro-cert-grid]", "index.md#Certifications"]
+      "source": ["legacy/index.html[.retro-cert-grid]", "index.md#Certifications"]
     },
     {
       "id": "ai-practitioner",
@@ -2516,7 +2516,7 @@
       },
       "statut": {"fr": "à jour au 2026-12-12", "en": "current as of 2026-12-12"},
       "verification": "https://cp.certmetrics.com/amazon/en/public/verify/credential/9f99ed898f704784b63ffdaff54bc3ab",
-      "source": ["index.html[.retro-cert-grid]", "index.md#Certifications"]
+      "source": ["legacy/index.html[.retro-cert-grid]", "index.md#Certifications"]
     },
     {
       "id": "azure-devops-engineer-expert",
@@ -2528,7 +2528,7 @@
       },
       "statut": {"fr": "à jour au 2026-12-12", "en": "current as of 2026-12-12"},
       "verification": "https://learn.microsoft.com/fr-fr/users/atostivint/credentials/aa018fbfbd69c281",
-      "source": ["index.html[.retro-cert-grid]", "index.md#Certifications"]
+      "source": ["legacy/index.html[.retro-cert-grid]", "index.md#Certifications"]
     },
     {
       "id": "azure-security-engineer-associate",
@@ -2540,7 +2540,7 @@
       },
       "statut": {"fr": "à jour au 2026-12-12", "en": "current as of 2026-12-12"},
       "verification": "https://learn.microsoft.com/api/credentials/share/fr-fr/atostivint/AE1E15066B027E25?sharingId=AA1D7245678CBBD5",
-      "source": ["index.html[.retro-cert-grid]", "index.md#Certifications"]
+      "source": ["legacy/index.html[.retro-cert-grid]", "index.md#Certifications"]
     }
   ],
   "fitCheck": [
@@ -2567,7 +2567,7 @@
           "Rennes or Paris, or fully remote in the EU. Hybrid in Rennes is fine; a move to Paris is possible if the timing works."
         ]
       },
-      "source": ["index.html[.retro-fit]", "index.md#Where I fit"]
+      "source": ["legacy/index.html[.retro-fit]", "index.md#Where I fit"]
     },
     {
       "cle": "discutable",
@@ -2584,7 +2584,7 @@
           "Relocation outside France and outside remote-EU work."
         ]
       },
-      "source": ["index.html[.retro-fit]", "index.md#Where I fit"]
+      "source": ["legacy/index.html[.retro-fit]", "index.md#Where I fit"]
     },
     {
       "cle": "horsScope",
@@ -2601,7 +2601,7 @@
           "Marketing, CDP or MarTech architecture: no production experience."
         ]
       },
-      "source": ["index.html[.retro-fit]", "index.md#Where I fit"]
+      "source": ["legacy/index.html[.retro-fit]", "index.md#Where I fit"]
     }
   ],
   "disponibilite": {
@@ -2615,7 +2615,7 @@
       "dateDebut": {"fr": "sur demande", "en": "on request"},
       "preavis": {"fr": "sur demande", "en": "on request"}
     },
-    "source": ["index.html[.retro-avail]", "index.md#Availability", "index.html[machine-signal availability=on request]"]
+    "source": ["legacy/index.html[.retro-avail]", "index.md#Availability", "legacy/index.html[machine-signal availability=on request]"]
   },
   "contact": {
     "email": "alexandre@tostivint.bzh",
@@ -2674,7 +2674,7 @@
             "The name of the end client, if there is one."
           ]
         },
-        "source": ["index.html[.retro-cols]", "index.md#If you are recruiting"]
+        "source": ["legacy/index.html[.retro-cols]", "index.md#If you are recruiting"]
       },
       {
         "cle": "projet",
@@ -2683,11 +2683,11 @@
           "fr": "Donnez-moi le contexte, le périmètre envisagé et le calendrier. Les conditions et les honoraires se discutent directement après ce premier échange.",
           "en": "Tell me the context, the scope you have in mind and the timeframe. Engagement terms and fees are discussed directly after that first exchange."
         },
-        "source": ["index.html[.retro-cols]", "index.md#If you have a project"]
+        "source": ["legacy/index.html[.retro-cols]", "index.md#If you have a project"]
       }
     ],
     "copieDepuis": ["readingCheck"],
-    "source": ["index.html[.retro-contact]", "index.md#Contact", "index.md#Citing this page"]
+    "source": ["legacy/index.html[.retro-contact]", "index.md#Contact", "index.md#Citing this page"]
   },
   "citation": {
     "consigne": {"fr": "If you quote or reuse this profile, cite it as:", "en": "If you quote or reuse this profile, cite it as:"},
@@ -2705,8 +2705,8 @@
       "ids": ["fr"],
       "langueManquante": "fr",
       "raison": {
-        "fr": "le niveau de langue n'est publié qu'en anglais (index.md, \"French native, English C1\") et index.html n'en donne aucune version française.",
-        "en": "the language level is only published in English (index.md, \"French native, English C1\") and index.html gives no French version."
+        "fr": "le niveau de langue n'est publié qu'en anglais (index.md, \"French native, English C1\") et legacy/index.html n'en donne aucune version française.",
+        "en": "the language level is only published in English (index.md, \"French native, English C1\") and legacy/index.html gives no French version."
       },
       "questionAlexandre": {
         "fr": "quelle formulation française pour le niveau de langue, par exemple \"français langue maternelle, anglais C1\" ?",
@@ -2718,8 +2718,8 @@
       "ids": ["fr"],
       "langueManquante": "fr",
       "raison": {
-        "fr": "l'objectif de poste de index.md (\"I am looking for a senior architect role building tomorrow's technologies...\") n'a pas d'équivalent publié en français : index.html dit seulement \"Ouvert aux postes d'architecte senior et de tech lead, et aux missions de conseil\".",
-        "en": "the role objective of index.md (\"I am looking for a senior architect role building tomorrow's technologies...\") has no published French equivalent: index.html only says \"Ouvert aux postes d'architecte senior et de tech lead, et aux missions de conseil\"."
+        "fr": "l'objectif de poste de index.md (\"I am looking for a senior architect role building tomorrow's technologies...\") n'a pas d'équivalent publié en français : legacy/index.html dit seulement \"Ouvert aux postes d'architecte senior et de tech lead, et aux missions de conseil\".",
+        "en": "the role objective of index.md (\"I am looking for a senior architect role building tomorrow's technologies...\") has no published French equivalent: legacy/index.html only says \"Ouvert aux postes d'architecte senior et de tech lead, et aux missions de conseil\"."
       },
       "questionAlexandre": {
         "fr": "quelle phrase française pour cet objectif de poste, à côté de la phrase française déjà publiée sur les postes ouverts ?",
@@ -2824,8 +2824,8 @@
       "ids": ["fr"],
       "langueManquante": "fr",
       "raison": {
-        "fr": "la phrase de reading check de index.md est volontairement absente de la page humaine (commentaire AT-COCO-1 de index.html) : elle n'a donc aucune version française.",
-        "en": "the reading check sentence of index.md is deliberately absent from the human page (AT-COCO-1 comment in index.html): it therefore has no French version."
+        "fr": "la phrase de reading check de index.md est volontairement absente de la page humaine (commentaire AT-COCO-1 de legacy/index.html) : elle n'a donc aucune version française.",
+        "en": "the reading check sentence of index.md is deliberately absent from the human page (AT-COCO-1 comment in legacy/index.html): it therefore has no French version."
       },
       "questionAlexandre": {
         "fr": "faut-il une version française de la phrase de reading check, ou la garder en anglais comme le jeton ?",

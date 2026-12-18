@@ -10,10 +10,12 @@ authoritative file is [`index.md`](index.md); everything else here is support.
 | ---- | ---- |
 | `index.md` | Single source of truth: the agent-facing profile. Edit this one. |
 | `AGENTS.md` | Local copy of `index.md`. Resynchronise by hand when the source changes. |
-| `index.html` | Static bilingual page for humans. English layer rendered from `index.md`, French layer translated by hand; no build. |
+| `index.html` | Static bilingual page for humans, Pro skin, served at the site root `/`. English layer rendered from `index.md`, French layer translated by hand; no build. |
+| `legacy/index.html` | The same profile as a Windows XP desktop (retro skin), served at `/legacy/` since the routing migration (at-agent-profile#152). |
+| `legacy/stats.html` | System Properties snapshot, Windows XP dialog skin (moved under `/legacy/` by at-agent-profile#152). |
+| `legacy/projects.html` | Human rendering of `projects.md`, Windows XP explorer skin (moved under `/legacy/` by at-agent-profile#152). |
+| `pro/` | Assets of the Pro skin (pro.css, css/, js/, fonts/, visuels/, img/) and `pro/ia.html`; `pro/index.html` is only a fallback that redirects to `/`. |
 | `projects.md` | Open-source projects inventory for agents (source of truth for projects). |
-| `projects.html` | Human rendering of `projects.md`, resynchronised by hand. |
-| `stats.html` | System Properties snapshot (local tooling and session statistics). |
 | `llms.txt` | Routing index for AI agents and automated tools. |
 | `robots.txt` | Crawler rules and sitemap pointer (including explicit AI search bots). |
 | `sitemap.xml` | XML sitemap with per-page `lastmod` dates. |
@@ -47,8 +49,9 @@ The build hash is never written by hand in a commit any more. At deploy time
 the workflow runs `tools/update-build-info.sh`, which writes
 `data/build-info.json` from the checked-out HEAD, the deployed commit, so
 build = $GITHUB_SHA; it also derives the no-JavaScript fallback of the
-watermark in `index.html` (the `0000000` placeholder of the `.dv-build` span)
-to the same short hash, in the staged copy only. A page read without
+watermark in `legacy/index.html` (the `0000000` placeholder of the `.dv-build`
+span, which lives on the retro page since at-agent-profile#152) to the same
+short hash, in the staged copy only. A page read without
 JavaScript therefore announces the deployed build, not an old frozen one, and
 `js/watermark.js` refines the hash and adds the date from
 `data/build-info.json` when the page is served over http. The repository

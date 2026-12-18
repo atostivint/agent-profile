@@ -60,7 +60,7 @@
      demande une pose d'attribut, et elle est faite ici, au premier statement
      utile du fichier : ce script est différé, il s'exécute avant la première
      peinture sur une page dont les feuilles sont locales, et l'attribut est en
-     place quand le corps est construit. Le script en tête de pro/index.html
+     place quand le corps est construit. Le script en tête de index.html (racine)
      ferait mieux encore, mais il lit les deux autres clés et ce fichier
      appartient à la carte #46. */
   (function lireTheme() {
@@ -315,7 +315,7 @@
 
   /* Une commande, un etat, une memoire. L'etat est l'attribut data-theme de
      <html> : la feuille en tire les quatre rendus, et aria-pressed le dit a la
-     voix. Le bouton est construit ici parce que pro/index.html appartient a la
+     voix. Le bouton est construit ici parce que index.html (racine) appartient a la
      carte #46 ; ses deux libelles vivent donc dans ce fichier, ce que la regle
      de la maison demande d'eviter, et c'est le seul endroit possible tant que
      la page ne porte pas la commande. */

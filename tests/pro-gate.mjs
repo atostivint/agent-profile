@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 /* Porte du skin Pro : une commande, huit regles du contrat de pro/MODULES.md.
-   Le depot n'avait aucune porte qui charge pro/ : tests.html ouvre /index.html,
-   la page retro, et aucun fichier de pro/. Un "10 passed, 0 failed" y prouve la
-   non-regression de l'autre page, jamais le comportement d'un module. Chaque
-   carte a donc du porter ses propres mesures, et rien ne les rejouait.
+   Le depot n'avait aucune porte qui charge le skin Pro : tests.html ouvre
+   /legacy/index.html, la page retro, et aucun fichier du skin Pro. Un "10
+   passed, 0 failed" y prouve la non-regression de l'autre page, jamais le
+   comportement d'un module. Chaque carte a donc du porter ses propres mesures,
+   et rien ne les rejouait.
 
        node tests/pro-gate.mjs
 
-   La porte sert pro/index.html en local, dans plusieurs etats, et mesure. Elle
+   La porte sert index.html (la page Pro, racine du site depuis #152) en local,
+   dans plusieurs etats, et mesure. Elle
    sort 0 si le contrat tient, 1 s'il est viole (elle nomme alors le controle et
    le defaut), 2 si la porte elle-meme est inutilisable (ligne de commande
    fausse, Chromium absent, git absent). Rien n'est ecrit dans le depot.
@@ -108,7 +110,11 @@ import { fileURLToPath } from 'node:url';
 
 const ICI = fileURLToPath(import.meta.url);
 const DEPOT = path.resolve(path.dirname(ICI), '..');
-const PAGE = 'pro/index.html';
+const PAGE = 'index.html';
+/* Ou la page Pro vit dans l arbre de reference (merge-base avec main) : tant
+   que #152 n y est pas fusionne, main sert encore le skin Pro sous /pro/.
+   La navigation de reference vise PAGE_REF, la page mesuree vise PAGE. */
+const PAGE_REF = 'pro/index.html';
 const CONTRAT = 'pro/MODULES.md';
 
 /* Les arguments sont lus avant la reference, parce que la reference en depend :
@@ -196,8 +202,10 @@ const REF = REFERENCE.ref;
    git : "git diff --name-only <reference> <commit mesure>". Il porte sur toute la
    branche, pas sur le dernier commit. Quand la porte mesure un arbre que ce
    commit ne decrit pas ("--racine" d'une copie, banc de mutants), le signal
-   devient la page elle-meme, comparee a celle de la reference, fins de ligne
-   mises a part.
+   devient la page elle-meme, comparee a celle de l'arbre mesure (DEPOT), fins
+   de ligne mises a part : depuis #152 la page de la reference vit a PAGE_REF
+   et ses chemins different de ceux de la page mesuree, donc la comparer a
+   REF:PAGE dirait "differente" pour toujours et ne mesurait plus rien.
 
    Ce que la porte ne pretend pas : rendre PRO_GATE_REF inoffensive. Poser
    PRO_GATE_REF=<le commit mesure> fait comparer la page a elle-meme. Ce cas est
@@ -226,11 +234,12 @@ function changementDePage(racine) {
         : { egale: true, cause: nomme + ' ne nomme pas ' + PAGE };
     }
   }
-  const pageReference = spawnSync('git', ['show', REF + ':' + PAGE], { cwd: DEPOT, maxBuffer: 64 * 1024 * 1024 });
+  let pageReference = null;
+  try { pageReference = fs.readFileSync(path.join(DEPOT, PAGE)); } catch (erreur) { pageReference = null; }
   let pageMesuree = null;
   try { pageMesuree = fs.readFileSync(path.join(racine, PAGE)); } catch (erreur) { pageMesuree = null; }
-  if (pageReference.status !== 0 || !pageMesuree) {
-    return { egale: false, cause: 'page mesuree ou ' + REF + ':' + PAGE + ' illisible' };
+  if (!pageReference || !pageMesuree) {
+    return { egale: false, cause: 'page mesuree ou page de l arbre mesure (' + PAGE + ') illisible' };
   }
   /* Ce depot est en core.autocrlf : le blob sort en LF et l'arbre de travail en
      CRLF, donc une comparaison octet pour octet declarerait la page differente a
@@ -244,10 +253,10 @@ function changementDePage(racine) {
     for (const octet of tampon) if (octet !== 13) sortie[n++] = octet;
     return sortie.subarray(0, n);
   };
-  if (sansRetour(pageMesuree).equals(sansRetour(pageReference.stdout))) {
-    return { egale: true, cause: 'page mesuree identique a ' + REF + ':' + PAGE + ' a ses fins de ligne pres' };
+  if (sansRetour(pageMesuree).equals(sansRetour(pageReference))) {
+    return { egale: true, cause: 'page mesuree identique a celle de l arbre mesure (' + PAGE + '), a ses fins de ligne pres' };
   }
-  return { egale: false, cause: 'page mesuree differente de ' + REF + ':' + PAGE + ', fins de ligne mises a part' };
+  return { egale: false, cause: 'page mesuree differente de celle de l arbre mesure (' + PAGE + '), fins de ligne mises a part' };
 }
 
 const LARGEUR = 1440;
@@ -730,6 +739,10 @@ async function mesurer(racine, contrat, contexte) {
     };
     const dossierPro = path.join(racine, 'pro');
     if (fs.existsSync(dossierPro)) marcher(dossierPro);
+    /* Depuis #152 la page Pro est servie a la racine : elle n est plus dans
+       pro/ et le scan l ajoute explicitement, comme la porte elle-meme. */
+    const pageRacine = path.join(racine, PAGE);
+    if (fs.existsSync(pageRacine)) fichiers.push(pageRacine);
     /* Ce que la carte livre est scanne aussi : la porte ne s'exempte pas. */
     fichiers.push(ICI);
     let occurrences = 0;
@@ -1224,7 +1237,7 @@ async function mesurer(racine, contrat, contexte) {
       for (const nom of ${JSON.stringify(fichiersRejoues)}) {
         const etat = await new Promise(resolve => {
           const script = document.createElement('script');
-          script.src = 'js/' + nom + '.js';
+          script.src = 'pro/js/' + nom + '.js';
           script.onload = () => resolve('charge');
           script.onerror = () => resolve('absent');
           document.head.appendChild(script);
@@ -1455,7 +1468,7 @@ const MUTANTS = [
     controle: 'slots',
     marqueur: 'slot absent : #slot-timeline',
     appliquer: racine => {
-      const fichier = path.join(racine, 'pro/index.html');
+      const fichier = path.join(racine, 'index.html');
       const avant = fs.readFileSync(fichier, 'utf8');
       const apres = avant.replace('<div id="slot-timeline" class="pro-slot" data-slot="timeline"></div>', '');
       if (apres === avant) throw new Error('la ligne du slot timeline est introuvable, mutant non applique');
@@ -1592,7 +1605,7 @@ const MUTANTS = [
     controle: 'sans_javascript',
     marqueur: 'alors que la reference n en porte aucun',
     appliquer: racine => {
-      const fichier = path.join(racine, 'pro/index.html');
+      const fichier = path.join(racine, 'index.html');
       const avant = fs.readFileSync(fichier, 'utf8');
       /* La classe ecrite ici est celle du marqueur de feuille de #slot-certs,
          .cc-hex, et pas une ancienne : un mutant qui fuiterait une classe que le
@@ -1674,7 +1687,7 @@ const MUTANTS = [
     controle: 'slots',
     marqueur: 'p.pg-fantome',
     appliquer: racine => {
-      const fichier = path.join(racine, 'pro/index.html');
+      const fichier = path.join(racine, 'index.html');
       const avant = fs.readFileSync(fichier, 'utf8');
       /* L'enfant est masque : il ne peint rien, et c'est exactement ce que
          l'exemption de la regle de peinture laisse passer, a raison, pour un
@@ -1902,7 +1915,7 @@ async function main() {
         });
       }
       const chargee = bureau.attendre(message => message.method === 'Page.loadEventFired' && message.sessionId === session, 45000);
-      await ev('Page.navigate', { url: 'http://127.0.0.1:' + port + (reference ? '/ref' : '') + '/' + PAGE });
+      await ev('Page.navigate', { url: 'http://127.0.0.1:' + port + (reference ? '/ref/' + PAGE_REF : '/' + PAGE) });
       await chargee;
       await dormir(350);
       /* Space Grotesk et OpenMono ne sont pas des fontes systeme : une capture

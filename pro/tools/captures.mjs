@@ -1,12 +1,12 @@
 /* Reprise des captures du skin Pro.
    Outil du depot, pas une dependance du site : rien de ce fichier n'est charge
-   par pro/index.html.
+   par index.html (la page Pro, servie a la racine depuis #152).
 
    Prerequis : Node 20 ou plus, et puppeteer-core installe quelque part hors du
    depot (le depot n'a pas de package.json et n'en aura pas pour ceci).
        npm install --prefix "$TEMP/ap-outils" puppeteer-core@23
    Puis, avec un serveur local ouvert sur la racine du depot :
-       BASE=http://127.0.0.1:8973/pro/index.html \
+       BASE=http://127.0.0.1:8973/index.html \
        CHROME=/chemin/vers/chrome.exe \
        NODE_PATH="$TEMP/ap-outils/node_modules" \
        OUT=./captures node pro/tools/captures.mjs
@@ -24,7 +24,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const puppeteer = require('puppeteer-core');
 
-const BASE = process.env.BASE || 'http://127.0.0.1:8973/pro/index.html';
+const BASE = process.env.BASE || 'http://127.0.0.1:8973/index.html';
 const OUT = process.env.OUT || './captures';
 const CHROME = process.env.CHROME || '';
 

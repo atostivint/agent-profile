@@ -3,7 +3,7 @@
    maquette-parcours-vertical.html, section #t-v2) : un seul axe vertical au
    centre, les experiences a droite, les periodes et la formation en regard a
    gauche, zero carte.
-   Slot : #slot-timeline. Charge par pro/index.html en defer, apres pro.js.
+   Slot : #slot-timeline. Charge par index.html (la page Pro, racine du site) en defer, apres pro.js.
 
    Les entrees viennent du document : le <ol class="timeline"> des emplois et le
    <ul class="timeline-form"> des formations de la section #parcours. Le module
@@ -704,7 +704,7 @@
      cote, et aucune entree sans vis-a-vis. Le moindre ecart rend null : aucune
      etape ne recoit d'id, et le vivier n'ecrit alors aucune puce. La frise, elle,
      garde tout ce qu'elle vient de peindre. */
-  var MODELE = '../data/content-model.json';
+  var MODELE = 'data/content-model.json';
 
   function cle(titre, periode) {
     return net(titre.fr) + '|' + net(titre.en) + '|' + net(periode.fr) + '|' + net(periode.en);

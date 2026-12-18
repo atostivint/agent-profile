@@ -1,7 +1,7 @@
 /* Module skills-registry : registre de competences, une infobox flottante par
    slot. Carte #39, corrigee par #57 et #135. Slots : #slot-skills-parcours et
    #slot-skills-projets, places en fin de <section id="parcours"> et de
-   <section id="projets">. Charge par pro/index.html en defer, apres les six
+   <section id="projets">. Charge par index.html (la page Pro, racine du site) en defer, apres les six
    modules de la table.
 
    Ce que fait ce fichier, et rien d'autre :
@@ -62,7 +62,7 @@
 
   if (!slots.length) { return; }
 
-  var MODELE = '../data/content-model.json';
+  var MODELE = 'data/content-model.json';
 
   /* Microcopie du module, dans les deux langues. Aucun fait sur Alexandre : que
      des libelles d'interface. */

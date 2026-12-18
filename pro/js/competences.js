@@ -57,8 +57,8 @@
      rend le remplacement idempotent si le fichier est rejoue. */
   var LOGOS = {
     'AWS': { sorte: 'masque' },
-    'Azure': { sorte: 'image', src: 'img/azure-logo.svg' },
-    'GCP': { sorte: 'image', src: 'img/google-cloud-logo.svg' }
+    'Azure': { sorte: 'image', src: 'pro/img/azure-logo.svg' },
+    'GCP': { sorte: 'image', src: 'pro/img/google-cloud-logo.svg' }
   };
 
   function langue() { return racine.lang === 'en' ? 'en' : 'fr'; }

@@ -1,7 +1,7 @@
 Phosphor Icons, style Duotone, version 2.1.1
 https://github.com/phosphor-icons/core
 
-Les traces sont embarques en SVG inline dans pro/index.html : aucun fichier
+Les traces sont embarques en SVG inline dans index.html (racine) : aucun fichier
 d'icone, aucune requete distante. Cette notice accompagne la redistribution,
 comme les deux OFL de pro/fonts/.
 

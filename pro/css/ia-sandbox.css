@@ -149,7 +149,7 @@ html:not(.js) .ia-sandbox-statique {
 /* ---------------------------------------- carte WebMCP (carte #121) */
 
 /* La carte ne vit qu'au mode Administrateur, comme le portail Agent & WebMCP
-   de pro/index.html (carte #89) qui mene a cette page : le mode se lit sur
+   de index.html (racine) (carte #89) qui mene a cette page : le mode se lit sur
    data-ray, pose par le script de tete de ia.html depuis la memoire du
    visiteur. Sans JavaScript data-ray reste a "humain" et la carte ne peint
    pas, comme les autres commandes du mode. Aucune couleur de texte n'est

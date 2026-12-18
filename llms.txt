@@ -8,9 +8,10 @@
 - [CV (PDF)](https://cv.alexandre.tostivint.bzh/resume.pdf): Full career detail; takes precedence when deeper detail is needed.
 
 ## Support pages
-- [Human profile (HTML, EN/FR)](https://alexandre.tostivint.bzh/): Static bilingual rendering of `/index.md`.
-- [Open-source projects (HTML, EN/FR)](https://alexandre.tostivint.bzh/projects.html): Human rendering of `/projects.md`, same eighteen rows.
-- [System Properties snapshot](https://alexandre.tostivint.bzh/stats.html): Local tooling and session statistics snapshot.
+- [Human profile (HTML, EN/FR)](https://alexandre.tostivint.bzh/): Static bilingual rendering of `/index.md`, Pro skin at the site root.
+- [Retro desktop (HTML, EN/FR, Windows XP skin)](https://alexandre.tostivint.bzh/legacy/): The same profile as a Windows XP desktop, kept at `/legacy/` since the routing migration (at-agent-profile#152).
+- [Open-source projects (HTML, EN/FR)](https://alexandre.tostivint.bzh/legacy/projects.html): Human rendering of `/projects.md`, same eighteen rows, Windows XP explorer skin.
+- [System Properties snapshot](https://alexandre.tostivint.bzh/legacy/stats.html): Local tooling and session statistics snapshot, Windows XP dialog skin.
 - [Credits and site stack (humans.txt)](https://alexandre.tostivint.bzh/humans.txt): Static site metadata and links.
 
 ## Agent discovery

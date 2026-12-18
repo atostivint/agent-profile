@@ -1,0 +1,1772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<title>Alexandre Tostivint, Senior Cloud Architect</title>
+<meta name="description" content="Senior Cloud Architect. 10+ years in IT, 8+ years in cloud, 300+ customer environments at DoiT International between 2020 and 2025." />
+<link rel="canonical" href="https://alexandre.tostivint.bzh/legacy/" />
+<link rel="alternate" hreflang="en" href="https://alexandre.tostivint.bzh/legacy/" />
+<link rel="alternate" hreflang="fr" href="https://alexandre.tostivint.bzh/legacy/?lang=fr" />
+<link rel="alternate" type="text/markdown" href="/index.md" title="Agent-readable profile" />
+<link rel="alternate" type="text/markdown" href="/projects.md" title="Open-source projects inventory" />
+<link rel="alternate" type="application/pdf" href="https://cv.alexandre.tostivint.bzh/resume.pdf" title="CV" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<!-- #142 : apple-touch-icon 180x180, genere par scripts/generate-social-images.mjs. -->
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Alexandre Tostivint, Senior Cloud Architect" />
+<meta property="og:description" content="Senior Cloud Architect. 10+ years in IT, 8+ years in cloud, 300+ customer environments at DoiT International between 2020 and 2025." />
+<meta property="og:url" content="https://alexandre.tostivint.bzh/legacy/" />
+<!-- #142 : img/og-card.png est regeneree par scripts/generate-social-images.mjs,
+     alignee sur le skin sombre de /pro/ ; les textes alternatifs ci-dessous
+     decrivent la nouvelle carte. -->
+<meta property="og:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Alexandre Tostivint, Senior Cloud Architect - AWS, Azure, GCP, FinOps, AI agents - 10+ years in IT, 8+ years in cloud, 300+ customer environments, 6 current certifications" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="profile:first_name" content="Alexandre" />
+<meta property="profile:last_name" content="Tostivint" />
+<meta property="profile:username" content="atostivint" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Alexandre Tostivint, Senior Cloud Architect" />
+<meta name="twitter:description" content="Senior Cloud Architect. 10+ years in IT, 8+ years in cloud, 300+ customer environments at DoiT International between 2020 and 2025." />
+<meta name="twitter:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
+<meta name="twitter:image:alt" content="Alexandre Tostivint, Senior Cloud Architect - AWS, Azure, GCP, FinOps, AI agents - 10+ years in IT, 8+ years in cloud, 300+ customer environments, 6 current certifications" />
+<script>
+/* AT-LEGACY-1 (at-agent-profile#152): this page is the Windows XP skin, served
+   at /legacy/. The Pro skin is the site root / since the routing migration;
+   no redirect runs here any more, and the old ?skin=windows query route is
+   gone: the skin is chosen by the URL, not by a script or a stored choice. */
+</script>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('profile-theme');
+    /* AT-XMAS-DEFAULT-1: no stored preference, or a value the menu does not
+       offer (including the retired light, dark and high contrast themes),
+       falls back to the Christmas theme, the opening theme of the site. */
+    var next = (t === 'xp' || t === 'xp-dark' || t === 'kde3' || t === 'xmas') ? t : 'xmas';
+    document.documentElement.setAttribute('data-theme', next);
+    document.querySelector('meta[name="color-scheme"]').setAttribute('content', next === 'xp-dark' ? 'dark' : 'light');
+  } catch (e) {
+    /* localStorage blocked: same Christmas fallback, and the same light
+       colour scheme, so the browser chrome never stays in the dark default. */
+    document.documentElement.setAttribute('data-theme', 'xmas');
+    document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
+  }
+  /* AT-NOTICE-1 fix: a bar dismissed earlier in this session stays dismissed
+     from the first paint, so it never flashes back on a reload. */
+  try {
+    if (sessionStorage.getItem('profile-ie-infobar-dismissed') === '1') {
+      document.documentElement.classList.add('is-notice-dismissed');
+    }
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://alexandre.tostivint.bzh/#person",
+      "name": "Alexandre Tostivint",
+      "jobTitle": "Senior Cloud Architect",
+      "url": "https://alexandre.tostivint.bzh/",
+      "image": "https://alexandre.tostivint.bzh/img/profile.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rennes",
+        "addressCountry": "FR"
+      },
+      "knowsLanguage": ["fr", "en"],
+      "knowsAbout": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Architecture",
+        "Security and governance",
+        "FinOps and advisory",
+        "Networking",
+        "IaC",
+        "Containers and Kubernetes",
+        "Serverless and eventing",
+        "Observability",
+        "GitOps & CI/CD",
+        "AI & Agents",
+        "Scripting and operations",
+        "Kubernetes",
+        "Terraform",
+        "FinOps",
+        "Well-Architected",
+        "MCP",
+        "RAG",
+        "LLMOps",
+        "IAM",
+        "Docker",
+        "GitHub Actions",
+        "Ansible"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "National School of Applied Science and Technology (ENSSAT)",
+          "sameAs": "https://www.wikidata.org/wiki/Q3578256"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Institut Universitaire Technologique de Saint-Malo",
+          "sameAs": "https://www.wikidata.org/wiki/Q3152739"
+        }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "AWS Certified Solutions Architect - Professional",
+          "url": "https://cp.certmetrics.com/amazon/en/public/verify/credential/21Y63B62CN4EQ2WE"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "AWS Certified DevOps Engineer - Professional",
+          "url": "https://cp.certmetrics.com/amazon/en/public/verify/credential/0QCVWRNLFM141Z5D"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "AWS Certified Developer - Associate",
+          "url": "https://cp.certmetrics.com/amazon/en/public/verify/credential/C1KCZ8T2KBRQ1H97"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "AWS Certified AI - Practitioner",
+          "url": "https://cp.certmetrics.com/amazon/en/public/verify/credential/9f99ed898f704784b63ffdaff54bc3ab"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Microsoft Certified: Azure DevOps Engineer Expert",
+          "url": "https://learn.microsoft.com/fr-fr/users/atostivint/credentials/aa018fbfbd69c281"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Microsoft Certified: Azure Security Engineer Associate",
+          "url": "https://learn.microsoft.com/api/credentials/share/fr-fr/atostivint/AE1E15066B027E25?sharingId=AA1D7245678CBBD5"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/alexandretostivint/",
+        "https://x.com/atostivint",
+        "https://github.com/atostivint",
+        "https://hashnode.com/@atostivint",
+        "https://cv.alexandre.tostivint.bzh/resume.pdf"
+      ],
+      "owns": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "bc250-gateway",
+          "url": "https://github.com/atostivint/bc250-gateway"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "memedl",
+          "url": "https://github.com/atostivint/memedl"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "ha-carel-pcoweb",
+          "url": "https://github.com/atostivint/ha-carel-pcoweb"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "hermes-adaptive-effort",
+          "url": "https://github.com/atostivint/hermes-adaptive-effort"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "hermes-vitals-light",
+          "url": "https://github.com/atostivint/hermes-vitals-light"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "hermes-whoami",
+          "url": "https://github.com/atostivint/hermes-whoami"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "hermes-compute-priority",
+          "url": "https://github.com/atostivint/hermes-compute-priority"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "hermes-hindsight-plus",
+          "url": "https://github.com/atostivint/hermes-hindsight-plus"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "tronic-printer-app",
+          "url": "https://github.com/atostivint/tronic-printer-app"
+        }
+      ]
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://alexandre.tostivint.bzh/legacy/#webpage",
+      "url": "https://alexandre.tostivint.bzh/legacy/",
+      "dateModified": "2026-12-12",
+      "inLanguage": ["fr", "en"],
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://alexandre.tostivint.bzh/img/og-card.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": { "@id": "https://alexandre.tostivint.bzh/#person" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://alexandre.tostivint.bzh/#website",
+      "name": "Alexandre Tostivint",
+      "url": "https://alexandre.tostivint.bzh/",
+      "publisher": { "@id": "https://alexandre.tostivint.bzh/#person" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://alexandre.tostivint.bzh/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Alexandre Tostivint's primary cloud platform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AWS is his primary cloud platform, with Azure and GCP as secondary clouds. He holds four active AWS certifications and two active Microsoft Azure certifications."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What cloud architecture missions does Alexandre Tostivint handle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AWS Well-Architected reviews and remediation plans, multi-account AWS landing zones, on-premises to AWS migrations, FinOps and cost advisory, and Kubernetes, GitOps (Flux CD) and MCP agent platforms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Alexandre Tostivint based and what is his remote policy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "He is based in Rennes, France, and is open to hybrid or remote architect and tech-lead roles in Rennes and Paris, or fully remote in the EU. Relocation outside France is open to discussion, case by case."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can recruiters or clients check availability, rates or salary expectations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Availability, notice period, start date, salary range and day rates are discussed directly on request via the links in the Contact section. Recruiters should include role scope, direct or agency status, remote policy, location and salary range in the first message."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../css/base.css" />
+<link rel="stylesheet" href="../css/theme-xp.css" />
+<link rel="stylesheet" href="../css/window-chrome.css" />
+<link rel="stylesheet" href="../css/toolbar.css" />
+<link rel="stylesheet" href="../css/notice-bar.css" />
+<link rel="stylesheet" href="../css/desktop-icons.css" />
+<link rel="stylesheet" href="../css/watermark.css" />
+<link rel="stylesheet" href="../css/tooltips.css" />
+<link rel="stylesheet" href="../css/projects-explorer.css" />
+<link rel="stylesheet" href="../css/scrollbars.css" />
+<link rel="stylesheet" href="../css/minos.css" />
+<link rel="stylesheet" href="../css/context-menu.css" />
+<link rel="stylesheet" href="../css/props-disk.css" />
+<link rel="stylesheet" href="../css/theme-xp-dark.css" />
+<link rel="stylesheet" href="../css/theme-kde3.css" />
+<link rel="stylesheet" href="../css/theme-modern.css" />
+<link rel="stylesheet" href="../css/theme-xmas.css" />
+<link rel="stylesheet" href="../css/mobile.css" />
+<link rel="stylesheet" href="../css/portfolio.css" />
+<link rel="stylesheet" href="../css/startmenu.css" />
+<style>
+/* AT-PRO-RETURN-1: the shutdown dialog, the CRT shutdown and the no-script
+   route links. Self contained so no stylesheet outside this page is touched. */
+.ap-noscript {
+  position: relative; z-index: 1000; margin: 0; padding: 8px 12px;
+  background: #003399; color: #ffffff; font: 13px/1.4 Tahoma, Verdana, sans-serif;
+}
+.ap-noscript a { color: #ffffff; text-decoration: underline; }
+/* AT-PRO-RETURN-1: a visible return link in the taskbar tray, outside the
+   Start menu, so the menu keeps its eight counted rows. */
+.tb-pro-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; height: 18px; padding: 0 6px; border-radius: 2px;
+  color: #ffffff; background: rgba(0, 0, 0, .24); text-decoration: none;
+  font: 700 11px/1 Tahoma, Verdana, sans-serif; letter-spacing: .02em;
+}
+.tb-pro-link:hover, .tb-pro-link:focus-visible {
+  background: rgba(255, 255, 255, .3); outline: 2px solid #ff9e1b; outline-offset: 1px;
+}
+html[data-theme="kde3"] .tb-pro-link { color: #111111; background: rgba(0, 0, 0, .08); }
+/* While the dialog is open the page behind it cannot scroll, be clicked or
+   take focus; js/pro-return.js mirrors this with inert on the same children. */
+html.ap-dialog-open body { overflow: hidden; }
+html.ap-dialog-open body > :not(.ap-shutdown):not(.ap-crt):not(.ap-crt-line) { pointer-events: none; }
+.ap-shutdown[hidden] { display: none; }
+.ap-shutdown {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  padding: 16px; box-sizing: border-box; background: rgba(0, 0, 0, .55);
+}
+.ap-shutdown-box {
+  width: min(420px, 100%); box-sizing: border-box; overflow: hidden;
+  background: #f0f0f0; border: 2px solid #003399; border-radius: 6px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .45);
+  font: 13px/1.4 Tahoma, Verdana, sans-serif; color: #111111;
+}
+.ap-shutdown-head {
+  display: flex; gap: 12px; align-items: center; padding: 12px 14px;
+  background: linear-gradient(180deg, #1464c8 0%, #003399 55%, #0a2b6b 100%);
+  color: #ffffff;
+}
+.ap-shutdown-head img { width: 40px; height: 40px; flex: 0 0 40px; }
+.ap-shutdown-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.ap-shutdown-head p { margin: 3px 0 0; font-size: 12px; color: #e8f0ff; }
+.ap-shutdown-body { padding: 16px 18px 6px; }
+.ap-shutdown-label { margin: 0 0 10px; font-weight: 700; color: #171717; }
+.ap-shutdown-choices { display: grid; gap: 8px; }
+.ap-shutdown-choice, .ap-shutdown-cancel {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px;
+  padding: 6px 10px; border: 1px solid #7f9db9; border-radius: 3px;
+  background: #ffffff; color: #111111; font: inherit; text-align: left; cursor: pointer;
+}
+.ap-shutdown-choice:hover, .ap-shutdown-choice:focus-visible,
+.ap-shutdown-cancel:hover, .ap-shutdown-cancel:focus-visible {
+  background: #dce9ff; outline: 2px solid #ff9e1b; outline-offset: 1px;
+}
+.ap-shutdown-choice svg { flex: 0 0 22px; color: #003399; }
+.ap-shutdown-foot { display: flex; justify-content: flex-end; padding: 8px 18px 16px; }
+.ap-shutdown-cancel { width: auto; min-width: 92px; justify-content: center; }
+.ap-crt {
+  position: fixed; inset: 0; z-index: 1200; visibility: hidden;
+  background: #000000; opacity: 0; pointer-events: none;
+}
+.ap-crt-line {
+  position: fixed; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px;
+  z-index: 1201; visibility: hidden; opacity: 0; transform: scaleX(0);
+  background: #ffffff; box-shadow: 0 0 14px 4px rgba(255, 255, 255, .85);
+  pointer-events: none;
+}
+html.ap-crt-off body > :not(.ap-crt):not(.ap-crt-line) {
+  transform-origin: 50% 50%;
+  animation: ap-crt-squash .28s cubic-bezier(.55, 0, .9, .45) forwards;
+}
+html.ap-crt-off .ap-crt { visibility: visible; animation: ap-crt-bg .62s linear forwards; }
+html.ap-crt-off .ap-crt-line { visibility: visible; animation: ap-crt-line .62s linear forwards; }
+@keyframes ap-crt-squash {
+  from { transform: scaleY(1); filter: brightness(1); }
+  to { transform: scaleY(.004); filter: brightness(3.2); }
+}
+@keyframes ap-crt-bg { 0%, 42% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ap-crt-line {
+  0% { opacity: 0; transform: scaleX(0); }
+  30% { opacity: 1; transform: scaleX(1); }
+  58% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ap-crt-off body > :not(.ap-crt):not(.ap-crt-line),
+  html.ap-crt-off .ap-crt, html.ap-crt-off .ap-crt-line { animation: none !important; }
+  html.ap-crt-off .ap-crt { opacity: 1; visibility: visible; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content" data-en="Skip to content" data-fr="Aller au contenu">Skip to content</a>
+<noscript>
+  <p class="ap-noscript">Pro interface / Interface Pro : <a href="../">/</a> - Windows XP skin / interface Windows : <a href="./">/legacy/</a></p>
+</noscript>
+<div class="shell">
+
+  <!-- Desktop shortcuts: real XP bitmaps copied into img/xp/ from the
+       authenticated icon set (see MANIFEST.md and MANIFEST-additions.md),
+       32 px, never redrawn. The Projets folder opens a second window inside
+       this page, the way a desktop folder opens Explorer; the sheet opens the
+       properties panel; the repository, the document and the three contact
+       shortcuts are plain links. AT-DESKTOP-2: the agent-profile shortcut is
+       the XP network drive (shell32.dll), every icon except the Projets
+       folder carries the real XP shortcut arrow in its lower-left corner, and
+       all icons can be dragged around the strip, positions kept in
+       localStorage (see the drag script at the end of the page). -->
+  <nav class="desk" id="desk" aria-label="Desktop shortcuts" data-en="Desktop shortcuts" data-fr="Raccourcis du bureau">
+    <!-- AT-TOOLTIPS-1: data-en/data-fr on each shortcut now carry the tooltip
+         text (the same attributes feed the title at rest, so the native bubble
+         and the custom XP infotip never say different things). -->
+    <button type="button" class="desk-item" id="desk-projets" data-desk="projets" aria-haspopup="dialog" aria-expanded="false" title="Projets" data-en="Opens the projects folder" data-fr="Ouvre le dossier des projets">
+      <span class="desk-ico"><img src="../img/xp/xp-folder.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl" data-en="Projects" data-fr="Projets">Projets</span>
+    </button>
+    <button type="button" class="desk-item" id="desk-props" data-desk="props" aria-haspopup="dialog" title="Propriétés du projet" data-en="Opens the project properties" data-fr="Ouvre les propriétés du projet">
+      <span class="desk-ico"><img src="../img/xp/xp-properties.png" alt="" width="32" height="32" /><img class="desk-arrow" src="../img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl" data-en="Project properties" data-fr="Propriétés du projet">Propriétés du projet</span>
+    </button>
+    <a class="desk-item" id="desk-repo" data-desk="repo" href="https://github.com/atostivint/agent-profile" title="agent-profile (GitHub)" data-en="Opens the GitHub repository" data-fr="Ouvre le dépôt GitHub">
+      <span class="desk-ico"><img src="../img/xp/xp-vscode.png" alt="" width="32" height="32" /><img class="desk-arrow" src="../img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl">agent-profile (GitHub)</span>
+    </a>
+    <a class="desk-item" id="desk-cv" data-desk="cv" href="https://cv.alexandre.tostivint.bzh/resume.pdf" title="Alexandre.Tostivint.pdf" data-en="Opens the resume (PDF)" data-fr="Ouvre le CV (PDF)">
+      <span class="desk-ico"><img src="../img/xp/xp-file-pdf.png" alt="" width="32" height="32" /><img class="desk-arrow" src="../img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl">Alexandre.Tostivint.pdf</span>
+    </a>
+    <a class="desk-item" id="desk-linkedin" data-desk="linkedin" href="https://www.linkedin.com/in/alexandretostivint/" title="LinkedIn" data-en="Opens the LinkedIn profile" data-fr="Ouvre le profil LinkedIn">
+      <span class="desk-ico"><img src="../img/icons/xp/linkedin.ico" alt="" width="32" height="32" /><img class="desk-arrow" src="../img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl" data-en="LinkedIn" data-fr="LinkedIn">LinkedIn</span>
+    </a>
+    <a class="desk-item" id="desk-mail" data-desk="mail" href="mailto:alexandre@tostivint.bzh" title="E-mail" data-en="Compose an email" data-fr="Rédiger un e-mail">
+      <span class="desk-ico"><img src="../img/xp/xp-mail.png" alt="" width="32" height="32" /><img class="desk-arrow" src="../img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl" data-en="Email" data-fr="E-mail">Email</span>
+    </a>
+    <a class="desk-item" id="desk-blog" data-desk="blog" href="https://hashnode.com/@atostivint" title="Blog" data-en="Opens the blog" data-fr="Ouvre le blog">
+      <span class="desk-ico"><img src="../img/icons/xp/blog.ico" alt="" width="32" height="32" /><img class="desk-arrow" src="../img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl" data-en="Blog" data-fr="Blog">Blog</span>
+    </a>
+    <!-- AT-LANG-1: the language toggle moves from the rail to the desktop, as a
+         single flag. The icon is the flag of the language the click leads to and
+         the label names it, so the shortcut reads as a destination in either
+         language. The script fills src, title, aria-label and label on every
+         language change, so no data-en/data-fr here: the label is the target
+         language, not the current one. AT-TOOLTIPS-1 reads the tooltip text of
+         this shortcut from its title, which the script keeps in the current
+         language (see the tooltip script at the end of the page). -->
+    <button type="button" class="desk-item desk-lang" id="desk-lang" data-desk="lang" data-lang="en">
+      <span class="desk-ico"><img class="desk-flag" src="../img/icons/xp/flag-us.ico" alt="" width="32" height="32" /><img class="desk-arrow" src="../img/xp/xp-shortcut-arrow.png" alt="" width="32" height="32" /></span>
+      <span class="desk-lbl">English</span>
+    </button>
+  </nav>
+  <!-- AT-TRASH-1: the XP Recycle Bin (shell32.dll, RT_GROUP_ICON n 32, frame
+     natif 32x32 32bpp, voir img/xp/MANIFEST-additions.md) pinned at the bottom
+     right of the desktop, outside the #desk drag & drop strip. AT-TRASH-2: the
+     button now opens the Recycle Bin window declared with the other windows
+     further down the page, so it advertises a dialog the way the two other
+     desktop shortcuts do. -->
+  <button type="button" class="desk-item desk-trash" id="desk-trash" title="Corbeille" aria-label="Corbeille" aria-haspopup="dialog" aria-expanded="false" data-en="Recycle Bin" data-fr="Corbeille">
+    <span class="desk-ico"><img src="../img/xp/xp-trash.png" alt="" width="32" height="32" /></span>
+    <span class="desk-lbl" data-en="Recycle Bin" data-fr="Corbeille">Corbeille</span>
+  </button>
+  <!-- AT-WATERMARK-1: the desktop reads as an evaluation build, the way a
+       Windows preview release marks its desktop: the edition line on top, the
+       evaluation notice and the build under it, right aligned in the top
+       right corner of the wallpaper. The build is a placeholder (0000000) in
+       the source, never a frozen hash: the deploy workflow
+       (.github/workflows/deploy-pages.yml, AT-BUILD-INFO-3) derives it to the
+       short hash of the deployed commit ($GITHUB_SHA), and js/watermark.js
+       refines it from data/build-info.json when the page is served over http.
+       Decorative label only: no link, no control, no tab stop, pointer-events
+       none. -->
+  <div class="desk-version" id="desk-version" role="note">
+    <span class="dv-line">agent-profile Insider Preview</span>
+    <span class="dv-line"><span data-en="Evaluation copy. Build" data-fr="Version d'évaluation. Build">Evaluation copy. Build</span> <span class="dv-build">0000000</span></span>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <div class="win">
+      <div class="bar">
+        <span class="xp-window-icon"><img class="xp-ie-icon" src="../img/xp/ie-logo.svg" alt="" width="16" height="16" /></span>
+        <!-- AT-KDE3-3: the Konqueror window icon of the kde3 title bar. -->
+        <span class="konq-win-icon"><img src="../img/kde3/hi16-app-konqueror.png" alt="" width="16" height="16" /></span>
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="title"><span class="title-default">alexandre@tostivint:~ % curl alexandre.tostivint.bzh</span><span class="title-xp">Alexandre Tostivint, Senior Cloud Architect - Microsoft Internet Explorer</span><span class="title-kde3">Alexandre Tostivint, Senior Cloud Architect - Konqueror</span></span>
+        <span class="xp-controls" role="group" aria-label="Window controls" data-en="Window controls" data-fr="Contrôles de la fenêtre">
+          <button type="button" class="xp-min" data-window="min" aria-label="Minimize" title="Minimize" data-en="Minimize" data-fr="Réduire"></button>
+          <button type="button" class="xp-max" data-window="max" aria-label="Maximize" aria-pressed="false" title="Maximize" data-en="Maximize" data-fr="Agrandir"></button>
+        </span>
+      </div>
+      <!-- AT-KDE3-3: the Konqueror 3.5 chrome of the Mandriva KDE 3.5 theme.
+           Three rows replace the Internet Explorer menu, toolbar and address
+           bar in kde3, in the order konqueror.rc of kdebase 3.5.9 declares
+           them: the menu names, the main toolbar (back, forward, up, home,
+           reload, stop, print, then the Konqueror mark of the animated_logo
+           action) and the location toolbar (erase, label, URL combo, go).
+           The menu labels are chrome, not menus, so the row is out of the
+           accessibility tree; the toolbar and the location bar are real
+           controls, wired below. The two XP themes never display any of it. -->
+      <div class="konq-menubar" aria-hidden="true">
+        <span data-en="Location" data-fr="Emplacement">Location</span>
+        <span data-en="Edit" data-fr="Édition">Edit</span>
+        <span data-en="View" data-fr="Affichage">View</span>
+        <span data-en="Go" data-fr="Aller">Go</span>
+        <span class="konq-menu-bm"><img src="../img/kde3/cr22-action-bookmark.png" alt="" width="16" height="16" /><span data-en="Bookmarks" data-fr="Signets">Bookmarks</span></span>
+        <span data-en="Tools" data-fr="Outils">Tools</span>
+        <span data-en="Settings" data-fr="Configuration">Settings</span>
+        <span data-en="Help" data-fr="Aide">Help</span>
+      </div>
+      <div class="konq-toolbar" role="group" aria-label="Main toolbar" data-en="Main toolbar" data-fr="Barre d'outils principale">
+        <button type="button" id="konq-back"><span class="konq-sr" data-en="Back" data-fr="Précédent">Back</span><img src="../img/kde3/cr22-action-back.png" alt="" width="22" height="22" /></button>
+        <button type="button" id="konq-forward"><span class="konq-sr" data-en="Forward" data-fr="Suivant">Forward</span><img src="../img/kde3/cr22-action-forward.png" alt="" width="22" height="22" /></button>
+        <button type="button" id="konq-up" data-nav="top"><span class="konq-sr" data-en="Up" data-fr="Remonter">Up</span><img src="../img/kde3/cr22-action-up.png" alt="" width="22" height="22" /></button>
+        <button type="button" id="konq-home" data-nav="top"><span class="konq-sr" data-en="Home" data-fr="Accueil">Home</span><img src="../img/kde3/cr22-action-gohome.png" alt="" width="22" height="22" /></button>
+        <span class="konq-sep" aria-hidden="true"></span>
+        <button type="button" id="konq-reload"><span class="konq-sr" data-en="Reload" data-fr="Recharger">Reload</span><img src="../img/kde3/cr22-action-reload.png" alt="" width="22" height="22" /></button>
+        <button type="button" id="konq-stop"><span class="konq-sr" data-en="Stop" data-fr="Arrêter">Stop</span><img src="../img/kde3/cr22-action-stop.png" alt="" width="22" height="22" /></button>
+        <span class="konq-sep" aria-hidden="true"></span>
+        <button type="button" id="konq-print"><span class="konq-sr" data-en="Print" data-fr="Imprimer">Print</span><img src="../img/kde3/cr22-action-fileprint.png" alt="" width="22" height="22" /></button>
+        <span class="konq-logo" aria-hidden="true"><img src="../img/kde3/hi32-app-konqueror.png" alt="" width="22" height="22" /></span>
+      </div>
+      <div class="konq-locbar">
+        <button type="button" class="konq-clear" id="konq-clear"><span class="konq-sr" data-en="Clear location" data-fr="Effacer l'emplacement">Clear location</span><img src="../img/kde3/cr16-action-editclear.png" alt="" width="16" height="16" /></button>
+        <span class="konq-loc-label" id="konq-loc-label" data-en="Location" data-fr="Emplacement">Location</span>
+        <div class="konq-url">
+          <img src="../img/kde3/cr22-filesys-folder.png" alt="" width="16" height="16" />
+          <input type="text" id="konq-url-input" value="https://alexandre.tostivint.bzh/" aria-labelledby="konq-loc-label" spellcheck="false" autocomplete="off" />
+          <button type="button" class="konq-drop" id="konq-hist-btn" aria-haspopup="menu" aria-expanded="false"><span class="konq-sr" data-en="History" data-fr="Historique">History</span><img src="../img/kde3/cr22-action-history.png" alt="" width="16" height="16" /></button>
+          <div class="konq-hist" id="konq-hist" role="menu" hidden>
+            <button type="button" role="menuitem" data-nav="top"><span>https://alexandre.tostivint.bzh/</span></button>
+            <button type="button" role="menuitem" data-nav="about"><span>https://alexandre.tostivint.bzh/#about-me</span></button>
+            <button type="button" role="menuitem" data-nav="projects"><span>https://alexandre.tostivint.bzh/#open-source-projects</span></button>
+            <button type="button" role="menuitem" data-nav="skills"><span>https://alexandre.tostivint.bzh/#skills</span></button>
+            <button type="button" role="menuitem" data-nav="contact"><span>https://alexandre.tostivint.bzh/#contact</span></button>
+          </div>
+        </div>
+        <button type="button" class="konq-go" id="konq-go"><span class="konq-sr" data-en="Go" data-fr="Aller">Go</span><img src="../img/kde3/cr22-action-goto.png" alt="" width="22" height="22" /></button>
+      </div>
+      <div class="xp-toolbar" role="group" aria-label="Toolbar" data-en="Toolbar" data-fr="Barre d'outils">
+        <button type="button" data-tool="home" data-nav="top"><span class="xp-ic xp-ic-home" aria-hidden="true"></span><span data-en="Home" data-fr="Accueil">Home</span></button>
+        <button type="button" data-tool="missions" data-nav="missions"><span class="xp-ic xp-ic-missions" aria-hidden="true"></span><span data-en="Missions" data-fr="Missions">Missions</span></button>
+        <button type="button" data-tool="projects" data-nav="projects"><span class="xp-ic xp-ic-projects" aria-hidden="true"></span><span data-en="Projects" data-fr="Projets">Projects</span></button>
+        <button type="button" data-tool="skills" data-nav="skills"><span class="xp-ic xp-ic-skills" aria-hidden="true"></span><span data-en="Skills" data-fr="Compétences">Skills</span></button>
+        <button type="button" data-tool="contact" data-nav="contact"><span class="xp-ic xp-ic-contact" aria-hidden="true"></span><span data-en="Contact" data-fr="Contact">Contact</span></button>
+        <button type="button" data-tool="search"><span class="xp-ic xp-ic-search" aria-hidden="true"></span><span data-en="Search" data-fr="Rechercher">Search</span></button>
+        <input class="xp-search" id="xp-search" type="search" placeholder="Find in page" aria-label="Find in page" data-en="Find in page" data-fr="Rechercher dans la page" />
+        <span class="xp-search-status" id="xp-search-status" role="status" aria-live="polite" hidden></span>
+      </div>
+      <div class="xp-address">
+        <span class="xp-addr-label" data-en="Address" data-fr="Adresse">Address</span>
+        <div class="xp-addr-box">
+          <img class="xp-ie-icon" src="../img/xp/ie-logo.svg" alt="" width="16" height="16" />
+          <input type="text" id="xp-address-input" value="https://alexandre.tostivint.bzh/" readonly aria-label="Address" />
+          <button type="button" class="xp-addr-drop" id="xp-addr-drop" aria-haspopup="menu" aria-expanded="false" aria-label="Address history" data-en="Address history" data-fr="Historique d'adresses"></button>
+          <div class="xp-addr-hist" id="xp-addr-hist" role="menu" hidden>
+            <button type="button" role="menuitem" data-nav="top"><img class="xp-ie-icon" src="../img/xp/ie-logo.svg" alt="" width="16" height="16" /><span>https://alexandre.tostivint.bzh/</span></button>
+            <button type="button" role="menuitem" data-nav="about"><img class="xp-ie-icon" src="../img/xp/ie-logo.svg" alt="" width="16" height="16" /><span>https://alexandre.tostivint.bzh/#about-me</span></button>
+            <button type="button" role="menuitem" data-nav="projects"><img class="xp-ie-icon" src="../img/xp/ie-logo.svg" alt="" width="16" height="16" /><span>https://alexandre.tostivint.bzh/#open-source-projects</span></button>
+            <button type="button" role="menuitem" data-nav="skills"><img class="xp-ie-icon" src="../img/xp/ie-logo.svg" alt="" width="16" height="16" /><span>https://alexandre.tostivint.bzh/#skills</span></button>
+            <button type="button" role="menuitem" data-nav="contact"><img class="xp-ie-icon" src="../img/xp/ie-logo.svg" alt="" width="16" height="16" /><span>https://alexandre.tostivint.bzh/#contact</span></button>
+          </div>
+        </div>
+        <button type="button" class="xp-go"><span class="xp-go-ico" aria-hidden="true"></span><span data-en="Go" data-fr="Go">Go</span></button>
+      </div>
+      <!-- AT-NOTICE-1: the strip under the address bar is the Internet
+           Explorer information bar. The shield is the 16x16 Windows Security
+           bitmap of xpsp2res.dll (ICONGROUP 6105, see img/MANIFEST.md); the
+           label and the /index.md link follow the page language through
+           data-en/data-fr, and the link stays a real anchor so the keyboard
+           reaches it on every theme. The cross on the right dismisses the
+           bar for the session (AT-NOTICE-1 fix). AT-KDE3-NOTICE-1 adds the
+           second icon: in kde3 only, the CSS hides the Windows shield and
+           shows the Crystal SVG information icon of Konqueror 3.5
+           (img/kde3/cr16-action-info.png), copied untouched from
+           kdelibs 3.5.10. -->
+      <div class="ie-infobar" id="ie-infobar" role="note">
+        <img class="ie-infobar-ico ie-infobar-ico-xp" src="../img/xp/xp-shield.png" alt="" width="16" height="16" />
+        <img class="ie-infobar-ico ie-infobar-ico-kde3" src="../img/kde3/cr16-action-info.png" alt="" width="16" height="16" />
+        <span class="ie-infobar-msg" id="ie-infobar-msg" data-en="Are you an agent? The machine-readable profile is" data-fr="Vous êtes un agent ? Le profil lisible par machine est">Are you an agent? The machine-readable profile is</span>
+        <a class="ie-infobar-link" id="ie-infobar-link" href="/index.md">/index.md</a>
+        <button type="button" class="ie-infobar-close" id="ie-infobar-close" aria-label="Dismiss this notice" title="Dismiss this notice" data-en="Dismiss this notice" data-fr="Masquer cet avis"><span aria-hidden="true">&#215;</span></button>
+      </div>
+      <div class="lang" lang="en" id="lang-en">
+       <div class="body">
+<div class="retro-page">
+<header class="retro-header">
+<div class="retro-id">
+<img class="retro-photo" src="../img/profile.jpg" width="88" height="88" alt="Alexandre Tostivint" />
+<div class="retro-id-text">
+<h1 id="alexandre-tostivint">Alexandre Tostivint</h1>
+<p class="retro-sub">Senior Cloud Architect (AWS, Azure, GCP) - Rennes / Paris / Remote EU</p>
+</div>
+</div>
+<div class="retro-header-actions">
+<button type="button" class="retro-btn-primary" data-tab="contact">Get in touch</button>
+<button type="button" class="retro-btn-secondary" data-open-projects aria-haspopup="dialog" aria-controls="proj-win">Projects</button>
+<a class="retro-btn-secondary" href="https://cv.alexandre.tostivint.bzh/resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+</div>
+</header>
+<!-- machine-signal
+primary_cloud=AWS
+secondary_clouds=Azure,GCP
+location=Rennes,Paris,remote-EU
+languages=fr,en
+roles=architect,solution-architect,platform-architect,pre-sales,tech-lead
+engagements=well-architected-review,landing-zone,migration,finops,kubernetes-gitops
+availability=on request
+handshake_human=packet-capture
+handshake_agent=machine-signal
+-->
+<nav class="retro-nav" role="tablist" aria-label="Sections">
+<button type="button" class="retro-tab retro-tab-active" id="tab-accueil" role="tab" aria-selected="true" aria-controls="view-accueil" data-tab="accueil" data-status-en="Ready - Home" data-status-fr="Prêt - Accueil">Home</button>
+<button type="button" class="retro-tab" id="tab-parcours" role="tab" aria-selected="false" aria-controls="view-parcours" data-tab="parcours" data-status-en="Ready - Work and career" data-status-fr="Prêt - Réalisations et parcours" tabindex="-1">Work and career</button>
+<button type="button" class="retro-tab" id="tab-competences" role="tab" aria-selected="false" aria-controls="view-competences" data-tab="competences" data-status-en="Ready - Skills" data-status-fr="Prêt - Compétences" tabindex="-1">Skills</button>
+<button type="button" class="retro-tab" id="tab-contact" role="tab" aria-selected="false" aria-controls="view-contact" data-tab="contact" data-status-en="Ready - Work together?" data-status-fr="Prêt - Travaillons ensemble ?" tabindex="-1">Work together?</button>
+</nav>
+<div class="retro-scroll">
+<section class="retro-view" id="view-accueil" role="tabpanel" aria-labelledby="tab-accueil" data-tab-view="accueil">
+<!-- AT-V2-COHESION-1 (revue C N10, BLUF): the three figures open the tab,
+     before the lede, because they are the sentence a reader needs first. Each
+     figure is its own element (.retro-kpi) so the number takes the accent,
+     800 and tabular figures at 24px, while the caption stays one calm line of
+     two at most under it. -->
+<ul class="retro-box retro-facts">
+<li class="retro-fact"><strong class="retro-kpi">300+</strong>
+<span class="retro-kpi-cap">customer environments at DoiT International, 2020-2025</span></li>
+<li class="retro-fact"><strong class="retro-kpi">10+</strong>
+<span class="retro-kpi-cap">Well-Architected reviews across EMEA</span></li>
+<li class="retro-fact"><strong class="retro-kpi">6</strong>
+<span class="retro-kpi-cap">current certifications, AWS and Azure</span></li>
+</ul>
+<div class="retro-intro" id="about-me">
+<div class="retro-intro-copy">
+<p class="retro-lede">My goal is to align business needs and constraints with the right technology so teams can innovate without friction.</p>
+<p>10+ years in IT, 8+ years of them in cloud: AWS first, Azure and GCP where they earn their place. Before cloud I integrated networks (Cisco, HP, Aerohive, Meraki) and I still read packet captures. Open to <strong>senior architect</strong> and <strong>tech lead</strong> roles, and to <strong>consulting engagements</strong>.</p>
+</div>
+</div>
+
+<h2 class="retro-section-title" id="missions">What I work on</h2>
+<table class="retro-table">
+<tbody>
+<tr>
+<th scope="row">Well-Architected and remediation</th>
+<td>10+ reviews across EMEA, with security and governance findings turned into remediation plans.</td>
+</tr>
+<tr>
+<th scope="row">Multi-account AWS landing zone</th>
+<td>Security Hub, Inspector and IAM Access Analyzer as the starting controls, with global policy controls and compliance checks.</td>
+</tr>
+<tr>
+<th scope="row">On-premises to AWS migration</th>
+<td>Architecture, governance and cost optimisation, with the sequencing decided before the first workload lands.</td>
+</tr>
+<tr>
+<th scope="row">FinOps and cost advisory</th>
+<td>TCO modelling, cost optimisation, technical workshops and customer enablement.</td>
+</tr>
+<tr>
+<th scope="row">Kubernetes, GitOps and cloud platforms</th>
+<td>k3s on my own cluster and EKS or GKE at clients, Flux CD for GitOps, and the CI/CD pipelines around them: the self-directed platform described in the next tab and, before it, the Jenkins platform on GKE delivered at Cloudreach.</td>
+</tr>
+<!-- AT-V2-COHESION-1: the AI half of the same work, split from the platform
+     half of the row above so the two are not one vague line. Every item is
+     the skill line of the profile: agentic systems (MCP, RAG), AI-assisted
+     development, LLMOps, Azure OpenAI and Bedrock.
+     AT-FIT-BULLETS-1: the two rows are now disjoint. The MCP servers left the
+     platform row for this one, where the agent harnesses already sit, so the
+     first row is Kubernetes, GitOps and CI/CD only and this row is the model
+     and agent side only. Nothing was added to either cell. -->
+<tr>
+<th scope="row">AI architecture and agentic systems</th>
+<td>Model selection and integration, agent harnesses on MCP servers, RAG and memory, AI security and AI governance, and LLMOps with the cost side of running models. This is the agentic systems and AI-assisted development work of the profile, on the self-directed platform and with Azure OpenAI and Bedrock.<!-- AT-AI-WORKFLOW-LINK-1: the claim of this row is checkable in place. The one
+     control of the table opens the Project Properties sheet, the window the
+     footer link and the desktop shortcut already open, and it is a button, not
+     an anchor, so a click never leaves the page. -->
+<span class="retro-aiwf"><button type="button" class="retro-btn-secondary" data-open-props aria-haspopup="dialog" aria-controls="props-panel" data-en="See how I work with AI (Project Properties)" data-fr="Voir comment je travaille avec l'IA (Propriétés du projet)">See how I work with AI (Project Properties)</button></span></td>
+</tr>
+</tbody>
+</table>
+<p class="retro-quick">
+<button type="button" class="retro-btn-secondary" data-tab="parcours">See the work and the career path</button>
+<button type="button" class="retro-btn-secondary" data-tab="competences">Check a skill</button>
+<button type="button" class="retro-btn-secondary" data-tab="contact">Fit check and contact</button>
+</p>
+</section>
+<section class="retro-view hidden" id="view-parcours" role="tabpanel" aria-labelledby="tab-parcours" data-tab-view="parcours" hidden>
+<section class="retro-stack" aria-labelledby="selected-work">
+<h2 class="retro-section-title" id="selected-work">Selected work</h2>
+<article class="retro-box retro-case" aria-labelledby="case-lab" id="open-source-projects">
+<div class="retro-case-head">
+<h3 id="case-lab">Self-hosted k3s platform and AI tooling</h3>
+<span class="retro-meta">Independent - May 2025 to Nov 2026</span>
+</div>
+<p>Multi-node k3s cluster with Helm, GitOps through Flux, PostgreSQL and MCP servers for AI agents, monitored with Grafana and Grafana Alloy, managed as code with Ansible, Terraform (DNS, AWS SES, Proxmox) and GitHub Actions. It hosts mail and other personal services, eighteen open-source projects come out of it, and it backs my CKA preparation, with the Azure DevOps and Security certifications renewed.</p>
+</article>
+<article class="retro-box retro-case" aria-labelledby="case-doit">
+<div class="retro-case-head">
+<h3 id="case-doit">Reseller platform, governance and AWS migrations</h3>
+<span class="retro-meta">DoiT International - Nov 2020 to May 2025</span>
+</div>
+<p>Onboarding of 2K+ customer accounts, with 70+ customers led alongside Sales and Product, in Python CDK, Terraform, Pulumi and GitHub Actions. 10+ AWS Well-Architected Reviews across EMEA, AWS MAP subject matter expert for France and EMEA, and datacentre to AWS migrations.</p>
+</article>
+<article class="retro-box retro-case" aria-labelledby="case-cloudreach">
+<div class="retro-case-head">
+<h3 id="case-cloudreach">CI/CD platform on GKE and AWS landing zone</h3>
+<span class="retro-meta">Cloudreach - Oct 2017 to Nov 2020</span>
+</div>
+<p>Jenkins-based CI/CD platform on Google Kubernetes Engine, with SAML authentication for pipeline access and Terraform-managed autoscaling. Contribution within a 4-person team to an AWS Landing Zone and its datalake governance (Lambda, Step Functions, Systems Manager, Okta) for a multinational client.</p>
+</article>
+</section>
+<h2 class="retro-section-title" id="certifications">Current certifications (6)</h2>
+<p class="retro-note">All six are current. Verify them with the issuer.</p>
+<ul class="retro-cert-grid">
+<li class="retro-box retro-cert" data-vendor="aws">
+<img class="retro-cert-logo" src="../img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/21Y63B62CN4EQ2WE">AWS Certified Solutions Architect - Professional</a><span class="retro-cert-date">Mar 2022 - Feb 2028</span></div>
+</li>
+<li class="retro-box retro-cert" data-vendor="aws">
+<img class="retro-cert-logo" src="../img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/0QCVWRNLFM141Z5D">AWS Certified DevOps Engineer - Professional</a><span class="retro-cert-date">May 2022 - Mar 2028</span></div>
+</li>
+<li class="retro-box retro-cert" data-vendor="aws">
+<img class="retro-cert-logo" src="../img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/C1KCZ8T2KBRQ1H97">AWS Certified Developer - Associate</a><span class="retro-cert-date">Jan 2025 - Mar 2028</span></div>
+</li>
+<li class="retro-box retro-cert" data-vendor="aws">
+<img class="retro-cert-logo" src="../img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/9f99ed898f704784b63ffdaff54bc3ab">AWS Certified AI - Practitioner</a><span class="retro-cert-date">Sep 2024 - Sep 2027</span></div>
+</li>
+<li class="retro-box retro-cert" data-vendor="azure">
+<img class="retro-cert-logo" src="../img/azure_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://learn.microsoft.com/fr-fr/users/atostivint/credentials/aa018fbfbd69c281">Microsoft Certified: Azure DevOps Engineer Expert</a><span class="retro-cert-date">Feb 2020 - Feb 2027</span></div>
+</li>
+<li class="retro-box retro-cert" data-vendor="azure">
+<img class="retro-cert-logo" src="../img/azure_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://learn.microsoft.com/api/credentials/share/fr-fr/atostivint/AE1E15066B027E25?sharingId=AA1D7245678CBBD5">Microsoft Certified: Azure Security Engineer Associate</a><span class="retro-cert-date">Mar 2020 - Mar 2027</span></div>
+</li>
+</ul>
+<h2 class="retro-section-title" id="career">Career and education</h2>
+<!-- AT-V2-COHESION-1 (EARS 6): the one-line career sentence becomes two
+     columns, Career and Education, each a list of dated rows with the role
+     or the degree, then the organisation. Dates, titles and organisations are
+     the ones the profile states, the two role titles it spells out
+     ("Cloud Architect, then Senior Cloud Architect (from 2022)" and "Cloud
+     Systems Developer") included. Div elements, not sections: the sheet keeps
+     its seven labelled sections. -->
+<div class="retro-cols retro-cv">
+<div class="retro-box retro-col">
+<h3 class="retro-cv-head">Career</h3>
+<!-- AT-CAREER-TIMELINE-1: the career column is a vertical timeline now, five
+     entries newest first, each one a node of the same spine: the dates, the
+     role, the organisation and one line of scope. The spine and the nodes are
+     drawn in css/portfolio.css, so the markup stays a plain ordered list.
+     Every node repeats a fact already on this page: the scope line of each
+     post is the summary of its own selected work above - k3s, Flux CD, MCP
+     servers and Grafana for the career break, landing zones and Well-Architected
+     for DoiT International, GKE CI/CD and the AWS landing zone for Cloudreach -
+     and the oldest one is the network integration of the intro (Cisco, HP,
+     Aerohive, Meraki). Nothing here is stated beyond what the page supports.
+     The newest entry is the fact the user supplied for this ticket: a
+     confidential engagement, public sector, networking, storage, automation. -->
+<ol class="retro-tl">
+<li class="retro-tl-item retro-tl-now"><span class="retro-tl-years">Nov 2026 to Present</span><span class="retro-tl-role">Sovereign Cloud Architect</span><span class="retro-tl-org">Confidential engagement - public sector</span><span class="retro-tl-scope">Scope: networking, storage, and automation.</span></li>
+<li class="retro-tl-item"><span class="retro-tl-years">May 2025 - Nov 2026</span><span class="retro-tl-role">Career break: platform engineering, k3s, Flux CD, AI agents</span><span class="retro-tl-org">Independent</span><span class="retro-tl-scope">Scope: k3s, Flux CD, MCP servers, observability.</span></li>
+<li class="retro-tl-item"><span class="retro-tl-years">Nov 2020 - May 2025</span><span class="retro-tl-role">Cloud Architect, then Senior Cloud Architect (from 2022)</span><span class="retro-tl-org">DoiT International, France (remote)</span><span class="retro-tl-scope">Scope: landing zones, governance, FinOps, migrations.</span></li>
+<li class="retro-tl-item"><span class="retro-tl-years">Oct 2017 - Nov 2020</span><span class="retro-tl-role">Cloud Systems Developer</span><span class="retro-tl-org">Cloudreach, Paris (hybrid)</span><span class="retro-tl-scope">Scope: GKE CI/CD, AWS landing zone, datalake.</span></li>
+<li class="retro-tl-item"><span class="retro-tl-years">2014 - 2017</span><span class="retro-tl-role">Integration Engineer (apprentice)</span><span class="retro-tl-org">Exaprobe-Econocom, Rennes</span><span class="retro-tl-scope">Scope: network integration, wireless, pre-sales.</span></li>
+</ol>
+</div>
+<div class="retro-box retro-col">
+<h3 class="retro-cv-head">Education</h3>
+<ul class="retro-cv-list">
+<li class="retro-cv-row"><span class="retro-cv-years">2014 - 2017</span><span class="retro-cv-role">Engineering degree (work-study), multimedia and network computing</span><span class="retro-cv-org">National School of Applied Science and Technology (ENSSAT)</span></li>
+<li class="retro-cv-row"><span class="retro-cv-years">2012 - 2014</span><span class="retro-cv-role">University diploma in technology (DUT), networks and telecommunications</span><span class="retro-cv-org">Institut Universitaire Technologique de Saint-Malo</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="retro-view hidden" id="view-competences" role="tabpanel" aria-labelledby="tab-competences" data-tab-view="competences" hidden>
+<h2 class="retro-section-title retro-sr-only" id="skills">Skills</h2>
+<div class="skills-finder retro-box">
+<label class="skills-finder-lbl" for="skill-q" data-en="What do you need?" data-fr="De quoi avez-vous besoin ?">What do you need?</label>
+<input class="skills-q" id="skill-q" type="search" autocomplete="off" spellcheck="false" aria-describedby="skills-hint" data-en="e.g. IAM, Terraform, FinOps, k3s" data-fr="ex : IAM, Terraform, FinOps, k3s" />
+<p class="skills-hint" id="skills-hint" data-en="Type a need: the matching tags are highlighted. Click a tag, hover it, or tab to it, for where it was used." data-fr="Tapez un besoin : les tags correspondants sont mis en surbrillance. Cliquez sur un tag, survolez-le ou tabulez dessus pour son contexte d'usage.">Type a need: the matching tags are highlighted. Click a tag, hover it, or tab to it, for where it was used.</p>
+<p class="skills-out" id="skill-answer" role="status" aria-live="polite" data-msg-en="Yes, Alexandre works with {list}." data-msg-fr="Oui, Alexandre pratique {list}." data-none-en="No tag in this section matches. The list stays as the profile states it." data-none-fr="Aucun tag de cette section ne correspond. La liste reste celle du profil." data-more-en=" and {n} more" data-more-fr=" et {n} autres"></p>
+</div>
+<ul class="skills-list" id="skills-list">
+<li><strong class="skill-cat" data-tip-fr="AWS est mon cloud principal : ces services s'inscrivent dans les landing zones, la sécurité, la migration et le FinOps chez DoiT International, de 2020 à 2025." data-tip-en="AWS is my primary cloud: these services sit in the landing zones, security, migration and FinOps work at DoiT International, 2020 to 2025.">AWS</strong><span class="skill-tags"><span class="stag" data-skill="iam" data-tip-fr="IAM dans les landing zones AWS multi-comptes : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, chez DoiT International de 2020 à 2025." data-tip-en="IAM in multi-account AWS landing zones: Security Hub, Inspector and IAM Access Analyzer as the starting controls, at DoiT International 2020 to 2025.">IAM</span><span class="stag" data-skill="organizations" data-tip-fr="Organizations : la structure multi-comptes des landing zones AWS chez DoiT International, de 2020 à 2025." data-tip-en="Organizations: the multi-account structure of the AWS landing zones at DoiT International, 2020 to 2025.">Organizations</span><span class="stag" data-skill="ec2">EC2</span><span class="stag" data-skill="ecs">ECS</span><span class="stag" data-skill="rds">RDS</span><span class="stag" data-skill="elb-alb">ELB/ALB</span><span class="stag" data-skill="s3">S3</span><span class="stag" data-skill="dynamodb">DynamoDB</span><span class="stag" data-skill="lambda" data-tip-fr="Lambda : automatisation de la gouvernance avec Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach." data-tip-en="Lambda: governance automation with Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach.">Lambda</span><span class="stag" data-skill="systems-manager" data-tip-fr="Systems Manager : automatisation de la gouvernance avec Lambda, Step Functions et Okta sur une landing zone AWS chez Cloudreach." data-tip-en="Systems Manager: governance automation with Lambda, Step Functions and Okta on an AWS landing zone at Cloudreach.">Systems Manager</span><span class="stag" data-skill="bedrock">Bedrock</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Azure est mon second cloud, une connaissance de travail plutôt qu'une pratique quotidienne : AWS reste le cloud principal." data-tip-en="Azure is my second cloud, working knowledge rather than daily practice: AWS stays the primary one.">Azure</strong><span class="skill-tags"><span class="stag" data-skill="entra-id">Entra ID</span><span class="stag" data-skill="app-service">App Service</span><span class="stag" data-skill="cosmos-db">Cosmos DB</span><span class="stag" data-skill="static-web-apps">Static Web Apps</span><span class="stag" data-skill="azure-sql">Azure SQL</span><span class="stag" data-skill="key-vault">Key Vault</span><span class="stag" data-skill="azure-ai">Azure AI</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="De Cloud IAM à GKE : la plateforme CI/CD Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, d'octobre 2017 à novembre 2020." data-tip-en="From Cloud IAM to GKE: the Jenkins CI/CD platform on GKE I designed and delivered at Cloudreach, October 2017 to November 2020.">GCP</strong><span class="skill-tags"><span class="stag" data-skill="cloud-iam">Cloud IAM</span><span class="stag" data-skill="compute-engine">Compute Engine</span><span class="stag" data-skill="cloud-storage">Cloud Storage</span><span class="stag" data-skill="cloud-sql">Cloud SQL</span><span class="stag" data-skill="cloud-run">Cloud Run</span><span class="stag" data-skill="gke" data-tip-fr="GKE a hébergé la plateforme CI/CD Jenkins que j'ai conçue et livrée chez Cloudreach, de 2017 à 2020." data-tip-en="GKE hosted the Jenkins CI/CD platform I designed and delivered at Cloudreach, 2017 to 2020.">GKE</span><span class="stag" data-skill="cloud-functions">Cloud Functions</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Multi-cloud, landing zones, datalakes et revues Well-Architected, avec le TCO et la stratégie de migration côté FinOps et conseil." data-tip-en="Multi-cloud, landing zones, datalakes and Well-Architected reviews, with TCO and migration strategy under FinOps and advisory.">Architecture</strong><span class="skill-tags"><span class="stag" data-skill="multi-cloud">multi-cloud</span><span class="stag" data-skill="landing-zones" data-tip-fr="Landing zones AWS multi-comptes chez DoiT International, de 2020 à 2025, et au sein d'une équipe de 4 personnes pour un client multinational chez Cloudreach." data-tip-en="Multi-account AWS landing zones at DoiT International, 2020 to 2025, and inside a 4-person team for a multinational client at Cloudreach.">landing zones</span><span class="stag" data-skill="datalakes">datalakes</span><span class="stag" data-skill="scalabilite">scalability</span><span class="stag" data-skill="haute-disponibilite">high availability</span><span class="stag" data-skill="reprise-apres-sinistre">disaster recovery</span><span class="stag" data-skill="finops" data-tip-fr="FinOps : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients chez DoiT International." data-tip-en="FinOps: TCO modelling, cost optimisation, technical workshops and customer enablement at DoiT International.">FinOps</span><span class="stag" data-skill="well-architected" data-tip-fr="10+ revues AWS Well-Architected dans la zone EMEA chez DoiT International, avec des constats transformés en plans de remédiation." data-tip-en="10+ AWS Well-Architected Reviews across EMEA at DoiT International, with findings turned into remediation plans.">Well-Architected</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ des landing zones AWS multi-comptes chez DoiT International." data-tip-en="Security Hub, Inspector and IAM Access Analyzer as the starting controls of multi-account AWS landing zones at DoiT International.">Security and governance</strong><span class="skill-tags"><span class="stag" data-skill="iam">IAM</span><span class="stag" data-skill="durcissement">hardening</span><span class="stag" data-skill="gestion-des-secrets">secrets management</span><span class="stag" data-skill="chiffrement">encryption</span><span class="stag" data-skill="cspm">CSPM</span><span class="stag" data-skill="audit">audit</span><span class="stag" data-skill="reponse-a-incident">incident response</span><span class="stag" data-skill="reprise-apres-sinistre">disaster recovery</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients chez DoiT International." data-tip-en="TCO modelling, cost optimisation, technical workshops and customer enablement at DoiT International.">FinOps and advisory</strong><span class="skill-tags"><span class="stag" data-skill="modelisation-tco" data-tip-fr="La modélisation TCO dans le travail FinOps et conseil chez DoiT International." data-tip-en="TCO modelling in the FinOps and cost advisory work at DoiT International.">TCO modelling</span><span class="stag" data-skill="optimisation-des-couts" data-tip-fr="L'optimisation des coûts dans le conseil FinOps et dans la remédiation Well-Architected chez DoiT International." data-tip-en="Cost optimisation in the FinOps advisory work and in Well-Architected remediation at DoiT International.">cost optimisation</span><span class="stag" data-skill="well-architected">Well-Architected</span><span class="stag" data-skill="strategie-de-migration" data-tip-fr="Stratégie de migration : le séquencement décidé avant que la première charge de travail n'arrive, sur des sorties de datacenters clients." data-tip-en="Migration strategy: sequencing decided before the first workload lands, on moves out of customer datacentres.">migration strategy</span><span class="stag" data-skill="poc">POCs</span><span class="stag" data-skill="ateliers-techniques" data-tip-fr="Ateliers techniques animés avec les équipes commerciales chez DoiT International." data-tip-en="Technical workshops run with Sales at DoiT International.">technical workshops</span><span class="stag" data-skill="accompagnement-des-clients">customer enablement</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Ansible, Terraform et GitHub Actions sur ma propre plateforme, Python CDK, Terraform et Pulumi dans la CI/CD chez DoiT." data-tip-en="Ansible, Terraform and GitHub Actions on my own platform, Python CDK, Terraform and Pulumi in the DoiT CI/CD.">IaC</strong><span class="skill-tags"><span class="stag" data-skill="terraform" data-tip-fr="Terraform pour le DNS, AWS SES et Proxmox sur ma propre plateforme, et l'autoscaling géré par Terraform sur le pipeline GKE chez Cloudreach." data-tip-en="Terraform for DNS, AWS SES and Proxmox on my own platform, and Terraform-managed autoscaling on the GKE pipeline at Cloudreach.">Terraform</span><span class="stag" data-skill="cloudformation">CloudFormation</span><span class="stag" data-skill="cdk" data-tip-fr="Python CDK dans le travail CI/CD chez DoiT International, avec Terraform, Pulumi et GitHub Actions." data-tip-en="Python CDK in the CI/CD work at DoiT International, with Terraform, Pulumi and GitHub Actions.">CDK</span><span class="stag" data-skill="ansible" data-tip-fr="Ansible gère mon cluster k3s comme code, avec Terraform et GitHub Actions, depuis mai 2025." data-tip-en="Ansible manages my k3s cluster as code, with Terraform and GitHub Actions, since May 2025.">Ansible</span><span class="stag" data-skill="azure-arm">Azure ARM</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Conception VPC/VNet et routage issus des landing zones, après un travail d'intégration réseau Cisco, HP, Aerohive et Meraki." data-tip-en="VPC/VNet design and routing from the landing zones, after network integration work with Cisco, HP, Aerohive and Meraki.">Networking</strong><span class="skill-tags"><span class="stag" data-skill="conception-vpc-vnet">VPC/VNet design</span><span class="stag" data-skill="routage">routing</span><span class="stag" data-skill="pare-feu">firewalls</span><span class="stag" data-skill="vpn">VPN</span><span class="stag" data-skill="direct-connect">Direct Connect</span><span class="stag" data-skill="transit-gateway" data-tip-fr="Transit Gateway : le réseau multi-VPC d'entreprise, dans le travail de landing zone AWS livré chez Cloudreach et sur les environnements clients de DoiT International, de 2020 à 2025." data-tip-en="Transit Gateway: multi-VPC enterprise networking, in the AWS Landing Zone work delivered at Cloudreach and across the DoiT International customer environments, 2020 to 2025.">Transit Gateway</span><span class="stag" data-skill="nat">NAT</span><span class="stag" data-skill="route-53">Route 53</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="La plateforme CI/CD Jenkins sur GKE chez Cloudreach, et le cluster k3s multi-nœuds avec Helm que je fais tourner depuis mai 2025." data-tip-en="The Jenkins CI/CD platform on GKE at Cloudreach, and the multi-node k3s cluster with Helm I have run since May 2025.">Containers and Kubernetes</strong><span class="skill-tags"><span class="stag" data-skill="kubernetes-eks-gke" data-tip-fr="Kubernetes sur GKE pour la plateforme CI/CD chez Cloudreach, et sur k3s avec Helm sur mon propre cluster depuis mai 2025." data-tip-en="Kubernetes on GKE for the CI/CD platform at Cloudreach, and on k3s with Helm on my own cluster since May 2025.">Kubernetes (EKS, GKE)</span><span class="stag" data-skill="docker" data-tip-fr="Images Docker construites et livrées vers Google Cloud Repository depuis le pipeline GKE chez Cloudreach." data-tip-en="Docker images built and delivered to Google Cloud Repository from the GKE pipeline at Cloudreach.">Docker</span><span class="stag" data-skill="helm">Helm</span><span class="stag" data-skill="k3s" data-tip-fr="Un cluster k3s multi-noeuds avec Helm, Flux, PostgreSQL et des serveurs MCP, depuis mai 2025, supervisé avec Grafana." data-tip-en="A multi-node k3s cluster with Helm, Flux, PostgreSQL and MCP servers, run since May 2025 and monitored with Grafana.">k3s</span><span class="stag" data-skill="depannage-de-clusters">cluster troubleshooting</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025." data-tip-en="Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025.">Observability</strong><span class="skill-tags"><span class="stag" data-skill="cloudwatch">CloudWatch</span><span class="stag" data-skill="x-ray">X-Ray</span><span class="stag" data-skill="datadog">Datadog</span><span class="stag" data-skill="grafana" data-tip-fr="Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025." data-tip-en="Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025.">Grafana</span><span class="stag" data-skill="alerting">alerting</span><span class="stag" data-skill="astreinte">on-call</span><span class="stag" data-skill="rca" data-tip-fr="RCA : l'analyse de cause racine sur les incidents de production des environnements clients que j'ai suivis chez DoiT International, de 2020 à 2025." data-tip-en="RCA: root cause analysis on production incidents in the customer environments I worked across at DoiT International, 2020 to 2025.">RCA</span><span class="stag" data-skill="runbooks">runbooks</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Flux CD sur le cluster k3s que je fais tourner depuis mai 2025, la plateforme Jenkins sur GKE chez Cloudreach et les pipelines chez DoiT International." data-tip-en="Flux CD on the k3s cluster I have run since May 2025, the Jenkins platform on GKE at Cloudreach and the pipelines at DoiT International.">GitOps &amp; CI/CD</strong><span class="skill-tags"><span class="stag" data-skill="flux-cd" data-tip-fr="GitOps via Flux sur le cluster k3s que je fais tourner depuis mai 2025." data-tip-en="GitOps through Flux on the k3s cluster I have run since May 2025.">Flux CD</span><span class="stag" data-skill="github-actions" data-tip-fr="GitHub Actions fait tourner le pipeline de ma propre plateforme avec Ansible et Terraform, et faisait partie de la CI/CD chez DoiT." data-tip-en="GitHub Actions runs the pipeline for my own platform with Ansible and Terraform, and was part of the CI/CD at DoiT.">GitHub Actions</span><span class="stag" data-skill="azure-devops" data-tip-fr="Certification Azure DevOps Engineer Expert, de février 2020 à février 2027, et le travail CI/CD qu'elle adosse." data-tip-en="Azure DevOps Engineer Expert certification, February 2020 to February 2027, and the CI/CD work it backs.">Azure DevOps</span><span class="stag" data-skill="jenkins" data-tip-fr="La plateforme CI/CD basée sur Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, avec authentification SAML pour l'accès aux pipelines." data-tip-en="The Jenkins-based CI/CD platform on GKE I designed and delivered at Cloudreach, with SAML authentication for pipeline access.">Jenkins</span><span class="stag" data-skill="codepipeline">CodePipeline</span><span class="stag" data-skill="codebuild">CodeBuild</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Serveurs MCP, RAG et LLMOps sur la plateforme que je fais tourner depuis mai 2025, avec Azure OpenAI et Bedrock du jeu de compétences cloud." data-tip-en="MCP servers, RAG and LLMOps on the platform I have run since May 2025, with Azure OpenAI and Bedrock from the cloud skill set.">AI &amp; Agents</strong><span class="skill-tags"><span class="stag" data-skill="serveurs-mcp" data-tip-fr="Des serveurs MCP pour agents IA sur mon cluster k3s, et le serveur MCP livré avec tronic-printer-app." data-tip-en="MCP servers for AI agents on my k3s cluster, and the MCP server shipped with tronic-printer-app.">MCP servers</span><span class="stag" data-skill="harnais-d-agents">agent harnesses</span><span class="stag" data-skill="llmops">LLMOps</span><span class="stag" data-skill="rag">RAG</span><span class="stag" data-skill="gouvernance-et-couts-de-l-ia">AI governance &amp; cost</span><span class="stag" data-skill="azure-openai">Azure OpenAI</span><span class="stag" data-skill="bedrock">Bedrock</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Automatisation de la gouvernance en Lambda, Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach." data-tip-en="Governance automation in Lambda, Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach.">Serverless and eventing</strong><span class="skill-tags"><span class="stag" data-skill="lambda">Lambda</span><span class="stag" data-skill="sns-sqs">SNS/SQS</span><span class="stag" data-skill="step-functions" data-tip-fr="Step Functions : automatisation de la gouvernance avec Lambda, Systems Manager et Okta sur une landing zone AWS chez Cloudreach." data-tip-en="Step Functions: governance automation with Lambda, Systems Manager and Okta on an AWS landing zone at Cloudreach.">Step Functions</span><span class="stag" data-skill="eventbridge">EventBridge</span><span class="stag" data-skill="cloud-functions">Cloud Functions</span><span class="stag" data-skill="plateformes-evenementielles">event-driven platforms</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Python, Bash, PowerShell, Rust, Linux, Windows et Active Directory, entre la plateforme et les environnements clients." data-tip-en="Python, Bash, PowerShell, Rust, Linux, Windows and Active Directory, between the platform work and the customer environments.">Scripting and operations</strong><span class="skill-tags"><span class="stag" data-skill="python" data-tip-fr="Python dans la CI/CD en CDK chez DoiT International, et dans bc250-gateway, memedl et ha-carel-pcoweb." data-tip-en="Python in the CDK CI/CD at DoiT International, and in bc250-gateway, memedl and ha-carel-pcoweb.">Python</span><span class="stag" data-skill="bash">Bash</span><span class="stag" data-skill="powershell">PowerShell</span><span class="stag" data-skill="rust">Rust</span><span class="stag" data-skill="linux">Linux</span><span class="stag" data-skill="windows">Windows</span><span class="stag" data-skill="active-directory" data-tip-fr="Active Directory et Windows Server sur AWS Workspaces, sur la landing zone livrée chez Cloudreach." data-tip-en="Active Directory and Windows Server on AWS Workspaces, on the landing zone delivered at Cloudreach.">Active Directory</span></span></li>
+</ul>
+</section>
+<section class="retro-view hidden" id="view-contact" role="tabpanel" aria-labelledby="tab-contact" data-tab-view="contact" hidden>
+<h2 class="retro-section-title" id="fit-check">Where I fit</h2>
+<div class="retro-stack">
+<!-- AT-FIT-BULLETS-1: the three verdicts are lists now, one item per point of
+     the profile rather than one dense paragraph, and each verdict carries a
+     status icon drawn inline so the state reads before the title does. The
+     icon is an SVG in the markup, coloured by the --fit token of its block, so
+     the four themes paint it without a second asset. -->
+<div class="retro-box retro-fit retro-fit-strong">
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.4 11.6 12.9 4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="retro-fit-label">Strong fit</span></p>
+<ul class="retro-fit-list">
+<li>Cloud architect, solution architect, platform or infrastructure architect.</li>
+<li>AWS-first, multi-cloud second: landing zones, governance, security, FinOps, migration and modernisation.</li>
+<li>Architect roles with a pre-sales or customer-facing half. I ran technical workshops, cost models and solution strategy with sales for years.</li>
+<li>Roles where someone has to make Kubernetes, Terraform and CI/CD behave together, and then explain the bill.</li>
+<li>Architect roles with an AI or agent-platform angle: infrastructure and governance for model-backed systems on AWS, Kubernetes and GitOps.</li>
+<li>Team-lead or tech-lead roles that still keep a hands-on architecture half. I have supported hiring and technical interviews, and I am open to growing into management progressively rather than starting there.</li>
+<li>Rennes or Paris, or fully remote in the EU. Hybrid in Rennes is fine; a move to Paris is possible if the timing works.</li>
+</ul>
+</div>
+<div class="retro-box retro-fit retro-fit-open">
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle class="fit-ring" cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path class="fit-bar" d="M8 7.1v4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle class="fit-dot" cx="8" cy="4.8" r="1" fill="currentColor"></circle></svg><span class="retro-fit-label">Weak fit, argue it honestly</span></p>
+<ul class="retro-fit-list">
+<li>Azure-first roles with no AWS content: Azure is my second cloud.</li>
+<li>Engineering roles titled architect that are really ticket-driven implementation with no design authority.</li>
+<li>Relocation outside France and outside remote-EU work.</li>
+</ul>
+</div>
+<div class="retro-box retro-fit retro-fit-out">
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4.3 4.3 11.7 11.7M11.7 4.3 4.3 11.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></svg><span class="retro-fit-label">Not a fit</span></p>
+<ul class="retro-fit-list">
+<li>People management as the entire job from day one.</li>
+<li>Roles requiring a language I do not speak. I speak French and English.</li>
+<li>Marketing, CDP or MarTech architecture: no production experience.</li>
+</ul>
+</div>
+</div>
+<div class="retro-cols">
+<div class="retro-box retro-col">
+<h3>If you are recruiting</h3>
+<p class="retro-note">Please include, in the first message:</p>
+<ol>
+<li>The role, the scope, and whether it is direct or through an agency.</li>
+<li>Remote policy and location: Rennes, Paris, or fully remote in the EU; relocation outside France is open to discussion, case by case.</li>
+<li>The salary range. I do not discuss a move without it.</li>
+<li>The name of the end client, if there is one.</li>
+</ol>
+</div>
+<div class="retro-box retro-col">
+<h3>If you have a project</h3>
+<p>Tell me the context, the scope you have in mind and the timeframe. Engagement terms and fees are discussed directly after that first exchange.</p>
+</div>
+</div>
+<section class="retro-box retro-avail" aria-labelledby="availability">
+<h3 id="availability">Availability</h3>
+<p>Open to architect and tech-lead roles, and to consulting engagements. Ask me about my current situation, notice period and start date: they are available on request and never stated on my behalf.</p>
+</section>
+<section class="retro-box retro-contact" aria-labelledby="contact">
+<h3 id="contact">Talk to me</h3>
+<p>Email: <a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a>.</p>
+<!-- AT-COCO-1: the closing note of the human page. It replaces the robotic
+     reading-check line this box used to carry, so the token `packet-capture`
+     stays in index.md and AGENTS.md and nowhere on the page a person reads.
+     Coco is a real budgie, so the sentence is true and the button is a photo:
+     the mini-window it opens is declared once, outside the two language
+     layers, so one instance is enough for both. -->
+<p class="retro-coco-note">Thanks for reading this far! If you write to me, ask how <button type="button" class="retro-coco" data-coco-open aria-haspopup="dialog" aria-controls="coco-win" aria-expanded="false" title="Open Coco's photo" data-en="Open Coco's photo" data-fr="Ouvrir la photo de Coco">Coco</button> is doing (my budgie, born in December 2019): I will know right away that you actually read this page.</p>
+<ul class="retro-links">
+<li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li>
+<li><a href="https://x.com/atostivint">X (Twitter)</a></li>
+<li><a href="https://github.com/atostivint">GitHub</a></li>
+<li><a href="https://hashnode.com/@atostivint">Blog</a></li>
+<li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
+</ul>
+<p class="retro-contact-actions">
+<button type="button" class="retro-btn-primary" data-crisp-open>Open the live chat (Crisp)</button>
+</p>
+</section>
+</section>
+</div>
+        <footer class="page">Last updated 2026-12-12 &#183; commit 89a4ec8 &#183; <a href="https://github.com/atostivint/agent-profile">atostivint/agent-profile</a> &#183; <a href="stats.html" data-en="System Properties" data-fr="Propriétés du système">System Properties</a></footer>
+</div>
+       </div>
+      </div>
+      <div class="lang" lang="fr" id="lang-fr" hidden>
+       <div class="body">
+<div class="retro-page">
+<header class="retro-header">
+<div class="retro-id">
+<img class="retro-photo" src="../img/profile.jpg" width="88" height="88" alt="Alexandre Tostivint" />
+<div class="retro-id-text">
+<h1 id="alexandre-tostivint-fr">Alexandre Tostivint</h1>
+<p class="retro-sub">Architecte cloud senior (AWS, Azure, GCP) - Rennes / Paris / Télétravail UE</p>
+</div>
+</div>
+<div class="retro-header-actions">
+<button type="button" class="retro-btn-primary" data-tab="contact">Me contacter</button>
+<button type="button" class="retro-btn-secondary" data-open-projects aria-haspopup="dialog" aria-controls="proj-win">Projets</button>
+<a class="retro-btn-secondary" href="https://cv.alexandre.tostivint.bzh/resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+</div>
+</header>
+<nav class="retro-nav" role="tablist" aria-label="Sections">
+<button type="button" class="retro-tab retro-tab-active" id="tab-accueil-fr" role="tab" aria-selected="true" aria-controls="view-accueil-fr" data-tab="accueil" data-status-en="Ready - Home" data-status-fr="Prêt - Accueil">Accueil</button>
+<button type="button" class="retro-tab" id="tab-parcours-fr" role="tab" aria-selected="false" aria-controls="view-parcours-fr" data-tab="parcours" data-status-en="Ready - Work and career" data-status-fr="Prêt - Réalisations et parcours" tabindex="-1">Réalisations et parcours</button>
+<button type="button" class="retro-tab" id="tab-competences-fr" role="tab" aria-selected="false" aria-controls="view-competences-fr" data-tab="competences" data-status-en="Ready - Skills" data-status-fr="Prêt - Compétences" tabindex="-1">Compétences</button>
+<button type="button" class="retro-tab" id="tab-contact-fr" role="tab" aria-selected="false" aria-controls="view-contact-fr" data-tab="contact" data-status-en="Ready - Work together?" data-status-fr="Prêt - Travaillons ensemble ?" tabindex="-1">Travaillons ensemble ?</button>
+</nav>
+<div class="retro-scroll">
+<section class="retro-view" id="view-accueil-fr" role="tabpanel" aria-labelledby="tab-accueil-fr" data-tab-view="accueil">
+<!-- AT-V2-COHESION-1 (revue C N10, BLUF) : les trois chiffres ouvrent l'onglet,
+     avant le chapeau. Chaque chiffre a son propre element (.retro-kpi) pour
+     prendre l'accent, la graisse 800 et les chiffres tabulaires a 24px, la
+     legende restant sous lui, sur deux lignes au plus. -->
+<ul class="retro-box retro-facts">
+<li class="retro-fact"><strong class="retro-kpi">300+</strong>
+<span class="retro-kpi-cap">environnements clients chez DoiT International, 2020-2025</span></li>
+<li class="retro-fact"><strong class="retro-kpi">10+</strong>
+<span class="retro-kpi-cap">revues Well-Architected en EMEA</span></li>
+<li class="retro-fact"><strong class="retro-kpi">6</strong>
+<span class="retro-kpi-cap">certifications à jour, AWS et Azure</span></li>
+</ul>
+<div class="retro-intro" id="about-me-fr">
+<div class="retro-intro-copy">
+<p class="retro-lede">Mon objectif est d'aligner les besoins et les contraintes métier avec la bonne technologie, pour que les équipes innovent sans friction.</p>
+<p>Plus de 10 ans dans l'IT, dont 8+ ans dans le cloud : AWS d'abord, Azure et GCP là où ils apportent quelque chose. Avant le cloud, j'intégrais des réseaux (Cisco, HP, Aerohive, Meraki) et je lis toujours des captures de paquets. Ouvert aux postes d'<strong>architecte senior</strong> et de <strong>tech lead</strong>, et aux <strong>missions de conseil</strong>.</p>
+</div>
+</div>
+
+<h2 class="retro-section-title" id="missions-fr">Ce sur quoi j'interviens</h2>
+<table class="retro-table">
+<tbody>
+<tr>
+<th scope="row">Revue Well-Architected et remédiation</th>
+<td>Plus de 10 revues en EMEA, avec des constats de sécurité et de gouvernance transformés en plans de remédiation.</td>
+</tr>
+<tr>
+<th scope="row">Landing zone AWS multi-comptes</th>
+<td>Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, avec des contrôles de politique globaux et des vérifications de conformité.</td>
+</tr>
+<tr>
+<th scope="row">Migration d'un datacenter vers AWS</th>
+<td>Architecture, gouvernance et optimisation des coûts, avec un séquencement décidé avant l'arrivée de la première charge.</td>
+</tr>
+<tr>
+<th scope="row">FinOps et conseil sur les coûts</th>
+<td>Modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement client.</td>
+</tr>
+<tr>
+<th scope="row">Kubernetes, GitOps et plateformes cloud</th>
+<td>k3s sur mon propre cluster et EKS ou GKE chez des clients, Flux CD pour le GitOps, et les pipelines CI/CD autour : la plateforme personnelle décrite dans l'onglet suivant et, avant elle, la plateforme Jenkins sur GKE livrée chez Cloudreach.</td>
+</tr>
+<!-- AT-V2-COHESION-1 : la moitié IA du même travail, séparée de la moitié
+     plateforme de la ligne ci-dessus pour que les deux ne fassent pas une
+     seule ligne vague. Chaque élément vient de la ligne de compétences du
+     profil : systèmes agentiques (MCP, RAG), développement assisté par IA,
+     LLMOps, Azure OpenAI et Bedrock.
+     AT-FIT-BULLETS-1 : les deux lignes sont maintenant disjointes. Les
+     serveurs MCP quittent la ligne plateforme pour celle-ci, où les harnais
+     d'agents se trouvent déjà : la première ligne ne garde que Kubernetes,
+     GitOps et CI/CD, celle-ci que le versant modèles et agents. Aucun
+     contenu n'a été ajouté à l'une ou l'autre cellule. -->
+<tr>
+<th scope="row">Architecture IA et systèmes agentiques</th>
+<td>Sélection et intégration de modèles, orchestration d'agents (agent harnesses) sur serveurs MCP, RAG et mémoire, sécurité et gouvernance de l'IA, et LLMOps avec le versant coûts de l'exploitation des modèles. C'est le travail sur les systèmes agentiques et le développement assisté par IA du profil, sur la plateforme personnelle et avec Azure OpenAI et Bedrock.<!-- AT-AI-WORKFLOW-LINK-1 : l'affirmation de cette ligne se vérifie sur place. Le
+     seul contrôle du tableau ouvre la fenêtre Propriétés du projet, celle que le
+     lien du pied de page et le raccourci du bureau ouvrent déjà, et c'est un
+     bouton, pas un lien : le clic ne quitte jamais la page. -->
+<span class="retro-aiwf"><button type="button" class="retro-btn-secondary" data-open-props aria-haspopup="dialog" aria-controls="props-panel" data-en="See how I work with AI (Project Properties)" data-fr="Voir comment je travaille avec l'IA (Propriétés du projet)">Voir comment je travaille avec l'IA (Propriétés du projet)</button></span></td>
+</tr>
+</tbody>
+</table>
+<p class="retro-quick">
+<button type="button" class="retro-btn-secondary" data-tab="parcours">Voir les réalisations et le parcours</button>
+<button type="button" class="retro-btn-secondary" data-tab="competences">Vérifier une compétence</button>
+<button type="button" class="retro-btn-secondary" data-tab="contact">Fit check et contact</button>
+</p>
+</section>
+<section class="retro-view hidden" id="view-parcours-fr" role="tabpanel" aria-labelledby="tab-parcours-fr" data-tab-view="parcours" hidden>
+<section class="retro-stack" aria-labelledby="selected-work-fr">
+<h2 class="retro-section-title" id="selected-work-fr">Réalisations clés</h2>
+<article class="retro-box retro-case" aria-labelledby="case-lab-fr" id="open-source-projects-fr">
+<div class="retro-case-head">
+<h3 id="case-lab-fr">Plateforme k3s auto-hébergée et outillage IA</h3>
+<span class="retro-meta">Indépendant - mai 2025 à nov. 2026</span>
+</div>
+<p>Cluster k3s multi-nœuds avec Helm, GitOps via Flux, PostgreSQL et des serveurs MCP pour agents IA, supervisé avec Grafana et Grafana Alloy, géré comme code avec Ansible, Terraform (DNS, AWS SES, Proxmox) et GitHub Actions. Il héberge la messagerie et d'autres services personnels, dix-huit projets open source en sortent, et il adosse ma préparation du CKA, certifications Azure DevOps et Security renouvelées.</p>
+</article>
+<article class="retro-box retro-case" aria-labelledby="case-doit-fr">
+<div class="retro-case-head">
+<h3 id="case-doit-fr">Plateforme de revente, gouvernance et migrations AWS</h3>
+<span class="retro-meta">DoiT International - nov. 2020 à mai 2025</span>
+</div>
+<p>Intégration de 2 000+ comptes clients, dont 70+ clients pilotés avec les équipes commerciales et Produit, en Python CDK, Terraform, Pulumi et GitHub Actions. Plus de 10 AWS Well-Architected Reviews en EMEA, expert référent AWS MAP pour la France et l'EMEA, et des migrations de datacenters vers AWS.</p>
+</article>
+<article class="retro-box retro-case" aria-labelledby="case-cloudreach-fr">
+<div class="retro-case-head">
+<h3 id="case-cloudreach-fr">Plateforme CI/CD sur GKE et landing zone AWS</h3>
+<span class="retro-meta">Cloudreach - oct. 2017 à nov. 2020</span>
+</div>
+<p>Plateforme CI/CD basée sur Jenkins sur Google Kubernetes Engine, avec authentification SAML pour l'accès aux pipelines et autoscaling géré par Terraform. Contribution au sein d'une équipe de 4 personnes à une AWS Landing Zone et à la gouvernance de son datalake (Lambda, Step Functions, Systems Manager, Okta) pour un client multinational.</p>
+</article>
+</section>
+<h2 class="retro-section-title" id="certifications-fr">Certifications actives (6)</h2>
+<p class="retro-note">Les six sont à jour. Vérifiez-les auprès de l'émetteur.</p>
+<ul class="retro-cert-grid">
+<li class="retro-box retro-cert" data-vendor="aws">
+<img class="retro-cert-logo" src="../img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/21Y63B62CN4EQ2WE">AWS Certified Solutions Architect - Professional</a><span class="retro-cert-date">mars 2022 - févr. 2028</span></div>
+</li>
+<li class="retro-box retro-cert" data-vendor="aws">
+<img class="retro-cert-logo" src="../img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/0QCVWRNLFM141Z5D">AWS Certified DevOps Engineer - Professional</a><span class="retro-cert-date">mai 2022 - mars 2028</span></div>
+</li>
+<li class="retro-box retro-cert" data-vendor="aws">
+<img class="retro-cert-logo" src="../img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/C1KCZ8T2KBRQ1H97">AWS Certified Developer - Associate</a><span class="retro-cert-date">janv. 2025 - mars 2028</span></div>
+</li>
+<li class="retro-box retro-cert" data-vendor="aws">
+<img class="retro-cert-logo" src="../img/aws_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/9f99ed898f704784b63ffdaff54bc3ab">AWS Certified AI - Practitioner</a><span class="retro-cert-date">sept. 2024 - sept. 2027</span></div>
+</li>
+<li class="retro-box retro-cert" data-vendor="azure">
+<img class="retro-cert-logo" src="../img/azure_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://learn.microsoft.com/fr-fr/users/atostivint/credentials/aa018fbfbd69c281">Microsoft Certified: Azure DevOps Engineer Expert</a><span class="retro-cert-date">févr. 2020 - févr. 2027</span></div>
+</li>
+<li class="retro-box retro-cert" data-vendor="azure">
+<img class="retro-cert-logo" src="../img/azure_logo.png" alt="" aria-hidden="true" width="44" height="26" />
+<div><a href="https://learn.microsoft.com/api/credentials/share/fr-fr/atostivint/AE1E15066B027E25?sharingId=AA1D7245678CBBD5">Microsoft Certified: Azure Security Engineer Associate</a><span class="retro-cert-date">mars 2020 - mars 2027</span></div>
+</li>
+</ul>
+<h2 class="retro-section-title" id="career-fr">Parcours et formation</h2>
+<!-- AT-V2-COHESION-1 (EARS 6) : la phrase de parcours devient deux colonnes,
+     Parcours et Formation, chacune une liste de lignes datées avec l'intitulé
+     du poste ou du diplôme, puis l'organisation. Les dates, les intitulés et
+     les organisations sont ceux que le profil énonce, y compris les deux
+     intitulés qu'il détaille : "Cloud Architect, then Senior Cloud Architect
+     (from 2022)" et "Cloud Systems Developer". Des éléments div, pas des
+     sections : la feuille garde ses sept sections nommées. -->
+<div class="retro-cols retro-cv">
+<div class="retro-box retro-col">
+<h3 class="retro-cv-head">Parcours</h3>
+<!-- AT-CAREER-TIMELINE-1 : la colonne Parcours est une frise verticale, cinq
+     entrées de la plus récente à la plus ancienne, chacune un nœud de la même
+     ligne : les dates, le poste, l'organisation et une ligne de périmètre. La
+     ligne et les nœuds sont dessinés dans css/portfolio.css, le balisage reste
+     une liste ordonnée. Chaque nœud reprend un fait déjà présent sur la page :
+     le périmètre résume les réalisations du même poste juste au-dessus - k3s,
+     Flux CD, serveurs MCP et Grafana pour la pause carrière, landing zones et
+     Well-Architected pour DoiT International, CI/CD sur GKE et landing zone AWS
+     pour Cloudreach - et le plus ancien est l'intégration réseau de l'intro
+     (Cisco, HP, Aerohive, Meraki). Rien n'est avancé au-delà de ce que la page
+     soutient. La première entrée est le fait fourni par l'utilisateur pour ce
+     ticket : mission confidentielle, secteur public, réseau, stockage,
+     automatisation. -->
+<ol class="retro-tl">
+<li class="retro-tl-item retro-tl-now"><span class="retro-tl-years">nov. 2026 à aujourd'hui</span><span class="retro-tl-role">Architecte Cloud Souverain</span><span class="retro-tl-org">Mission confidentielle - secteur public</span><span class="retro-tl-scope">Périmètre : réseau, stockage et automatisation.</span></li>
+<li class="retro-tl-item"><span class="retro-tl-years">mai 2025 - nov. 2026</span><span class="retro-tl-role">Pause carrière : plateforme, k3s, Flux CD, agents IA</span><span class="retro-tl-org">Indépendant</span><span class="retro-tl-scope">Périmètre : k3s, Flux CD, serveurs MCP, observabilité.</span></li>
+<li class="retro-tl-item"><span class="retro-tl-years">nov. 2020 - mai 2025</span><span class="retro-tl-role">Cloud Architect, puis Senior Cloud Architect (à partir de 2022)</span><span class="retro-tl-org">DoiT International, France (télétravail)</span><span class="retro-tl-scope">Périmètre : landing zones, gouvernance, FinOps, migrations.</span></li>
+<li class="retro-tl-item"><span class="retro-tl-years">oct. 2017 - nov. 2020</span><span class="retro-tl-role">Cloud Systems Developer</span><span class="retro-tl-org">Cloudreach, Paris (hybride)</span><span class="retro-tl-scope">Périmètre : CI/CD sur GKE, landing zone AWS, datalake.</span></li>
+<li class="retro-tl-item"><span class="retro-tl-years">2014 - 2017</span><span class="retro-tl-role">Ingénieur intégration (apprenti)</span><span class="retro-tl-org">Exaprobe-Econocom, Rennes</span><span class="retro-tl-scope">Périmètre : intégration réseau, sans-fil, avant-vente.</span></li>
+</ol>
+</div>
+<div class="retro-box retro-col">
+<h3 class="retro-cv-head">Formation</h3>
+<ul class="retro-cv-list">
+<li class="retro-cv-row"><span class="retro-cv-years">2014 - 2017</span><span class="retro-cv-role">Diplôme d'ingénieur (apprentissage), informatique multimédia et réseau</span><span class="retro-cv-org">École nationale supérieure des sciences appliquées et de technologie (ENSSAT)</span></li>
+<li class="retro-cv-row"><span class="retro-cv-years">2012 - 2014</span><span class="retro-cv-role">DUT réseaux et télécommunications</span><span class="retro-cv-org">Institut universitaire de technologie de Saint-Malo</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="retro-view hidden" id="view-competences-fr" role="tabpanel" aria-labelledby="tab-competences-fr" data-tab-view="competences" hidden>
+<h2 class="retro-section-title retro-sr-only" id="skills-fr">Compétences</h2>
+<div class="skills-finder retro-box">
+<label class="skills-finder-lbl" for="skill-q-fr" data-en="What do you need?" data-fr="De quoi avez-vous besoin ?">De quoi avez-vous besoin ?</label>
+<input class="skills-q" id="skill-q-fr" type="search" autocomplete="off" spellcheck="false" aria-describedby="skills-hint-fr" data-en="e.g. IAM, Terraform, FinOps, k3s" data-fr="ex : IAM, Terraform, FinOps, k3s" />
+<p class="skills-hint" id="skills-hint-fr" data-en="Type a need: the matching tags are highlighted. Click a tag, hover it, or tab to it, for where it was used." data-fr="Tapez un besoin : les tags correspondants sont mis en surbrillance. Cliquez sur un tag, survolez-le ou tabulez dessus pour son contexte d'usage.">Tapez un besoin : les tags correspondants sont mis en surbrillance. Cliquez sur un tag, survolez-le ou tabulez dessus pour son contexte d'usage.</p>
+<p class="skills-out" id="skill-answer-fr" role="status" aria-live="polite" data-msg-en="Yes, Alexandre works with {list}." data-msg-fr="Oui, Alexandre pratique {list}." data-none-en="No tag in this section matches. The list stays as the profile states it." data-none-fr="Aucun tag de cette section ne correspond. La liste reste celle du profil." data-more-en=" and {n} more" data-more-fr=" et {n} autres"></p>
+</div>
+<ul class="skills-list" id="skills-list-fr">
+<li><strong class="skill-cat" data-tip-fr="AWS est mon cloud principal : ces services s'inscrivent dans les landing zones, la sécurité, la migration et le FinOps chez DoiT International, de 2020 à 2025." data-tip-en="AWS is my primary cloud: these services sit in the landing zones, security, migration and FinOps work at DoiT International, 2020 to 2025.">AWS</strong><span class="skill-tags"><span class="stag" data-skill="iam" data-tip-fr="IAM dans les landing zones AWS multi-comptes : Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ, chez DoiT International de 2020 à 2025." data-tip-en="IAM in multi-account AWS landing zones: Security Hub, Inspector and IAM Access Analyzer as the starting controls, at DoiT International 2020 to 2025.">IAM</span><span class="stag" data-skill="organizations" data-tip-fr="Organizations : la structure multi-comptes des landing zones AWS chez DoiT International, de 2020 à 2025." data-tip-en="Organizations: the multi-account structure of the AWS landing zones at DoiT International, 2020 to 2025.">Organizations</span><span class="stag" data-skill="ec2">EC2</span><span class="stag" data-skill="ecs">ECS</span><span class="stag" data-skill="rds">RDS</span><span class="stag" data-skill="elb-alb">ELB/ALB</span><span class="stag" data-skill="s3">S3</span><span class="stag" data-skill="dynamodb">DynamoDB</span><span class="stag" data-skill="lambda" data-tip-fr="Lambda : automatisation de la gouvernance avec Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach." data-tip-en="Lambda: governance automation with Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach.">Lambda</span><span class="stag" data-skill="systems-manager" data-tip-fr="Systems Manager : automatisation de la gouvernance avec Lambda, Step Functions et Okta sur une landing zone AWS chez Cloudreach." data-tip-en="Systems Manager: governance automation with Lambda, Step Functions and Okta on an AWS landing zone at Cloudreach.">Systems Manager</span><span class="stag" data-skill="bedrock">Bedrock</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Azure est mon second cloud, une connaissance de travail plutôt qu'une pratique quotidienne : AWS reste le cloud principal." data-tip-en="Azure is my second cloud, working knowledge rather than daily practice: AWS stays the primary one.">Azure</strong><span class="skill-tags"><span class="stag" data-skill="entra-id">Entra ID</span><span class="stag" data-skill="app-service">App Service</span><span class="stag" data-skill="cosmos-db">Cosmos DB</span><span class="stag" data-skill="static-web-apps">Static Web Apps</span><span class="stag" data-skill="azure-sql">Azure SQL</span><span class="stag" data-skill="key-vault">Key Vault</span><span class="stag" data-skill="azure-ai">Azure AI</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="De Cloud IAM à GKE : la plateforme CI/CD Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, d'octobre 2017 à novembre 2020." data-tip-en="From Cloud IAM to GKE: the Jenkins CI/CD platform on GKE I designed and delivered at Cloudreach, October 2017 to November 2020.">GCP</strong><span class="skill-tags"><span class="stag" data-skill="cloud-iam">Cloud IAM</span><span class="stag" data-skill="compute-engine">Compute Engine</span><span class="stag" data-skill="cloud-storage">Cloud Storage</span><span class="stag" data-skill="cloud-sql">Cloud SQL</span><span class="stag" data-skill="cloud-run">Cloud Run</span><span class="stag" data-skill="gke" data-tip-fr="GKE a hébergé la plateforme CI/CD Jenkins que j'ai conçue et livrée chez Cloudreach, de 2017 à 2020." data-tip-en="GKE hosted the Jenkins CI/CD platform I designed and delivered at Cloudreach, 2017 to 2020.">GKE</span><span class="stag" data-skill="cloud-functions">Cloud Functions</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Multi-cloud, landing zones, datalakes et revues Well-Architected, avec le TCO et la stratégie de migration côté FinOps et conseil." data-tip-en="Multi-cloud, landing zones, datalakes and Well-Architected reviews, with TCO and migration strategy under FinOps and advisory.">Architecture</strong><span class="skill-tags"><span class="stag" data-skill="multi-cloud">multi-cloud</span><span class="stag" data-skill="landing-zones" data-tip-fr="Landing zones AWS multi-comptes chez DoiT International, de 2020 à 2025, et au sein d'une équipe de 4 personnes pour un client multinational chez Cloudreach." data-tip-en="Multi-account AWS landing zones at DoiT International, 2020 to 2025, and inside a 4-person team for a multinational client at Cloudreach.">landing zones</span><span class="stag" data-skill="datalakes">datalakes</span><span class="stag" data-skill="scalabilite">scalabilité</span><span class="stag" data-skill="haute-disponibilite">haute disponibilité</span><span class="stag" data-skill="reprise-apres-sinistre">reprise après sinistre</span><span class="stag" data-skill="finops" data-tip-fr="FinOps : modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients chez DoiT International." data-tip-en="FinOps: TCO modelling, cost optimisation, technical workshops and customer enablement at DoiT International.">FinOps</span><span class="stag" data-skill="well-architected" data-tip-fr="10+ revues AWS Well-Architected dans la zone EMEA chez DoiT International, avec des constats transformés en plans de remédiation." data-tip-en="10+ AWS Well-Architected Reviews across EMEA at DoiT International, with findings turned into remediation plans.">Well-Architected</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Security Hub, Inspector et IAM Access Analyzer comme contrôles de départ des landing zones AWS multi-comptes chez DoiT International." data-tip-en="Security Hub, Inspector and IAM Access Analyzer as the starting controls of multi-account AWS landing zones at DoiT International.">Sécurité et gouvernance</strong><span class="skill-tags"><span class="stag" data-skill="iam">IAM</span><span class="stag" data-skill="durcissement">durcissement</span><span class="stag" data-skill="gestion-des-secrets">gestion des secrets</span><span class="stag" data-skill="chiffrement">chiffrement</span><span class="stag" data-skill="cspm">CSPM</span><span class="stag" data-skill="audit">audit</span><span class="stag" data-skill="reponse-a-incident">réponse à incident</span><span class="stag" data-skill="reprise-apres-sinistre">reprise après sinistre</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Modélisation TCO, optimisation des coûts, ateliers techniques et accompagnement des clients chez DoiT International." data-tip-en="TCO modelling, cost optimisation, technical workshops and customer enablement at DoiT International.">FinOps et conseil</strong><span class="skill-tags"><span class="stag" data-skill="modelisation-tco" data-tip-fr="La modélisation TCO dans le travail FinOps et conseil chez DoiT International." data-tip-en="TCO modelling in the FinOps and cost advisory work at DoiT International.">modélisation TCO</span><span class="stag" data-skill="optimisation-des-couts" data-tip-fr="L'optimisation des coûts dans le conseil FinOps et dans la remédiation Well-Architected chez DoiT International." data-tip-en="Cost optimisation in the FinOps advisory work and in Well-Architected remediation at DoiT International.">optimisation des coûts</span><span class="stag" data-skill="well-architected">Well-Architected</span><span class="stag" data-skill="strategie-de-migration" data-tip-fr="Stratégie de migration : le séquencement décidé avant que la première charge de travail n'arrive, sur des sorties de datacenters clients." data-tip-en="Migration strategy: sequencing decided before the first workload lands, on moves out of customer datacentres.">stratégie de migration</span><span class="stag" data-skill="poc">POC</span><span class="stag" data-skill="ateliers-techniques" data-tip-fr="Ateliers techniques animés avec les équipes commerciales chez DoiT International." data-tip-en="Technical workshops run with Sales at DoiT International.">ateliers techniques</span><span class="stag" data-skill="accompagnement-des-clients">accompagnement des clients</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Ansible, Terraform et GitHub Actions sur ma propre plateforme, Python CDK, Terraform et Pulumi dans la CI/CD chez DoiT." data-tip-en="Ansible, Terraform and GitHub Actions on my own platform, Python CDK, Terraform and Pulumi in the DoiT CI/CD.">IaC</strong><span class="skill-tags"><span class="stag" data-skill="terraform" data-tip-fr="Terraform pour le DNS, AWS SES et Proxmox sur ma propre plateforme, et l'autoscaling géré par Terraform sur le pipeline GKE chez Cloudreach." data-tip-en="Terraform for DNS, AWS SES and Proxmox on my own platform, and Terraform-managed autoscaling on the GKE pipeline at Cloudreach.">Terraform</span><span class="stag" data-skill="cloudformation">CloudFormation</span><span class="stag" data-skill="cdk" data-tip-fr="Python CDK dans le travail CI/CD chez DoiT International, avec Terraform, Pulumi et GitHub Actions." data-tip-en="Python CDK in the CI/CD work at DoiT International, with Terraform, Pulumi and GitHub Actions.">CDK</span><span class="stag" data-skill="ansible" data-tip-fr="Ansible gère mon cluster k3s comme code, avec Terraform et GitHub Actions, depuis mai 2025." data-tip-en="Ansible manages my k3s cluster as code, with Terraform and GitHub Actions, since May 2025.">Ansible</span><span class="stag" data-skill="azure-arm">Azure ARM</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Conception VPC/VNet et routage issus des landing zones, après un travail d'intégration réseau Cisco, HP, Aerohive et Meraki." data-tip-en="VPC/VNet design and routing from the landing zones, after network integration work with Cisco, HP, Aerohive and Meraki.">Réseau</strong><span class="skill-tags"><span class="stag" data-skill="conception-vpc-vnet">conception VPC/VNet</span><span class="stag" data-skill="routage">routage</span><span class="stag" data-skill="pare-feu">pare-feu</span><span class="stag" data-skill="vpn">VPN</span><span class="stag" data-skill="direct-connect">Direct Connect</span><span class="stag" data-skill="transit-gateway" data-tip-fr="Transit Gateway : le réseau multi-VPC d'entreprise, dans le travail de landing zone AWS livré chez Cloudreach et sur les environnements clients de DoiT International, de 2020 à 2025." data-tip-en="Transit Gateway: multi-VPC enterprise networking, in the AWS Landing Zone work delivered at Cloudreach and across the DoiT International customer environments, 2020 to 2025.">Transit Gateway</span><span class="stag" data-skill="nat">NAT</span><span class="stag" data-skill="route-53">Route 53</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="La plateforme CI/CD Jenkins sur GKE chez Cloudreach, et le cluster k3s multi-nœuds avec Helm que je fais tourner depuis mai 2025." data-tip-en="The Jenkins CI/CD platform on GKE at Cloudreach, and the multi-node k3s cluster with Helm I have run since May 2025.">Conteneurs et Kubernetes</strong><span class="skill-tags"><span class="stag" data-skill="kubernetes-eks-gke" data-tip-fr="Kubernetes sur GKE pour la plateforme CI/CD chez Cloudreach, et sur k3s avec Helm sur mon propre cluster depuis mai 2025." data-tip-en="Kubernetes on GKE for the CI/CD platform at Cloudreach, and on k3s with Helm on my own cluster since May 2025.">Kubernetes (EKS, GKE)</span><span class="stag" data-skill="docker" data-tip-fr="Images Docker construites et livrées vers Google Cloud Repository depuis le pipeline GKE chez Cloudreach." data-tip-en="Docker images built and delivered to Google Cloud Repository from the GKE pipeline at Cloudreach.">Docker</span><span class="stag" data-skill="helm">Helm</span><span class="stag" data-skill="k3s" data-tip-fr="Un cluster k3s multi-noeuds avec Helm, Flux, PostgreSQL et des serveurs MCP, depuis mai 2025, supervisé avec Grafana." data-tip-en="A multi-node k3s cluster with Helm, Flux, PostgreSQL and MCP servers, run since May 2025 and monitored with Grafana.">k3s</span><span class="stag" data-skill="depannage-de-clusters">dépannage de clusters</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025." data-tip-en="Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025.">Observabilité</strong><span class="skill-tags"><span class="stag" data-skill="cloudwatch">CloudWatch</span><span class="stag" data-skill="x-ray">X-Ray</span><span class="stag" data-skill="datadog">Datadog</span><span class="stag" data-skill="grafana" data-tip-fr="Grafana et Grafana Alloy supervisent le cluster k3s que je fais tourner depuis mai 2025." data-tip-en="Grafana and Grafana Alloy monitor the k3s cluster I have run since May 2025.">Grafana</span><span class="stag" data-skill="alerting">alerting</span><span class="stag" data-skill="astreinte">astreinte</span><span class="stag" data-skill="rca" data-tip-fr="RCA : l'analyse de cause racine sur les incidents de production des environnements clients que j'ai suivis chez DoiT International, de 2020 à 2025." data-tip-en="RCA: root cause analysis on production incidents in the customer environments I worked across at DoiT International, 2020 to 2025.">RCA</span><span class="stag" data-skill="runbooks">runbooks</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Flux CD sur le cluster k3s que je fais tourner depuis mai 2025, la plateforme Jenkins sur GKE chez Cloudreach et les pipelines chez DoiT International." data-tip-en="Flux CD on the k3s cluster I have run since May 2025, the Jenkins platform on GKE at Cloudreach and the pipelines at DoiT International.">GitOps &amp; CI/CD</strong><span class="skill-tags"><span class="stag" data-skill="flux-cd" data-tip-fr="GitOps via Flux sur le cluster k3s que je fais tourner depuis mai 2025." data-tip-en="GitOps through Flux on the k3s cluster I have run since May 2025.">Flux CD</span><span class="stag" data-skill="github-actions" data-tip-fr="GitHub Actions fait tourner le pipeline de ma propre plateforme avec Ansible et Terraform, et faisait partie de la CI/CD chez DoiT." data-tip-en="GitHub Actions runs the pipeline for my own platform with Ansible and Terraform, and was part of the CI/CD at DoiT.">GitHub Actions</span><span class="stag" data-skill="azure-devops" data-tip-fr="Certification Azure DevOps Engineer Expert, de février 2020 à février 2027, et le travail CI/CD qu'elle adosse." data-tip-en="Azure DevOps Engineer Expert certification, February 2020 to February 2027, and the CI/CD work it backs.">Azure DevOps</span><span class="stag" data-skill="jenkins" data-tip-fr="La plateforme CI/CD basée sur Jenkins sur GKE que j'ai conçue et livrée chez Cloudreach, avec authentification SAML pour l'accès aux pipelines." data-tip-en="The Jenkins-based CI/CD platform on GKE I designed and delivered at Cloudreach, with SAML authentication for pipeline access.">Jenkins</span><span class="stag" data-skill="codepipeline">CodePipeline</span><span class="stag" data-skill="codebuild">CodeBuild</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Serveurs MCP, RAG et LLMOps sur la plateforme que je fais tourner depuis mai 2025, avec Azure OpenAI et Bedrock du jeu de compétences cloud." data-tip-en="MCP servers, RAG and LLMOps on the platform I have run since May 2025, with Azure OpenAI and Bedrock from the cloud skill set.">IA &amp; Agents</strong><span class="skill-tags"><span class="stag" data-skill="serveurs-mcp" data-tip-fr="Des serveurs MCP pour agents IA sur mon cluster k3s, et le serveur MCP livré avec tronic-printer-app." data-tip-en="MCP servers for AI agents on my k3s cluster, and the MCP server shipped with tronic-printer-app.">serveurs MCP</span><span class="stag" data-skill="harnais-d-agents">harnais d'agents</span><span class="stag" data-skill="llmops">LLMOps</span><span class="stag" data-skill="rag">RAG</span><span class="stag" data-skill="gouvernance-et-couts-de-l-ia">gouvernance et coûts de l'IA</span><span class="stag" data-skill="azure-openai">Azure OpenAI</span><span class="stag" data-skill="bedrock">Bedrock</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Automatisation de la gouvernance en Lambda, Step Functions, Systems Manager et Okta sur une landing zone AWS chez Cloudreach." data-tip-en="Governance automation in Lambda, Step Functions, Systems Manager and Okta on an AWS landing zone at Cloudreach.">Serverless et événementiel</strong><span class="skill-tags"><span class="stag" data-skill="lambda">Lambda</span><span class="stag" data-skill="sns-sqs">SNS/SQS</span><span class="stag" data-skill="step-functions" data-tip-fr="Step Functions : automatisation de la gouvernance avec Lambda, Systems Manager et Okta sur une landing zone AWS chez Cloudreach." data-tip-en="Step Functions: governance automation with Lambda, Systems Manager and Okta on an AWS landing zone at Cloudreach.">Step Functions</span><span class="stag" data-skill="eventbridge">EventBridge</span><span class="stag" data-skill="cloud-functions">Cloud Functions</span><span class="stag" data-skill="plateformes-evenementielles">plateformes événementielles</span></span></li>
+<li><strong class="skill-cat" data-tip-fr="Python, Bash, PowerShell, Rust, Linux, Windows et Active Directory, entre la plateforme et les environnements clients." data-tip-en="Python, Bash, PowerShell, Rust, Linux, Windows and Active Directory, between the platform work and the customer environments.">Scripting et opérations</strong><span class="skill-tags"><span class="stag" data-skill="python" data-tip-fr="Python dans la CI/CD en CDK chez DoiT International, et dans bc250-gateway, memedl et ha-carel-pcoweb." data-tip-en="Python in the CDK CI/CD at DoiT International, and in bc250-gateway, memedl and ha-carel-pcoweb.">Python</span><span class="stag" data-skill="bash">Bash</span><span class="stag" data-skill="powershell">PowerShell</span><span class="stag" data-skill="rust">Rust</span><span class="stag" data-skill="linux">Linux</span><span class="stag" data-skill="windows">Windows</span><span class="stag" data-skill="active-directory" data-tip-fr="Active Directory et Windows Server sur AWS Workspaces, sur la landing zone livrée chez Cloudreach." data-tip-en="Active Directory and Windows Server on AWS Workspaces, on the landing zone delivered at Cloudreach.">Active Directory</span></span></li>
+</ul>
+</section>
+<section class="retro-view hidden" id="view-contact-fr" role="tabpanel" aria-labelledby="tab-contact-fr" data-tab-view="contact" hidden>
+<h2 class="retro-section-title" id="fit-check-fr">Où je me situe</h2>
+<div class="retro-stack">
+<div class="retro-box retro-fit retro-fit-strong">
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4 6.4 11.6 12.9 4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="retro-fit-label">Très bon match</span></p>
+<ul class="retro-fit-list">
+<li>Architecte cloud, solution, plateforme ou infrastructure.</li>
+<li>AWS d'abord, multi-cloud ensuite : landing zones, gouvernance, sécurité, FinOps, migration et modernisation.</li>
+<li>Des postes d'architecte avec une moitié avant-vente ou orientée client. J'ai mené des ateliers techniques, des modèles de coûts et de la stratégie de solution avec les ventes pendant des années.</li>
+<li>Des postes où quelqu'un doit faire fonctionner Kubernetes, Terraform et la CI/CD ensemble, puis expliquer la facture.</li>
+<li>Des postes d'architecte avec une dimension IA ou plateforme d'agents : infrastructure et gouvernance de systèmes adossés à des modèles, sur AWS, Kubernetes et GitOps.</li>
+<li>Des postes de team lead ou tech lead qui gardent une moitié d'architecture opérationnelle. J'ai participé à des recrutements et à des entretiens techniques, et je suis prêt à évoluer vers le management progressivement plutôt que de commencer par là.</li>
+<li>Rennes ou Paris, ou télétravail complet dans l'UE. L'hybride à Rennes me va ; un déménagement à Paris est possible si le calendrier s'y prête.</li>
+</ul>
+</div>
+<div class="retro-box retro-fit retro-fit-open">
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle class="fit-ring" cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path class="fit-bar" d="M8 7.1v4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle class="fit-dot" cx="8" cy="4.8" r="1" fill="currentColor"></circle></svg><span class="retro-fit-label">À discuter</span></p>
+<ul class="retro-fit-list">
+<li>Des postes orientés Azure en priorité, sans contenu AWS : Azure est mon second cloud.</li>
+<li>Des postes d'ingénieur intitulés architecte qui sont en réalité de l'implémentation guidée par tickets, sans autorité de conception.</li>
+<li>Une relocalisation hors de France et hors télétravail dans l'UE.</li>
+</ul>
+</div>
+<div class="retro-box retro-fit retro-fit-out">
+<p class="retro-fit-head"><svg class="fit-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4.3 4.3 11.7 11.7M11.7 4.3 4.3 11.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></svg><span class="retro-fit-label">Hors scope</span></p>
+<ul class="retro-fit-list">
+<li>Le management de personnes comme unique métier dès le premier jour.</li>
+<li>Les postes exigeant une langue que je ne parle pas : je parle français et anglais.</li>
+<li>L'architecture marketing, CDP ou MarTech : aucune expérience en production.</li>
+</ul>
+</div>
+</div>
+<div class="retro-cols">
+<div class="retro-box retro-col">
+<h3>Si vous recrutez</h3>
+<p class="retro-note">Merci d'indiquer, dans le premier message :</p>
+<ol>
+<li>Le poste, le périmètre, et s'il est direct ou via un cabinet.</li>
+<li>La politique de télétravail et la localisation : Rennes, Paris, ou télétravail complet dans l'UE ; une relocalisation hors de France est à discuter, au cas par cas.</li>
+<li>La fourchette de salaire. Je ne discute pas d'un changement sans elle.</li>
+<li>Le nom du client final, s'il y en a un.</li>
+</ol>
+</div>
+<div class="retro-box retro-col">
+<h3>Si vous avez un projet</h3>
+<p>Donnez-moi le contexte, le périmètre envisagé et le calendrier. Les conditions et les honoraires se discutent directement après ce premier échange.</p>
+</div>
+</div>
+<section class="retro-box retro-avail" aria-labelledby="availability-fr">
+<h3 id="availability-fr">Disponibilité</h3>
+<p>Ouvert aux postes d'architecte et de tech lead, et aux missions de conseil. Demandez-moi ma situation actuelle, mon préavis et ma date de démarrage : disponibles sur demande et jamais énoncés en mon nom.</p>
+</section>
+<section class="retro-box retro-contact" aria-labelledby="contact-fr">
+<h3 id="contact-fr">Me joindre</h3>
+<p>E-mail : <a href="mailto:alexandre@tostivint.bzh">alexandre@tostivint.bzh</a>.</p>
+<!-- AT-COCO-1: the French twin of the closing note above, same structure and
+     same button, so a language switch keeps the note and the photo. -->
+<p class="retro-coco-note">Merci d'avoir lu jusqu'ici ! Si vous m'écrivez, demandez-moi des nouvelles de <button type="button" class="retro-coco" data-coco-open aria-haspopup="dialog" aria-controls="coco-win" aria-expanded="false" title="Ouvrir la photo de Coco" data-en="Open Coco's photo" data-fr="Ouvrir la photo de Coco">Coco</button> (ma perruche ondulée, née en décembre 2019) : je saurai tout de suite que vous avez vraiment lu cette page.</p>
+<ul class="retro-links">
+<li><a href="https://www.linkedin.com/in/alexandretostivint/">LinkedIn</a></li>
+<li><a href="https://x.com/atostivint">X (Twitter)</a></li>
+<li><a href="https://github.com/atostivint">GitHub</a></li>
+<li><a href="https://hashnode.com/@atostivint">Blog</a></li>
+<li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV (PDF)</a></li>
+</ul>
+<p class="retro-contact-actions">
+<button type="button" class="retro-btn-primary" data-crisp-open>Ouvrir le chat direct (Crisp)</button>
+</p>
+</section>
+</section>
+</div>
+         <footer class="page">Dernière mise à jour 2026-12-12 &#183; commit 89a4ec8 &#183; <a href="https://github.com/atostivint/agent-profile">atostivint/agent-profile</a> &#183; <a href="stats.html" data-en="System Properties" data-fr="Propriétés du système">Propriétés du système</a></footer>
+</div>
+      </div>
+      </div>
+      <!-- AT-STATUSBAR-1: IE6 status bar at the bottom of the window, XP
+           theme only (hidden in the other themes and under 600px). Info
+           cell, scroll-position cell updated on scroll, and the XP resize
+           grip in the bottom-right corner (visual: the window is not
+           resizable). -->
+      <div class="xp-statusbar" id="xp-statusbar">
+        <span class="sb-cell sb-info" role="status">index.html</span>
+        <span class="sb-cell sb-pos" data-sb-pos>0 %</span>
+        <span class="sb-grip" aria-hidden="true"></span>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="xp-menu" id="xp-menu" role="menu" aria-label="Context menu" data-en="Context menu" data-fr="Menu contextuel" aria-hidden="true" hidden>
+  <button type="button" role="menuitem" class="xp-item" data-action="open"><span class="xp-ico xp-ico-open-folder" aria-hidden="true"></span><span data-en="Open" data-fr="Ouvrir">Open</span></button>
+  <button type="button" role="menuitem" class="xp-item" id="xp-openwith-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-open-with" aria-hidden="true"></span><span data-en="Open with" data-fr="Ouvrir avec">Open with</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
+  <div class="xp-sep" role="separator"></div>
+  <button type="button" role="menuitem" class="xp-item mac-only" data-action="quick"><span class="xp-ico xp-ico-quick-look" aria-hidden="true"></span><span data-en="Quick Look" data-fr="Quick Look">Quick Look</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-action="copy"><span class="xp-ico xp-ico-copy" aria-hidden="true"></span><span data-en="Copy" data-fr="Copier">Copy</span></button>
+  <button type="button" role="menuitem" class="xp-item xp-only" data-action="refresh"><span class="xp-ico xp-ico-refresh" aria-hidden="true"></span><span data-en="Refresh" data-fr="Actualiser">Refresh</span></button>
+  <div class="xp-sep" role="separator"></div>
+  <div class="xp-dots mac-only" aria-hidden="true">
+    <span class="xp-dot-red"></span><span class="xp-dot-orange"></span><span class="xp-dot-yellow"></span>
+    <span class="xp-dot-green"></span><span class="xp-dot-blue"></span><span class="xp-dot-purple"></span><span class="xp-dot-grey"></span>
+  </div>
+  <button type="button" role="menuitemradio" class="xp-item" id="xp-baguette" aria-checked="false"><span class="xp-ico xp-ico-baguette" aria-hidden="true"></span><span>mode baguette</span></button>
+  <button type="button" role="menuitem" class="xp-item" id="xp-theme-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Theme" data-fr="Thème">Theme</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
+  <!-- AT-A11Y-READ-1: the reading view, a checkbox row of the View menu, with
+       the xp-reading.png bitmap added by XP-ICONS-1. The empty .xp-ico box it
+       used to carry kept the label on the icon column of the XP menu; the other
+       themes hide that column anyway. The state is aria-checked, the class on
+       <html> is data-reading, the rest is css/base.css and js/context-menu.js. -->
+  <button type="button" role="menuitemcheckbox" class="xp-item" id="xp-reading-toggle" aria-checked="false"><span class="xp-ico xp-ico-reading" aria-hidden="true"></span><span data-en="Reading view" data-fr="Affichage épuré">Reading view</span></button>
+  <div class="xp-sep xp-only" role="separator"></div>
+  <button type="button" role="menuitem" class="xp-item" data-action="properties"><span class="xp-ico xp-ico-properties" aria-hidden="true"></span><span data-en="Properties" data-fr="Propriétés">Properties</span></button>
+  <div class="xp-sep" role="separator"></div>
+  <!-- AT-MOBILE-CRISP-LAUNCHER-1: under 600 px the taskbar leaves, so its
+       systray chat button leaves with it. This row is the same trigger, in the
+       menu a finger already opens with a 500 ms press: js/crisp.js owns the
+       click through data-crisp-open, the row adds no fact and asks for nothing
+       at load, and css/context-menu.css keeps it on that width only. -->
+  <button type="button" role="menuitem" class="xp-item touch-only" id="xp-crisp" data-crisp-open><span data-en="Live chat (Crisp)" data-fr="Discuter en direct (Crisp)">Live chat (Crisp)</span></button>
+  <!-- AT-ABOUT-2: the Help cascade, the third submenu of this menu and the
+       only way into the About box. XP-ICONS-1 gave the cascade xp-help.png
+       here and xp-about.png on the About row, so neither row carries the empty
+       .xp-ico box that used to keep their label on the icon column. -->
+  <button type="button" role="menuitem" class="xp-item" id="xp-help-parent" aria-haspopup="menu" aria-expanded="false"><span class="xp-ico xp-ico-help" aria-hidden="true"></span><span data-en="Help" data-fr="Aide">Aide</span><span class="xp-arrow" aria-hidden="true">&#9656;</span></button>
+</div>
+<div class="xp-menu" id="xp-openwith-submenu" role="menu" aria-label="Open with" data-en="Open with" data-fr="Ouvrir avec" aria-hidden="true" hidden>
+  <button type="button" role="menuitem" class="xp-item" data-open-target="https://github.com/atostivint/agent-profile"><span class="xp-ico xp-ico-github-copilot" aria-hidden="true"></span><span>GitHub Copilot</span></button>
+  <!-- XP-ICONS-1B: the two rows added here reuse artworks already in img/xp/,
+       one per row, and only URLs the page already carries. Two applications,
+       one repository: GitHub Copilot and Visual Studio Code both open
+       github.com/atostivint/agent-profile, the repository the desktop shortcut
+       #desk-repo already opens with xp-vscode.png, so this pair is that
+       shortcut seen from the menu. The PDF viewer row stays out: Adobe
+       Acrobat Reader above already opens resume.pdf, and a second row under
+       another viewer name would add a name, not a destination. -->
+  <button type="button" role="menuitem" class="xp-item" data-open-target="https://github.com/atostivint/agent-profile"><span class="xp-ico xp-ico-vscode" aria-hidden="true"></span><span>Visual Studio Code</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-open-target="https://cv.alexandre.tostivint.bzh/resume.pdf"><span class="xp-ico xp-ico-adobe-reader" aria-hidden="true"></span><span>Adobe Acrobat Reader</span></button>
+  <button type="button" role="menuitem" class="xp-item" data-open-target="mailto:alexandre@tostivint.bzh"><span class="xp-ico xp-ico-mail" aria-hidden="true"></span><span data-en="Mail" data-fr="E-mail">Mail</span></button>
+</div>
+<div class="xp-menu" id="xp-help-submenu" role="menu" aria-label="Help" data-en="Help" data-fr="Aide" aria-hidden="true" hidden>
+  <button type="button" role="menuitem" class="xp-item" id="xp-about" aria-haspopup="dialog"><span class="xp-ico xp-ico-about" aria-hidden="true"></span><span data-en="About" data-fr="À propos">À propos</span></button>
+</div>
+<div class="xp-menu" id="xp-submenu" role="menu" aria-label="Theme" data-en="Theme" data-fr="Thème" aria-hidden="true" hidden>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="true" data-theme-value="xp"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="XP Luna" data-fr="XP Luna">XP Luna</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="xp-dark"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Dark XP" data-fr="XP sombre">XP sombre</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="kde3"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Mandriva KDE 3.5" data-fr="Mandriva KDE 3.5">Mandriva KDE 3.5</span></button>
+  <button type="button" role="menuitemradio" class="xp-item" aria-checked="false" data-theme-value="xmas"><span class="xp-ico xp-ico-theme" aria-hidden="true"></span><span data-en="Christmas" data-fr="Noël">Christmas</span></button>
+</div>
+<!-- AT-MINOS-4: Minos is an easter egg. The pet and its bubble stay out of the
+     page until mode baguette turns them on, and the context menu is the only
+     way in: no fixed launcher in the corner, no desktop icon. -->
+<div class="minos" id="minos" role="button" tabindex="0" aria-label="Pet Minos" data-en="Pet Minos" data-fr="Caresser Minos" hidden></div>
+<div class="minos-assistant" id="minos-assistant" role="dialog" aria-label="Minos assistant" data-en="Minos assistant" data-fr="Assistant Minos" hidden>
+  <button type="button" class="ma-close" id="minos-assistant-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span class="ma-x" aria-hidden="true">&#215;</span></button>
+  <p class="ma-text" id="minos-assistant-prompt" data-en="It looks like you're reading a cloud architect profile. Need help?" data-fr="On dirait que vous lisez le profil d'un architecte cloud. Besoin d'aide ?">It looks like you're reading a cloud architect profile. Need help?</p>
+  <div class="ma-options" role="radiogroup" aria-label="Suggestions" aria-describedby="minos-assistant-prompt" data-en="Suggestions" data-fr="Suggestions">
+    <button type="button" class="ma-option" role="radio" aria-checked="true" tabindex="0" data-ma-nav="missions" data-en="Missions" data-fr="Missions">Missions</button>
+    <button type="button" class="ma-option" role="radio" aria-checked="false" tabindex="-1" data-ma-nav="projects" data-en="Projects" data-fr="Projets">Projects</button>
+    <button type="button" class="ma-option" role="radio" aria-checked="false" tabindex="-1" data-ma-nav="contact" data-en="Contact" data-fr="Contact">Contact</button>
+  </div>
+  <label class="ma-dismiss" for="minos-assistant-dismiss">
+    <input type="checkbox" id="minos-assistant-dismiss" />
+    <span data-en="Don't show me this tip again" data-fr="Ne plus afficher cette astuce">Don't show me this tip again</span>
+  </label>
+  <span class="ma-tail" aria-hidden="true"></span>
+</div>
+<div class="props-panel" id="props-panel" role="dialog" aria-label="System Properties" data-en="System Properties" data-fr="Propriétés du système" hidden>
+  <div class="props-bar" id="props-drag">
+    <img class="wdg-ico" src="../img/xp/xp-properties.png" alt="" width="16" height="16" />
+    <span class="props-title" id="props-title" data-en="System Properties" data-fr="Propriétés du système">System Properties</span>
+    <button type="button" class="props-btn props-help" id="props-about" aria-label="Help" title="Help" data-en="Help" data-fr="Aide"><span aria-hidden="true">?</span></button>
+    <button type="button" class="props-btn xp-min-btn" id="props-min" data-window="min" aria-label="Minimize" title="Minimize" data-en="Minimize" data-fr="Réduire"></button>
+    <button type="button" class="props-btn" id="props-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  </div>
+  <iframe id="props-frame" data-src="stats.html" title="System Properties" data-en="System Properties" data-fr="Propriétés du système"></iframe>
+  <!-- AT-STATUSBAR-1: status bar of the System Properties window, XP theme
+       only; the scroll cell follows the embedded stats.html document. -->
+  <div class="xp-statusbar" id="props-status">
+    <span class="sb-cell sb-info">stats.html</span>
+    <span class="sb-cell sb-pos" data-sb-pos data-sb-target="#props-frame">0 %</span>
+    <span class="sb-grip" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- Projets folder, opened inside the page by the desktop shortcut (the
+     official GitHub Mark) and by the discreet link of the open-source section.
+     AT-PROJ-3 (2026-12-06): one Explorer window, not two. The left pane lists
+     the open-source projects grouped by the app they belong to; the right pane
+     is the preview pane of the same window, with the header image the
+     repository publishes, the name, the description and the metadata of the
+     project.
+     AT-PROJ-18 (2026-12-07): both panes are rendered at runtime by
+     js/projects-explorer.js from data/projects.json, the single source of
+     truth the listProjects tool of js/webmcp.js already reads. This markup
+     carries the frame, the two empty panes and the status bar, never a project:
+     names, categories, descriptions in both languages, tags, stack, licence,
+     maintenance note, last update, related app and links all come from that
+     file, and a field without a value is hidden instead of printed. -->
+<div class="proj-win" id="proj-win" role="dialog" aria-label="Open-source projects" data-en="Open-source projects" data-fr="Projets open source" hidden>
+  <div class="proj-bar" id="proj-bar">
+    <!-- AT-PROJ-4: one Explorer title bar, one folder icon (the same XP
+         folder bitmap as the desktop shortcut). In kde3 the window is the
+         Konqueror file manager, so the kfm icon shows instead; the theme
+         hides the other one, never the markup. -->
+    <img class="proj-bar-ico" src="../img/xp/xp-folder.png" alt="" width="16" height="16" />
+    <img class="proj-bar-ico konq-fm-ico" src="../img/kde3/hi16-app-kfm.png" alt="" width="16" height="16" />
+    <span class="proj-title"><span data-en="Open-source projects" data-fr="Projets open source">Projets open source</span></span>
+    <button type="button" class="proj-btn xp-min-btn" id="proj-min" data-window="min" aria-label="Minimize" title="Minimize" data-en="Minimize" data-fr="Réduire"></button>
+    <button type="button" class="proj-btn" id="proj-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  </div>
+  <div class="proj-body" id="proj-body">
+    <!-- AT-PROJ-18: the list pane has no project of its own any more. It is
+         built at runtime from data/projects.json, the single source of truth
+         the listProjects tool of js/webmcp.js already reads, so the categories,
+         their counts, the icons and the names cannot drift from that file. One
+         line takes the place of a stale list when the file cannot be read. -->
+    <div class="proj-nav" id="proj-nav" role="group" aria-label="Projects by app" data-en="Projects by app" data-fr="Projets par application"></div>
+    <!-- Preview pane of the same window (AT-PROJ-3, flattened by AT-PROJ-4):
+         no second title bar, no frame, no status line of its own. It keeps
+         the ids the WebMCP tools and the tests read (js/webmcp.js,
+         #proj-detail-title / #proj-detail-name / #proj-detail-ico), a
+         discreet head strip names the selected project, and the single
+         status bar of the window (#proj-status) carries its repository.
+         A 1px divider on the left of the list pane separates the two panes. -->
+    <div class="proj-detail" id="proj-detail" role="region" aria-labelledby="proj-detail-title" hidden>
+      <div class="proj-head" id="proj-detail-head">
+        <img class="proj-head-ico" id="proj-detail-ico" src="" alt="" width="16" height="16" />
+        <span class="proj-title" id="proj-detail-title"><span id="proj-detail-name"></span></span>
+      </div>
+      <div class="proj-detail-body" id="proj-detail-body">
+      <!-- AT-PROJ-18: the preview pane has no card of its own any more. Each
+           card is built at runtime from data/projects.json, the single source
+           of truth the listProjects tool of js/webmcp.js already reads: header
+           image or icon, name, description in both languages, tags, stack,
+           licence, maintenance note, last update, related app and repository
+           link all come from that file, and a row without a value is never
+           rendered. -->
+      </div>
+    </div>
+  </div>
+  <!-- AT-PROJ-4: the single status bar of the window. It carries the
+       repository of the selected project (id kept from AT-STATUSBAR-1 so
+       js/projects-explorer.js keeps writing it), the object count, the agent
+       inventory link and, in the XP themes, the scroll cell and resize grip. -->
+  <div class="proj-status" id="proj-status">
+    <span class="proj-st-cell sb-info"><span id="proj-detail-status-name"></span></span>
+    <span class="proj-st-cell"><span class="konq-obj-ico" aria-hidden="true"><img src="../img/kde3/cr16-filesys-folder.png" alt="" width="16" height="16" /></span><span id="proj-status-count" data-en="" data-fr=""></span></span>
+    <span class="proj-st-cell"><span data-en="Inventory for agents" data-fr="Inventaire pour les agents">Inventaire pour les agents</span>&nbsp;<a href="/projects.md">/projects.md</a></span>
+    <span class="proj-st-cell"><a href="projects.html">projects.html</a></span>
+    <!-- AT-STATUSBAR-1: scroll position of the project list and the XP resize
+         grip, shown in the XP theme only. -->
+    <span class="proj-st-cell sb-pos" data-sb-pos data-sb-target="#proj-win .proj-nav">0 %</span>
+    <span class="sb-grip" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- AT-MINIMIZE-1 + AT-MINIMIZE-2: local dock for minimized XP windows, bottom
+     right of the desktop, above the Recycle Bin and the Minos launcher. Hidden
+     while empty; each mini-bar restores its window on click. Deliberately no
+     global taskbar, no Start button. -->
+<div id="min-dock" role="group" aria-label="Minimized windows" data-en="Minimized windows" data-fr="Fenêtres réduites" hidden></div>
+
+<!-- AT-TRASH-3: the Recycle Bin window, opened by a click on #desk-trash (and
+     by the Recycle Bin row of the Start menu and of the two toolbars, which
+     click that same desktop bin). It is a real Explorer window, not the alert
+     box AT-TRASH-2 shipped: a left task pane with the two tasks of the real
+     Windows XP Recycle Bin, a right details list with the classic three column
+     headers, and one Explorer status bar at the bottom that counts the objects
+     and carries the resize grip. No action button in the footer any more, the
+     two actions live in the task pane where XP puts them.
+     The frame, the title bar and the caption button are still the shared window
+     decorator (AT-WINCHROME-1): the same .props-bar, .props-title, .props-btn
+     and --wdg- token set as the other windows, so no rule of the frame is
+     written per theme. The title bar carries two bitmaps and CSS picks the one
+     the theme draws, exactly like #proj-bar: the XP bin
+     (img/xp/xp-trash.png) in xp, xp-dark and xmas, the Crystal
+     trashcan_empty (img/kde3/cr32-filesys-trashcan_empty.png) in kde3, which
+     is the icon #desk-trash itself wears there.
+     What it holds is a joke and only a joke: four files no architect would
+     defend in a review, each named once per language, with no client, no
+     customer, no project and no claim about anyone's history. "Empty the
+     Recycle Bin" clears the list and leaves a clean empty state whose "Restore
+     all items" task puts the four files back, so the easter egg can be played
+     again. Drag by js/window-drag.js, resize by js/window-resize.js, close,
+     Escape and the focus return by js/desktop-icons.js.
+     No data-en/data-fr on this container on purpose: the language script writes
+     textContent onto any labelled element, which would wipe the window. The
+     title, the task box, the column headers, the four rows, the two tasks and
+     the empty state carry the pair instead, and js/desktop-icons.js rewrites the
+     pair of the object count as the state changes. -->
+<div class="trash-win" id="trash-win" role="dialog" aria-labelledby="trash-title" hidden>
+  <div class="props-bar" id="trash-drag">
+    <img class="wdg-ico trash-ico-xp" src="../img/xp/xp-trash.png" alt="" width="16" height="16" />
+    <img class="wdg-ico trash-ico-kde3" src="../img/kde3/cr32-filesys-trashcan_empty.png" alt="" width="16" height="16" />
+    <span class="props-title" id="trash-title" data-en="Recycle Bin" data-fr="Corbeille">Recycle Bin</span>
+    <button type="button" class="props-btn" id="trash-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  </div>
+  <div class="trash-body">
+    <!-- Left pane: the XP task pane. One titled task box with the two tasks of
+         the real Recycle Bin, in the order Explorer lists them. -->
+    <div class="trash-task" role="region" aria-labelledby="trash-task-title">
+      <div class="trash-task-box">
+        <p class="trash-task-title" id="trash-task-title" data-en="Recycle Bin Tasks" data-fr="Gestion de la Corbeille">Recycle Bin Tasks</p>
+        <button type="button" class="trash-act" id="trash-empty-btn" data-en="Empty the Recycle Bin" data-fr="Vider la Corbeille">Empty the Recycle Bin</button>
+        <button type="button" class="trash-act" id="trash-restore-btn" data-en="Restore all items" data-fr="Restaurer tous les éléments" disabled>Restore all items</button>
+      </div>
+    </div>
+    <!-- Right pane: the details list view, the classic three columns. The
+         empty state replaces the table when the bin has been emptied. -->
+    <div class="trash-details">
+      <table class="trash-table" id="trash-table" role="grid" aria-label="Files in the Recycle Bin" data-en="Files in the Recycle Bin" data-fr="Fichiers dans la Corbeille">
+        <thead>
+          <tr>
+            <th scope="col" class="trash-col-name" data-en="Name" data-fr="Nom">Name</th>
+            <th scope="col" class="trash-col-type" data-en="Type" data-fr="Type">Type</th>
+            <th scope="col" class="trash-col-size" data-en="Size" data-fr="Taille">Size</th>
+          </tr>
+        </thead>
+        <tbody id="trash-list">
+          <tr class="trash-item" tabindex="0" aria-selected="false">
+            <td class="trash-name" data-en="lift-and-shift-without-governance.pptx" data-fr="lift-and-shift-sans-gouvernance.pptx">lift-and-shift-without-governance.pptx</td>
+            <td class="trash-type" data-en="PowerPoint, 84 slides, 0 diagram" data-fr="PowerPoint, 84 diapositives, 0 schéma">PowerPoint, 84 slides, 0 diagram</td>
+            <td class="trash-size" data-en="41 MB" data-fr="41 Mo">41 MB</td>
+          </tr>
+          <tr class="trash-item" tabindex="0" aria-selected="false">
+            <td class="trash-name" data-en="forgotten-nat-gateway.csv" data-fr="nat-gateway-oubliee.csv">forgotten-nat-gateway.csv</td>
+            <td class="trash-type" data-en="CSV, one row, no header" data-fr="CSV, une ligne, aucun en-tête">CSV, one row, no header</td>
+            <td class="trash-size" data-en="3 KB" data-fr="3 Ko">3 KB</td>
+          </tr>
+          <tr class="trash-item" tabindex="0" aria-selected="false">
+            <td class="trash-name" data-en="powerpoint-architecture-slides.ppt" data-fr="slides-architecture-powerpoint.ppt">powerpoint-architecture-slides.ppt</td>
+            <td class="trash-type" data-en="PowerPoint, 12 slides, 11 bullets" data-fr="PowerPoint, 12 diapositives, 11 puces">PowerPoint, 12 slides, 11 bullets</td>
+            <td class="trash-size" data-en="18 MB" data-fr="18 Mo">18 MB</td>
+          </tr>
+          <tr class="trash-item" tabindex="0" aria-selected="false">
+            <td class="trash-name" data-en="post-mortem-without-action-items.pdf" data-fr="post-mortem-sans-action-corrective.pdf">post-mortem-without-action-items.pdf</td>
+            <td class="trash-type" data-en="PDF, 6 pages, 0 action" data-fr="PDF, 6 pages, 0 action">PDF, 6 pages, 0 action</td>
+            <td class="trash-size" data-en="212 KB" data-fr="212 Ko">212 KB</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="trash-empty" id="trash-empty" hidden data-en="The Recycle Bin is empty. Nothing left to throw away." data-fr="La Corbeille est vide. Plus rien à jeter.">The Recycle Bin is empty. Nothing left to throw away.</p>
+    </div>
+  </div>
+  <!-- One Explorer status bar: the object count, and the desktop resize grip.
+       No action button lives down here any more. -->
+  <div class="trash-status" id="trash-status">
+    <span class="trash-count sb-cell" id="trash-count" role="status" data-en="4 objects" data-fr="4 objets">4 objects</span>
+    <span class="sb-grip" id="trash-grip" aria-hidden="true"></span>
+  </div>
+</div>
+<!-- AT-ABOUT-2: the About box of the Help menu, the fifth window of the
+     shared decorator. It is opened, closed and dragged by
+     js/context-menu.js, which owns the menu entry that reaches it; the frame,
+     the title bar and the close button are the .props-bar, .props-title and
+     .props-btn of every other window, so each theme declines it with the same
+     tokens. What it says is the site and nothing else: the name, the build
+     hash and date of data/build-info.json (the record js/watermark.js already
+     reads), the static stack, the credits and the three public links of the
+     Contact section. No client, no customer, no rate.
+     Four headers share one body: the winver banner of XP, the About Konqueror
+     block of KDE 3.5, the festive line of the Christmas theme and the plain
+     heading of the neutral token set. css/window-chrome.css shows one of them
+     per theme, so this file carries the four and no script picks between them.
+     No data-en/data-fr on this container on purpose: the language script
+     writes textContent onto any labelled element, which would wipe the box.
+     The title, the rows and the buttons carry the pair instead. -->
+<div class="about-win" id="about-win" role="dialog" aria-labelledby="about-title" hidden>
+  <div class="props-bar" id="about-drag">
+    <img class="wdg-ico" src="../img/xp/xp-properties.png" alt="" width="16" height="16" />
+    <span class="props-title" id="about-title" data-en="About" data-fr="À propos">À propos</span>
+    <button type="button" class="props-btn" id="about-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  </div>
+  <div class="about-body">
+    <div class="about-v about-v-xp">
+      <img class="about-logo" src="../img/xp/windows-xp-logo.svg" alt="" width="72" height="48" />
+      <p class="about-v-name">Alexandre Tostivint</p>
+      <p class="about-v-line" data-en="Senior Cloud Architect profile" data-fr="Profil d'architecte cloud senior">Senior Cloud Architect profile</p>
+    </div>
+    <div class="about-v about-v-kde3">
+      <img class="about-logo" src="../img/kde3/hi32-app-konqueror.png" alt="" width="48" height="48" />
+      <p class="about-v-name">Alexandre Tostivint</p>
+      <p class="about-v-line" data-en="Mandriva KDE 3.5 theme" data-fr="Thème Mandriva KDE 3.5">Mandriva KDE 3.5 theme</p>
+    </div>
+    <div class="about-v about-v-xmas">
+      <p class="about-v-name">Alexandre Tostivint</p>
+      <p class="about-v-line" data-en="Happy holidays" data-fr="Joyeuses fêtes">Happy holidays</p>
+    </div>
+    <div class="about-v about-v-sober">
+      <img class="about-logo" src="../img/profile.jpg" alt="" width="56" height="56" />
+      <p class="about-v-name">Alexandre Tostivint</p>
+      <p class="about-v-line" data-en="Senior Cloud Architect" data-fr="Architecte cloud senior">Senior Cloud Architect</p>
+    </div>
+    <dl class="about-meta">
+      <div class="about-row">
+        <dt data-en="Build" data-fr="Build">Build</dt>
+        <dd><span class="about-build" id="about-build">01171e8</span> <span class="about-date" id="about-date">2026-12-06</span></dd>
+      </div>
+      <div class="about-row">
+        <dt data-en="Stack" data-fr="Stack">Stack</dt>
+        <dd data-en="Static HTML, CSS and JavaScript. No build step. Served by GitHub Pages." data-fr="HTML, CSS et JavaScript statiques. Aucune étape de build. Servi par GitHub Pages.">HTML, CSS et JavaScript statiques. Aucune étape de build. Servi par GitHub Pages.</dd>
+      </div>
+      <div class="about-row">
+        <dt data-en="Credits" data-fr="Crédits">Crédits</dt>
+        <dd data-en="Content, design and code: Alexandre Tostivint. Theme icons from KDE 3.5 crystalsvg, XP artwork kept in img/." data-fr="Contenu, design et code : Alexandre Tostivint. Icônes de thème KDE 3.5 crystalsvg, visuels XP conservés dans img/.">Contenu, design et code : Alexandre Tostivint. Icônes de thème KDE 3.5 crystalsvg, visuels XP conservés dans img/.</dd>
+      </div>
+    </dl>
+    <p class="about-links">
+      <a href="https://alexandre.tostivint.bzh/">alexandre.tostivint.bzh</a>
+      <a href="https://github.com/atostivint/agent-profile">github.com/atostivint/agent-profile</a>
+      <a href="https://cv.alexandre.tostivint.bzh/resume.pdf">CV</a>
+    </p>
+  </div>
+  <div class="about-foot">
+    <button type="button" class="about-btn" id="about-ok" data-en="OK" data-fr="OK">OK</button>
+  </div>
+</div>
+<!-- AT-COCO-1: the Coco mini-window, opened by the Coco button of the Contact
+     tab, in whichever language layer is on screen. It is the sixth window of
+     the shared decorator (AT-WINCHROME-1) and borrows it whole: the .props-bar
+     title bar, the .props-title title and the .props-btn caption button, with
+     the same --wdg- token set, so XP Luna, XP dark, Mandriva KDE 3.5 and the
+     neutral set decline it exactly as they decline the other five. Only the
+     frame, the geometry and the stacking order are declared locally, in
+     css/window-chrome.css, next to the Recycle Bin and the About box.
+     Nothing but the photo lives inside it: no toolbar, no caption line, no
+     second chrome. The title is the file name, the way a small image viewer
+     names what it shows. js/coco.js opens it, closes it, drags it and hands the
+     focus back to the button that asked for it.
+     The alt text follows the language of the page, so it is written by that
+     script rather than by a data-en/data-fr pair: the label swapper of
+     js/lang.js writes textContent onto a paired element, which would rewrite
+     the descendant of an <img>, not its alternative text. -->
+<div class="coco-win" id="coco-win" role="dialog" aria-labelledby="coco-title" hidden>
+  <div class="props-bar" id="coco-drag">
+    <span class="props-title" id="coco-title">coco.jpg</span>
+    <button type="button" class="props-btn" id="coco-close" aria-label="Close" title="Close" data-en="Close" data-fr="Fermer"><span aria-hidden="true">&#215;</span></button>
+  </div>
+  <div class="coco-body">
+    <img class="coco-photo" id="coco-photo" src="../img/coco.jpg" width="720" height="702" loading="lazy" alt="Coco, a white budgie hanging upside down in her cage" />
+  </div>
+</div>
+<!-- AT-STARTMENU-1: the taskbar of the four desktop themes, and the two menus
+     it opens. index.html only ships this markup, css/startmenu.css paints it
+     per theme and js/startmenu.js drives it.
+     The bar does what the desktop already needed: one line at the bottom with
+     the Start button, the task area and the tray (clock and one discreet Crisp
+     launcher). The minimized windows keep the #min-dock of AT-MINIMIZE-1 to
+     AT-MINIMIZE-3, whose mini-bars stay right aligned at the bottom of the
+     desktop exactly as promised; css/startmenu.css lifts that dock one bar
+     height above this bar, so the stack and the bar never overlap.
+     Every row of the two menus reaches something real: a section of this page,
+     one of the three in page windows, the CV, /index.md, the Crisp chat or the
+     theme writer of js/theme.js. No Run box, no invented link.
+     Layering, as asked: the bar sits above the desktop furniture (z-index 5,
+     over #desk at 1 and a dragged icon at 2) and under every window (.win at
+     10), so a window is never covered by it; the two menus are transient
+     chrome and open above the windows, below the tooltips.
+     Under 600px the bar, the Start menu and the K menu are display:none. -->
+<div class="tb-bar" id="tb" role="region" aria-label="Taskbar" data-en="Taskbar" data-fr="Barre des tâches">
+  <button type="button" class="tb-start" id="tb-start" aria-haspopup="menu" aria-expanded="false" aria-controls="tb-menu">
+    <img class="tb-start-flag" src="../img/xp/windows-xp-flag.svg" alt="" width="19" height="17" aria-hidden="true" />
+    <span class="tb-start-lbl" data-en="start" data-fr="Démarrer">Démarrer</span>
+  </button>
+  <button type="button" class="tb-k" id="tb-k" aria-haspopup="menu" aria-expanded="false" aria-controls="tb-kmenu" aria-label="K menu" data-en="K menu" data-fr="Menu K">
+    <img src="../img/kde3/cr32-app-kmenu.png" alt="" width="22" height="22" />
+  </button>
+  <div class="tb-tasks" id="tb-tasks"></div>
+  <div class="tb-tray">
+    <button type="button" class="tb-tray-btn" id="tb-crisp" data-crisp-open title="Discuter en direct (Crisp)" aria-label="Discuter en direct (Crisp)" data-en="Live chat (Crisp)" data-fr="Discuter en direct (Crisp)">
+      <img src="../img/xp/xp-tool-contact.png" alt="" width="16" height="16" />
+    </button>
+    <a class="tb-pro-link" id="tb-pro" href="../" data-skin-pro data-en="Pro" data-fr="Pro" aria-label="Pro" title="Pro">Pro</a>
+    <span class="tb-clock" id="tb-clock" role="timer">--:--</span>
+  </div>
+</div>
+<div class="tb-menu" id="tb-menu" role="menu" aria-label="Start menu" data-en="Start menu" data-fr="Menu Démarrer" hidden>
+  <div class="tb-menu-head">
+    <img class="tb-menu-avatar" src="../img/profile.jpg" alt="" width="40" height="40" />
+    <span class="tb-menu-user">Alexandre Tostivint</span>
+  </div>
+  <div class="tb-menu-cols">
+    <div class="tb-menu-col tb-menu-main">
+      <a class="tb-mi tb-link-profile" href="#alexandre-tostivint" role="menuitem">
+        <img src="../img/xp/xp-tool-home.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="Profile" data-fr="Profil">Profil</span>
+      </a>
+      <button type="button" class="tb-mi" role="menuitem" data-tb-action="projects">
+        <img src="../img/xp/xp-folder.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="Projects" data-fr="Projets">Projets</span>
+      </button>
+      <button type="button" class="tb-mi" role="menuitem" data-tb-action="props">
+        <img src="../img/xp/xp-properties.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="System Properties" data-fr="Propriétés du système">Propriétés du système</span>
+      </button>
+      <div class="tb-mi-sep" aria-hidden="true"></div>
+      <button type="button" class="tb-mi" role="menuitem" data-tb-action="shutdown">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6.4 5.9a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="tb-mi-lbl" data-en="Shut down" data-fr="Arrêter">Arrêter</span>
+      </button>
+    </div>
+    <div class="tb-menu-col tb-menu-side">
+      <a class="tb-mi" href="https://cv.alexandre.tostivint.bzh/resume.pdf" role="menuitem">
+        <img src="../img/xp/xp-file-pdf.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="CV (PDF)" data-fr="CV (PDF)">CV (PDF)</span>
+      </a>
+      <a class="tb-mi" href="/index.md" role="menuitem">
+        <span class="tb-doc" aria-hidden="true"></span>
+        <span class="tb-mi-lbl">/index.md</span>
+      </a>
+      <button type="button" class="tb-mi" role="menuitem" data-crisp-open>
+        <img src="../img/xp/xp-tool-contact.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="Contact me" data-fr="Me contacter">Me contacter</span>
+      </button>
+      <button type="button" class="tb-mi" role="menuitem" data-tb-action="themes" aria-expanded="false" aria-controls="tb-themes">
+        <img src="../img/xp/xp-theme.png" alt="" width="24" height="24" />
+        <span class="tb-mi-lbl" data-en="Change theme" data-fr="Changer de thème">Changer de thème</span>
+      </button>
+    </div>
+  </div>
+  <div class="tb-themes" id="tb-themes" role="group" aria-label="Theme" data-en="Theme" data-fr="Thème" hidden>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="true" data-theme-value="xp">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="XP Luna" data-fr="XP Luna">XP Luna</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="xp-dark">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Dark XP" data-fr="XP sombre">XP sombre</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="kde3">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Mandriva KDE 3.5" data-fr="Mandriva KDE 3.5">Mandriva KDE 3.5</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="xmas">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Christmas" data-fr="Noël">Noël</span>
+    </button>
+  </div>
+</div>
+<div class="tb-kmenu" id="tb-kmenu" role="menu" aria-label="K menu" data-en="K menu" data-fr="Menu K" hidden>
+  <div class="tb-kmenu-head">
+    <img src="../img/kde3/cr32-app-kmenu.png" alt="" width="22" height="22" />
+    <span>Alexandre Tostivint</span>
+  </div>
+  <div class="tb-kmenu-list">
+    <a class="tb-mi tb-link-profile" href="#alexandre-tostivint" role="menuitem">
+      <img src="../img/kde3/cr22-action-gohome.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="Profile" data-fr="Profil">Profil</span>
+    </a>
+    <button type="button" class="tb-mi" role="menuitem" data-tb-action="projects">
+      <img src="../img/kde3/cr22-filesys-folder.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="Projects" data-fr="Projets">Projets</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitem" data-tb-action="props">
+      <img src="../img/kde3/cr16-action-info.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="System Properties" data-fr="Propriétés du système">Propriétés du système</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitem" data-tb-action="trash">
+      <img src="../img/kde3/cr16-action-editclear.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="Recycle Bin" data-fr="Corbeille">Corbeille</span>
+    </button>
+    <div class="tb-mi-sep" aria-hidden="true"></div>
+    <a class="tb-mi" href="https://cv.alexandre.tostivint.bzh/resume.pdf" role="menuitem">
+      <img src="../img/kde3/cr22-action-fileprint.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="CV (PDF)" data-fr="CV (PDF)">CV (PDF)</span>
+    </a>
+    <a class="tb-mi" href="/index.md" role="menuitem">
+      <img src="../img/kde3/cr22-action-view_detailed.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl">/index.md</span>
+    </a>
+    <button type="button" class="tb-mi" role="menuitem" data-crisp-open>
+      <img src="../img/kde3/cr32-action-mail_generic.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="Contact me" data-fr="Me contacter">Me contacter</span>
+    </button>
+    <div class="tb-mi-sep" aria-hidden="true"></div>
+    <button type="button" class="tb-mi" role="menuitem" data-tb-action="themes" aria-expanded="false" aria-controls="tb-kthemes">
+      <img src="../img/kde3/cr22-action-reload.png" alt="" width="22" height="22" />
+      <span class="tb-mi-lbl" data-en="Change theme" data-fr="Changer de thème">Changer de thème</span>
+    </button>
+  </div>
+  <div class="tb-themes" id="tb-kthemes" role="group" aria-label="Theme" data-en="Theme" data-fr="Thème" hidden>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="true" data-theme-value="xp">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="XP Luna" data-fr="XP Luna">XP Luna</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="xp-dark">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Dark XP" data-fr="XP sombre">XP sombre</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="kde3">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Mandriva KDE 3.5" data-fr="Mandriva KDE 3.5">Mandriva KDE 3.5</span>
+    </button>
+    <button type="button" class="tb-mi" role="menuitemradio" aria-checked="false" data-theme-value="xmas">
+      <span class="tb-theme-box" aria-hidden="true"></span>
+      <span class="tb-mi-lbl" data-en="Christmas" data-fr="Noël">Noël</span>
+    </button>
+  </div>
+</div>
+<!-- AT-PRO-RETURN-1: the XP shut down dialogue. Hidden until the Start menu
+     row is used; it is a real dialog with a trapped focus, Escape and a focus
+     restore. The three choices run the CRT shutdown back to the Pro skin;
+     Cancel and Escape stay on the Windows skin. -->
+<div class="ap-shutdown" id="ap-shutdown" role="dialog" aria-modal="true" aria-labelledby="ap-shutdown-title" aria-describedby="ap-shutdown-desc" hidden>
+  <div class="ap-shutdown-box">
+    <div class="ap-shutdown-head">
+      <img src="../img/xp/windows-xp-logo.svg" alt="" width="40" height="40" aria-hidden="true" />
+      <div>
+        <h2 id="ap-shutdown-title" data-en="Shut Down Windows" data-fr="Arrêter l'ordinateur">Arrêter l'ordinateur</h2>
+        <p data-en="Windows XP" data-fr="Windows XP">Windows XP</p>
+      </div>
+    </div>
+    <div class="ap-shutdown-body">
+      <p class="ap-shutdown-label" id="ap-shutdown-desc" data-en="What do you want the computer to do?" data-fr="Que voulez-vous faire de l'ordinateur ?">Que voulez-vous faire de l'ordinateur ?</p>
+      <div class="ap-shutdown-choices" role="group" aria-labelledby="ap-shutdown-desc">
+        <button type="button" class="ap-shutdown-choice" data-return="sleep">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3v7M5.6 6a8 8 0 1 0 12.8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span data-en="Stand by" data-fr="Mettre en veille">Mettre en veille</span>
+        </button>
+        <button type="button" class="ap-shutdown-choice" data-return="shutdown">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 2v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6.4 5.9a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span data-en="Shut down" data-fr="Arrêter">Arrêter</span>
+        </button>
+        <button type="button" class="ap-shutdown-choice" data-return="restart">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-en="Restart" data-fr="Redémarrer">Redémarrer</span>
+        </button>
+      </div>
+    </div>
+    <div class="ap-shutdown-foot">
+      <button type="button" class="ap-shutdown-cancel" data-en="Cancel" data-fr="Annuler">Annuler</button>
+    </div>
+  </div>
+</div>
+<script defer src="../js/pro-return.js"></script>
+<script defer src="../js/core.js"></script>
+<script defer src="../js/lang.js"></script>
+<script defer src="../js/theme.js"></script>
+<script defer src="../js/context-menu.js"></script>
+<script defer src="../js/minos.js"></script>
+<script defer src="../js/toolbar-search.js"></script>
+<script defer src="../js/window-drag.js"></script>
+<script defer src="../js/props-disk.js"></script>
+<script defer src="../js/projects-explorer.js"></script>
+<script defer src="../js/desktop-icons.js"></script>
+<script defer src="../js/tooltips.js"></script>
+<script defer src="../js/notice-bar.js"></script>
+<script defer src="../js/window-minimize.js"></script>
+<script defer src="../js/window-resize.js"></script>
+<script defer src="../js/watermark.js"></script>
+<script defer src="../js/webmcp.js"></script>
+<script defer src="../js/crisp.js"></script>
+<script defer src="../js/startmenu.js"></script>
+<script defer src="../js/skills-filter.js"></script>
+<script defer src="../js/v2-tabs.js"></script>
+<script defer src="../js/coco.js"></script>
+<script>
+/* The case study block and its button reuse the Projects window as it is: the
+   desktop shortcut still owns the open and close behaviour, and this only
+   presses it when the window is closed, so a click never closes a window the
+   visitor opened on purpose. */
+(() => {
+  const desk = document.getElementById('desk-projets');
+  const win = document.getElementById('proj-win');
+  if (!desk || !win) return;
+  document.querySelectorAll('[data-open-projects]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (win.hidden) desk.click();
+      else {
+        const first = win.querySelector('.proj-item');
+        if (first) first.focus();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

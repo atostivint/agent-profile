@@ -1,7 +1,7 @@
 /* Module nav : barre de navigation fine, fixee en haut de la fenetre. Carte
    #27, et elle seule.
    Slot : #slot-nav, place en fin de <body>, hors du flux de lecture.
-   Charge par pro/index.html en defer, apres pro.js, donc le document est pret.
+   Charge par index.html (la page Pro, racine du site) en defer, apres pro.js, donc le document est pret.
 
    Ce que le module peint : une barre d'un seul tenant en haut de la fenetre qui
    liste six sections (Profil, Domaines, Projets, Parcours, Certifications,
@@ -98,7 +98,7 @@
      la meme liste, apres un filet qui la separe, et elle ne participe jamais au
      calcul de la section courante. Carte #138 : le lien s'appelle "A propos",
      plus "IA". */
-  var PAGE = { href: 'ia.html', fr: 'À propos', en: 'About' };
+  var PAGE = { href: 'pro/ia.html', fr: 'À propos', en: 'About' };
 
   /* Un id absent ne casse rien : on retire l'entree plutot que de laisser une
      ancre morte. "top" reste, il n'a pas besoin d'element. */

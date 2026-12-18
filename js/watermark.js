@@ -7,7 +7,7 @@
      is accepted only when it looks like a commit hash, which is the shape the
      watermark test reads, and the .dv-line sentence is never touched because
      the tests read it verbatim. data/build-info.json is written by
-     .orchestrator/update-build-info.sh (AT-BUILDINFO-HOOK-1).
+     tools/update-build-info.sh (AT-BUILDINFO-HOOK-1).
      AT-ABOUT-2: the same record feeds the About box of the Help menu, so the
      fetch lives here once and the resolved promise is published as
      Profile.build. The about module awaits it instead of asking the server for
@@ -17,7 +17,16 @@
   const hash = /^[0-9a-f]{7,40}$/;
   const load = () => {
     try {
-      return fetch('data/build-info.json', { credentials: 'omit', cache: 'no-store' })
+      /* The record lives at the site root and this script is served from /js/
+         on both pages that load it (the root and /legacy/ since
+         at-agent-profile#152), so the URL is derived from the script own src,
+         not from the page URL: /js/watermark.js resolves ../data/build-info.json
+         to /data/build-info.json wherever the page sits. */
+      const script = document.currentScript;
+      const url = script && script.src
+        ? new URL('../data/build-info.json', script.src).href
+        : 'data/build-info.json';
+      return fetch(url, { credentials: 'omit', cache: 'no-store' })
         .then(response => (response.ok ? response.json() : null))
         .catch(() => null);
     } catch (e) {

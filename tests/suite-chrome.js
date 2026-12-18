@@ -761,7 +761,7 @@ window.__TESTS.push(
       click('#xp-about');
       const aboutShown = await waitFor(() => visible(aboutWin), 900);
       const aboutMenuGone = hidden(q('#xp-menu')) && hidden(q('#xp-help-submenu'));
-      const aboutBuildInfo = await (await w().fetch('data/build-info.json', { cache: 'no-store' })).json();
+      const aboutBuildInfo = await (await w().fetch('/data/build-info.json', { cache: 'no-store' })).json();
       const aboutText = aboutWin.textContent.replace(/\s+/g, ' ');
       const aboutRows = qa('#about-win .about-row');
       const aboutRowOf = key => {

@@ -34,7 +34,7 @@
     { key: 'props', el: document.getElementById('props-panel'),
       btn: document.getElementById('props-min'),
       title: () => { const t = document.getElementById('props-title'); return (t ? t.textContent : '').trim(); },
-      ico: () => 'img/xp/xp-properties.png',
+      ico: () => '../img/xp/xp-properties.png',
       hide: el => { el.hidden = true; },
       show: el => { el.hidden = false; },
       isHidden: el => el.hidden }

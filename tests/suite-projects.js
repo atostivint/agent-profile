@@ -87,6 +87,9 @@ window.__PROJECTS_CHECKS = async () => {
       const biText = (value, lang) => flat(value && typeof value === 'object'
         ? (value[lang] == null ? value.en : value[lang]) : value);
       const pathOf = src => new URL(src, w().location.href).pathname;
+      /* Les chemins du catalogue (data/projects.json) sont relatifs a la racine
+         du site, pas a la page sous test, servie a /legacy/ depuis #152. */
+      const pathOfRacine = src => new URL(String(src).replace(/^\.\//, ''), w().location.origin + '/').pathname;
       const inCat = id => file.filter(p => p.category === id);
       const fileOrder = fileCats.map(c => c.id).filter(id => inCat(id).length)
         .reduce((all, id) => all.concat(inCat(id).map(p => p.id)), []).join('|');
@@ -176,7 +179,7 @@ window.__PROJECTS_CHECKS = async () => {
                    descFr === biText(p.description, 'fr') &&
                    gh === p.github && mk === (p.marketplace || '') &&
                    !!hero && pathOf(hero.getAttribute('src')) ===
-                     pathOf(p.header && p.header.src ? p.header.src : p.icon) &&
+                     pathOfRacine(p.header && p.header.src ? p.header.src : p.icon) &&
                    !!stackRow &&
                    flat(stackRow.querySelector('dd').textContent) === biText(p.language, 'en');
         if (ok) cardsMatch++;
@@ -187,7 +190,7 @@ window.__PROJECTS_CHECKS = async () => {
          by hand in index.html would be a fourth copy of the inventory. */
       let singleSource = false;
       try {
-        const html = await (await fetch('index.html', { cache: 'no-store' })).text();
+        const html = await (await fetch('legacy/index.html', { cache: 'no-store' })).text();
         singleSource = html.indexOf('class="proj-card"') < 0 && html.indexOf('class="proj-item"') < 0;
       } catch (e) { singleSource = false; }
       /* XP Luna: 3px #0054e3 frame, Luna gradient bar, white client area, and
@@ -633,7 +636,7 @@ window.__PROJECTS_CHECKS = async () => {
         }
         const md = await (await fetch('projects.md', { cache: 'no-store' })).text();
         mdRows = md.split('\n').filter(l => /^\| /.test(l.trim()) && !/^\| (-|Project)/.test(l.trim())).length;
-        const html = await (await fetch('projects.html', { cache: 'no-store' })).text();
+        const html = await (await fetch('legacy/projects.html', { cache: 'no-store' })).text();
         htmlEntries = (html.match(/<article class="entry"/g) || []).length;
         htmlTiles = (html.match(/<li><a href="#/g) || []).length;
         ghMissing = cat.projects.filter(p => md.indexOf(p.github) < 0 || html.indexOf(p.github) < 0).length;

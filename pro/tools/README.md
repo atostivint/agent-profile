@@ -1,6 +1,6 @@
 # Outils du skin Pro
 
-Rien de ce dossier n'est chargé par `pro/index.html`. Ces fichiers servent à
+Rien de ce dossier n est charge par `index.html` (la page Pro, racine du site). Ces fichiers servent à
 rejouer les mesures et les prises du skin, pas à faire fonctionner la page.
 
 ## Captures
@@ -20,7 +20,7 @@ npm install --prefix "$TEMP/ap-outils" puppeteer-core@23
 (cd . && python -m http.server 9352 --bind 127.0.0.1 &)
 
 # 3. les prises, puis le manifeste
-BASE=http://127.0.0.1:9352/pro/index.html \
+BASE=http://127.0.0.1:9352/index.html \
 CHROME="/chemin/vers/chrome.exe" \
 NODE_PATH="$TEMP/ap-outils/node_modules" \
 OUT=./captures \
@@ -33,13 +33,13 @@ une prise trompeuse.
 
 `captures-manifest.json` est le manifeste de référence, refait sur l'arbre de la
 carte #54, base `fa1cc94` : les vingt-cinq prises, le poids et le sha256 de
-chacune, et l'empreinte sha256 de chaque source de la page (`pro/index.html`,
+chacune, et l'empreinte sha256 de chaque source de la page (`index.html`,
 `pro/pro.css`, `pro/pro.js`, les sept paires `css` et `js` de la table de
 `pro/MODULES.md`, `img/profile.jpg`). Une carte qui peint recalcule ce manifeste
 dans son commit ; une empreinte qui ne correspond plus dit que la référence n'est
 plus la sienne.
 
-La carte #54 en a trouvé quatre périmées sur dix-huit, pas trois : `pro/index.html`,
+La carte #54 en a trouvé quatre périmées sur dix-huit, pas trois : `index.html`,
 `pro/pro.css` et `pro/pro.js` depuis #49 et #43, et `pro/js/domains.js` depuis #50
 qui a réécrit une écriture par geste dans la région vivante. Les prises ont été
 refaites deux fois, sur `72502b1` puis sur `fa1cc94` quand #63, arrivée sur main

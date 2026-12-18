@@ -313,7 +313,7 @@
 
   /* Le modele est publie sur la section pour le outil WebMCP : une entree
      ajoutee a projetsPhares[] alimente la page et le outil sans autre liste. */
-  fetch('../data/content-model.json', { cache: 'no-store' })
+  fetch('data/content-model.json', { cache: 'no-store' })
     .then(function (rep) { return rep.ok ? rep.json() : null; })
     .then(function (donnees) {
       var liste = donnees && Array.isArray(donnees.projetsPhares) ? donnees.projetsPhares : [];

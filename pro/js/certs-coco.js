@@ -1,6 +1,6 @@
 /* Module certs-coco : reperes, nid d'hexagones de certifications, fenetre
    Coco. Cartes #33, #72, #73, #121 et #134, et elles seules. Slots : #slot-reperes,
-   #slot-certs, #slot-coco. Charge par pro/index.html en defer, apres pro.js.
+   #slot-certs, #slot-coco. Charge par index.html (la page Pro, racine du site) en defer, apres pro.js.
 
    Trois responsabilites, et rien d'autre.
    1. Les quatre chiffres de la section Reperes deviennent la vue de la carte
@@ -72,7 +72,7 @@
 
   var CIBLE_REPERES = '#reperes .facts';
   var CLE_COMPTE = 'data-cc-compte';
-  var FICHIER_MODELE = '../data/content-model.json';
+  var FICHIER_MODELE = 'data/content-model.json';
 
   /* Les deux emetteurs du modele. Un emetteur sans marque connue n'en recoit
      pas : mieux vaut pas d'image qu'une image fausse.
@@ -86,7 +86,7 @@
      modificateur de classe suffit a la feuille pour choisir le bon trace. */
   var LOGOS = [
     { motif: /^aws$/i, fichier: '', marque: 'aws' },
-    { motif: /^(microsoft|azure)/i, fichier: '../img/azure_logo.png', marque: 'azure' }
+    { motif: /^(microsoft|azure)/i, fichier: 'img/azure_logo.png', marque: 'azure' }
   ];
 
   /* --------------------------------------------------------- outils communs */
@@ -139,7 +139,7 @@
   /* La carte #73 demande une vue, et plus seulement des compteurs : quatre
      chiffres plus grands, un micro-SVG anime par chiffre, et le libelle sous
      le chiffre. La source ne change pas : les quatre entrees
-     sont lues dans ul.facts, la liste que pro/index.html porte deja, donc
+     sont lues dans ul.facts, la liste que index.html (racine) porte deja, donc
      aucun chiffre, aucune periode et aucune note ne sont ecrits ici. Sans
      JavaScript la liste reste entiere ; c'est la feuille qui la masque, sous
      la classe d'etat .cc-rep-on que ce fichier pose sur la section.
@@ -1461,7 +1461,7 @@
     var corps = noeud('div', 'cc-corps');
     photo = noeud('img', 'cc-photo');
     photo.id = 'coco-photo';
-    photo.setAttribute('src', '../img/coco.jpg');
+    photo.setAttribute('src', 'img/coco.jpg');
     photo.setAttribute('width', '720');
     photo.setAttribute('height', '702');
     photo.setAttribute('loading', 'lazy');

@@ -1,6 +1,6 @@
 /* Module retro-boot : pop-up et demarrage Windows XP. Carte #6, retouchee par
    la carte #121 pour le declencheur. Slot : #slot-retro-boot. Charge par
-   pro/index.html en defer, apres pro.js.
+   index.html (racine) en defer, apres pro.js.
 
    Ce que le module fait : depuis la carte #121 (retour image 26), la sequence
    part du lien "Voir la version retro" du pied de page, porte par le HTML
@@ -69,10 +69,10 @@
   if (!declencheur) { return; }
   slot.setAttribute('data-rb-ready', '1');
 
-  /* Destination de repli, lue sur le declencheur sinon : la route stable de la
-     page retro (AT-PRO-DEFAULT-1). Relative a pro/index.html, donc la racine
-     du site. */
-  var DESTINATION = '../index.html?skin=windows';
+  /* Destination de repli, lue sur le declencheur sinon : la page retro,
+     servie a /legacy/ depuis at-agent-profile#152. Relative a index.html
+     (racine), donc 'legacy/'. */
+  var DESTINATION = 'legacy/';
 
   /* Un seul temps, celui de la maquette du ticket #6 : environ deux secondes,
      puis la navigation. Son prototype en dit 2 600, la prose et le commentaire
@@ -142,7 +142,7 @@
   scene.setAttribute('aria-hidden', 'true');
 
   var portrait = element('img', 'rb-portrait');
-  portrait.setAttribute('src', '../img/profile.jpg');
+  portrait.setAttribute('src', 'img/profile.jpg');
   portrait.setAttribute('width', '88');
   portrait.setAttribute('height', '88');
   portrait.setAttribute('alt', '');

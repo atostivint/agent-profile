@@ -10,7 +10,7 @@
     {
       "type": "webmcp",
       "status": "active",
-      "location": "Page-side tools registered by js/webmcp.js on https://alexandre.tostivint.bzh/ and under /pro/, when the browser exposes navigator.modelContext or document.modelContext.",
+      "location": "Page-side tools registered by js/webmcp.js on https://alexandre.tostivint.bzh/ (Pro skin, site root) and under /legacy/ (Windows XP skin), when the browser exposes navigator.modelContext or document.modelContext.",
       "tools": ["getProfile", "listProjects", "getContact"]
     },
     {

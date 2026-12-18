@@ -609,23 +609,16 @@ html[lang="en"] .fr-only {
   margin-block-start: .7rem;
 }
 
-/* Carte #137 : la zone d'actions du hero porte le bouton Mode agent sous
-   l'intro. Le dessin du bouton est celui de .mode-trigger, le style carre
-   unifie des boutons de la page ; ici ne reste que la pose dans le flux.
-   margin-block prend une ou deux valeurs, pas trois. */
-.hero-actions {
-  margin-block: .9rem 0;
-}
-
-/* Revue r137 : en mode Administrateur, le bouton Mode agent et le lien
-   inline "mode administrateur" transmettrait le clic a #mode-trigger, qui
-   repasse en Humain sans rien ouvrir, alors que leurs libelles statiques
-   disent l'inverse (le declencheur du pied gere ce cas par ses libelles
-   dynamiques .mode-val, pas eux). On les masque donc en xray, clause
-   comprise pour que la phrase de l'intro reste grammaticale ; le
-   declencheur du pied de page et le raccourci X restent disponibles pour
-   quitter le mode Administrateur. */
-html[data-ray="xray"] .hero-actions,
+/* Revue r137 : en mode Administrateur, le bouton Mode agent (desormais dans
+   la rangee de liens, carte #150) et le lien inline "mode administrateur"
+   transmettrait le clic a #mode-trigger, qui repasse en Humain sans rien
+   ouvrir, alors que leurs libelles statiques disent l'inverse (le
+   declencheur du pied gere ce cas par ses libelles dynamiques .mode-val,
+   pas eux). On les masque donc en xray, clause comprise pour que la phrase
+   de l'intro reste grammaticale ; le declencheur du pied de page, le
+   raccourci X et le bouton "Revenir au site normal" du panneau (carte #150)
+   restent disponibles pour quitter le mode Administrateur. */
+html[data-ray="xray"] .hero-mode-item,
 html[data-ray="xray"] .mode-lien-clause {
   display: none;
 }
@@ -753,6 +746,15 @@ html:not(.js) .hero-chat-item {
   margin-block-start: 1.2rem;
 }
 
+/* Carte #150 : la deuxieme ligne logique de la rangee est une seconde
+   liste ; elle suit la premiere au meme pas que les puces d'une meme
+   ligne (le gap de .hero-links), pour que les deux lignes se lisent
+   comme une seule rangee repliee, y compris dans le repli mobile ou
+   chaque liste garde sa propre grille. */
+.hero-links + .hero-links {
+  margin-block-start: .55rem;
+}
+
 /* Carte #125 : le declencheur du mode a quitte le hero ; ses styles vivent
    maintenant avec le pied de page, dans .pied-mode plus bas. */
 
@@ -867,7 +869,8 @@ html[data-ray="xray"] .mode-val[data-mode="xray"] {
 
 html:not(.js) .mode-trigger,
 html:not(.js) .copy-profile,
-html:not(.js) .hero-actions {
+html:not(.js) .hero-mode-item,
+html:not(.js) .agent-portal-quit {
   display: none;
 }
 
@@ -1053,6 +1056,40 @@ html[data-ray="xray"] .agent-portal {
 }
 
 .agent-portal-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Carte #150 : le bouton "Revenir au site normal" porte la meme puce que
+   .agent-portal-link, en bouton : meme filet, meme rayon, meme cible de
+   44 px, dans la barre d'actions du panneau. Il ne peint que dans le
+   panneau, donc seulement en mode Administrateur. */
+.agent-portal-quit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .3rem .85rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: .82rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease;
+}
+
+.agent-portal-quit:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.agent-portal-quit:focus {
+  outline: none;
+}
+
+.agent-portal-quit:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -3128,6 +3165,7 @@ html.is-locked {
   .hero-links a,
   .mode-trigger,
   .copy-profile,
+  .agent-portal-quit,
   .switch-btn,
   .theme-toggle,
   .uac-btn,
@@ -3173,6 +3211,7 @@ html.is-locked {
 
   .mode-trigger,
   .copy-profile,
+  .agent-portal-quit,
   .explorer-list,
   .skip,
   .uac-overlay,

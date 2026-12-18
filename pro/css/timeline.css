@@ -1,30 +1,42 @@
-/* Module timeline : frise Parcours verticale. Carte #32, et elle seule.
+/* Module timeline : frise Parcours a axe central vertical. Carte #32, refondue
+   par la carte #136 (piste 2, validee) : un seul axe vertical au centre, les
+   experiences a droite, les periodes et la formation en regard a gauche, zero
+   carte et zero boite lourde. Maquette de reference : piste 2 de
+   maquette-parcours-vertical.html.
+
    Slot : #slot-timeline, place en fin de <section id="parcours">, apres les
    sources de la couche machine. Le <ol class="timeline"> et le
    <ul class="timeline-form"> de la section restent la source des entrees :
    timeline.js les lit et les laisse en place.
 
    Le slot est en display: contents (voir pro/pro.css) : la frise est un bloc
-   qui suit le flux de la section, et c'est la seule boite que ce fichier
-   declare.
+   qui suit le flux de la section. Toutes les regles de cette feuille partent
+   d'une classe prefixee fr- ou de #slot-timeline / #parcours .fr-source-off :
+   aucune ne peut deborder du module, et sans JavaScript aucune ne correspond a
+   quoi que ce soit, donc le rendu sans script est identique a l'arbre de
+   reference (controle 8 de tests/pro-gate.mjs, egalite geometrique exigee
+   tant que pro/index.html n'est pas touche).
 
-   Portee reelle de la feuille, sans arrondi : sur les 32 blocs de regles
-   de ce fichier, trois sont ancres, deux sur #slot-timeline .fr-frise (la
-   geometrie de la frise et le palier des 600 px) et un sur
-   #parcours .fr-source-off, la seule regle qui sort du slot, ecrite pour
-   masquer les deux listes d'origine. Les 29 autres partent d'une classe,
-   parfois avec un attribut, jamais d'un id : ils ne peuvent pas deborder du
-   module, parce que toutes les classes qu'ils visent sont prefixees fr- et
-   qu'aucune n'y est une classe ni un selecteur ailleurs dans le depot. Les
-   seules occurrences de ces mots hors d'ici sont le data-fr-label de
-   stats.html, le segment de langue fr-fr des URL Microsoft, et .fr-only de
-   pro.css, qui ne partage aucun de ces noms.
+   Géometrie (#136) : chaque rangee est une grille a trois colonnes,
+   minmax(0, 1fr) 40px minmax(0, 1fr). Les minmax(0, 1fr) des deux cotes
+   garantissent que la colonne de l'axe reste au centre exact de la frise meme
+   quand un texte long pourrait elargir une colonne : le fil, pose a left: 50%,
+   ne peut pas deriver des noeuds. Sous 680 px la grille replie sur deux
+   colonnes (22px minmax(0, 1fr)), le rail passe a gauche et tout s'aligne a
+   gauche.
+
+   Empilement : aucune regle ne pose de z-index (l'echelle du contrat est
+   [10, 20, 25, 30, 40, 60] et, dans un slot, seule la valeur 25 y est admise).
+   Le fil est en position absolute, pose avant les rangees dans l'arbre ; les
+   noeuds sont dans .fr-axis, en position relative, donc peints apres lui dans
+   l'ordre de l'arbre. Les noeuds creux ont un fond var(--bg) qui masque le fil
+   derriere eux.
 
    Le site est servi par GitHub Pages, sans build : chemins relatifs, polices
-   de pro/fonts/ seulement (var(--face) et var(--mono)), deux graisses
-   monospace au maximum par police, font-variant-ligatures: none heritee de
-   pro.css. Aucune couleur nouvelle : les jetons de pro.css portent deja les
-   trois rendus, et le contraste se mesure sur les couleurs composees.
+   de pro/fonts/ seulement (var(--face) et var(--mono)). Aucune couleur
+   nouvelle : les jetons de pro.css (--bg, --ink, --ink-2, --ink-3, --rule,
+   --rule-soft, --accent, --sel) portent les trois rendus (clair, sombre,
+   Rayon X), et le contraste se mesure sur les couleurs composees.
 
    Sans JavaScript, ce fichier ne masque rien : la classe fr-source-off n'est
    posee que par timeline.js, donc les deux listes d'origine restent la section
@@ -33,7 +45,7 @@
 /* La seule regle hors du slot : les deux listes d'origine et le sous-titre
    "Formation" sortent de l'affichage quand, et seulement quand, la frise les a
    remplaces. Le selecteur est ancre sur #parcours, donc il ne touche aucune
-   autre section et ne bat aucune classe globale de pro.css en dehors d'elle. */
+   autre section. */
 #parcours .fr-source-off {
   display: none;
 }
@@ -41,141 +53,188 @@
 /* ------------------------------------------------------------------ la frise */
 
 #slot-timeline .fr-frise {
-  /* Geometrie de la frise, en un seul endroit : la colonne du rail, l'abscisse
-     de son axe, la colonne des dates et l'ecart entre colonnes. Les marqueurs
-     se calent sur --fr-rail-x, donc l'axe et les points ne peuvent pas
-     diverger. La colonne des dates vaut 11 rem : la plus longue date de la
-     page, "nov. 2026 a aujourd'hui", mesure 162 px a .72 rem en mono et tient
-     ainsi sur une ligne entiere au lieu de se couper en deux (F09/F10). */
-  --fr-rail-x: .62rem;
-  --fr-rail-w: 1.3rem;
-  --fr-date-w: 11rem;
-  --fr-gap: .9rem;
   position: relative;
   margin-block-start: 1.35rem;
 }
 
-/* Le rail : une piste discrete et un remplissage bleu signature dont la
-   hauteur suit la progression. Le remplissage demarre a 0 et timeline.js pose
-   son echelle : sans script, le rail reste une piste, ce qui ne ment pas sur
-   une progression. L'extension verticale declaree ici (inset-block) n'est que
-   le repli d'avant la premiere mesure : timeline.js (ajusterPiste) cale la
-   piste sur le centre du premier et du dernier point a chaque passe, donc la
-   ligne s'arrete au dernier point au lieu de depasser dans le vide (F18). */
+/* Le fil central : 1 px, degrade de l'accent vers le trait puis le trait doux,
+   calibre par timeline.js (ajusterPiste) entre le centre du premier et du
+   dernier noeud, mesures a chaque passe. L'extension declaree ici (top/bottom)
+   n'est que le repli d'avant la premiere mesure. */
 .fr-track {
   position: absolute;
-  inset-block: .35rem .2rem;
-  inset-inline-start: calc(var(--fr-rail-x) - 1px);
-  inline-size: 2px;
-  border-radius: 1px;
-  background: var(--rule);
-  overflow: hidden;
+  top: .4rem;
+  bottom: .4rem;
+  left: 50%;
+  inline-size: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--accent) 0%, var(--rule) 65%, var(--rule-soft) 100%);
   pointer-events: none;
 }
 
-.fr-fill {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  background: var(--accent);
-  transform: scaleY(0);
-  transform-origin: 50% 0;
-  transition: transform .5s cubic-bezier(.22, .61, .36, 1);
-}
-
-/* Une etape : trois colonnes, le rail, les dates, le texte. Le gabarit est
-   redit sur chaque etape, donc les trois colonnes s'alignent d'une etape a
-   l'autre sans subgrid et sans mesure en JavaScript. */
-.fr-list {
-  display: block;
-}
-
-.fr-step {
-  position: relative;
+/* L'en-tete de colonnes, discret : mono uppercase, aligne comme les colonnes
+   qu'il nomme. Il est decoratif (aria-hidden pose par timeline.js) : les
+   contenus des colonnes se passent de lui. Masque sous 680 px. */
+.fr-head {
   display: grid;
-  grid-template-columns: var(--fr-rail-w) minmax(0, var(--fr-date-w)) minmax(0, 1fr);
-  column-gap: var(--fr-gap);
-  padding-block: 0 1.1rem;
+  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  margin-block-end: 1.1rem;
+  font-family: var(--mono);
+  font-size: .66rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-3);
 }
 
-.fr-step:last-child {
-  padding-block-end: 0;
+.fr-head-left {
+  text-align: right;
+  padding-inline-end: .9rem;
 }
 
-.fr-node {
+.fr-head-right {
+  padding-inline-start: .9rem;
+}
+
+/* Les rangees : une grille par rangee, le meme gabarit que l'en-tete, donc
+   les colonnes s'alignent d'une rangee a l'autre sans subgrid. */
+.fr-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.fr-list > .fr-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  align-items: start;
+}
+
+/* Colonne gauche, alignee a droite contre l'axe : la periode, sa duree, et les
+   formations en regard. */
+.fr-left {
   grid-column: 1;
-  justify-self: start;
-  margin-inline-start: calc(var(--fr-rail-x) - 5px);
-  margin-block-start: .42rem;
-  inline-size: 10px;
-  block-size: 10px;
-  border-radius: 50%;
-  background: var(--accent);
+  min-inline-size: 0;
+  text-align: right;
+  padding-inline-end: .9rem;
 }
 
-/* Une formation se reconnait a sa pastille creuse, sans un mot de plus : la
-   frise melange les emplois et les diplomes, et ce repere suffit a les
-   distinguer sans un libelle invente. */
-.fr-step[data-kind="formation"] .fr-node {
-  margin-inline-start: calc(var(--fr-rail-x) - 5.5px);
-  inline-size: 11px;
-  block-size: 11px;
+/* La colonne de l'axe. position: relative sans z-index : le noeud se peint
+   au-dessus du fil par le seul ordre de l'arbre. */
+.fr-axis {
+  grid-column: 2;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-block-start: .4rem;
+}
+
+/* Colonne droite, alignee a gauche : le poste, son organisation, ses puces. */
+.fr-right {
+  grid-column: 3;
+  min-inline-size: 0;
+  padding-inline-start: .9rem;
+}
+
+/* Les noeuds (#136) : creux par defaut (postes anterieurs), plein accent pour
+   les postes recents (data-node="hi"), halo de selection pour le poste actuel
+   (data-node="now"), losange pour une rangee de formation seule
+   (data-node="edu"). Le classement est pose par timeline.js, lu dans les
+   periodes du document ; un noeud sans attribute reste creux, le repli le plus
+   sobre. */
+.fr-node {
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
   border: 2px solid var(--ink-3);
   background: var(--bg);
 }
 
-/* Les dates : une colonne a elles, jamais dans le titre. Colonne monospace,
-   alignee a gauche, qui se lit comme une marge de sommaire. */
+.fr-step[data-node="hi"] > .fr-axis .fr-node {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.fr-step[data-node="now"] > .fr-axis .fr-node {
+  inline-size: 11px;
+  block-size: 11px;
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--sel);
+}
+
+.fr-step[data-node="edu"] > .fr-axis .fr-node {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+/* La periode et sa duree concise, en mono, dans la colonne gauche. Le poste
+   actuel prend l'accent, comme son noeud. */
 .fr-date {
-  grid-column: 2;
-  margin: .28rem 0 0;
+  margin: 0;
   font-family: var(--mono);
   font-size: .72rem;
   line-height: 1.35;
   letter-spacing: .01em;
-  color: var(--ink-2);
+  color: var(--ink-3);
   text-wrap: balance;
+}
+
+.fr-step[data-node="now"] > .fr-left .fr-date {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 /* Les segments d'une date a tiret, poses par timeline.js (remplirDate) :
    chaque mot est insecable et le tiret reste colle au mot qui le precede, donc
-   la ligne ne se coupe jamais autour du tiret, ni en debut de ligne ("- nov.
-   2026") ni en fin de ligne. Les segments sont separes par de vrais espaces,
-   ou la coupure reste permise. */
+   la ligne ne se coupe jamais autour du tiret. Les segments sont separes par
+   de vrais espaces, ou la coupure reste permise. */
 .fr-seg {
   white-space: nowrap;
 }
 
-.fr-body {
-  grid-column: 3;
-  min-inline-size: 0;
+/* Les formations en regard, dans la colonne gauche : une liste imbriquee sous
+   la periode, separee d'elle par un filet pointille, chaque entree nommee par
+   un micro-libelle. La rangee de formation seule pose le meme micro-libelle
+   directement dans la colonne, sans filet. */
+.fr-sub {
+  list-style: none;
+  margin: .55rem 0 0;
+  padding: .55rem 0 0;
+  border-top: 1px dashed var(--rule);
 }
 
+.fr-edu-tag {
+  display: block;
+  margin-block-end: .2rem;
+  font-family: var(--mono);
+  font-size: .64rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+}
+
+.fr-date + .fr-edu-tag {
+  margin-block-start: .35rem;
+}
+
+/* Les titres et les organisations, dans les deux colonnes. */
 .fr-title {
-  margin: .18rem 0 0;
-  font-size: .99rem;
+  margin: .15rem 0 0;
+  font-size: .95rem;
   line-height: 1.3;
 }
 
-/* Le repere de genre : un texte lu et jamais peint, present sur les seuls
-   diplomes, place dans l'intitule pour qu'une navigation par titres l'annonce.
-   C'est le libelle du sous-titre d'origine, que timeline.js n'affiche plus : la
-   frontiere entre emplois et diplomes reste donc dite, sans un pixel de plus. */
-.fr-kind {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-.fr-frise[data-lang="fr"] .fr-kind-en,
-.fr-frise[data-lang="en"] .fr-kind-fr {
-  display: none;
+.fr-org {
+  margin: .15rem 0 0;
+  font-size: .82rem;
+  line-height: 1.45;
+  color: var(--ink-3);
 }
 
 /* Le titre entier est le bouton qui ouvre le detail : la cible est large, le
@@ -224,12 +283,7 @@
   transform: rotate(225deg);
 }
 
-.fr-org {
-  margin: .18rem 0 0;
-  font-size: .89rem;
-  color: var(--ink-2);
-}
-
+/* Le detail du perimetre, dans la colonne droite : un texte, pas une boite. */
 .fr-scope {
   margin: 0;
   padding-block-start: .45rem;
@@ -238,12 +292,11 @@
   color: var(--ink-3);
 }
 
-/* L'accroche du vivier de competences (#39) : la frise ouvre, dans le corps de
-   chaque etape, une boite que le vivier remplit. Vide, elle ne peint rien, et
-   cette regle est la seule raison pour laquelle la frise n'a pas grandi d'un
-   pixel en ouvrant la place. Remplie, elle n'est qu'un bloc transparent : la
-   mise en forme de ce qu'elle contient reste a la feuille du vivier, et aucune
-   classe d'un autre module n'est visee ici. */
+/* L'accroche du vivier de competences (#39) : la frise ouvre, dans la colonne
+   droite de chaque poste, une boite que le vivier remplit. Vide, elle ne peint
+   rien. Les entrees de formation n'en ouvrent pas : la maquette #136 n'en
+   montre pas, et le vivier, en echec ferme sur une accroche absente, n'ecrit
+   rien pour elles. */
 .fr-puces:empty {
   display: none;
 }
@@ -272,7 +325,7 @@
               visibility 0s linear 0s;
 }
 
-/* ---------------------------------------------------------------- la langue */
+/* ------------------------------------------------------------------ la langue */
 
 /* Deux langues, deux couches, comme le document : la frise rend chaque texte
    en paire, et c'est cette feuille qui decide laquelle s'affiche. Les classes
@@ -286,29 +339,55 @@
   display: none;
 }
 
-/* --------------------------------------------------------------- paliers */
+/* ------------------------------------------------------------------- paliers */
 
-/* A 360 px la colonne des dates se resserre mais reste une colonne sur le
-   cote : les dates ne descendent jamais dans le titre, ni au-dessus de lui.
-   Les dates a tiret se coupent entre leurs segments (voir .fr-seg), jamais
-   autour du tiret : la colonne resseree reste propre sans voler de largeur au
-   texte. */
-@media (max-width: 600px) {
-  #slot-timeline .fr-frise {
-    --fr-rail-w: 1.05rem;
-    --fr-date-w: 5.1rem;
-    --fr-gap: .6rem;
+/* Sous 680 px (#136) : deux colonnes, le rail a gauche, la periode et le
+   contenu empiles a droite, tout aligne a gauche, l'en-tete masque. Le fil se
+   cale sur le centre de la colonne de 22 px (11 px, moins la demi-largeur du
+   fil). */
+@media (max-width: 680px) {
+  .fr-head {
+    display: none;
   }
 
-  .fr-date {
-    font-size: .66rem;
+  .fr-track {
+    left: 10.5px;
+    transform: none;
+  }
+
+  .fr-list {
+    gap: 1.25rem;
+  }
+
+  .fr-list > .fr-step {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+
+  .fr-list > .fr-step > .fr-axis {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-block-start: .3rem;
+  }
+
+  .fr-list > .fr-step > .fr-left {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+    padding-block: 0 .45rem;
+    padding-inline: .6rem 0;
+  }
+
+  .fr-list > .fr-step > .fr-right {
+    grid-column: 2;
+    grid-row: 2;
+    padding-block: 0;
+    padding-inline: .6rem 0;
   }
 }
 
 /* Moins de mouvement : plus aucune transition, donc plus aucune animation a
-   neutraliser. Le rail et le detail changent d'etat d'un coup. */
+   neutraliser. Le detail change d'etat d'un coup. */
 @media (prefers-reduced-motion: reduce) {
-  .fr-fill,
   .fr-chev,
   .fr-detail,
   .fr-step[data-open="true"] .fr-detail {

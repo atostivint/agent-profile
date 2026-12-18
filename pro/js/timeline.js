@@ -1,4 +1,8 @@
-/* Module timeline : frise Parcours verticale. Carte #32, et elle seule.
+/* Module timeline : frise Parcours a axe central vertical. Carte #32, refondue
+   par la carte #136 (piste 2 validee ; maquette de reference :
+   maquette-parcours-vertical.html, section #t-v2) : un seul axe vertical au
+   centre, les experiences a droite, les periodes et la formation en regard a
+   gauche, zero carte.
    Slot : #slot-timeline. Charge par pro/index.html en defer, apres pro.js.
 
    Les entrees viennent du document : le <ol class="timeline"> des emplois et le
@@ -7,23 +11,52 @@
    l'affichage en leur posant une classe (voir timeline.css) : sans ce fichier,
    rien n'est masque et la section reste la version d'origine, complete.
 
-   Aucun texte n'est ecrit ici et aucune donnee n'est inventee : chaque intitule
-   et chaque date est lu dans la liste source, dans les deux langues, et rendu
-   par paires .fr-fr / .fr-en que timeline.css affiche selon data-lang. Les
-   classes .l-fr / .l-en du document ne sont ni lues par la feuille ni stylees
-   par elle : le masquage de langue reste au garde-fou inline.
+   Aucun fait metier n'est ecrit ici : chaque intitule, organisation, perimetre
+   et date est lu dans la liste source, dans les deux langues, et rendu par
+   paires .fr-fr / .fr-en que timeline.css affiche selon data-lang. Les classes
+   .l-fr / .l-en du document ne sont ni lues par la feuille ni stylees par
+   elle : le masquage de langue reste au garde-fou inline.
 
-   Le module ne lit et ne modifie que son slot et la section qui le porte, et
-   sort sans bruit si l'un des deux manque.
+   Ce que la carte #136 ajoute, et d'ou cela vient :
+
+   - Les libelles de l'en-tete de colonnes ("Period & Formation" /
+     "Period & Education", "Experience") et la precision " (en parallele)" /
+     " (in parallel)" sont les seuls textes ecrits sans etre lus dans le
+     document : la carte les impose, et ils ne decrivent aucun fait metier,
+     seulement la geometrie. Le nom "Formation" / "Education", lui, est lu dans
+     le sous-titre de la section et compose avec cette precision.
+   - Les durees sont calculees depuis le texte des periodes (jamais inventes) :
+     moins de deux ans se disent en mois, au-dela l'arrondi se fait a la
+     demi-annee la plus proche, selon la regle de la maquette validee ("18
+     mois", "4,5 ans", "3 ans" pour 37 mois). Une periode ouverte ou dont les
+     bornes ne se lisent pas dans la meme precision ne recoit aucune duree :
+     on n'invente pas ce que le texte ne dit pas.
+   - Le classement des noeuds est lu dans les periodes, sans horloge murale :
+     le poste a periode ouverte ("aujourd'hui" / "present") porte le noeud a
+     halo ; un poste clos dont la fin tombe dans les 24 mois precedant le
+     debut du poste actuel porte le noeud plein ; les autres restent creux ;
+     une rangee de formation seule porte le losange. Si le poste actuel ne se
+     detecte pas, aucun noeud plein n'est pose : le repli est le noeud creux,
+     le plus sobre.
+   - L'appariement formation / experience se fait sur la periode exacte, lue
+     dans les deux langues : une formation qui partage la periode d'un emploi
+     s'assoit dans la colonne gauche de sa rangee (l'apprentissage 2014-2017 en
+     regard d'Exaprobe-Econocom) ; les autres ont leur propre rangee, en fin de
+     frise, dans l'ordre du document. Aucun tri n'est rejoue sur des dates qui
+     sont du texte libre.
 
    Depuis la carte #65, la frise publie aussi ce que le vivier de competences
-   (#39) a besoin de savoir, et rien de plus : une accroche vide par etape
-   (div.fr-puces, dans le corps de l'etape), et l'identite de l'etape
-   (data-etape="<id>", l'id que data/content-model.json porte pour cette entree).
-   Le vivier ecrit ses puces dans l'accroche de l'etape que son id nomme, au lieu
-   de deduire la correspondance par l'ordre du document. L'identite n'est
-   publiee que si l'appariement entre le document et le modele est exact ; sinon
-   aucune etape n'est nommee, et le vivier, en echec ferme, n'ecrit rien. */
+   (#39) a besoin de savoir, et rien de plus : une accroche vide par poste
+   (div.fr-puces, dans la colonne droite), et l'identite de l'etape
+   (data-etape="<id>", l'id que data/content-model.json porte pour cette
+   entree). Les entrees de formation n'ouvrent pas d'accroche : la maquette
+   #136 n'y montre pas de puces, et le vivier, en echec ferme sur une accroche
+   absente, n'ecrit rien pour elles. L'identite n'est publiee que si
+   l'appariement entre le document et le modele est exact ; sinon aucune etape
+   n'est nommee, et le vivier n'ecrit rien.
+
+   Le module ne lit et ne modifie que son slot et la section qui le porte, et
+   sort sans bruit si l'un des deux manque. */
 (function () {
   'use strict';
 
@@ -34,11 +67,10 @@
   }
 
   /* Rejouer ce fichier ne doit rien faire. Un second passage relirait les deux
-     listes sources, encore la dans le document, et peindrait une deuxieme frise
-     dans le meme slot : deux racines, un evenement de plus, une page plus haute
-     de 518 px. La garde est la meme que celle de domains.js, et pro/MODULES.md
-     demande l idempotence a chaque module. Mesure par la porte de #42
-     (tests/pro-gate.mjs, controle idempotence) sur ce fichier precis. */
+     listes sources, encore la dans le document, et peindrait une deuxieme
+     frise dans le meme slot. La garde est la meme que celle de domains.js, et
+     pro/MODULES.md demande l idempotence a chaque module. Mesure par la porte
+     de #42 (tests/pro-gate.mjs, controle idempotence) sur ce fichier precis. */
   if (slot.querySelector('.fr-frise')) {
     return;
   }
@@ -48,8 +80,8 @@
   var formListe = section.querySelector('ul.timeline-form');
   var sousTitre = section.querySelector('.sub-title');
   /* Le libelle du sous-titre est lu ici, avant que la frise ne le retire de
-     l'affichage : c'est le seul texte du document qui nomme les diplomes, et il
-     resservira de repere lu sur leurs deux entrees. */
+     l'affichage : c'est le seul texte du document qui nomme les diplomes, et
+     il ressert de micro-libelle visible sur leurs entrees. */
   var etiquetteFormation = null;
 
   /* ------------------------------------------------------- lire le document */
@@ -96,15 +128,187 @@
     return sortie;
   }
 
-  /* L'ordre du document est l'ordre de la frise : les emplois puis les
-     diplomes, du plus recent au plus ancien. Aucun tri n'est rejoue sur les
-     dates, qui sont du texte libre ("nov. 2026 a aujourd'hui") et qu'un tri
-     obligerait a reecrire. */
-  var etapes = entrees(expListe, 'experience').concat(entrees(formListe, 'formation'));
+  var experiences = entrees(expListe, 'experience');
+  var formations = entrees(formListe, 'formation');
 
-  if (!etapes.length) {
+  if (!experiences.length && !formations.length) {
     return;
   }
+
+  etiquetteFormation = sousTitre ? paire(sousTitre) : null;
+
+  /* ------------------------------------------- les dates : lecture et duree */
+
+  /* Les mois, en francais et en anglais, minuscules et sans accents : la cle
+     est le mot lu, la valeur son rang. */
+  var MOIS = {
+    jan: 1, janv: 1, january: 1,
+    feb: 2, fev: 2, february: 2,
+    mar: 3, mars: 3, march: 3,
+    apr: 4, avr: 4, avril: 4, april: 4,
+    may: 5, mai: 5,
+    jun: 6, juin: 6, june: 6,
+    jul: 7, juil: 7, july: 7,
+    aug: 8, aout: 8, august: 8,
+    sep: 9, sept: 9, september: 9,
+    oct: 10, october: 10,
+    nov: 11, november: 11,
+    dec: 12, decembre: 12, december: 12
+  };
+
+  function sansAccents(mot) {
+    var bas = mot.toLowerCase();
+    return bas.normalize ? bas.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : bas;
+  }
+
+  /* Les bornes d'une periode : chaque couple (mois, annee) lu dans le texte,
+     dans l'ordre de lecture. Un mois absent ou inconnu vaut null. "nov. 2026 a
+     aujourd'hui" ne livre qu'une borne ; "2014 - 2017" deux bornes sans mois. */
+  function bornesDe(texte) {
+    var bornes = [];
+    var re = /([a-zA-Zà-ÿ]+)\.?\s+(\d{4})|(\d{4})/g;
+    var m;
+    while ((m = re.exec(texte)) !== null) {
+      if (m[3]) {
+        bornes.push({ mois: null, an: parseInt(m[3], 10) });
+      } else {
+        var mois = MOIS[sansAccents(m[1])];
+        bornes.push({ mois: mois || null, an: parseInt(m[2], 10) });
+      }
+    }
+    return bornes;
+  }
+
+  /* Une periode ouverte se dit "aujourd'hui" ou "present" dans l'une des deux
+     langues. */
+  function estOuverte(etape) {
+    var texte = etape.date.fr + ' ' + etape.date.en;
+    return /aujourd'hui/i.test(texte) || /\bpr[ée]sent\b/i.test(texte);
+  }
+
+  /* L'index absolu d'une borne, en mois : an * 12 + mois, janvier quand le
+     mois n'est pas dit. */
+  function indexMois(borne) {
+    return borne.an * 12 + (borne.mois || 1);
+  }
+
+  /* La duree d'une periode fermee, en mois, lue dans le texte d'une langue.
+     Null quand la periode est ouverte (une seule borne) ou quand ses bornes ne
+     se lisent pas dans la meme precision (l'une avec mois, l'autre sans) : on
+     n'invente pas une duree que le texte ne dit pas. */
+  function dureeDe(texte) {
+    var bornes = bornesDe(texte);
+    if (bornes.length < 2) {
+      return null;
+    }
+    var debut = bornes[0];
+    var fin = bornes[bornes.length - 1];
+    if ((debut.mois === null) !== (fin.mois === null)) {
+      return null;
+    }
+    var mois = (fin.an - debut.an) * 12 + (debut.mois === null ? 0 : fin.mois - debut.mois);
+    return mois > 0 ? mois : null;
+  }
+
+  /* Le libelle concis d'une duree, dans la langue demandee, selon la regle de
+     la maquette #136 : moins de 24 mois se disent en mois ; au-dela, l'arrondi
+     se fait a la demi-annee la plus proche ("3 ans" pour 37 mois, "4,5 ans"
+     pour 54). */
+  function libelleDuree(mois, langue) {
+    if (!mois) {
+      return '';
+    }
+    var fr = langue === 'fr';
+    if (mois < 24) {
+      return mois + (fr ? ' mois' : (mois > 1 ? ' mos' : ' mo'));
+    }
+    var annees = Math.round(mois / 6) / 2;
+    if (annees % 1 === 0) {
+      return annees + (fr ? (annees > 1 ? ' ans' : ' an') : (annees > 1 ? ' yrs' : ' yr'));
+    }
+    var demi = String(annees);
+    return (fr ? demi.replace('.', ',') : demi) + (fr ? ' ans' : ' yrs');
+  }
+
+  /* ------------------------------------- les rangees : appariement et noeuds */
+
+  /* La cle d'appariement d'une entree : sa periode, lue dans les deux langues.
+     Deux entrees qui partagent cette cle partagent la meme ligne temporelle. */
+  function clePeriode(etape) {
+    return net(etape.date.fr) + '|' + net(etape.date.en);
+  }
+
+  /* Les rangees, dans l'ordre du document : les emplois d'abord, chacun avec
+     les formations qui partagent sa periode ; puis les formations seule, qui
+     ont leur propre rangee. */
+  var rangees = experiences.map(function (e) {
+    return { experience: e, formations: [], noeud: 'mid' };
+  });
+  formations.forEach(function (f) {
+    var hote = null;
+    rangees.forEach(function (r) {
+      if (!hote && clePeriode(r.experience) === clePeriode(f)) {
+        hote = r;
+      }
+    });
+    if (hote) {
+      hote.formations.push(f);
+    } else {
+      rangees.push({ experience: null, formations: [f], noeud: 'edu' });
+    }
+  });
+
+  /* Le classement des noeuds (#136), lu dans les periodes et ancre sur le
+     poste actuel, jamais sur l'horloge : le poste a periode ouverte porte le
+     halo ; un poste clos dont la fin tombe dans les RECUL_HI_MOIS mois
+     precedant le debut du poste actuel porte le noeud plein ; les autres
+     restent creux ; une rangee de formation seule porte le losange. Sans poste
+     actuel detecte, ou sans borne lisible, le repli est le noeud creux. */
+  var RECUL_HI_MOIS = 24;
+
+  (function classerRangees() {
+    var actuel = null;
+    rangees.forEach(function (r) {
+      if (!actuel && r.experience && estOuverte(r.experience)) {
+        actuel = r.experience;
+      }
+    });
+    var ancre = null;
+    if (actuel) {
+      var bornesActuel = bornesDe(actuel.date.fr);
+      if (!bornesActuel.length) {
+        bornesActuel = bornesDe(actuel.date.en);
+      }
+      if (bornesActuel.length) {
+        ancre = indexMois(bornesActuel[0]);
+      }
+    }
+    rangees.forEach(function (r) {
+      if (!r.experience) {
+        r.noeud = 'edu';
+        return;
+      }
+      if (r.experience === actuel) {
+        r.noeud = 'now';
+        return;
+      }
+      r.noeud = 'mid';
+      if (ancre === null) {
+        return;
+      }
+      var bornes = bornesDe(r.experience.date.fr);
+      if (!bornes.length) {
+        bornes = bornesDe(r.experience.date.en);
+      }
+      if (!bornes.length) {
+        return;
+      }
+      var fin = indexMois(bornes[bornes.length - 1]);
+      if (ancre - fin <= RECUL_HI_MOIS) {
+        r.noeud = 'hi';
+      }
+    });
+  })();
 
   /* ------------------------------------------------------ dessiner la frise */
 
@@ -135,15 +339,13 @@
 
   /* Une date de periode se coupe mal autour de son tiret : selon la largeur de
      la colonne, la ligne peut commencer par "- nov. 2026" ou finir par
-     "mai 2025 -" (retours F09/F10). Quand la date porte un tiret, chaque mot
-     est pose dans un span insecable et le tiret reste colle au mot qui le
-     precede : la coupure ne tombe plus qu'entre deux mots, jamais autour du
-     tiret. Le texte n'est ni ecrit ni change : le textContent de l'element
-     reste strictement la date lue dans le document, seule la facon dont la
-     ligne peut se couper change (la feuille pose white-space: nowrap sur
-     .fr-seg, et les segments sont separes par de vrais espaces, ou la coupure
-     reste permise). Une date sans tiret ("nov. 2026 a aujourd'hui") se coupe
-     deja proprement aux espaces : elle reste un texte simple. */
+     "mai 2025 -". Quand la date porte un tiret, chaque mot est pose dans un
+     span insecable et le tiret reste colle au mot qui le precede : la coupure
+     ne tombe plus qu'entre deux mots, jamais autour du tiret. Le texte n'est
+     ni ecrit ni change : le textContent de l'element reste strictement la date
+     lue dans le document, seule la facon dont la ligne peut se couper change.
+     Une date sans tiret se coupe deja proprement aux espaces : elle reste un
+     texte simple. */
   function remplirDate(span, texte) {
     if (texte.indexOf('-') === -1) {
       span.textContent = texte;
@@ -181,183 +383,199 @@
     return enveloppe;
   }
 
-  /* Le repere de genre : le libelle du sous-titre, dans les deux langues, dans
-     un span que la feuille masque a l'oeil sans le retirer de l'arbre. Il est
-     place dans l'intitule, donc une navigation par titres l'annonce. */
-  function repereMasque(texte) {
-    var enveloppe = noeud('span', 'fr-kind');
-    var fr = noeud('span', 'fr-kind-fr');
-    fr.lang = 'fr';
-    fr.textContent = texte.fr;
-    var en = noeud('span', 'fr-kind-en');
-    en.lang = 'en';
-    en.textContent = texte.en;
-    enveloppe.appendChild(fr);
-    enveloppe.appendChild(en);
-    return enveloppe;
-  }
-
   function langue() {
     return document.documentElement.lang === 'en' ? 'en' : 'fr';
   }
 
-  etiquetteFormation = sousTitre ? paire(sousTitre) : null;
-
   var racine = noeud('div', 'fr-frise');
   racine.setAttribute('data-lang', langue());
 
-  var rail = noeud('div', 'fr-track');
-  rail.setAttribute('aria-hidden', 'true');
-  var remplissage = noeud('div', 'fr-fill');
-  rail.appendChild(remplissage);
+  var piste = noeud('div', 'fr-track');
+  piste.setAttribute('aria-hidden', 'true');
+
+  /* L'en-tete de colonnes (#136), decoratif : il nomme la geometrie, pas les
+     faits. Ses libelles sont les seuls textes que ce module ecrit sans les
+     lire dans le document ; la carte les impose. */
+  var tete = noeud('div', 'fr-head');
+  tete.setAttribute('aria-hidden', 'true');
+  var teteGauche = noeud('span', 'fr-head-left');
+  teteGauche.appendChild(paireDeSpans({ fr: 'Période & Formation', en: 'Period & Education' }));
+  tete.appendChild(teteGauche);
+  tete.appendChild(noeud('span', 'fr-head-axis'));
+  var teteDroite = noeud('span', 'fr-head-right');
+  teteDroite.appendChild(paireDeSpans({ fr: 'Expérience', en: 'Experience' }));
+  tete.appendChild(teteDroite);
 
   var listeFrise = noeud('ol', 'fr-list');
 
   /* Les etapes peintes, avec l'entree du document dont chacune sort : c'est ce
-     que l'appariement au modele relit plus bas, pour nommer chaque etape. */
+     que l'appariement au modele relit plus bas, pour nommer chaque etape. Une
+     rangee d'emploi porte son etape ; une formation en regard porte la sienne,
+     dans sa liste imbriquee ; une rangee de formation seule porte la sienne. */
   var reperes = [];
+  var compteur = 0;
 
-  etapes.forEach(function (etape, index) {
-    var base = 'fr-etape-' + (index + 1);
+  rangees.forEach(function (rangee) {
+    compteur += 1;
+    var base = 'fr-etape-' + compteur;
     var item = noeud('li', 'fr-step');
-    item.setAttribute('data-kind', etape.genre);
+    item.setAttribute('data-kind', rangee.experience ? 'experience' : 'formation');
+    item.setAttribute('data-node', rangee.noeud);
     item.setAttribute('data-open', 'false');
 
+    var gauche = noeud('div', 'fr-left');
+    var axe = noeud('div', 'fr-axis');
     var pastille = noeud('span', 'fr-node');
     pastille.setAttribute('aria-hidden', 'true');
+    axe.appendChild(pastille);
+    var droite = noeud('div', 'fr-right');
 
+    /* La periode de la rangee, puis sa duree concise, calculee depuis le
+       texte dans chaque langue. */
+    var source = rangee.experience || rangee.formations[0];
     var date = noeud('p', 'fr-date');
-    date.appendChild(paireDeDates(etape.date));
-
-    var corps = noeud('div', 'fr-body');
-    var titre = noeud('h3', 'fr-title');
-
-    if (etape.genre === 'formation' && etiquetteFormation) {
-      titre.appendChild(repereMasque(etiquetteFormation));
+    date.appendChild(paireDeDates(source.date));
+    var dureeFr = libelleDuree(dureeDe(source.date.fr), 'fr');
+    var dureeEn = libelleDuree(dureeDe(source.date.en), 'en');
+    if (dureeFr || dureeEn) {
+      date.appendChild(document.createTextNode(' · '));
+      date.appendChild(paireDeSpans({ fr: dureeFr, en: dureeEn }));
     }
+    gauche.appendChild(date);
 
-    if (etape.perimetre) {
-      /* Le titre entier est le bouton : un seul arret de tabulation par etape,
-         un nom accessible qui est le titre, et aria-expanded qui dit l'etat. */
-      var bouton = noeud('button', 'fr-toggle');
-      bouton.type = 'button';
-      bouton.id = base + '-bouton';
-      bouton.setAttribute('aria-expanded', 'false');
-      bouton.setAttribute('aria-controls', base + '-detail');
+    if (rangee.experience) {
+      /* Les formations qui partagent la periode du poste s'assoient en regard,
+         dans la colonne gauche, sous un filet pointille. */
+      if (rangee.formations.length) {
+        var sous = noeud('ul', 'fr-sub');
+        rangee.formations.forEach(function (f) {
+          var sousItem = noeud('li', 'fr-step fr-sub-item');
+          sousItem.setAttribute('data-kind', 'formation');
+          if (etiquetteFormation) {
+            /* Le micro-libelle compose le nom lu dans le sous-titre du
+               document avec la precision imposee par la carte #136. */
+            var tag = noeud('span', 'fr-edu-tag');
+            tag.appendChild(paireDeSpans({
+              fr: etiquetteFormation.fr + ' (en parallèle)',
+              en: etiquetteFormation.en + ' (in parallel)'
+            }));
+            sousItem.appendChild(tag);
+          }
+          var titreF = noeud('h3', 'fr-title');
+          titreF.appendChild(paireDeSpans(f.titre));
+          sousItem.appendChild(titreF);
+          if (f.organisation.fr || f.organisation.en) {
+            var orgF = noeud('p', 'fr-org');
+            orgF.appendChild(paireDeSpans(f.organisation));
+            sousItem.appendChild(orgF);
+          }
+          sous.appendChild(sousItem);
+          reperes.push({ item: sousItem, etape: f });
+        });
+        gauche.appendChild(sous);
+      }
 
-      var libelle = noeud('span', 'fr-label');
-      libelle.appendChild(paireDeSpans(etape.titre));
+      /* La colonne droite : le poste. Le titre entier est le bouton qui ouvre
+         le detail quand le document porte un perimetre ; sinon le titre reste
+         un titre. */
+      var titre = noeud('h3', 'fr-title');
+      if (rangee.experience.perimetre) {
+        var bouton = noeud('button', 'fr-toggle');
+        bouton.type = 'button';
+        bouton.id = base + '-bouton';
+        bouton.setAttribute('aria-expanded', 'false');
+        bouton.setAttribute('aria-controls', base + '-detail');
+        var libelle = noeud('span', 'fr-label');
+        libelle.appendChild(paireDeSpans(rangee.experience.titre));
+        var chevron = noeud('span', 'fr-chev');
+        chevron.setAttribute('aria-hidden', 'true');
+        bouton.appendChild(libelle);
+        bouton.appendChild(chevron);
+        titre.appendChild(bouton);
+      } else {
+        titre.appendChild(paireDeSpans(rangee.experience.titre));
+      }
+      droite.appendChild(titre);
 
-      var chevron = noeud('span', 'fr-chev');
-      chevron.setAttribute('aria-hidden', 'true');
+      if (rangee.experience.organisation.fr || rangee.experience.organisation.en) {
+        var organisation = noeud('p', 'fr-org');
+        organisation.appendChild(paireDeSpans(rangee.experience.organisation));
+        droite.appendChild(organisation);
+      }
 
-      bouton.appendChild(libelle);
-      bouton.appendChild(chevron);
-      titre.appendChild(bouton);
+      /* L'accroche du vivier de competences (#39) : une boite vide par poste,
+         dans la colonne droite, visible sans deplier le perimetre. La frise n'y
+         ecrit jamais rien : elle ouvre la place, le vivier la remplit. Vide,
+         elle ne peint rien du tout (voir timeline.css). */
+      droite.appendChild(noeud('div', 'fr-puces'));
+
+      if (rangee.experience.perimetre) {
+        var detail = noeud('div', 'fr-detail');
+        detail.id = base + '-detail';
+        var interieur = noeud('div', 'fr-detail-in');
+        var textePerimetre = noeud('p', 'fr-scope');
+        textePerimetre.appendChild(paireDeSpans(rangee.experience.perimetre));
+        interieur.appendChild(textePerimetre);
+        detail.appendChild(interieur);
+        droite.appendChild(detail);
+      }
+
+      reperes.push({ item: item, etape: rangee.experience });
     } else {
-      /* Une etape sans perimetre n'a rien a deplier : son titre est un titre,
-         pas un bouton qui ne ferait rien. */
-      titre.appendChild(paireDeSpans(etape.titre));
+      /* Une rangee de formation seule : micro-libelle, intitule et
+         etablissement dans la colonne gauche ; la colonne droite reste vide. */
+      var formationSeule = rangee.formations[0];
+      if (etiquetteFormation) {
+        var tagSeul = noeud('span', 'fr-edu-tag');
+        tagSeul.appendChild(paireDeSpans(etiquetteFormation));
+        gauche.appendChild(tagSeul);
+      }
+      var titreSeul = noeud('h3', 'fr-title');
+      titreSeul.appendChild(paireDeSpans(formationSeule.titre));
+      gauche.appendChild(titreSeul);
+      if (formationSeule.organisation.fr || formationSeule.organisation.en) {
+        var orgSeul = noeud('p', 'fr-org');
+        orgSeul.appendChild(paireDeSpans(formationSeule.organisation));
+        gauche.appendChild(orgSeul);
+      }
+      reperes.push({ item: item, etape: formationSeule });
     }
 
-    corps.appendChild(titre);
-
-    if (etape.organisation.fr || etape.organisation.en) {
-      var organisation = noeud('p', 'fr-org');
-      organisation.appendChild(paireDeSpans(etape.organisation));
-      corps.appendChild(organisation);
-    }
-
-    /* L'accroche du vivier de competences (#39) : une boite vide par etape,
-       posee ici avant le detail, a l'endroit ou le vivier insere ses puces. La
-       frise n'y ecrit jamais rien : elle ouvre la place, le vivier la remplit.
-       Vide, elle ne peint rien du tout (voir timeline.css) et la frise garde
-       exactement la hauteur qu'elle avait. */
-    corps.appendChild(noeud('div', 'fr-puces'));
-
-    if (etape.perimetre) {
-      var detail = noeud('div', 'fr-detail');
-      detail.id = base + '-detail';
-      var interieur = noeud('div', 'fr-detail-in');
-      var perimetre = noeud('p', 'fr-scope');
-      perimetre.appendChild(paireDeSpans(etape.perimetre));
-      interieur.appendChild(perimetre);
-      detail.appendChild(interieur);
-      corps.appendChild(detail);
-    }
-
-    item.appendChild(pastille);
-    item.appendChild(date);
-    item.appendChild(corps);
+    item.appendChild(gauche);
+    item.appendChild(axe);
+    item.appendChild(droite);
     listeFrise.appendChild(item);
-    reperes.push({ item: item, etape: etape });
   });
 
-  racine.appendChild(rail);
+  racine.appendChild(piste);
+  racine.appendChild(tete);
   racine.appendChild(listeFrise);
   slot.appendChild(racine);
 
   /* Les listes d'origine sortent de l'affichage maintenant que la frise les
-     reprend. Le sous-titre "Formation" part avec elles, pour deux raisons qui ne
-     dependent pas du contenu du jour :
-
-     1. c'etait un h3 de regroupement au meme niveau que les intitules qu'il
-        regroupait, donc il n'annotait rien a un niveau a lui, et une navigation
-        par titres le comptait comme une entree de plus ;
-     2. la frise est une seule colonne chronologique : un titre de regroupement
-        y serait un separateur au milieu d'elle, et les deux diplomes sont des
-        entrees de cette colonne comme les autres.
-
-     Aujourd'hui les deux diplomes ferment la frise, apres les cinq emplois, et
-     le seul millesime qu'ils partagent avec un emploi est 2014-2017, l'emploi
-     etant liste en premier. C'est un fait du modele, pas une garantie du
-     module : il lit ce que le document lui donne, et une entree ajoutee entre
-     les deux rendrait un titre de groupe faux.
-
-     Son texte n'est pas perdu : il devient le repere lu des deux entrees de
-     formation (voir repereMasque plus bas). */
+     reprend, et le sous-titre "Formation" part avec elles : dans la frise a axe
+     central, un titre de regroupement n'aurait plus de colonne a lui, et le
+     texte du sous-titre n'est pas perdu - il devient le micro-libelle visible
+     des entrees de formation (voir plus haut). */
   [expListe, formListe, sousTitre].forEach(function (el) {
     if (el) {
       el.classList.add(SOURCE_OFF);
     }
   });
 
-  /* ------------------------------------------------- le rail qui progresse */
+  /* ------------------------------------------- le fil, calibre sur les noeuds */
 
   var items = Array.prototype.slice.call(listeFrise.children);
   var frame = 0;
 
-  function borne(ratio) {
-    return ratio < 0 ? 0 : (ratio > 1 ? 1 : ratio);
-  }
-
-  /* La progression du defilement : la ligne de lecture est a 62 pour cent de la
-     fenetre, et le remplissage suit la part de frise deja passee sous elle. */
-  function partDefilement() {
-    var cadre = racine.getBoundingClientRect();
-    var fenetre = window.innerHeight || document.documentElement.clientHeight || 0;
-    return borne((fenetre * 0.62 - cadre.top) / Math.max(1, cadre.height));
-  }
-
-  /* La progression d'une etape : la hauteur de sa pastille dans la frise. Un
-     detail ouvert tient le remplissage au moins jusqu'a son etape. */
-  function partEtape(item) {
-    var cadre = racine.getBoundingClientRect();
-    var pastille = item.querySelector('.fr-node');
-    if (!pastille) {
-      return 0;
-    }
-    var point = pastille.getBoundingClientRect();
-    return borne((point.top + point.height / 2 - cadre.top) / Math.max(1, cadre.height));
-  }
-
-  /* La piste s'arrete au centre du premier et du dernier point : elle ne
-     depasse plus dans le vide sous le dernier (F18), ni au-dessus du premier.
-     Les centres sont measures a chaque passe, donc la piste suit la geometrie
-     reelle quand un detail s'ouvre, que la langue bascule ou que la fenetre
-     change de taille. Tant que la mesure n'a pas eu lieu, la feuille garde sa
-     propre extension (le inset-block de .fr-track). */
+  /* Le fil s'arrete au centre du premier et du dernier noeud : il ne depasse
+     ni au-dessus du premier ni dans le vide sous le dernier. Les centres sont
+     measures a chaque passe, donc le fil suit la geometrie reelle quand un
+     detail s'ouvre, que la langue bascule ou que la fenetre change de taille.
+     Tant que la mesure n'a pas eu lieu, la feuille garde son propre repli
+     (le top/bottom de .fr-track). */
   function ajusterPiste() {
+    frame = 0;
     var premier = items[0] && items[0].querySelector('.fr-node');
     var dernier = items[items.length - 1] && items[items.length - 1].querySelector('.fr-node');
     if (!premier || !dernier) {
@@ -368,28 +586,16 @@
     var bas = dernier.getBoundingClientRect();
     var debut = haut.top + haut.height / 2 - cadre.top;
     var fin = bas.top + bas.height / 2 - cadre.top;
-    rail.style.top = debut + 'px';
-    rail.style.height = Math.max(0, fin - debut) + 'px';
-    rail.style.bottom = 'auto';
-  }
-
-  function peindre() {
-    frame = 0;
-    ajusterPiste();
-    var part = partDefilement();
-    items.forEach(function (item) {
-      if (item.getAttribute('data-open') === 'true') {
-        part = Math.max(part, partEtape(item));
-      }
-    });
-    remplissage.style.transform = 'scaleY(' + part.toFixed(4) + ')';
+    piste.style.top = debut + 'px';
+    piste.style.height = Math.max(0, fin - debut) + 'px';
+    piste.style.bottom = 'auto';
   }
 
   function redemander() {
     if (frame) {
       return;
     }
-    frame = window.requestAnimationFrame(peindre);
+    frame = window.requestAnimationFrame(ajusterPiste);
   }
 
   function basculer(bouton, ouvrir) {
@@ -425,35 +631,38 @@
     bouton.focus();
   });
 
-  /* La hauteur de la frise change pendant que le detail s'ouvre ou se ferme :
-     la premiere image de la transition mesure donc une hauteur qui n'est pas
-     encore la sienne, et le remplissage resterait une quinzaine de pixels trop
-     haut (ou trop bas) jusqu'au defilement suivant. On repasse une fois la
-     transition finie, pour que la valeur posee soit celle de la geometrie
-     finale et pas celle du premier centieme de seconde. */
+  /* La hauteur d'une rangee change pendant que le detail s'ouvre ou se ferme :
+     on repasse une mesure une fois la transition finie, pour que le fil soit
+     cale sur la geometrie finale et pas sur le premier centieme de seconde. */
   listeFrise.addEventListener('transitionend', function (ev) {
     if (ev.target && ev.target.classList && ev.target.classList.contains('fr-detail')) {
       redemander();
     }
   });
 
-  window.addEventListener('scroll', redemander, { passive: true });
   window.addEventListener('resize', redemander);
 
   /* Les fontes du skin ne sont pas des fontes systeme : la passe initiale
      mesure une geometrie de repli tant qu'elles ne sont pas chargees. Une fois
-     pretes, on repeint pour que la piste et le remplissage soient mesures sur
-     la geometrie definitive, sans attendre le premier defilement. */
+     pretes, on repasse pour que le fil soit mesure sur la geometrie
+     definitive, sans attendre le premier redimensionnement. */
   if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
     document.fonts.ready.then(redemander);
   }
 
   /* La langue du document est la seule source de l'etat de langue. pro.js ne
-     pose aujourd'hui que html[lang] ; l'evenement profile-langchange est ecoute
-     pour le jour ou il l'annoncera, et l'observateur d'attribut est le repli qui
-     marche des maintenant. Aucun des deux ne lit le DOM d'un autre module. */
+     pose aujourd'hui que html[lang] ; l'evenement profile-langchange est
+     ecoute pour le jour ou il l'annoncera, et l'observateur d'attribut est le
+     repli qui marche des maintenant. Aucun des deux ne lit le DOM d'un autre
+     module. L'auditeur compare la langue lue a la sienne avant d'agir :
+     l'evenement tombe a chaque application de la langue, pas a chaque
+     bascule. */
   function suivreLangue() {
-    racine.setAttribute('data-lang', langue());
+    var nouvelle = langue();
+    if (racine.getAttribute('data-lang') === nouvelle) {
+      return;
+    }
+    racine.setAttribute('data-lang', nouvelle);
     redemander();
   }
 
@@ -467,17 +676,17 @@
 
   /* La geometrie de la frise change aussi quand un autre module ecrit dans
      ses accroches : le vivier de competences (#39) pose ses puces dans les
-     .fr-puces de chaque etape, ce qui allonge les etapes sans emettre ni
-     defilement ni redimensionnement, et la piste mesuree plus tot ne rejoindrait
-     plus le dernier point. Un observateur de taille sur la racine repasse une
-     mesure des que la frise change de hauteur. La piste est en position
-     absolue : la mesurer ne change pas la hauteur observee, donc la boucle
-     ne s'entretient pas elle-meme. */
+     .fr-puces de chaque poste, ce qui allonge les rangees sans emettre ni
+     defilement ni redimensionnement, et le fil mesure plus tot ne rejoindrait
+     plus le dernier noeud. Un observateur de taille sur la racine repasse une
+     mesure des que la frise change de hauteur. Le fil est en position
+     absolue : le mesurer ne change pas la hauteur observee, donc la boucle ne
+     s'entretient pas elle-meme. */
   if (window.ResizeObserver) {
     new window.ResizeObserver(redemander).observe(racine);
   }
 
-  peindre();
+  ajusterPiste();
 
   /* ----------------------------------- l'identite des etapes, pour le vivier */
 

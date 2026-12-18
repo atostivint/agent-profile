@@ -1507,9 +1507,23 @@ const MUTANTS = [
     controle: 'slots',
     marqueur: 'est vide et cree une boite',
     appliquer: racine => {
-      const fichier = path.join(racine, 'pro/pro.css');
-      fs.appendFileSync(fichier, '\n#slot-reperes { display: block; }\n');
-      return () => /#slot-reperes\s*\{\s*display:\s*block/.test(fs.readFileSync(fichier, 'utf8'));
+      /* Depuis #73, certs-coco.js remplit #slot-reperes a l'execution : les
+         dix slots sont remplis et la feuille de la page seule ne peut plus
+         laisser un slot vide. Le scenario annonce rejoue donc les deux
+         moities du risque : la source des Reperes disparait, le module
+         laisse son slot vide comme si sa donnee manquait, et la feuille de
+         la page pose une boite sur ce slot vide. Ce que le contrat interdit,
+         c'est la boite pose par la feuille de la page sur un slot vide, pas
+         le defaut de donnee du module, que d'autres controles nomment. */
+      const feuille = path.join(racine, 'pro/pro.css');
+      fs.appendFileSync(feuille, '\n#slot-reperes { display: block; }\n');
+      const script = path.join(racine, 'pro/js/certs-coco.js');
+      const avant = fs.readFileSync(script, 'utf8');
+      const apres = avant.replace("var CIBLE_REPERES = '#reperes .facts';", "var CIBLE_REPERES = '#reperes .facts-absent';");
+      if (apres === avant) throw new Error('la cible des Reperes est introuvable, mutant non applique');
+      fs.writeFileSync(script, apres);
+      return () => /#slot-reperes\s*\{\s*display:\s*block/.test(fs.readFileSync(feuille, 'utf8'))
+        && fs.readFileSync(script, 'utf8').includes('.facts-absent');
     },
   },
   {
@@ -1600,10 +1614,16 @@ const MUTANTS = [
     appliquer: racine => {
       const fichier = path.join(racine, 'pro/css/certs-coco.css');
       const avant = fs.readFileSync(fichier, 'utf8');
-      const apres = avant.replace('z-index: 25;', 'z-index: 26;');
-      if (apres === avant) throw new Error('le z-index du voile est introuvable, mutant non applique');
+      /* La feuille porte deux z-index: 25; : celui de l'infobox .cc-puce-tip
+         de #slot-certs et celui du voile .cc-veil de #slot-coco, qui est la
+         couche du contrat surveillee par le controle d'empilement. Un replace
+         sur la premiere occurrence muterait l'infobox et laisserait le voile
+         intact : le mutant vise le bloc du voile, selecteur compris. */
+      const motif = /(#slot-coco \.cc-veil\s*\{[^}]*?)z-index: 25;/;
+      if (!motif.test(avant)) throw new Error('le z-index du voile est introuvable, mutant non applique');
+      const apres = avant.replace(motif, '$1z-index: 26;');
       fs.writeFileSync(fichier, apres);
-      return () => fs.readFileSync(fichier, 'utf8').includes('z-index: 26;');
+      return () => /#slot-coco \.cc-veil\s*\{[^}]*?z-index: 26;/.test(fs.readFileSync(fichier, 'utf8'));
     },
   },
   {

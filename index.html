@@ -2013,6 +2013,18 @@ html[lang="en"] .fr-only { display: none; }
 <script src="pro/js/realisations.js" defer></script>
 <script src="pro/js/fit-matrix.js" defer></script>
 <script src="pro/js/contact-card.js" defer></script>
+<!-- at-agent-profile#159 : hydration de hero, missions, fitCheck et contact
+     depuis data/content-model.json, sur le pattern de js/model-content.js.
+     Ce ne sont PAS des modules de pro/MODULES.md : aucun slot, aucun
+     pro:module-ready, aucune feuille, et ils ne touchent ni pro.css ni
+     pro.js. Sans JavaScript ou si le fetch echoue, le HTML statique reste ;
+     tests/model-gate.mjs (controles pro_hero, pro_missions, pro_fitcheck,
+     pro_contact) compare ce statique au modele. disponibilite n'a pas de
+     contrepartie sur cette page : rien n'est hydrate pour elle. -->
+<script src="js/model-pro-hero.js" defer></script>
+<script src="js/model-pro-missions.js" defer></script>
+<script src="js/model-pro-fit.js" defer></script>
+<script src="js/model-pro-contact.js" defer></script>
 <script src="js/webmcp.js" defer></script>
 <script src="js/crisp.js" defer></script>
 <script>

@@ -118,6 +118,42 @@ hors slots, dans le flux de leur section ou de leur page.
 | #97 | `index.html`, section `#fit`, le bloc `#fit-matrix` | `css/fit-matrix.css` | `js/fit-matrix.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le flux de sa section |
 | #88 | `index.html`, section `#contact`, la carte `#contact-card` et la vCard | `css/contact-card.css` | `js/contact-card.js` | aucun | feuille liée dans le `<head>`, JS en `defer` après `pro.js` ; vit dans le HTML statique de sa section |
 
+Les scripts d'hydratation du modele (at-agent-profile#159). `index.html` charge
+aussi quatre scripts `js/model-pro-hero.js`, `js/model-pro-missions.js`,
+`js/model-pro-fit.js` et `js/model-pro-contact.js`, poses apres
+`pro/js/contact-card.js` et avant `js/webmcp.js`, pour que les numeros de
+lignes cites dans ce fichier ne bougent pas. Ce ne sont pas des modules de la
+table ci-dessus : aucun slot, aucun `pro:module-ready`, aucune feuille, et ils
+ne touchent ni `pro.css` ni `pro.js` (la regle et ses exceptions #28 et #155
+restent ce qu'elles etaient). Sur le pattern de `js/model-content.js` pour la
+page retro, chacun fetche `data/content-model.json` une fois en derivant l'URL
+de son propre `src`, echoue ferme par bloc (le HTML statique reste si le fetch
+echoue ou si la structure de la page ne correspond plus), est idempotent
+(garde sur `<html>`, etats `chargement` / `pret` / `repli` dans
+`data-model-pro-*`), ecrit les deux couches de langue independamment (spans
+`.l-fr` / `.l-en`, une langue absente du modele laisse le span statique) et
+n'ecrit que du `textContent`, plus des `href` comme `model-content.js` le fait
+pour ses liens ; la phrase Coco garde son lien inline, que `certs-coco.js` a
+branche au chargement. Ils hydratent `hero.nom` et `hero.titre`,
+`missions[].titre` et `missions[].description`, `fitCheck[].points` (la
+correspondance cle du modele -> `data-sig` de la matrice est de la presentation
+Pro : table `FIT_SIG` declaree dans `js/model-pro-fit.js` et dans
+`tests/model-gate.mjs`, qui rougit sur une cle inconnue) et `contact` (email
+des deux ancres mailto, URLs des deux listees de liens, colonnes d'appels,
+noteCoco du pied de page). Ne sont pas hydrates, et pourquoi : les libelles
+des liens (aria-label et infobulles, carte #149) et le libelle du bouton de
+chat (`contact.chatDirect`, carte #143) sont de la presentation que le modele
+ne porte pas sous cette forme ; `missions[].cta` n'est pas rendu par la page
+Pro (le renvoi vit dans `legacy/`, la page mene a `ia.html` par la pastille du
+hero) ; `disponibilite` n'a aucune contrepartie sur la page Pro (le texte se
+lit dans `legacy/` et `index.md#Availability`) - y ajouter un bloc est une
+decision de design qui revient a Alexandre, pas a un worker, et l'ecart est
+documente dans le commentaire des trous assumes de `index.html`. Le HTML
+statique de ces blocs reste le repli sans JavaScript : les controles 11 a 14
+de `tests/model-gate.mjs` (`pro_hero`, `pro_missions`, `pro_fitcheck`,
+`pro_contact`) le comparent au modele via le meme protocole de lecture de page
+que le controle 10, et le banc `--mutants` prouve que chacun sait rougir.
+
 Ce que la page emprunte à la page Pro, et ce qu'elle ne partage pas. Depuis la refonte #154, elle ne
 reprend plus les classes de `#missions` : `.facts`, `.fact-num`, `.fact-label`, `.fact-meta`, `.fact-note`,
 `.tags` et `.tag` n'y apparaissent plus (zéro occurrence dans `pro/ia.html`). Elle emprunte à `pro/pro.css`

@@ -543,7 +543,12 @@ doit jamais styler. */
   grid-template-columns: repeat(5, 1fr);
   align-items: end;
   gap: .5rem;
-  height: 110px;
+  /* #164 : plus de hauteur fixe a 110 px - la colonne la plus haute (barre de
+     72 px + numero + libelle de mois + gaps + padding-top) demande environ
+     118 px, les libellés debordaient donc sur la note de bas de carte.
+     min-height garde le rythme vertical, la hauteur suit desormais le contenu
+     : plus aucun chevauchement, quelle que soit la barre la plus haute. */
+  min-height: 110px;
   padding-top: .9rem;
 }
 

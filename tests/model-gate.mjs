@@ -22,7 +22,12 @@
    instead of living in a session log. It also runs the command-line cases
    below.
 
-   The page of the tenth control is the one in the repository. The bench, and
+   The page of the tenth control is the one in the repository. Controls
+   eleven to fourteen (pro_hero, pro_missions, pro_fitcheck, pro_contact,
+   ticket at-agent-profile#159) read that same page through the same
+   lirePage() protocol: they compare the Pro blocks that the js/model-pro-*.js
+   hydration modules rewrite, so the static fallback cannot drift from the
+   model silently. The bench, and
    only the bench, hands it another page: it writes the mutant html in its
    temporary directory, reads those exact bytes back from disk, and pipes them
    on standard input with their sha256 in MODEL_GATE_BANC. The gate keeps the
@@ -376,6 +381,58 @@ function verifier(nom, controle) {
   }
   resultats.push({ nom, resume, constats });
 }
+
+/* Lecture de la page Pro, partagee par les controles qui comparent
+   index.html au modele (registre_competences, et depuis at-agent-profile#159
+   pro_hero, pro_missions, pro_fitcheck, pro_contact). Le texte compare est
+   toujours depouille de ses balises et normalise des deux cotes : une
+   difference d espaces n est pas une divergence de contenu. */
+function decoderPage(texte) {
+  return texte
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+}
+function depouiller(texte) {
+  return decoderPage(String(texte).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+function netTexte(valeur) {
+  return String(valeur == null ? '' : valeur).replace(/\s+/g, ' ').trim();
+}
+function paireDe(bloc) {
+  const trouve = bloc.match(/<span class="l-fr" lang="fr">([\s\S]*?)<\/span>\s*<span class="l-en" lang="en">([\s\S]*?)<\/span>/);
+  if (trouve) return { fr: depouiller(trouve[1]), en: depouiller(trouve[2]), paire: true };
+  const texte = depouiller(bloc);
+  return { fr: texte, en: texte, paire: false };
+}
+/* Une paire {fr, en} du modele lue dans une langue, comme js/model-content.js
+   et les modules js/model-pro-*.js le font cote navigateur : une langue
+   manquante repond une chaine vide, et l'appelant laisse le statique. */
+function texteDe(paire, lang) {
+  if (paire == null) return '';
+  if (typeof paire === 'string' || typeof paire === 'number') return String(paire);
+  if (Array.isArray(paire) || typeof paire !== 'object') return '';
+  const v = paire[lang];
+  if (v == null || v === '') return '';
+  return Array.isArray(v) ? v.join(' ') : String(v);
+}
+/* La page lue par un controle qui compare index.html au modele, avec le meme
+   protocole que le dixieme : lirePage() dit d ou viennent les octets, et un
+   refus de l entree standard tombe dans les constats du controle. */
+function pagePro(constats) {
+  const lue = lirePage();
+  for (const refus of lue.refus) constats.push(refus);
+  if (!lue.tampon) {
+    constats.push('index.html introuvable : la page et le modele ne peuvent plus etre compares');
+    return null;
+  }
+  return { html: lue.tampon.toString('utf8'), origine: lue.origine, empreinte: lue.empreinte };
+}
+/* La correspondance entre les cles de fitCheck[] et les data-sig de la
+   matrice Pro (#fit). C est de la presentation Pro, pas du contenu : elle
+   est declaree ici et dans js/model-pro-fit.js, et les deux tables doivent
+   rester identiques. Une cle du modele absente d ici rougit pro_fitcheck au
+   lieu de rester statique en silence. */
+const FIT_SIG = { fort: 'strong', discutable: 'talk', horsScope: 'no' };
 
 /* The controls, in the order the ticket lists them. */
 function executerControles() {
@@ -943,16 +1000,6 @@ function executerControles() {
       return '';
     }
     const html = lue.tampon.toString('utf8');
-    const decoder = texte => texte
-      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
-      .replace(/&#39;/g, "'").replace(/&amp;/g, '&');
-    const depouiller = texte => decoder(String(texte).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
-    const paireDe = bloc => {
-      const trouve = bloc.match(/<span class="l-fr" lang="fr">([\s\S]*?)<\/span>\s*<span class="l-en" lang="en">([\s\S]*?)<\/span>/);
-      if (trouve) return { fr: depouiller(trouve[1]), en: depouiller(trouve[2]), paire: true };
-      const texte = depouiller(bloc);
-      return { fr: texte, en: texte, paire: false };
-    };
     const debutSection = html.indexOf('<section id="domaines"');
     const finSection = html.indexOf('<section id="missions"');
     if (debutSection < 0 || finSection <= debutSection) {
@@ -1126,6 +1173,342 @@ function executerControles() {
       (sansBulle ? ', ' + sansBulle + ' puces qui partagent une definition sans infobulle propre' : '') +
       ', ' + clesTagDefinies.size + ' cles definies toutes presentes en page, toutes les references resolvent' +
       ', page lue : ' + lue.origine + ' (sha256 ' + lue.empreinte + ')';
+  });
+
+  /* 11. hero (at-agent-profile#159) : la page Pro porte hero.nom dans son h1
+     et hero.titre dans la paire l-fr / l-en de .hero-role. Ce statique est le
+     repli sans JavaScript et ce que js/model-pro-hero.js reecrit au
+     chargement : les deux doivent dire la meme chose que le modele, sinon la
+     divergence est silencieuse. Le h1 ne porte qu'un texte unique, il est
+     compare aux deux langues du modele. */
+  verifier('pro_hero', constats => {
+    const lue = pagePro(constats);
+    if (!lue) return '';
+    const html = lue.html;
+    const hero = modele.hero;
+    if (!estObjet(hero)) {
+      constats.push('hero absent du modele : le h1 et le .hero-role de la page ne peuvent plus etre compares');
+      return '';
+    }
+    const debutHeader = html.indexOf('<header class="hero"');
+    const h1 = debutHeader < 0 ? null : html.slice(debutHeader).match(/<h1>([\s\S]*?)<\/h1>/);
+    if (!h1) {
+      constats.push('index.html : le h1 du hero est introuvable, hero.nom ne peut plus etre compare');
+    } else {
+      const nom = depouiller(h1[1]);
+      for (const lang of LANGUES) {
+        const attendu = netTexte(texteDe(hero.nom, lang));
+        if (attendu && nom !== attendu) {
+          constats.push('index.html : le h1 du hero ("' + nom + '") ne suit pas hero.nom.' + lang + ' du modele ("' + attendu + '")');
+        }
+      }
+    }
+    const role = html.match(/<p class="hero-role">([\s\S]*?)<\/p>/);
+    if (!role) {
+      constats.push('index.html : le .hero-role est introuvable, hero.titre ne peut plus etre compare');
+    } else {
+      const paire = paireDe(role[1]);
+      for (const lang of LANGUES) {
+        const attendu = netTexte(texteDe(hero.titre, lang));
+        if (attendu && netTexte(paire[lang]) !== attendu) {
+          constats.push('index.html : le .hero-role ne suit pas hero.titre.' + lang + ' du modele. Page : ' +
+            JSON.stringify(paire[lang]) + ' / Modele : ' + JSON.stringify(attendu));
+        }
+      }
+    }
+    if (constats.length) return '';
+    return 'h1 et .hero-role identiques a hero.nom et hero.titre dans les deux langues, page lue : ' + lue.origine + ' (sha256 ' + lue.empreinte + ')';
+  });
+
+  /* 12. missions (at-agent-profile#159) : les blocs de #missions portent
+     missions[].titre dans le h3 et missions[].description dans le p, chacun
+     en paire l-fr / l-en. Meme doctrine que le registre : le compte ne
+     suffit pas, chaque bloc est compare un a un, et un compte qui ne
+     correspond plus rougit au lieu de decaler les textes d'un bloc a
+     l'autre. missions[].cta n'est pas rendu par la page Pro : il n'est pas
+     compare. */
+  verifier('pro_missions', constats => {
+    const lue = pagePro(constats);
+    if (!lue) return '';
+    const html = lue.html;
+    const missions = Array.isArray(modele.missions) ? modele.missions : [];
+    if (!missions.length) {
+      constats.push('missions absent ou vide dans le modele : la section #missions ne peut plus etre comparee');
+      return '';
+    }
+    const debut = html.indexOf('<section id="missions"');
+    const fin = html.indexOf('<section id="realisations"');
+    if (debut < 0 || fin <= debut) {
+      constats.push('index.html : la section #missions est introuvable, la comparaison avec missions[] ne peut pas avoir lieu');
+      return '';
+    }
+    const section = html.slice(debut, fin);
+    const items = [...section.matchAll(/<li>([\s\S]*?)<\/li>/g)];
+    if (items.length !== missions.length) {
+      constats.push('index.html : ' + items.length + ' blocs <li> dans #missions pour ' + missions.length +
+        ' missions dans le modele. Un bloc a disparu, ou une mission a ete ajoutee sans son bloc');
+    }
+    items.forEach((trouve, i) => {
+      const mission = missions[i];
+      if (!mission) return;
+      const ou = 'missions[' + i + ']' + (typeof mission.id === 'string' ? ' (' + mission.id + ')' : '');
+      const corps = trouve[1];
+      const h3 = corps.match(/<h3>([\s\S]*?)<\/h3>/);
+      const p = corps.match(/<p>([\s\S]*?)<\/p>/);
+      if (!h3 || !p) {
+        constats.push('index.html : le bloc ' + (i + 1) + ' de #missions n a plus son h3 ou son p, ' + ou + ' ne peut plus etre compare');
+        return;
+      }
+      const titre = paireDe(h3[1]);
+      const description = paireDe(p[1]);
+      for (const lang of LANGUES) {
+        const titreAttendu = netTexte(texteDe(mission.titre, lang));
+        if (titreAttendu && netTexte(titre[lang]) !== titreAttendu) {
+          constats.push('index.html : le titre du bloc ' + (i + 1) + ' de #missions ne suit pas ' + ou + '.titre.' + lang +
+            '. Page : ' + JSON.stringify(titre[lang]) + ' / Modele : ' + JSON.stringify(titreAttendu));
+        }
+        const descAttendue = netTexte(texteDe(mission.description, lang));
+        if (descAttendue && netTexte(description[lang]) !== descAttendue) {
+          constats.push('index.html : la description du bloc ' + (i + 1) + ' de #missions ne suit pas ' + ou + '.description.' + lang +
+            '. Page : ' + JSON.stringify(description[lang]) + ' / Modele : ' + JSON.stringify(descAttendue));
+        }
+      }
+    });
+    if (constats.length) return '';
+    return missions.length + ' missions comparees une a une (titre et description, deux langues) a #missions, page lue : ' + lue.origine + ' (sha256 ' + lue.empreinte + ')';
+  });
+
+  /* 13. fitCheck (at-agent-profile#159) : la matrice Pro presente chaque
+     point de fitCheck[].points en une ligne .fit-row, groupee par data-sig.
+     La correspondance cle -> data-sig est de la presentation Pro : elle est
+     declaree dans FIT_SIG, ici et dans js/model-pro-fit.js, et une cle que la
+     table ne connait pas rougit ici plutot que de rester statique en
+     silence. Les libelles d'axe (.fit-axis) et les pastilles de signal
+     (.fit-sig) ne sont pas dans le modele : ils ne sont pas compares. */
+  verifier('pro_fitcheck', constats => {
+    const lue = pagePro(constats);
+    if (!lue) return '';
+    const html = lue.html;
+    const fits = Array.isArray(modele.fitCheck) ? modele.fitCheck : [];
+    if (!fits.length) {
+      constats.push('fitCheck absent ou vide dans le modele : la matrice #fit ne peut plus etre comparee');
+      return '';
+    }
+    const debut = html.indexOf('<section id="fit"');
+    const fin = html.indexOf('<section id="contact"');
+    if (debut < 0 || fin <= debut) {
+      constats.push('index.html : la section #fit est introuvable, la comparaison avec fitCheck[] ne peut pas avoir lieu');
+      return '';
+    }
+    const section = html.slice(debut, fin);
+    const lignes = [...section.matchAll(/<div class="fit-row" data-sig="([^"]+)">([\s\S]*?)<\/div>/g)];
+    const sigsConnues = Object.values(FIT_SIG);
+    for (const f of fits) {
+      if (!estObjet(f) || typeof f.cle !== 'string' || !FIT_SIG[f.cle]) {
+        constats.push('fitCheck cle ' + JSON.stringify(f && f.cle) + ' : aucune correspondance data-sig dans FIT_SIG, ce gate ne saura pas la comparer. Ajouter la ligne a FIT_SIG dans ce fichier et dans js/model-pro-fit.js');
+      }
+    }
+    for (const ligne of lignes) {
+      if (!sigsConnues.includes(ligne[1])) {
+        constats.push('index.html : data-sig="' + ligne[1] + '" ne correspond a aucune cle de FIT_SIG, cette ligne n est comparee a rien');
+      }
+    }
+    for (const f of fits) {
+      const sig = estObjet(f) ? FIT_SIG[f.cle] : null;
+      if (!sig) continue;
+      const groupe = lignes.filter(ligne => ligne[1] === sig);
+      for (const lang of LANGUES) {
+        const points = estObjet(f.points) && Array.isArray(f.points[lang]) ? f.points[lang] : null;
+        if (!points) {
+          constats.push('fitCheck[' + f.cle + '].points.' + lang + ' absent ou pas une liste : les lignes data-sig="' + sig + '" ne peuvent pas etre comparees');
+          continue;
+        }
+        if (groupe.length !== points.length) {
+          constats.push('index.html : ' + groupe.length + ' lignes data-sig="' + sig + '" pour ' + points.length +
+            ' points dans fitCheck[' + f.cle + '].points.' + lang + '. Un point a disparu, ou une ligne a ete ajoutee sans lui');
+          continue;
+        }
+        groupe.forEach((ligne, j) => {
+          const detail = ligne[2].match(/<p class="fit-detail">([\s\S]*?)<\/p>/);
+          if (!detail) {
+            constats.push('index.html : la ligne ' + (j + 1) + ' de data-sig="' + sig + '" n a plus son .fit-detail, fitCheck[' + f.cle + '].points.' + lang + '[' + j + '] ne peut plus etre compare');
+            return;
+          }
+          const paire = paireDe(detail[1]);
+          const attendu = netTexte(texteDe(points[j], lang));
+          if (attendu && netTexte(paire[lang]) !== attendu) {
+            constats.push('index.html : le detail de la ligne ' + (j + 1) + ' de data-sig="' + sig + '" ne suit pas fitCheck[' + f.cle + '].points.' + lang + '[' + j + ']' +
+              '. Page : ' + JSON.stringify(paire[lang]) + ' / Modele : ' + JSON.stringify(attendu));
+          }
+        });
+      }
+    }
+    if (constats.length) return '';
+    return fits.length + ' groupes fitCheck compares point par point (' + lignes.length + ' lignes, deux langues) a #fit, page lue : ' + lue.origine + ' (sha256 ' + lue.empreinte + ')';
+  });
+
+  /* 14. contact (at-agent-profile#159) : la page Pro porte contact.email dans
+     les deux ancres mailto de la carte (recto et verso), contact.liens[].url
+     dans les deux listees d'icones, contact.appels[] dans les colonnes
+     .call, et contact.noteCoco dans la phrase du pied de page. Les libelles
+     des liens (aria-label et infobulles, carte #149) et le libelle du bouton
+     de chat (contact.chatDirect, carte #143) sont de la presentation que le
+     modele ne porte pas sous cette forme : ils ne sont pas compares.
+     disponibilite n'a pas de contrepartie sur la page Pro : rien a
+     comparer, l'ecart est documente dans pro/MODULES.md. */
+  verifier('pro_contact', constats => {
+    const lue = pagePro(constats);
+    if (!lue) return '';
+    const html = lue.html;
+    const c = modele.contact;
+    if (!estObjet(c)) {
+      constats.push('contact absent du modele : la section #contact ne peut plus etre comparee');
+      return '';
+    }
+    const debut = html.indexOf('<section id="contact"');
+    const fin = html.indexOf('</main>');
+    if (debut < 0 || fin <= debut) {
+      constats.push('index.html : la section #contact est introuvable, la comparaison avec contact ne peut pas avoir lieu');
+      return '';
+    }
+    const section = html.slice(debut, fin);
+
+    /* L'email, sur les deux faces de la carte. */
+    if (typeof c.email === 'string' && c.email) {
+      const mails = [...section.matchAll(/<p class="ccard-(?:xp-)?mail"><a href="([^"]+)">([\s\S]*?)<\/a><\/p>/g)];
+      if (mails.length !== 2) {
+        constats.push('index.html : ' + mails.length + ' ancres mailto dans #contact au lieu de 2 (recto et verso de la carte), contact.email ne peut plus etre compare partout');
+      }
+      for (const mail of mails) {
+        if (mail[1] !== 'mailto:' + c.email) {
+          constats.push('index.html : le href mailto "' + mail[1] + '" ne suit pas contact.email ("' + c.email + '")');
+        }
+        if (netTexte(depouiller(mail[2])) !== netTexte(c.email)) {
+          constats.push('index.html : le texte du lien mail ("' + depouiller(mail[2]) + '") ne suit pas contact.email ("' + c.email + '")');
+        }
+      }
+    }
+
+    /* Les URLs des liens, dans l'ordre du modele, sur les deux faces. */
+    const liens = Array.isArray(c.liens) ? c.liens : [];
+    const listees = [...section.matchAll(/<ul class="ccard-(?:xp-)?links">([\s\S]*?)<\/ul>/g)];
+    if (liens.length) {
+      if (listees.length !== 2) {
+        constats.push('index.html : ' + listees.length + ' listees de liens dans #contact au lieu de 2 (recto et verso), contact.liens ne peut plus etre compare partout');
+      }
+      for (const listee of listees) {
+        const ancres = [...listee[1].matchAll(/<a href="([^"]+)"/g)];
+        if (ancres.length !== liens.length) {
+          constats.push('index.html : ' + ancres.length + ' liens dans une listee de #contact pour ' + liens.length + ' entrees dans contact.liens');
+          continue;
+        }
+        ancres.forEach((ancre, i) => {
+          const url = liens[i] && liens[i].url;
+          if (typeof url === 'string' && url && ancre[1] !== url) {
+            constats.push('index.html : le lien ' + (i + 1) + ' de #contact ("' + ancre[1] + '") ne suit pas contact.liens[' + i + '].url ("' + url + '")');
+          }
+        });
+      }
+    }
+
+    /* Les colonnes d'appels, dans l'ordre du modele. */
+    const appels = Array.isArray(c.appels) ? c.appels : [];
+    const debutAppels = section.indexOf('<div class="contact-calls">');
+    if (appels.length && debutAppels < 0) {
+      constats.push('index.html : le bloc .contact-calls est introuvable, contact.appels ne peut plus etre compare');
+    } else if (appels.length) {
+      const colonnes = [...section.slice(debutAppels).matchAll(/<div class="call">([\s\S]*?)<\/div>/g)];
+      if (colonnes.length !== appels.length) {
+        constats.push('index.html : ' + colonnes.length + ' colonnes .call pour ' + appels.length + ' entrees dans contact.appels');
+      }
+      colonnes.forEach((colonne, i) => {
+        const a = appels[i];
+        if (!a) return;
+        const ou = 'contact.appels[' + i + ']' + (typeof a.cle === 'string' ? ' (' + a.cle + ')' : '');
+        const corps = colonne[1];
+        const h3 = corps.match(/<h3>([\s\S]*?)<\/h3>/);
+        if (!h3) {
+          constats.push('index.html : la colonne ' + (i + 1) + ' de #contact n a plus son h3, ' + ou + '.titre ne peut plus etre compare');
+        } else {
+          const titre = paireDe(h3[1]);
+          for (const lang of LANGUES) {
+            const attendu = netTexte(texteDe(a.titre, lang));
+            if (attendu && netTexte(titre[lang]) !== attendu) {
+              constats.push('index.html : le titre de la colonne ' + (i + 1) + ' ne suit pas ' + ou + '.titre.' + lang +
+                '. Page : ' + JSON.stringify(titre[lang]) + ' / Modele : ' + JSON.stringify(attendu));
+            }
+          }
+        }
+        const pointsFr = estObjet(a.points) && Array.isArray(a.points.fr) ? a.points.fr : null;
+        const pointsEn = estObjet(a.points) && Array.isArray(a.points.en) ? a.points.en : null;
+        if (pointsFr || pointsEn) {
+          const p = corps.match(/<p>([\s\S]*?)<\/p>/);
+          if (p && estObjet(a.intro)) {
+            const intro = paireDe(p[1]);
+            for (const lang of LANGUES) {
+              const attendu = netTexte(texteDe(a.intro, lang));
+              if (attendu && netTexte(intro[lang]) !== attendu) {
+                constats.push('index.html : l introduction de la colonne ' + (i + 1) + ' ne suit pas ' + ou + '.intro.' + lang +
+                  '. Page : ' + JSON.stringify(intro[lang]) + ' / Modele : ' + JSON.stringify(attendu));
+              }
+            }
+          }
+          const ol = corps.match(/<ol>([\s\S]*?)<\/ol>/);
+          const items = ol ? [...ol[1].matchAll(/<li>([\s\S]*?)<\/li>/g)] : [];
+          for (const [lang, points] of [['fr', pointsFr], ['en', pointsEn]]) {
+            if (!points) continue;
+            if (items.length !== points.length) {
+              constats.push('index.html : ' + items.length + ' puces dans la colonne ' + (i + 1) + ' pour ' + points.length + ' points dans ' + ou + '.points.' + lang);
+              continue;
+            }
+            items.forEach((item, j) => {
+              const paire = paireDe(item[1]);
+              const attendu = netTexte(texteDe(points[j], lang));
+              if (attendu && netTexte(paire[lang]) !== attendu) {
+                constats.push('index.html : la puce ' + (j + 1) + ' de la colonne ' + (i + 1) + ' ne suit pas ' + ou + '.points.' + lang + '[' + j + ']' +
+                  '. Page : ' + JSON.stringify(paire[lang]) + ' / Modele : ' + JSON.stringify(attendu));
+              }
+            });
+          }
+        } else if (estObjet(a.texte)) {
+          const p = corps.match(/<p>([\s\S]*?)<\/p>/);
+          if (!p) {
+            constats.push('index.html : la colonne ' + (i + 1) + ' n a plus son paragraphe, ' + ou + '.texte ne peut plus etre compare');
+          } else {
+            const texteColonne = paireDe(p[1]);
+            for (const lang of LANGUES) {
+              const attendu = netTexte(texteDe(a.texte, lang));
+              if (attendu && netTexte(texteColonne[lang]) !== attendu) {
+                constats.push('index.html : le paragraphe de la colonne ' + (i + 1) + ' ne suit pas ' + ou + '.texte.' + lang +
+                  '. Page : ' + JSON.stringify(texteColonne[lang]) + ' / Modele : ' + JSON.stringify(attendu));
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* La phrase Coco du pied de page, hors de la section #contact. Le lien
+       inline qui porte le mot Coco est depouille comme les autres balises :
+       c est le texte de la phrase qui est compare. */
+    if (estObjet(c.noteCoco)) {
+      const coco = html.match(/<p class="coco">([\s\S]*?)<\/p>/);
+      if (!coco) {
+        constats.push('index.html : la phrase Coco du pied de page est introuvable, contact.noteCoco ne peut plus etre compare');
+      } else {
+        const paire = paireDe(coco[1]);
+        for (const lang of LANGUES) {
+          const attendu = netTexte(texteDe(c.noteCoco, lang));
+          if (attendu && netTexte(paire[lang]) !== attendu) {
+            constats.push('index.html : la phrase Coco ne suit pas contact.noteCoco.' + lang +
+              '. Page : ' + JSON.stringify(paire[lang]) + ' / Modele : ' + JSON.stringify(attendu));
+          }
+        }
+      }
+    }
+    if (constats.length) return '';
+    return 'email (2 ancres), ' + liens.length + ' URLs de liens (2 listees), ' + appels.length +
+      ' colonnes d appels et noteCoco identiques au modele dans les deux langues, page lue : ' + lue.origine + ' (sha256 ' + lue.empreinte + ')';
   });
 }
 
@@ -1606,6 +1989,39 @@ const MUTANTS = [
     },
     controle: 'registre_competences',
     marqueur: 'l infobulle de iam est sur la puce de la place',
+  },
+  /* Les mutants des controles Pro d'hydratation (at-agent-profile#159) : les
+     controles qui comparent index.html au modele doivent savoir rougir, sinon
+     ils ne prouvent rien sur hero, missions, fitCheck et contact. */
+  {
+    nom: 'hero.titre du modele modifie',
+    appliquer: m => { m.hero.titre.fr = 'Titre mute par le mutant'; },
+    constat: m => 'hero.titre.fr = ' + JSON.stringify(m.hero.titre.fr),
+    controle: 'pro_hero',
+    marqueur: 'hero.titre.fr',
+  },
+  {
+    nom: 'une description de mission changee dans la page',
+    page: html => html.replace(
+      'Plus de 10 revues en EMEA, avec des constats de sécurité',
+      'Plus de 10 revues en EMEA, des constats mutés par le mutant'),
+    constatPage: html => 'description mutee presente : ' + html.includes('constats mutés par le mutant'),
+    controle: 'pro_missions',
+    marqueur: 'missions[0]',
+  },
+  {
+    nom: 'un point fitCheck du modele modifie',
+    appliquer: m => { m.fitCheck[0].points.fr[0] = 'Point mute par le mutant.'; },
+    constat: m => 'fitCheck[0].points.fr[0] = ' + JSON.stringify(m.fitCheck[0].points.fr[0]),
+    controle: 'pro_fitcheck',
+    marqueur: 'fitCheck[fort].points.fr[0]',
+  },
+  {
+    nom: 'contact.email du modele modifie',
+    appliquer: m => { m.contact.email = 'mutant@example.invalid'; },
+    constat: m => 'contact.email = ' + JSON.stringify(m.contact.email),
+    controle: 'pro_contact',
+    marqueur: 'contact.email',
   },
 ];
 

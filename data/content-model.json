@@ -62,7 +62,7 @@
       "parcours": ["legacy/index.html[.retro-tl, .retro-cv-list]", "index.md#Career", "index.md#Education"],
       "certifications": ["legacy/index.html[.retro-cert-grid]", "index.md#Certifications"],
       "fitCheck": ["legacy/index.html[.retro-fit]", "index.md#Where I fit"],
-      "disponibilite": ["legacy/index.html[.retro-avail]", "index.md#Availability", "legacy/index.html[machine-signal]"],
+      "disponibilite": ["legacy/index.html[.retro-avail]", "index.md#Availability", "legacy/index.html[machine-signal]", "index.html#disponibilite"],
       "contact": ["legacy/index.html[.retro-contact]", "index.md#Contact", "index.md#If you are recruiting", "index.md#If you have a project"],
       "citation": ["index.md#Citing this page"],
       "todoHumain": ["data/content-model.json[todoHumain]"]

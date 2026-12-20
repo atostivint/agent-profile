@@ -12,7 +12,7 @@
       "formations": 2,
       "liensContact": 5,
       "registre": 116,
-      "registreSansDefinition": 86
+      "registreSansDefinition": 79
     },
     "sources": [
       {
@@ -1208,7 +1208,10 @@
       {
         "cle": "bedrock",
         "libelle": {"fr": "Bedrock", "en": "Bedrock"},
-        "definition": null
+        "definition": {
+          "fr": "Bedrock en accompagnement chez des clients de DoiT International, en 2024 et 2025 : la mise en place de RAG avec Bedrock Knowledge Bases, les embeddings stockés sur S3 ou DynamoDB, sur les modèles Claude et Nova alors disponibles.",
+          "en": "Bedrock in customer support at DoiT International, in 2024 and 2025: setting up RAG with Bedrock Knowledge Bases, embeddings stored on S3 or DynamoDB, on the Claude and Nova models available at the time."
+        }
       },
       {
         "cle": "entra-id",
@@ -1243,7 +1246,10 @@
       {
         "cle": "azure-ai",
         "libelle": {"fr": "Azure AI", "en": "Azure AI"},
-        "definition": null
+        "definition": {
+          "fr": "Azure AI : le parapluie des services d'IA Azure au-delà d'Azure OpenAI, utilisé en accompagnement chez des clients de DoiT International, en 2024 et 2025. Je n'en fais pas une expertise exhaustive, mais j'en comprends le fonctionnement et je sais où chercher pour accompagner un client sur une problématique, y compris en urgence.",
+          "en": "Azure AI: the umbrella of Azure AI services beyond Azure OpenAI, used in customer support at DoiT International, in 2024 and 2025. Not an exhaustive expertise, but I understand how it works and know where to look to support a customer on a problem, including in an emergency."
+        }
       },
       {
         "cle": "cloud-iam",
@@ -1637,27 +1643,42 @@
       {
         "cle": "harnais-d-agents",
         "libelle": {"fr": "harnais d'agents", "en": "agent harnesses"},
-        "definition": null
+        "definition": {
+          "fr": "Harnais d'agents au quotidien : OpenCode et Hermes Agent, après des débuts sur VS Code et Copilot. Ce que j'ai construit moi-même : des plugins et extensions pour Hermes et OpenCode, pour la plupart publiés en open source. Côté exploitation, CUA pour le computer use dans des espaces dédiés, et deux VM séparées, une pour Hermes Agent, une pour le compute.",
+          "en": "Agent harnesses day to day: OpenCode and Hermes Agent, after starting out on VS Code and Copilot. What I have built myself: plugins and extensions for Hermes and OpenCode, most of them released as open source. On the operations side, CUA for computer use in dedicated spaces, and two separate VMs, one for Hermes Agent and one for compute."
+        }
       },
       {
         "cle": "llmops",
         "libelle": {"fr": "LLMOps", "en": "LLMOps"},
-        "definition": null
+        "definition": {
+          "fr": "LLMOps : le suivi des coûts avec les clients chez DoiT International, des modèles à toute la structure, et un peu de monitoring de latence sur ma plateforme BC250. Un domaine où je monte vite en compétence, avec aujourd'hui des services managés (OpenCode Go, Mistral, Gemini) et l'objectif de gérer mes propres fermes d'inférence.",
+          "en": "LLMOps: cost tracking with customers at DoiT International, from models to the whole stack, and some latency monitoring on my BC250 platform. A field I am building up quickly, with managed services today (OpenCode Go, Mistral, Gemini) and the goal of running my own inference farms."
+        }
       },
       {
         "cle": "rag",
         "libelle": {"fr": "RAG", "en": "RAG"},
-        "definition": null
+        "definition": {
+          "fr": "RAG que je fais tourner sur ma plateforme BC250 avec PostgreSQL et pgvector, aux côtés de Hindsight et OpenViking : les embeddings catégorisent par exemple les memes stockés par memedl, et le stockage de documents permet à un chatbot de retrouver l'information nécessaire, comme chez des clients de DoiT International.",
+          "en": "RAG I run on my BC250 platform with PostgreSQL and pgvector, alongside Hindsight and OpenViking: embeddings categorise, for example, the memes stored by memedl, and document storage lets a chatbot find the right information, as for DoiT International customers."
+        }
       },
       {
         "cle": "gouvernance-et-couts-de-l-ia",
         "libelle": {"fr": "gouvernance et coûts de l'IA", "en": "AI governance & cost"},
-        "definition": null
+        "definition": {
+          "fr": "Gouvernance et coûts de l'IA dans ma pratique personnelle : le budget et le choix du fournisseur ou du modèle selon la tâche, avec la rétention des données comme critère. Avant de confier des données à un nouveau fournisseur, même moins cher, je contrôle qu'il applique une politique de zéro rétention, car elles peuvent intéresser les laboratoires et contenir des informations personnelles. Des presets de modèles orientent les usages.",
+          "en": "AI governance and cost in my own practice: budget and choice of provider or model according to the task, with data retention as a criterion. Before trusting a new provider, even a cheaper one, with data, I check that it enforces a zero data retention policy, because such data can interest labs and contain personal information. Model presets frame usage."
+        }
       },
       {
         "cle": "azure-openai",
         "libelle": {"fr": "Azure OpenAI", "en": "Azure OpenAI"},
-        "definition": null
+        "definition": {
+          "fr": "Azure OpenAI Service chez des clients de DoiT International depuis 2024 : le scaling et la résolution d'incidents d'inférence, les échanges avec le support Microsoft, et le conseil sur les quotas par modèle. La recommandation type : un modèle avancé pour la première réponse, un modèle plus simple pour les questions de suivi.",
+          "en": "Azure OpenAI Service with DoiT International customers since 2024: scaling and resolving inference incidents, working with Microsoft support, and advice on per-model quotas. The usual recommendation: an advanced model for the first answer, a simpler model for follow-up questions."
+        }
       },
       {
         "cle": "python",

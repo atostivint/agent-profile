@@ -11,7 +11,7 @@
       "experiences": 5,
       "formations": 2,
       "liensContact": 5,
-      "registre": 141,
+      "registre": 140,
       "registreSansDefinition": 8
     },
     "sources": [
@@ -1899,8 +1899,8 @@
         "cle": "reseau",
         "libelle": {"fr": "réseau", "en": "networking"},
         "definition": {
-          "fr": "Réseau dans le cadre de la mission secteur public, depuis novembre 2026 : cadrer les flux et leur matrice, vérifier la compatibilité des composants et suivre la mise en œuvre avec les équipes réseau, sans administration des équipements.",
-          "en": "Networking within the public-sector engagement, since November 2026: framing flows and their matrix, checking component compatibility and following implementation with the network teams, without administering the equipment."
+          "fr": "Réseau : étudié au DUT Réseaux et télécommunications à l'IUT de Saint-Malo, de 2012 à 2014, puis en réseaux et protocoles Internet à l'ENSSAT, de 2014 à 2017. Dans la mission secteur public depuis novembre 2026 : cadrer les flux et leur matrice, vérifier la compatibilité des composants et suivre la mise en œuvre avec les équipes réseau, sans administration des équipements.",
+          "en": "Networking: studied in the DUT Réseaux et télécommunications at IUT Saint-Malo, 2012 to 2014, then in networking and Internet protocols at ENSSAT, 2014 to 2017. In the public-sector engagement since November 2026: framing flows and their matrix, checking component compatibility and following implementation with the network teams, without administering the equipment."
         }
       },
       {
@@ -2189,14 +2189,6 @@
         "definition": {
           "fr": "Modélisation UML, vue pendant la formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : représenter un système logiciel avant de le développer.",
           "en": "UML modelling, studied during the engineering degree at ENSSAT, 2014 to 2017: representing a software system before building it."
-        }
-      },
-      {
-        "cle": "reseaux-et-protocoles-internet",
-        "libelle": {"fr": "réseaux et protocoles Internet", "en": "networking and Internet protocols"},
-        "definition": {
-          "fr": "Réseaux et protocoles Internet, vus en formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : fondements des réseaux, protocoles Internet, réseaux locaux et sécurité des réseaux et des systèmes.",
-          "en": "Networking and Internet protocols, studied during the engineering degree at ENSSAT, 2014 to 2017: networking fundamentals, Internet protocols, local area networks and network and system security."
         }
       },
       {
@@ -2881,7 +2873,7 @@
     "formation": [
       {
         "id": "enssat",
-        "competences": ["javascript","developpement-logiciel","technologies-web","bases-de-donnees","algorithmique-graphique","synthese-images-2d-3d","shaders","developpement-outils","modelisation-uml","reseaux-et-protocoles-internet","systemes-exploitation-temps-reel","systemes-embarques","traitement-analyse-image","realite-virtuelle-simulation","design-ergonomie","gestion-de-projet"],
+        "competences": ["javascript","developpement-logiciel","technologies-web","bases-de-donnees","algorithmique-graphique","synthese-images-2d-3d","shaders","developpement-outils","modelisation-uml","reseau","systemes-exploitation-temps-reel","systemes-embarques","traitement-analyse-image","realite-virtuelle-simulation","design-ergonomie","gestion-de-projet"],
         "periode": {"fr": "2014 - 2017", "en": "2014 - 2017"},
         "diplome": {
           "fr": "Diplôme d'ingénieur (apprentissage), informatique multimédia et réseau",
@@ -2895,7 +2887,7 @@
       },
       {
         "id": "iut-saint-malo",
-        "competences": ["reseaux-locaux","technologie-ip-et-routage","administration-systemes-et-reseaux","transmissions-numeriques-et-telephonie","programmation-et-developpement-reseau","bases-de-donnees"],
+        "competences": ["reseau","reseaux-locaux","technologie-ip-et-routage","administration-systemes-et-reseaux","transmissions-numeriques-et-telephonie","programmation-et-developpement-reseau","bases-de-donnees"],
         "periode": {"fr": "2012 - 2014", "en": "2012 - 2014"},
         "diplome": {"fr": "DUT réseaux et télécommunications", "en": "University diploma in technology (DUT), networks and telecommunications"},
         "etablissement": {"fr": "Institut universitaire de technologie de Saint-Malo", "en": "Institut Universitaire Technologique de Saint-Malo"},

@@ -35,7 +35,8 @@
                         aucune exception
      4 langue_feuilles  aucune feuille de module ne style .l-fr, .l-en,
                         .fr-only, .en-only, lu dans le CSSOM et non au grep
-     5 langue_ecritures ce qu'un module ecrit suit la bascule FR vers EN
+     5 langue_ecritures ce qu'un module ecrit suit la bascule FR vers EN (le
+                        contenu des <style>/<script> n'est pas du texte ecrit)
      6 empilement       chaque z-index reste dans l'echelle du contrat
      7 ponctuation      aucune des neuf codepoints interdites dans pro/**
      8 sans_javascript  sans execution, aucun module ne laisse de trace et l ancienne
@@ -1174,15 +1175,35 @@ async function mesurer(racine, contrat, contexte) {
     let resume = 'bascule impossible, rien a comparer';
     const bascule = await C.evaluer(`(() => {
       const net = texte => String(texte || '').replace(/\\s+/g, ' ').trim();
+      /* Un texte rendu invisible par un ancetre (les paires .fr-fr/.fr-en de
+         timeline sont masquees sur leur parent, pas sur chaque segment) suit
+         la bascule exactement comme un texte rendu invisible sur l'element
+         lui-meme : getComputedStyle ne tient pas compte du parent, il faut
+         donc remonter la chaine. Sans cela un .fr-seg "juil." reste lu dans
+         les deux langues et devient un faux marqueur. */
+      const cache = el => {
+        for (let n = el; n; n = n.parentElement) {
+          const st = getComputedStyle(n);
+          if (st.display === 'none' || st.visibility === 'hidden') return true;
+        }
+        return false;
+      };
       const lire = () => {
         const out = {};
         for (const slot of document.querySelectorAll('.pro-slot')) {
           let i = 0;
           for (const el of slot.querySelectorAll('*')) {
+            /* Une feuille <style> (y compris SVG, ou tagName est "style" en
+               minuscules) et un <script> ne portent pas de texte ecrit : leur
+               contenu est du CSS ou du JS. Le lire comme une chaine traduite
+               faisait un marqueur des "font-family"/"font-size"/"font-weight"
+               injectes par explorer-anim dans #slot-explorer-anim. Sauter
+               l'element avant de compter i garde la cle identique en FR et EN. */
+            const balise = el.tagName.toLowerCase();
+            if (balise === 'style' || balise === 'script') continue;
             i += 1;
-            const cle = slot.id + '#' + i + ':' + el.tagName.toLowerCase();
-            const st = getComputedStyle(el);
-            const visible = st.display !== 'none' && st.visibility !== 'hidden';
+            const cle = slot.id + '#' + i + ':' + balise;
+            const visible = !cache(el);
             let propre = '';
             for (const noeud of el.childNodes) if (noeud.nodeType === 3) propre += noeud.textContent;
             out[cle + ' texte'] = visible ? net(propre) : '';

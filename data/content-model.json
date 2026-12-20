@@ -11,8 +11,8 @@
       "experiences": 5,
       "formations": 2,
       "liensContact": 5,
-      "registre": 139,
-      "registreSansDefinition": 7
+      "registre": 140,
+      "registreSansDefinition": 0
     },
     "sources": [
       {
@@ -2050,37 +2050,58 @@
       {
         "cle": "architecture-technique",
         "libelle": {"fr": "architecture technique", "en": "technical architecture"},
-        "definition": null
+        "definition": {
+          "fr": "Architecture technique : l'implémentation d'architectures chez Cloudreach, de 2017 à 2020, avec une part de design et d'accompagnement, puis l'accompagnement des clients sur leurs choix d'architecture chez DoiT International, de 2020 à 2025. Dans la mission secteur public depuis novembre 2026 : rédiger et relire les dossiers d'architecture technique (DAT), cadrer les flux et vérifier la compatibilité des composants.",
+          "en": "Technical architecture: implementing architectures at Cloudreach, 2017 to 2020, with some design and guidance, then supporting customers on their architecture choices at DoiT International, 2020 to 2025. In the public-sector engagement since November 2026: drafting and reviewing technical architecture documents (DAT), framing flows and checking component compatibility."
+        }
       },
       {
         "cle": "standards-d-infrastructure",
         "libelle": {"fr": "standards d'infrastructure", "en": "infrastructure standards"},
-        "definition": null
+        "definition": {
+          "fr": "Standards d'infrastructure : appliqués chez Cloudreach, de 2017 à 2020, puis perfectionnés chez DoiT International, de 2020 à 2025. Dans la mission secteur public depuis novembre 2026 : définir et tenir à jour les standards du socle d'infrastructure, Linux, Apache et TLS.",
+          "en": "Infrastructure standards: applied at Cloudreach, 2017 to 2020, then refined at DoiT International, 2020 to 2025. In the public-sector engagement since November 2026: defining and maintaining the standards of the infrastructure baseline, Linux, Apache and TLS."
+        }
       },
       {
         "cle": "apache",
         "libelle": {"fr": "Apache", "en": "Apache"},
-        "definition": null
+        "definition": {
+          "fr": "Apache : vingt ans d'utilisation dans mes solutions d'auto-hébergement, et une pratique chez Cloudreach, DoiT International et dans la mission secteur public, où il fait partie des standards d'infrastructure (Linux, Apache, TLS).",
+          "en": "Apache: twenty years of use in my self-hosted solutions, and hands-on work at Cloudreach, DoiT International and in the public-sector engagement, where it is part of the infrastructure standards (Linux, Apache, TLS)."
+        }
       },
       {
         "cle": "tls",
         "libelle": {"fr": "TLS", "en": "TLS"},
-        "definition": null
+        "definition": {
+          "fr": "TLS : des certificats et leur renouvellement dans mon homelab, et chez un client de Cloudreach, l'accompagnement sur la mise en place d'un renouvellement automatique de certificats avec AWS Certificate Manager. TLS fait aussi partie des standards d'infrastructure de la mission secteur public depuis novembre 2026.",
+          "en": "TLS: certificates and their renewal in my homelab, and at a Cloudreach customer, support for setting up automatic certificate renewal with AWS Certificate Manager. TLS is also part of the infrastructure standards of the public-sector engagement since November 2026."
+        }
       },
       {
         "cle": "nfs",
         "libelle": {"fr": "NFS", "en": "NFS"},
-        "definition": null
+        "definition": {
+          "fr": "NFS : des environnements NFS mis en place dans mon homelab, puis chez Cloudreach et DoiT International, notamment avec Kubernetes, et désormais dans la mission secteur public comme référence de stockage (NFS), sans administration du stockage.",
+          "en": "NFS: NFS environments set up in my homelab, then at Cloudreach and DoiT International, including with Kubernetes, and now in the public-sector engagement as the storage reference (NFS), without administering the storage."
+        }
       },
       {
         "cle": "cadrage-et-chiffrage",
         "libelle": {"fr": "cadrage et chiffrage", "en": "scoping and costing"},
-        "definition": null
+        "definition": {
+          "fr": "Cadrage et chiffrage : l'estimation du temps et des délais chez Cloudreach et DoiT International, avec l'accompagnement des clients sur ce qu'ils pouvaient attendre. Dans la mission secteur public depuis novembre 2026 : analyser et qualifier les demandes, puis les chiffrer avant planification. Un exercice plus difficile à l'ère de l'IA, où les chiffrages risquent d'être surestimés.",
+          "en": "Scoping and costing: estimating time and lead times at Cloudreach and DoiT International, and helping customers know what to expect. In the public-sector engagement since November 2026: analysing and qualifying requests, then costing them before planning. A harder exercise in the age of AI, where estimates risk being overestimated."
+        }
       },
       {
         "cle": "coordination-technique",
         "libelle": {"fr": "coordination technique", "en": "technical coordination"},
-        "definition": null
+        "definition": {
+          "fr": "Coordination technique : des débuts chez Cloudreach dans le travail avec les parties prenantes, puis beaucoup de coordination et de gestion des parties prenantes chez DoiT International, de 2020 à 2025, avec des dirigeants, des profils techniques et non techniques et les équipes de support. Dans la mission secteur public depuis novembre 2026 : suivre la mise en œuvre des sujets d'infrastructure et coordonner les équipes système, réseau et sécurité.",
+          "en": "Technical coordination: first steps at Cloudreach working with stakeholders, then extensive coordination and stakeholder management at DoiT International, 2020 to 2025, with executives, technical and non-technical people and support teams. In the public-sector engagement since November 2026: following the implementation of infrastructure topics and coordinating the system, network and security teams."
+        }
       },
       {
         "cle": "reseaux-locaux",
@@ -2232,6 +2253,14 @@
         "definition": {
           "fr": "Gestion de projet, vue pendant la formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : méthodes de gestion de projet, travail en équipe et processus qualité.",
           "en": "Project management, studied during the engineering degree at ENSSAT, 2014 to 2017: project management methods, teamwork and quality processes."
+        }
+      },
+      {
+        "cle": "nginx",
+        "libelle": {"fr": "Nginx", "en": "Nginx"},
+        "definition": {
+          "fr": "Nginx : un serveur web pratiqué en complément d'Apache, chez Cloudreach, DoiT International et dans la mission secteur public.",
+          "en": "Nginx: a web server used alongside Apache, at Cloudreach, DoiT International and in the public-sector engagement."
         }
       }
     ]
@@ -2821,7 +2850,7 @@
     "experiences": [
       {
         "id": "secteur-public",
-        "competences": ["reseau","stockage","automatisation","architecture-technique","standards-d-infrastructure","linux","apache","tls","nfs","cadrage-et-chiffrage","coordination-technique"],
+        "competences": ["reseau","stockage","automatisation","architecture-technique","standards-d-infrastructure","linux","apache","nginx","tls","nfs","cadrage-et-chiffrage","coordination-technique"],
         "periode": {"fr": "nov. 2026 à aujourd'hui", "en": "Nov 2026 to Present"},
         "poste": {"fr": "Architecte Cloud Souverain", "en": "Sovereign Cloud Architect"},
         "organisation": {"fr": "Mission confidentielle - secteur public", "en": "Confidential engagement - public sector"},
@@ -2830,7 +2859,7 @@
       },
       {
         "id": "independant",
-        "competences": ["k3s", "flux-cd", "serveurs-mcp", "observabilite"],
+        "competences": ["k3s","flux-cd","serveurs-mcp","observabilite"],
         "periode": {"fr": "mai 2025 - nov. 2026", "en": "May 2025 - Nov 2026"},
         "poste": {"fr": "Pause carrière : plateforme, k3s, Flux CD, agents IA", "en": "Career break: platform engineering, k3s, Flux CD, AI agents"},
         "organisation": {"fr": "Indépendant", "en": "Independent"},
@@ -2839,7 +2868,7 @@
       },
       {
         "id": "doit-international",
-        "competences": ["landing-zones", "gouvernance", "finops", "migrations"],
+        "competences": ["landing-zones","gouvernance","finops","migrations","architecture-technique","standards-d-infrastructure","apache","nginx","nfs","cadrage-et-chiffrage","coordination-technique"],
         "periode": {"fr": "nov. 2020 - mai 2025", "en": "Nov 2020 - May 2025"},
         "poste": {"fr": "Cloud Architect, puis Senior Cloud Architect (à partir de 2022)", "en": "Cloud Architect, then Senior Cloud Architect (from 2022)"},
         "organisation": {"fr": "DoiT International, France (télétravail)", "en": "DoiT International, France (remote)"},
@@ -2848,7 +2877,7 @@
       },
       {
         "id": "cloudreach",
-        "competences": ["ci-cd", "gke", "landing-zones", "datalakes"],
+        "competences": ["ci-cd","gke","landing-zones","datalakes","architecture-technique","standards-d-infrastructure","apache","nginx","tls","nfs","cadrage-et-chiffrage","coordination-technique"],
         "periode": {"fr": "oct. 2017 - nov. 2020", "en": "Oct 2017 - Nov 2020"},
         "poste": {"fr": "Cloud Systems Developer", "en": "Cloud Systems Developer"},
         "organisation": {"fr": "Cloudreach, Paris (hybride)", "en": "Cloudreach, Paris (hybrid)"},
@@ -2857,7 +2886,7 @@
       },
       {
         "id": "exaprobe-econocom",
-        "competences": ["integration-reseau", "sans-fil", "avant-vente"],
+        "competences": ["integration-reseau","sans-fil","avant-vente"],
         "periode": {"fr": "2014 - 2017", "en": "2014 - 2017"},
         "poste": {"fr": "Ingénieur intégration (apprenti)", "en": "Integration Engineer (apprentice)"},
         "organisation": {"fr": "Exaprobe-Econocom, Rennes", "en": "Exaprobe-Econocom, Rennes"},

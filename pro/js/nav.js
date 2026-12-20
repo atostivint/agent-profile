@@ -40,10 +40,14 @@
    - il est idempotent : une garde en deuxieme instruction, et le rejeu ne
      change rien.
 
-   Navigation : des ancres natives, pas de defilement en JavaScript. pro.css
-   porte deja scroll-behavior: smooth et le desactive sous
+   Navigation : des ancres natives, pas de defilement en JavaScript pour un
+   clic. pro.css porte deja scroll-behavior: smooth et le desactive sous
    prefers-reduced-motion ; l'ancre pose le fragment, ce qui donne un lien
-   profond partageable et un historique correct, sans intercepter le clic.
+   profond partageable et un historique correct, sans intercepter le clic. La
+   seule exception est le saut direct /#ancre : les polices arrivent apres lui,
+   la cible se deplace pendant le defilement lisse, et pro.css ne peut pas
+   corriger une position deja animee. Le module repose l'ancre une fois quand
+   les polices sont pretes (voir plus bas), sans toucher aux clics.
 
    Accessibilite, ce qui est tenu et ce qui ne l'est pas :
    - le nom accessible du bouton de repli reste "Sommaire"/"Contents" : l'echo
@@ -227,6 +231,95 @@
      derriere elle. Pose une fois, sans valeur pour la langue ni pour le
      defilement. */
   document.documentElement.setAttribute('data-nav', '1');
+
+  /* Le saut direct sur /#ancre part avant que les polices aient fini de placer
+     le texte. La cible remonte alors de plusieurs centaines de pixels pendant
+     le defilement lisse de pro.css : l'animation s'arrete sur la position
+     d'avant le replacement de la fonte, au-dessus de la section visee. Un clic
+     sur la barre n'a pas ce probleme, la page est deja chargee. Le repli ne
+     concerne donc que ce saut initial : des que les polices sont pretes et que
+     deux images ont laisse la mise en page se stabiliser, on repose l'ancre une
+     fois sans animation, pour que le retrait de pro.css s'applique a la
+     position finale. Une cible deja bien placee n'est pas touchee, et un
+     fragment change entre-temps laisse la correction a l'ecart.
+
+     Deux gardes tiennent cette reposee. Un geste de l'utilisateur pendant
+     l'attente est souverain : molette, toucher, fleches, PageUp/PageDown,
+     Home/End et Espace posent un drapeau, et les ecouteurs ne vivent que le
+     temps de l'attente. Ensuite, une police qui ne repond jamais ne doit pas
+     bloquer le repli : un delai de secours de 1,5 s borne l'attente, et la
+     correction part a la premiere des deux. */
+  var ancreInitiale = location.hash.slice(1);
+  if (ancreInitiale) {
+    var cibleInitiale = null;
+    try { cibleInitiale = document.getElementById(decodeURIComponent(ancreInitiale)); }
+    catch (e) { cibleInitiale = null; }
+    if (cibleInitiale) {
+      var gesteUtilisateur = false;
+      var touchesDefilement = [
+        'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight',
+        'PageDown', 'PageUp', 'Home', 'End', ' ', 'Spacebar'
+      ];
+      function geste() { gesteUtilisateur = true; }
+      function touche(ev) {
+        if (touchesDefilement.indexOf(ev.key) !== -1) { geste(); }
+      }
+      window.addEventListener('wheel', geste, { passive: true });
+      window.addEventListener('touchstart', geste, { passive: true });
+      window.addEventListener('keydown', touche);
+
+      function retirerGestes() {
+        window.removeEventListener('wheel', geste);
+        window.removeEventListener('touchstart', geste);
+        window.removeEventListener('keydown', touche);
+      }
+
+      function corriger() {
+        retirerGestes();
+        if (gesteUtilisateur) { return; }
+        if (location.hash.slice(1) !== ancreInitiale) { return; }
+        var haut = cibleInitiale.getBoundingClientRect().top;
+        if (haut < 40 || haut > 70) {
+          cibleInitiale.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      }
+
+      /* Une fois les polices pretes, l'animation native de l'ancre peut encore
+         tourner : une correction posee sur deux images serait ecrasee par la
+         suite du deplacement. On attend la fin du defilement : scrollend quand
+         il existe, sinon 100 ms sans evenement scroll. Le delai de secours
+         reste le plafond absolu, pose des l'init, avant meme les polices. */
+      var correctionFaite = false;
+      var minuteurCalme = 0;
+
+      function surScroll() {
+        if (correctionFaite) { return; }
+        clearTimeout(minuteurCalme);
+        minuteurCalme = setTimeout(terminer, 100);
+      }
+
+      function terminer() {
+        if (correctionFaite) { return; }
+        correctionFaite = true;
+        clearTimeout(minuteurCalme);
+        clearTimeout(delaiSecours);
+        window.removeEventListener('scroll', surScroll);
+        window.removeEventListener('scrollend', terminer);
+        corriger();
+      }
+
+      var delaiSecours = setTimeout(terminer, 1500);
+      var policesPretes = document.fonts && document.fonts.ready
+        ? Promise.race([Promise.resolve(document.fonts.ready),
+            new Promise(function (resoudre) { setTimeout(resoudre, 1500); })])
+        : Promise.resolve();
+      Promise.resolve(policesPretes).then(function () {
+        if (correctionFaite) { return; }
+        window.addEventListener('scroll', surScroll, { passive: true });
+        if ('onscrollend' in window) { window.addEventListener('scrollend', terminer); }
+      });
+    }
+  }
 
   /* --------------------------------------------------------------- langue */
 

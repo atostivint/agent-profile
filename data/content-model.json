@@ -112,7 +112,8 @@
       "disponibilite": [
         "legacy/index.html[.retro-avail]",
         "index.md#Availability",
-        "legacy/index.html[machine-signal]"
+        "legacy/index.html[machine-signal]",
+        "index.html#disponibilite"
       ],
       "contact": [
         "legacy/index.html[.retro-contact]",

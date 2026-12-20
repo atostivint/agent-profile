@@ -23,8 +23,8 @@
    below.
 
    The page of the tenth control is the one in the repository. Controls
-   eleven to fourteen (pro_hero, pro_missions, pro_fitcheck, pro_contact,
-   ticket at-agent-profile#159) read that same page through the same
+   eleven to fifteen (pro_hero, pro_missions, pro_fitcheck, pro_contact,
+   pro_dispo, tickets at-agent-profile#159 and #165) read that same page through the same
    lirePage() protocol: they compare the Pro blocks that the js/model-pro-*.js
    hydration modules rewrite, so the static fallback cannot drift from the
    model silently. The bench, and
@@ -1357,8 +1357,8 @@ function executerControles() {
      des liens (aria-label et infobulles, carte #149) et le libelle du bouton
      de chat (contact.chatDirect, carte #143) sont de la presentation que le
      modele ne porte pas sous cette forme : ils ne sont pas compares.
-     disponibilite n'a pas de contrepartie sur la page Pro : rien a
-     comparer, l'ecart est documente dans pro/MODULES.md. */
+     La disponibilite a desormais sa contrepartie sur la page Pro (#165),
+     comparee par le controle 15 ci-dessous. */
   verifier('pro_contact', constats => {
     const lue = pagePro(constats);
     if (!lue) return '';
@@ -1513,7 +1513,52 @@ function executerControles() {
     return 'email (2 ancres), ' + liens.length + ' URLs de liens (2 listees), ' + appels.length +
       ' colonnes d appels et noteCoco identiques au modele dans les deux langues, page lue : ' + lue.origine + ' (sha256 ' + lue.empreinte + ')';
   });
-}
+
+  /* 15. disponibilite (at-agent-profile#165) : la decision Sidetone a ajoute
+     un bloc #disponibilite dans #contact et aligne la puce .status-dispo du
+     hero sur disponibilite.statut. Les deux sont rendus en paire l-fr / l-en,
+     hydrates par js/model-pro-dispo.js et figes en HTML statique comme repli.
+     Sans ce controle, une divergence du repli passerait inapercue des que le
+     fetch echoue. Rien n'est compare de plus : situation, preavis et date de
+     demarrage ne sont pas des champs du modele, ils restent sur demande. */
+  verifier('pro_dispo', constats => {
+    const lue = pagePro(constats);
+    if (!lue) return '';
+    const html = lue.html;
+    const d = modele.disponibilite;
+    if (!estObjet(d)) {
+      constats.push('disponibilite absent du modele : la puce et le bloc de la page ne peuvent plus etre compares');
+      return '';
+    }
+    const statut = html.match(/<span class="status-dispo">([\s\S]*?)<\/p>/);
+    if (!statut) {
+      constats.push('index.html : la puce .status-dispo du hero est introuvable, disponibilite.statut ne peut plus etre compare');
+    } else {
+      const paire = paireDe(statut[1]);
+      for (const lang of LANGUES) {
+        const attendu = netTexte(texteDe(d.statut, lang));
+        if (attendu && netTexte(paire[lang]) !== attendu) {
+          constats.push('index.html : la puce .status-dispo ne suit pas disponibilite.statut.' + lang +
+            ' du modele. Page : ' + JSON.stringify(paire[lang]) + ' / Modele : ' + JSON.stringify(attendu));
+        }
+      }
+    }
+    const bloc = html.match(/<div class="contact-dispo" id="disponibilite">([\s\S]*?)<\/div>/);
+    if (!bloc) {
+      constats.push('index.html : le bloc #disponibilite est introuvable, disponibilite.texte ne peut plus etre compare');
+    } else {
+      const paire = paireDe(bloc[1]);
+      for (const lang of LANGUES) {
+        const attendu = netTexte(texteDe(d.texte, lang));
+        if (attendu && netTexte(paire[lang]) !== attendu) {
+          constats.push('index.html : le bloc #disponibilite ne suit pas disponibilite.texte.' + lang +
+            ' du modele. Page : ' + JSON.stringify(paire[lang]) + ' / Modele : ' + JSON.stringify(attendu));
+        }
+      }
+    }
+    if (constats.length) return '';
+    return 'puce .status-dispo et bloc #disponibilite identiques a disponibilite.statut et disponibilite.texte dans les deux langues, page lue : ' + lue.origine + ' (sha256 ' + lue.empreinte + ')';
+  });}
 
 /* La page que le dixieme controle compare au registre, et d ou elle vient.
 
@@ -2031,7 +2076,20 @@ const MUTANTS = [
     controle: 'pro_contact',
     marqueur: 'contact.email',
   },
-];
+  {
+    nom: 'disponibilite.statut.fr du modele modifie',
+    appliquer: m => { m.disponibilite.statut.fr = 'mutant sur demande'; },
+    constat: m => 'disponibilite.statut.fr = ' + JSON.stringify(m.disponibilite.statut.fr),
+    controle: 'pro_dispo',
+    marqueur: 'disponibilite.statut.fr',
+  },
+  {
+    nom: 'disponibilite.texte.en du modele modifie',
+    appliquer: m => { m.disponibilite.texte.en = 'A sentence invented by the mutant.'; },
+    constat: m => 'disponibilite.texte.en = ' + JSON.stringify(m.disponibilite.texte.en),
+    controle: 'pro_dispo',
+    marqueur: 'disponibilite.texte.en',
+  },];
 
 /* The command line is a control too: a flag nobody knows must not silently
    mean "check the healthy model", and a directory must give a report rather

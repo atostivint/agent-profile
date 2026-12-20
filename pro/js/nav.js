@@ -40,10 +40,14 @@
    - il est idempotent : une garde en deuxieme instruction, et le rejeu ne
      change rien.
 
-   Navigation : des ancres natives, pas de defilement en JavaScript. pro.css
-   porte deja scroll-behavior: smooth et le desactive sous
+   Navigation : des ancres natives, pas de defilement en JavaScript pour un
+   clic. pro.css porte deja scroll-behavior: smooth et le desactive sous
    prefers-reduced-motion ; l'ancre pose le fragment, ce qui donne un lien
-   profond partageable et un historique correct, sans intercepter le clic.
+   profond partageable et un historique correct, sans intercepter le clic. La
+   seule exception est le saut direct /#ancre : les polices arrivent apres lui,
+   la cible se deplace pendant le defilement lisse, et pro.css ne peut pas
+   corriger une position deja animee. Le module repose l'ancre une fois quand
+   les polices sont pretes (voir plus bas), sans toucher aux clics.
 
    Accessibilite, ce qui est tenu et ce qui ne l'est pas :
    - le nom accessible du bouton de repli reste "Sommaire"/"Contents" : l'echo
@@ -227,6 +231,37 @@
      derriere elle. Pose une fois, sans valeur pour la langue ni pour le
      defilement. */
   document.documentElement.setAttribute('data-nav', '1');
+
+  /* Le saut direct sur /#ancre part avant que les polices aient fini de placer
+     le texte. La cible remonte alors de plusieurs centaines de pixels pendant
+     le defilement lisse de pro.css : l'animation s'arrete sur la position
+     d'avant le replacement de la fonte, au-dessus de la section visee. Un clic
+     sur la barre n'a pas ce probleme, la page est deja chargee. Le repli ne
+     concerne donc que ce saut initial : des que les polices sont pretes et que
+     deux images ont laisse la mise en page se stabiliser, on repose l'ancre une
+     fois sans animation, pour que le retrait de pro.css s'applique a la
+     position finale. Une cible deja bien placee n'est pas touchee, et un
+     fragment change entre-temps laisse la correction a l'ecart. */
+  var ancreInitiale = location.hash.slice(1);
+  if (ancreInitiale) {
+    var cibleInitiale = null;
+    try { cibleInitiale = document.getElementById(decodeURIComponent(ancreInitiale)); }
+    catch (e) { cibleInitiale = null; }
+    if (cibleInitiale) {
+      var policesPretes = document.fonts ? document.fonts.ready : null;
+      Promise.resolve(policesPretes).then(function () {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            if (location.hash.slice(1) !== ancreInitiale) { return; }
+            var haut = cibleInitiale.getBoundingClientRect().top;
+            if (haut < 40 || haut > 70) {
+              cibleInitiale.scrollIntoView({ block: 'start', behavior: 'instant' });
+            }
+          });
+        });
+      });
+    }
+  }
 
   /* --------------------------------------------------------------- langue */
 

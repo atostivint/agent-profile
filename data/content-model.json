@@ -11,8 +11,8 @@
       "experiences": 5,
       "formations": 2,
       "liensContact": 5,
-      "registre": 140,
-      "registreSansDefinition": 8
+      "registre": 139,
+      "registreSansDefinition": 7
     },
     "sources": [
       {
@@ -1875,8 +1875,8 @@
         "cle": "linux",
         "libelle": {"fr": "Linux", "en": "Linux"},
         "definition": {
-          "fr": "Linux au quotidien, du shell sur les machines clients à mon cluster k3s.",
-          "en": "Linux day to day, from the shell on customer machines to my k3s cluster."
+          "fr": "Linux au quotidien, du shell sur les machines clients à mon cluster k3s, et Linux comme socle de référence dans les standards d'infrastructure de la mission secteur public, depuis novembre 2026 : une référence d'architecture, pas une administration quotidienne.",
+          "en": "Linux day to day, from the shell on customer machines to my k3s cluster, and Linux as the reference baseline in the infrastructure standards of the public-sector engagement, since November 2026: an architecture reference, not day-to-day administration."
         }
       },
       {
@@ -2055,11 +2055,6 @@
       {
         "cle": "standards-d-infrastructure",
         "libelle": {"fr": "standards d'infrastructure", "en": "infrastructure standards"},
-        "definition": null
-      },
-      {
-        "cle": "debian",
-        "libelle": {"fr": "Debian", "en": "Debian"},
         "definition": null
       },
       {
@@ -2826,7 +2821,7 @@
     "experiences": [
       {
         "id": "secteur-public",
-        "competences": ["reseau","stockage","automatisation","architecture-technique","standards-d-infrastructure","debian","apache","tls","nfs","cadrage-et-chiffrage","coordination-technique"],
+        "competences": ["reseau","stockage","automatisation","architecture-technique","standards-d-infrastructure","linux","apache","tls","nfs","cadrage-et-chiffrage","coordination-technique"],
         "periode": {"fr": "nov. 2026 à aujourd'hui", "en": "Nov 2026 to Present"},
         "poste": {"fr": "Architecte Cloud Souverain", "en": "Sovereign Cloud Architect"},
         "organisation": {"fr": "Mission confidentielle - secteur public", "en": "Confidential engagement - public sector"},

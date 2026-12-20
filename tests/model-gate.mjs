@@ -1955,10 +1955,16 @@ const MUTANTS = [
   },
   {
     nom: 'une puce retiree et une autre doublee, le meme total',
-    page: html => html
-      .replace('<li class="tag" data-skill="ec2">EC2</li>', '')
-      .replace('<li class="tag" data-skill="nat">NAT</li>',
-        '<li class="tag" data-skill="nat">NAT</li><li class="tag" data-skill="nat">NAT</li>'),
+    /* at-agent-profile#166 : les puces ec2 et nat portent desormais leur infobulle
+       (class tag tag-tip, tag-name, tag-tip-text). Le scenario vise la puce entiere
+       pour garder son intention : retirer une puce et en doubler une autre a effectif
+       constant, ce que le seul compte total ne peut pas voir. */
+    page: html => {
+      const ec2 = html.match(/<li class="tag tag-tip" data-skill="ec2">[\s\S]*?<\/li>/);
+      const nat = html.match(/<li class="tag tag-tip" data-skill="nat">[\s\S]*?<\/li>/);
+      if (!ec2 || !nat) { return html; }
+      return html.replace(ec2[0], '').replace(nat[0], nat[0] + nat[0]);
+    },
     constatPage: html => (html.match(/data-skill="nat"/g) || []).length + ' puces nat, ' +
       (html.match(/data-skill="ec2"/g) || []).length + ' puces ec2, ' +
       (html.match(/data-skill="/g) || []).length + ' puces nommees',

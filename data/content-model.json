@@ -12,7 +12,7 @@
       "formations": 2,
       "liensContact": 5,
       "registre": 116,
-      "registreSansDefinition": 79
+      "registreSansDefinition": 21
     },
     "sources": [
       {
@@ -1162,32 +1162,50 @@
       {
         "cle": "ec2",
         "libelle": {"fr": "EC2", "en": "EC2"},
-        "definition": null
+        "definition": {
+          "fr": "EC2 en build et en run chez Cloudreach, puis chez DoiT International de 2020 à 2025 sur le dimensionnement, le réseau et le load balancing des environnements clients.",
+          "en": "EC2 at Cloudreach in build and run, then at DoiT International 2020 to 2025 on sizing, networking and load balancing in customer environments."
+        }
       },
       {
         "cle": "ecs",
         "libelle": {"fr": "ECS", "en": "ECS"},
-        "definition": null
+        "definition": {
+          "fr": "ECS en accompagnement chez DoiT International de 2020 à 2025, du choix de l'outil de conteneurisation au pipeline puis à l'orchestration, et un peu en build chez Cloudreach.",
+          "en": "ECS in customer support at DoiT International 2020 to 2025, from choosing the containerisation tool through the pipeline to orchestration, and a little in build at Cloudreach."
+        }
       },
       {
         "cle": "rds",
         "libelle": {"fr": "RDS", "en": "RDS"},
-        "definition": null
+        "definition": {
+          "fr": "RDS en MariaDB et PostgreSQL chez un client de Cloudreach, et de la migration de bases au Database Migration Service chez un second : installation, configuration, optimisation et incident, côté administration plutôt que côté développement applicatif.",
+          "en": "RDS in MariaDB and PostgreSQL at one Cloudreach client, and database migration through Database Migration Service at a second: installation, configuration, optimisation and incident response, on the administration side rather than application development."
+        }
       },
       {
         "cle": "elb-alb",
         "libelle": {"fr": "ELB/ALB", "en": "ELB/ALB"},
-        "definition": null
+        "definition": {
+          "fr": "ELB et ALB : le load balancing lui-même, monté et exploité chez Cloudreach, puis chez DoiT International de 2020 à 2025 sur les problèmes de load balancing et de réseau des environnements clients.",
+          "en": "ELB and ALB: load balancing itself, built and run at Cloudreach, then at DoiT International 2020 to 2025 on load balancing and networking problems in customer environments."
+        }
       },
       {
         "cle": "s3",
         "libelle": {"fr": "S3", "en": "S3"},
-        "definition": null
+        "definition": {
+          "fr": "S3 comme datalake chez un client de Cloudreach : Firehose en amont, Glue et Redshift en aval, et les interactions IAM entre les éléments, dont l'orchestration Tableau.",
+          "en": "S3 as a datalake at a Cloudreach client: Firehose upstream, Glue and Redshift downstream, and the IAM interactions between the pieces, Tableau orchestration included."
+        }
       },
       {
         "cle": "dynamodb",
         "libelle": {"fr": "DynamoDB", "en": "DynamoDB"},
-        "definition": null
+        "definition": {
+          "fr": "DynamoDB connu par la certification AWS Developer et par les architectures serverless que j'ai suivies : je sais expliquer le modèle NoSQL, repérer un point chaud et dire quand une table ne remplace pas une base relationnelle.",
+          "en": "DynamoDB known through the AWS Developer certification and the serverless architectures I have worked around: I can explain the NoSQL model, spot a hot partition and say when a table is no substitute for a relational database."
+        }
       },
       {
         "cle": "lambda",
@@ -1216,32 +1234,50 @@
       {
         "cle": "entra-id",
         "libelle": {"fr": "Entra ID", "en": "Entra ID"},
-        "definition": null
+        "definition": {
+          "fr": "Entra ID côté reseller Azure chez DoiT International de 2020 à 2025 : Azure AD Connect, synchronisation des comptes vers GCP et accompagnement des clients sur leurs identités.",
+          "en": "Entra ID on the Azure reseller side at DoiT International 2020 to 2025: Azure AD Connect, account sync towards GCP and customer support on their identities."
+        }
       },
       {
         "cle": "app-service",
         "libelle": {"fr": "App Service", "en": "App Service"},
-        "definition": null
+        "definition": {
+          "fr": "App Service en accompagnement chez DoiT International de 2020 à 2025 : des études et des clients à débloquer, sans déploiement en propre.",
+          "en": "App Service in customer support at DoiT International 2020 to 2025: studies and customers to unblock, with nothing deployed myself."
+        }
       },
       {
         "cle": "cosmos-db",
         "libelle": {"fr": "Cosmos DB", "en": "Cosmos DB"},
-        "definition": null
+        "definition": {
+          "fr": "Cosmos DB étudié et discuté avec des clients de DoiT International de 2020 à 2025, sans déploiement en propre.",
+          "en": "Cosmos DB studied and discussed with DoiT International customers from 2020 to 2025, with nothing deployed myself."
+        }
       },
       {
         "cle": "static-web-apps",
         "libelle": {"fr": "Static Web Apps", "en": "Static Web Apps"},
-        "definition": null
+        "definition": {
+          "fr": "Mon CV est servi par Azure Static Web Apps, déploiement et domaine compris.",
+          "en": "My CV is served by Azure Static Web Apps, deployment and domain included."
+        }
       },
       {
         "cle": "azure-sql",
         "libelle": {"fr": "Azure SQL", "en": "Azure SQL"},
-        "definition": null
+        "definition": {
+          "fr": "Azure SQL, du même ordre que RDS dans mes compétences : une migration de Flexible Server chez un client de DoiT, avec un certificat SSL qui ne correspondait pas.",
+          "en": "Azure SQL, much the same as RDS in my skills: one Flexible Server migration at a DoiT customer, with an SSL certificate that did not match."
+        }
       },
       {
         "cle": "key-vault",
         "libelle": {"fr": "Key Vault", "en": "Key Vault"},
-        "definition": null
+        "definition": {
+          "fr": "Key Vault utilisé surtout dans mes environnements d'entraînement Azure : sortir les secrets du code et les faire tourner.",
+          "en": "Key Vault used mostly in my Azure training environments: getting secrets out of the code and rotating them."
+        }
       },
       {
         "cle": "azure-ai",
@@ -1254,27 +1290,42 @@
       {
         "cle": "cloud-iam",
         "libelle": {"fr": "Cloud IAM", "en": "Cloud IAM"},
-        "definition": null
+        "definition": {
+          "fr": "Cloud IAM partout dans le support GCP chez DoiT International de 2020 à 2025 : l'équivalent d'IAM côté AWS, par lequel tout passe, comptes de service et rôles en tête.",
+          "en": "Cloud IAM throughout GCP support at DoiT International 2020 to 2025: the AWS IAM counterpart that everything goes through, service accounts and roles first."
+        }
       },
       {
         "cle": "compute-engine",
         "libelle": {"fr": "Compute Engine", "en": "Compute Engine"},
-        "definition": null
+        "definition": {
+          "fr": "Compute Engine dans le support GCP chez DoiT International de 2021 à 2022 : instances, quotas, et une migration de VM forcée après un goulot d'étranglement de stockage, réglée par la live migration de GCP et non par une réparation de l'instance.",
+          "en": "Compute Engine in GCP support at DoiT International 2021 to 2022: instances, quotas, and a VM migration forced after a storage bottleneck, settled by GCP live migration rather than by repairing the instance."
+        }
       },
       {
         "cle": "cloud-storage",
         "libelle": {"fr": "Cloud Storage", "en": "Cloud Storage"},
-        "definition": null
+        "definition": {
+          "fr": "Cloud Storage chez les clients GCP de DoiT, de 2021 à 2023 : politiques de bucket, accès aux objets, redirections et quotas.",
+          "en": "Cloud Storage across DoiT's GCP customers, 2021 to 2023: bucket policies, object access, redirects and quotas."
+        }
       },
       {
         "cle": "cloud-sql",
         "libelle": {"fr": "Cloud SQL", "en": "Cloud SQL"},
-        "definition": null
+        "definition": {
+          "fr": "Cloud SQL chez les clients GCP de DoiT, de 2020 à 2022 : connectivité VPN, VPC partagé, sauvegardes bloquées, et des escalades chez le support Google parce que l'instance ne se répare pas depuis la console.",
+          "en": "Cloud SQL across DoiT's GCP customers, 2020 to 2022: VPN connectivity, shared VPC, stuck backups, and escalations to Google support because the instance cannot be repaired from the console."
+        }
       },
       {
         "cle": "cloud-run",
         "libelle": {"fr": "Cloud Run", "en": "Cloud Run"},
-        "definition": null
+        "definition": {
+          "fr": "Cloud Run chez les clients GCP de DoiT, en 2021 et 2022 : variables d'environnement au démarrage, accès aux services tiers, plusieurs services dans une même plateforme.",
+          "en": "Cloud Run across DoiT's GCP customers in 2021 and 2022: environment variables at startup, access to third-party services, several services on one platform."
+        }
       },
       {
         "cle": "gke",
@@ -1287,12 +1338,18 @@
       {
         "cle": "cloud-functions",
         "libelle": {"fr": "Cloud Functions", "en": "Cloud Functions"},
-        "definition": null
+        "definition": {
+          "fr": "Cloud Functions chez les clients GCP de DoiT en 2021 : déploiement sous compte de service, journaux manquants et connexion à une base MySQL managée.",
+          "en": "Cloud Functions across DoiT's GCP customers in 2021: deployment under a service account, missing logs and a connection to a managed MySQL database."
+        }
       },
       {
         "cle": "multi-cloud",
         "libelle": {"fr": "multi-cloud", "en": "multi-cloud"},
-        "definition": null
+        "definition": {
+          "fr": "Multi-cloud tel que je l'ai pratiqué : AWS, Azure et GCP chez les clients de DoiT, avec un cloud principal par client et des arbitrages entre les trois.",
+          "en": "Multi-cloud as I have practised it: AWS, Azure and GCP at DoiT customers, with one main cloud per customer and trade-offs across the three."
+        }
       },
       {
         "cle": "landing-zones",
@@ -1305,22 +1362,34 @@
       {
         "cle": "datalakes",
         "libelle": {"fr": "datalakes", "en": "datalakes"},
-        "definition": null
+        "definition": {
+          "fr": "Datalakes abordés par les fondations : ingestion, stockage, droits et orchestration, sur le datalake d'un client de Cloudreach, aux côtés de ses data engineers.",
+          "en": "Datalakes approached from the foundations: ingestion, storage, rights and orchestration, on a Cloudreach client's datalake, alongside its data engineers."
+        }
       },
       {
         "cle": "scalabilite",
         "libelle": {"fr": "scalabilité", "en": "scalability"},
-        "definition": null
+        "definition": {
+          "fr": "Scalabilité : le dimensionnement des environnements clients, des quotas de service aux limites d'API d'AWS et aux métriques CloudWatch, chez DoiT de 2020 à 2025.",
+          "en": "Scalability: sizing customer environments, from service quotas to AWS API limits and CloudWatch metrics, at DoiT 2020 to 2025."
+        }
       },
       {
         "cle": "haute-disponibilite",
         "libelle": {"fr": "haute disponibilité", "en": "high availability"},
-        "definition": null
+        "definition": {
+          "fr": "Haute disponibilité : les revues Well-Architected chez DoiT de 2020 à 2025, et des architectures disponibles implémentées chez des clients de Cloudreach.",
+          "en": "High availability: the Well-Architected reviews at DoiT 2020 to 2025, and available architectures implemented at Cloudreach customers."
+        }
       },
       {
         "cle": "reprise-apres-sinistre",
         "libelle": {"fr": "reprise après sinistre", "en": "disaster recovery"},
-        "definition": null
+        "definition": {
+          "fr": "Reprise après sinistre : des clients accompagnés sur leur plan de reprise, avec la limite que je n'ai pas appliqué un plan de bout en bout moi-même.",
+          "en": "Disaster recovery: customers taken through their recovery plan, with the limit that I have not run a plan end to end myself."
+        }
       },
       {
         "cle": "finops",
@@ -1341,32 +1410,50 @@
       {
         "cle": "durcissement",
         "libelle": {"fr": "durcissement", "en": "hardening"},
-        "definition": null
+        "definition": {
+          "fr": "Durcissement par les images : des pipelines d'images dorées qui durcissent les machines avant qu'elles n'arrivent en production, chez Cloudreach et chez DoiT.",
+          "en": "Hardening through images: golden image pipelines that harden machines before they reach production, at Cloudreach and DoiT."
+        }
       },
       {
         "cle": "gestion-des-secrets",
         "libelle": {"fr": "gestion des secrets", "en": "secrets management"},
-        "definition": null
+        "definition": {
+          "fr": "Gestion des secrets chez Cloudreach et chez DoiT : Secrets Manager et les paramètres de Systems Manager pour sortir les secrets du code et les faire tourner.",
+          "en": "Secrets management at Cloudreach and DoiT: Secrets Manager and Systems Manager parameters to get secrets out of the code and rotate them."
+        }
       },
       {
         "cle": "chiffrement",
         "libelle": {"fr": "chiffrement", "en": "encryption"},
-        "definition": null
+        "definition": {
+          "fr": "Chiffrement : des clés gérées côté AWS, et une PKI que je sais tenir de bout en bout, certificats et OpenSSL compris.",
+          "en": "Encryption: AWS-managed keys, and a PKI I can run end to end, certificates and OpenSSL included."
+        }
       },
       {
         "cle": "cspm",
         "libelle": {"fr": "CSPM", "en": "CSPM"},
-        "definition": null
+        "definition": {
+          "fr": "CSPM au sens où je l'ai pratiqué : GuardDuty et CloudTrail rassemblés pour en sortir des signaux, sur les environnements AWS de Cloudreach et de DoiT.",
+          "en": "CSPM as I have practised it: GuardDuty and CloudTrail gathered to produce signals, on the AWS environments of Cloudreach and DoiT."
+        }
       },
       {
         "cle": "audit",
         "libelle": {"fr": "audit", "en": "audit"},
-        "definition": null
+        "definition": {
+          "fr": "Audit : CloudTrail et les journaux de service pour reconstituer ce qui s'est passé sur un environnement client, chez DoiT de 2020 à 2025.",
+          "en": "Audit: CloudTrail and service logs to reconstruct what happened on a customer environment, at DoiT 2020 to 2025."
+        }
       },
       {
         "cle": "reponse-a-incident",
         "libelle": {"fr": "réponse à incident", "en": "incident response"},
-        "definition": null
+        "definition": {
+          "fr": "Réponse à incident : intervenir vite, comprendre vite et accompagner le client pendant et après, beaucoup chez DoiT, un peu chez Cloudreach.",
+          "en": "Incident response: move fast, understand fast and stay with the customer during and after, mostly at DoiT, a little at Cloudreach."
+        }
       },
       {
         "cle": "modelisation-tco",
@@ -1395,7 +1482,10 @@
       {
         "cle": "poc",
         "libelle": {"fr": "POC", "en": "POCs"},
-        "definition": null
+        "definition": {
+          "fr": "POC à la demande des clients, quand il fallait trancher une option : un exemple qui tourne, chez Cloudreach et chez DoiT.",
+          "en": "POCs at customer request, when an option had to be settled: something that runs, at Cloudreach and at DoiT."
+        }
       },
       {
         "cle": "ateliers-techniques",
@@ -1408,32 +1498,50 @@
       {
         "cle": "accompagnement-des-clients",
         "libelle": {"fr": "accompagnement des clients", "en": "customer enablement"},
-        "definition": null
+        "definition": {
+          "fr": "Accompagnement des clients, le fil des cinq ans chez DoiT de 2020 à 2025 : des ateliers aux incidents, sur une base de 300+ environnements clients.",
+          "en": "Customer support, the thread of five years at DoiT 2020 to 2025: from workshops to incidents, across a base of 300+ customer environments."
+        }
       },
       {
         "cle": "conception-vpc-vnet",
         "libelle": {"fr": "conception VPC/VNet", "en": "VPC/VNet design"},
-        "definition": null
+        "definition": {
+          "fr": "Conception de VPC et de VNet accompagnée chez Cloudreach et chez DoiT : plan d'adressage, découpage en environnements et mise en place des réseaux virtuels.",
+          "en": "VPC and VNet design alongside Cloudreach and DoiT: address plan, environment split and virtual network setup."
+        }
       },
       {
         "cle": "routage",
         "libelle": {"fr": "routage", "en": "routing"},
-        "definition": null
+        "definition": {
+          "fr": "Routage dans les trois nuages, et jamais pour les mêmes raisons : AWS, Azure et GCP, chez Cloudreach puis chez les clients de DoiT.",
+          "en": "Routing across all three clouds, never for the same reasons: AWS, Azure and GCP, at Cloudreach then across DoiT customers."
+        }
       },
       {
         "cle": "pare-feu",
         "libelle": {"fr": "pare-feu", "en": "firewalls"},
-        "definition": null
+        "definition": {
+          "fr": "Pare-feu en diagnostic : performance, sécurité et disponibilité réseau chez les clients de Cloudreach et de DoiT.",
+          "en": "Firewalls in diagnosis: performance, security and network availability at Cloudreach and DoiT customers."
+        }
       },
       {
         "cle": "vpn",
         "libelle": {"fr": "VPN", "en": "VPN"},
-        "definition": null
+        "definition": {
+          "fr": "VPN implémenté sur mon propre lab, et vu en diagnostic chez les clients de DoiT, quand des utilisateurs n'atteignent plus leurs instances internes.",
+          "en": "VPN built on my own lab, and seen in diagnosis at DoiT customers when users stop reaching their internal instances."
+        }
       },
       {
         "cle": "direct-connect",
         "libelle": {"fr": "Direct Connect", "en": "Direct Connect"},
-        "definition": null
+        "definition": {
+          "fr": "Direct Connect abordé sur une problématique de connectivité chez un client de DoiT.",
+          "en": "Direct Connect on one connectivity problem at a DoiT customer."
+        }
       },
       {
         "cle": "transit-gateway",
@@ -1446,12 +1554,18 @@
       {
         "cle": "nat",
         "libelle": {"fr": "NAT", "en": "NAT"},
-        "definition": null
+        "definition": {
+          "fr": "NAT Gateway en diagnostic : le coût de sortie, la performance et la disponibilité réseau des environnements clients de DoiT.",
+          "en": "NAT Gateway in diagnosis: egress cost, performance and network availability across DoiT customer environments."
+        }
       },
       {
         "cle": "route-53",
         "libelle": {"fr": "Route 53", "en": "Route 53"},
-        "definition": null
+        "definition": {
+          "fr": "Route 53 dans la landing zone AWS livrée chez Cloudreach, et dans le diagnostic de résolution DNS chez des clients de DoiT.",
+          "en": "Route 53 in the AWS landing zone delivered at Cloudreach, and in DNS resolution diagnosis at DoiT customers."
+        }
       },
       {
         "cle": "terraform",
@@ -1464,7 +1578,10 @@
       {
         "cle": "cloudformation",
         "libelle": {"fr": "CloudFormation", "en": "CloudFormation"},
-        "definition": null
+        "definition": {
+          "fr": "CloudFormation de bout en bout : piles orchestrées par Sceptre chez Cloudreach, ressources personnalisées en Lambda chez un client, et le template qui installait la plateforme reseller chez les clients de DoiT et ouvrait l'export de facturation, avec le CDK pour la même plateforme.",
+          "en": "CloudFormation end to end: stacks orchestrated by Sceptre at Cloudreach, custom Lambda resources at one client, and the template that installed the reseller platform on DoiT customer accounts and switched on the billing export, with CDK for the same platform."
+        }
       },
       {
         "cle": "cdk",
@@ -1485,7 +1602,10 @@
       {
         "cle": "azure-arm",
         "libelle": {"fr": "Azure ARM", "en": "Azure ARM"},
-        "definition": null
+        "definition": {
+          "fr": "ARM dans le sillage de l'IaC AWS : des templates que je sais lire et reprendre, sans la pratique quotidienne de CloudFormation.",
+          "en": "ARM in the wake of AWS IaC: templates I can read and take over, without CloudFormation's day-to-day practice."
+        }
       },
       {
         "cle": "kubernetes-eks-gke",
@@ -1506,7 +1626,10 @@
       {
         "cle": "helm",
         "libelle": {"fr": "Helm", "en": "Helm"},
-        "definition": null
+        "definition": {
+          "fr": "Helm sans en faire mon outil : Flux porte mon cluster k3s, et un chart reste lisible quand il faut le reprendre.",
+          "en": "Helm without making it my tool: Flux runs my k3s cluster, and a chart stays readable when it has to be taken over."
+        }
       },
       {
         "cle": "k3s",
@@ -1519,12 +1642,18 @@
       {
         "cle": "depannage-de-clusters",
         "libelle": {"fr": "dépannage de clusters", "en": "cluster troubleshooting"},
-        "definition": null
+        "definition": {
+          "fr": "Dépannage de clusters chez DoiT, surtout GKE, un peu EKS et un peu AKS : le cluster qui ne rend pas ce qu'on lui demande, et la couche réseau ou stockage en dessous.",
+          "en": "Cluster troubleshooting at DoiT, mostly GKE, some EKS and some AKS: the cluster that stops giving what is asked of it, and the network or storage layer underneath."
+        }
       },
       {
         "cle": "sns-sqs",
         "libelle": {"fr": "SNS/SQS", "en": "SNS/SQS"},
-        "definition": null
+        "definition": {
+          "fr": "SNS et l'écosystème SMTP chez DoiT International de 2020 à 2025 : envoi de SMS et de mails, délivrabilité, debug de ce que le protocole n'explique pas, et des files de messages travaillées avec des collègues.",
+          "en": "SNS and the SMTP ecosystem at DoiT International 2020 to 2025: SMS and mail sending, deliverability, debugging what the protocol does not explain, and message queues worked on with colleagues."
+        }
       },
       {
         "cle": "step-functions",
@@ -1537,27 +1666,42 @@
       {
         "cle": "eventbridge",
         "libelle": {"fr": "EventBridge", "en": "EventBridge"},
-        "definition": null
+        "definition": {
+          "fr": "EventBridge sans jamais le nommer : les événements qui font tourner le serverless, S3, EC2 et Config en tête, et une boucle de Lambda qui a coûté 1 500 euros en six heures chez un client de Cloudreach.",
+          "en": "EventBridge without ever naming it: the events that make serverless run, S3, EC2 and Config first among them, and a Lambda loop that cost a Cloudreach client 1,500 euros in six hours."
+        }
       },
       {
         "cle": "plateformes-evenementielles",
         "libelle": {"fr": "plateformes événementielles", "en": "event-driven platforms"},
-        "definition": null
+        "definition": {
+          "fr": "Plateformes événementielles : Pub/Sub chez Google, Kinesis et Firehose chez AWS, sur des infrastructures en production, jusqu'à l'ingestion du datalake d'un client de Cloudreach.",
+          "en": "Event platforms: Pub/Sub on Google, Kinesis and Firehose on AWS, on production infrastructure, down to the ingestion of a Cloudreach client's datalake."
+        }
       },
       {
         "cle": "cloudwatch",
         "libelle": {"fr": "CloudWatch", "en": "CloudWatch"},
-        "definition": null
+        "definition": {
+          "fr": "CloudWatch en production chez Cloudreach pour les logs et le debug, avec CloudTrail à côté dès qu'un montage serverless refuse un appel pour une raison IAM.",
+          "en": "CloudWatch in production at Cloudreach for logs and debugging, with CloudTrail beside it as soon as a serverless build refuses a call for an IAM reason."
+        }
       },
       {
         "cle": "x-ray",
         "libelle": {"fr": "X-Ray", "en": "X-Ray"},
-        "definition": null
+        "definition": {
+          "fr": "X-Ray mis en place sur les traces d'un montage serverless pour suivre la propagation d'une requête et voir où l'appel accroche.",
+          "en": "X-Ray put in place on serverless traces to follow a request's path and see where a call catches."
+        }
       },
       {
         "cle": "datadog",
         "libelle": {"fr": "Datadog", "en": "Datadog"},
-        "definition": null
+        "definition": {
+          "fr": "Datadog posé sur une partie de mon environnement et sur quelques tickets d'observabilité chez DoiT en 2022.",
+          "en": "Datadog on part of my own environment and on a few observability tickets at DoiT in 2022."
+        }
       },
       {
         "cle": "grafana",
@@ -1570,12 +1714,18 @@
       {
         "cle": "alerting",
         "libelle": {"fr": "alerting", "en": "alerting"},
-        "definition": null
+        "definition": {
+          "fr": "Alerting : poser des alarmes CloudWatch et savoir où chercher quand l'une d'elles tombe, chez les clients de DoiT.",
+          "en": "Alerting: CloudWatch alarms raised, and knowing where to look when one fires, at DoiT customers."
+        }
       },
       {
         "cle": "astreinte",
         "libelle": {"fr": "astreinte", "en": "on-call"},
-        "definition": null
+        "definition": {
+          "fr": "Astreinte vécue chez DoiT de 2020 à 2025, parfois à trois heures du matin, sur des problématiques très spécifiques.",
+          "en": "On-call at DoiT 2020 to 2025, sometimes at three in the morning, on very specific problems."
+        }
       },
       {
         "cle": "rca",
@@ -1588,7 +1738,10 @@
       {
         "cle": "runbooks",
         "libelle": {"fr": "runbooks", "en": "runbooks"},
-        "definition": null
+        "definition": {
+          "fr": "Runbooks sur les environnements clients de DoiT : la procédure écrite qui va de la détection à la sortie d'incident.",
+          "en": "Runbooks across DoiT customer environments: the written procedure from detection to getting out of the incident."
+        }
       },
       {
         "cle": "flux-cd",
@@ -1625,12 +1778,18 @@
       {
         "cle": "codepipeline",
         "libelle": {"fr": "CodePipeline", "en": "CodePipeline"},
-        "definition": null
+        "definition": {
+          "fr": "CodePipeline comme chaîne de déploiement de l'infrastructure en code d'un client de Cloudreach : un commit, un déploiement, sur toute l'infrastructure.",
+          "en": "CodePipeline as the delivery chain for one Cloudreach client's infrastructure as code: a commit, a deployment, across the whole estate."
+        }
       },
       {
         "cle": "codebuild",
         "libelle": {"fr": "CodeBuild", "en": "CodeBuild"},
-        "definition": null
+        "definition": {
+          "fr": "CodeBuild comme étape de build des chaînes d'intégration d'un client de Cloudreach, et en accompagnement de clients chez DoiT International de 2020 à 2025.",
+          "en": "CodeBuild as the build step of one Cloudreach client's integration chains, and in customer support at DoiT International 2020 to 2025."
+        }
       },
       {
         "cle": "serveurs-mcp",
@@ -1691,27 +1850,42 @@
       {
         "cle": "bash",
         "libelle": {"fr": "Bash", "en": "Bash"},
-        "definition": null
+        "definition": {
+          "fr": "Bash au quotidien, du diagnostic sur une instance au script qui rejoue la même chose le lendemain.",
+          "en": "Bash day to day, from diagnosis on an instance to the script that replays it the next day."
+        }
       },
       {
         "cle": "powershell",
         "libelle": {"fr": "PowerShell", "en": "PowerShell"},
-        "definition": null
+        "definition": {
+          "fr": "PowerShell par Active Directory et AWS WorkSpaces, chez Cloudreach : les utilisateurs, les postes et les scripts qui les créent.",
+          "en": "PowerShell through Active Directory and AWS WorkSpaces at Cloudreach: users, workstations and the scripts that create them."
+        }
       },
       {
         "cle": "rust",
         "libelle": {"fr": "Rust", "en": "Rust"},
-        "definition": null
+        "definition": {
+          "fr": "Rust pour mes projets personnels, tronic-printer-app en tête : je développe désormais mon outillage dans ce langage.",
+          "en": "Rust for my personal projects, tronic-printer-app first: my own tooling now gets written in it."
+        }
       },
       {
         "cle": "linux",
         "libelle": {"fr": "Linux", "en": "Linux"},
-        "definition": null
+        "definition": {
+          "fr": "Linux au quotidien, du shell sur les machines clients à mon cluster k3s.",
+          "en": "Linux day to day, from the shell on customer machines to my k3s cluster."
+        }
       },
       {
         "cle": "windows",
         "libelle": {"fr": "Windows", "en": "Windows"},
-        "definition": null
+        "definition": {
+          "fr": "Windows Server par Active Directory et AWS WorkSpaces, sur la landing zone livrée chez Cloudreach.",
+          "en": "Windows Server through Active Directory and AWS WorkSpaces, on the landing zone delivered at Cloudreach."
+        }
       },
       {
         "cle": "active-directory",

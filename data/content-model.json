@@ -12,7 +12,7 @@
       "formations": 2,
       "liensContact": 5,
       "registre": 115,
-      "registreSansDefinition": 5
+      "registreSansDefinition": 2
     },
     "sources": [
       {
@@ -1898,17 +1898,26 @@
       {
         "cle": "reseau",
         "libelle": {"fr": "réseau", "en": "networking"},
-        "definition": null
+        "definition": {
+          "fr": "Réseau dans le cadre de la mission secteur public, depuis novembre 2026 : cadrer les flux et leur matrice, vérifier la compatibilité des composants et suivre la mise en œuvre avec les équipes réseau, sans administration des équipements.",
+          "en": "Networking within the public-sector engagement, since November 2026: framing flows and their matrix, checking component compatibility and following implementation with the network teams, without administering the equipment."
+        }
       },
       {
         "cle": "stockage",
         "libelle": {"fr": "stockage", "en": "storage"},
-        "definition": null
+        "definition": {
+          "fr": "Stockage dans le cadre de la mission secteur public, depuis novembre 2026 : NFS comme référence d'architecture pour le cadrage, la compatibilité des composants et le suivi de la mise en œuvre avec les équipes techniques, sans administration quotidienne.",
+          "en": "Storage within the public-sector engagement, since November 2026: NFS as an architecture reference for framing, component compatibility and implementation follow-up with the technical teams, without day-to-day administration."
+        }
       },
       {
         "cle": "automatisation",
         "libelle": {"fr": "automatisation", "en": "automation"},
-        "definition": null
+        "definition": {
+          "fr": "Automatisation dans le cadre de la mission secteur public, depuis novembre 2026 : principalement la mise en place de standards et la qualification des demandes.",
+          "en": "Automation within the public-sector engagement, since November 2026: mainly setting up standards and qualifying requests."
+        }
       },
       {
         "cle": "gouvernance",
@@ -2639,7 +2648,7 @@
         "periode": {"fr": "nov. 2026 à aujourd'hui", "en": "Nov 2026 to Present"},
         "poste": {"fr": "Architecte Cloud Souverain", "en": "Sovereign Cloud Architect"},
         "organisation": {"fr": "Mission confidentielle - secteur public", "en": "Confidential engagement - public sector"},
-        "perimetre": {"fr": "Périmètre : réseau, stockage et automatisation.", "en": "Scope: networking, storage, and automation."},
+        "perimetre": {"fr": "Périmètre : dossiers d'architecture technique, standards d'infrastructure, coordination des équipes techniques, qualification et chiffrage des demandes.", "en": "Scope: technical architecture documents, infrastructure standards, coordination of the technical teams, qualification and costing of requests."},
         "source": ["legacy/index.html[.retro-tl]", "index.md#Career"]
       },
       {

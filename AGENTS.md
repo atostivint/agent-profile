@@ -47,7 +47,7 @@ I can help with the following, based on work already described below and on my C
 
 *Confidential engagement, public sector · Nov 2026 to Present*
 
-Sovereign Cloud Architect on a confidential public-sector engagement. Scope: networking, storage, and automation.
+Sovereign Cloud Architect on a confidential public-sector engagement. Scope: technical architecture documents, infrastructure standards, coordination of the technical teams, qualification and costing of requests.
 
 ### Career break: platform engineering and self-hosted infrastructure
 

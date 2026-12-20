@@ -103,7 +103,10 @@ const SCALAIRES = [
   { chemin: "competences.entrees[].tags[].competence", formes: ["string"], occurrences: 100 },
   { chemin: "competences.entrees[].tags[].tip", formes: ["null"], occurrences: 71 },
   { chemin: "competences.registre[].cle", formes: ["string"], occurrences: { compteur: "registre" } },
-  { chemin: "competences.registre[].definition", formes: ["null"], occurrences: { compteur: "registreSansDefinition" } },
+  /* at-agent-profile#166 : toutes les entrees du registre portent leur definition
+     (paires fr/en). Une definition null reapparaitrait comme scalaire non declare
+     et ferait rougir paires_fr_en ; meta.compteurs.registreSansDefinition reste lu
+     par le controle 6. */
   { chemin: "contact.appels[].cle", formes: ["string"], occurrences: 2 },
   { chemin: "contact.email", formes: ["string"], occurrences: 1 },
   { chemin: "contact.liens[].cle", formes: ["string"], occurrences: 5 },
@@ -124,7 +127,7 @@ const SCALAIRES = [
   { chemin: "meta.sources[].chemin", formes: ["string"], occurrences: 4 },
   { chemin: "meta.version", formes: ["string"], occurrences: 1 },
   { chemin: "missions[].id", formes: ["string"], occurrences: 6 },
-  { chemin: "parcours.experiences[].id", formes: ["string"], occurrences: 5 },
+  { chemin: "parcours.experiences[].id", formes: ["string"], occurrences: 8 },
   { chemin: "parcours.formation[].id", formes: ["string"], occurrences: 2 },
   { chemin: "preuves[].id", formes: ["string"], occurrences: 4 },
   { chemin: "projetsOpenSource.categories[].id", formes: ["string"], occurrences: 5 },
@@ -1977,18 +1980,17 @@ const MUTANTS = [
     marqueur: m => 'compteur meta.compteurs.registre annonce ' + m.meta.compteurs.registre + ', competences.registre en contient ' + (m.competences.registre.length + 1),
   },
   {
-    nom: 'compteur du registre sans definition, une definition publiee',
+    nom: 'compteur du registre sans definition, une definition retiree',
+    /* at-agent-profile#166 : toutes les definitions sont publiees (compteur a 0).
+       Le mutant retire une definition sans toucher au compteur : le controle 6
+       doit voir l ecart entre le 0 annonce et la lecture derivee. */
     appliquer: m => {
-      const entree = m.competences.registre.find(e => e.definition === null);
-      entree.definition = { fr: 'Definition ajoutee par le mutant', en: 'Definition added by the mutant' };
+      m.competences.registre[0].definition = null;
     },
     constat: m => 'competences.registre sans definition = ' + m.competences.registre.filter(e => e.definition === null).length,
     controle: 'compteurs_declares',
-    marqueur: m => 'compteur meta.compteurs.registreSansDefinition annonce ' + m.meta.compteurs.registreSansDefinition + ', la lecture derivee de ce gate en trouve ' + (m.competences.registre.filter(e => e.definition === null).length - 1),
+    marqueur: m => 'compteur meta.compteurs.registreSansDefinition annonce ' + m.meta.compteurs.registreSansDefinition + ', la lecture derivee de ce gate en trouve ' + (m.competences.registre.filter(e => e.definition === null).length + 1),
   },
-  /* Les trois casses de page que la revue du tour 2 a trouvees vertes. Elles ne
-     touchent pas le modele : elles touchent index.html, que le dixieme
-     controle compare au registre, et le banc les fait tourner sur une copie. */
   {
     nom: 'une deuxieme infobulle dans une puce qui en porte deja une',
     page: html => html.replace(

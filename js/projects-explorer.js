@@ -76,6 +76,90 @@
     }
     return String(value).trim();
   };
+  /* Parite Backport + Split-Pane Pattern (at-agent-profile#172). Le panneau
+     de droite garde le chrome Windows XP, mais il ne montre plus une icone
+     geante la ou la page Pro a un schema : les neuf dessins de pro/visuels/
+     et le boitier BUSY Bar sont lus et injectes ici, exactement comme le module
+     pro/js/explorer-anim.js le fait dans son slot. Aucune fiche n'est recopiee :
+     les noms, descriptions et liens viennent toujours de data/projects.json ;
+     seules les correspondances slug -> fichier et les notes de lecture, qui
+     sont du mere affichage, vivent ici. Un fichier absent replie sur l'icone
+     que la carte porte deja, sans exception ni case vide.
+     Les trois projets sans schema ni boitier (hermes-hindsight-plus,
+     opencode-new-session, ha-carel-pcoweb) gardent leur icone, comme sur la
+     page Pro. Les quatre captures ont deja leur image d'en-tete dans la carte. */
+  const VISUELS = 'pro/visuels/';
+  const ANIMS = 'img/projects/anim/';
+  const SCHEMAS = {
+    'hermes-adaptive-effort': 'd1-hermes-adaptive-effort',
+    'bc250-gateway': 'd2-bc250-gateway',
+    'memedl': 'd3-memedl',
+    'bc250-ansible': 'd4-bc250-ansible',
+    'hermes-model-presets': 'd5-hermes-model-presets',
+    'opencode-model-presets': 'd6-opencode-model-presets',
+    'hermes-plugin-lanes': 'd7-hermes-plugin-lanes',
+    'opencode-a2a': 'd8-opencode-a2a',
+    'hermes-compute-priority': 'd9-hermes-compute-priority'
+  };
+  /* Notes de lecture [fr, en], identiques a celles de explorer-anim.js : elles
+     disent ce qu'on REGARDE dans le visuel, en complement de l'accroche, sans
+     la redire. Un slug absent retombe sur la note de sa famille. */
+  const NOTES = {
+    'hermes-adaptive-effort': [
+      'Lecture du schéma : décision en moins de 2 s vers low, medium ou high, repli direct (fallback) et budget pour le LLM.',
+      'Reading the diagram: a decision in under 2 s towards low, medium or high, a direct fallback and a budget for the LLM.'
+    ],
+    'bc250-gateway': [
+      'Lecture du schéma : trois charges dessinées (interactif, batch, audio temps réel), et la chaîne d’états du nœud : HA Wake, POWER ON, boot de 50 s, READY · STREAM, puis 0 W STANDBY après 90 s idle.',
+      'Reading the diagram: three workloads drawn (interactive, batch, realtime audio), and the node state chain: HA Wake, POWER ON, 50 s boot, READY · STREAM, then 0 W STANDBY after 90 s idle.'
+    ],
+    'memedl': [
+      'Lecture du schéma : cinq étages. L’étage 4 est l’embranchement à trois formats (photo gallery-dl, vidéo yt-dlp bv*+ba, GIF ffprobe sans audio puis ffmpeg) ; les trois branches se rejoignent à l’étage 5, le dossier Memes du NAS, avec renommage atomique.',
+      'Reading the diagram: five stages. Stage 4 is the three-format branch (photo via gallery-dl, video via yt-dlp bv*+ba, GIF via ffprobe with no audio then ffmpeg); the three branches meet again at stage 5, the Memes folder on the NAS, with an atomic rename.'
+    ],
+    'bc250-ansible': [
+      'Lecture du schéma : tuning (CPU, mémoire UMA, courbe thermique, ventilateur) et playbook Ansible convergent vers le BC-250, avec llama-swap, Vulkan, /health et /v1/models.',
+      'Reading the diagram: tuning (CPU, UMA memory, thermal curve, fan) and the Ansible playbook converge on the BC-250, with llama-swap, Vulkan, /health and /v1/models.'
+    ],
+    'hermes-model-presets': [
+      'Lecture du schéma : la requête passe la porte du preset actif (conversation, projet ou défaut), qui autorise, refuse ou accorde un accès temporaire via /preset.',
+      'Reading the diagram: the request passes the active preset gate (chat, project or default), which allows, denies or grants temporary access via /preset.'
+    ],
+    'opencode-model-presets': [
+      'Lecture du schéma : un hook pré-exécution passe chaque requête par la porte du preset (session, projet ou défaut), qui autorise ou refuse, avec retour automatique au défaut.',
+      'Reading the diagram: a pre-exec hook passes each request through the preset gate (session, project or default), which allows or denies, with automatic return to the default.'
+    ],
+    'hermes-plugin-lanes': [
+      'Lecture du schéma : une carte Kanzo est claimée, dispatchée par les lanes via Paseo vers un agent et son modèle, puis done, blocked ou reclaimée après 90 s.',
+      'Reading the diagram: a Kanzo card is claimed, dispatched through lanes via Paseo to an agent and its model, then done, blocked or reclaimed after 90 s.'
+    ],
+    'opencode-a2a': [
+      'Lecture du schéma : a2a_send lit la carte de l’agent (.well-known/agent-card.json), retient l’entrée JSONRPC et s’authentifie en Bearer ; une tâche longue passe par a2a_task.',
+      'Reading the diagram: a2a_send reads the agent card (.well-known/agent-card.json), keeps the JSONRPC entry and authenticates with Bearer; a long task goes through a2a_task.'
+    ],
+    'hermes-compute-priority': [
+      'Lecture du schéma : avant, à priorité égale, la passerelle se bat avec les workers ; après, les workers passent à nice +10 et la passerelle à -5 garde toujours un slot.',
+      'Reading the diagram: before, at equal priority, the gateway fights the workers; after, workers move to nice +10 and the gateway at -5 always keeps a slot.'
+    ],
+    'busybar-apps-dev': [
+      'L’écran 72 × 16 du boîtier officiel, ici une app qui affiche SCAN, T-00 et LOCK.',
+      'The 72 x 16 screen of the official enclosure, here an app showing SCAN, T-00 and LOCK.'
+    ],
+    'busybar-halloween-clock': [
+      'L’écran 72 × 16 du boîtier officiel : arbre nu, citrouille à son pied, lune pâle et bande d’herbe en pixel art.',
+      'The 72 x 16 screen of the official enclosure: bare tree, pumpkin at its foot, pale moon and a strip of grass in pixel art.'
+    ]
+  };
+  const NOTES_DEFAUT = {
+    schema: ['Schéma du projet', 'Project diagram'],
+    busybar: ['Écran de la BUSY Bar', 'BUSY Bar screen']
+  };
+  const visuelFor = project => {
+    const id = project && project.id ? project.id : '';
+    if (SCHEMAS[id]) return { kind: 'schema', file: SCHEMAS[id] };
+    if (id.indexOf('busybar-') === 0) return { kind: 'busybar', file: 'busybar-device' };
+    return null;
+  };
   /* A field of a card: a label and its value, both carried in the two languages
      of the page and written in the one on screen. */
   const node = (tag, cls) => {
@@ -259,6 +343,7 @@
   /* The name under the icon of the list, and the repository the status bar
      names, are read from the rendered node, never recomputed from the file. */
   const select = item => {
+    fermerZoom(false);
     if (!item) return;
     const slug = item.dataset.proj;
     const card = cardOf(slug);
@@ -429,6 +514,193 @@
   /* The repository as projects.md writes it: the owner and the name of the
      repository, read from the link the file publishes. */
   const repoName = url => String(url).replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+
+  /* ------------------------------------------- visuels Pro dans le panneau XP
+
+     Le schema est lu comme du texte et parse par un template : sa feuille
+     <style> scopee arrive intacte, seuls les scripts sont retires, comme dans
+     explorer-anim.js. Chaque figure a sa propre boite, donc une reponse ne
+     peut pas peindre la figure d'un autre projet. Trois echecs sont prevus et traites
+     de la meme facon : fichier absent, reponse en erreur, reseau muet. La
+     boite est masquee, la legende reste, et l'icone de la carte redevient le
+     visuel, exactement comme le repli data-degrade du module Pro. */
+  const injectSvg = (texte, boite, avant) => {
+    const gabarit = node('template');
+    gabarit.innerHTML = texte;
+    const dessin = gabarit.content.querySelector('svg');
+    if (!dessin) return false;
+    gabarit.content.querySelectorAll('script').forEach(s => s.parentNode.removeChild(s));
+    const classes = String(dessin.getAttribute('class') || '').split(/\s+/).filter(Boolean);
+    if (classes.indexOf('ea-svg') < 0) classes.push('ea-svg');
+    dessin.setAttribute('class', classes.join(' '));
+    dessin.setAttribute('aria-hidden', 'true');
+    dessin.setAttribute('focusable', 'false');
+    boite.insertBefore(document.importNode(dessin, true), avant || null);
+    return true;
+  };
+  /* Chaque figure a sa propre boite : une reponse ne peut pas peindre la
+     figure d'un autre projet. Le jeton de generation du module Pro n'a donc
+     pas de sens ici ; seule la presence de la boite dans le document compte,
+     si un rendu complet devait un jour remplacer les cartes. */
+  const chargerSvg = (src, boite, outils, figure) => {
+    const degrade = () => {
+      boite.hidden = true;
+      if (outils) outils.hidden = true;
+      /* Sans dessin, la figure garde sa legende mais ne detient plus le
+         visuel : l'icone de la carte redevient la image principale. */
+      if (figure) figure.dataset.degrade = '1';
+    };
+    if (typeof fetch !== 'function') {
+      degrade();
+      return;
+    }
+    fetch(src, { credentials: 'same-origin' })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(texte => {
+        if (!boite.isConnected) return;
+        if (injectSvg(texte, boite, boite.firstChild)) {
+          const bouton = outils ? outils.querySelector('.proj-visuel-agrandir') : null;
+          if (bouton) bouton.disabled = false;
+        }
+      })
+      .catch(() => { degrade(); });
+  };
+
+  /* La fenetre d'agrandissement, en chrome XP : posee au premier clic seulement,
+     une seule pour toute la page. Le dessin est deplace, pas clone : les fichiers
+     de pro/visuels/ portent des ids (degrades, clips) et une copie les
+     dupliquerait. Fermeture par le bouton, par le fond ou par Echap, avec retour
+     du focus au bouton qui a ouvert la fenetre. */
+  let zoom = null;
+  let zoomCorps = null;
+  let zoomTitre = null;
+  let zoomFermer = null;
+  let zoomDeclencheur = null;
+  let zoomSvg = null;
+  let zoomSource = null;
+
+  const ensureZoom = () => {
+    if (zoom) return;
+    zoom = node('div', 'proj-zoom');
+    zoom.hidden = true;
+    const fenetre = node('div', 'proj-zoom-win');
+    fenetre.setAttribute('role', 'dialog');
+    fenetre.setAttribute('aria-modal', 'true');
+    fenetre.setAttribute('aria-labelledby', 'proj-zoom-titre');
+    const barre = node('div', 'proj-zoom-bar');
+    zoomTitre = node('span', 'proj-zoom-titre');
+    zoomTitre.id = 'proj-zoom-titre';
+    barre.appendChild(zoomTitre);
+    zoomFermer = node('button', 'proj-zoom-fermer');
+    zoomFermer.type = 'button';
+    const croix = node('span');
+    croix.setAttribute('aria-hidden', 'true');
+    croix.textContent = '\u00d7';
+    zoomFermer.appendChild(croix);
+    barre.appendChild(zoomFermer);
+    fenetre.appendChild(barre);
+    zoomCorps = node('div', 'proj-zoom-corps');
+    fenetre.appendChild(zoomCorps);
+    zoom.appendChild(fenetre);
+    document.body.appendChild(zoom);
+    zoomFermer.addEventListener('click', () => fermerZoom());
+    zoom.addEventListener('click', e => { if (e.target === zoom) fermerZoom(); });
+  };
+  const ouvrirZoom = (figure, bouton) => {
+    const boite = figure ? figure.querySelector('.proj-visuel-box') : null;
+    const svg = boite ? boite.querySelector('svg') : null;
+    if (!svg || (zoom && !zoom.hidden)) return;
+    ensureZoom();
+    if (!zoom) return;
+    zoomDeclencheur = bouton || null;
+    zoomSvg = svg;
+    zoomSource = boite;
+    zoomTitre.textContent = (detailName ? detailName.textContent.trim() : '') || figure.dataset.proj;
+    zoomFermer.setAttribute('aria-label', langNow() === 'fr' ? 'Fermer' : 'Close');
+    zoomCorps.appendChild(svg);
+    zoom.hidden = false;
+    zoomFermer.focus();
+  };
+  function fermerZoom(rendreFocus) {
+    if (!zoom || zoom.hidden) return;
+    zoom.hidden = true;
+    if (zoomSvg && zoomSource) zoomSource.insertBefore(zoomSvg, zoomSource.firstChild);
+    zoomSvg = null;
+    zoomSource = null;
+    if (rendreFocus !== false && zoomDeclencheur && document.contains(zoomDeclencheur)) {
+      zoomDeclencheur.focus();
+    }
+    zoomDeclencheur = null;
+  }
+
+  /* Une figure de visuel, unique par carte, inseree avant le nom : la carte
+     garde son .proj-hero (image d'en-tete ou icone) pour les assertions et le
+     repli, mais c'est le schema ou le boitier qui devient le visuel principal. */
+  const appendVisuel = (card, project) => {
+    const visuel = visuelFor(project);
+    if (!visuel) return;
+    const figure = node('figure', 'proj-visuel');
+    figure.dataset.kind = visuel.kind;
+    figure.dataset.proj = project.id;
+    const boite = node('div', 'proj-visuel-box');
+
+    if (visuel.kind === 'busybar') {
+      const ecran = node('picture', 'proj-visuel-ecran');
+      const affiche = node('source');
+      affiche.setAttribute('media', '(prefers-reduced-motion: reduce)');
+      affiche.setAttribute('srcset', srcCatalogue(ANIMS + project.id + '-poster.webp'));
+      const vue = node('img');
+      vue.alt = '';
+      vue.decoding = 'async';
+      vue.setAttribute('width', '288');
+      vue.setAttribute('height', '64');
+      vue.src = srcCatalogue(ANIMS + project.id + '.webp');
+      vue.addEventListener('load', () => { if (figure.isConnected) figure.dataset.ecran = '1'; });
+      vue.addEventListener('error', () => { ecran.hidden = true; figure.dataset.degrade = '1'; });
+      ecran.appendChild(affiche);
+      ecran.appendChild(vue);
+      boite.appendChild(ecran);
+    }
+
+    const outils = node('div', 'proj-visuel-outils');
+    const bouton = node('button', 'proj-visuel-agrandir');
+    bouton.type = 'button';
+    bouton.disabled = true;
+    bouton.setAttribute('aria-haspopup', 'dialog');
+    /* La etiquette du bouton suit la langue par la paire .proj-l, comme le
+       reste du panneau. */
+    const boutonFr = node('span', 'proj-l');
+    boutonFr.dataset.lang = 'fr';
+    boutonFr.textContent = 'Agrandir le schéma';
+    const boutonEn = node('span', 'proj-l');
+    boutonEn.dataset.lang = 'en';
+    boutonEn.textContent = 'Enlarge diagram';
+    bouton.textContent = '';
+    bouton.appendChild(boutonFr);
+    bouton.appendChild(boutonEn);
+    outils.appendChild(bouton);
+    bouton.addEventListener('click', () => ouvrirZoom(figure, bouton));
+    boite.addEventListener('click', () => ouvrirZoom(figure, bouton));
+
+    const note = NOTES[project.id] || NOTES_DEFAUT[visuel.kind];
+    const legende = node('figcaption', 'proj-visuel-note');
+    const noteFr = node('span', 'proj-l');
+    noteFr.dataset.lang = 'fr';
+    noteFr.textContent = note[0];
+    const noteEn = node('span', 'proj-l');
+    noteEn.dataset.lang = 'en';
+    noteEn.textContent = note[1];
+    legende.appendChild(noteFr);
+    legende.appendChild(noteEn);
+
+    figure.appendChild(boite);
+    figure.appendChild(outils);
+    figure.appendChild(legende);
+    card.appendChild(figure);
+
+    chargerSvg(srcCatalogue(VISUELS + visuel.file + '.svg'), boite, outils, figure);
+  };
+
   const cardFor = project => {
     const card = node('article', 'proj-card');
     card.dataset.proj = project.id;
@@ -461,6 +733,9 @@
     }
     fig.appendChild(img);
     card.appendChild(fig);
+    /* Le visuel dedie remplace l'icone geante comme image principale ; la
+       carte garde son .proj-hero comme repli et comme source des assertions. */
+    appendVisuel(card, project);
     const name = node('h3', 'proj-name');
     name.id = nameId;
     name.textContent = project.name;
@@ -502,7 +777,10 @@
     [
       fieldRow('Language / stack', 'Langage / stack', stackEn, stackFr),
       fieldRow('License', 'Licence', licEn, licFr),
-      fieldRow('Maintained', 'Maintenu', bi(project.maintained, 'en'), bi(project.maintained, 'fr')),
+      /* La page Pro ne publie pas ce champ : la source donnait un doute,
+         pas un etat (carte #31). La categorie du catalogue prend la place de
+         cette ligne, sans inventer de fait ni laisser de mention brouillon. */
+      fieldRow('Category', 'Catégorie', bi(project.categoryLabel, 'en'), bi(project.categoryLabel, 'fr')),
       fieldRow('Last update', 'Dernière mise à jour', project.lastUpdate, project.lastUpdate),
       fieldRow('Related app', 'Application liée', bi(project.related, 'en'), bi(project.related, 'fr'))
     ].forEach(row => { if (row) fields.appendChild(row); });
@@ -663,6 +941,13 @@
     }, true);
   }
   document.addEventListener('keydown', e => {
+    /* La fenetre d'agrandissement est modale : Echap la ferme avant de
+       toucher a la fenetre Projets. */
+    if (e.key === 'Escape' && zoom && !zoom.hidden) {
+      e.preventDefault();
+      fermerZoom();
+      return;
+    }
     if (e.key !== 'Escape' || win.hidden) return;
     e.preventDefault();
     /* On the phone Escape leaves the detail screen before it closes the window,
@@ -678,6 +963,9 @@
   document.addEventListener('profile-langchange', () => {
     relabel();
     syncAlts(langNow());
+    if (zoom && !zoom.hidden && zoomFermer) {
+      zoomFermer.setAttribute('aria-label', langNow() === 'fr' ? 'Fermer' : 'Close');
+    }
   });
   /* The layout follows the viewport it is drawn in, at load and on every cross
      of the breakpoint, so a window resized from the desktop to a phone width

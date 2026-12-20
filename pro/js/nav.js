@@ -241,23 +241,56 @@
      deux images ont laisse la mise en page se stabiliser, on repose l'ancre une
      fois sans animation, pour que le retrait de pro.css s'applique a la
      position finale. Une cible deja bien placee n'est pas touchee, et un
-     fragment change entre-temps laisse la correction a l'ecart. */
+     fragment change entre-temps laisse la correction a l'ecart.
+
+     Deux gardes tiennent cette reposee. Un geste de l'utilisateur pendant
+     l'attente est souverain : molette, toucher, fleches, PageUp/PageDown,
+     Home/End et Espace posent un drapeau, et les ecouteurs ne vivent que le
+     temps de l'attente. Ensuite, une police qui ne repond jamais ne doit pas
+     bloquer le repli : un delai de secours de 1,5 s borne l'attente, et la
+     correction part a la premiere des deux. */
   var ancreInitiale = location.hash.slice(1);
   if (ancreInitiale) {
     var cibleInitiale = null;
     try { cibleInitiale = document.getElementById(decodeURIComponent(ancreInitiale)); }
     catch (e) { cibleInitiale = null; }
     if (cibleInitiale) {
-      var policesPretes = document.fonts ? document.fonts.ready : null;
+      var gesteUtilisateur = false;
+      var touchesDefilement = [
+        'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight',
+        'PageDown', 'PageUp', 'Home', 'End', ' ', 'Spacebar'
+      ];
+      function geste() { gesteUtilisateur = true; }
+      function touche(ev) {
+        if (touchesDefilement.indexOf(ev.key) !== -1) { geste(); }
+      }
+      window.addEventListener('wheel', geste, { passive: true });
+      window.addEventListener('touchstart', geste, { passive: true });
+      window.addEventListener('keydown', touche);
+
+      function retirerGestes() {
+        window.removeEventListener('wheel', geste);
+        window.removeEventListener('touchstart', geste);
+        window.removeEventListener('keydown', touche);
+      }
+
+      function corriger() {
+        retirerGestes();
+        if (gesteUtilisateur) { return; }
+        if (location.hash.slice(1) !== ancreInitiale) { return; }
+        var haut = cibleInitiale.getBoundingClientRect().top;
+        if (haut < 40 || haut > 70) {
+          cibleInitiale.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      }
+
+      var delaiSecours = new Promise(function (resoudre) { setTimeout(resoudre, 1500); });
+      var policesPretes = document.fonts && document.fonts.ready
+        ? Promise.race([Promise.resolve(document.fonts.ready), delaiSecours])
+        : delaiSecours;
       Promise.resolve(policesPretes).then(function () {
         requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            if (location.hash.slice(1) !== ancreInitiale) { return; }
-            var haut = cibleInitiale.getBoundingClientRect().top;
-            if (haut < 40 || haut > 70) {
-              cibleInitiale.scrollIntoView({ block: 'start', behavior: 'instant' });
-            }
-          });
+          requestAnimationFrame(corriger);
         });
       });
     }

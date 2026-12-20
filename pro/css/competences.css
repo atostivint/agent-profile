@@ -110,7 +110,10 @@
 
 #competences .cp-row {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
+  /* #167 : premiere colonne elargie (210 -> 230 px) pour que les libelles longs
+     (SECURITE ET GOUVERNANCE, SERVERLESS ET EVENEMENTIEL, CONTENEURS ET
+     KUBERNETES) tiennent sur une ligne sans se casser. */
+  grid-template-columns: 230px minmax(0, 1fr);
   gap: 16px;
   align-items: baseline;
   padding: 11px 0;
@@ -122,14 +125,17 @@
 
 #competences .cp-cat {
   min-width: 0;
-  /* #128 : l'icone se place au milieu, entre le nom de categorie et les
-     puces. En flex, le nom (seul span de langue visible) et l'icone se
-     tassent a droite contre la colonne des puces ; l'icone passe apres le
-     nom par son order. */
-  display: flex;
+  /* #167 : grille a deux colonnes fixes, facon tableau (Every Layout, Table
+     Column Alignment). Colonne 1 : le nom de categorie, aligne a droite.
+     Colonne 2 : une piste fixe de 34 px ou toutes les icones et tous les logos
+     se centrent sur le meme axe vertical, quelles que soient leurs largeurs
+     (logo AWS ~33,4 px, GCP ~24,8 px, Azure et icones Phosphor 20 px). Le
+     column-gap de 12 px cree l'espace franc entre libelle et icone. Le span de
+     l'autre langue est display:none et donc ignore par la grille. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  column-gap: 12px;
   align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 600;
@@ -138,24 +144,34 @@
   text-transform: uppercase;
   overflow-wrap: anywhere;
   /* #114 : la categorie s'aligne a droite, contre la colonne des puces.
-     Le text-align reste utile aux noms qui tenir sur plusieurs lignes. */
+     Le text-align reste utile aux noms qui tiennent sur plusieurs lignes. */
   text-align: right;
   color: var(--accent);
+}
+
+/* #167 : le span de langue visible occupe la colonne 1, colle a droite contre
+   l'espace franc. Le span de l'autre langue est display:none (garde-fou de la
+   page) : la grille l'ignore, sans regression FR/EN. */
+#competences .cp-cat > :not(.cp-cat-ico) {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  text-align: right;
 }
 
 /* #114 : une icone de ligne par categorie, au jeton d'accent. Elle est portee
    par le HTML statique de la section (aria-hidden) : le scan visuel ne depend
    ni du script ni d'une feuille de module, et le trace prend currentColor.
-   #128 : sur desktop elle est l'element du milieu, apres le nom (order: 2),
-   sans marge propre : le gap du conteneur la separe du nom et des puces.
    #133 : l'icone passe de 13 a 20 px et adopte le duotone Phosphor du reste
    de la page (pro/PHOSPHOR-MIT.txt) : la silhouette est remplie au jeton
    d'accent et le voile suit --icon-veil par la classe i-veil de pro.css,
    comme les icones des missions. Le remplissage remplace le trait, trop fin
    a 13 px pour des symboles reconnaissables. */
 #competences .cp-cat-ico {
-  order: 2;
-  flex: none;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
   width: 20px;
   height: 20px;
   margin: 0;
@@ -292,13 +308,19 @@
     gap: 6px;
     padding: 10px 0;
   }
+  /* #167 : sur mobile la grille redevient un flex simple : l'icone (premiere
+     dans le DOM) repasse a gauche devant le nom, avec un gap franc de 8 px.
+     Les placements de grille des enfants sont ignores en flex ; on retablit
+     seulement le text-align a gauche pour les libelles sur plusieurs lignes. */
   #competences .cp-cat {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
     font-size: 10.5px;
     text-align: left;
-    /* #128 : sur mobile l'icone repasse a gauche, devant le nom. */
-    justify-content: flex-start;
   }
-  #competences .cp-cat-ico { order: 0; }
+  #competences .cp-cat > :not(.cp-cat-ico) { text-align: left; }
 }
 
 /* Reduced motion strict : aucune transition. Cette feuille ne porte plus
@@ -324,8 +346,8 @@ html[data-rythme="1"] main > section#competences > .label::before {
    ne visent que les elements que le script cree (.cp-logo-aws, .cp-logo-azure,
    .cp-logo-gcp), absents du HTML statique : sans JavaScript, le rendu de la
    section reste strictement celui de la reference. Les elements neufs gardent
-   la classe .cp-cat-ico, donc l'alignement au milieu entre le nom et les puces
-   (#128), le passage a gauche sur mobile et la boite de 20 px (#133)
+   la classe .cp-cat-ico, donc le centrage dans la piste fixe de la colonne 2
+   (#167), le passage a gauche sur mobile et la boite de 20 px (#133)
    s'appliquent tels quels ; seules la largeur et la hauteur sont reprises ici
    pour suivre le rapport de chaque logo, hauteur fixe a 20 px.
 
@@ -338,9 +360,10 @@ html[data-rythme="1"] main > section#competences > .label::before {
    multicolore GCP) disparaissent au profit de l'accent. AWS reuse
    pro/visuels/aws-logo-transparent.svg (carte #134, section 08 Certifications) ;
    Azure et GCP utilisent les SVG officiels de pro/img/ (carte #147). Le masque
-   est centre (center / contain) dans la boite de 20 px et l'element s'aligne
-   au centre de la cellule (.cp-cat est en flex align-items: center, align-self
-   centre confirme) : les trois logos sont verticalement centrés. */
+   est centre (center / contain) dans la boite de 20 px et l'element se centre
+   dans la piste fixe de 34 px de la colonne 2 (.cp-cat est en grille depuis
+   #167, justify-self: center sur .cp-cat-ico) : les trois logos sont
+   verticalement centres sur le meme axe que les icones Phosphor. */
 #competences .cp-cat-ico.cp-logo-aws,
 #competences .cp-cat-ico.cp-logo-azure,
 #competences .cp-cat-ico.cp-logo-gcp {

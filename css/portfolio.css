@@ -784,11 +784,21 @@
      lines at 1370px, in the dim ink. The strip opens the tab (it comes before
      the lede in index.html) and takes the 12px 16px padding of the grid.
      AT-MODEL-153 (at-agent-profile#153): four figures since the model carries
-     four proofs, so the columns are auto-fit instead of a fixed three. */
+     four proofs; AT-170 balances them as 2x2, or four columns when the panel
+     itself is wide, so no figure is orphaned on a second row. */
+  /* AT-170 (at-agent-profile#170): four proofs are a balanced grid, never a
+     three-plus-one row. In the classic 704px window the strip holds two
+     comfortable columns (2x2, no orphan); a maximised or resized panel gets
+     four columns from the @container rule below. css/mobile.css keeps its
+     one-column phone layout: its html[data-theme] selector is heavier. */
   .retro-page .retro-facts {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 16px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px;
     list-style: none; padding: 12px 16px;
   }
+  /* The query container is the tab panel holding the strip, so the column
+     count follows the window (fixed at 704px by default, full width when
+     maximised) instead of following the viewport. */
+  .win .body .retro-page .retro-view { container-type: inline-size; }
   .retro-page .retro-fact { min-width: 0; }
   .retro-page .retro-fact .retro-kpi {
     display: block; max-width: 100%;
@@ -1374,8 +1384,15 @@
     border-radius: var(--rp-radius);
   }
   .win .body .retro-page .retro-facts {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 16px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px;
     list-style: none; padding: 12px 16px;
+  }
+  /* AT-170: four columns only when the panel itself is wide (maximised or
+     resized window). Placed after the floor above so the equal-specificity
+     pair is won here; the phone rule of css/mobile.css is heavier and still
+     wins at 600px and below. */
+  @container (min-width: 700px) {
+    .win .body .retro-page .retro-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   .win .body .retro-page .retro-fact { min-width: 0; }
   .win .body .retro-page .retro-cert-grid {

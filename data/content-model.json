@@ -11,8 +11,8 @@
       "experiences": 5,
       "formations": 2,
       "liensContact": 5,
-      "registre": 123,
-      "registreSansDefinition": 10
+      "registre": 141,
+      "registreSansDefinition": 8
     },
     "sources": [
       {
@@ -1976,16 +1976,6 @@
         }
       },
       {
-        "cle": "reseaux-et-telecommunications",
-        "libelle": {"fr": "réseaux et télécommunications", "en": "networks and telecommunications"},
-        "definition": null
-      },
-      {
-        "cle": "informatique-multimedia",
-        "libelle": {"fr": "informatique multimédia", "en": "multimedia computing"},
-        "definition": null
-      },
-      {
         "cle": "fastapi",
         "libelle": {"fr": "FastAPI", "en": "FastAPI"},
         "definition": {
@@ -2096,6 +2086,166 @@
         "cle": "coordination-technique",
         "libelle": {"fr": "coordination technique", "en": "technical coordination"},
         "definition": null
+      },
+      {
+        "cle": "reseaux-locaux",
+        "libelle": {"fr": "réseaux locaux et commutation", "en": "local area networks and switching"},
+        "definition": {
+          "fr": "Réseaux locaux et commutation, vus au DUT Réseaux et télécommunications à l'IUT de Saint-Malo, de 2012 à 2014 : Ethernet, VLAN, STP et RSTP, et configuration des équipements actifs.",
+          "en": "Local area networks and switching, studied in the DUT Réseaux et télécommunications at IUT Saint-Malo, 2012 to 2014: Ethernet, VLANs, STP and RSTP, and configuration of active equipment."
+        }
+      },
+      {
+        "cle": "technologie-ip-et-routage",
+        "libelle": {"fr": "technologie IP et routage", "en": "IP technology and routing"},
+        "definition": {
+          "fr": "Technologie IP et routage, vus au DUT Réseaux et télécommunications à l'IUT de Saint-Malo, de 2012 à 2014 : adressage IP, routage et réseaux étendus.",
+          "en": "IP technology and routing, studied in the DUT Réseaux et télécommunications at IUT Saint-Malo, 2012 to 2014: IP addressing, routing and wide area networks."
+        }
+      },
+      {
+        "cle": "administration-systemes-et-reseaux",
+        "libelle": {"fr": "administration des systèmes et réseaux", "en": "system and network administration"},
+        "definition": {
+          "fr": "Administration des systèmes et réseaux, vue au DUT Réseaux et télécommunications à l'IUT de Saint-Malo, de 2012 à 2014 : systèmes d'exploitation, services réseau et supervision.",
+          "en": "System and network administration, studied in the DUT Réseaux et télécommunications at IUT Saint-Malo, 2012 to 2014: operating systems, network services and monitoring."
+        }
+      },
+      {
+        "cle": "transmissions-numeriques-et-telephonie",
+        "libelle": {"fr": "transmissions numériques et téléphonie", "en": "digital transmission and telephony"},
+        "definition": {
+          "fr": "Transmissions numériques et téléphonie, vues au DUT Réseaux et télécommunications à l'IUT de Saint-Malo, de 2012 à 2014 : signaux et systèmes, modulations et compression, téléphonie.",
+          "en": "Digital transmission and telephony, studied in the DUT Réseaux et télécommunications at IUT Saint-Malo, 2012 to 2014: signals and systems, modulation and compression, telephony."
+        }
+      },
+      {
+        "cle": "programmation-et-developpement-reseau",
+        "libelle": {"fr": "programmation et développement réseau", "en": "network programming and development"},
+        "definition": {
+          "fr": "Programmation et développement réseau, vus au DUT Réseaux et télécommunications à l'IUT de Saint-Malo, de 2012 à 2014 : algorithmique, programmation orientée objet, programmation événementielle et réseau, technologies du Web.",
+          "en": "Network programming and development, studied in the DUT Réseaux et télécommunications at IUT Saint-Malo, 2012 to 2014: algorithms, object-oriented programming, event-driven and network programming, web technologies."
+        }
+      },
+      {
+        "cle": "bases-de-donnees",
+        "libelle": {"fr": "bases de données", "en": "databases"},
+        "definition": {
+          "fr": "Bases de données, vues au DUT Réseaux et télécommunications à l'IUT de Saint-Malo de 2012 à 2014, puis en bases de données et systèmes d'information à l'ENSSAT de 2014 à 2017 : modélisation, requêtes et exploitation des données.",
+          "en": "Databases, studied in the DUT Réseaux et télécommunications at IUT Saint-Malo from 2012 to 2014, then in databases and information systems at ENSSAT from 2014 to 2017: data modelling, queries and data handling."
+        }
+      },
+      {
+        "cle": "developpement-logiciel",
+        "libelle": {"fr": "développement logiciel", "en": "software development"},
+        "definition": {
+          "fr": "Développement logiciel, socle de la formation d'ingénieur en informatique multimédia et réseaux à l'ENSSAT, de 2014 à 2017 : méthodes et outils du génie logiciel pour les systèmes complexes, avec la programmation et le développement d'applications.",
+          "en": "Software development, the foundation of the engineering degree in multimedia and networks at ENSSAT, 2014 to 2017: software engineering methods and tools for complex systems, with programming and application development."
+        }
+      },
+      {
+        "cle": "technologies-web",
+        "libelle": {"fr": "technologies web", "en": "web technologies"},
+        "definition": {
+          "fr": "Technologies web, vues en formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : développement d'applications et de services web.",
+          "en": "Web technologies, studied during the engineering degree at ENSSAT, 2014 to 2017: building web applications and services."
+        }
+      },
+      {
+        "cle": "algorithmique-graphique",
+        "libelle": {"fr": "algorithmique graphique", "en": "graphics algorithms"},
+        "definition": {
+          "fr": "Algorithmique graphique, abordée en introduction pendant la formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : les bases du traitement et de la représentation graphique en informatique.",
+          "en": "Graphics algorithms, introduced during the engineering degree at ENSSAT, 2014 to 2017: the basics of computer graphics processing and representation."
+        }
+      },
+      {
+        "cle": "synthese-images-2d-3d",
+        "libelle": {"fr": "synthèse d'images 2D et 3D", "en": "2D and 3D image synthesis"},
+        "definition": {
+          "fr": "Synthèse d'images 2D et 3D, abordée en introduction pendant la formation d'ingénieur à l'ENSSAT, de 2014 à 2017, avec une première approche du jeu vidéo en 3D.",
+          "en": "2D and 3D image synthesis, introduced during the engineering degree at ENSSAT, 2014 to 2017, with a first approach to 3D video games."
+        }
+      },
+      {
+        "cle": "shaders",
+        "libelle": {"fr": "shaders", "en": "shaders"},
+        "definition": {
+          "fr": "Shaders, découverts en introduction pendant la formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : une première approche de la programmation graphique sur GPU, sans pratique approfondie depuis.",
+          "en": "Shaders, discovered as an introduction during the engineering degree at ENSSAT, 2014 to 2017: a first approach to GPU graphics programming, without in-depth practice since."
+        }
+      },
+      {
+        "cle": "developpement-outils",
+        "libelle": {"fr": "développement d'outils", "en": "tool development"},
+        "definition": {
+          "fr": "Développement d'outils, pratiqué pendant la formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : concevoir et réaliser des outils logiciels pour ses propres besoins ou ceux d'un projet.",
+          "en": "Tool development, practised during the engineering degree at ENSSAT, 2014 to 2017: designing and building software tools for one's own needs or a project's."
+        }
+      },
+      {
+        "cle": "modelisation-uml",
+        "libelle": {"fr": "modélisation UML", "en": "UML modelling"},
+        "definition": {
+          "fr": "Modélisation UML, vue pendant la formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : représenter un système logiciel avant de le développer.",
+          "en": "UML modelling, studied during the engineering degree at ENSSAT, 2014 to 2017: representing a software system before building it."
+        }
+      },
+      {
+        "cle": "reseaux-et-protocoles-internet",
+        "libelle": {"fr": "réseaux et protocoles Internet", "en": "networking and Internet protocols"},
+        "definition": {
+          "fr": "Réseaux et protocoles Internet, vus en formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : fondements des réseaux, protocoles Internet, réseaux locaux et sécurité des réseaux et des systèmes.",
+          "en": "Networking and Internet protocols, studied during the engineering degree at ENSSAT, 2014 to 2017: networking fundamentals, Internet protocols, local area networks and network and system security."
+        }
+      },
+      {
+        "cle": "systemes-exploitation-temps-reel",
+        "libelle": {"fr": "systèmes d'exploitation et temps réel", "en": "operating systems and real time"},
+        "definition": {
+          "fr": "Systèmes d'exploitation et temps réel, vus en formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : fonctionnement des systèmes d'exploitation et contraintes du temps réel.",
+          "en": "Operating systems and real time, studied during the engineering degree at ENSSAT, 2014 to 2017: how operating systems work and real-time constraints."
+        }
+      },
+      {
+        "cle": "systemes-embarques",
+        "libelle": {"fr": "systèmes embarqués", "en": "embedded systems"},
+        "definition": {
+          "fr": "Systèmes embarqués, vus en formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : architecture des microprocesseurs et développement sur systèmes embarqués.",
+          "en": "Embedded systems, studied during the engineering degree at ENSSAT, 2014 to 2017: microprocessor architecture and development on embedded systems."
+        }
+      },
+      {
+        "cle": "traitement-analyse-image",
+        "libelle": {"fr": "traitement et analyse d'image", "en": "image processing and analysis"},
+        "definition": {
+          "fr": "Traitement et analyse d'image, vus en formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : analyse et traitement des images et des données multimédia.",
+          "en": "Image processing and analysis, studied during the engineering degree at ENSSAT, 2014 to 2017: analysing and processing images and multimedia data."
+        }
+      },
+      {
+        "cle": "realite-virtuelle-simulation",
+        "libelle": {"fr": "réalité virtuelle et simulation", "en": "virtual reality and simulation"},
+        "definition": {
+          "fr": "Réalité virtuelle et simulation, abordées en introduction pendant la formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : les bases de la simulation et des environnements virtuels.",
+          "en": "Virtual reality and simulation, introduced during the engineering degree at ENSSAT, 2014 to 2017: the basics of simulation and virtual environments."
+        }
+      },
+      {
+        "cle": "design-ergonomie",
+        "libelle": {"fr": "design et ergonomie", "en": "design and ergonomics"},
+        "definition": {
+          "fr": "Design et ergonomie, vus pendant la formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : approche de l'ergonomie, du graphisme et de la conception d'interfaces et de services.",
+          "en": "Design and ergonomics, studied during the engineering degree at ENSSAT, 2014 to 2017: an approach to ergonomics, graphic design and the design of interfaces and services."
+        }
+      },
+      {
+        "cle": "gestion-de-projet",
+        "libelle": {"fr": "gestion de projet", "en": "project management"},
+        "definition": {
+          "fr": "Gestion de projet, vue pendant la formation d'ingénieur à l'ENSSAT, de 2014 à 2017 : méthodes de gestion de projet, travail en équipe et processus qualité.",
+          "en": "Project management, studied during the engineering degree at ENSSAT, 2014 to 2017: project management methods, teamwork and quality processes."
+        }
       }
     ]
   },
@@ -2731,7 +2881,7 @@
     "formation": [
       {
         "id": "enssat",
-        "competences": ["informatique-multimedia", "reseau"],
+        "competences": ["javascript","developpement-logiciel","technologies-web","bases-de-donnees","algorithmique-graphique","synthese-images-2d-3d","shaders","developpement-outils","modelisation-uml","reseaux-et-protocoles-internet","systemes-exploitation-temps-reel","systemes-embarques","traitement-analyse-image","realite-virtuelle-simulation","design-ergonomie","gestion-de-projet"],
         "periode": {"fr": "2014 - 2017", "en": "2014 - 2017"},
         "diplome": {
           "fr": "Diplôme d'ingénieur (apprentissage), informatique multimédia et réseau",
@@ -2745,7 +2895,7 @@
       },
       {
         "id": "iut-saint-malo",
-        "competences": ["reseaux-et-telecommunications"],
+        "competences": ["reseaux-locaux","technologie-ip-et-routage","administration-systemes-et-reseaux","transmissions-numeriques-et-telephonie","programmation-et-developpement-reseau","bases-de-donnees"],
         "periode": {"fr": "2012 - 2014", "en": "2012 - 2014"},
         "diplome": {"fr": "DUT réseaux et télécommunications", "en": "University diploma in technology (DUT), networks and telecommunications"},
         "etablissement": {"fr": "Institut universitaire de technologie de Saint-Malo", "en": "Institut Universitaire Technologique de Saint-Malo"},

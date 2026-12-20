@@ -647,3 +647,181 @@ html[data-page="projects"] *{ box-sizing: border-box; }
   @media (max-width:640px) {html[data-page="projects"] body{ padding:10px 8px 14px; }
   html[data-page="projects"] .frame{ margin:6px; padding:10px; }
   html[data-page="projects"] .entries{ grid-template-columns:1fr; }}
+
+  /* ---- Parite Backport + Split-Pane Pattern (at-agent-profile#172) --------
+     Le panneau de droite garde le chrome Windows XP ; le visuel dedie vient de
+     pro/visuels/ et remplace l'icone geante. Les jetons du skin Pro sont poses
+     sur la figure seule : les schemas peignent comme sur #projets, sans
+     modifier le fond du panneau ni les couleurs du chrome. Une figure demeure
+     dans tous les etats, masquee par hidden si le fichier manque, pour que le
+     repli sur l'icone reste lisible et que la langue et le theme tiennent. */
+  .proj-visuel {
+    --bg: #0c1116;
+    --panel: #111a21;
+    --rule: #26333d;
+    --rule-soft: #1c2831;
+    --ink: #eaf0f6;
+    --ink-2: #bcc9d5;
+    --ink-3: #a2b3c0;
+    --accent: #5ec8e8;
+    --on-accent: #071014;
+    --sel: #16222c;
+    --bar-track: #1b262e;
+    --track: #1b262e;
+    --veil-2: rgba(94, 200, 232, .12);
+    margin: 0 0 10px; padding: 8px;
+    border: 1px solid var(--line); border-radius: 2px;
+    background: var(--bg); cursor: zoom-in;
+  }
+  .proj-visuel[hidden], .proj-visuel-box[hidden], .proj-visuel-outils[hidden],
+  .proj-visuel-ecran[hidden], .proj-visuel-ecran img[hidden] { display: none; }
+  .proj-visuel-box { width: 100%; background: var(--bg); }
+  .proj-visuel-box svg, .proj-visuel .ea-svg {
+    display: block; width: 100%; max-width: 100%; height: auto;
+  }
+  /* Les deux schemas d3 et d8 n'ont pas de feuille <style> : les neuf classes
+     historiques du contrat viennent d'ici, comme dans explorer-anim.css. */
+  .proj-visuel .ea-fond { fill: var(--bg); }
+  .proj-visuel .ea-noeud { fill: var(--panel); stroke: var(--rule); stroke-width: 1.5; }
+  .proj-visuel .ea-noeud.is-on { fill: var(--sel); stroke: var(--accent); stroke-width: 2; }
+  .proj-visuel .ea-trait {
+    fill: none; stroke: var(--ink-3); stroke-width: 1.5;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .proj-visuel .ea-trait.is-retour { stroke: var(--accent); stroke-dasharray: 5 4; }
+  .proj-visuel .ea-lib { fill: var(--ink); font-family: var(--mono, monospace); font-size: 11px; }
+  .proj-visuel .ea-sous { fill: var(--ink-2); font-family: var(--mono, monospace); font-size: 9px; }
+  .proj-visuel .ea-jeton {
+    fill: var(--accent); offset-rotate: 0deg;
+    animation: proj-ea-avance 6s linear infinite;
+  }
+  @keyframes proj-ea-avance { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  @media (prefers-reduced-motion: reduce) {
+    .proj-visuel .ea-jeton { display: none; animation: none; }
+  }
+  /* Les titres des SVG portent les deux langues dans des tspan .l-fr/.l-en ;
+     la page Legacy ne connait que html[lang], donc on le dit ici. */
+  html[lang="fr"] .proj-visuel .l-en, html[lang="en"] .proj-visuel .l-fr { display: none; }
+  .proj-visuel-note {
+    margin: 6px 0 0; font-size: 10.5px; line-height: 1.45; color: #a2b3c0;
+  }
+  .proj-visuel-outils { display: flex; justify-content: flex-end; margin-top: 6px; }
+  .proj-visuel-agrandir {
+    padding: 2px 8px; border: 1px solid #7f9db9; border-radius: 3px;
+    background: linear-gradient(#ffffff 0%, #f4f3ec 45%, #e2e1d7 55%, #d4d3c7 100%);
+    color: #1b1b1b; font: 10.5px Tahoma, Verdana, sans-serif; cursor: pointer;
+  }
+  .proj-visuel-agrandir:hover:not(:disabled) { border-color: #245edb; }
+  .proj-visuel-agrandir:disabled { opacity: .5; cursor: default; }
+  html[data-theme="xp-dark"] .proj-visuel-agrandir {
+    border-color: #5a5a66; background: linear-gradient(#3d3d47, #2c2c34); color: #e6e6e6;
+  }
+  html[data-theme="kde3"] .proj-visuel-agrandir {
+    border-color: #b4b4b4; border-radius: 0; background: linear-gradient(#f4f4f4, #e2e2e2); color: #000000;
+  }
+  html[data-theme="modern"] .proj-visuel-agrandir {
+    border-color: currentColor; background: transparent; color: inherit;
+  }
+  /* Boitier BUSY Bar : le SVG est absolu sous l'ecran, qui occupe la fenetre
+     72 x 16 du dessin (1080 x 240 sur un viewBox de 1208 x 392). */
+  .proj-visuel[data-kind="busybar"] .proj-visuel-box {
+    position: relative; width: 100%; aspect-ratio: 1208 / 392;
+  }
+  .proj-visuel[data-kind="busybar"] .proj-visuel-box > svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  .proj-visuel-ecran {
+    position: absolute; left: 5.30%; top: 23.98%; width: 89.40%; height: 61.22%;
+    display: block; overflow: hidden; border-radius: 3px; background: var(--bg);
+  }
+  .proj-visuel-ecran img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    image-rendering: pixelated;
+  }
+  .proj-visuel[data-ecran="1"] .bb-scan-1,
+  .proj-visuel[data-ecran="1"] .bb-scan-2 { display: none; }
+  /* Schema absent : le schema s'efface, la legende et le bouton desactive
+     restent seuls, et l'icone de la carte redevient le visuel. */
+  .proj-visuel[data-degrade="1"] { cursor: default; }
+  /* Quand un schema est la, l'ancienne icone geante n'est plus le visuel :
+     elle reste dans le DOM (repli, assertions) mais ne peint plus. */
+  .proj-card:has(.proj-visuel:not([hidden])) .proj-hero {
+    min-height: 0; height: 0; margin: 0 0 4px; padding: 0; border: 0; overflow: hidden;
+  }
+  .proj-card:has(.proj-visuel:not([hidden])) .proj-hero img { visibility: hidden; }
+  /* Fenetre d'agrandissement, meme echelle de z-index que le panneau. */
+  .proj-zoom {
+    position: fixed; inset: 0; z-index: 360;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; background: rgba(0, 0, 0, .45);
+  }
+  .proj-zoom[hidden] { display: none; }
+  .proj-zoom-win {
+    display: flex; flex-direction: column; width: min(920px, 100%);
+    max-height: calc(100vh - 32px); border: 3px solid #0054e3;
+    background: #ffffff; box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    font: 11px Tahoma, Verdana, sans-serif;
+  }
+  .proj-zoom-bar {
+    display: flex; align-items: center; gap: 6px; padding: 3px 4px 3px 8px;
+    color: #ffffff; background: linear-gradient(180deg, #0987ff 0%, #0064d2 48%, #003dd9 100%);
+  }
+  .proj-zoom-titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .proj-zoom-fermer {
+    width: 22px; height: 22px; padding: 0; border: 1px solid #7f9db9; border-radius: 3px;
+    background: radial-gradient(circle at 35% 30%, #ff8b72 0%, #d9402b 55%, #a3200f 100%);
+    color: #ffffff; font: 700 14px/1 Tahoma, Verdana, sans-serif; cursor: pointer;
+  }
+  .proj-zoom-corps {
+    overflow: auto; padding: 12px; background: #0c1116; color: #eaf0f6;
+  }
+  .proj-zoom-corps svg { display: block; width: 100%; height: auto; }
+  html[data-theme="xp-dark"] .proj-zoom-win { background: #1f1f23; border-color: #45454d; }
+  html[data-theme="xp-dark"] .proj-zoom-bar {
+    background: linear-gradient(180deg, #3d3d47 0%, #2c2c34 100%); color: #e6e6e6;
+  }
+  html[data-theme="kde3"] .proj-zoom-win { background: #fefefc; border-color: #b4b4b4; }
+  html[data-theme="kde3"] .proj-zoom-bar {
+    background: linear-gradient(180deg, #f4f4f4 0%, #e2e2e2 100%); color: #000000;
+  }
+  html[data-theme="modern"] .proj-zoom-win { background: var(--panel); border-color: var(--accent); }
+  html[data-theme="modern"] .proj-zoom-bar { background: var(--chrome); color: var(--head); }
+
+  /* Les memes visuels sur la page humaine legacy/projects.html : la fiche
+     reste ecrite a la main, mais le schema vient de pro/visuels/ et non d'une
+     copie. Les jetons Pro sont poses sur la figure, pas sur la page. */
+  html[data-page="projects"] .entry-visuel {
+    --bg: #0c1116;
+    --panel: #111a21;
+    --rule: #26333d;
+    --rule-soft: #1c2831;
+    --ink: #eaf0f6;
+    --ink-2: #bcc9d5;
+    --ink-3: #a2b3c0;
+    --accent: #5ec8e8;
+    --on-accent: #071014;
+    --sel: #16222c;
+    --bar-track: #1b262e;
+    --track: #1b262e;
+    --veil-2: rgba(94, 200, 232, .12);
+    margin: 8px 0 10px; padding: 6px;
+    border: 1px solid #b4b4b4; background: var(--bg);
+  }
+  html[data-page="projects"] .entry-visuel img,
+  html[data-page="projects"] .entry-visuel svg {
+    display: block; width: 100%; max-width: 100%; height: auto;
+  }
+  html[data-page="projects"] .entry-visuel[data-kind="busybar"] .entry-visuel-box {
+    position: relative; width: 100%; aspect-ratio: 1208 / 392;
+  }
+  html[data-page="projects"] .entry-visuel[data-kind="busybar"] .entry-visuel-box > img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  html[data-page="projects"] .entry-visuel-ecran {
+    position: absolute; left: 5.30%; top: 23.98%; width: 89.40%; height: 61.22%;
+    display: block; overflow: hidden; border-radius: 3px; background: var(--bg);
+  }
+  html[data-page="projects"] .entry-visuel-ecran img {
+    width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated;
+  }
+  html[data-theme="xp-dark"] .entry-visuel { border-color: #45454d; }

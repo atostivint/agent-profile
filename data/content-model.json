@@ -2068,8 +2068,8 @@
         "definition": null
       },
       {
-        "cle": "linux-debian",
-        "libelle": {"fr": "Linux Debian", "en": "Linux Debian"},
+        "cle": "debian",
+        "libelle": {"fr": "Debian", "en": "Debian"},
         "definition": null
       },
       {
@@ -2684,7 +2684,7 @@
     "experiences": [
       {
         "id": "secteur-public",
-        "competences": ["reseau","stockage","automatisation","architecture-technique","standards-d-infrastructure","linux-debian","apache","tls","nfs","cadrage-et-chiffrage","coordination-technique"],
+        "competences": ["reseau","stockage","automatisation","architecture-technique","standards-d-infrastructure","debian","apache","tls","nfs","cadrage-et-chiffrage","coordination-technique"],
         "periode": {"fr": "nov. 2026 à aujourd'hui", "en": "Nov 2026 to Present"},
         "poste": {"fr": "Architecte Cloud Souverain", "en": "Sovereign Cloud Architect"},
         "organisation": {"fr": "Mission confidentielle - secteur public", "en": "Confidential engagement - public sector"},

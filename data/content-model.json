@@ -11,8 +11,8 @@
       "experiences": 5,
       "formations": 2,
       "liensContact": 5,
-      "registre": 115,
-      "registreSansDefinition": 2
+      "registre": 123,
+      "registreSansDefinition": 10
     },
     "sources": [
       {
@@ -2056,6 +2056,46 @@
           "fr": "TypeScript : le plugin opencode-a2a qui dialogue avec des agents A2A en JSON-RPC 2.0, écrit avec des agents de code.",
           "en": "TypeScript: the opencode-a2a plugin that talks to A2A agents over JSON-RPC 2.0, written with coding agents."
         }
+      },
+      {
+        "cle": "architecture-technique",
+        "libelle": {"fr": "architecture technique", "en": "technical architecture"},
+        "definition": null
+      },
+      {
+        "cle": "standards-d-infrastructure",
+        "libelle": {"fr": "standards d'infrastructure", "en": "infrastructure standards"},
+        "definition": null
+      },
+      {
+        "cle": "linux-debian",
+        "libelle": {"fr": "Linux Debian", "en": "Linux Debian"},
+        "definition": null
+      },
+      {
+        "cle": "apache",
+        "libelle": {"fr": "Apache", "en": "Apache"},
+        "definition": null
+      },
+      {
+        "cle": "tls",
+        "libelle": {"fr": "TLS", "en": "TLS"},
+        "definition": null
+      },
+      {
+        "cle": "nfs",
+        "libelle": {"fr": "NFS", "en": "NFS"},
+        "definition": null
+      },
+      {
+        "cle": "cadrage-et-chiffrage",
+        "libelle": {"fr": "cadrage et chiffrage", "en": "scoping and costing"},
+        "definition": null
+      },
+      {
+        "cle": "coordination-technique",
+        "libelle": {"fr": "coordination technique", "en": "technical coordination"},
+        "definition": null
       }
     ]
   },
@@ -2644,7 +2684,7 @@
     "experiences": [
       {
         "id": "secteur-public",
-        "competences": ["reseau", "stockage", "automatisation"],
+        "competences": ["reseau","stockage","automatisation","architecture-technique","standards-d-infrastructure","linux-debian","apache","tls","nfs","cadrage-et-chiffrage","coordination-technique"],
         "periode": {"fr": "nov. 2026 à aujourd'hui", "en": "Nov 2026 to Present"},
         "poste": {"fr": "Architecte Cloud Souverain", "en": "Sovereign Cloud Architect"},
         "organisation": {"fr": "Mission confidentielle - secteur public", "en": "Confidential engagement - public sector"},

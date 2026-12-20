@@ -52,13 +52,16 @@
      le noeud svg : aucun texte n'est ecrit, le nom de la categorie reste celui
      de la page, et sans JavaScript le HTML statique est intact. AWS reuse le
      SVG officiel deja present dans le depot (pro/visuels/, carte #134, section
-     08), peint par masque dans competences.css ; Azure et GCP viennent des SVG
-     officiels ajoutes dans pro/img/ par cette meme carte. Le garde dataset
-     rend le remplacement idempotent si le fichier est rejoue. */
+     08) ; Azure et GCP viennent des SVG officiels ajoutes dans pro/img/ par
+     cette meme carte. #164 : les trois sont peints par masque CSS dans
+     competences.css, le fichier SVG officiel servant de masque et le fond
+     prenant currentColor (l'accent de la colonne) : les tracés officiels sont
+     conserves tels quels, seuls leurs couleurs vives disparaissent. Le garde
+     dataset rend le remplacement idempotent si le fichier est rejoue. */
   var LOGOS = {
-    'AWS': { sorte: 'masque' },
-    'Azure': { sorte: 'image', src: 'pro/img/azure-logo.svg' },
-    'GCP': { sorte: 'image', src: 'pro/img/google-cloud-logo.svg' }
+    'AWS': { classe: 'cp-logo-aws' },
+    'Azure': { classe: 'cp-logo-azure' },
+    'GCP': { classe: 'cp-logo-gcp' }
   };
 
   function langue() { return racine.lang === 'en' ? 'en' : 'fr'; }
@@ -84,9 +87,10 @@
      recoit son logo officiel a la place de l'icone du HTML statique. L'element
      neuf garde la classe .cp-cat-ico : l'alignement du milieu (#128), le
      passage a gauche sur mobile et la boite de 20 px (#133) viennent de la
-     feuille, qui ne fait que suivre le rapport de chaque logo. L'image est
-     decorative : alt vide et aria-hidden, le nom de la categorie est deja
-     ecrit a cote. */
+     feuille, qui ne fait que suivre le rapport de chaque logo. #164 : le logo
+     est un span peint par masque (SVG officiel en masque, fond currentColor),
+     donc monochrome comme les autres icones de la colonne ; il est decoratif
+     (aria-hidden), le nom de la categorie est deja ecrit a cote. */
   function poserLogos() {
     var categories = table.querySelectorAll('.cp-cat');
     for (var i = 0; i < categories.length; i += 1) {
@@ -98,17 +102,8 @@
       if (!logo) { continue; }
       var ancienne = cat.querySelector('.cp-cat-ico');
       if (!ancienne) { continue; }
-      var neuf;
-      if (logo.sorte === 'masque') {
-        neuf = document.createElement('span');
-        neuf.className = 'cp-cat-ico cp-logo-aws';
-      } else {
-        neuf = document.createElement('img');
-        neuf.className = 'cp-cat-ico cp-logo-img';
-        neuf.setAttribute('src', logo.src);
-        neuf.setAttribute('alt', '');
-        neuf.setAttribute('decoding', 'async');
-      }
+      var neuf = document.createElement('span');
+      neuf.className = 'cp-cat-ico ' + logo.classe;
       neuf.setAttribute('aria-hidden', 'true');
       cat.replaceChild(neuf, ancienne);
       cat.dataset.logoPose = '1';

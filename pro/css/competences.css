@@ -321,34 +321,52 @@ html[data-rythme="1"] main > section#competences > .label::before {
 
 /* #147 : vrais logos officiels pour les categories AWS, Azure et GCP, poses par
    js/competences.js a la place de l'icone Phosphor du HTML statique. Ces regles
-   ne visent que les elements que le script cree (.cp-logo-aws, .cp-logo-img),
-   absents du HTML statique : sans JavaScript, le rendu de la section reste
-   strictement celui de la reference. Les elements neufs gardent la classe
-   .cp-cat-ico, donc l'alignement au milieu entre le nom et les puces (#128),
-   le passage a gauche sur mobile et la boite de 20 px (#133) s'appliquent tels
-   quels ; seules la largeur et la hauteur sont reprises ici pour suivre le
-   rapport de chaque logo, hauteur fixe a 20 px.
+   ne visent que les elements que le script cree (.cp-logo-aws, .cp-logo-azure,
+   .cp-logo-gcp), absents du HTML statique : sans JavaScript, le rendu de la
+   section reste strictement celui de la reference. Les elements neufs gardent
+   la classe .cp-cat-ico, donc l'alignement au milieu entre le nom et les puces
+   (#128), le passage a gauche sur mobile et la boite de 20 px (#133)
+   s'appliquent tels quels ; seules la largeur et la hauteur sont reprises ici
+   pour suivre le rapport de chaque logo, hauteur fixe a 20 px.
 
-   AWS reuse pro/visuels/aws-logo-transparent.svg, le SVG officiel deja servi
-   par le depot (carte #134, section 08 Certifications) : le masque decoupe le
-   trace et le degrade le remplit en deux tons, le mot dans currentColor (l'accent
-   de la categorie, lisible en clair, en sombre et dans les deux Rayon X)
-   et le sourire dans l'orange de la marque #ff9900. L'arret est pose a 57 % de
-   la hauteur, dans le vide mesure entre le bas du mot (95,1 sur 182 dans le
-   viewBox) et le haut du sourire (112 environ), comme dans certs-coco.css.
-   Azure et GCP sont des images : leurs SVG officiels couleur (pro/img/) se
-   lisent tels quels sur fond clair comme sur fond sombre, sans carre blanc. */
-#competences .cp-cat-ico.cp-logo-aws {
+   #164 : les trois logos sont monochromes, teinte --accent comme les autres
+   icones de la colonne. Technique : le fichier SVG officiel sert de masque CSS
+   (mask, decoupe alpha) et le fond de l'element prend currentColor. Les tracés
+   officiels sont donc conserves strictement - c'est le fichier source lui-meme
+   qui decoupe la silhouette, aucun trace n'est redessine - seules les couleurs
+   vives de la marque (orange du sourire AWS, degrades bleus Azure, degrade
+   multicolore GCP) disparaissent au profit de l'accent. AWS reuse
+   pro/visuels/aws-logo-transparent.svg (carte #134, section 08 Certifications) ;
+   Azure et GCP utilisent les SVG officiels de pro/img/ (carte #147). Le masque
+   est centre (center / contain) dans la boite de 20 px et l'element s'aligne
+   au centre de la cellule (.cp-cat est en flex align-items: center, align-self
+   centre confirme) : les trois logos sont verticalement centrés. */
+#competences .cp-cat-ico.cp-logo-aws,
+#competences .cp-cat-ico.cp-logo-azure,
+#competences .cp-cat-ico.cp-logo-gcp {
+  display: block;
+  align-self: center;
   width: auto;
   height: 20px;
-  aspect-ratio: 304 / 182;
-  background: linear-gradient(to bottom, currentColor 0%, currentColor 57%, #ff9900 57%, #ff9900 100%);
-  -webkit-mask: url('../visuels/aws-logo-transparent.svg') center / contain no-repeat;
-  mask: url('../visuels/aws-logo-transparent.svg') center / contain no-repeat;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
 }
 
-#competences .cp-cat-ico.cp-logo-img {
-  width: auto;
-  height: 20px;
-  object-fit: contain;
+#competences .cp-cat-ico.cp-logo-aws {
+  aspect-ratio: 304 / 182;
+  -webkit-mask-image: url('../visuels/aws-logo-transparent.svg');
+  mask-image: url('../visuels/aws-logo-transparent.svg');
+}
+
+#competences .cp-cat-ico.cp-logo-azure {
+  aspect-ratio: 96 / 96;
+  -webkit-mask-image: url('../img/azure-logo.svg');
+  mask-image: url('../img/azure-logo.svg');
+}
+
+#competences .cp-cat-ico.cp-logo-gcp {
+  aspect-ratio: 180.01 / 145;
+  -webkit-mask-image: url('../img/google-cloud-logo.svg');
+  mask-image: url('../img/google-cloud-logo.svg');
 }

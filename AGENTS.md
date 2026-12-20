@@ -145,7 +145,7 @@ All six are current. Verify them with the issuer (links below).
 | ----- | ---- | ------------ |
 | Nov 2026 to Present | Sovereign Cloud Architect (confidential engagement, public sector) | Public sector (confidential) |
 | May 2025 to Nov 2026 | Career break: platform engineering, k3s, Flux CD, AI agents | Independent |
-| Nov 2020 to May 2025 | Cloud Architect, then Senior Cloud Architect (from 2022) | DoiT International, France (remote) |
+| Nov 2020 to May 2025 | Forward Deployed Engineer | DoiT International, France (remote) |
 | Oct 2017 to Nov 2020 | Cloud Systems Developer | Cloudreach, Paris (hybrid) |
 | 2014 to 2017 | Integration Engineer (apprentice) | Exaprobe-Econocom, Rennes |
 | Aug 2014 | Internship: internal instant messaging server | ETIAM, Rennes |

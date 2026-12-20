@@ -343,7 +343,8 @@ html #slot-domains [hidden] {
 /* Le wrapper interne du corps : une boite de plus entre le corps et son
    contenu, qui porte le debord masque et le rembourrage sur mobile (le repli
    en grid-template-rows ne doit pas buter sur un rembourrage bas).
-   Sur desktop c'est un simple bloc, sans effet sur la geometrie. */
+   Sur desktop #168 en fait une colonne flexible qui occupe toute la hauteur
+   du corps, pour que la rangee de puces puisse se poser en bas de la carte. */
 #slot-domains .dm-body-in {
   min-width: 0;
 }
@@ -373,13 +374,23 @@ html #slot-domains [hidden] {
 
 /* La rangee plate du panneau ouvert : les competences phares du domaine, sans
    titre de sous-groupe ni colonne. Une seule rangee qui se replie, comme sur la
-   maquette ; l'inventaire complet vit dans sa propre section #competences. */
+   maquette ; l'inventaire complet vit dans sa propre section #competences.
+
+   #168 : pile Flex Stack Push (Every Layout). Dans la colonne flexible du
+   corps ouvert, margin-top: auto pousse la rangee en bas de la carte et
+   justify-content: flex-end l'aligne a droite ; padding-top garde un souffle
+   entre la portee et les puces. Sous 768 px la rangee reste dans une boite en
+   flux, sans parent flexible : margin-top: auto n'y a aucun effet, seul
+   l'alignement a droite joue, et le repli grid-template-rows reste intact. */
 #slot-domains .dm-chips {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 7px;
   margin: 0;
+  margin-top: auto;
   padding: 0;
+  padding-top: .5rem;
   list-style: none;
 }
 
@@ -516,6 +527,32 @@ html #slot-domains [hidden] {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* ------------------------------------------------------ desktop : la pile */
+
+/* #168 : empilement Flex Stack Push (Every Layout), cote desktop seulement.
+   Les quatre corps restent dans le flux (visibility, pas display) : la hauteur
+   du deck reste le maximum des quatre dans tous les etats, donc passer d'un
+   panneau a l'autre ne fait aucun saut vertical. Le corps prend toute la
+   hauteur laissee par l'en-tete (flex: 1 1 auto dans la colonne du panneau), le
+   wrapper prend celle du corps, et margin-top: auto pose les puces en bas.
+   La largeur en cqw du corps ne change pas : seul l'axe vertical est concerne,
+   rien ne re-enveloppe pendant l'animation horizontale du flex. Sous 768 px ce
+   bloc ne s'applique pas : .dm-pane-body garde son display: grid et son repli
+   grid-template-rows de 0fr a 1fr. */
+@media (min-width: 768px) {
+  #slot-domains .dm-pane-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+
+  #slot-domains .dm-body-in {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
 }
 
 /* ------------------------------------------------------------------ mobile */

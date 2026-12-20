@@ -284,14 +284,39 @@
         }
       }
 
-      var delaiSecours = new Promise(function (resoudre) { setTimeout(resoudre, 1500); });
+      /* Une fois les polices pretes, l'animation native de l'ancre peut encore
+         tourner : une correction posee sur deux images serait ecrasee par la
+         suite du deplacement. On attend la fin du defilement : scrollend quand
+         il existe, sinon 100 ms sans evenement scroll. Le delai de secours
+         reste le plafond absolu, pose des l'init, avant meme les polices. */
+      var correctionFaite = false;
+      var minuteurCalme = 0;
+
+      function surScroll() {
+        if (correctionFaite) { return; }
+        clearTimeout(minuteurCalme);
+        minuteurCalme = setTimeout(terminer, 100);
+      }
+
+      function terminer() {
+        if (correctionFaite) { return; }
+        correctionFaite = true;
+        clearTimeout(minuteurCalme);
+        clearTimeout(delaiSecours);
+        window.removeEventListener('scroll', surScroll);
+        window.removeEventListener('scrollend', terminer);
+        corriger();
+      }
+
+      var delaiSecours = setTimeout(terminer, 1500);
       var policesPretes = document.fonts && document.fonts.ready
-        ? Promise.race([Promise.resolve(document.fonts.ready), delaiSecours])
-        : delaiSecours;
+        ? Promise.race([Promise.resolve(document.fonts.ready),
+            new Promise(function (resoudre) { setTimeout(resoudre, 1500); })])
+        : Promise.resolve();
       Promise.resolve(policesPretes).then(function () {
-        requestAnimationFrame(function () {
-          requestAnimationFrame(corriger);
-        });
+        if (correctionFaite) { return; }
+        window.addEventListener('scroll', surScroll, { passive: true });
+        if ('onscrollend' in window) { window.addEventListener('scrollend', terminer); }
       });
     }
   }

@@ -542,10 +542,16 @@
      figure d'un autre projet. Le jeton de generation du module Pro n'a donc
      pas de sens ici ; seule la presence de la boite dans le document compte,
      si un rendu complet devait un jour remplacer les cartes. */
-  const chargerSvg = (src, boite, outils) => {
-    if (typeof fetch !== 'function') {
+  const chargerSvg = (src, boite, outils, figure) => {
+    const degrade = () => {
       boite.hidden = true;
       if (outils) outils.hidden = true;
+      /* Sans dessin, la figure garde sa legende mais ne detient plus le
+         visuel : l'icone de la carte redevient la image principale. */
+      if (figure) figure.dataset.degrade = '1';
+    };
+    if (typeof fetch !== 'function') {
+      degrade();
       return;
     }
     fetch(src, { credentials: 'same-origin' })
@@ -557,10 +563,7 @@
           if (bouton) bouton.disabled = false;
         }
       })
-      .catch(() => {
-        boite.hidden = true;
-        if (outils) outils.hidden = true;
-      });
+      .catch(() => { degrade(); });
   };
 
   /* La fenetre d'agrandissement, en chrome XP : posee au premier clic seulement,
@@ -695,7 +698,7 @@
     figure.appendChild(legende);
     card.appendChild(figure);
 
-    chargerSvg(srcCatalogue(VISUELS + visuel.file + '.svg'), boite, outils);
+    chargerSvg(srcCatalogue(VISUELS + visuel.file + '.svg'), boite, outils, figure);
   };
 
   const cardFor = project => {

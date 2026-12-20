@@ -743,12 +743,13 @@ html[data-page="projects"] *{ box-sizing: border-box; }
   /* Schema absent : le schema s'efface, la legende et le bouton desactive
      restent seuls, et l'icone de la carte redevient le visuel. */
   .proj-visuel[data-degrade="1"] { cursor: default; }
-  /* Quand un schema est la, l'ancienne icone geante n'est plus le visuel :
-     elle reste dans le DOM (repli, assertions) mais ne peint plus. */
-  .proj-card:has(.proj-visuel:not([hidden])) .proj-hero {
+  /* Seule une BOITE CHARGEE efface l'icone : un schema en 404 cache sa boite
+     et pose data-degrade, donc le :has() ne tient plus et l'icone redevient le
+     visuel, comme dans le repli du module Pro. */
+  .proj-card:has(.proj-visuel-box:not([hidden])) .proj-hero {
     min-height: 0; height: 0; margin: 0 0 4px; padding: 0; border: 0; overflow: hidden;
   }
-  .proj-card:has(.proj-visuel:not([hidden])) .proj-hero img { visibility: hidden; }
+  .proj-card:has(.proj-visuel-box:not([hidden])) .proj-hero img { visibility: hidden; }
   /* Fenetre d'agrandissement, meme echelle de z-index que le panneau. */
   .proj-zoom {
     position: fixed; inset: 0; z-index: 360;

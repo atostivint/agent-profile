@@ -4258,15 +4258,7 @@
           "reseau",
           "stockage",
           "automatisation",
-          "architecture-technique",
-          "standards-d-infrastructure",
-          "linux",
-          "apache",
-          "nginx",
-          "tls",
-          "nfs",
-          "cadrage-et-chiffrage",
-          "coordination-technique"
+          "linux"
         ],
         "periode": {
           "fr": "nov. 2026 à aujourd'hui",
@@ -4324,14 +4316,7 @@
           "landing-zones",
           "gouvernance",
           "finops",
-          "migrations",
-          "architecture-technique",
-          "standards-d-infrastructure",
-          "apache",
-          "nginx",
-          "nfs",
-          "cadrage-et-chiffrage",
-          "coordination-technique"
+          "migrations"
         ],
         "periode": {
           "fr": "nov. 2020 - mai 2025",
@@ -4360,15 +4345,7 @@
           "ci-cd",
           "gke",
           "landing-zones",
-          "datalakes",
-          "architecture-technique",
-          "standards-d-infrastructure",
-          "apache",
-          "nginx",
-          "tls",
-          "nfs",
-          "cadrage-et-chiffrage",
-          "coordination-technique"
+          "datalakes"
         ],
         "periode": {
           "fr": "oct. 2017 - nov. 2020",

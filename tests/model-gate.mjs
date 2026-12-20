@@ -156,6 +156,18 @@ const SCALAIRES = [
 ];
 const SCALAIRES_PAR_CHEMIN = new Map(SCALAIRES.map(ligne => [ligne.chemin, ligne]));
 
+/* at-agent-profile#175 : ces huit cles restent dans le vivier du registre, mais
+   ne sont plus affichees dans #parcours. Le bloc generique apache/nginx/
+   tls/nfs/architecture-technique/standards-d-infrastructure/cadrage-et-chiffrage/
+   coordination-technique a ete retire des trois postes principaux, ou il se
+   repetait d'un poste a l'autre. Une entree du registre peut donc rester sans
+   citation, a condition que sa cle soit nommee ici : toute autre cle jamais
+   citee continue de faire rougir le controle 10. */
+const SANS_CITATION = new Set([
+  'apache', 'nginx', 'tls', 'nfs', 'architecture-technique',
+  'standards-d-infrastructure', 'cadrage-et-chiffrage', 'coordination-technique'
+]);
+
 /* Floor of the number of pairs, block by block. One global figure told a human
    that a pair had disappeared somewhere in four hundred and sixty eight; the
    thirteen blocks of meta.correspondanceBlocs, plus meta which carries pairs of
@@ -975,9 +987,10 @@ function executerControles() {
       if (estObjet(entree)) lireListe(entree.competences, 'projetsOpenSource.entrees[' + i + '].competences');
     });
     for (const cle of parCle.keys()) {
-      if (!citees.has(cle)) {
-        constats.push('competence jamais citee : ' + cle + ' est dans le registre et aucune section ne l affiche, donc sa definition ne peut pas etre vue');
+      if (citees.has(cle) || SANS_CITATION.has(cle)) {
+        continue;
       }
+      constats.push('competence jamais citee : ' + cle + ' est dans le registre et aucune section ne l affiche, donc sa definition ne peut pas etre vue');
     }
 
     /* La page, et pas seulement les puces qui se presentent bien. Ce controle
@@ -1174,7 +1187,8 @@ function executerControles() {
     return parCle.size + ' competences, ' + empreintes.size + ' definitions uniques, ' +
       puces.length + ' puces de #domaines dont ' + bullesVues + ' portent une infobulle identique au registre' +
       (sansBulle ? ', ' + sansBulle + ' puces qui partagent une definition sans infobulle propre' : '') +
-      ', ' + clesTagDefinies.size + ' cles definies toutes presentes en page, toutes les references resolvent' +
+      ', ' + clesTagDefinies.size + ' cles definies toutes presentes en page, ' + SANS_CITATION.size +
+      ' cles du vivier non affichees (#175), toutes les autres references resolvent' +
       ', page lue : ' + lue.origine + ' (sha256 ' + lue.empreinte + ')';
   });
 

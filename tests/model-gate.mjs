@@ -127,7 +127,7 @@ const SCALAIRES = [
   { chemin: "meta.sources[].chemin", formes: ["string"], occurrences: 4 },
   { chemin: "meta.version", formes: ["string"], occurrences: 1 },
   { chemin: "missions[].id", formes: ["string"], occurrences: 6 },
-  { chemin: "parcours.experiences[].id", formes: ["string"], occurrences: 5 },
+  { chemin: "parcours.experiences[].id", formes: ["string"], occurrences: 8 },
   { chemin: "parcours.formation[].id", formes: ["string"], occurrences: 2 },
   { chemin: "preuves[].id", formes: ["string"], occurrences: 4 },
   { chemin: "projetsOpenSource.categories[].id", formes: ["string"], occurrences: 5 },

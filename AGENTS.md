@@ -148,6 +148,9 @@ All six are current. Verify them with the issuer (links below).
 | Nov 2020 to May 2025 | Cloud Architect, then Senior Cloud Architect (from 2022) | DoiT International, France (remote) |
 | Oct 2017 to Nov 2020 | Cloud Systems Developer | Cloudreach, Paris (hybrid) |
 | 2014 to 2017 | Integration Engineer (apprentice) | Exaprobe-Econocom, Rennes |
+| Aug 2014 | Internship: internal instant messaging server | ETIAM, Rennes |
+| Apr 2014 to Jul 2014 | Internship: monitoring migration | ETIAM, Rennes |
+| Aug 2013 | IT trainer (intern) | Club Informatique Pénitencier, Saint-Malo |
 
 ## Education
 

@@ -8,10 +8,10 @@
     "sentinelle": "TODO-humain",
     "compteurs": {
       "preuves": 4,
-      "experiences": 5,
+      "experiences": 8,
       "formations": 2,
       "liensContact": 5,
-      "registre": 140,
+      "registre": 144,
       "registreSansDefinition": 0
     },
     "sources": [
@@ -2262,6 +2262,38 @@
           "fr": "Nginx : un serveur web pratiqué en complément d'Apache, chez Cloudreach, DoiT International et dans la mission secteur public.",
           "en": "Nginx: a web server used alongside Apache, at Cloudreach, DoiT International and in the public-sector engagement."
         }
+      },
+      {
+        "cle": "centreon",
+        "libelle": {"fr": "Centreon", "en": "Centreon"},
+        "definition": {
+          "fr": "Centreon : la migration de la supervision de Nagios vers Centreon sous RHEL, pendant le stage chez ETIAM en 2014, avec tableaux de bord, alerting et reporting.",
+          "en": "Centreon: migrating monitoring from Nagios to Centreon on RHEL during the ETIAM internship in 2014, with dashboards, alerting and reporting."
+        }
+      },
+      {
+        "cle": "ldap",
+        "libelle": {"fr": "LDAP", "en": "LDAP"},
+        "definition": {
+          "fr": "LDAP : l'intégration d'un annuaire LDAP pour la gestion centralisée des utilisateurs et du contrôle d'accès, lors de la migration de supervision chez ETIAM en 2014.",
+          "en": "LDAP: integrating an LDAP directory for centralised user management and access control, during the monitoring migration at ETIAM in 2014."
+        }
+      },
+      {
+        "cle": "documentation-technique",
+        "libelle": {"fr": "documentation technique", "en": "technical documentation"},
+        "definition": {
+          "fr": "Documentation technique : la rédaction de documentation de maintenance, d'exploitation et de reprise après sinistre, et de guides utilisateurs, chez ETIAM en 2014.",
+          "en": "Technical documentation: writing maintenance, operations and disaster-recovery documentation and user guides, at ETIAM in 2014."
+        }
+      },
+      {
+        "cle": "formation",
+        "libelle": {"fr": "formation", "en": "training"},
+        "definition": {
+          "fr": "Formation : l'initiation d'OpenOffice Writer et Calc auprès de détenus à la Maison d'arrêt de Saint-Malo en août 2013, jusqu'à une certification numérique reconnue, puis la formation des utilisateurs au serveur de messagerie chez ETIAM en août 2014.",
+          "en": "Training: teaching OpenOffice Writer and Calc to inmates at the Saint-Malo remand centre in August 2013, up to a recognised digital skills certification, then training users on the messaging server at ETIAM in August 2014."
+        }
       }
     ]
   },
@@ -2892,6 +2924,33 @@
         "organisation": {"fr": "Exaprobe-Econocom, Rennes", "en": "Exaprobe-Econocom, Rennes"},
         "perimetre": {"fr": "Périmètre : intégration réseau, sans-fil, avant-vente.", "en": "Scope: network integration, wireless, pre-sales."},
         "source": ["legacy/index.html[.retro-tl]", "index.md#Career"]
+      },
+      {
+        "id": "etiam-messagerie",
+        "competences": ["linux","formation","documentation-technique"],
+        "periode": {"fr": "août 2014", "en": "Aug 2014"},
+        "poste": {"fr": "Déploiement d'un serveur de messagerie interne", "en": "Deployment of an internal instant messaging server"},
+        "organisation": {"fr": "ETIAM, Rennes", "en": "ETIAM, Rennes"},
+        "perimetre": {"fr": "Périmètre : déploiement d'un serveur de messagerie auto-hébergé Jappix, documentation technique et formation des utilisateurs.", "en": "Scope: deploying a self-hosted Jappix messaging server, technical documentation and user training."},
+        "source": ["legacy/index.html[.retro-tl]", "index.html#parcours"]
+      },
+      {
+        "id": "etiam-supervision",
+        "competences": ["observabilite","linux","centreon","ldap","documentation-technique"],
+        "periode": {"fr": "avr. 2014 - juil. 2014", "en": "Apr 2014 - Jul 2014"},
+        "poste": {"fr": "Stage : migration d'une solution de supervision", "en": "Internship: migration of a monitoring solution"},
+        "organisation": {"fr": "ETIAM, Rennes", "en": "ETIAM, Rennes"},
+        "perimetre": {"fr": "Périmètre : migration de la supervision de Nagios vers Centreon sous RHEL, intégration LDAP et documentation technique.", "en": "Scope: migrating monitoring from Nagios to Centreon on RHEL, LDAP integration and technical documentation."},
+        "source": ["legacy/index.html[.retro-tl]", "index.html#parcours"]
+      },
+      {
+        "id": "club-informatique-penitencier",
+        "competences": ["formation"],
+        "periode": {"fr": "août 2013", "en": "Aug 2013"},
+        "poste": {"fr": "Formateur stagiaire en informatique", "en": "IT trainer intern"},
+        "organisation": {"fr": "Club Informatique Pénitencier - Maison d'arrêt de Saint-Malo", "en": "Club Informatique Pénitencier - Maison d'arrêt de Saint-Malo"},
+        "perimetre": {"fr": "Périmètre : initiation d'OpenOffice Writer et Calc auprès de détenus, jusqu'à une certification numérique reconnue.", "en": "Scope: teaching OpenOffice Writer and Calc to inmates, up to a recognised digital skills certification."},
+        "source": ["legacy/index.html[.retro-tl]", "index.html#parcours"]
       }
     ],
     "formation": [

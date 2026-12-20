@@ -11,8 +11,8 @@
       "experiences": 5,
       "formations": 2,
       "liensContact": 5,
-      "registre": 116,
-      "registreSansDefinition": 21
+      "registre": 115,
+      "registreSansDefinition": 5
     },
     "sources": [
       {
@@ -1859,16 +1859,16 @@
         "cle": "powershell",
         "libelle": {"fr": "PowerShell", "en": "PowerShell"},
         "definition": {
-          "fr": "PowerShell par Active Directory et AWS WorkSpaces, chez Cloudreach : les utilisateurs, les postes et les scripts qui les créent.",
-          "en": "PowerShell through Active Directory and AWS WorkSpaces at Cloudreach: users, workstations and the scripts that create them."
+          "fr": "PowerShell par Active Directory et AWS WorkSpaces, chez Cloudreach : les utilisateurs, les postes et les scripts qui les créent. Et avant, pendant l'alternance chez Exaprobe-Econocom, de l'automatisation PowerShell pour créer des machines virtuelles sur ESXi dans un laboratoire autonome pour Skype Entreprise.",
+          "en": "PowerShell through Active Directory and AWS WorkSpaces at Cloudreach: users, workstations and the scripts that create them. Earlier, during the work-study at Exaprobe-Econocom, PowerShell automation created virtual machines on ESXi for a self-contained lab for Skype for Business."
         }
       },
       {
         "cle": "rust",
         "libelle": {"fr": "Rust", "en": "Rust"},
         "definition": {
-          "fr": "Rust pour mes projets personnels, tronic-printer-app en tête : je développe désormais mon outillage dans ce langage.",
-          "en": "Rust for my personal projects, tronic-printer-app first: my own tooling now gets written in it."
+          "fr": "Rust : d'abord appris en essayant, puis utilisé pour mes projets personnels, tronic-printer-app en tête, en développement assisté par IA.",
+          "en": "Rust: first tried to learn it, then used for my personal projects, tronic-printer-app first, in AI-assisted development."
         }
       },
       {
@@ -1913,37 +1913,58 @@
       {
         "cle": "gouvernance",
         "libelle": {"fr": "gouvernance", "en": "governance"},
-        "definition": null
+        "definition": {
+          "fr": "Gouvernance : le contrôle de conformité et la gouvernance client au sens large chez DoiT International, de 2020 à 2025. C'est aussi la vie d'une landing zone après sa mise en place : comment on la maintient, et comment on fait cohabiter les équipes qui veulent l'utiliser sans qu'elles se marchent sur les pieds.",
+          "en": "Governance: compliance checks and customer governance in the broad sense at DoiT International, 2020 to 2025. It is also the life of a landing zone after delivery: how it is maintained, and how the teams that want to use the platform are kept from stepping on each other's toes."
+        }
       },
       {
         "cle": "migrations",
         "libelle": {"fr": "migrations", "en": "migrations"},
-        "definition": null
+        "definition": {
+          "fr": "Migrations : principalement du conseil et de la conception, l'exécution et la bascule restant chez le client ; je sais aussi mener la bascule quand il le faut, pour l'avoir déjà faite sur OVH vers AWS et Azure vers AWS.",
+          "en": "Migrations: mainly advisory and design, with execution and cutover left to the customer; I can also run the cutover when needed, having done it before on OVH to AWS and Azure to AWS migrations."
+        }
       },
       {
         "cle": "observabilite",
         "libelle": {"fr": "observabilité", "en": "observability"},
-        "definition": null
+        "definition": {
+          "fr": "Observabilité à l'ère des agents : le trafic et l'activité deviennent imprévisibles, avec des besoins très différents d'un moment à l'autre. Sur mon cluster k3s, je surveille aussi les ressources système : une limite systemd de RAM trop agressive sur Codex, 3 Go sur 4 Go disponibles, a suffi à provoquer une boucle de relecture de cache qui pesait sur le SSD.",
+          "en": "Observability in the age of agents: traffic and activity become unpredictable, with very different needs from one moment to the next. On my k3s cluster I also watch system resources: a systemd RAM limit set too aggressively on Codex, 3 GB out of 4 GB available, was enough to trigger a cache re-read loop that weighed on the SSD."
+        }
       },
       {
         "cle": "ci-cd",
         "libelle": {"fr": "CI/CD", "en": "CI/CD"},
-        "definition": null
+        "definition": {
+          "fr": "CI/CD : la chaîne de déploiement d'infrastructure dans son ensemble, de Cloudreach à DoiT International. Chez Cloudreach, la plateforme Jenkins sur GKE avec Terraform, mais aussi AWS CodePipeline et CodeCommit ; chez DoiT International, de 2020 à 2025, Python CDK, Terraform, Pulumi et GitHub Actions.",
+          "en": "CI/CD: the infrastructure delivery chain as a whole, from Cloudreach to DoiT International. At Cloudreach, the Jenkins platform on GKE with Terraform, but also AWS CodePipeline and CodeCommit; at DoiT International, 2020 to 2025, Python CDK, Terraform, Pulumi and GitHub Actions."
+        }
       },
       {
         "cle": "integration-reseau",
         "libelle": {"fr": "intégration réseau", "en": "network integration"},
-        "definition": null
+        "definition": {
+          "fr": "Intégration réseau pendant l'alternance chez Exaprobe-Econocom, de 2014 à 2017 : de l'intégration simple, configuration et déploiement d'équipements. Le projet de fin d'études a poussé plus loin : un laboratoire autonome pour Skype Entreprise, avec de l'automatisation PowerShell qui créait des machines virtuelles sur ESXi.",
+          "en": "Network integration during the work-study at Exaprobe-Econocom, 2014 to 2017: straightforward integration, configuring and deploying equipment. The final-year project went further: a self-contained lab for Skype for Business, with PowerShell automation creating virtual machines on ESXi."
+        }
       },
       {
         "cle": "sans-fil",
         "libelle": {"fr": "sans-fil", "en": "wireless"},
-        "definition": null
+        "definition": {
+          "fr": "Sans-fil : des études de couverture Wi-Fi simples pendant l'alternance chez Exaprobe-Econocom, de 2014 à 2017, dans des hôpitaux, des associations et des bâtiments publics.",
+          "en": "Wireless: straightforward Wi-Fi coverage studies during the work-study at Exaprobe-Econocom, 2014 to 2017, in hospitals, associations and public buildings."
+        }
       },
       {
         "cle": "avant-vente",
         "libelle": {"fr": "avant-vente", "en": "pre-sales"},
-        "definition": null
+        "definition": {
+          "fr": "Avant-vente à trois niveaux : un peu chez Exaprobe-Econocom, en rédaction de réponses techniques et accompagnement commercial ; davantage chez Cloudreach, avec plus de réponses techniques, de chiffrage et d'accompagnement ; puis chez DoiT International, de 2020 à 2025, en appui de l'équipe Sales pour montrer la valeur des services et des experts, construire une proposition technique avec le client et l'accompagner ensuite.",
+          "en": "Pre-sales at three levels: a little at Exaprobe-Econocom, writing technical answers and supporting sales; more at Cloudreach, with more technical answers, costing and support; then at DoiT International, 2020 to 2025, backing the Sales team to show the value of the services and the experts, shape a technical proposal with the customer and support them afterwards."
+        }
       },
       {
         "cle": "reseaux-et-telecommunications",
@@ -1958,17 +1979,26 @@
       {
         "cle": "fastapi",
         "libelle": {"fr": "FastAPI", "en": "FastAPI"},
-        "definition": null
+        "definition": {
+          "fr": "Première utilisation de FastAPI avec bc250-gateway : une API compatible OpenAI, des endpoints de chat, la gestion du réveil et de l'arrêt de la machine, une file pour le traitement par lots et du temps réel par WebSocket.",
+          "en": "FastAPI discovered with bc250-gateway: an OpenAI-compatible API, chat endpoints, waking and shutting the machine down, a queue for batch processing and real-time over WebSocket."
+        }
       },
       {
         "cle": "kubernetes",
         "libelle": {"fr": "Kubernetes", "en": "Kubernetes"},
-        "definition": null
+        "definition": {
+          "fr": "Kubernetes au-delà des distributions : la préparation à la CKA m'a fait monter en compréhension du socle, avant de passer à k3s au quotidien, après en avoir fait un peu chez DoiT International. Les problèmes que j'ai croisés étaient le plus souvent des problèmes Linux, de cgroups ou de conteneurs plutôt que de Kubernetes ; le reste se lit dans les manifests et le dépôt Git.",
+          "en": "Kubernetes beyond the distributions: preparing for the CKA built up my understanding of the core, before moving to k3s day to day, after a little Kubernetes at DoiT International. The problems I have met were most often Linux, cgroups or container problems rather than Kubernetes ones; the rest can be read in the manifests and the Git repository."
+        }
       },
       {
         "cle": "wake-on-lan",
         "libelle": {"fr": "wake-on-LAN", "en": "wake-on-LAN"},
-        "definition": null
+        "definition": {
+          "fr": "Wake-on-LAN : le magic packet, envoyé par bc250-gateway pour réveiller la machine à la demande et la laisser s'éteindre quand elle est inactive.",
+          "en": "Wake-on-LAN: the magic packet, sent by bc250-gateway to wake the machine on demand and let it shut down when idle."
+        }
       },
       {
         "cle": "home-assistant-hacs",
@@ -1981,32 +2011,42 @@
       {
         "cle": "javascript",
         "libelle": {"fr": "JavaScript", "en": "JavaScript"},
-        "definition": null
+        "definition": {
+          "fr": "JavaScript : des bases acquises à l'ENSSAT, et aujourd'hui des plugins et applications écrits avec des agents de code, de Hermes Desktop à OpenCode jusqu'à l'horloge embarquée de la BUSY Bar.",
+          "en": "JavaScript: basics learned at ENSSAT, and today plugins and applications written with coding agents, from Hermes Desktop and OpenCode to the embedded BUSY Bar clock."
+        }
       },
       {
         "cle": "rune",
         "libelle": {"fr": "Rune", "en": "Rune"},
-        "definition": null
+        "definition": {
+          "fr": "Rune, le framework d'interface en Rust (GPU, wgpu/winit) qui porte l'interface de tronic-printer-app : découvert à travers ce projet, dans le développement assisté par IA.",
+          "en": "Rune, the Rust UI framework (GPU, wgpu/winit) behind the tronic-printer-app interface: discovered on that project, in AI-assisted development."
+        }
       },
       {
         "cle": "shell",
         "libelle": {"fr": "Shell", "en": "Shell"},
-        "definition": null
+        "definition": {
+          "fr": "Shell : j'ai commencé à bidouiller Linux assez jeune, avec Mandriva. Un petit ordinateur dont l'écran était cassé fonctionnait encore, ce qui m'a poussé à l'administration à distance, puis à Ubuntu, à Arch Linux et à l'auto-hébergement : serveur SMTP, serveur web et blog, derrière Cloudflare depuis longtemps. Aujourd'hui, le shell passe aussi par les scripts de mes rôles Ansible.",
+          "en": "Shell: I started tinkering with Linux quite young, with Mandriva. A small computer with a broken screen still worked, which pushed me to remote administration, then to Ubuntu, Arch Linux and self-hosting: SMTP server, web server and blog, behind Cloudflare for a long time. Today the shell also goes through the scripts of my Ansible roles."
+        }
       },
       {
         "cle": "jinja",
         "libelle": {"fr": "Jinja", "en": "Jinja"},
-        "definition": null
+        "definition": {
+          "fr": "Jinja travaillé intensivement chez Cloudreach avec Sceptre, pour déployer des templates CloudFormation ; aujourd'hui, Jinja sert aux fichiers de configuration systemd et aux variables Ansible de mes projets.",
+          "en": "Jinja used heavily at Cloudreach with Sceptre to deploy CloudFormation templates; today Jinja drives systemd configuration files and Ansible variables in my projects."
+        }
       },
       {
         "cle": "typescript",
         "libelle": {"fr": "TypeScript", "en": "TypeScript"},
-        "definition": null
-      },
-      {
-        "cle": "on-device-app",
-        "libelle": {"fr": "on-device app", "en": "on-device app"},
-        "definition": null
+        "definition": {
+          "fr": "TypeScript : le plugin opencode-a2a qui dialogue avec des agents A2A en JSON-RPC 2.0, écrit avec des agents de code.",
+          "en": "TypeScript: the opencode-a2a plugin that talks to A2A agents over JSON-RPC 2.0, written with coding agents."
+        }
       }
     ]
   },
@@ -2571,7 +2611,7 @@
       },
       {
         "id": "busybar-halloween-clock",
-        "competences": ["python", "javascript", "on-device-app"],
+        "competences": ["python", "javascript"],
         "nom": {"fr": "busybar-halloween-clock", "en": "busybar-halloween-clock"},
         "categorie": "busybar",
         "description": {

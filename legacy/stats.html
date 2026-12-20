@@ -31,6 +31,8 @@
       <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0" data-tab="overview"><span data-en="Overview" data-fr="Vue d'ensemble">Vue d'ensemble</span></button>
       <button type="button" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-tab="sources"><span data-en="Sources" data-fr="Sources">Sources</span></button>
       <button type="button" role="tab" id="tab-system" aria-controls="panel-system" aria-selected="false" tabindex="-1" data-tab="system"><span data-en="General" data-fr="Général">Général</span></button>
+      <button type="button" role="tab" id="tab-methode" aria-controls="panel-methode" aria-selected="false" tabindex="-1" data-tab="methode"><span data-en="Method" data-fr="Méthode">Méthode</span></button>
+      <button type="button" role="tab" id="tab-voix" aria-controls="panel-voix" aria-selected="false" tabindex="-1" data-tab="voix"><span data-en="Voice &amp; Memory" data-fr="Voix &amp; mémoire">Voix &amp; mémoire</span></button>
       <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-tab="about"><span data-en="About" data-fr="À propos">À propos</span></button>
     </div>
 
@@ -48,6 +50,39 @@
       <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
         <h2 class="group-title" data-en="Overview" data-fr="Vue d'ensemble">Vue d'ensemble</h2>
         <p class="lead" data-en="Everything below is drawn from data/stats.json, the single source of truth, snapshot 2026-12-18: no new number, no estimate. The ring splits the token volume, the bars compare one series at a time." data-fr="Tout ce qui suit est tracé à partir de data/stats.json, source de vérité unique, instantané du 2026-12-18: aucun chiffre nouveau, aucune estimation. L'anneau découpe le volume de tokens, les barres comparent une série à la fois.">Tout ce qui suit est tracé à partir de data/stats.json, source de vérité unique, instantané du 2026-12-18: aucun chiffre nouveau, aucune estimation. L'anneau découpe le volume de tokens, les barres comparent une série à la fois.</p>
+        <h2 class="group-title" data-en="Volumes" data-fr="Volumes">Volumes</h2>
+        <div class="kpis">
+          <div class="kpi">
+            <p class="kpi-num">3 076</p>
+            <p class="kpi-lbl" data-en="consolidated sessions" data-fr="sessions consolidées">sessions consolidées</p>
+            <p class="kpi-sub" data-en="OpenCode · Mistral Vibe · Antigravity, 2026-07-10 to 2026-12-18" data-fr="OpenCode · Mistral Vibe · Antigravity, du 2026-07-10 au 2026-12-18">OpenCode · Mistral Vibe · Antigravity, du 2026-07-10 au 2026-12-18</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-num"><span data-en="9.70 B" data-fr="9,70 Md">9,70 Md</span></p>
+            <p class="kpi-lbl" data-en="tokens processed" data-fr="tokens traités">tokens traités</p>
+            <p class="kpi-sub" data-en="9 699 624 969 in total, 94,9 % read from cache (opencode.db)" data-fr="9 699 624 969 au total, 94,9 % lus en cache (opencode.db)">9 699 624 969 au total, 94,9 % lus en cache (opencode.db)</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-num">4 077</p>
+            <p class="kpi-lbl" data-en="user prompts" data-fr="prompts utilisateur">prompts utilisateur</p>
+            <p class="kpi-sub" data-en="62 244 assistant turns (opencode.db)" data-fr="62 244 tours assistant (opencode.db)">62 244 tours assistant (opencode.db)</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-num">21 757+</p>
+            <p class="kpi-lbl" data-en="tool calls" data-fr="appels d'outils">appels d'outils</p>
+            <p class="kpi-sub" data-en="top-10 sum (opencode.db), the all-tool total is higher" data-fr="somme du top 10 (opencode.db), le total tous outils est supérieur">somme du top 10 (opencode.db), le total tous outils est supérieur</p>
+          </div>
+        </div>
+        <p class="note" data-en="The four figures mirror the volume block of pro/ia.html, re-frozen from data/stats.json: sessions.total, tokensOpenCode.total and cacheReadSharePercent, sessions.platforms.opencode.prompts and assistantTurns, and the sum of the ten published entries of sessions.topToolsOpenCode. No all-tool total is published, so none is claimed." data-fr="Les quatre chiffres reprennent le bloc volumes de pro/ia.html, re-gelés depuis data/stats.json : sessions.total, tokensOpenCode.total et cacheReadSharePercent, sessions.platforms.opencode.prompts et assistantTurns, et la somme des dix entrées publiées de sessions.topToolsOpenCode. Aucun total tous outils n'est publié, donc aucun n'est avancé.">Les quatre chiffres reprennent le bloc volumes de pro/ia.html, re-gelés depuis data/stats.json : sessions.total, tokensOpenCode.total et cacheReadSharePercent, sessions.platforms.opencode.prompts et assistantTurns, et la somme des dix entrées publiées de sessions.topToolsOpenCode. Aucun total tous outils n'est publié, donc aucun n'est avancé.</p>
+        <h2 class="group-title" data-en="Split by environment" data-fr="Répartition par environnement">Répartition par environnement</h2>
+        <div class="card chart-card">
+          <div class="chart">
+            <div class="chart-row"><span class="chart-k">OpenCode · 65,3 %</span><span class="chart-track"><span class="chart-bar" style="width:65.3%" aria-hidden="true"></span></span><span class="chart-v">2 009</span></div>
+            <div class="chart-row"><span class="chart-k">Mistral Vibe · 30,8 %</span><span class="chart-track"><span class="chart-bar" style="width:30.8%" aria-hidden="true"></span></span><span class="chart-v">947</span></div>
+            <div class="chart-row"><span class="chart-k">Antigravity · 3,9 %</span><span class="chart-track"><span class="chart-bar" style="width:3.9%; min-width:2px" aria-hidden="true"></span></span><span class="chart-v">120</span></div>
+          </div>
+        </div>
+        <p class="note" data-en="Shares are each platform against the 3 076 consolidated sessions published in data/stats.json (sessions.total), as on pro/ia.html: OpenCode 2 009 (825 root + 1 184 child sessions, 2026-08-19 to 2026-12-18), Mistral Vibe 947 (orchestration and parallel workers, 2026-12-02 to 2026-12-18) and Antigravity 120 (49 brain spaces, mockups and visual review, 2026-07-10 to 2026-12-18)." data-fr="Les parts rapportent chaque plateforme aux 3 076 sessions consolidées publiées dans data/stats.json (sessions.total), comme sur pro/ia.html : OpenCode 2 009 (825 sessions racines + 1 184 sessions enfants, du 2026-08-19 au 2026-12-18), Mistral Vibe 947 (orchestration et workers parallèles, du 2026-12-02 au 2026-12-18) et Antigravity 120 (49 espaces brain, maquettes et revue visuelle, du 2026-07-10 au 2026-12-18).">Les parts rapportent chaque plateforme aux 3 076 sessions consolidées publiées dans data/stats.json (sessions.total), comme sur pro/ia.html : OpenCode 2 009 (825 sessions racines + 1 184 sessions enfants, du 2026-08-19 au 2026-12-18), Mistral Vibe 947 (orchestration et workers parallèles, du 2026-12-02 au 2026-12-18) et Antigravity 120 (49 espaces brain, maquettes et revue visuelle, du 2026-07-10 au 2026-12-18).</p>
         <div class="disk">
           <img class="disk-ico" src="../img/xp/xp-network-drive.png" alt="" width="32" height="32" />
           <div class="disk-id">
@@ -81,7 +116,7 @@
                    drive dialog uses. The hole carries the share the legend
                    prints first, the four small posts stay as true as the pixel
                    grid allows and are read in the legend. -->
-              <circle class="donut-under" cx="66" cy="68" r="46" fill="none" stroke-width="16" aria-hidden="true"></circle>
+              <circle class="donut-under" cx="66" cy="66" r="46" fill="none" stroke-width="16" aria-hidden="true"></circle>
               <g class="donut-slices">
                 <path class="donut-slice" d="M66.00 12.00 A54 54 0 1 1 48.91 14.77 L53.98 29.95 A38 38 0 1 0 66.00 28.00 Z" fill="#0a3fd0" stroke="#ffffff" stroke-width="0.9"><title data-en="Cache, read: 9 202 657 953, 94,9 % of the published tokens" data-fr="Cache, lecture: 9 202 657 953, 94,9 % des tokens publiés">Cache, lecture: 9 202 657 953, 94,9 % des tokens publiés</title></path>
                 <path class="donut-slice" d="M48.91 14.77 A54 54 0 0 1 64.42 12.02 L64.89 28.02 A38 38 0 0 0 53.98 29.95 Z" fill="#c400c4" stroke="#ffffff" stroke-width="0.9"><title data-en="Input tokens: 451 764 897, 4,7 % of the published tokens" data-fr="Tokens en entrée: 451 764 897, 4,7 % des tokens publiés">Tokens en entrée: 451 764 897, 4,7 % des tokens publiés</title></path>
@@ -295,6 +330,91 @@
         </div>
       </section>
 
+      <section role="tabpanel" id="panel-methode" aria-labelledby="tab-methode" tabindex="0" hidden>
+        <h2 class="group-title" data-en="Method" data-fr="Méthode">Méthode</h2>
+        <p class="lead" data-en="How this site is designed, coded and verified: framing and visual review in Antigravity, parallel execution in OpenCode and Mistral Vibe, then automated guardrails and a single source of truth." data-fr="Comment ce site est conçu, codé et vérifié : cadrage et revue visuelle dans Antigravity, exécution parallèle dans OpenCode et Mistral Vibe, puis des garde-fous automatisés et une source de vérité unique.">Comment ce site est conçu, codé et vérifié : cadrage et revue visuelle dans Antigravity, exécution parallèle dans OpenCode et Mistral Vibe, puis des garde-fous automatisés et une source de vérité unique.</p>
+        <ol class="step-list">
+          <li class="step">
+            <p class="step-n" data-en="01 · FRAMING &amp; MOCKUPS" data-fr="01 · CADRAGE &amp; MAQUETTES">01 · CADRAGE &amp; MAQUETTES</p>
+            <p class="step-t" data-en="Antigravity (Architect)" data-fr="Antigravity (Architecte)">Antigravity (Architecte)</p>
+            <p class="step-d" data-en="Validated HTML/SVG mockups · Split into atomic tickets · Visual review" data-fr="Maquettes HTML/SVG validées · Découpage en tickets atomiques · Revue visuelle">Maquettes HTML/SVG validées · Découpage en tickets atomiques · Revue visuelle</p>
+            <p class="step-d" data-en="120 sessions · 49 brain spaces" data-fr="120 sessions · 49 espaces brain">120 sessions · 49 espaces brain</p>
+          </li>
+          <li class="step">
+            <p class="step-n" data-en="02 · PARALLEL EXECUTION" data-fr="02 · EXÉCUTION PARALLÈLE">02 · EXÉCUTION PARALLÈLE</p>
+            <p class="step-t">OpenCode &amp; Mistral Vibe</p>
+            <p class="step-d" data-en="Kanzo board + isolated worktrees · worker / reviewer / explore roles" data-fr="Board Kanzo + worktrees isolés · rôles worker / reviewer / explore">Board Kanzo + worktrees isolés · rôles worker / reviewer / explore</p>
+            <p class="step-d" data-en="2 956 cumulative sessions" data-fr="2 956 sessions cumulées">2 956 sessions cumulées</p>
+          </li>
+          <li class="step">
+            <p class="step-n" data-en="03 · GUARDRAILS &amp; TRUTH" data-fr="03 · GARDE-FOUS &amp; VÉRITÉ">03 · GARDE-FOUS &amp; VÉRITÉ</p>
+            <p class="step-t" data-en="Gates &amp; single source" data-fr="Gates &amp; source unique">Gates &amp; source unique</p>
+            <p class="step-d">data/content-model.json · pro-gate (9/9) + model-gate (10/10)</p>
+            <p class="step-d">llms.txt · WebMCP · agent.json</p>
+          </li>
+        </ol>
+        <p class="note" data-en="Orchestration counts come from data/stats.json (sessions.platforms.antigravity: 120 sessions and 49 brain spaces; sessions.platforms.opencode 2 009 plus sessions.platforms.vibe 947 = 2 956), snapshot 2026-12-18. The gate counts are those published on pro/ia.html." data-fr="Les comptes d'orchestration viennent de data/stats.json (sessions.platforms.antigravity : 120 sessions et 49 espaces brain ; sessions.platforms.opencode 2 009 plus sessions.platforms.vibe 947 = 2 956), instantané du 2026-12-18. Les compteurs de gates sont ceux publiés sur pro/ia.html.">Les comptes d'orchestration viennent de data/stats.json (sessions.platforms.antigravity : 120 sessions et 49 espaces brain ; sessions.platforms.opencode 2 009 plus sessions.platforms.vibe 947 = 2 956), instantané du 2026-12-18. Les compteurs de gates sont ceux publiés sur pro/ia.html.</p>
+      </section>
+
+      <section role="tabpanel" id="panel-voix" aria-labelledby="tab-voix" tabindex="0" hidden>
+        <h2 class="group-title" data-en="Voice &amp; Memory" data-fr="Voix &amp; mémoire">Voix &amp; mémoire</h2>
+        <div class="cols">
+        <div>
+        <h3 class="group-title" data-en="100 % local voice control (Hex)" data-fr="Pilotage vocal 100 % local (Hex)">Pilotage vocal 100 % local (Hex)</h3>
+        <div class="kpis">
+          <div class="kpi"><p class="kpi-num">1 022</p><p class="kpi-lbl" data-en="local dictations" data-fr="dictées locales">dictées locales</p><p class="kpi-sub" data-en="2026-12-05 to 2026-12-18 (13 days)" data-fr="du 2026-12-05 au 2026-12-18 (13 jours)">du 2026-12-05 au 2026-12-18 (13 jours)</p></div>
+          <div class="kpi"><p class="kpi-num">59 666</p><p class="kpi-lbl" data-en="words dictated" data-fr="mots dictés">mots dictés</p><p class="kpi-sub" data-en="~133 words/min · 7,5 h of audio" data-fr="~133 mots/min · 7,5 h d'audio">~133 mots/min · 7,5 h d'audio</p></div>
+          <div class="kpi"><p class="kpi-num">513 ms</p><p class="kpi-lbl" data-en="average inference" data-fr="inférence moyenne">inférence moyenne</p><p class="kpi-sub" data-en="100 % local on GPU (zero cloud API)" data-fr="100 % local sur GPU (zéro API cloud)">100 % local sur GPU (zéro API cloud)</p></div>
+          <div class="kpi"><p class="kpi-num">69 %</p><p class="kpi-lbl" data-en="to AI agents" data-fr="vers des agents IA">vers des agents IA</p><p class="kpi-sub" data-en="Antigravity · OpenCode · Vibe (707 of 1 022)" data-fr="Antigravity · OpenCode · Vibe (707 sur 1 022)">Antigravity · OpenCode · Vibe (707 sur 1 022)</p></div>
+        </div>
+        <p class="note" data-en="Hex usage.json &amp; history.json, 2026-12-05 to 2026-12-18, as published in data/stats.json (hex): no cloud API, inference on local GPU." data-fr="Hex usage.json &amp; history.json, du 2026-12-05 au 2026-12-18, comme publié dans data/stats.json (hex) : aucune API cloud, inférence sur GPU local.">Hex usage.json &amp; history.json, du 2026-12-05 au 2026-12-18, comme publié dans data/stats.json (hex) : aucune API cloud, inférence sur GPU local.</p>
+        </div>
+        <div>
+        <h3 class="group-title" data-en="Voice-driven applications" data-fr="Applications pilotées à la voix">Applications pilotées à la voix</h3>
+        <div class="card chart-card">
+          <div class="chart">
+            <div class="chart-row"><span class="chart-k">Antigravity</span><span class="chart-track"><span class="chart-bar" style="width:100%" aria-hidden="true"></span></span><span class="chart-v">344</span></div>
+            <div class="chart-row"><span class="chart-k">OpenCode Desktop</span><span class="chart-track"><span class="chart-bar" style="width:55.5%" aria-hidden="true"></span></span><span class="chart-v">191</span></div>
+            <div class="chart-row"><span class="chart-k">Mistral Vibe</span><span class="chart-track"><span class="chart-bar" style="width:50%" aria-hidden="true"></span></span><span class="chart-v">172</span></div>
+            <div class="chart-row"><span class="chart-k" data-en="Other" data-fr="Autres">Autres</span><span class="chart-track"><span class="chart-bar" style="width:91.6%" aria-hidden="true"></span></span><span class="chart-v">315</span></div>
+          </div>
+        </div>
+        <h3 class="group-title" data-en="Local STT models (GGUF)" data-fr="Modèles STT locaux (GGUF)">Modèles STT locaux (GGUF)</h3>
+        <div class="card list">
+          <div class="list-head" aria-hidden="true"><span data-en="Item name" data-fr="Élément">Élément</span><span data-en="Value" data-fr="Valeur">Valeur</span></div>
+          <div class="row"><span class="k">Cohere Transcribe 2 Nano</span><span class="v">531</span></div>
+          <div class="row"><span class="k">Whisper large-v3-turbo</span><span class="v">371</span></div>
+          <div class="row"><span class="k">Cohere Transcribe 2</span><span class="v">120</span></div>
+        </div>
+        <p class="note" data-en="Counts from data/stats.json (hex.apps and hex.sttModels), GGUF local format." data-fr="Comptes issus de data/stats.json (hex.apps et hex.sttModels), format GGUF local.">Comptes issus de data/stats.json (hex.apps et hex.sttModels), format GGUF local.</p>
+        </div>
+        <div>
+        <h3 class="group-title" data-en="Hindsight memory" data-fr="Mémoire Hindsight">Mémoire Hindsight</h3>
+        <div class="card">
+          <div class="row"><span class="k" data-en="Memory nodes" data-fr="Nœuds mémoire">Nœuds mémoire</span><span class="v big">116 208</span></div>
+          <div class="row"><span class="k" data-en="World facts" data-fr="Faits">Faits</span><span class="v">58 456</span></div>
+          <div class="row"><span class="k" data-en="Observations" data-fr="Observations">Observations</span><span class="v">35 085</span></div>
+          <div class="row"><span class="k" data-en="Experiences" data-fr="Expériences">Expériences</span><span class="v">22 667</span></div>
+          <div class="row"><span class="k" data-en="Documents ingested" data-fr="Documents ingérés">Documents ingérés</span><span class="v">5 530</span></div>
+          <div class="row"><span class="k" data-en="Isolated banks" data-fr="Banques isolées">Banques isolées</span><span class="v">64</span></div>
+          <div class="row"><span class="k" data-en="Consultations" data-fr="Consultations">Consultations</span><span class="v">1 094</span></div>
+        </div>
+        <p class="note" data-en="Counters of the self-hosted Hindsight instance published in data/stats.json (hindsight), verified on 2026-12-18: 720 search pages, 374 read pages and 439 survey sessions; one isolated bank per repository, shared across Git worktrees." data-fr="Compteurs de l'instance Hindsight auto-hébergée publiés dans data/stats.json (hindsight), vérifiés au 2026-12-18 : 720 pages de recherche, 374 pages lues et 439 sessions survey ; une banque isolée par dépôt, partagée entre worktrees Git.">Compteurs de l'instance Hindsight auto-hébergée publiés dans data/stats.json (hindsight), vérifiés au 2026-12-18 : 720 pages de recherche, 374 pages lues et 439 sessions survey ; une banque isolée par dépôt, partagée entre worktrees Git.</p>
+        </div>
+        <div>
+        <h3 class="group-title" data-en="Architecture: Hindsight + local LLM ingestion on BC-250" data-fr="Architecture : Hindsight + ingestion LLM locale sur BC-250">Architecture : Hindsight + ingestion LLM locale sur BC-250</h3>
+        <ul class="bullets">
+          <li data-en="Isolated banks per repository, shared across Git worktrees" data-fr="Banques isolées par dépôt, partagées entre worktrees Git">Banques isolées par dépôt, partagées entre worktrees Git</li>
+          <li data-en="Automatic background ingestion: Git history, code audits, transcripts" data-fr="Ingestion automatique en arrière-plan : historique Git, audits de code, transcriptions">Ingestion automatique en arrière-plan : historique Git, audits de code, transcriptions</li>
+          <li data-en="Server-side hybrid search over maintained summary pages, deep synthesis (reflect) and correction of stale facts" data-fr="Recherche hybride côté serveur sur des pages de synthèse maintenues à jour, synthèse profonde (reflect) et correction des faits obsolètes">Recherche hybride côté serveur sur des pages de synthèse maintenues à jour, synthèse profonde (reflect) et correction des faits obsolètes</li>
+        </ul>
+        <p class="step-d" data-en="Fact extraction and consolidation run 100 % locally on an AMD BC-250 card, woken on demand and shut down when idle by bc250-gateway (public GitHub project): zero cloud API cost for ingestion." data-fr="L'extraction et la consolidation des faits tournent 100 % en local sur une carte AMD BC-250, réveillée à la demande et éteinte en inactivité par bc250-gateway (projet GitHub public) : zéro coût d'API cloud pour l'ingestion.">L'extraction et la consolidation des faits tournent 100 % en local sur une carte AMD BC-250, réveillée à la demande et éteinte en inactivité par bc250-gateway (projet GitHub public) : zéro coût d'API cloud pour l'ingestion.</p>
+        <p class="note"><a href="https://github.com/atostivint/bc250-gateway">bc250-gateway</a></p>
+        <p class="note" data-en="Privacy: only the architecture and the aggregated call volumes are published. No personal data, no private bank name, no internal hostname." data-fr="Confidentialité : seuls l'architecture et les volumes d'appels agrégés sont publiés. Aucune donnée personnelle, aucun nom de banque privée, aucun hostname interne.">Confidentialité : seuls l'architecture et les volumes d'appels agrégés sont publiés. Aucune donnée personnelle, aucun nom de banque privée, aucun hostname interne.</p>
+        </div>
+        </div>
+      </section>
+
       <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0" hidden>
         <h2 class="group-title" data-en="About this page" data-fr="À propos de cette page">À propos de cette page</h2>
         <div class="card">
@@ -303,6 +423,15 @@
           <div class="row"><span class="k" data-en="Hindsight status" data-fr="État Hindsight">État Hindsight</span><span class="v">hindsight_sync_status</span></div>
         </div>
         <p class="note" data-en="Figures taken on one development machine, not a product metric. No personal data beyond the name and location published on the profile." data-fr="Chiffres relevés sur une machine de développement, pas une mesure produit. Aucune donnée personnelle au-delà du nom et de la localisation publiés sur le profil.">Chiffres relevés sur une machine de développement, pas une mesure produit. Aucune donnée personnelle au-delà du nom et de la localisation publiés sur le profil.</p>
+        <h2 class="group-title" data-en="Machine layer" data-fr="Couche machine">Couche machine</h2>
+        <p class="lead" data-en="Rather than a gadget chatbot, the site exposes its facts read-only through structured Markdown and JSON files, an A2A Agent Card and native WebMCP tools." data-fr="Plutôt qu'un chatbot gadget, le site expose ses faits en lecture seule via des fichiers Markdown et JSON structurés, une Agent Card A2A et des outils WebMCP natifs.">Plutôt qu'un chatbot gadget, le site expose ses faits en lecture seule via des fichiers Markdown et JSON structurés, une Agent Card A2A et des outils WebMCP natifs.</p>
+        <div class="card link-row">
+          <div class="row"><span class="k">llms.txt</span><span class="v"><a href="../llms.txt">llms.txt</a></span></div>
+          <div class="row"><span class="k">index.md</span><span class="v"><a href="../index.md">index.md</a></span></div>
+          <div class="row"><span class="k" data-en="A2A Agent Card" data-fr="Agent Card A2A">Agent Card A2A</span><span class="v"><a href="../.well-known/agent.json">/.well-known/agent.json</a></span></div>
+          <div class="row"><span class="k" data-en="WebMCP server card" data-fr="Carte serveur WebMCP">Carte serveur WebMCP</span><span class="v"><a href="../.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a></span></div>
+        </div>
+        <p class="note" data-en="An agent does not scrape this site: llms.txt leads to index.md, the source of truth. When the browser exposes them, it calls the read-only WebMCP tools served by the home page (js/webmcp.js): getProfile, listProjects, getContact. Only the architecture and the read-only surface are described here; no conversation content is exposed." data-fr="Un agent ne scrape pas ce site : llms.txt mène à index.md, la source de vérité. Quand le navigateur les expose, il appelle les outils WebMCP en lecture seule servis par la page d'accueil (js/webmcp.js) : getProfile, listProjects, getContact. Seuls l'architecture et la surface en lecture seule sont décrites ici ; aucun contenu de conversation n'est exposé.">Un agent ne scrape pas ce site : llms.txt mène à index.md, la source de vérité. Quand le navigateur les expose, il appelle les outils WebMCP en lecture seule servis par la page d'accueil (js/webmcp.js) : getProfile, listProjects, getContact. Seuls l'architecture et la surface en lecture seule sont décrites ici ; aucun contenu de conversation n'est exposé.</p>
       </section>
       <p class="back-link" id="back-profile"><a href="index.html">Retour au profil / Back to profile</a></p>
     </div>
@@ -319,7 +448,7 @@
   var root = document.documentElement;
   var THEMES = ['xp', 'xp-dark', 'kde3'];
   /* AT-PROPS-2: four tabs, one row, in every theme. */
-  var TABS = ['overview', 'sources', 'system', 'about'];
+  var TABS = ['overview', 'sources', 'system', 'methode', 'voix', 'about'];
   var tablist = document.querySelector('.tabs');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var actions = document.getElementById('actions');

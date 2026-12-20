@@ -192,6 +192,28 @@
     return borne.an * 12 + (borne.mois || 1);
   }
 
+  /* Le troncon repliable (carte #177) regroupe les entrees de la source dont la
+     periode se termine a l'annee seuil ou avant. Le seuil est une regle de
+     dessin, comme RECUL_HI_MOIS plus bas : aucune periode, aucun titre et aucune
+     organisation ne sont ecrits ici, tout est lu dans les listes source. */
+  var FOLD_FIN_AN = 2014;
+
+  function anneeFin(etape) {
+    var bornes = bornesDe(etape.date.fr);
+    if (!bornes.length) {
+      bornes = bornesDe(etape.date.en);
+    }
+    return bornes.length ? bornes[bornes.length - 1].an : null;
+  }
+
+  function estPliant(rangee) {
+    if (!rangee.experience) {
+      return false;
+    }
+    var fin = anneeFin(rangee.experience);
+    return fin !== null && fin <= FOLD_FIN_AN;
+  }
+
   /* La duree d'une periode fermee, en mois, lue dans le texte d'une langue.
      Null quand la periode est ouverte (une seule borne) ou quand ses bornes ne
      se lisent pas dans la meme precision (l'une avec mois, l'autre sans) : on
@@ -389,6 +411,9 @@
 
   var racine = noeud('div', 'fr-frise');
   racine.setAttribute('data-lang', langue());
+  /* Le troncon est replie au chargement : etat pose ici, avant toute peinture,
+     pour qu'aucune etape pliee ne soit visible ne serait-ce qu'une passe. */
+  racine.setAttribute('data-fold-open', 'false');
 
   var piste = noeud('div', 'fr-track');
   piste.setAttribute('aria-hidden', 'true');
@@ -415,6 +440,60 @@
   var reperes = [];
   var compteur = 0;
 
+  /* Le troncon porte un seul controle, pose sur l'axe a l'endroit de la
+     premiere etape pliee. Le libelle tire ses annees et son compte des entrees
+     pliees ; seuls les deux mots generiques sont ecrits ici, exactement comme
+     les libelles de l'en-tete : ils decrivent le repli, pas un fait du parcours.
+     Le tiret reste simple : la maison interdit le tiret cadratin dans pro/**. */
+  var pliants = rangees.filter(estPliant);
+  var pli = null;
+  var boutonPli = null;
+  var idsPliants = [];
+
+  if (pliants.length) {
+    var annees = [];
+    pliants.forEach(function (r) {
+      var b = bornesDe(r.experience.date.fr);
+      if (!b.length) {
+        b = bornesDe(r.experience.date.en);
+      }
+      if (b.length) {
+        annees.push(b[0].an);
+        annees.push(b[b.length - 1].an);
+      }
+    });
+    var periodePli = annees.length
+      ? Math.min.apply(null, annees) + '-' + Math.max.apply(null, annees)
+      : '';
+    var libellePli = {
+      fr: periodePli + ' \u00b7 ' + pliants.length + ' stages et missions courtes',
+      en: periodePli + ' \u00b7 ' + pliants.length + ' short internships and assignments'
+    };
+
+    pli = noeud('li', 'fr-fold');
+    pli.setAttribute('data-open', 'false');
+    boutonPli = noeud('button', 'fr-fold-toggle');
+    boutonPli.type = 'button';
+    boutonPli.id = 'fr-fold-bouton';
+    boutonPli.setAttribute('aria-expanded', 'false');
+    var gauchePli = noeud('span', 'fr-fold-left');
+    var axePli = noeud('span', 'fr-fold-axis');
+    axePli.setAttribute('aria-hidden', 'true');
+    var marquePli = noeud('span', 'fr-fold-mark');
+    var chevPli = noeud('span', 'fr-chev');
+    chevPli.setAttribute('aria-hidden', 'true');
+    marquePli.appendChild(chevPli);
+    axePli.appendChild(marquePli);
+    var droitePli = noeud('span', 'fr-fold-right');
+    var etiquettePli = paireDeSpans(libellePli);
+    etiquettePli.className = 'fr-fold-label';
+    droitePli.appendChild(etiquettePli);
+    boutonPli.appendChild(gauchePli);
+    boutonPli.appendChild(axePli);
+    boutonPli.appendChild(droitePli);
+    pli.appendChild(boutonPli);
+  }
+
   rangees.forEach(function (rangee) {
     compteur += 1;
     var base = 'fr-etape-' + compteur;
@@ -422,6 +501,17 @@
     item.setAttribute('data-kind', rangee.experience ? 'experience' : 'formation');
     item.setAttribute('data-node', rangee.noeud);
     item.setAttribute('data-open', 'false');
+    if (estPliant(rangee)) {
+      /* Les trois etapes restent dans la liste, avec leurs noeuds, leurs
+         accroches de competences et leurs toggles de detail : seul le repli les
+         retire de l'affichage et de l'arbre d'accessibilite (voir timeline.css). */
+      item.setAttribute('data-fold', 'true');
+      item.id = base;
+      idsPliants.push(base);
+      if (pli && !pli.parentNode) {
+        listeFrise.appendChild(pli);
+      }
+    }
 
     var gauche = noeud('div', 'fr-left');
     var axe = noeud('div', 'fr-axis');
@@ -547,6 +637,10 @@
     listeFrise.appendChild(item);
   });
 
+  if (boutonPli && idsPliants.length) {
+    boutonPli.setAttribute('aria-controls', idsPliants.join(' '));
+  }
+
   racine.appendChild(piste);
   racine.appendChild(tete);
   racine.appendChild(listeFrise);
@@ -608,7 +702,24 @@
     redemander();
   }
 
+  function basculerPli(ouvrir) {
+    if (!pli || !boutonPli) {
+      return;
+    }
+    racine.setAttribute('data-fold-open', ouvrir ? 'true' : 'false');
+    pli.setAttribute('data-open', ouvrir ? 'true' : 'false');
+    boutonPli.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+    /* Le bouton est un bouton natif : Entree et Espace declenchent ce clic,
+       et le focus visible vient de la regle :focus-visible de pro.css. */
+    redemander();
+  }
+
   listeFrise.addEventListener('click', function (ev) {
+    var repli = ev.target.closest ? ev.target.closest('.fr-fold-toggle') : null;
+    if (repli) {
+      basculerPli(repli.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
     var bouton = ev.target.closest ? ev.target.closest('.fr-toggle') : null;
     if (!bouton) {
       return;

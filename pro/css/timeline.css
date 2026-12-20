@@ -112,6 +112,128 @@
   align-items: start;
 }
 
+/* ------------------------------------------------------ le troncon repliable */
+
+/* Une rangee-controle posee sur l'axe, a la place des trois étapes courtes
+   quand le troncon est replie. C'est un bouton natif : toute la rangee est la
+   cible, la marque ronde est sur l'axe et le libelle FR/EN dans la colonne
+   droite. La couture pointillee masque localement le fil continu pour dire que
+   le troncon est interrompu ; elle disparait au depliage. */
+.fr-list > .fr-fold {
+  position: relative;
+}
+
+.fr-fold > .fr-fold-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  align-items: start;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.fr-fold-left {
+  grid-column: 1;
+}
+
+.fr-fold-axis {
+  grid-column: 2;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-block-start: .4rem;
+}
+
+.fr-fold-axis::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  inline-size: 3px;
+  transform: translateX(-50%);
+  background: var(--bg);
+}
+
+.fr-fold-axis::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  inline-size: 1px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, var(--ink-3) 0 2px, transparent 2px 5px);
+}
+
+.fr-frise[data-fold-open="true"] .fr-fold-axis::before,
+.fr-frise[data-fold-open="true"] .fr-fold-axis::after {
+  display: none;
+}
+
+.fr-fold-mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 13px;
+  block-size: 13px;
+  border-radius: 50%;
+  border: 1px dashed var(--ink-3);
+  background: var(--bg);
+}
+
+.fr-fold-mark .fr-chev {
+  margin: 0;
+  inline-size: .32rem;
+  block-size: .32rem;
+  border-width: 1.5px;
+}
+
+.fr-frise[data-fold-open="true"] .fr-fold-mark .fr-chev {
+  border-color: var(--accent);
+  transform: rotate(225deg);
+}
+
+.fr-fold:hover .fr-fold-mark {
+  border-color: var(--accent);
+}
+
+.fr-fold-right {
+  grid-column: 3;
+  padding-inline-start: .9rem;
+}
+
+.fr-fold-label {
+  font-family: var(--mono);
+  font-size: .72rem;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  color: var(--ink-3);
+}
+
+.fr-fold:hover .fr-fold-label {
+  text-decoration: underline;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .18em;
+}
+
+/* Le repli retire les trois rangees du flux et de l'arbre d'accessibilite :
+   display: none, pas une opacite. Au depliage elles reprennent exactement la
+   grille des autres rangees, avec leurs noeuds, leurs toggles et leurs puces. */
+.fr-list > .fr-step[data-fold="true"] {
+  display: none;
+}
+
+.fr-frise[data-fold-open="true"] .fr-list > .fr-step[data-fold="true"] {
+  display: grid;
+}
+
 /* Colonne gauche, alignee a droite contre l'axe : la periode, sa duree, et les
    formations en regard. */
 .fr-left {
@@ -383,12 +505,38 @@
     padding-block: 0;
     padding-inline: .6rem 0;
   }
+
+  .fr-fold > .fr-fold-toggle {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+
+  .fr-fold-left {
+    display: none;
+  }
+
+  .fr-fold-axis {
+    grid-column: 1;
+    padding-block-start: .3rem;
+  }
+
+  .fr-fold-axis::before,
+  .fr-fold-axis::after {
+    left: 10.5px;
+    transform: none;
+  }
+
+  .fr-fold-right {
+    grid-column: 2;
+    padding-block: 0;
+    padding-inline: .6rem 0;
+  }
 }
 
 /* Moins de mouvement : plus aucune transition, donc plus aucune animation a
    neutraliser. Le detail change d'etat d'un coup. */
 @media (prefers-reduced-motion: reduce) {
   .fr-chev,
+  .fr-fold-mark .fr-chev,
   .fr-detail,
   .fr-step[data-open="true"] .fr-detail {
     transition: none;

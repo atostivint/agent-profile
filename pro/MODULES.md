@@ -324,6 +324,19 @@ et le vivier, en échec fermé, ne pose aucune puce : une étape retirée du doc
 laisse la frise entière et zéro puce dans la section, plutôt que vingt puces dont
 quatre au mauvais endroit.
 
+Depuis #177, la frise pose aussi un tronçon repliable sur son axe. Les entrées
+dont la période se termine à l'année seuil ou avant restent dans la liste sous
+`data-fold="true"` : repliées par `display: none` au chargement, elles ne sont
+ni visibles ni dans l'arbre d'accessibilité. Un bouton natif `fr-fold-toggle`,
+posé dans une rangée `fr-fold` à l'endroit de la première, porte
+`aria-expanded` vers les identifiants des étapes repliées ; un clic, Entrée ou
+Espace déplie ou replie en place. L'état vit sur `data-fold-open` de la racine
+`fr-frise`, et la couture pointillée de l'axe masque localement le fil continu
+tant que le tronçon est replié. Les étapes gardent leurs noeuds, leurs boutons
+de détail et leurs accroches `fr-puces` / `data-etape` : le vivier leur écrit
+les mêmes puces, repliées ou non. Le libelle du bouton tire ses années et son
+compte des entrées repliées ; aucun fait nouveau n'entre dans le modèle.
+
 L'identité demande la lecture du modèle, donc elle arrive après la peinture : la
 frise n'annonce son `pro:module-ready` qu'à ce moment-là, une seule fois, dans la
 branche où le modèle se lit comme dans celle où il échoue. Le vivier remplit

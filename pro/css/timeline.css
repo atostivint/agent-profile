@@ -116,9 +116,10 @@
 
 /* Une rangee-controle posee sur l'axe, a la place des trois étapes courtes
    quand le troncon est replie. C'est un bouton natif : toute la rangee est la
-   cible, la marque ronde est sur l'axe et le libelle FR/EN dans la colonne
-   droite. La couture pointillee masque localement le fil continu pour dire que
-   le troncon est interrompu ; elle disparait au depliage. */
+   cible, un noeud creux sobre sur l'axe et, dans la colonne droite, le libelle
+   FR/EN dans une puce a bordure fine avec son chevron a droite du texte. La
+   couture pointillee masque localement le fil continu autour du noeud pour
+   dire que le troncon est interrompu ; elle disparait au depliage. */
 .fr-list > .fr-fold {
   position: relative;
 }
@@ -147,8 +148,9 @@
   grid-column: 2;
   position: relative;
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding-block-start: .4rem;
+  min-block-size: 1.7rem;
 }
 
 .fr-fold-axis::before {
@@ -168,7 +170,11 @@
   left: 50%;
   inline-size: 1px;
   transform: translateX(-50%);
-  background: repeating-linear-gradient(180deg, var(--ink-3) 0 2px, transparent 2px 5px);
+  /* Deux segments, haut et bas, avec un intervalle au centre pour le noeud :
+     la couture ne traverse plus la marque et reste lisible des deux cotes. */
+  background:
+    repeating-linear-gradient(180deg, var(--ink-3) 0 2px, transparent 2px 5px) top / 100% calc(50% - 7px) no-repeat,
+    repeating-linear-gradient(180deg, var(--ink-3) 0 2px, transparent 2px 5px) bottom / 100% calc(50% - 7px) no-repeat;
 }
 
 .fr-frise[data-fold-open="true"] .fr-fold-axis::before,
@@ -178,26 +184,11 @@
 
 .fr-fold-mark {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 13px;
-  block-size: 13px;
+  inline-size: 9px;
+  block-size: 9px;
   border-radius: 50%;
-  border: 1px dashed var(--ink-3);
+  border: 2px solid var(--ink-3);
   background: var(--bg);
-}
-
-.fr-fold-mark .fr-chev {
-  margin: 0;
-  inline-size: .32rem;
-  block-size: .32rem;
-  border-width: 1.5px;
-}
-
-.fr-frise[data-fold-open="true"] .fr-fold-mark .fr-chev {
-  border-color: var(--accent);
-  transform: rotate(225deg);
 }
 
 .fr-fold:hover .fr-fold-mark {
@@ -206,7 +197,33 @@
 
 .fr-fold-right {
   grid-column: 3;
-  padding-inline-start: .9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .5rem;
+  /* La marge compense le border et le padding interieur : le texte de la puce
+     commence au meme point que la colonne droite des autres rangees. */
+  margin-inline-start: calc(.9rem - .5rem - 1px);
+  padding: .2rem .5rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: none;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.fr-fold:hover .fr-fold-right {
+  border-color: var(--accent);
+  background: var(--sel);
+}
+
+.fr-fold-toggle:focus-visible {
+  outline: none;
+}
+
+.fr-fold-toggle:focus-visible .fr-fold-right {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--accent);
 }
 
 .fr-fold-label {
@@ -214,13 +231,23 @@
   font-size: .72rem;
   line-height: 1.35;
   letter-spacing: .01em;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
-.fr-fold:hover .fr-fold-label {
-  text-decoration: underline;
-  text-decoration-thickness: .06em;
-  text-underline-offset: .18em;
+.fr-fold-right .fr-chev {
+  margin-block-start: 0;
+  inline-size: .34rem;
+  block-size: .34rem;
+  border-width: 1.5px;
+}
+
+.fr-fold:hover .fr-chev {
+  border-color: var(--accent);
+}
+
+.fr-frise[data-fold-open="true"] .fr-fold-right .fr-chev {
+  border-color: var(--accent);
+  transform: rotate(225deg);
 }
 
 /* Le repli retire les trois rangees du flux et de l'arbre d'accessibilite :
@@ -320,14 +347,23 @@
 }
 
 /* Les formations en regard, dans la colonne gauche : une liste imbriquee sous
-   la periode, separee d'elle par un filet pointille, chaque entree nommee par
-   un micro-libelle. La rangee de formation seule pose le meme micro-libelle
-   directement dans la colonne, sans filet. */
+   la periode, separee d'elle par un filet court et plein (--rule-soft) aligne
+   a droite, chaque entree nommee par un micro-libelle. La rangee de formation
+   seule pose le meme micro-libelle directement dans la colonne, sans filet. */
 .fr-sub {
   list-style: none;
   margin: .55rem 0 0;
-  padding: .55rem 0 0;
-  border-top: 1px dashed var(--rule);
+  padding: .5rem 0 0;
+}
+
+.fr-sub::before {
+  content: '';
+  display: block;
+  inline-size: 2.2rem;
+  block-size: 1px;
+  margin-inline-start: auto;
+  margin-block-end: .45rem;
+  background: var(--rule-soft);
 }
 
 .fr-edu-tag {
@@ -516,7 +552,6 @@
 
   .fr-fold-axis {
     grid-column: 1;
-    padding-block-start: .3rem;
   }
 
   .fr-fold-axis::before,
@@ -527,8 +562,12 @@
 
   .fr-fold-right {
     grid-column: 2;
-    padding-block: 0;
-    padding-inline: .6rem 0;
+    margin-inline-start: calc(.6rem - .5rem - 1px);
+  }
+
+  .fr-sub::before {
+    margin-inline-start: 0;
+    margin-inline-end: auto;
   }
 }
 
@@ -536,7 +575,7 @@
    neutraliser. Le detail change d'etat d'un coup. */
 @media (prefers-reduced-motion: reduce) {
   .fr-chev,
-  .fr-fold-mark .fr-chev,
+  .fr-fold-right,
   .fr-detail,
   .fr-step[data-open="true"] .fr-detail {
     transition: none;

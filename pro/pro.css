@@ -2917,6 +2917,24 @@ html.is-locked {
   }
 }
 
+/* #186 : le bloc de disponibilite rejoint la colonne gauche de #contact,
+   directement sous la carte de visite. Sa largeur est calee sur celle de la
+   scene (420 px) et son bord gauche sur celui de la carte ; aucun cadre, fond,
+   badge ni filet : le texte seul, en retrait de la typographie des appels de
+   droite. En dessous de 860 px la colonne occupe toute la largeur disponible,
+   max-width laisse donc le bloc pleine largeur sans debordement. */
+.contact-dispo {
+  max-width: 420px;
+  margin-top: 1.25rem;
+}
+
+.dispo-texte {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
 /* Au dela de 960 px, les quatre chiffres passent en quatre colonnes, les six
    certifications en deux rangees de trois, et les trois groupes d'adequation
    cote a cote. Chaque grille est posee sur un conteneur de la page, jamais sur

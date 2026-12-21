@@ -184,10 +184,26 @@
     icone: ['Icône du projet', 'Project icon']
   };
 
+  /* Carte #196 : les cinq animations réelles de busybar-apps-dev, telles que
+     le lab FUI du dépôt les dessine. Le scanner est l'asset historique, sans
+     suffixe, gardé tel quel ; les quatre autres portent le nom de leur scène
+     dans apps/fui-lab/fui/scenes.py. Ce sont des noms propres : une seule
+     chaîne pour les deux langues, comme le nom du projet dans la modale. */
+  var ANIM_APPS_DEV = [
+    { nom: 'scanner', asset: 'busybar-apps-dev' },
+    { nom: 'scope', asset: 'busybar-apps-dev-scope' },
+    { nom: 'gauge', asset: 'busybar-apps-dev-gauge' },
+    { nom: 'telemetry', asset: 'busybar-apps-dev-telemetry' },
+    { nom: 'alert', asset: 'busybar-apps-dev-alert' }
+  ];
+
   var racine = null;
   var courant = null;
   var marque = 0;
   var icones = null;
+  /* Carte #196 : garde et derniere langue appliquee pour le selecteur. */
+  var gardeLangueAnim = false;
+  var langueAnim = null;
 
   /* Carte #148 : la fenetre agrandie. Le voile est pose une fois, a la
      premiere ouverture, dans la racine du module : il survit aux redessins de
@@ -326,7 +342,144 @@
     /* Le SVG est insere avant l'ecran : dans l'ordre du document il peint
        dessous, et l'image occupe le slot sans aucun z-index. */
     chargerBoitier(generation, corps, ecran);
-    return corps;
+    /* Carte #196 : le selecteur n'est pose que pour busybar-apps-dev. Il vit
+       hors du boitier, en frere, pour ne pas changer le ratio du dessin. */
+    var selecteur = slug === 'busybar-apps-dev'
+      ? selecteurAnim(ecran, vue, affiche)
+      : null;
+    return { corps: corps, selecteur: selecteur };
+  }
+
+  /* -------------------------------------------- selecteur d'animations #196 */
+
+  /* Le nom accessible des boutons suit la langue de la page, comme le nom
+     fermer de la modale : l'evenement tombe a chaque application de la langue,
+     init comprise, et n'ecrire que des attributs ne boucle pas. */
+  function poserLabelsAnim(choix, langue) {
+    langueAnim = langue;
+    var boutons = choix.querySelectorAll('.ea-bar-onglet');
+    for (var i = 0; i < boutons.length; i += 1) {
+      var nom = net(boutons[i].textContent);
+      boutons[i].setAttribute('aria-label', langue === 'en'
+        ? 'Show the ' + nom + ' animation'
+        : 'Afficher l\'animation ' + nom);
+    }
+  }
+
+  /* Cinq boutons, un par animation reelle du depot. Le redessin ne touche que
+     src/srcset de l'ecran, le nom courant, le compteur et aria-pressed : aucun
+     noeud n'est ajoute ni retire au clic, donc la hauteur de la figure reste
+     la meme. Les deux langues sont ecrites en paires .l-fr / .l-en, comme la
+     legende : c'est le garde-fou inline de la page qui choisit quoi afficher. */
+  function selecteurAnim(ecran, vue, affiche) {
+    var choix = document.createElement('div');
+    choix.className = 'ea-bar-choix';
+    choix.setAttribute('role', 'group');
+    choix.setAttribute('aria-labelledby', 'ea-bar-choix-titre');
+
+    var titre = document.createElement('span');
+    titre.className = 'ea-bar-sr';
+    titre.id = 'ea-bar-choix-titre';
+    titre.appendChild(paire('l-fr', 'fr', 'Animations de busybar-apps-dev'));
+    titre.appendChild(paire('l-en', 'en', 'busybar-apps-dev animations'));
+    choix.appendChild(titre);
+
+    var tete = document.createElement('div');
+    tete.className = 'ea-bar-choix-tete';
+    var intitule = document.createElement('span');
+    intitule.className = 'ea-bar-choix-intitule';
+    intitule.appendChild(paire('l-fr', 'fr', 'Animation affichée'));
+    intitule.appendChild(paire('l-en', 'en', 'Displayed animation'));
+    var nom = document.createElement('span');
+    nom.className = 'ea-bar-choix-nom';
+    var compte = document.createElement('span');
+    compte.className = 'ea-bar-choix-compte';
+    tete.appendChild(intitule);
+    tete.appendChild(nom);
+    tete.appendChild(compte);
+    choix.appendChild(tete);
+
+    var rangee = document.createElement('div');
+    rangee.className = 'ea-bar-choix-boutons';
+    var boutons = [];
+    for (var i = 0; i < ANIM_APPS_DEV.length; i += 1) {
+      var bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.className = 'ea-bar-onglet';
+      bouton.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      bouton.setAttribute('aria-controls', 'ea-bar-ecran-apps-dev');
+      bouton.textContent = ANIM_APPS_DEV[i].nom.toUpperCase();
+      boutons.push(bouton);
+      rangee.appendChild(bouton);
+    }
+    choix.appendChild(rangee);
+
+    function appliquer(index) {
+      var entree = ANIM_APPS_DEV[index];
+      if (index < 0 || index >= ANIM_APPS_DEV.length || !entree) {
+        return;
+      }
+      var source = 'img/projects/anim/' + entree.asset;
+      /* Poster et WebP changent ensemble : en prefers-reduced-motion c'est
+         l'affiche qui peint, sans boucle ni clignotement. */
+      affiche.setAttribute('srcset', source + '-poster.webp');
+      if (vue.getAttribute('src') !== source + '.webp') {
+        vue.src = source + '.webp';
+      }
+      nom.textContent = entree.nom.toUpperCase();
+      compte.textContent = (index + 1) + ' / ' + ANIM_APPS_DEV.length;
+      for (var j = 0; j < boutons.length; j += 1) {
+        boutons[j].setAttribute('aria-pressed', j === index ? 'true' : 'false');
+      }
+      poserLabelsAnim(choix, languePage());
+    }
+
+    for (var k = 0; k < boutons.length; k += 1) {
+      (function (index, bouton) {
+        bouton.addEventListener('click', function () {
+          appliquer(index);
+        });
+        bouton.addEventListener('keydown', function (ev) {
+          var cible = -1;
+          if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
+            cible = (index + 1) % boutons.length;
+          } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
+            cible = (index - 1 + boutons.length) % boutons.length;
+          } else if (ev.key === 'Home') {
+            cible = 0;
+          } else if (ev.key === 'End') {
+            cible = boutons.length - 1;
+          }
+          if (cible >= 0) {
+            ev.preventDefault();
+            boutons[cible].focus();
+            appliquer(cible);
+          }
+        });
+      })(k, boutons[k]);
+    }
+
+    /* Un seul ecouteur pour toute la vie du module, pose au premier
+       selecteur : un rejeu du fichier est stoppe par la garde en tete, et un
+       changement de projet retrouve le selecteur courant dans la racine. */
+    if (!gardeLangueAnim) {
+      gardeLangueAnim = true;
+      document.addEventListener('profile-langchange', function (ev) {
+        var present = racine ? racine.querySelector('.ea-bar-choix') : null;
+        if (!present) {
+          return;
+        }
+        var demandee = ev.detail && ev.detail.lang === 'en' ? 'en' : 'fr';
+        if (demandee === langueAnim) {
+          return;
+        }
+        poserLabelsAnim(present, demandee);
+      });
+    }
+
+    ecran.id = 'ea-bar-ecran-apps-dev';
+    appliquer(0);
+    return choix;
   }
 
   /* --------------------------------------------------------- famille icone */
@@ -933,7 +1086,13 @@
 
       chargerSchema(SCHEMAS[slug], boite, generation, outils);
     } else if (famille === 'busybar') {
-      figure.appendChild(fausseBar(slug, generation));
+      var barre = fausseBar(slug, generation);
+      figure.appendChild(barre.corps);
+      /* Le selecteur est un frere du boitier, pas un enfant : le ratio du
+         dessin et la hauteur de la figure ne changent pas au clic. */
+      if (barre.selecteur) {
+        figure.appendChild(barre.selecteur);
+      }
     } else {
       figure.appendChild(iconeDe(slug, feuille));
     }

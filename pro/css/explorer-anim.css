@@ -483,6 +483,102 @@
   display: none;
 }
 
+/* -------------------------------------------- selecteur d'animations #196 */
+
+/* Le selecteur est un frere du boitier, sous l'ecran : il ne porte pas le
+   ratio 1208/392 du SVG, donc le cadre garde sa hauteur quand on change
+   d'animation. Le module ne touche alors que src/srcset et aria-pressed. */
+#slot-explorer-anim .ea-bar-choix {
+  position: relative;
+  width: 100%;
+  max-width: 42rem;
+  margin: .5rem auto 0;
+  font-size: .72rem;
+  color: var(--ink-2, #38434e);
+}
+
+/* Le titre accessible du groupe est ecrit dans les deux langues, mais ne
+   prend aucune place : la paire .l-fr / .l-en suit la feuille de la page. */
+#slot-explorer-anim .ea-bar-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+#slot-explorer-anim .ea-bar-choix-tete {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  margin-bottom: .35rem;
+}
+
+#slot-explorer-anim .ea-bar-choix-intitule {
+  color: var(--ink-3, #4c5661);
+}
+
+#slot-explorer-anim .ea-bar-choix-nom {
+  color: var(--accent, #0a5b78);
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+#slot-explorer-anim .ea-bar-choix-compte {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+#slot-explorer-anim .ea-bar-choix-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+
+#slot-explorer-anim .ea-bar-onglet {
+  appearance: none;
+  border: 1px solid var(--ink-3, #4c5661);
+  border-radius: 2px;
+  background: var(--panel, #ffffff);
+  color: var(--ink-2, #38434e);
+  font: inherit;
+  letter-spacing: .04em;
+  padding: .2rem .5rem;
+  cursor: pointer;
+}
+
+#slot-explorer-anim .ea-bar-onglet:hover {
+  border-color: var(--accent, #0a5b78);
+  color: var(--accent, #0a5b78);
+}
+
+#slot-explorer-anim .ea-bar-onglet[aria-pressed="true"] {
+  border-color: var(--accent, #0a5b78);
+  color: var(--accent, #0a5b78);
+  font-weight: 700;
+}
+
+#slot-explorer-anim .ea-bar-onglet:focus-visible {
+  outline: 2px solid var(--accent, #0a5b78);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  #slot-explorer-anim .ea-bar-choix {
+    font-size: .66rem;
+  }
+  #slot-explorer-anim .ea-bar-choix-boutons {
+    gap: .2rem;
+  }
+  #slot-explorer-anim .ea-bar-onglet {
+    padding: .15rem .35rem;
+  }
+}
+
 /* ------------------------------------------------- l'attribut hidden gagne */
 
 /* Un visuel absent est masque par l'attribut hidden que pose le module, et

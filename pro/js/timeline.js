@@ -480,14 +480,16 @@
     var axePli = noeud('span', 'fr-fold-axis');
     axePli.setAttribute('aria-hidden', 'true');
     var marquePli = noeud('span', 'fr-fold-mark');
-    var chevPli = noeud('span', 'fr-chev');
-    chevPli.setAttribute('aria-hidden', 'true');
-    marquePli.appendChild(chevPli);
     axePli.appendChild(marquePli);
     var droitePli = noeud('span', 'fr-fold-right');
     var etiquettePli = paireDeSpans(libellePli);
     etiquettePli.className = 'fr-fold-label';
     droitePli.appendChild(etiquettePli);
+    /* Le chevron est dans la colonne droite, a cote du libelle : la marque sur
+       l'axe reste un simple noeud creux, sans glyphe ecrase dedans. */
+    var chevPli = noeud('span', 'fr-chev');
+    chevPli.setAttribute('aria-hidden', 'true');
+    droitePli.appendChild(chevPli);
     boutonPli.appendChild(gauchePli);
     boutonPli.appendChild(axePli);
     boutonPli.appendChild(droitePli);

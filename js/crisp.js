@@ -67,6 +67,9 @@
   const DEADLINE = 12000;
   const CALLOUT_ID = 'crisp-callout';
   const CALLOUT_KEY = 'profile-crisp-callout';
+  /* The tail box is 9 px wide; its point is the centre of that box. The sheet
+     keeps 44px as the fallback for a page with no tray. */
+  const TAIL_HALF = 4.5;
   const CALLOUT_TEXT = {
     fr: 'Contactez-moi directement ici',
     en: 'Contact me directly here'
@@ -132,9 +135,12 @@
      only there to paint its icon at the same moment. Nothing else is watched. */
   const watch = () => {
     decorateAll(document);
-    new MutationObserver(records => records.forEach(record => {
-      [...record.addedNodes].forEach(node => decorateAll(node));
-    })).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(records => {
+      records.forEach(record => {
+        [...record.addedNodes].forEach(node => decorateAll(node));
+      });
+      scheduleTail();
+    }).observe(document.body, { childList: true, subtree: true });
   };
 
   /* A click while the script is already there, loading or loaded, only replays
@@ -272,6 +278,29 @@
     return box;
   };
 
+  /* The tail is anchored to the right edge of the note, so the icon and the
+     note are measured in the same frame: the centre of the tray chat icon
+     plus half the tail gives the offset the sheet needs. A missing icon, or
+     a note the theme or the viewport keeps at zero size, leaves the 44px
+     fallback in place. One frame coalesces resize and mutation bursts. */
+  let tailFrame = 0;
+
+  const placeTail = () => {
+    tailFrame = 0;
+    if (!callout) return;
+    const icon = document.querySelector('.tb-tray [data-crisp-open]') || document.getElementById('tb-crisp');
+    if (!icon) { callout.style.removeProperty('--callout-tail-right'); return; }
+    const iconRect = icon.getBoundingClientRect();
+    const boxRect = callout.getBoundingClientRect();
+    if (!iconRect.width || !boxRect.width) return;
+    const right = boxRect.right - (iconRect.left + iconRect.width / 2) - TAIL_HALF;
+    if (Number.isFinite(right)) callout.style.setProperty('--callout-tail-right', right.toFixed(2) + 'px');
+  };
+
+  const scheduleTail = () => {
+    if (!tailFrame) tailFrame = window.requestAnimationFrame(placeTail);
+  };
+
   /* A modified or non primary click belongs to the visitor, not to the chat:
      opening in a new tab or downloading stays the browser's decision. The
      cross of the balloon is read before the launcher it sits in, because this
@@ -294,10 +323,22 @@
     document.addEventListener('profile-langchange', () => {
       sync();
       calloutText();
+      scheduleTail();
     });
-    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    document.addEventListener('profile-themechange', scheduleTail);
+    new MutationObserver(records => {
+      if (records.some(record => record.attributeName === 'lang')) sync();
+      scheduleTail();
+    }).observe(root, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
+    window.addEventListener('resize', scheduleTail, { passive: true });
+    if (typeof ResizeObserver === 'function') {
+      const observer = new ResizeObserver(scheduleTail);
+      [document.querySelector('.tb-tray'), document.querySelector('.tb-tray [data-crisp-open]')]
+        .filter(Boolean).forEach(anchor => observer.observe(anchor));
+    }
     watch();
     buildCallout();
+    placeTail();
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', listen);

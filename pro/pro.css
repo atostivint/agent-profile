@@ -2888,11 +2888,24 @@ html.is-locked {
    du parent, et une colonne etroite les briserait. */
 @media (min-width: 860px) {
   .hero-top {
-    /* Carte #112 : la colonne identite passe a 21 rem, elle porte desormais
-       la ligne d'etat sous le role ; les deux colonnes s'equilibrent sans le
-       vide qui s'installait sous la bio. */
-    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    /* Carte #112, revue #195 : la colonne identite passe a 23 rem et le
+       bloc identite ne replie plus la photo sous le nom. Mesure au banc
+       headless (1440/1200/1024/960, FR/EN) : a 21 rem la photo et le nom
+       se separaient en deux rangees (colonne de 313 px) et laissaient
+       61 a 90 px de vide sous la prose ; a 23 rem avec nowrap les deux
+       colonnes tiennent en 250 a 310 px, le vide mort tombe a 2 a 39 px
+       et le hero perd 32 a 64 px. Le haut des colonnes reste aligne
+       (align-items: start) ; sous 860 px le wrap est conserve. */
+    grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
     align-items: start;
+  }
+
+  /* #195 : la photo et le nom restent sur la meme rangee en desktop. Sans
+     cette regle, la largeur max-content du nom (~333 px) depassait les
+     204 px laisses par une colonne de 21 rem et flex-wrap envoyait le nom
+     sous la photo. Le texte se replie a l'interieur de sa colonne. */
+  .hero-id {
+    flex-wrap: nowrap;
   }
 
   .missions {

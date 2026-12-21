@@ -1759,6 +1759,18 @@ html[lang="en"] .fr-only { display: none; }
           </div>
         </div>
       </div>
+      <!-- at-agent-profile#165 / #186 : bloc disponibilite, rendu de
+           disponibilite.texte du modele en deux couches de langue. Place dans
+           la colonne gauche de .contact-grid, directement sous la carte de
+           visite (#186) : .contact-dispo et .dispo-texte dans pro/pro.css le
+           calent sur la largeur de la carte en typographie sobre, sans cadre
+           ni badge. Statique sans JavaScript, hydrate par js/model-pro-dispo.js
+           quand le modele repond ; le controle 15 du gate compare ce repli au
+           modele. Rien n'est invente : situation, preavis et date de demarrage
+           restent sur demande. -->
+      <div class="contact-dispo" id="disponibilite">
+        <p class="dispo-texte"><span class="l-fr" lang="fr">Ouvert aux postes d'architecte et de tech lead, et aux missions de conseil. Demandez-moi ma situation actuelle, mon préavis et ma date de démarrage : disponibles sur demande et jamais énoncés en mon nom.</span><span class="l-en" lang="en">Open to architect and tech-lead roles, and to consulting engagements. Ask me about my current situation, notice period and start date: they are available on request and never stated on my behalf.</span></p>
+      </div>
     </div>
     <div class="contact-calls">
       <div class="call">
@@ -1771,14 +1783,6 @@ html[lang="en"] .fr-only { display: none; }
         <p><span class="l-fr" lang="fr">Donnez-moi le contexte, le périmètre envisagé et le calendrier. Les conditions et les honoraires se discutent directement après ce premier échange.</span><span class="l-en" lang="en">Tell me the context, the scope you have in mind and the timeframe. Engagement terms and fees are discussed directly after that first exchange.</span></p>
       </div>
     </div>
-  </div>
-  <!-- at-agent-profile#165 : bloc disponibilite, rendu de disponibilite.texte
-       du modele en deux couches de langue. Statique sans JavaScript, hydrate
-       par js/model-pro-dispo.js quand le modele repond ; le controle 15 du
-       gate compare ce repli au modele. Rien n'est invente : situation,
-       preavis et date de demarrage restent sur demande. -->
-  <div class="contact-dispo" id="disponibilite">
-    <p class="dispo-texte"><span class="l-fr" lang="fr">Ouvert aux postes d'architecte et de tech lead, et aux missions de conseil. Demandez-moi ma situation actuelle, mon préavis et ma date de démarrage : disponibles sur demande et jamais énoncés en mon nom.</span><span class="l-en" lang="en">Open to architect and tech-lead roles, and to consulting engagements. Ask me about my current situation, notice period and start date: they are available on request and never stated on my behalf.</span></p>
   </div>
   <!-- Carte #143 : contact.chatDirect est desormais rendu, par le bouton de
        la barre d'actions du recto ; le widget Crisp reste une ressource

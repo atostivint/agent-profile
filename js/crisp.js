@@ -67,9 +67,13 @@
   const DEADLINE = 12000;
   const CALLOUT_ID = 'crisp-callout';
   const CALLOUT_KEY = 'profile-crisp-callout';
-  /* The tail box is 9 px wide; its point is the centre of that box. The sheet
-     keeps 44px as the fallback for a page with no tray. */
-  const TAIL_HALF = 4.5;
+  /* The tail is a 9 px content box with a 1 px right border: a 10 px border
+     box whose centre, after the 45 deg turn, is the point. `right` resolves
+     against the padding box, 1 px inside the callout's border box, so the
+     offset from getBoundingClientRect().right is 5 + 1. The sheet keeps 44px
+     as the fallback for a page with no tray. */
+  const TAIL_HALF = 5;
+  const CALLOUT_BORDER = 1;
   const CALLOUT_TEXT = {
     fr: 'Contactez-moi directement ici',
     en: 'Contact me directly here'
@@ -279,10 +283,11 @@
   };
 
   /* The tail is anchored to the right edge of the note, so the icon and the
-     note are measured in the same frame: the centre of the tray chat icon
-     plus half the tail gives the offset the sheet needs. A missing icon, or
-     a note the theme or the viewport keeps at zero size, leaves the 44px
-     fallback in place. One frame coalesces resize and mutation bursts. */
+     note are measured in the same frame: the centre of the tray chat icon,
+     half of the tail's border box and the callout's right border give the
+     offset the sheet needs. A missing icon, or a note the theme or viewport
+     keeps at zero size, leaves the 44px fallback in place. One frame coalesces
+     resize and mutation bursts. */
   let tailFrame = 0;
 
   const placeTail = () => {
@@ -293,7 +298,7 @@
     const iconRect = icon.getBoundingClientRect();
     const boxRect = callout.getBoundingClientRect();
     if (!iconRect.width || !boxRect.width) return;
-    const right = boxRect.right - (iconRect.left + iconRect.width / 2) - TAIL_HALF;
+    const right = boxRect.right - (iconRect.left + iconRect.width / 2) - TAIL_HALF - CALLOUT_BORDER;
     if (Number.isFinite(right)) callout.style.setProperty('--callout-tail-right', right.toFixed(2) + 'px');
   };
 

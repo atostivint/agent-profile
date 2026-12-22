@@ -47,6 +47,13 @@
      they always describe what the visitor sees. */
   let items = [];
   let cards = [];
+  /* #213 : les sept sous-projets de busybar-apps-dev, sous l'entree parent.
+     Leurs noeuds portent des classes dediees (.proj-subitem, .proj-subcard)
+     et ne comptent ni dans les 18 .proj-item[data-proj] ni dans les 18
+     .proj-card[data-proj]. */
+  let subitems = [];
+  let subcards = [];
+  let subCurrent = null;
   /* The labels this file writes, in both languages, with the node that carries
      them: js/lang.js only rewrites the nodes it found when it loaded, and these
      are created afterwards, so the language switch is applied here. */
@@ -75,6 +82,136 @@
       return other == null ? '' : String(other).trim();
     }
     return String(value).trim();
+  };
+  /* #213 : arborescence des sous-projets de busybar-apps-dev dans l'explorateur
+     XP. Les boutons de la liste et les fiches du panneau portent des classes
+     dediees, donc les 18 .proj-item[data-proj] et les 18 .proj-card[data-proj]
+     verifies par AT-PROJ-18 et tests/suite-projects.js restent intacts.
+     Chaque sous-projet affiche son nom, sa description FR/EN et un lien vers
+     son dossier GitHub ; la fiche ajoute le visuel WebP/poster du lot B.
+     Aucun selecteur d'animations FUI cote Legacy. */
+  const subOf = id => subcards.filter(c => c.dataset.sub === id)[0] || null;
+  const syncSubPressed = () => {
+    subitems.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.sub === subCurrent)));
+  };
+  const showSub = id => {
+    subCurrent = id || null;
+    subcards.forEach(c => { c.hidden = c.dataset.sub !== subCurrent; });
+    const card = subCurrent ? subOf(subCurrent) : null;
+    cards.forEach(c => { c.hidden = !!card || c !== currentCard(); });
+    syncSubPressed();
+    if (detailBody) detailBody.scrollTop = 0;
+    return card;
+  };
+  const currentCard = () => cardOf(current);
+  const selectSub = id => {
+    const sub = subOf(id);
+    if (!sub) return;
+    showSub(id);
+    if (detailName) {
+      const titre = sub.querySelector('.proj-sub-nom');
+      if (titre) detailName.textContent = titre.textContent.trim();
+    }
+  };
+  const subitemFor = sub => {
+    const li = node('li', 'proj-subnode');
+    const row = node('div', 'proj-subrow');
+    const btn = node('button', 'proj-subitem');
+    btn.type = 'button';
+    btn.dataset.sub = sub.id;
+    btn.setAttribute('aria-pressed', 'false');
+    const title = node('span', 'proj-subname');
+    title.textContent = sub.name || sub.id;
+    const desc = node('span', 'proj-subdesc');
+    const descFr = node('span', 'proj-l');
+    descFr.dataset.lang = 'fr';
+    descFr.textContent = sub.description ? bi(sub.description, 'fr') : '';
+    const descEn = node('span', 'proj-l');
+    descEn.dataset.lang = 'en';
+    descEn.textContent = sub.description ? bi(sub.description, 'en') : '';
+    desc.appendChild(descFr);
+    desc.appendChild(descEn);
+    btn.appendChild(title);
+    btn.appendChild(desc);
+    row.appendChild(btn);
+    if (sub.github) {
+      const link = node('a', 'proj-sublink');
+      link.setAttribute('href', sub.github);
+      link.setAttribute('rel', 'noopener');
+      link.textContent = 'GitHub';
+      label(link, 'Open ' + (sub.name || sub.id) + ' on GitHub', 'Ouvrir ' + (sub.name || sub.id) + ' sur GitHub', { aria: true });
+      row.appendChild(link);
+    }
+    li.appendChild(row);
+    return li;
+  };
+  const subcardFor = sub => {
+    const card = node('section', 'proj-subcard');
+    card.dataset.sub = sub.id;
+    card.hidden = true;
+    const nameId = 'proj-sub-name-' + sub.id;
+    card.setAttribute('aria-labelledby', nameId);
+    const retour = node('button', 'proj-subretour');
+    retour.type = 'button';
+    label(retour, 'Back to busybar-apps-dev', 'Retour à busybar-apps-dev');
+    retour.addEventListener('click', () => {
+      showSub(null);
+      const parent = itemOf('busybar-apps-dev');
+      if (parent) {
+        select(parent);
+        parent.focus();
+      }
+    });
+    card.appendChild(retour);
+
+    if (sub.visual && sub.visual.screen) {
+      const fig = node('figure', 'proj-sub-hero');
+      fig.dataset.kind = 'busybar';
+      const box = node('div', 'proj-sub-hero-box');
+      const ecran = node('picture', 'proj-sub-ecran');
+      if (sub.visual.poster) {
+        const affiche = node('source');
+        affiche.setAttribute('media', '(prefers-reduced-motion: reduce)');
+        affiche.setAttribute('srcset', srcCatalogue(sub.visual.poster));
+        ecran.appendChild(affiche);
+      }
+      const vue = node('img');
+      vue.alt = '';
+      vue.decoding = 'async';
+      vue.setAttribute('width', '288');
+      vue.setAttribute('height', '64');
+      vue.src = srcCatalogue(sub.visual.screen);
+      ecran.appendChild(vue);
+      box.appendChild(ecran);
+      fig.appendChild(box);
+      card.appendChild(fig);
+    }
+
+    const titre = node('h3', 'proj-sub-nom');
+    titre.id = nameId;
+    titre.textContent = sub.name || sub.id;
+    card.appendChild(titre);
+    const desc = node('p', 'proj-sub-desc');
+    const descFr = node('span', 'proj-l');
+    descFr.dataset.lang = 'fr';
+    descFr.textContent = sub.description ? bi(sub.description, 'fr') : '';
+    const descEn = node('span', 'proj-l');
+    descEn.dataset.lang = 'en';
+    descEn.textContent = sub.description ? bi(sub.description, 'en') : '';
+    desc.appendChild(descFr);
+    desc.appendChild(descEn);
+    card.appendChild(desc);
+
+    if (sub.github) {
+      const actions = node('div', 'proj-actions');
+      const gh = node('a', 'proj-pbtn');
+      gh.setAttribute('href', sub.github);
+      gh.setAttribute('rel', 'noopener');
+      label(gh, 'Code on GitHub', 'Code sur GitHub');
+      actions.appendChild(gh);
+      card.appendChild(actions);
+    }
+    return card;
   };
   /* Parite Backport + Split-Pane Pattern (at-agent-profile#172). Le panneau
      de droite garde le chrome Windows XP, mais il ne montre plus une icone
@@ -142,8 +279,8 @@
       'Reading the diagram: before, at equal priority, the gateway fights the workers; after, workers move to nice +10 and the gateway at -5 always keeps a slot.'
     ],
     'busybar-apps-dev': [
-      'L’écran 72 × 16 du boîtier officiel, ici une app qui affiche SCAN, T-00 et LOCK.',
-      'The 72 x 16 screen of the official enclosure, here an app showing SCAN, T-00 and LOCK.'
+      'L’écran 72 × 16 du boîtier officiel : l’animation scanner par défaut du lab FUI, et l’arborescence des sept sous-projets ci-dessous.',
+      'The 72 x 16 screen of the official enclosure: the FUI lab’s default scanner animation, and the tree of the seven subprojects below.'
     ],
     'busybar-halloween-clock': [
       'L’écran 72 × 16 du boîtier officiel : arbre nu, citrouille à son pied, lune pâle et bande d’herbe en pixel art.',
@@ -349,7 +486,7 @@
     const card = cardOf(slug);
     if (!card) return;
     current = slug;
-    cards.forEach(c => { c.hidden = c !== card; });
+    showSub(null);
     syncExpanded();
     const labelNode = item.querySelector('.proj-lbl');
     const name = labelNode ? labelNode.textContent.trim() : slug;
@@ -444,6 +581,17 @@
   if (nav) {
     nav.addEventListener('click', e => {
       const target = e.target;
+      /* #213 : un clic sur un sous-projet ne selectionne pas l'entree parent :
+         il ouvre sa fiche XP, sans selecteur d'animations. */
+      const sub = target && target.closest ? target.closest('.proj-subitem[data-sub]') : null;
+      if (sub && nav.contains(sub)) {
+        selectSub(sub.dataset.sub);
+        if (isMobile()) {
+          setScreen('detail');
+          backBtn.focus();
+        }
+        return;
+      }
       const item = target && target.closest ? target.closest('.proj-item[data-proj]') : null;
       if (!item || !nav.contains(item)) return;
       select(item);
@@ -456,6 +604,23 @@
     });
     nav.addEventListener('keydown', e => {
       const active = document.activeElement;
+      if (active && active.classList && active.classList.contains('proj-subitem')) {
+        const at = subitems.indexOf(active);
+        const goto = key => {
+          let cible = -1;
+          if (key === 'ArrowDown' || key === 'ArrowRight') cible = at + 1;
+          else if (key === 'ArrowUp' || key === 'ArrowLeft') cible = at - 1;
+          else if (key === 'Home') cible = 0;
+          else if (key === 'End') cible = subitems.length - 1;
+          if (cible >= 0 && cible < subitems.length) {
+            e.preventDefault();
+            subitems[cible].focus();
+            selectSub(subitems[cible].dataset.sub);
+          }
+        };
+        goto(e.key);
+        return;
+      }
       if (!active || !active.classList || !active.classList.contains('proj-item')) return;
       const at = items.indexOf(active);
       if (e.key === 'ArrowDown') { e.preventDefault(); moveTo(at + 1); }
@@ -466,7 +631,7 @@
   }
   /* One button of the list pane: the icon the file gives the project and its
      name, exactly as data/projects.json writes them. */
-  const itemFor = project => {
+  const itemFor = (project, subs) => {
     const li = node('li');
     const button = node('button', 'proj-item');
     button.type = 'button';
@@ -498,6 +663,14 @@
     desc.appendChild(descFr);
     button.appendChild(desc);
     li.appendChild(button);
+    /* #213 : sous l'entree parent, l'arborescence des sept sous-projets. */
+    if (subs && subs.length) {
+      const sousListe = node('ul', 'proj-sublist');
+      sousListe.setAttribute('role', 'group');
+      label(sousListe, 'Subprojects of ' + project.name, 'Sous-projets de ' + project.name, { aria: true });
+      subs.forEach(s => sousListe.appendChild(subitemFor(s)));
+      li.appendChild(sousListe);
+    }
     return li;
   };
   /* One row of the metadata table of a card. A row without a value is not
@@ -839,9 +1012,12 @@
     };
     (catalogue.categories || []).forEach(c => groupOf(c.id, null));
     const projects = Array.isArray(catalogue.projects) ? catalogue.projects.filter(p => p && p.id) : [];
+    const parent = projects.filter(p => p.id === 'busybar-apps-dev')[0];
+    const subprojects = parent && Array.isArray(parent.subprojects) ? parent.subprojects : [];
     projects.forEach(p => groupOf(p.category, p).list.push(p));
     nav.textContent = '';
     detailBody.textContent = '';
+    subCurrent = null;
     groups.forEach(group => {
       if (!group.list.length) return;
       const head = node('p', 'proj-cat');
@@ -852,12 +1028,15 @@
       nav.appendChild(head);
       const list = node('ul', 'proj-list');
       list.setAttribute('role', 'list');
-      group.list.forEach(p => list.appendChild(itemFor(p)));
+      group.list.forEach(p => list.appendChild(itemFor(p, p.id === 'busybar-apps-dev' ? subprojects : [])));
       nav.appendChild(list);
     });
     projects.forEach(p => detailBody.appendChild(cardFor(p)));
+    subprojects.forEach(s => detailBody.appendChild(subcardFor(s)));
     items = [...nav.querySelectorAll('.proj-item[data-proj]')];
     cards = [...detailBody.querySelectorAll('.proj-card[data-proj]')];
+    subitems = [...nav.querySelectorAll('.proj-subitem[data-sub]')];
+    subcards = [...detailBody.querySelectorAll('.proj-subcard[data-sub]')];
     decoratePbtn();
     syncAlts(langNow());
     /* The object count of the status bar is the number of projects the file

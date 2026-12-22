@@ -1,6 +1,6 @@
 {
   "source": "projects.md",
-  "updated": "2026-12-07",
+  "updated": "2026-12-22",
   "about": "The eighteen open-source projects of projects.md, as the Projets window of legacy/index.html renders all eighteen of them (AT-PROJ-18). The nine projects approved on 2026-12-07 (AT-PROJ-5, Hark int_TMTExDG780VRChwY) are here, in projects.md and in legacy/projects.html; index.md still lists nine because it is on hold for a separate change. This file mirrors projects.md, which stays the source of truth and is the file to edit first: names, descriptions, languages, licences, maintenance notes, last update, related app and links agree with it, and the French strings are the ones projects.md and legacy/projects.html publish. A Marketplace link exists only where projects.md publishes one. A header image exists only where the repository publishes one (img/projects/MANIFEST.md); the window falls back to the project icon otherwise. Nothing here is guessed.",
   "window": "legacy/index.html#proj-win",
   "categories": [
@@ -635,7 +635,114 @@
         "source": "https://raw.githubusercontent.com/atostivint/busybar-apps-dev/master/docs/banner.png",
         "altEn": "busybar-apps-dev banner: apps for the 72x16 LED bar",
         "altFr": "Bandeau busybar-apps-dev : des applications pour la barre LED 72x16"
-      }
+      },
+      "subprojects": [
+        {
+          "id": "busybar-apps-dev-fui",
+          "name": "FUI",
+          "description": {
+            "en": "Sci-fi HUD clock and animation lab for the BUSY Bar: 25 clock designs and tunable .anim loops (scope, gauge, telemetry, alert), controlled with the wheel or from the dashboard",
+            "fr": "Horloge et laboratoire d'animations HUD de science-fiction pour la BUSY Bar : 25 designs d'horloge et des boucles .anim réglables (scope, jauge, télémétrie, alerte), pilotés à la molette ou depuis le tableau de bord"
+          },
+          "github": "https://github.com/atostivint/busybar-apps-dev/tree/main/apps/fui-lab",
+          "category": "busybar",
+          "apps": ["fui-lab", "fui-clock"],
+          "visual": {
+            "screen": "img/projects/anim/busybar-apps-dev.webp",
+            "poster": "img/projects/anim/busybar-apps-dev-poster.webp"
+          }
+        },
+        {
+          "id": "busybar-apps-dev-doomsday-clock",
+          "name": "Doomsday Clock",
+          "description": {
+            "en": "Cozy Christmas clock interrupted by escalating AI and broken-cryptography glitches as doomsday approaches, on the 72x16 LED bar and the 160x80 back OLED",
+            "fr": "Horloge de Noël douce interrompue par des glitches d'IA et de cryptographie cassée à l'approche du jugement dernier, sur la barre LED 72x16 et l'OLED arrière 160x80"
+          },
+          "github": "https://github.com/atostivint/busybar-apps-dev/tree/main/apps/doomsday-clock",
+          "category": "busybar",
+          "apps": ["doomsday-clock"],
+          "visual": {
+            "screen": "img/projects/anim/busybar-apps-dev-doomsday-clock.webp",
+            "poster": "img/projects/anim/busybar-apps-dev-doomsday-clock-poster.webp"
+          }
+        },
+        {
+          "id": "busybar-apps-dev-stb-clock",
+          "name": "Steal These Buttons",
+          "description": {
+            "en": "One classic 80x15 web button from the taylor.fyi/buttons collection at a time, with the time drawn transparently in the most readable corner",
+            "fr": "Un bouton web classique 80x15 de la collection taylor.fyi/buttons à la fois, avec l'heure dessinée en transparent dans le coin le plus lisible"
+          },
+          "github": "https://github.com/atostivint/busybar-apps-dev/tree/main/apps/stb-clock",
+          "category": "busybar",
+          "apps": ["stb-clock"],
+          "visual": {
+            "screen": "img/projects/anim/busybar-apps-dev-stb-clock.webp",
+            "poster": "img/projects/anim/busybar-apps-dev-stb-clock-poster.webp"
+          }
+        },
+        {
+          "id": "busybar-apps-dev-noel-clock",
+          "name": "Noel Clock",
+          "description": {
+            "en": "Gold-digit Christmas clock over five winter scenes and six winter skies, with a countdown to Christmas and then to the new year",
+            "fr": "Horloge de Noël en chiffres dorés sur cinq scènes d'hiver et six ciels d'hiver, avec le compte à rebours jusqu'à Noël puis jusqu'au nouvel an"
+          },
+          "github": "https://github.com/atostivint/busybar-apps-dev/tree/main/apps/noel-clock",
+          "category": "busybar",
+          "apps": ["noel-clock"],
+          "visual": {
+            "screen": "img/projects/anim/busybar-apps-dev-noel-clock.webp",
+            "poster": "img/projects/anim/busybar-apps-dev-noel-clock-poster.webp"
+          }
+        },
+        {
+          "id": "busybar-apps-dev-prochain-ter",
+          "name": "Prochain TER",
+          "description": {
+            "en": "Next TER from your station to Rennes and back, with the time to leave home, delays and cancellations, and a four-note chime",
+            "fr": "Prochain TER depuis votre gare vers Rennes et retour, avec l'heure à laquelle partir de chez soi, les retards et suppressions, et un carillon à quatre notes"
+          },
+          "github": "https://github.com/atostivint/busybar-apps-dev/tree/main/apps/prochain-ter",
+          "category": "busybar",
+          "apps": ["prochain-ter"],
+          "visual": {
+            "screen": "img/projects/anim/busybar-apps-dev-prochain-ter.webp",
+            "poster": "img/projects/anim/busybar-apps-dev-prochain-ter-poster.webp"
+          }
+        },
+        {
+          "id": "busybar-apps-dev-notify",
+          "name": "Notifications",
+          "description": {
+            "en": "Home Assistant notifications on the front display with a short beep: a kind-based animation, the source and the time, drawing nothing at rest",
+            "fr": "Notifications Home Assistant sur l'écran avant avec un court bip : une animation selon le type, la source et l'heure, sans rien afficher au repos"
+          },
+          "github": "https://github.com/atostivint/busybar-apps-dev/tree/main/apps/notify",
+          "category": "busybar",
+          "apps": ["notify"],
+          "visual": {
+            "screen": "img/projects/anim/busybar-apps-dev-notify.webp",
+            "poster": "img/projects/anim/busybar-apps-dev-notify-poster.webp"
+          }
+        },
+        {
+          "id": "busybar-apps-dev-jam-intro",
+          "name": "Jam Intro",
+          "description": {
+            "en": "Demoscene effects (interactive pool, plasma, starfield, fire, sparkle) behind the Stunfest / Octojam banner for a game jam stand",
+            "fr": "Effets de démonstration (piscine interactive, plasma, champ d'étoiles, feu, étincelles) derrière le bandeau Stunfest / Octojam pour un stand de game jam"
+          },
+          "github": "https://github.com/atostivint/busybar-apps-dev/tree/main/apps/jam-intro",
+          "category": "busybar",
+          "apps": ["jam-intro"],
+          "visual": {
+            "screen": "img/projects/anim/busybar-apps-dev-jam-intro.webp",
+            "poster": "img/projects/anim/busybar-apps-dev-jam-intro-poster.webp"
+          }
+        }
+      ]
     },
     {
       "id": "busybar-halloween-clock",

@@ -826,3 +826,75 @@ html[data-page="projects"] *{ box-sizing: border-box; }
     width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated;
   }
   html[data-theme="xp-dark"] .entry-visuel { border-color: #45454d; }
+  /* ---- #213 : arborescence des sous-projets de busybar-apps-dev -----------
+     Classe dediees : ni .proj-item[data-proj] ni .proj-card[data-proj], ni
+     .proj-hero-img / .proj-hero-icon / .proj-f. Les 18 entrees et leurs fiches
+     gardent donc exactement les memes comptes et la meme geometrie. */
+  .proj-sublist {
+    margin: 4px 0 2px 10px; padding: 0 0 0 8px;
+    list-style: none; border-left: 1px dashed var(--line);
+  }
+  .proj-subrow { display: flex; align-items: flex-start; gap: 4px; }
+  .proj-subitem {
+    flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px;
+    padding: 3px 5px; border: 1px solid transparent; border-radius: 2px;
+    background: transparent; color: var(--ink); font: inherit;
+    font-size: 10.5px; text-align: left; cursor: pointer;
+  }
+  .proj-subname { font-weight: 600; line-height: 1.25; }
+  .proj-subdesc { font-size: 10px; line-height: 1.3; color: var(--dim); overflow-wrap: anywhere; }
+  .proj-subitem:hover, .proj-subitem:focus-visible,
+  .proj-subitem[aria-pressed="true"] { border-color: var(--accent); background: var(--tint); }
+  .proj-sublink {
+    flex: 0 0 auto; align-self: center; padding: 2px 4px;
+    border: 1px solid var(--line); border-radius: 2px;
+    background: var(--tint); color: var(--accent);
+    font-size: 9.5px; line-height: 1.3; text-decoration: none;
+  }
+  .proj-sublink:hover, .proj-sublink:focus-visible { border-color: var(--accent); }
+  .proj-subcard {
+    margin: 0 0 12px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 2px; background: var(--panel);
+  }
+  .proj-subcard[hidden] { display: none; }
+  .proj-subretour {
+    margin: 0 0 8px; padding: 2px 8px;
+    border: 1px solid var(--line); border-radius: 3px;
+    background: var(--tint); color: var(--ink); font: inherit; font-size: 10.5px; cursor: pointer;
+  }
+  .proj-subretour:hover, .proj-subretour:focus-visible { border-color: var(--accent); }
+  /* Cadre XP du boitier : le WebP 288 x 64 remplit la fenetre 72 x 16. */
+  .proj-sub-hero {
+    --bg: #0c1116;
+    margin: 0 0 10px; padding: 8px;
+    border: 1px solid var(--line); background: var(--bg);
+    aspect-ratio: 1208 / 392;
+  }
+  .proj-sub-hero-box, .proj-sub-ecran { position: absolute; }
+  .proj-sub-hero { position: relative; }
+  .proj-sub-hero-box {
+    inset: 8px;
+    border: 2px solid #5a626b; border-radius: 6px;
+    background: #1b1f24;
+  }
+  .proj-sub-ecran {
+    left: 5.30%; top: 23.98%; width: 89.40%; height: 61.22%;
+    display: block; overflow: hidden; border-radius: 3px; background: var(--bg);
+  }
+  .proj-sub-ecran img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    image-rendering: pixelated;
+  }
+  .proj-sub-nom { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--head); overflow-wrap: anywhere; }
+  .proj-sub-desc { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: var(--ink); }
+  html[data-theme="xp"] .proj-subitem { font: 10.5px Tahoma, Verdana, sans-serif; color: #1b1b1b; }
+  html[data-theme="xp"] .proj-subdesc { color: #465770; }
+  html[data-theme="xp"] .proj-subitem:hover, html[data-theme="xp"] .proj-subitem:focus-visible,
+  html[data-theme="xp"] .proj-subitem[aria-pressed="true"] {
+    border-color: #0a246a; background: #316ac5; color: #ffffff;
+  }
+  html[data-theme="xp"] .proj-subitem:hover .proj-subdesc,
+  html[data-theme="xp"] .proj-subitem:focus-visible .proj-subdesc,
+  html[data-theme="xp"] .proj-subitem[aria-pressed="true"] .proj-subdesc { color: #e6efff; }
+  html[data-theme="xp"] .proj-sub-nom { color: #0a246a; }
+  html[data-theme="xp"] .proj-sub-desc { color: #1b1b1b; }

@@ -648,8 +648,8 @@
           "category": "busybar",
           "apps": ["fui-lab", "fui-clock"],
           "visual": {
-            "screen": "img/projects/anim/busybar-apps-dev-fui.webp",
-            "poster": "img/projects/anim/busybar-apps-dev-fui-poster.webp"
+            "screen": "img/projects/anim/busybar-apps-dev.webp",
+            "poster": "img/projects/anim/busybar-apps-dev-poster.webp"
           }
         },
         {

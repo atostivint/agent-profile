@@ -254,7 +254,9 @@
   var gardeLangueAnim = false;
   var langueAnim = null;
   /* #213 / #218 : donnees du catalogue, lues une fois pour les fiches et les
-     visuels des sept sous-projets selectionnes dans l'arbre de gauche. */
+     visuels des sept sous-projets selectionnes dans l'arbre de gauche.
+     catalogueLu dit que cette lecture unique a ete entamee (reussie ou non) :
+     elle borne a une passe le reessai de rendre() quand le JSON ne vient pas. */
   var donneesCatalogue = null;
   var catalogueLu = false;
 
@@ -581,6 +583,10 @@
     if (icones) {
       return icones;
     }
+    /* Pose avant tout retour, y compris en echec (fetch absent, HTTP non-ok,
+       JSON illisible, reseau muet) : le cache est alors une promesse resolue
+       et le reessai de rendre() ne peut pas tourner en boucle de microtaches. */
+    catalogueLu = true;
     if (typeof fetch !== 'function') {
       icones = Promise.resolve([]);
       return icones;
@@ -594,7 +600,6 @@
       })
       .then(function (donnees) {
         donneesCatalogue = donnees;
-        catalogueLu = true;
         return donnees && donnees.projects instanceof Array ? donnees.projects : [];
       })
       .catch(function () {

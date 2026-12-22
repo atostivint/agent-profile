@@ -752,6 +752,7 @@
   let zoomSvg = null;
   let zoomSource = null;
   let zoomToile = null;
+  let zoomQuadro = null;
   let zoomMoins = null;
   let zoomPlus = null;
   let zoomNiveau = null;
@@ -821,6 +822,8 @@
     fenetre.appendChild(barre);
     zoomCorps = node('div', 'proj-zoom-corps');
     zoomToile = node('div', 'proj-zoom-toile');
+    zoomQuadro = node('div', 'proj-zoom-quadro');
+    zoomToile.appendChild(zoomQuadro);
     zoomCorps.appendChild(zoomToile);
     fenetre.appendChild(zoomCorps);
     zoom.appendChild(fenetre);
@@ -833,17 +836,22 @@
   /* #214 : le meme controleur de zoom que cote Pro, adapte a la fenetre XP.
      Une seule transformation CSS sur le SVG, clippee par .proj-zoom-toile,
      et des ecouteurs poses une fois pour toutes a la creation de la fenetre. */
+  /* La geometrie de layout du quadro, independante de la transition CSS :
+     interrompre une animation ne peut pas fausser les bornes ni laisser de
+     translation residuelle au retour a 1x. */
   const zoomBornes = () => {
-    if (!zoomToile || !zoomSvg) return { ox: 0, oy: 0, vw: 0, vh: 0, w0: 0, h0: 0 };
-    const t = zoomToile.getBoundingClientRect();
-    const s = zoomSvg.getBoundingClientRect();
+    if (!zoomToile || !zoomQuadro || !zoomSvg) return { ox: 0, oy: 0, vw: 0, vh: 0, w0: 0, h0: 0 };
     return {
-      ox: s.left - t.left - zoomEtat.tx,
-      oy: s.top - t.top - zoomEtat.ty,
-      vw: t.width, vh: t.height,
-      w0: s.width / zoomEtat.echelle,
-      h0: s.height / zoomEtat.echelle
+      ox: zoomQuadro.offsetLeft,
+      oy: zoomQuadro.offsetTop,
+      vw: zoomToile.clientWidth, vh: zoomToile.clientHeight,
+      w0: zoomQuadro.offsetWidth,
+      h0: zoomQuadro.offsetHeight
     };
+  };
+  const mettreAJourNiveauZoom = () => {
+    const valeur = Math.round(zoomEtat.echelle * 100) + ' %';
+    if (zoomValeur.textContent !== valeur) zoomValeur.textContent = valeur;
   };
   const zoomBorner = (tx, ty, echelle) => {
     const b = zoomBornes();
@@ -856,17 +864,17 @@
       ty: Math.min(maxY, Math.max(minY, ty))
     };
   };
-  const appliquerZoomZoom = (echelle, tx, ty, anime) => {
+  const appliquerZoomZoom = (echelle, tx, ty, anime, annoncer) => {
     zoomEtat.echelle = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, echelle));
     const borne = zoomBorner(tx, ty, zoomEtat.echelle);
     zoomEtat.tx = borne.tx;
     zoomEtat.ty = borne.ty;
-    if (zoomSvg) {
-      zoomSvg.style.transform = zoomEtat.echelle === ZOOM_MIN && zoomEtat.tx === 0 && zoomEtat.ty === 0
+    if (zoomQuadro) {
+      zoomQuadro.style.transform = zoomEtat.echelle === ZOOM_MIN && zoomEtat.tx === 0 && zoomEtat.ty === 0
         ? ''
         : 'translate(' + zoomEtat.tx.toFixed(2) + 'px, ' + zoomEtat.ty.toFixed(2) + 'px) scale(' + zoomEtat.echelle.toFixed(4) + ')';
     }
-    zoomValeur.textContent = Math.round(zoomEtat.echelle * 100) + ' %';
+    if (annoncer === undefined ? anime : annoncer) mettreAJourNiveauZoom();
     zoomMoins.setAttribute('aria-disabled', String(zoomEtat.echelle <= ZOOM_MIN));
     zoomPlus.setAttribute('aria-disabled', String(zoomEtat.echelle >= ZOOM_MAX));
     zoomToile.classList.toggle('proj-zoom-geste', !anime);
@@ -877,7 +885,7 @@
     zoomGlissement = null;
     zoomGestePince = false;
     zoomDernierTap = null;
-    appliquerZoomZoom(ZOOM_MIN, 0, 0, false);
+    appliquerZoomZoom(ZOOM_MIN, 0, 0, false, true);
     zoomToile.classList.remove('proj-zoom-geste');
   };
   const zoomVersPoint = (cible, point) => {
@@ -970,6 +978,8 @@
     }
     if (zoomPointeurs.size === 0) {
       zoomToile.classList.remove('proj-zoom-geste');
+      /* Une seule annonce en fin de geste, jamais pendant les moves. */
+      mettreAJourNiveauZoom();
       const tap = zoomGlissement && !zoomGestePince && !zoomGlissement.deplace
         && (Date.now() - zoomGlissement.heure) < 350
         && ev.type !== 'pointercancel' && zoomGlissement.type !== 'mouse';
@@ -1019,7 +1029,7 @@
     zoomTitre.textContent = (detailName ? detailName.textContent.trim() : '') || figure.dataset.proj;
     zoomFermer.setAttribute('aria-label', langNow() === 'fr' ? 'Fermer' : 'Close');
     zoomLabels.forEach(write);
-    zoomToile.appendChild(svg);
+    zoomQuadro.appendChild(svg);
     reinitialiserZoomZoom();
     zoom.hidden = false;
     zoomFermer.focus();

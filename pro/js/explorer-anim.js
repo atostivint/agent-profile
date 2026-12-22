@@ -271,6 +271,7 @@
   var svgDeplace = null;
   var boiteSource = null;
   var toileFenetre = null;
+  var quadroFenetre = null;
   var niveauTexte = null;
   var boutonMoins = null;
   var boutonPlus = null;
@@ -852,6 +853,12 @@
        jamais de cette boite, qui clippe le zoom et le pan. */
     toileFenetre = document.createElement('div');
     toileFenetre.className = 'ea-win-toile';
+    /* Le quadro porte la transformation : sa boite de mise en page
+       (offsetLeft/Top/Width/Height, relative a la toile positionnee) reste
+       independante de la transition CSS, meme interrompue en cours. */
+    quadroFenetre = document.createElement('div');
+    quadroFenetre.className = 'ea-win-quadro';
+    toileFenetre.appendChild(quadroFenetre);
     corpsFenetre.appendChild(toileFenetre);
     fenetre.appendChild(corpsFenetre);
 
@@ -953,25 +960,35 @@
 
   /* -------------------------------------------- #214 : zoom et pan tactiles */
 
-  /* Boite du dessin a l'echelle 1, dans le repere de la toile. GetBoundingClientRect
-     renvoie la boite transformee : on retire la translation courante et on divise
-     par l'echelle courante pour retrouver l'origine et les dimensions de base. */
+  /* Boite de mise en page du quadro a l'echelle 1, dans le repere de la toile.
+     Les offset* et client* lisent la geometrie de layout, jamais le rect
+     transforme : une transition interrompue ne peut donc pas fausser les
+     bornes ni laisser de translation residuelle au retour a 1x. */
   function bornesZoom() {
-    if (!toileFenetre || !svgDeplace) {
+    if (!toileFenetre || !quadroFenetre || !svgDeplace) {
       return { ox: 0, oy: 0, vw: 0, vh: 0, w0: 0, h0: 0 };
     }
-    var t = toileFenetre.getBoundingClientRect();
-    var s = svgDeplace.getBoundingClientRect();
-    var w0 = s.width / etatZoom.echelle;
-    var h0 = s.height / etatZoom.echelle;
     return {
-      ox: s.left - t.left - etatZoom.tx,
-      oy: s.top - t.top - etatZoom.ty,
-      vw: t.width,
-      vh: t.height,
-      w0: w0,
-      h0: h0
+      ox: quadroFenetre.offsetLeft,
+      oy: quadroFenetre.offsetTop,
+      vw: toileFenetre.clientWidth,
+      vh: toileFenetre.clientHeight,
+      w0: quadroFenetre.offsetWidth,
+      h0: quadroFenetre.offsetHeight
     };
+  }
+
+  /* Le texte aria-live n'est ecrit que sur une action discrete ou en fin de
+     geste, et seulement s'il change : un pinch ou un pan ne doit pas envoyer
+     une annonce a chaque pointermove. */
+  function mettreAJourNiveau() {
+    if (!niveauTexte) {
+      return;
+    }
+    var valeur = Math.round(etatZoom.echelle * 100) + ' %';
+    if (niveauTexte.textContent !== valeur) {
+      niveauTexte.textContent = valeur;
+    }
   }
 
   /* Le dessin reste dans sa boite : aucune translation ne peut le faire sortir
@@ -991,18 +1008,18 @@
     };
   }
 
-  function appliquerZoom(echelle, tx, ty, anime) {
+  function appliquerZoom(echelle, tx, ty, anime, annoncer) {
     etatZoom.echelle = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, echelle));
     var borne = bornerTranslation(tx, ty, etatZoom.echelle);
     etatZoom.tx = borne.tx;
     etatZoom.ty = borne.ty;
-    if (svgDeplace) {
-      svgDeplace.style.transform = etatZoom.echelle === ZOOM_MIN && etatZoom.tx === 0 && etatZoom.ty === 0
+    if (quadroFenetre) {
+      quadroFenetre.style.transform = etatZoom.echelle === ZOOM_MIN && etatZoom.tx === 0 && etatZoom.ty === 0
         ? ''
         : 'translate(' + etatZoom.tx.toFixed(2) + 'px, ' + etatZoom.ty.toFixed(2) + 'px) scale(' + etatZoom.echelle.toFixed(4) + ')';
     }
-    if (niveauTexte) {
-      niveauTexte.textContent = Math.round(etatZoom.echelle * 100) + ' %';
+    if (annoncer === undefined ? anime : annoncer) {
+      mettreAJourNiveau();
     }
     /* aria-disabled plutot que disabled : le bouton reste dans l'ordre de tab
        et garde le focus quand il atteint une borne. */
@@ -1023,7 +1040,7 @@
     glissement = null;
     gestePince = false;
     dernierTap = null;
-    appliquerZoom(ZOOM_MIN, 0, 0, false);
+    appliquerZoom(ZOOM_MIN, 0, 0, false, true);
     if (toileFenetre) {
       toileFenetre.classList.remove('ea-win-geste');
     }
@@ -1155,6 +1172,8 @@
     }
     if (pointeurs.size === 0) {
       toileFenetre.classList.remove('ea-win-geste');
+      /* Une seule annonce en fin de geste, jamais pendant les moves. */
+      mettreAJourNiveau();
       var tap = glissement && !gestePince && !glissement.deplace
         && (Date.now() - glissement.heure) < 350
         && ev.type !== 'pointercancel'
@@ -1227,7 +1246,7 @@
        des ids (degrades, clips), et une copie les dupliquerait dans le
        document. La boite se vide le temps de l'ouverture, derriere le voile,
        et le dessin est rendu a sa place a la fermeture. */
-    toileFenetre.appendChild(svg);
+    quadroFenetre.appendChild(svg);
     reinitialiserZoom();
     verrouillerDefilement();
     poserGardeX();

@@ -804,15 +804,18 @@ html[data-page="projects"] *{ box-sizing: border-box; }
     position: relative; display: flex; justify-content: center;
     width: 100%; overflow: hidden; touch-action: none;
   }
-  .proj-zoom-toile svg {
-    display: block; width: 100%; max-width: 100%; height: auto;
-    max-height: calc(100vh - 5rem); margin-inline: auto;
+  .proj-zoom-quadro {
+    display: flex; justify-content: center; width: 100%;
     transform-origin: 0 0; will-change: transform;
     transition: transform .18s ease-out;
   }
-  .proj-zoom-toile.proj-zoom-geste svg { transition: none; }
+  .proj-zoom-toile svg {
+    display: block; width: 100%; max-width: 100%; height: auto;
+    max-height: calc(100vh - 5rem); margin-inline: auto;
+  }
+  .proj-zoom-toile.proj-zoom-geste .proj-zoom-quadro { transition: none; }
   @media (prefers-reduced-motion: reduce) {
-    .proj-zoom-toile svg { transition: none; }
+    .proj-zoom-quadro { transition: none; }
   }
   html[data-theme="xp-dark"] .proj-zoom-win { background: #1f1f23; border-color: #45454d; }
   html[data-theme="xp-dark"] .proj-zoom-bar {

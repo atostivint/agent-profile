@@ -447,6 +447,15 @@
   touch-action: none;
 }
 
+#slot-explorer-anim .ea-win-quadro {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  transform-origin: 0 0;
+  will-change: transform;
+  transition: transform .18s ease-out;
+}
+
 #slot-explorer-anim .ea-win-toile .ea-svg {
   display: block;
   width: 100%;
@@ -454,20 +463,17 @@
   height: auto;
   max-height: calc(100vh - 5rem);
   margin-inline: auto;
-  transform-origin: 0 0;
-  will-change: transform;
-  transition: transform .18s ease-out;
 }
 
 /* Aucune transition pendant un geste continu (pinch, pan), ni quand la
    personne demande moins de mouvement. Seuls les boutons et le double-tap
    animent le changement d'echelle. */
-#slot-explorer-anim .ea-win-toile.ea-win-geste .ea-svg {
+#slot-explorer-anim .ea-win-toile.ea-win-geste .ea-win-quadro {
   transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #slot-explorer-anim .ea-win-toile .ea-svg {
+  #slot-explorer-anim .ea-win-quadro {
     transition: none;
   }
 }

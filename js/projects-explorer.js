@@ -751,6 +751,26 @@
   let zoomDeclencheur = null;
   let zoomSvg = null;
   let zoomSource = null;
+  let zoomToile = null;
+  let zoomQuadro = null;
+  let zoomMoins = null;
+  let zoomPlus = null;
+  let zoomNiveau = null;
+  let zoomValeur = null;
+  const zoomLabels = [];
+  const zoomLabel = (n, en, fr, opts) => {
+    label(n, en, fr, opts);
+    zoomLabels.push(labels[labels.length - 1]);
+  };
+  const ZOOM_MIN = 1;
+  const ZOOM_MAX = 4;
+  const zoomEtat = { echelle: 1, tx: 0, ty: 0 };
+  const zoomPointeurs = new Map();
+  let zoomPince = null;
+  let zoomGlissement = null;
+  let zoomGestePince = false;
+  let zoomDernierTap = null;
+  let zoomDernierDoubleTap = 0;
 
   const ensureZoom = () => {
     if (zoom) return;
@@ -764,6 +784,34 @@
     zoomTitre = node('span', 'proj-zoom-titre');
     zoomTitre.id = 'proj-zoom-titre';
     barre.appendChild(zoomTitre);
+    /* #214 : controles non gestuels, bilingues via le registre label(). */
+    const outils = node('div', 'proj-zoom-outils');
+    zoomMoins = node('button', 'proj-zoom-btn proj-zoom-moins');
+    zoomMoins.type = 'button';
+    const moinsGlyphe = node('span');
+    moinsGlyphe.setAttribute('aria-hidden', 'true');
+    moinsGlyphe.textContent = '\u2212';
+    zoomMoins.appendChild(moinsGlyphe);
+    zoomLabel(zoomMoins, 'Zoom out', 'D\u00e9zoomer', { aria: true });
+    outils.appendChild(zoomMoins);
+    zoomNiveau = node('button', 'proj-zoom-niveau');
+    zoomNiveau.type = 'button';
+    zoomValeur = node('span', 'proj-zoom-valeur');
+    zoomValeur.setAttribute('aria-live', 'polite');
+    zoomValeur.textContent = '100 %';
+    zoomNiveau.appendChild(zoomValeur);
+    zoomLabel(zoomNiveau, 'Zoom level, activate to reset to 100%',
+      'Niveau de zoom, activer pour revenir \u00e0 100 %', { aria: true });
+    outils.appendChild(zoomNiveau);
+    zoomPlus = node('button', 'proj-zoom-btn proj-zoom-plus');
+    zoomPlus.type = 'button';
+    const plusGlyphe = node('span');
+    plusGlyphe.setAttribute('aria-hidden', 'true');
+    plusGlyphe.textContent = '+';
+    zoomPlus.appendChild(plusGlyphe);
+    zoomLabel(zoomPlus, 'Zoom in', 'Zoomer', { aria: true });
+    outils.appendChild(zoomPlus);
+    barre.appendChild(outils);
     zoomFermer = node('button', 'proj-zoom-fermer');
     zoomFermer.type = 'button';
     const croix = node('span');
@@ -773,11 +821,201 @@
     barre.appendChild(zoomFermer);
     fenetre.appendChild(barre);
     zoomCorps = node('div', 'proj-zoom-corps');
+    zoomToile = node('div', 'proj-zoom-toile');
+    zoomQuadro = node('div', 'proj-zoom-quadro');
+    zoomToile.appendChild(zoomQuadro);
+    zoomCorps.appendChild(zoomToile);
     fenetre.appendChild(zoomCorps);
     zoom.appendChild(fenetre);
     document.body.appendChild(zoom);
     zoomFermer.addEventListener('click', () => fermerZoom());
     zoom.addEventListener('click', e => { if (e.target === zoom) fermerZoom(); });
+    installerZoomZoom();
+  };
+
+  /* #214 : le meme controleur de zoom que cote Pro, adapte a la fenetre XP.
+     Une seule transformation CSS sur le SVG, clippee par .proj-zoom-toile,
+     et des ecouteurs poses une fois pour toutes a la creation de la fenetre. */
+  /* La geometrie de layout du quadro, independante de la transition CSS :
+     interrompre une animation ne peut pas fausser les bornes ni laisser de
+     translation residuelle au retour a 1x. */
+  const zoomBornes = () => {
+    if (!zoomToile || !zoomQuadro || !zoomSvg) return { ox: 0, oy: 0, vw: 0, vh: 0, w0: 0, h0: 0 };
+    return {
+      ox: zoomQuadro.offsetLeft,
+      oy: zoomQuadro.offsetTop,
+      vw: zoomToile.clientWidth, vh: zoomToile.clientHeight,
+      w0: zoomQuadro.offsetWidth,
+      h0: zoomQuadro.offsetHeight
+    };
+  };
+  const mettreAJourNiveauZoom = () => {
+    const valeur = Math.round(zoomEtat.echelle * 100) + ' %';
+    if (zoomValeur.textContent !== valeur) zoomValeur.textContent = valeur;
+  };
+  const zoomBorner = (tx, ty, echelle) => {
+    const b = zoomBornes();
+    let minX = b.vw - b.ox - b.w0 * echelle, maxX = -b.ox;
+    let minY = b.vh - b.oy - b.h0 * echelle, maxY = -b.oy;
+    if (minX > maxX) minX = maxX = (minX + maxX) / 2;
+    if (minY > maxY) minY = maxY = (minY + maxY) / 2;
+    return {
+      tx: Math.min(maxX, Math.max(minX, tx)),
+      ty: Math.min(maxY, Math.max(minY, ty))
+    };
+  };
+  const appliquerZoomZoom = (echelle, tx, ty, anime, annoncer) => {
+    zoomEtat.echelle = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, echelle));
+    const borne = zoomBorner(tx, ty, zoomEtat.echelle);
+    zoomEtat.tx = borne.tx;
+    zoomEtat.ty = borne.ty;
+    if (zoomQuadro) {
+      zoomQuadro.style.transform = zoomEtat.echelle === ZOOM_MIN && zoomEtat.tx === 0 && zoomEtat.ty === 0
+        ? ''
+        : 'translate(' + zoomEtat.tx.toFixed(2) + 'px, ' + zoomEtat.ty.toFixed(2) + 'px) scale(' + zoomEtat.echelle.toFixed(4) + ')';
+    }
+    if (annoncer === undefined ? anime : annoncer) mettreAJourNiveauZoom();
+    zoomMoins.setAttribute('aria-disabled', String(zoomEtat.echelle <= ZOOM_MIN));
+    zoomPlus.setAttribute('aria-disabled', String(zoomEtat.echelle >= ZOOM_MAX));
+    zoomToile.classList.toggle('proj-zoom-geste', !anime);
+  };
+  const reinitialiserZoomZoom = () => {
+    zoomPointeurs.clear();
+    zoomPince = null;
+    zoomGlissement = null;
+    zoomGestePince = false;
+    zoomDernierTap = null;
+    appliquerZoomZoom(ZOOM_MIN, 0, 0, false, true);
+    zoomToile.classList.remove('proj-zoom-geste');
+  };
+  const zoomVersPoint = (cible, point) => {
+    const echelle = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, cible));
+    const b = zoomBornes();
+    const p = point || { x: b.vw / 2, y: b.vh / 2 };
+    const cx = (p.x - b.ox - zoomEtat.tx) / zoomEtat.echelle;
+    const cy = (p.y - b.oy - zoomEtat.ty) / zoomEtat.echelle;
+    appliquerZoomZoom(echelle, p.x - b.ox - cx * echelle, p.y - b.oy - cy * echelle, true);
+  };
+  const zoomDoubleTap = point => {
+    zoomDernierDoubleTap = Date.now();
+    if (zoomEtat.echelle > ZOOM_MIN + 0.01) appliquerZoomZoom(ZOOM_MIN, 0, 0, true);
+    else zoomVersPoint(2, point);
+  };
+  const zoomPoint = ev => {
+    const r = zoomToile.getBoundingClientRect();
+    return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+  };
+  const zoomEcart = (a, b) => Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
+  const zoomMilieu = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  const zoomDeux = () => {
+    const it = zoomPointeurs.values();
+    return [it.next().value, it.next().value];
+  };
+  const surZoomBas = ev => {
+    if (zoom.hidden || !zoomSvg) return;
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    if (ev.pointerType !== 'mouse') ev.preventDefault();
+    zoomToile.classList.add('proj-zoom-geste');
+    try { zoomToile.setPointerCapture(ev.pointerId); } catch (e) {}
+    const pt = zoomPoint(ev);
+    zoomPointeurs.set(ev.pointerId, pt);
+    if (zoomPointeurs.size === 2) {
+      const p = zoomDeux();
+      zoomPince = {
+        dist: Math.max(1, zoomEcart(p[0], p[1])),
+        echelle: zoomEtat.echelle,
+        mid: zoomMilieu(p[0], p[1]),
+        tx: zoomEtat.tx, ty: zoomEtat.ty
+      };
+      zoomGlissement = null;
+      zoomGestePince = true;
+      zoomDernierTap = null;
+    } else if (zoomPointeurs.size === 1) {
+      zoomGlissement = {
+        x: pt.x, y: pt.y, tx: zoomEtat.tx, ty: zoomEtat.ty,
+        deplace: false, heure: Date.now(), type: ev.pointerType
+      };
+    }
+  };
+  const surZoomBouge = ev => {
+    if (!zoomPointeurs.has(ev.pointerId)) return;
+    const pt = zoomPoint(ev);
+    zoomPointeurs.set(ev.pointerId, pt);
+    if (zoomPointeurs.size >= 2 && zoomPince) {
+      ev.preventDefault();
+      const p = zoomDeux();
+      const dist = Math.max(1, zoomEcart(p[0], p[1]));
+      const echelle = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, zoomPince.echelle * dist / zoomPince.dist));
+      const b = zoomBornes();
+      const cx = (zoomPince.mid.x - b.ox - zoomPince.tx) / zoomPince.echelle;
+      const cy = (zoomPince.mid.y - b.oy - zoomPince.ty) / zoomPince.echelle;
+      const m = zoomMilieu(p[0], p[1]);
+      appliquerZoomZoom(echelle, m.x - b.ox - cx * echelle, m.y - b.oy - cy * echelle, false);
+      zoomGestePince = true;
+      zoomDernierTap = null;
+      return;
+    }
+    if (zoomPointeurs.size === 1 && zoomGlissement && zoomEtat.echelle > ZOOM_MIN + 0.001) {
+      ev.preventDefault();
+      const dx = pt.x - zoomGlissement.x;
+      const dy = pt.y - zoomGlissement.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6) zoomGlissement.deplace = true;
+      appliquerZoomZoom(zoomEtat.echelle, zoomGlissement.tx + dx, zoomGlissement.ty + dy, false);
+    }
+  };
+  const surZoomFin = ev => {
+    if (!zoomPointeurs.has(ev.pointerId)) return;
+    const pt = zoomPoint(ev);
+    zoomPointeurs.delete(ev.pointerId);
+    try {
+      if (zoomToile.hasPointerCapture(ev.pointerId)) zoomToile.releasePointerCapture(ev.pointerId);
+    } catch (e) {}
+    if (zoomPince && zoomPointeurs.size < 2) {
+      zoomPince = null;
+      zoomGlissement = null;
+      zoomGestePince = true;
+      zoomDernierTap = null;
+    }
+    if (zoomPointeurs.size === 0) {
+      zoomToile.classList.remove('proj-zoom-geste');
+      /* Une seule annonce en fin de geste, jamais pendant les moves. */
+      mettreAJourNiveauZoom();
+      const tap = zoomGlissement && !zoomGestePince && !zoomGlissement.deplace
+        && (Date.now() - zoomGlissement.heure) < 350
+        && ev.type !== 'pointercancel' && zoomGlissement.type !== 'mouse';
+      if (tap) {
+        const maintenant = Date.now();
+        if (zoomDernierTap && maintenant - zoomDernierTap.heure < 320
+          && zoomEcart(pt, zoomDernierTap.point) < 32) {
+          zoomDoubleTap(pt);
+          zoomDernierTap = null;
+        } else {
+          zoomDernierTap = { heure: maintenant, point: pt };
+        }
+      } else if (!zoomGestePince) {
+        zoomDernierTap = null;
+      }
+      zoomGlissement = null;
+      zoomGestePince = false;
+    }
+  };
+  const installerZoomZoom = () => {
+    zoomToile.addEventListener('pointerdown', surZoomBas);
+    zoomToile.addEventListener('pointermove', surZoomBouge);
+    zoomToile.addEventListener('pointerup', surZoomFin);
+    zoomToile.addEventListener('pointercancel', surZoomFin);
+    zoomToile.addEventListener('dblclick', ev => {
+      if (Date.now() - zoomDernierDoubleTap < 600) return;
+      zoomDoubleTap(zoomPoint(ev));
+    });
+    zoomToile.addEventListener('wheel', ev => {
+      if (!ev.ctrlKey) return;
+      ev.preventDefault();
+      zoomVersPoint(zoomEtat.echelle + (ev.deltaY < 0 ? 0.5 : -0.5), zoomPoint(ev));
+    }, { passive: false });
+    zoomMoins.addEventListener('click', () => zoomVersPoint(zoomEtat.echelle - 0.5, null));
+    zoomPlus.addEventListener('click', () => zoomVersPoint(zoomEtat.echelle + 0.5, null));
+    zoomNiveau.addEventListener('click', () => appliquerZoomZoom(ZOOM_MIN, 0, 0, true));
   };
   const ouvrirZoom = (figure, bouton) => {
     const boite = figure ? figure.querySelector('.proj-visuel-box') : null;
@@ -790,13 +1028,16 @@
     zoomSource = boite;
     zoomTitre.textContent = (detailName ? detailName.textContent.trim() : '') || figure.dataset.proj;
     zoomFermer.setAttribute('aria-label', langNow() === 'fr' ? 'Fermer' : 'Close');
-    zoomCorps.appendChild(svg);
+    zoomLabels.forEach(write);
+    zoomQuadro.appendChild(svg);
+    reinitialiserZoomZoom();
     zoom.hidden = false;
     zoomFermer.focus();
   };
   function fermerZoom(rendreFocus) {
     if (!zoom || zoom.hidden) return;
     zoom.hidden = true;
+    reinitialiserZoomZoom();
     if (zoomSvg && zoomSource) zoomSource.insertBefore(zoomSvg, zoomSource.firstChild);
     zoomSvg = null;
     zoomSource = null;

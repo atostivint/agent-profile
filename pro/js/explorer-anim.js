@@ -270,6 +270,12 @@
   var declencheur = null;
   var svgDeplace = null;
   var boiteSource = null;
+  var toileFenetre = null;
+  var quadroFenetre = null;
+  var niveauTexte = null;
+  var boutonMoins = null;
+  var boutonPlus = null;
+  var boutonNiveau = null;
   var langueModale = null;
   var gardeXPose = false;
   /* #155 : le controleur de drag de la fenetre, pose au premier ensureVoile
@@ -279,6 +285,22 @@
   var verrouPose = false;
   var ancreDefilement = null;
   var ancienScrollBehavior = '';
+
+  /* #214 : etat du zoom de la fenetre agrandie. Un seul jeu de pointeurs
+     actifs, une transformation CSS sur le SVG deplace, aucune ecoute posee
+     par ouverture : les ecouteurs vivent sur les elements crees une fois.
+     echelle est dans [1, 4] ; tx / ty sont les translations en pixels.
+     dernierDoubleTap evite qu'un double-tap tactile declenche aussi le
+     dblclick synthetique du navigateur. */
+  var ZOOM_MIN = 1;
+  var ZOOM_MAX = 4;
+  var etatZoom = { echelle: 1, tx: 0, ty: 0 };
+  var pointeurs = new Map();
+  var pince = null;
+  var glissement = null;
+  var gestePince = false;
+  var dernierTap = null;
+  var dernierDoubleTap = 0;
 
   function net(texte) {
     return String(texte || '').replace(/\s+/g, ' ').trim();
@@ -785,12 +807,59 @@
     var croix = document.createElement('span');
     croix.setAttribute('aria-hidden', 'true');
     croix.textContent = '×';
+    /* #214 : les controles non gestuels du zoom, dans la barre de la
+       fenetre. boutonNiveau est un bouton natif : un clic remet a 100 %,
+       et sa valeur est annoncee par un span aria-live. Les symboles sont
+       caches aux lecteurs d'ecran, qui lisent les aria-label bilingues. */
+    var outilsZoom = document.createElement('div');
+    outilsZoom.className = 'ea-win-zoom';
+
+    boutonMoins = document.createElement('button');
+    boutonMoins.type = 'button';
+    boutonMoins.className = 'ea-win-zoom-btn ea-win-zoom-moins';
+    var symboleMoins = document.createElement('span');
+    symboleMoins.setAttribute('aria-hidden', 'true');
+    symboleMoins.textContent = '−';
+    boutonMoins.appendChild(symboleMoins);
+    outilsZoom.appendChild(boutonMoins);
+
+    boutonNiveau = document.createElement('button');
+    boutonNiveau.type = 'button';
+    boutonNiveau.className = 'ea-win-zoom-niveau';
+    niveauTexte = document.createElement('span');
+    niveauTexte.className = 'ea-win-zoom-valeur';
+    niveauTexte.setAttribute('aria-live', 'polite');
+    niveauTexte.textContent = '100 %';
+    boutonNiveau.appendChild(niveauTexte);
+    outilsZoom.appendChild(boutonNiveau);
+
+    boutonPlus = document.createElement('button');
+    boutonPlus.type = 'button';
+    boutonPlus.className = 'ea-win-zoom-btn ea-win-zoom-plus';
+    var symbolePlus = document.createElement('span');
+    symbolePlus.setAttribute('aria-hidden', 'true');
+    symbolePlus.textContent = '+';
+    boutonPlus.appendChild(symbolePlus);
+    outilsZoom.appendChild(boutonPlus);
+    barre.appendChild(outilsZoom);
+
     boutonFermer.appendChild(croix);
     barre.appendChild(boutonFermer);
     fenetre.appendChild(barre);
 
     corpsFenetre = document.createElement('div');
     corpsFenetre.className = 'ea-win-corps';
+    /* La zone tactile et la cible de la transformation : le SVG ne deborde
+       jamais de cette boite, qui clippe le zoom et le pan. */
+    toileFenetre = document.createElement('div');
+    toileFenetre.className = 'ea-win-toile';
+    /* Le quadro porte la transformation : sa boite de mise en page
+       (offsetLeft/Top/Width/Height, relative a la toile positionnee) reste
+       independante de la transition CSS, meme interrompue en cours. */
+    quadroFenetre = document.createElement('div');
+    quadroFenetre.className = 'ea-win-quadro';
+    toileFenetre.appendChild(quadroFenetre);
+    corpsFenetre.appendChild(toileFenetre);
     fenetre.appendChild(corpsFenetre);
 
     voile.appendChild(fenetre);
@@ -805,6 +874,7 @@
     boutonFermer.addEventListener('click', function () {
       fermerModale();
     });
+    installerZoom();
     /* Le clic sur le fond assombri ferme, le clic dans la fenetre n'y touche
        pas : seule la cible qui est le voile lui-meme compte. */
     voile.addEventListener('click', function (ev) {
@@ -870,7 +940,13 @@
       return;
     }
     langueModale = languePage();
-    boutonFermer.setAttribute('aria-label', langueModale === 'en' ? 'Close' : 'Fermer');
+    var en = langueModale === 'en';
+    boutonFermer.setAttribute('aria-label', en ? 'Close' : 'Fermer');
+    boutonMoins.setAttribute('aria-label', en ? 'Zoom out' : 'Dézoomer');
+    boutonPlus.setAttribute('aria-label', en ? 'Zoom in' : 'Zoomer');
+    boutonNiveau.setAttribute('aria-label', en
+      ? 'Zoom level, activate to reset to 100%'
+      : 'Niveau de zoom, activer pour revenir à 100 %');
   }
 
   function focusablesFenetre() {
@@ -879,6 +955,273 @@
       .filter(function (e) {
         return !e.disabled && e.tabIndex >= 0 && e.offsetParent !== null;
       });
+  }
+
+
+  /* -------------------------------------------- #214 : zoom et pan tactiles */
+
+  /* Boite de mise en page du quadro a l'echelle 1, dans le repere de la toile.
+     Les offset* et client* lisent la geometrie de layout, jamais le rect
+     transforme : une transition interrompue ne peut donc pas fausser les
+     bornes ni laisser de translation residuelle au retour a 1x. */
+  function bornesZoom() {
+    if (!toileFenetre || !quadroFenetre || !svgDeplace) {
+      return { ox: 0, oy: 0, vw: 0, vh: 0, w0: 0, h0: 0 };
+    }
+    return {
+      ox: quadroFenetre.offsetLeft,
+      oy: quadroFenetre.offsetTop,
+      vw: toileFenetre.clientWidth,
+      vh: toileFenetre.clientHeight,
+      w0: quadroFenetre.offsetWidth,
+      h0: quadroFenetre.offsetHeight
+    };
+  }
+
+  /* Le texte aria-live n'est ecrit que sur une action discrete ou en fin de
+     geste, et seulement s'il change : un pinch ou un pan ne doit pas envoyer
+     une annonce a chaque pointermove. */
+  function mettreAJourNiveau() {
+    if (!niveauTexte) {
+      return;
+    }
+    var valeur = Math.round(etatZoom.echelle * 100) + ' %';
+    if (niveauTexte.textContent !== valeur) {
+      niveauTexte.textContent = valeur;
+    }
+  }
+
+  /* Le dessin reste dans sa boite : aucune translation ne peut le faire sortir
+     de la toile, donc jamais de la fenetre ni de l'ecran. Si le dessin zoom est
+     plus petit que la boite, il est centre. */
+  function bornerTranslation(tx, ty, echelle) {
+    var b = bornesZoom();
+    var minX = b.vw - b.ox - b.w0 * echelle;
+    var maxX = -b.ox;
+    var minY = b.vh - b.oy - b.h0 * echelle;
+    var maxY = -b.oy;
+    if (minX > maxX) { minX = maxX = (minX + maxX) / 2; }
+    if (minY > maxY) { minY = maxY = (minY + maxY) / 2; }
+    return {
+      tx: Math.min(maxX, Math.max(minX, tx)),
+      ty: Math.min(maxY, Math.max(minY, ty))
+    };
+  }
+
+  function appliquerZoom(echelle, tx, ty, anime, annoncer) {
+    etatZoom.echelle = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, echelle));
+    var borne = bornerTranslation(tx, ty, etatZoom.echelle);
+    etatZoom.tx = borne.tx;
+    etatZoom.ty = borne.ty;
+    if (quadroFenetre) {
+      quadroFenetre.style.transform = etatZoom.echelle === ZOOM_MIN && etatZoom.tx === 0 && etatZoom.ty === 0
+        ? ''
+        : 'translate(' + etatZoom.tx.toFixed(2) + 'px, ' + etatZoom.ty.toFixed(2) + 'px) scale(' + etatZoom.echelle.toFixed(4) + ')';
+    }
+    if (annoncer === undefined ? anime : annoncer) {
+      mettreAJourNiveau();
+    }
+    /* aria-disabled plutot que disabled : le bouton reste dans l'ordre de tab
+       et garde le focus quand il atteint une borne. */
+    if (boutonMoins) {
+      boutonMoins.setAttribute('aria-disabled', String(etatZoom.echelle <= ZOOM_MIN));
+    }
+    if (boutonPlus) {
+      boutonPlus.setAttribute('aria-disabled', String(etatZoom.echelle >= ZOOM_MAX));
+    }
+    if (toileFenetre) {
+      toileFenetre.classList.toggle('ea-win-geste', !anime);
+    }
+  }
+
+  function reinitialiserZoom() {
+    pointeurs.clear();
+    pince = null;
+    glissement = null;
+    gestePince = false;
+    dernierTap = null;
+    appliquerZoom(ZOOM_MIN, 0, 0, false, true);
+    if (toileFenetre) {
+      toileFenetre.classList.remove('ea-win-geste');
+    }
+  }
+
+  /* Zoom centré sur un point de la toile (coordonnees locales), en gardant
+     le contenu qui se trouve sous ce point a la meme place. */
+  function zoomVersPoint(cible, point) {
+    var echelle = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, cible));
+    var b = bornesZoom();
+    if (!point) {
+      point = { x: b.vw / 2, y: b.vh / 2 };
+    }
+    var cx = (point.x - b.ox - etatZoom.tx) / etatZoom.echelle;
+    var cy = (point.y - b.oy - etatZoom.ty) / etatZoom.echelle;
+    appliquerZoom(echelle, point.x - b.ox - cx * echelle, point.y - b.oy - cy * echelle, true);
+  }
+
+  function doubleTapZoom(point) {
+    dernierDoubleTap = Date.now();
+    if (etatZoom.echelle > ZOOM_MIN + 0.01) {
+      appliquerZoom(ZOOM_MIN, 0, 0, true);
+    } else {
+      zoomVersPoint(2, point);
+    }
+  }
+
+  function pointToile(ev) {
+    var r = toileFenetre.getBoundingClientRect();
+    return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+  }
+
+  function ecart(a, b) {
+    var dx = a.x - b.x;
+    var dy = a.y - b.y;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function milieu(a, b) {
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  }
+
+  function deuxPointeurs() {
+    var it = pointeurs.values();
+    return [it.next().value, it.next().value];
+  }
+
+  function surPointeurBas(ev) {
+    if (voile.hidden || !svgDeplace) {
+      return;
+    }
+    if (ev.pointerType === 'mouse' && ev.button !== 0) {
+      return;
+    }
+    if (ev.pointerType !== 'mouse') {
+      ev.preventDefault();
+    }
+    toileFenetre.classList.add('ea-win-geste');
+    try { toileFenetre.setPointerCapture(ev.pointerId); } catch (e) {}
+    var pt = pointToile(ev);
+    pointeurs.set(ev.pointerId, pt);
+    if (pointeurs.size === 2) {
+      var p = deuxPointeurs();
+      pince = {
+        dist: Math.max(1, ecart(p[0], p[1])),
+        echelle: etatZoom.echelle,
+        mid: milieu(p[0], p[1]),
+        tx: etatZoom.tx,
+        ty: etatZoom.ty
+      };
+      glissement = null;
+      gestePince = true;
+      dernierTap = null;
+    } else if (pointeurs.size === 1) {
+      glissement = {
+        x: pt.x, y: pt.y, tx: etatZoom.tx, ty: etatZoom.ty,
+        deplace: false, heure: Date.now(), type: ev.pointerType
+      };
+    }
+  }
+
+  function surPointeurBouge(ev) {
+    if (!pointeurs.has(ev.pointerId)) {
+      return;
+    }
+    var pt = pointToile(ev);
+    pointeurs.set(ev.pointerId, pt);
+    if (pointeurs.size >= 2 && pince) {
+      ev.preventDefault();
+      var p = deuxPointeurs();
+      var dist = Math.max(1, ecart(p[0], p[1]));
+      var echelle = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, pince.echelle * dist / pince.dist));
+      var b = bornesZoom();
+      var cx = (pince.mid.x - b.ox - pince.tx) / pince.echelle;
+      var cy = (pince.mid.y - b.oy - pince.ty) / pince.echelle;
+      var m = milieu(p[0], p[1]);
+      appliquerZoom(echelle, m.x - b.ox - cx * echelle, m.y - b.oy - cy * echelle, false);
+      gestePince = true;
+      dernierTap = null;
+      return;
+    }
+    if (pointeurs.size === 1 && glissement && etatZoom.echelle > ZOOM_MIN + 0.001) {
+      ev.preventDefault();
+      var dx = pt.x - glissement.x;
+      var dy = pt.y - glissement.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6) {
+        glissement.deplace = true;
+      }
+      appliquerZoom(etatZoom.echelle, glissement.tx + dx, glissement.ty + dy, false);
+    }
+  }
+
+  function surPointeurFin(ev) {
+    if (!pointeurs.has(ev.pointerId)) {
+      return;
+    }
+    var pt = pointToile(ev);
+    pointeurs.delete(ev.pointerId);
+    try {
+      if (toileFenetre.hasPointerCapture(ev.pointerId)) {
+        toileFenetre.releasePointerCapture(ev.pointerId);
+      }
+    } catch (e) {}
+    if (pince && pointeurs.size < 2) {
+      pince = null;
+      glissement = null;
+      gestePince = true;
+      dernierTap = null;
+    }
+    if (pointeurs.size === 0) {
+      toileFenetre.classList.remove('ea-win-geste');
+      /* Une seule annonce en fin de geste, jamais pendant les moves. */
+      mettreAJourNiveau();
+      var tap = glissement && !gestePince && !glissement.deplace
+        && (Date.now() - glissement.heure) < 350
+        && ev.type !== 'pointercancel'
+        && glissement.type !== 'mouse';
+      if (tap) {
+        var maintenant = Date.now();
+        if (dernierTap && maintenant - dernierTap.heure < 320
+          && ecart(pt, dernierTap.point) < 32) {
+          doubleTapZoom(pt);
+          dernierTap = null;
+        } else {
+          dernierTap = { heure: maintenant, point: pt };
+        }
+      } else if (!gestePince) {
+        dernierTap = null;
+      }
+      glissement = null;
+      gestePince = false;
+    }
+  }
+
+  function installerZoom() {
+    toileFenetre.addEventListener('pointerdown', surPointeurBas);
+    toileFenetre.addEventListener('pointermove', surPointeurBouge);
+    toileFenetre.addEventListener('pointerup', surPointeurFin);
+    toileFenetre.addEventListener('pointercancel', surPointeurFin);
+    toileFenetre.addEventListener('dblclick', function (ev) {
+      if (Date.now() - dernierDoubleTap < 600) {
+        return;
+      }
+      doubleTapZoom(pointToile(ev));
+    });
+    toileFenetre.addEventListener('wheel', function (ev) {
+      if (!ev.ctrlKey) {
+        return;
+      }
+      ev.preventDefault();
+      zoomVersPoint(etatZoom.echelle + (ev.deltaY < 0 ? 0.5 : -0.5), pointToile(ev));
+    }, { passive: false });
+    boutonMoins.addEventListener('click', function () {
+      zoomVersPoint(etatZoom.echelle - 0.5, null);
+    });
+    boutonPlus.addEventListener('click', function () {
+      zoomVersPoint(etatZoom.echelle + 0.5, null);
+    });
+    boutonNiveau.addEventListener('click', function () {
+      appliquerZoom(ZOOM_MIN, 0, 0, true);
+    });
   }
 
   function ouvrirModale(boite, bouton, nom) {
@@ -903,7 +1246,8 @@
        des ids (degrades, clips), et une copie les dupliquerait dans le
        document. La boite se vide le temps de l'ouverture, derriere le voile,
        et le dessin est rendu a sa place a la fermeture. */
-    corpsFenetre.appendChild(svg);
+    quadroFenetre.appendChild(svg);
+    reinitialiserZoom();
     verrouillerDefilement();
     poserGardeX();
     voile.hidden = false;
@@ -918,6 +1262,8 @@
       return;
     }
     voile.hidden = true;
+    /* Le dessin retourne a sa boite sans transformation residuelle. */
+    reinitialiserZoom();
     if (svgDeplace && boiteSource) {
       boiteSource.appendChild(svgDeplace);
     }
@@ -1008,6 +1354,12 @@
   }
 
   function bloquerTactile(ev) {
+    /* La toile porte touch-action: none : le navigateur ne prend pas le
+       geste, et le controleur de zoom traite les pointer events sans qu'un
+       touchmove preventDefault vienne les interrompre. */
+    if (toileFenetre && toileFenetre.contains(ev.target)) {
+      return;
+    }
     if (defilementInterne(ev.target)) {
       return;
     }

@@ -60,9 +60,10 @@
   }
 
   /* La seule feuille selectionnee. pro.js tient l'unicite de aria-selected sur
-     les dix-huit feuilles, y compris repliees : le premier noeud qui la porte
-     est donc la selection courante, et son data-projet est le nom du projet. */
-  var SELECTEUR = '[role="treeitem"][aria-level="2"][aria-selected="true"]';
+     les vingt-cinq feuilles (dix-huit projets et les sept sous-projets de #218),
+     y compris repliees : le premier noeud qui la porte est donc la selection
+     courante, et son data-projet est le nom du projet. */
+  var SELECTEUR = '[role="treeitem"][aria-selected="true"]';
 
   /* Les quatre familles, nommees par ce que le depot porte deja. Les captures
      sont quatre des sept images de img/projects/headers/ presentes au depot,
@@ -167,8 +168,8 @@
       'Reading the diagram: a2a_send reads the agent card (.well-known/agent-card.json), keeps the JSONRPC entry and authenticates with Bearer; a long task goes through a2a_task.'
     ],
     'busybar-apps-dev': [
-      'L\'écran 72 x 16 du boîtier officiel : l\'animation scanner par défaut du lab FUI, et l\'arborescence des sept sous-projets ci-dessous.',
-      'The 72 x 16 screen of the official enclosure: the FUI lab\'s default scanner animation, and the tree of the seven subprojects below.'
+      'L\'écran 72 x 16 du boîtier officiel : l\'animation scanner par défaut du lab FUI.',
+      'The 72 x 16 screen of the official enclosure: the FUI lab\'s default scanner animation.'
     ],
     'busybar-halloween-clock': [
       'L\'écran 72 x 16 du boîtier officiel : arbre nu, citrouille à son pied, lune pâle et bande d\'herbe en pixel art.',
@@ -252,9 +253,10 @@
   /* Carte #196 : garde et derniere langue appliquee pour le selecteur. */
   var gardeLangueAnim = false;
   var langueAnim = null;
-  /* #213 : donnees du catalogue et sous-projet courant sous busybar-apps-dev. */
+  /* #213 / #218 : donnees du catalogue, lues une fois pour les fiches et les
+     visuels des sept sous-projets selectionnes dans l'arbre de gauche. */
   var donneesCatalogue = null;
-  var sousCourant = null;
+  var catalogueLu = false;
 
   /* Carte #148 : la fenetre agrandie. Le voile est pose une fois, a la
      premiere ouverture, dans la racine du module : il survit aux redessins de
@@ -592,6 +594,7 @@
       })
       .then(function (donnees) {
         donneesCatalogue = donnees;
+        catalogueLu = true;
         return donnees && donnees.projects instanceof Array ? donnees.projects : [];
       })
       .catch(function () {
@@ -1429,35 +1432,30 @@
     }
   }
 
-  /* ----------------------------------------- arborescence #213 (sous-projets) */
+  /* ----------------------------------------- fiches des sous-projets #218 */
 
   /* Les sept sous-projets sont lus dans data/projects.json, sous l'entree
-     busybar-apps-dev : aucune liste ecrite en dur ici. Le groupe est pose dans
-     le slot du module, hors de l'arbre .tree de pro.js, donc il ne compte pas
-     parmi les dix-huit feuilles et ne derange pas la selection du parent.
-     Chaque entree est un bouton : clic, Entree et Espace natifs, plus les
-     fleches et Home / End pour parcourir le groupe sans piege clavier. */
-  function sousDeParent(projets) {
+     busybar-apps-dev : aucune liste ecrite en dur ici. Leur selection vient de
+     l'arbre de gauche (index.html, aria-level 3), pas d'un groupe de boutons
+     dans le panneau de detail : la fiche du parent reste seule. */
+  function sousDeParent() {
     if (!donneesCatalogue || !donneesCatalogue.projects) {
       return [];
     }
-    for (var i = 0; i < projets.length; i += 1) {
-      if (projets[i] && projets[i].id === PARENT_APPS_DEV && projets[i].subprojects instanceof Array) {
-        return projets[i].subprojects;
+    for (var i = 0; i < donneesCatalogue.projects.length; i += 1) {
+      var entree = donneesCatalogue.projects[i];
+      if (entree && entree.id === PARENT_APPS_DEV && entree.subprojects instanceof Array) {
+        return entree.subprojects;
       }
     }
     return [];
   }
 
-  function rendreSous(sous, conteneur, generation) {
-    var enfants = Array.prototype.slice.call(conteneur.childNodes);
-    for (var i = 0; i < enfants.length; i += 1) {
-      conteneur.removeChild(enfants[i]);
-    }
-    if (!sous) {
-      return;
-    }
+  function estSous(slug) {
+    return slug.indexOf(PARENT_APPS_DEV + '-') === 0;
+  }
 
+  function ficheDe(sous) {
     var fiche = document.createElement('div');
     fiche.className = 'ea-sous-fiche';
     var titre = document.createElement('h4');
@@ -1479,85 +1477,13 @@
     ancre.appendChild(paire('l-en', 'en', 'Code on GitHub'));
     lien.appendChild(ancre);
     fiche.appendChild(lien);
-    conteneur.appendChild(fiche);
-
-    var figure = document.createElement('figure');
-    figure.className = 'ea-figure ea-sous-figure';
-    var note = LEGENDES[sous.id] || LEGENDES_SOUS[sous.id] || LEGENDES_DEFAUT.busybar;
-    var leg = legende(note[0], note[1]);
-    /* Le selecteur #196 n'est pose que sur le sous-projet FUI. */
-    var barre = fausseBar(sous.id, generation, sous.visual, sous.id === SOUS_FUI, leg);
-    figure.appendChild(barre.corps);
-    if (barre.selecteur) {
-      figure.appendChild(barre.selecteur);
-    }
-    figure.appendChild(leg);
-    conteneur.appendChild(figure);
-  }
-
-  function monterArborescence(groupe, detail, projets) {
-    var sous = sousDeParent(projets);
-    if (!sous.length) {
-      return;
-    }
-    var rangee = groupe.querySelector('.ea-sous-boutons');
-    if (!rangee || rangee.childNodes.length) {
-      return;
-    }
-    var boutons = [];
-    for (var i = 0; i < sous.length; i += 1) {
-      (function (entree, index) {
-        var bouton = document.createElement('button');
-        bouton.type = 'button';
-        bouton.className = 'ea-sous-bouton';
-        bouton.setAttribute('data-sous', entree.id);
-        bouton.setAttribute('aria-pressed', entree.id === sousCourant ? 'true' : 'false');
-        bouton.appendChild(paire('l-fr', 'fr', entree.name));
-        bouton.appendChild(paire('l-en', 'en', entree.name));
-        bouton.addEventListener('click', function () {
-          choisirSous(entree, boutons, detail);
-        });
-        bouton.addEventListener('keydown', function (ev) {
-          var cible = -1;
-          if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
-            cible = (index + 1) % boutons.length;
-          } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
-            cible = (index - 1 + boutons.length) % boutons.length;
-          } else if (ev.key === 'Home') {
-            cible = 0;
-          } else if (ev.key === 'End') {
-            cible = boutons.length - 1;
-          }
-          if (cible >= 0 && boutons[cible]) {
-            ev.preventDefault();
-            boutons[cible].focus();
-            choisirSous(sous[cible], boutons, detail);
-          }
-        });
-        boutons.push(bouton);
-        rangee.appendChild(bouton);
-      })(sous[i], i);
-    }
-    /* Le detail reste vide jusqu'au premier choix : le parent seul n'affiche
-       aucun selecteur, comme demande. */
-  }
-
-  function choisirSous(entree, boutons, detail) {
-    sousCourant = entree.id;
-    for (var i = 0; i < boutons.length; i += 1) {
-      boutons[i].setAttribute('aria-pressed', boutons[i].getAttribute('data-sous') === entree.id ? 'true' : 'false');
-    }
-    marque += 1;
-    rendreSous(entree, detail, marque);
+    return fiche;
   }
 
   /* ---------------------------------------------------------------- rendre */
 
   function rendre(slug, feuille) {
     courant = slug;
-    if (slug !== PARENT_APPS_DEV) {
-      sousCourant = null;
-    }
     marque += 1;
     var generation = marque;
     if (!racine) {
@@ -1585,10 +1511,39 @@
     var famille = familleDe(slug);
     racine.setAttribute('data-famille', famille);
 
-    var figure = document.createElement('figure');
-    figure.className = 'ea-figure';
+    /* Un sous-projet selectionne dans l'arbre remplace la fiche du panneau de
+       detail. Les donnees du catalogue arrivent par tableIcones : si elles ne
+       sont pas encore la, on redessine une fois des qu'elles tombent. */
+    var sous = estSous(slug)
+      ? sousDeParent().filter(function (item) { return item.id === slug; })[0] || null
+      : null;
+    if (estSous(slug) && !sous && !catalogueLu) {
+      tableIcones().then(function () {
+        if (courant === slug && generation === marque) {
+          rendre(slug, feuille);
+        }
+      });
+      return;
+    }
 
-    if (famille === 'capture') {
+    if (sous) {
+      racine.appendChild(ficheDe(sous));
+    }
+
+    var figure = document.createElement('figure');
+    figure.className = sous ? 'ea-figure ea-sous-figure' : 'ea-figure';
+
+    if (sous) {
+      var note = LEGENDES[sous.id] || LEGENDES_SOUS[sous.id] || LEGENDES_DEFAUT.busybar;
+      var leg = legende(note[0], note[1]);
+      /* Le selecteur #196 n'est pose que sur le sous-projet FUI (#218). */
+      var barre = fausseBar(sous.id, generation, sous.visual, sous.id === SOUS_FUI, leg);
+      figure.appendChild(barre.corps);
+      if (barre.selecteur) {
+        figure.appendChild(barre.selecteur);
+      }
+      figure.appendChild(leg);
+    } else if (famille === 'capture') {
       figure.appendChild(image('ea-capture', 'img/projects/headers/' + slug + '.webp'));
     } else if (famille === 'schema') {
       var boite = document.createElement('div');
@@ -1628,7 +1583,7 @@
       chargerSchema(SCHEMAS[slug], boite, generation, outils);
     } else if (famille === 'busybar') {
       /* Le parent busybar-apps-dev n'a jamais de selecteur : le selecteur #196
-         est reserve au sous-projet FUI (#213). */
+         est reserve au sous-projet FUI (#218). */
       var barre = fausseBar(slug, generation, null, false);
       figure.appendChild(barre.corps);
     } else {
@@ -1643,35 +1598,6 @@
     figure.appendChild(legende(texte[0], texte[1]));
 
     racine.appendChild(figure);
-
-    /* #213 : sous l'entree parent, l'arborescence des sept sous-projets et le
-       Conteneur de leur fiche. Les deux noeuds sont poses des que le parent est
-       choisi, avant l'arrivee du JSON : la forme du panneau ne bouge pas au
-       chargement ni d'un sous-projet a l'autre. */
-    if (slug === PARENT_APPS_DEV) {
-      var groupe = document.createElement('div');
-      groupe.className = 'ea-sous';
-      groupe.setAttribute('role', 'group');
-      var titreSous = document.createElement('p');
-      titreSous.className = 'ea-sous-titre';
-      titreSous.id = 'ea-sous-titre';
-      titreSous.appendChild(paire('l-fr', 'fr', 'Sous-projets de busybar-apps-dev'));
-      titreSous.appendChild(paire('l-en', 'en', 'Subprojects of busybar-apps-dev'));
-      groupe.setAttribute('aria-labelledby', 'ea-sous-titre');
-      groupe.appendChild(titreSous);
-      var rangee = document.createElement('div');
-      rangee.className = 'ea-sous-boutons';
-      groupe.appendChild(rangee);
-      var detail = document.createElement('div');
-      detail.className = 'ea-sous-detail';
-      racine.appendChild(groupe);
-      racine.appendChild(detail);
-      tableIcones().then(function (projets) {
-        if (courant === PARENT_APPS_DEV && racine && racine.contains(groupe)) {
-          monterArborescence(groupe, detail, projets);
-        }
-      });
-    }
   }
 
   /* ---------------------------------------------------------- lire la page */

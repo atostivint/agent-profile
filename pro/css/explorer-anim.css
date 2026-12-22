@@ -652,80 +652,14 @@
   }
 }
 
-/* ----------------------------------------- arborescence #213 (sous-projets) */
+/* ----------------------------------------- fiches des sous-projets #218 */
 
-/* Les sept sous-projets vivent sous la figure du parent, dans .ea-root : ils ne
-   portent aucune des classes comptees par tests/suite-projects.js (.proj-card,
-   .proj-hero-img, .proj-hero-icon), ne touchent pas l'arbre .tree de pro.js et
-   ne changent pas la page sans JavaScript. Le groupe garde une hauteur fixe: le
-   detail du sous-projet se redessine dans son propre conteneur, sans ajouter ni
-   retirer de bouton. */
-#slot-explorer-anim .ea-sous {
-  width: 100%;
-  max-width: 42rem;
-  margin: .8rem auto 0;
-  padding-block-start: .7rem;
-  border-block-start: 1px solid var(--rule);
-  font-size: .72rem;
-  color: var(--ink-2, #38434e);
-}
-
-#slot-explorer-anim .ea-sous-titre {
-  margin: 0 0 .4rem;
-  font-family: var(--mono);
-  font-size: .72rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--ink-3, #4c5661);
-}
-
-#slot-explorer-anim .ea-sous-boutons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .3rem;
-}
-
-#slot-explorer-anim .ea-sous-bouton {
-  appearance: none;
-  border: 1px solid var(--ink-3, #4c5661);
-  border-radius: 2px;
-  background: var(--panel, #ffffff);
-  color: var(--ink-2, #38434e);
-  font-family: var(--mono);
-  font-size: .72rem;
-  letter-spacing: .03em;
-  padding: .22rem .5rem;
-  cursor: pointer;
-}
-
-#slot-explorer-anim .ea-sous-bouton:hover {
-  border-color: var(--accent, #0a5b78);
-  color: var(--accent, #0a5b78);
-}
-
-#slot-explorer-anim .ea-sous-bouton[aria-pressed="true"] {
-  border-color: var(--accent, #0a5b78);
-  color: var(--accent, #0a5b78);
-  font-weight: 700;
-}
-
-#slot-explorer-anim .ea-sous-bouton:focus-visible {
-  outline: 2px solid var(--accent, #0a5b78);
-  outline-offset: 2px;
-}
-
-/* La fiche du sous-projet choisi : titre, description bilingue et lien GitHub,
-   puis le boitier et sa legende dans la meme figure que le parent. La hauteur
-   minimale de la legende evite un saut de une a deux lignes au changement
-   d'animation du selecteur FUI. */
-#slot-explorer-anim .ea-sous-detail {
-  width: 100%;
-  max-width: 42rem;
-  margin: .8rem auto 0;
-  padding-block-start: .7rem;
-  border-block-start: 1px solid var(--rule);
-}
-
+/* Les sept sous-projets sont selectionnes dans l'arbre de gauche (index.html,
+   aria-level 3), plus dans le panneau de detail : le slot ne porte donc plus
+   ni titre ni rangee de boutons. La fiche du sous-projet choisi remplace celle
+   du parent : titre, description bilingue, lien GitHub, boitier et sa legende.
+   La hauteur minimale de la legende evite un saut au changement d'animation
+   du selecteur FUI. */
 #slot-explorer-anim .ea-sous-fiche {
   display: flex;
   flex-direction: column;
@@ -764,12 +698,6 @@
   min-height: 2.4em;
 }
 
-@media (max-width: 480px) {
-  #slot-explorer-anim .ea-sous-bouton {
-    font-size: .66rem;
-    padding: .15rem .35rem;
-  }
-}
 /* ------------------------------------------------- l'attribut hidden gagne */
 
 /* Un visuel absent est masque par l'attribut hidden que pose le module, et

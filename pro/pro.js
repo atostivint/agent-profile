@@ -1085,10 +1085,11 @@
 
   function afficher(feuille, annoncer) {
     var id = feuille.getAttribute('data-projet');
-    /* sélection unique sur les dix-huit feuilles, y compris celles des
-       dossiers repliés : une seule ligne porte aria-selected. */
+    /* sélection unique sur les vingt-cinq feuilles (dix-huit projets et les
+       sept sous-projets de #218), y compris celles des dossiers repliés : une
+       seule ligne porte aria-selected. Les dossiers sont au niveau 1. */
     var toutes = noeuds(true).filter(function (el) {
-      return el.getAttribute('aria-level') === '2';
+      return el.getAttribute('aria-level') !== '1';
     });
 
     toutes.forEach(function (el) {

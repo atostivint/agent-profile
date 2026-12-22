@@ -2289,6 +2289,39 @@ html.is-locked {
   outline-offset: -2px;
 }
 
+/* #218 : les sept sous-projets de busybar-apps-dev sont des feuilles de niveau
+   3, enfants du projet parent dans l'arbre de gauche. Ils gardent le meme
+   comportement de selection et de clavier que les autres feuilles, avec un
+   retrait et un trait de liaison qui les distinguent sans reduire la cible
+   tactile sous 560 px. */
+.leaves .leaves {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leaf.sous-projet {
+  min-height: 28px;
+  padding: .05rem .4rem .05rem 1.85rem;
+  font-size: .78rem;
+  color: var(--ink-3);
+}
+
+.leaf.sous-projet::before {
+  content: "";
+  flex: 0 0 auto;
+  width: .55rem;
+  height: 1px;
+  background: currentColor;
+  opacity: .6;
+}
+
+@media (max-width: 560px) {
+  .leaf.sous-projet {
+    min-height: 32px;
+  }
+}
+
 .explorer-preview {
   background: var(--panel);
 }

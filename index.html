@@ -1190,9 +1190,34 @@ html[lang="en"] .fr-only { display: none; }
         <span class="folder-name" id="dossier-busybar">BUSY Bar
           <span class="folder-count" aria-hidden="true">2</span></span>
         <ul role="group" class="leaves">
-          <li role="treeitem" aria-level="2" class="leaf" data-projet="busybar-apps-dev" aria-selected="false" tabindex="-1">
+          <li role="treeitem" aria-level="2" class="leaf" data-projet="busybar-apps-dev" aria-selected="false" aria-expanded="true" tabindex="-1">
             <img class="leaf-icon" src="img/projects/busybar-apps-dev.png" alt="" width="16" height="16" />
             <span class="leaf-name">busybar-apps-dev</span>
+            <!-- #218 : les sept sous-projets vivent dans l'arbre de gauche, en
+                 enfants indentes du parent ; le detail ne porte plus de liste. -->
+            <ul role="group" class="leaves sous-projets" aria-label="Sous-projets de busybar-apps-dev" data-label-fr="Sous-projets de busybar-apps-dev" data-label-en="Subprojects of busybar-apps-dev">
+              <li role="treeitem" aria-level="3" class="leaf sous-projet" data-projet="busybar-apps-dev-fui" aria-selected="false" tabindex="-1">
+                <span class="leaf-name">FUI</span>
+              </li>
+              <li role="treeitem" aria-level="3" class="leaf sous-projet" data-projet="busybar-apps-dev-doomsday-clock" aria-selected="false" tabindex="-1">
+                <span class="leaf-name">Doomsday Clock</span>
+              </li>
+              <li role="treeitem" aria-level="3" class="leaf sous-projet" data-projet="busybar-apps-dev-stb-clock" aria-selected="false" tabindex="-1">
+                <span class="leaf-name">Steal These Buttons</span>
+              </li>
+              <li role="treeitem" aria-level="3" class="leaf sous-projet" data-projet="busybar-apps-dev-noel-clock" aria-selected="false" tabindex="-1">
+                <span class="leaf-name">Noel Clock</span>
+              </li>
+              <li role="treeitem" aria-level="3" class="leaf sous-projet" data-projet="busybar-apps-dev-prochain-ter" aria-selected="false" tabindex="-1">
+                <span class="leaf-name">Prochain TER</span>
+              </li>
+              <li role="treeitem" aria-level="3" class="leaf sous-projet" data-projet="busybar-apps-dev-notify" aria-selected="false" tabindex="-1">
+                <span class="leaf-name">Notifications</span>
+              </li>
+              <li role="treeitem" aria-level="3" class="leaf sous-projet" data-projet="busybar-apps-dev-jam-intro" aria-selected="false" tabindex="-1">
+                <span class="leaf-name">Jam Intro</span>
+              </li>
+            </ul>
           </li>
           <li role="treeitem" aria-level="2" class="leaf" data-projet="busybar-halloween-clock" aria-selected="false" tabindex="-1">
             <img class="leaf-icon" src="img/projects/busybar-halloween-clock.svg" alt="" width="16" height="16" />

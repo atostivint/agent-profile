@@ -52,6 +52,25 @@ Enfin `pro.js` est chargé en `defer` avant tous les modules (`index.html:2001`,
 `index.html:2005` à `index.html:2015`) : seul point partagé sans toucher la page, comme le
 commentaire du helper le dit (`pro/pro.js:700`). Comme pour #28, c'est une exception écrite ici,aite une fois, et pas un droit d'entrée dans `pro.js`.
 
+Exception #218 (sous-projets BUSY Bar dans l'arbre de gauche) : les sept
+sous-projets de `busybar-apps-dev` sont écrits statiquement dans
+`index.html` comme feuilles `aria-level="3"` dans un `<ul role="group">`
+enfant du `<li>` parent, et `pro/pro.js` a reçu une modification de quatre
+lignes dans `afficher` : le filtre de `aria-selected` passe de
+`aria-level === '2'` à `aria-level !== '1'`, pour que l'unicité de la
+sélection couvre les vingt-cinq feuilles (dix-huit projets et sept
+sous-projets) sans toucher aux dossiers `aria-level="1"`. Le reste de
+`pro.js` (clic, flèches, Home/End, Entrée/Espace, `aria-expanded`, repli des
+dossiers) vaut tel quel pour les feuilles de niveau 3 : `estDossier` ne
+reconnaît que le niveau 1, `noeuds()` respecte le repli du dossier parent,
+et `articles` ne trouvent aucun `<article class="projet">` pour un
+sous-projet, donc le panneau d'aperçu est servi par `#slot-explorer-anim`.
+`pro/pro.css` porte le retrait et le trait de liaison de `.leaf.sous-projet`,
+et `explorer-anim.js` lit la sélection sans écrire hors de son slot : le
+panneau de détail ne contient plus ni titre de sous-projets ni rangée de
+boutons. Comme #28 et #155, c'est une exception documentée ici, pas un
+droit d'entrée dans `pro.js`.
+
 Écrire hors de son slot est permis dans quatre cas. Un module pose une **classe d'état
 sur sa propre section** pour masquer l'ancienne présentation, sans `:has()` : un moteur qui rejette ce
 sélecteur afficherait les deux présentations au lieu de retomber sur l'ancienne, et #28 l'a mesuré sur six

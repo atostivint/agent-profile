@@ -46,11 +46,12 @@
       identical to the model so the fallback cannot drift again.
    - The chrome of the Windows XP skin (window titles, toolbars, menus,
       tabs, desktop shortcuts, trash, About box) is presentation, not
-      content: it stays static on purpose. The intro paragraph under the
-      lede also stays static: the model does not carry its full text
-      (hero.intro stops earlier and hero.objectif has no French version,
-      see todoHumain), so rewriting it would either lose sentences or put
-      English in the French layer.
+      content: it stays static on purpose. The last intro paragraph under
+      the lede also stays static: the model does not carry its text
+      (hero.objectif has no French version, see todoHumain), so rewriting
+      it would either lose sentences or put English in the French layer.
+      The middle one is hero.intro, rewritten like the lede
+      (at-agent-profile#256).
 
    Replaying this file changes nothing: the guard on <html> returns before
    the fetch, and every write is an absolute assignment. */
@@ -144,6 +145,12 @@
         if (h1 && nom) { h1.textContent = nom; }
         if (sub && titre && loc) { sub.textContent = titre + ' - ' + loc; }
         if (lede && positionnement) { lede.textContent = positionnement; }
+        /* #256: the middle intro paragraph is hero.intro, plain text
+           since the 3-paragraph split; the last paragraph stays static,
+           its text is not in the model (see the header note). */
+        const suite = couche.querySelectorAll('.retro-intro-copy p');
+        const intro = texte(h.intro, lang);
+        if (suite.length === 3 && intro) { suite[1].textContent = intro; }
       });
     });
 
@@ -483,7 +490,15 @@
             const l = liens[i];
             const libelle = texte(l.libelle, lang);
             if (typeof l.url === 'string' && l.url) { a.setAttribute('href', l.url); }
-            if (libelle) { a.textContent = libelle; }
+            /* #256: the label lives in .retro-link-label, after a local
+               icon (img or the Phosphor X cartouche): writing textContent
+               on the anchor would delete the icon, so the write goes to
+               the label span when the row has one, the same closed write
+               as .skill-cat-text for the cloud rows (#254). */
+            if (libelle) {
+              const cible = a.querySelector('.retro-link-label');
+              (cible || a).textContent = libelle;
+            }
           });
         }
         const crisp = box.querySelector('[data-crisp-open]');

@@ -204,7 +204,10 @@
     const credentialsOk = credentials.length === 6 && credentials.every(c => !!c.url && hrefs.has(c.url));
     const alumniOk = alumni.length === 2 &&
                      alumni.every(a => /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(a.sameAs || ''));
-    const ownsOk = owns.length === 9 && owns.every(o =>
+    /* at-agent-profile#256: owns follows data/projects.json, nineteen
+       published projects, the same count the window and listProjects
+       rows below already assert. */
+    const ownsOk = owns.length === 19 && owns.every(o =>
       o['@type'] === 'SoftwareSourceCode' && !!o.name && !!o.url && hrefs.has(o.url));
     /* AT-TESTS-FLAKE-1: the failing row is named. chrome_and_removals failed
        once in a contended run with owns=9/false and nothing else wrong, and a

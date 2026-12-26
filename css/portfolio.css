@@ -775,6 +775,10 @@
     font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--rp-head);
   }
   .retro-page .retro-intro-copy p { font-size: 12.5px; line-height: 1.55; }
+  /* at-agent-profile#256 : l'intro tient en trois paragraphes aeres
+     (parite #169 de la page Pro) : chapeau, parcours, postes ouverts.
+     L'espacement est le seul changement, aucun texte ne bouge. */
+  .retro-page .retro-intro-copy p + p { margin-top: 8px; }
 
   /* ---- the figures of the accueil tab, on one line -------------------
      AT-V2-COHESION-1: the strip is a KPI row, not a sentence with numbers in
@@ -1248,6 +1252,17 @@
     margin: 6px 0 0; padding: 0; list-style: none;
   }
   .retro-page .retro-links li { margin: 0; font-size: 12.5px; }
+  /* at-agent-profile#256 : icone locale officielle devant chaque libelle
+     de contact (parite #149, sans vCard ni carte). Les icones sont
+     decoratives : le libelle dans .retro-link-label porte le sens. La
+     marque GitHub locale est noire (img/xp/github-mark.png) : elle est
+     inversee en xp-dark, ou elle disparaitrait sur le fond sombre. Le X,
+     sans fichier local dans le depot, est le cartouche Phosphor x-logo de
+     la page Pro, peint en currentColor comme le texte des liens. */
+  .retro-page .retro-links a { display: inline-flex; align-items: center; gap: 6px; }
+  .retro-page .retro-link-ico { width: 16px; height: 16px; flex: 0 0 auto; }
+  .retro-page .retro-link-ico-svg { fill: currentColor; }
+  html[data-theme="xp-dark"] .retro-page .retro-links .retro-link-ico-github { filter: invert(1); }
   .retro-page .retro-contact-actions { margin: 8px 0 0; }
   /* AT-COCO-1: the closing note of the Contact box and the one control in it.
      The note is a line of prose, so it keeps the size of the box around it and

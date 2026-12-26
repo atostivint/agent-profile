@@ -77,6 +77,15 @@
   line-height: 1.45;
 }
 
+/* #312 : sur desktop, l'impact tient au moins deux lignes sur chaque carte,
+   pour que les resumes demarrent sur la meme ligne de base meme quand l'impact
+   est court (1 ligne). Deux lignes = 2 * line-height + les rembourrages. */
+@media (min-width: 48rem) {
+  .rl-card .rl-impact {
+    min-height: calc(2 * 1.45em + 0.9rem);
+  }
+}
+
 .rl-resume {
   margin: 0;
   color: var(--ink-2);

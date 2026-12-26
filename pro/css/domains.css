@@ -350,14 +350,10 @@ html #slot-domains [hidden] {
 }
 
 /* La portee du domaine est la premiere phrase que la page publie pour lui,
-   clonee avec sa paire de langues. Elle se tient sur deux lignes au plus,
-   sans couper le texte dans le document. */
+   clonee avec sa paire de langues. Elle s'affiche entiere, sans troncature :
+   aucun line-clamp, la phrase va jusqu'a son point final. */
 #slot-domains .dm-portee {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
+  display: block;
   margin: .1rem 0 .5rem;
   max-width: 72ch;
   font-family: var(--face);
@@ -652,15 +648,17 @@ html #slot-domains [hidden] {
     font-size: .7rem;
   }
 
+  /* #312 : pas de coupure en plein mot. L'apercu se replie en lignes
+     completes (retour a la ligne aux espaces, jamais d'ellipse sur un
+     acronyme) au lieu d'un line-clamp d'une ligne qui tronquait "VPC",
+     "RDS" ou "EventBridge" au bord du bandeau. */
   #slot-domains .dm-pane:not(.is-open) .dm-apercu {
     flex: 1 0 100%;
     padding-inline-start: 1.75rem;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-    line-clamp: 1;
-    overflow: hidden;
+    display: block;
     max-width: 100%;
+    overflow-wrap: normal;
+    word-break: normal;
     font-family: var(--mono);
     font-size: .62rem;
     line-height: 1.35;
@@ -704,7 +702,5 @@ html #slot-domains [hidden] {
   }
   #slot-domains .dm-portee {
     animation: none;
-    -webkit-line-clamp: unset;
-    line-clamp: unset;
   }
 }

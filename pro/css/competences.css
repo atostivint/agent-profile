@@ -54,7 +54,7 @@
 
 #competences .cp-toggle {
   appearance: none;
-  padding: .3rem .6rem;
+  padding: .5rem .6rem;
   border: 1px solid var(--ink-3);
   border-radius: 0;
   background-color: var(--bg);

@@ -27,8 +27,8 @@
     .d9-lbl-on { fill: var(--c-on-acc); font-size: 9.5px; font-weight: 700; }
 
     /* BEFORE: Workers crowd the CPU bar; Gateway gets squeezed and stalls */
-    .d9-bw1 { fill: var(--c-ink3); opacity: .55; animation: d9-fight-w1 5s ease-in-out infinite; }
-    .d9-bw2 { fill: var(--c-ink3); opacity: .55; animation: d9-fight-w2 5s ease-in-out infinite; }
+    .d9-bw1 { fill: var(--c-ink3); opacity: .45; animation: d9-fight-w1 5s ease-in-out infinite; }
+    .d9-bw2 { fill: var(--c-ink3); opacity: .45; animation: d9-fight-w2 5s ease-in-out infinite; }
     .d9-bgw { fill: var(--c-acc);  animation: d9-fight-gw 5s ease-in-out infinite; }
     .d9-bwait { fill: var(--c-ink3); opacity: .85; animation: d9-stall 5s ease-in-out infinite; }
 
@@ -108,7 +108,7 @@
   <!-- Legend bottom left -->
   <rect x="38" y="184" width="10" height="10" rx="2" fill="var(--c-acc)"/>
   <text class="d9-sub" x="54" y="193">Gateway</text>
-  <rect x="128" y="184" width="10" height="10" rx="2" fill="var(--c-ink3)" opacity=".55"/>
+  <rect x="128" y="184" width="10" height="10" rx="2" fill="var(--c-ink3)" opacity=".45"/>
   <text class="d9-sub" x="144" y="193">Workers (nice 0)</text>
 
   <!-- RIGHT PANEL: AFTER (Instant Reserved Slot) -->

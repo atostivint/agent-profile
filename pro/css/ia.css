@@ -727,20 +727,24 @@ doit jamais styler. */
 /* Sous 560 px (le cas 375 px de la recette) : la ligne plateforme empile sa
    barre sous le nom et la valeur, les etiquettes de barres retrecissent et la
    legende passe sur une colonne. */
-/* Revue #313 (constats 3+4) : le schema defile jusqu'a 907px de viewport.
-   Deux choses sur cette meme plage :
+/* Revue #313 (constats 3+4) puis re-review : deux seuils distincts.
    - min-width 807px sur un viewBox de 880 unites = echelle 0,917 minimum,
      donc les textes SVG declares a 12px sont peints a >= 11px (avant, a
-     620px de min-width, ils tombaient a 8,45px peints sur mobile) ;
-   - le fondu de masque sur le bord droit signale discrete le reste a
-     decouvrir, sans bloquer le defilement ni rogner la zone utile (le masque
-     ne couvre que les 28 derniers pixels, sur le rembourrage de sortie).
-   Au-dela de 907px le schema tient dans sa carte : ni scroll, ni masque. */
-@media (max-width: 907px) {
+     620px de min-width, ils tombaient a 8,45px peints sur mobile). Le
+     min-width doit tenir jusqu'a 927px de viewport : en dessous de 928px
+     le SVG naturel fait moins de 807px et peindrait sous 11px.
+   - le schema ne defile que jusqu'a 907px : le fondu de masque sur le bord
+     droit signale discrete le reste a decouvrir sur cette plage scrollable,
+     sans bloquer le defilement ni rogner la zone utile (le masque ne couvre
+     que les 28 derniers pixels, sur le rembourrage de sortie). Entre 908 et
+     927px : svgW 807, echelle 0,917, pas de scroll, pas de masque. */
+@media (max-width: 927px) {
   .ia-wf-svg {
     min-width: 807px;
   }
+}
 
+@media (max-width: 907px) {
   .ia-wf-scroll {
     -webkit-mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
     mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
@@ -794,15 +798,13 @@ doit jamais styler. */
   }
 }
 
-/* Revue #313, suite : a 320px en EN, "Back to the profile" + les trois
-   boutons de 44px depassent encore la colonne. Palier 340px :
-   rembourrage de page et libelle du retour resserres, la rangee reste
-   unique et haute de 44px. */
-@media (max-width: 340px) {
-  header.ia-tete {
-    padding-inline: .6rem;
-  }
-
+/* Re-review #313 : le palier typographique compact court jusqu'a 355px
+   (en EN, entre 341 et 354px le bord droit des switches depassait encore
+   la barre de pres de 14px a 0,9px ; le compact fait 291,7px contre 297,2px
+   utiles a 341px). Le rembourrage de page, lui, reste a <= 340px, puis
+   <= 325px (a 320px : 293,8px utiles pour 291,7px de contenu). La rangee
+   reste unique et haute de 44px dans les trois paliers. */
+@media (max-width: 355px) {
   .ia-retour {
     font-size: .72rem;
   }
@@ -813,5 +815,17 @@ doit jamais styler. */
 
   .ia-topbar .switches {
     gap: .25rem;
+  }
+}
+
+@media (max-width: 340px) {
+  header.ia-tete {
+    padding-inline: .6rem;
+  }
+}
+
+@media (max-width: 325px) {
+  header.ia-tete {
+    padding-inline: .35rem;
   }
 }

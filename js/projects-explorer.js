@@ -89,7 +89,36 @@
      verifies par AT-PROJ-18 et tests/suite-projects.js restent intacts.
      Chaque sous-projet affiche son nom, sa description FR/EN et un lien vers
      son dossier GitHub ; la fiche ajoute le visuel WebP/poster du lot B.
-     Aucun selecteur d'animations FUI cote Legacy. */
+     #253 : le seul sous-projet FUI porte en plus le selecteur des cinq
+     animations du lab (parite Pro #196), voir ANIM_FUI plus bas. */
+  /* #253 : les cinq animations reelles du lab FUI, lues comme cote Pro
+     (explorer-anim.js, ANIM_APPS_DEV) : memes assets locaux, memes legendes
+     FR/EN, synchronisees avec l'animation affichee. Classes dediees
+     (.proj-fui-*) : ce selecteur ne compte ni dans les .proj-item[data-proj]
+     ni dans les .proj-card[data-proj] verifies par AT-PROJ-18. */
+  const SOUS_FUI = 'busybar-apps-dev-fui';
+  const ANIM_FUI = [
+    { nom: 'scanner', asset: 'busybar-apps-dev', legende: [
+      'Grille de points, ligne de balayage et réticule : SCAN, T-00 et LOCK.',
+      'Dot grid, scanline and reticle: SCAN, T-00 and LOCK.'
+    ] },
+    { nom: 'scope', asset: 'busybar-apps-dev-scope', legende: [
+      'Tracé d\'onde sur ligne de base et règle, avec SIG et la fréquence en Hz.',
+      'Wave trace over a baseline and ruler, with SIG and the frequency in Hz.'
+    ] },
+    { nom: 'gauge', asset: 'busybar-apps-dev-gauge', legende: [
+      'Barre de segments avec pic et seuil d\'alerte : PWR et le pourcentage.',
+      'Segmented bar with peak and warning threshold: PWR and the percentage.'
+    ] },
+    { nom: 'telemetry', asset: 'busybar-apps-dev-telemetry', legende: [
+      'Lectures ALT et VEL à gauche, courbe et colonne à droite.',
+      'ALT and VEL readouts on the left, wave trace and filled column on the right.'
+    ] },
+    { nom: 'alert', asset: 'busybar-apps-dev-alert', legende: [
+      'Bandes de danger rouges, triangle d\'avertissement, WARN, E-07 et TEMP.',
+      'Red hazard stripes, warning triangle, WARN, E-07 and TEMP.'
+    ] }
+  ];
   const subOf = id => subcards.filter(c => c.dataset.sub === id)[0] || null;
   const syncSubPressed = () => {
     subitems.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.sub === subCurrent)));
@@ -164,18 +193,23 @@
     });
     card.appendChild(retour);
 
+    let vue = null;
+    let affiche = null;
+    let ecranId = null;
     if (sub.visual && sub.visual.screen) {
       const fig = node('figure', 'proj-sub-hero');
       fig.dataset.kind = 'busybar';
       const box = node('div', 'proj-sub-hero-box');
       const ecran = node('picture', 'proj-sub-ecran');
+      ecranId = 'proj-sub-ecran-' + sub.id;
+      ecran.id = ecranId;
       if (sub.visual.poster) {
-        const affiche = node('source');
+        affiche = node('source');
         affiche.setAttribute('media', '(prefers-reduced-motion: reduce)');
         affiche.setAttribute('srcset', srcCatalogue(sub.visual.poster));
         ecran.appendChild(affiche);
       }
-      const vue = node('img');
+      vue = node('img');
       vue.alt = '';
       vue.decoding = 'async';
       vue.setAttribute('width', '288');
@@ -185,6 +219,106 @@
       box.appendChild(ecran);
       fig.appendChild(box);
       card.appendChild(fig);
+    }
+
+    /* #253 : le sous-projet FUI seul porte le selecteur des cinq animations
+       (parite Pro #196). Il vit hors de la figure, en frere, pour ne pas
+       changer le ratio de l'ecran. Le clic ou les fleches ne touchent que
+       src/srcset de l'ecran, le nom courant, le compteur, la note de lecture
+       et aria-pressed : aucun noeud n'est ajoute ni retire, donc la hauteur
+       de la fiche reste la meme. Les libelles bilingues passent par label(),
+       que relabel() reecrit a chaque bascule de langue ; la note porte ses
+       deux langues en paires .proj-l, comme les autres fiches. A la creation
+       le scanner est affiche ; cacher puis montrer la fiche garde le choix,
+       et un re-rendu repart du scanner, toujours coherent. */
+    if (sub.id === SOUS_FUI && vue && affiche) {
+      const choix = node('div', 'proj-fui-choix');
+      const titreId = 'proj-fui-titre-' + sub.id;
+      choix.setAttribute('role', 'group');
+      choix.setAttribute('aria-labelledby', titreId);
+      const titreChoix = node('span', 'proj-fui-sr');
+      titreChoix.id = titreId;
+      const titreFr = node('span', 'proj-l');
+      titreFr.dataset.lang = 'fr';
+      titreFr.textContent = 'Animations de busybar-apps-dev';
+      const titreEn = node('span', 'proj-l');
+      titreEn.dataset.lang = 'en';
+      titreEn.textContent = 'busybar-apps-dev animations';
+      titreChoix.appendChild(titreFr);
+      titreChoix.appendChild(titreEn);
+      choix.appendChild(titreChoix);
+
+      const tete = node('div', 'proj-fui-tete');
+      const intitule = node('span', 'proj-fui-intitule');
+      label(intitule, 'Displayed animation', 'Animation affichée');
+      const nomChoix = node('span', 'proj-fui-nom');
+      const compte = node('span', 'proj-fui-compte');
+      tete.appendChild(intitule);
+      tete.appendChild(nomChoix);
+      tete.appendChild(compte);
+      choix.appendChild(tete);
+
+      const rangee = node('div', 'proj-fui-boutons');
+      const boutons = [];
+      ANIM_FUI.forEach((entree, i) => {
+        const bouton = node('button', 'proj-fui-btn');
+        bouton.type = 'button';
+        bouton.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+        bouton.setAttribute('aria-controls', ecranId);
+        bouton.textContent = entree.nom.toUpperCase();
+        label(bouton, 'Show the ' + entree.nom.toUpperCase() + ' animation', 'Afficher l\'animation ' + entree.nom.toUpperCase(), { aria: true });
+        rangee.appendChild(bouton);
+        boutons.push(bouton);
+      });
+      choix.appendChild(rangee);
+      card.appendChild(choix);
+
+      const note = node('p', 'proj-sub-note');
+      const noteFr = node('span', 'proj-l');
+      noteFr.dataset.lang = 'fr';
+      const noteEn = node('span', 'proj-l');
+      noteEn.dataset.lang = 'en';
+      note.appendChild(noteFr);
+      note.appendChild(noteEn);
+      card.appendChild(note);
+
+      const appliquer = index => {
+        const entree = ANIM_FUI[index];
+        if (!entree) return;
+        const source = srcCatalogue(ANIMS + entree.asset);
+        /* Poster et WebP changent ensemble : en prefers-reduced-motion
+           c'est l'affiche qui peint, sans boucle ni clignotement. */
+        affiche.setAttribute('srcset', source + '-poster.webp');
+        if (vue.getAttribute('src') !== source + '.webp') {
+          vue.src = source + '.webp';
+        }
+        nomChoix.textContent = entree.nom.toUpperCase();
+        compte.textContent = (index + 1) + ' / ' + ANIM_FUI.length;
+        noteFr.textContent = entree.legende[0];
+        noteEn.textContent = entree.legende[1];
+        boutons.forEach((b, j) => b.setAttribute('aria-pressed', j === index ? 'true' : 'false'));
+      };
+      boutons.forEach((bouton, index) => {
+        bouton.addEventListener('click', () => appliquer(index));
+        bouton.addEventListener('keydown', ev => {
+          let cible = -1;
+          if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
+            cible = (index + 1) % boutons.length;
+          } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
+            cible = (index - 1 + boutons.length) % boutons.length;
+          } else if (ev.key === 'Home') {
+            cible = 0;
+          } else if (ev.key === 'End') {
+            cible = boutons.length - 1;
+          }
+          if (cible >= 0) {
+            ev.preventDefault();
+            boutons[cible].focus();
+            appliquer(cible);
+          }
+        });
+      });
+      appliquer(0);
     }
 
     const titre = node('h3', 'proj-sub-nom');

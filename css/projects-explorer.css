@@ -927,6 +927,31 @@ html[data-page="projects"] *{ box-sizing: border-box; }
   }
   .proj-sub-nom { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--head); overflow-wrap: anywhere; }
   .proj-sub-desc { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: var(--ink); }
+  /* #253 : selecteur des cinq animations FUI, fiche busybar-apps-dev-fui
+     uniquement. Classes dediees .proj-fui-* : aucun compte AT-PROJ-18. */
+  .proj-fui-choix { margin: 0 0 6px; }
+  .proj-fui-sr {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .proj-fui-tete {
+    display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px;
+    font-size: 10.5px; color: var(--dim);
+  }
+  .proj-fui-nom { font-weight: 700; color: var(--head); letter-spacing: .04em; }
+  .proj-fui-compte { margin-left: auto; color: var(--dim); }
+  .proj-fui-boutons { display: flex; flex-wrap: wrap; gap: 4px; }
+  .proj-fui-btn {
+    padding: 2px 9px; border: 1px solid var(--line); border-radius: 3px;
+    background: var(--tint); color: var(--ink); font: inherit;
+    font-size: 10px; font-weight: 600; letter-spacing: .03em; cursor: pointer;
+  }
+  .proj-fui-btn:hover, .proj-fui-btn:focus-visible { border-color: var(--accent); }
+  .proj-fui-btn[aria-pressed="true"] {
+    border-color: var(--accent); background: var(--accent); color: var(--panel);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25);
+  }
+  .proj-sub-note { margin: 0 0 10px; font-size: 11px; line-height: 1.45; color: var(--dim); }
   html[data-theme="xp"] .proj-subitem { font: 10.5px Tahoma, Verdana, sans-serif; color: #1b1b1b; }
   html[data-theme="xp"] .proj-subdesc { color: #465770; }
   html[data-theme="xp"] .proj-subitem:hover, html[data-theme="xp"] .proj-subitem:focus-visible,
@@ -938,3 +963,22 @@ html[data-page="projects"] *{ box-sizing: border-box; }
   html[data-theme="xp"] .proj-subitem[aria-pressed="true"] .proj-subdesc { color: #e6efff; }
   html[data-theme="xp"] .proj-sub-nom { color: #0a246a; }
   html[data-theme="xp"] .proj-sub-desc { color: #1b1b1b; }
+  /* #253, theme XP : les boutons du selecteur FUI prennent la face du
+     bouton poussoir XP standard, comme .proj-pbtn ci-dessus. */
+  html[data-theme="xp"] .proj-fui-tete { color: #465770; font: 10.5px Tahoma, Verdana, sans-serif; }
+  html[data-theme="xp"] .proj-fui-nom { color: #0a246a; }
+  html[data-theme="xp"] .proj-fui-btn {
+    border: 1px solid #7f9db9; border-radius: 3px; color: #1b1b1b;
+    background: linear-gradient(#ffffff 0%, #f4f3ec 45%, #e2e1d7 55%, #d4d3c7 100%);
+    box-shadow: inset 0 1px 0 #ffffff; font: 700 10px Tahoma, Verdana, sans-serif;
+  }
+  html[data-theme="xp"] .proj-fui-btn:hover, html[data-theme="xp"] .proj-fui-btn:focus-visible {
+    border-color: #245edb;
+    background: linear-gradient(#ffffff 0%, #eef4fd 45%, #dbe7f8 55%, #c4d6ef 100%);
+  }
+  html[data-theme="xp"] .proj-fui-btn[aria-pressed="true"] {
+    border-color: #245edb; color: #0a246a;
+    background: linear-gradient(#dbe7f8 0%, #c4d6ef 55%, #eef4fd 100%);
+    box-shadow: inset 0 1px 3px rgba(10, 36, 106, .35);
+  }
+  html[data-theme="xp"] .proj-sub-note { color: #465770; font: 11px Tahoma, Verdana, sans-serif; }

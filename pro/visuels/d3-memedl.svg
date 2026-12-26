@@ -98,12 +98,12 @@
   <!-- Travelling pulses -->
   <circle class="d3-p1" cx="122" cy="120" r="3"/>
   <circle class="d3-p2" cx="252" cy="120" r="3"/>
-  <circle class="d3-pfan" cx="362" cy="120" r="3" style="offset-path: path('M 362 120 C 369 120, 369 56, 376 56')"/>
-  <circle class="d3-pfan" cx="362" cy="120" r="3" style="offset-path: path('M 362 120 L 376 120')"/>
-  <circle class="d3-pfan" cx="362" cy="120" r="3" style="offset-path: path('M 362 120 C 369 120, 369 184, 376 184')"/>
-  <circle class="d3-pconv" cx="494" cy="56" r="3" style="offset-path: path('M 494 56 C 501 56, 501 120, 508 120')"/>
-  <circle class="d3-pconv" cx="494" cy="120" r="3" style="offset-path: path('M 494 120 L 508 120')"/>
-  <circle class="d3-pconv" cx="494" cy="184" r="3" style="offset-path: path('M 494 184 C 501 184, 501 120, 508 120')"/>
+  <circle class="d3-pfan" cx="0" cy="0" r="3" style="offset-path: path('M 362 120 C 369 120, 369 56, 376 56')"/>
+  <circle class="d3-pfan" cx="0" cy="0" r="3" style="offset-path: path('M 362 120 L 376 120')"/>
+  <circle class="d3-pfan" cx="0" cy="0" r="3" style="offset-path: path('M 362 120 C 369 120, 369 184, 376 184')"/>
+  <circle class="d3-pconv" cx="0" cy="0" r="3" style="offset-path: path('M 494 56 C 501 56, 501 120, 508 120')"/>
+  <circle class="d3-pconv" cx="0" cy="0" r="3" style="offset-path: path('M 494 120 L 508 120')"/>
+  <circle class="d3-pconv" cx="0" cy="0" r="3" style="offset-path: path('M 494 184 C 501 184, 501 120, 508 120')"/>
 
   <!-- 1. Share and ntfy topic -->
   <rect class="d3-box d3-s1" x="10" y="82" width="110" height="76" rx="6"/>
@@ -131,8 +131,9 @@
   <text class="d3-sub" x="435" y="135" text-anchor="middle">yt-dlp bv*+ba</text>
 
   <rect class="d3-box d3-sb" x="376" y="158" width="118" height="52" rx="6"/>
-  <text class="d3-txt" x="435" y="182" text-anchor="middle">GIF</text>
-  <text class="d3-sub" x="435" y="199" text-anchor="middle">ffprobe + ffmpeg</text>
+  <text class="d3-txt" x="435" y="173" text-anchor="middle">GIF</text>
+  <text class="d3-sub" x="435" y="189" text-anchor="middle">ffprobe, no audio</text>
+  <text class="d3-sub" x="435" y="205" text-anchor="middle">then ffmpeg</text>
 
   <!-- 5. Memes folder on the NAS, atomic rename -->
   <rect class="d3-box d3-s5" x="508" y="82" width="122" height="76" rx="6"/>

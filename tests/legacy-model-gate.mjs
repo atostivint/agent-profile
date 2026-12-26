@@ -23,7 +23,10 @@
    composed as debut - fin, vendor edge, count in the section title), the
    career timeline and the education list (parcours), the skills list
    (competences, in the order the domaines[] block declares: category name,
-   category infobulles, and per tag the label, data-skill and infobulles),
+   category infobulles, and per tag the label, data-skill and infobulles,
+   plus the Domaines block of #254: four panels, ring legend and ring total
+   against domaines[] and the tag counts of entrees[], and the three cloud
+   logo masks posed once per layer),
    the fit matrix (fitCheck[]), the availability note (disponibilite.texte)
    and the contact box (contact: email, liens, chatDirect, noteCoco around
    its button, appels columns).
@@ -320,7 +323,7 @@ verifier('parcours (frise et formation)', () => {
   return constats;
 });
 
-verifier('competences (14 categories, 100 etiquettes, infobulles)', () => {
+verifier('competences (domaines, logos cloud, 14 categories, 100 etiquettes, infobulles)', () => {
   const constats = [];
   const c = modele.competences || {};
   const entrees = Array.isArray(c.entrees) ? c.entrees : [];
@@ -379,6 +382,97 @@ verifier('competences (14 categories, 100 etiquettes, infobulles)', () => {
           constats.push(lang + ' ' + e.id + '.tags[' + j + '] (' + tm.cle + ') : infobulle divergente du tip du modele');
         }
       });
+    });
+    /* #254: le bloc Domaines de l'onglet, dans la meme couche. Les panneaux
+       suivent l'ordre des domaines[] du modele : nom du domaine, compteurs
+       de categories et d'etiquettes, noms des categories dans le meme
+       ordre que les entrees du domaine. La legende de l'anneau porte les
+       memes noms et les comptes d'etiquettes, et le centre de l'anneau le
+       total des etiquettes des entrees. */
+    const domainesModele = Array.isArray(c.domaines) ? c.domaines : [];
+    const panneaux = extraire(html, /<div class="retro-domain-panel" data-domain="([^"]+)">([\s\S]*?)<\/div>/g);
+    if (panneaux.length !== domainesModele.length) {
+      constats.push(lang + ' : ' + panneaux.length + ' panneaux Domaines pour ' + domainesModele.length + ' domaines dans le modele');
+    } else {
+      panneaux.forEach((m, i) => {
+        const d = domainesModele[i];
+        const corps = m[2];
+        if (m[1] !== d.id) {
+          constats.push(lang + ' domaines[' + i + '] : data-domain "' + m[1] + '" != "' + d.id + '"');
+        }
+        const nomDomaine = corps.match(/<span class="retro-domain-name">([\s\S]*?)<\/span>/);
+        if (!nomDomaine || !egal(nomDomaine[1], texte(d.libelle, lang))) {
+          constats.push(lang + ' domaines[' + i + '] (' + d.id + ') : nom divergent du libelle du modele');
+        }
+        const catsModele = (Array.isArray(d.entrees) ? d.entrees : []).map(id => parId.get(id));
+        const nbTags = catsModele.reduce((somme, e) => somme + (Array.isArray(e && e.tags) ? e.tags.length : 0), 0);
+        const ncats = corps.match(/<span class="retro-domain-ncats">(\d+)<\/span>/);
+        if (!ncats || Number(ncats[1]) !== catsModele.length) {
+          constats.push(lang + ' domaines[' + i + '] (' + d.id + ') : compteur de categories divergent');
+        }
+        const ntags = corps.match(/<span class="retro-domain-ntags">(\d+)<\/span>/);
+        if (!ntags || Number(ntags[1]) !== nbTags) {
+          constats.push(lang + ' domaines[' + i + '] (' + d.id + ') : compteur d etiquettes divergent');
+        }
+        /* L'accord des mots autour des compteurs suit le nombre (1 category,
+           7 categories) : le repli statique doit porter la forme que le
+           compte du modele exige, js/model-content.js ne reecrit que les
+           chiffres. */
+        const motCat = corps.match(/<span class="retro-domain-catword">([^<]*)<\/span>/);
+        const attenduCat = lang === 'fr'
+          ? (catsModele.length === 1 ? 'catégorie' : 'catégories')
+          : (catsModele.length === 1 ? 'category' : 'categories');
+        if (!motCat || motCat[1] !== attenduCat) {
+          constats.push(lang + ' domaines[' + i + '] (' + d.id + ') : mot categorie divergent du compteur');
+        }
+        const motSkill = corps.match(/<span class="retro-domain-skillword">([^<]*)<\/span>/);
+        const attenduSkill = lang === 'fr'
+          ? (nbTags === 1 ? 'compétence' : 'compétences')
+          : (nbTags === 1 ? 'skill' : 'skills');
+        if (!motSkill || motSkill[1] !== attenduSkill) {
+          constats.push(lang + ' domaines[' + i + '] (' + d.id + ') : mot competences divergent du compteur');
+        }
+        const ulCats = corps.match(/<ul class="retro-domain-cats">([\s\S]*?)<\/ul>/);
+        const lis = ulCats ? extraire(ulCats[1], /<li>([\s\S]*?)<\/li>/g) : [];
+        if (lis.length !== catsModele.length) {
+          constats.push(lang + ' domaines[' + i + '] (' + d.id + ') : ' + lis.length + ' categories en panneau pour ' + catsModele.length);
+        } else {
+          lis.forEach((li, j) => {
+            if (!egal(li[1], texte(catsModele[j].nom, lang))) {
+              constats.push(lang + ' domaines[' + i + '] (' + d.id + ') categories[' + j + '] : nom divergent');
+            }
+          });
+        }
+      });
+      const legende = extraire(html, /<span class="retro-domain-legend-name">([\s\S]*?)<\/span><span class="retro-domain-legend-count"><span class="retro-domain-ntags">(\d+)<\/span>/g);
+      if (legende.length !== domainesModele.length) {
+        constats.push(lang + ' : ' + legende.length + ' entrees de legende d anneau pour ' + domainesModele.length + ' domaines');
+      } else {
+        legende.forEach((m, i) => {
+          const d = domainesModele[i];
+          const nbTags = (Array.isArray(d.entrees) ? d.entrees : []).reduce((somme, id) => {
+            const e = parId.get(id);
+            return somme + (e && Array.isArray(e.tags) ? e.tags.length : 0);
+          }, 0);
+          if (!egal(m[1], texte(d.libelle, lang)) || Number(m[2]) !== nbTags) {
+            constats.push(lang + ' legende anneau[' + i + '] (' + d.id + ') : nom ou compteur divergent');
+          }
+        });
+      }
+      const totalAnneau = html.match(/<tspan class="retro-domain-total">(\d+)<\/tspan>/);
+      const totalModele = entrees.reduce((somme, e) => somme + (Array.isArray(e.tags) ? e.tags.length : 0), 0);
+      if (!totalAnneau || Number(totalAnneau[1]) !== totalModele) {
+        constats.push(lang + ' : le total au centre de l anneau ne porte pas le compte des etiquettes du modele');
+      }
+    }
+    /* #254: les trois masques de logos cloud, poses une fois par couche,
+       sur les lignes AWS, Azure et GCP. Le gate ne compare pas le dessin :
+       il verrouille la presence, le rendu est verifie en page. */
+    ['aws', 'azure', 'gcp'].forEach(genre => {
+      const poses = (html.match(new RegExp('cloud-logo cloud-logo-' + genre + '"', 'g')) || []).length;
+      if (poses !== 1) {
+        constats.push(lang + ' : logo cloud ' + genre + ' pose ' + poses + ' fois, attendu 1 par couche');
+      }
     });
   }
   return constats;

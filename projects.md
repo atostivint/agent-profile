@@ -31,7 +31,7 @@ Nine further rows were added on 2026-12-07, after Alexandre approved them throug
 ## Inventory notes
 
 - Language, License and Last update come from the live GitHub API (`user:atostivint`). The first nine rows were checked on 2026-12-05, the nine rows added by AT-PROJ-5 on 2026-12-07; `cheminee` was checked on 2026-12-26 against its own repository.
-- The Language column is the primary language GitHub reports for the repository; the fuller breakdown, from the same API, is in [data/projects.json](/data/projects.json). For `bc250-ansible` that breakdown is Python, Shell and Jinja, so the row says Python and no longer Ansible.
+- The Language column is the primary language GitHub reports for the repository; the fuller breakdown, from the same API, is in [data/projects.json](/data/projects.json). For `bc250-ansible` that breakdown is Python, Shell and Jinja, so the row says Python and no longer Ansible. For `cheminee`, data/projects.json records the repository-declared stack (Blood, WebAssembly, Windows/Linux, HTML/CSS/JS), not the GitHub API breakdown (HTML, JavaScript, Python, PowerShell, Batchfile).
 - Last update is the UTC date of `pushed_at`, the last push, not of `updated_at`, which also moves on a star or a metadata edit. `offpeak` is the case in point: pushed on 2026-11-29, last metadata change on 2026-11-05.
 - `hermes-plugin-lanes` and `opencode-a2a` read 2026-12-07 because the icon publish of that day is their last push (see [img/projects/MANIFEST.md](/img/projects/MANIFEST.md)); their last code push before it was 2026-11-07.
 - Related app comes from [index.md](/index.md) for the first nine rows, and from each repository README and description for the ten newer ones.

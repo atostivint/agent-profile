@@ -1046,8 +1046,8 @@
   /* Open (native state, so it also holds without JavaScript): the spine
      runs through the summary into the folded steps, and the fold row
      gives its bottom padding back so the line stops at the last node. */
-  .retro-page .retro-tl-fold[data-open="false"]:has(> .retro-tl-fold-details[open]) { padding-bottom: 0; }
-  .retro-page .retro-tl-fold[data-open="false"]:has(> .retro-tl-fold-details[open])::before {
+  .retro-page .retro-tl-fold:has(> .retro-tl-fold-details[open]) { padding-bottom: 0; }
+  .retro-page .retro-tl-fold:has(> .retro-tl-fold-details[open])::before {
     bottom: 0; height: auto;
   }
   .retro-page .retro-tl-fold::after {
@@ -1563,6 +1563,8 @@
      its box and its button font take the same floor as the items above,
      and the signature chips keep their size under a theme sheet. */
   .win .body .retro-page .retro-tl-fold { margin: 0; padding: 0 0 16px 24px; }
+  /* at-agent-profile#340 : l'état ouvert neutralise le padding plancher sans dépendre de data-open */
+  .win .body .retro-page .retro-tl-fold:has(> .retro-tl-fold-details[open]) { padding-bottom: 0; }
   .win .body .retro-page .retro-tl-folded-list {
     margin: 0 0 0 -24px; padding: 0; list-style: none;
   }

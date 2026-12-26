@@ -38,8 +38,8 @@
   var TAG_MAX_CARTE = 6;
 
   var MOTS = {
-    fr: { ouvrir: 'Ouvrir la fiche', fermer: 'Fermer', demander: 'A demander' },
-    en: { ouvrir: 'Open details', fermer: 'Close', demander: 'Ask me about' }
+    fr: { ouvrir: 'Ouvrir la fiche \u2192', fermer: 'Fermer', demander: 'À demander' },
+    en: { ouvrir: 'Open details \u2192', fermer: 'Close', demander: 'Ask me about' }
   };
 
   function langue() { return racine.lang === 'en' ? 'en' : 'fr'; }
@@ -107,7 +107,9 @@
     conteneur.textContent = '';
     var tags = liste(entree.tags);
     var visibles = tags.length;
-    if (limite && visibles > limite) { visibles = limite; }
+    /* #312 : pas de pastille orpheline "+1" quand il ne reste qu'un seul tag
+       au-dela de la limite : on affiche alors le tag au lieu du compteur. */
+    if (limite && tags.length > limite + 1) { visibles = limite; }
     for (var i = 0; i < visibles; i += 1) {
       conteneur.appendChild(element('span', 'rl-tag', String(tags[i])));
     }

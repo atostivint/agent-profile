@@ -412,8 +412,8 @@
         "en": "Kubernetes, GitOps and cloud platforms"
       },
       "description": {
-        "fr": "k3s sur mon propre cluster et EKS ou GKE chez des clients, Flux CD pour le GitOps, et les pipelines CI/CD autour : la plateforme personnelle décrite dans l'onglet suivant et, avant elle, la plateforme Jenkins sur GKE livrée chez Cloudreach.",
-        "en": "k3s on my own cluster and EKS or GKE at clients, Flux CD for GitOps, and the CI/CD pipelines around them: the self-directed platform described in the next tab and, before it, the Jenkins platform on GKE delivered at Cloudreach."
+        "fr": "k3s sur mon propre cluster et EKS ou GKE chez des clients, Flux CD pour le GitOps, et les pipelines CI/CD autour : la plateforme personnelle décrite plus bas et, avant elle, la plateforme Jenkins sur GKE livrée chez Cloudreach.",
+        "en": "k3s on my own cluster and EKS or GKE at clients, Flux CD for GitOps, and the CI/CD pipelines around them: the self-directed platform described below and, before it, the Jenkins platform on GKE delivered at Cloudreach."
       },
       "source": [
         "legacy/index.html[.retro-table]",

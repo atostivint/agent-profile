@@ -1602,9 +1602,13 @@
     /* La legende vient toujours apres le visuel, dans les deux langues : la
        note de lecture quand la table la porte, le repli de la famille
        sinon. C'est elle qui dit ce qu'on regarde, meme quand le visuel
-       manque, sans redire l'accroche du projet. */
-    var texte = LEGENDES[slug] || LEGENDES_DEFAUT[famille];
-    figure.appendChild(legende(texte[0], texte[1]));
+       manque, sans redire l'accroche du projet. Un sous-projet a deja sa
+       legende, posee plus haut et mise a jour par le selecteur du FUI :
+       une seconde legende ici la doublerait. */
+    if (!sous) {
+      var texte = LEGENDES[slug] || LEGENDES_DEFAUT[famille];
+      figure.appendChild(legende(texte[0], texte[1]));
+    }
 
     racine.appendChild(figure);
   }

@@ -281,8 +281,15 @@
    du doigt, sans zoom ni JavaScript. La regle ne touche que le schema, les
    autres visuels (capture, icone, boitier) gardent leur ratio a 100 %. */
 @media (max-width: 560px) {
+  /* #310 : indice visuel de defilement horizontal. Le masque est fixe sur la
+     boite pendant que le dessin defile dessous, donc le bord droit s estompe
+     en permanence tant que la boite defile : il signale, sans texte, que le
+     schema continue hors cadre. Le degrade joue sur l alpha seul, donc il
+     vaut dans les rendus clair et sombre sans couleur en dur. */
   #slot-explorer-anim .ea-schema {
     overflow-x: auto;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent);
+            mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent);
   }
 
   #slot-explorer-anim .ea-schema .ea-svg {

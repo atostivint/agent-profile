@@ -23,14 +23,14 @@
     .d9-txt    { fill: var(--c-ink);  font-size: 11px; font-weight: 600; }
     .d9-sub    { fill: var(--c-ink3); font-size: 9px;  letter-spacing: .06em; }
     .d9-acc    { fill: var(--c-acc);  font-size: 9.5px; font-weight: 600; letter-spacing: .06em; }
-    .d9-lbl    { fill: var(--c-ink2); font-size: 9px;  font-weight: 600; }
+    .d9-lbl    { fill: var(--c-ink); font-size: 9px;  font-weight: 600; }
     .d9-lbl-on { fill: var(--c-on-acc); font-size: 9.5px; font-weight: 700; }
 
-    /* BEFORE: Workers crowd the CPU bar; Gateway gets squeezed & stalls */
+    /* BEFORE: Workers crowd the CPU bar; Gateway gets squeezed and stalls */
     .d9-bw1 { fill: var(--c-ink3); opacity: .55; animation: d9-fight-w1 5s ease-in-out infinite; }
     .d9-bw2 { fill: var(--c-ink3); opacity: .55; animation: d9-fight-w2 5s ease-in-out infinite; }
     .d9-bgw { fill: var(--c-acc);  animation: d9-fight-gw 5s ease-in-out infinite; }
-    .d9-bwait { fill: var(--c-ink3); opacity: .25; animation: d9-stall 5s ease-in-out infinite; }
+    .d9-bwait { fill: var(--c-ink3); opacity: .85; animation: d9-stall 5s ease-in-out infinite; }
 
     /* AFTER: Workers at nice +10 smoothly part/yield whenever Gateway (nice -5) arrives */
     .d9-aw1 { fill: var(--c-ink3); opacity: .45; transform-origin: 356px 120px; animation: d9-yield-l 5s ease-in-out infinite; }
@@ -55,36 +55,31 @@
       100%     { opacity: .35; transform: translateX(0) scaleX(1); }
     }
     @keyframes d9-stall {
-      0%, 24%  { opacity: .2; }
+      0%, 24%  { opacity: .85; }
       35%, 60% { opacity: 1; }
-      75%, 100%{ opacity: .2; }
+      75%, 100%{ opacity: .85; }
     }
 
     @keyframes d9-yield-l {
-      0%, 18%  { transform: scaleX(1); }
-      28%, 70% { transform: scaleX(.52); }
-      84%, 100%{ transform: scaleX(1); }
+      0%, 100% { transform: scaleX(.54); }
+      30%, 65% { transform: scaleX(.46); }
     }
     @keyframes d9-yield-r {
-      0%, 18%  { transform: scaleX(1); }
-      28%, 70% { transform: scaleX(.52); }
-      84%, 100%{ transform: scaleX(1); }
+      0%, 100% { transform: scaleX(.54); }
+      30%, 65% { transform: scaleX(.46); }
     }
     @keyframes d9-slot-gw {
-      0%, 20%  { opacity: 0; transform: scaleX(.1); }
-      30%, 68% { opacity: 1; transform: scaleX(1); }
-      82%, 100%{ opacity: 0; transform: scaleX(.1); }
+      0%, 100% { opacity: 1; transform: scaleX(1); }
     }
     @keyframes d9-slot-txt {
-      0%, 24%  { opacity: 0; }
-      34%, 64% { opacity: 1; }
-      76%, 100%{ opacity: 0; }
+      0%, 100% { opacity: 1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .d9-bw1, .d9-bw2, .d9-bgw, .d9-bwait,
       .d9-aw1, .d9-aw2, .d9-agw, .d9-agw-txt { animation: none !important; }
       .d9-bgw { opacity: .55; transform: scaleX(.5); }
+      .d9-bwait { opacity: .85; }
       .d9-aw1, .d9-aw2 { transform: scaleX(.52); }
       .d9-agw, .d9-agw-txt { opacity: 1; transform: scaleX(1); }
     }
@@ -131,6 +126,8 @@
     <rect class="d9-aw2" x="480" y="104" width="118" height="32" rx="3"/>
     <!-- Gateway takes guaranteed clean slot -->
     <rect class="d9-agw" x="424" y="104" width="106" height="32" rx="3"/>
+    <text class="d9-lbl" x="387" y="123" text-anchor="middle">WORKER</text>
+    <text class="d9-lbl" x="567" y="123" text-anchor="middle">WORKER</text>
     <text class="d9-lbl-on d9-agw-txt" x="477" y="123" text-anchor="middle">GATEWAY -5</text>
   </g>
   <text class="d9-acc" x="477" y="162" text-anchor="middle">ALWAYS HAS A SLOT</text>

@@ -28,7 +28,7 @@
     .d6-r2 { fill: none; stroke: var(--c-ink); stroke-width: 2; opacity: 0; animation: d6-p2 9s ease-in-out infinite; }
     .d6-r3 { fill: none; stroke: var(--c-acc); stroke-width: 2; stroke-dasharray: 5 4; opacity: 0; animation: d6-p3 9s ease-in-out infinite; }
 
-    @keyframes d6-scan { 0%, 100% { transform: translateY(0); opacity: .25; } 50% { transform: translateY(52px); opacity: .95; } }
+    @keyframes d6-scan { 0%, 100% { transform: translateY(0); opacity: .35; } 50% { transform: translateY(12px); opacity: .9; } }
     @keyframes d6-s1 { 0%, 8% { fill: var(--c-panel); stroke: var(--c-rule); } 14%, 30% { fill: var(--c-sel); stroke: var(--c-acc); } 35%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
     @keyframes d6-s2 { 0%, 42% { fill: var(--c-panel); stroke: var(--c-rule); } 48%, 63% { fill: var(--c-sel); stroke: var(--c-ink); } 68%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
     @keyframes d6-s3 { 0%, 74% { fill: var(--c-panel); stroke: var(--c-rule); } 80%, 96% { fill: var(--c-sel); stroke: var(--c-acc); } 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
@@ -58,7 +58,7 @@
 
   <!-- Gate -->
   <rect class="d6-gate" x="232" y="72" width="144" height="92" rx="8"/>
-  <line class="d6-scan" x1="244" y1="90" x2="364" y2="90"/>
+  <line class="d6-scan" x1="244" y1="84" x2="364" y2="84"/>
   <text class="d6-txt" x="304" y="114" text-anchor="middle">Allowlist</text>
   <text class="d6-sub" x="304" y="134" text-anchor="middle">PRE-EXEC HOOK</text>
 

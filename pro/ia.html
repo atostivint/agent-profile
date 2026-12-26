@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="fr" data-ray="humain"
       data-title-fr="Comment je travaille avec l'IA | Alexandre Tostivint"
-      data-desc-fr="L'instantané vérifié au 2026-12-18 : 3 076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source."
+      data-desc-fr="L'instantané vérifié au 2026-12-18 : 3&#8239;076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source."
       data-title-en="How I work with AI | Alexandre Tostivint"
-      data-desc-en="The snapshot verified on 2026-12-18: 3 076 OpenCode, Vibe and Antigravity sessions, local Hex voice control and self-hosted Hindsight memory, every value with its period and its source.">
+      data-desc-en="The snapshot verified on 2026-12-18: 3&#8239;076 OpenCode, Vibe and Antigravity sessions, local Hex voice control and self-hosted Hindsight memory, every value with its period and its source.">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Comment je travaille avec l'IA | Alexandre Tostivint</title>
-<meta name="description" content="L'instantané vérifié au 2026-12-18 : 3 076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source." />
+<meta name="description" content="L'instantané vérifié au 2026-12-18 : 3&#8239;076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source." />
 <meta name="author" content="Alexandre Tostivint" />
 <link rel="canonical" href="https://alexandre.tostivint.bzh/pro/ia.html" />
 <!-- Partage social (carte #142) : memes balises que index.html (la page Pro, racine), avec
@@ -18,7 +18,7 @@
      decrivent le partage de lien. -->
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Comment je travaille avec l'IA | Alexandre Tostivint" />
-<meta property="og:description" content="L&#x27;instantané vérifié au 2026-12-18 : 3 076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source." />
+<meta property="og:description" content="L&#x27;instantané vérifié au 2026-12-18 : 3&#8239;076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source." />
 <meta property="og:url" content="https://alexandre.tostivint.bzh/pro/ia.html" />
 <meta property="og:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
 <meta property="og:image:type" content="image/png" />
@@ -29,7 +29,7 @@
 <meta property="og:locale:alternate" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Comment je travaille avec l'IA | Alexandre Tostivint" />
-<meta name="twitter:description" content="L&#x27;instantané vérifié au 2026-12-18 : 3 076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source." />
+<meta name="twitter:description" content="L&#x27;instantané vérifié au 2026-12-18 : 3&#8239;076 sessions OpenCode, Vibe et Antigravity, le pilotage vocal local Hex et la mémoire Hindsight auto-hébergée, chaque valeur avec sa période et sa source." />
 <meta name="twitter:image" content="https://alexandre.tostivint.bzh/img/og-card.png" />
 <meta name="twitter:image:alt" content="Alexandre Tostivint, architecte cloud senior : AWS, Azure, GCP, FinOps, agents IA ; 10+ ans IT, 8+ ans cloud, 300+ environnements, 6 certifications." />
 <!-- #142 : theme-color aligne sur les vraies couleurs --bg de pro/pro.css
@@ -124,7 +124,17 @@ html[lang="en"] .fr-only { display: none; }
 <a class="skip" href="#contenu"><span class="l-fr" lang="fr">Aller au contenu</span><span class="l-en" lang="en">Skip to content</span></a>
 
 <header class="hero ia-tete">
-  <p class="ia-retour"><a href="../"><span class="l-fr" lang="fr">Retour au profil</span><span class="l-en" lang="en">Back to the profile</span></a></p>
+  <!-- #313 : retour et bande des commandes (theme pose par pro.js, puis FR/EN)
+       vivent sur une meme barre superieure, alignes au centre. -->
+  <div class="ia-topbar">
+    <p class="ia-retour"><a href="../"><span class="l-fr" lang="fr">Retour au profil</span><span class="l-en" lang="en">Back to the profile</span></a></p>
+    <div class="switches">
+      <div class="switch-lang" role="group" aria-label="Langue de la page" data-label-fr="Langue de la page" data-label-en="Page language">
+        <button type="button" class="switch-btn" data-lang-set="fr" aria-pressed="true" lang="fr" title="Français">FR</button>
+        <button type="button" class="switch-btn" data-lang-set="en" aria-pressed="false" lang="en" title="English">EN</button>
+      </div>
+    </div>
+  </div>
   <p class="ia-eyebrow"><span class="l-fr" lang="fr">À propos de cette page · Télémétrie vérifiée</span><span class="l-en" lang="en">About this page · Verified telemetry</span></p>
   <h1 id="t-ia"><span class="l-fr" lang="fr">Comment je travaille avec l'IA</span><span class="l-en" lang="en">How I work with AI</span></h1>
   <p class="lede"><span class="l-fr" lang="fr">Je n'utilise pas l'IA comme un gadget de chat, mais comme une chaîne d'ingénierie multi-agents pilotée en grande partie <strong>à la voix</strong> (Hex, en inférence GPU locale) : <strong>Antigravity</strong> pour le cadrage produit, les maquettes et la revue visuelle ; <strong>OpenCode</strong> et <strong>Mistral Vibe</strong> pour l'orchestration parallèle (workers, reviewers, exploration) ; et des garde-fous automatisés avant toute mise en ligne. Pas de chatbot qui parle à ma place ici : j'expose des données propres pour <em>votre</em> propre agent.</span><span class="l-en" lang="en">I do not use AI as a chat gadget, but as a multi-agent engineering chain largely driven <strong>by voice</strong> (Hex, on local GPU inference): <strong>Antigravity</strong> for product framing, mockups and visual review; <strong>OpenCode</strong> and <strong>Mistral Vibe</strong> for parallel orchestration (workers, reviewers, exploration); and automated guardrails before anything ships. No chatbot speaking in my place here: I expose clean data for <em>your</em> own agent.</span></p>
@@ -135,12 +145,6 @@ html[lang="en"] .fr-only { display: none; }
        donc le theme suit exactement le meme mecanisme que la page Pro. Le mode
        Administrateur reste joignable par la touche X, comme sur toute page qui
        charge pro.js. -->
-  <div class="switches">
-    <div class="switch-lang" role="group" aria-label="Langue de la page" data-label-fr="Langue de la page" data-label-en="Page language">
-      <button type="button" class="switch-btn" data-lang-set="fr" aria-pressed="true" lang="fr" title="Français">FR</button>
-      <button type="button" class="switch-btn" data-lang-set="en" aria-pressed="false" lang="en" title="English">EN</button>
-    </div>
-  </div>
   <p class="sr-only" role="status" id="langue-annonce"></p>
 </header>
 
@@ -162,22 +166,22 @@ html[lang="en"] .fr-only { display: none; }
   <div class="ia-fui">
     <div class="ia-kpis">
       <div class="ia-kpi">
-        <p class="ia-kpi-num">3 076</p>
+        <p class="ia-kpi-num">3&#8239;076</p>
         <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">sessions ouvertes</span><span class="l-en" lang="en">sessions opened</span></p>
         <p class="ia-kpi-sub"><span class="l-fr" lang="fr">OpenCode · Vibe · Antigravity, du 2026-07-10 au 2026-12-18</span><span class="l-en" lang="en">OpenCode · Vibe · Antigravity, 2026-07-10 to 2026-12-18</span></p>
       </div>
       <div class="ia-kpi">
         <p class="ia-kpi-num"><span class="l-fr" lang="fr">9,70<span class="ia-unit"> Md</span></span><span class="l-en" lang="en">9.70<span class="ia-unit"> B</span></span></p>
         <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">tokens traités</span><span class="l-en" lang="en">tokens processed</span></p>
-        <p class="ia-kpi-sub"><span class="l-fr" lang="fr">9 699 624 969 au total, 94,9 % lus en cache (opencode.db)</span><span class="l-en" lang="en">9 699 624 969 in total, 94,9 % read from cache (opencode.db)</span></p>
+        <p class="ia-kpi-sub"><span class="l-fr" lang="fr">9&#8239;699&#8239;624&#8239;969 au total, 94,9 % lus en cache (opencode.db)</span><span class="l-en" lang="en">9&#8239;699&#8239;624&#8239;969 in total, 94,9 % read from cache (opencode.db)</span></p>
       </div>
       <div class="ia-kpi">
-        <p class="ia-kpi-num">4 077</p>
+        <p class="ia-kpi-num">4&#8239;077</p>
         <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">prompts utilisateur</span><span class="l-en" lang="en">user prompts</span></p>
-        <p class="ia-kpi-sub"><span class="l-fr" lang="fr">62 244 tours assistant (opencode.db)</span><span class="l-en" lang="en">62 244 assistant turns (opencode.db)</span></p>
+        <p class="ia-kpi-sub"><span class="l-fr" lang="fr">62&#8239;244 tours assistant (opencode.db)</span><span class="l-en" lang="en">62&#8239;244 assistant turns (opencode.db)</span></p>
       </div>
       <div class="ia-kpi">
-        <p class="ia-kpi-num">21 757<span class="ia-unit"> +</span></p>
+        <p class="ia-kpi-num">21&#8239;757<span class="ia-unit">+</span></p>
         <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">appels d'outils</span><span class="l-en" lang="en">tool calls</span></p>
         <p class="ia-kpi-sub"><span class="l-fr" lang="fr">somme du top 10 (opencode.db), le total tous outils est supérieur</span><span class="l-en" lang="en">top-10 sum (opencode.db), the all-tool total is higher</span></p>
       </div>
@@ -191,9 +195,9 @@ html[lang="en"] .fr-only { display: none; }
   <h2 id="t-plateformes"><span class="l-fr" lang="fr">Trois outils complémentaires, mesurés sur la même machine</span><span class="l-en" lang="en">Three complementary tools, measured on the same machine</span></h2>
   <div class="ia-card ia-plat-grid">
     <div class="ia-plat-row">
-      <div class="ia-plat-name">OpenCode <span class="ia-plat-detail"><span class="l-fr" lang="fr">825 sessions racines · 1 184 sous-sessions</span><span class="l-en" lang="en">825 root sessions · 1 184 child sessions</span></span></div>
+      <div class="ia-plat-name">OpenCode <span class="ia-plat-detail"><span class="l-fr" lang="fr">825 sessions racines · 1&#8239;184 sous-sessions</span><span class="l-en" lang="en">825 root sessions · 1&#8239;184 child sessions</span></span></div>
       <div class="ia-plat-track"><div class="ia-plat-fill" style="width: 65.3%"></div></div>
-      <div class="ia-plat-val">2 009 <span class="ia-plat-sub"><span class="l-fr" lang="fr">65,3 % · du 2026-08-19 au 2026-12-18</span><span class="l-en" lang="en">65,3 % · 2026-08-19 to 2026-12-18</span></span></div>
+      <div class="ia-plat-val">2&#8239;009 <span class="ia-plat-sub"><span class="l-fr" lang="fr">65,3 % · du 2026-08-19 au 2026-12-18</span><span class="l-en" lang="en">65,3 % · 2026-08-19 to 2026-12-18</span></span></div>
     </div>
     <div class="ia-plat-row">
       <div class="ia-plat-name">Mistral Vibe <span class="ia-plat-detail"><span class="l-fr" lang="fr">Orchestration et workers parallèles</span><span class="l-en" lang="en">Orchestration and parallel workers</span></span></div>
@@ -230,7 +234,7 @@ html[lang="en"] .fr-only { display: none; }
         <text class="wf-name" x="340" y="66">OpenCode &amp; Mistral Vibe</text>
         <text class="wf-line" x="340" y="90">· Board Kanzo + worktrees isolés</text>
         <text class="wf-line" x="340" y="110">· Rôles worker / reviewer / explore</text>
-        <text class="wf-meta" x="340" y="128">2 956 sessions cumulées</text>
+        <text class="wf-meta" x="340" y="128">2&#8239;956 sessions cumulées</text>
         <line class="wf-arr" x1="572" y1="77" x2="622" y2="77" />
         <polygon class="wf-head" points="622,72 632,77 622,82" />
         <rect class="wf-bx" x="633" y="16" width="246" height="122" />
@@ -254,7 +258,7 @@ html[lang="en"] .fr-only { display: none; }
         <text class="wf-name" x="340" y="66">OpenCode &amp; Mistral Vibe</text>
         <text class="wf-line" x="340" y="90">· Kanzo board + isolated worktrees</text>
         <text class="wf-line" x="340" y="110">· worker / reviewer / explore roles</text>
-        <text class="wf-meta" x="340" y="128">2 956 cumulative sessions</text>
+        <text class="wf-meta" x="340" y="128">2&#8239;956 cumulative sessions</text>
         <line class="wf-arr" x1="572" y1="77" x2="622" y2="77" />
         <polygon class="wf-head" points="622,72 632,77 622,82" />
         <rect class="wf-bx" x="633" y="16" width="246" height="122" />
@@ -288,12 +292,12 @@ html[lang="en"] .fr-only { display: none; }
       <h3 class="ia-card-h ia-card-h-gap"><span class="l-fr" lang="fr">Top appels d'outils (OpenCode)</span><span class="l-en" lang="en">Top tool calls (OpenCode)</span></h3>
       <p class="ia-card-note"><span class="l-fr" lang="fr">opencode.db, table session_v2 · du 2026-08-19 au 2026-12-18</span><span class="l-en" lang="en">opencode.db, session_v2 table · 2026-08-19 to 2026-12-18</span></p>
       <ul class="ia-bars">
-        <li class="ia-bar-item"><span class="ia-bar-k">execute</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:100%"></span></span><span class="ia-bar-v">8 566</span></li>
-        <li class="ia-bar-item"><span class="ia-bar-k">shell</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:53.5%"></span></span><span class="ia-bar-v">4 586</span></li>
-        <li class="ia-bar-item"><span class="ia-bar-k">read</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:36.3%"></span></span><span class="ia-bar-v">3 111</span></li>
-        <li class="ia-bar-item"><span class="ia-bar-k">edit</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:22.2%"></span></span><span class="ia-bar-v">1 903</span></li>
-        <li class="ia-bar-item"><span class="ia-bar-k">grep</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:12.8%"></span></span><span class="ia-bar-v">1 099</span></li>
-        <li class="ia-bar-item"><span class="ia-bar-k"><span class="l-fr" lang="fr">hindsight (mémoire)</span><span class="l-en" lang="en">hindsight (memory)</span></span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:12.8%"></span></span><span class="ia-bar-v">1 094</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">execute</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:100%"></span></span><span class="ia-bar-v">8&#8239;566</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">shell</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:53.5%"></span></span><span class="ia-bar-v">4&#8239;586</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">read</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:36.3%"></span></span><span class="ia-bar-v">3&#8239;111</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">edit</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:22.2%"></span></span><span class="ia-bar-v">1&#8239;903</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k">grep</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:12.8%"></span></span><span class="ia-bar-v">1&#8239;099</span></li>
+        <li class="ia-bar-item"><span class="ia-bar-k"><span class="l-fr" lang="fr">hindsight (mémoire)</span><span class="l-en" lang="en">hindsight (memory)</span></span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:12.8%"></span></span><span class="ia-bar-v">1&#8239;094</span></li>
         <li class="ia-bar-item"><span class="ia-bar-k">subagent</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:6.7%"></span></span><span class="ia-bar-v">572</span></li>
         <li class="ia-bar-item"><span class="ia-bar-k">todowrite</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:4.1%"></span></span><span class="ia-bar-v">352</span></li>
         <li class="ia-bar-item"><span class="ia-bar-k">glob</span><span class="ia-bar-t"><span class="ia-bar-f" style="display:block;width:3%"></span></span><span class="ia-bar-v">261</span></li>
@@ -304,18 +308,18 @@ html[lang="en"] .fr-only { display: none; }
     <div class="ia-stack">
       <div class="ia-card">
         <h3 class="ia-card-h"><span class="l-fr" lang="fr">Efficacité du prompt caching (FinOps LLM)</span><span class="l-en" lang="en">Prompt caching efficiency (LLM FinOps)</span></h3>
-        <p class="ia-card-note"><span class="l-fr" lang="fr">opencode.db · du 2026-08-19 au 2026-12-18 · 9 699 624 969 tokens au total</span><span class="l-en" lang="en">opencode.db · 2026-08-19 to 2026-12-18 · 9 699 624 969 tokens in total</span></p>
+        <p class="ia-card-note"><span class="l-fr" lang="fr">opencode.db · du 2026-08-19 au 2026-12-18 · 9&#8239;699&#8239;624&#8239;969 tokens au total</span><span class="l-en" lang="en">opencode.db · 2026-08-19 to 2026-12-18 · 9&#8239;699&#8239;624&#8239;969 tokens in total</span></p>
         <div class="ia-seg" role="img" aria-label="Répartition des tokens : 94,9 % lus en cache, 4,7 % en entrée, 0,2 % de raisonnement, 0,2 % en sortie, 0,02 % d'écriture cache." data-label-fr="Répartition des tokens : 94,9 % lus en cache, 4,7 % en entrée, 0,2 % de raisonnement, 0,2 % en sortie, 0,02 % d'écriture cache." data-label-en="Token split: 94,9 % read from cache, 4,7 % input, 0,2 % reasoning, 0,2 % output, 0,02 % cache write.">
           <div class="ia-seg-cache" style="flex: 94.9"></div>
           <div class="ia-seg-in" style="flex: 4.65"></div>
           <div class="ia-seg-out" style="flex: 0.45; min-width: 4px;"></div>
         </div>
         <div class="ia-legend">
-          <div><span class="ia-dot" style="background: var(--accent)"></span><span class="l-fr" lang="fr">Cache lu : <strong>9 202 657 953</strong> (94,9 %)</span><span class="l-en" lang="en">Cache read: <strong>9 202 657 953</strong> (94,9 %)</span></div>
-          <div><span class="ia-dot" style="background: var(--ia-2)"></span><span class="l-fr" lang="fr">Entrée : <strong>451 764 897</strong> (4,7 %)</span><span class="l-en" lang="en">Input: <strong>451 764 897</strong> (4,7 %)</span></div>
-          <div><span class="ia-dot" style="background: var(--ia-3)"></span><span class="l-fr" lang="fr">Raisonnement : <strong>24 002 759</strong> (0,2 %)</span><span class="l-en" lang="en">Reasoning: <strong>24 002 759</strong> (0,2 %)</span></div>
-          <div><span class="ia-dot" style="background: var(--ink-3)"></span><span class="l-fr" lang="fr">Sortie : <strong>19 529 403</strong> (0,2 %)</span><span class="l-en" lang="en">Output: <strong>19 529 403</strong> (0,2 %)</span></div>
-          <div><span class="ia-dot" style="background: var(--rule)"></span><span class="l-fr" lang="fr">Écriture cache : <strong>1 669 957</strong> (0,02 %)</span><span class="l-en" lang="en">Cache write: <strong>1 669 957</strong> (0,02 %)</span></div>
+          <div><span class="ia-dot" style="background: var(--accent)"></span><span class="l-fr" lang="fr">Cache lu : <strong>9&#8239;202&#8239;657&#8239;953</strong> (94,9 %)</span><span class="l-en" lang="en">Cache read: <strong>9&#8239;202&#8239;657&#8239;953</strong> (94,9 %)</span></div>
+          <div><span class="ia-dot" style="background: var(--ia-2)"></span><span class="l-fr" lang="fr">Entrée : <strong>451&#8239;764&#8239;897</strong> (4,7 %)</span><span class="l-en" lang="en">Input: <strong>451&#8239;764&#8239;897</strong> (4,7 %)</span></div>
+          <div><span class="ia-dot" style="background: var(--ia-3)"></span><span class="l-fr" lang="fr">Raisonnement : <strong>24&#8239;002&#8239;759</strong> (0,2 %)</span><span class="l-en" lang="en">Reasoning: <strong>24&#8239;002&#8239;759</strong> (0,2 %)</span></div>
+          <div><span class="ia-dot" style="background: var(--ink-3)"></span><span class="l-fr" lang="fr">Sortie : <strong>19&#8239;529&#8239;403</strong> (0,2 %)</span><span class="l-en" lang="en">Output: <strong>19&#8239;529&#8239;403</strong> (0,2 %)</span></div>
+          <div><span class="ia-dot" style="background: var(--rule)"></span><span class="l-fr" lang="fr">Écriture cache : <strong>1&#8239;669&#8239;957</strong> (0,02 %)</span><span class="l-en" lang="en">Cache write: <strong>1&#8239;669&#8239;957</strong> (0,02 %)</span></div>
         </div>
       </div>
 
@@ -335,26 +339,26 @@ html[lang="en"] .fr-only { display: none; }
             <span class="ia-m-lbl">2026-10</span>
           </div>
           <div class="ia-m-col">
-            <div class="ia-m-bar-wrap"><span class="ia-m-num">1 258</span><div class="ia-m-bar" style="height:72px;"></div></div>
+            <div class="ia-m-bar-wrap"><span class="ia-m-num">1&#8239;258</span><div class="ia-m-bar" style="height:72px;"></div></div>
             <span class="ia-m-lbl">2026-11</span>
           </div>
           <div class="ia-m-col">
             <div class="ia-m-bar-wrap">
-              <span class="ia-m-num">1 207</span>
+              <span class="ia-m-num">1&#8239;207</span>
               <div class="ia-m-bar is-vibe" style="height:54px;" data-tooltip-fr="Vibe : 947" data-tooltip-en="Vibe: 947"></div>
               <div class="ia-m-bar" style="height:15px;" data-tooltip-fr="OpenCode : 260" data-tooltip-en="OpenCode: 260"></div>
             </div>
             <span class="ia-m-lbl">2026-12</span>
           </div>
         </div>
-        <p class="ia-card-note"><span class="l-fr" lang="fr">Décembre en cours (arrêté au 2026-12-18) : 260 OpenCode (cyan) + 947 Mistral Vibe (vert). La courbe compte les sessions OpenCode (total 2 009) ; Antigravity n'y figure pas.</span><span class="l-en" lang="en">December in progress (cut off on 2026-12-18): 260 OpenCode (cyan) + 947 Mistral Vibe (green). The curve counts OpenCode sessions (total 2 009); Antigravity is not in it.</span></p>
+        <p class="ia-card-note"><span class="l-fr" lang="fr">Décembre en cours (arrêté au 2026-12-18) : 260 OpenCode (cyan) + 947 Mistral Vibe (vert). Le graphique compte les sessions OpenCode (total 2&#8239;009) ; Antigravity n'y figure pas.</span><span class="l-en" lang="en">December in progress (cut off on 2026-12-18): 260 OpenCode (cyan) + 947 Mistral Vibe (green). The chart counts OpenCode sessions (total 2&#8239;009); Antigravity is not in it.</span></p>
       </div>
 
       <div class="ia-card">
         <h3 class="ia-card-h"><span class="l-fr" lang="fr">Modèles les plus utilisés (OpenCode + Vibe)</span><span class="l-en" lang="en">Most used models (OpenCode + Vibe)</span></h3>
         <p class="ia-card-note"><span class="l-fr" lang="fr">sessions par modèle · instantané au 2026-12-18</span><span class="l-en" lang="en">sessions per model · snapshot on 2026-12-18</span></p>
         <ul class="ia-chips">
-          <li class="ia-chip">deepseek-v4.1-flash <b>1 071</b></li>
+          <li class="ia-chip">deepseek-v4.1-flash <b>1&#8239;071</b></li>
           <li class="ia-chip">hy4-flash <b>628</b></li>
           <li class="ia-chip">mistral-large-4 <b>237</b></li>
           <li class="ia-chip">beam-free <b>81</b></li>
@@ -377,12 +381,12 @@ html[lang="en"] .fr-only { display: none; }
     <div class="ia-fui ia-fui-pad">
       <div class="ia-mini-grid">
         <div>
-          <p class="ia-kpi-num ia-kpi-num-sm">1 022</p>
+          <p class="ia-kpi-num ia-kpi-num-sm">1&#8239;022</p>
           <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">dictées locales</span><span class="l-en" lang="en">local dictations</span></p>
           <p class="ia-kpi-sub"><span class="l-fr" lang="fr">du 2026-12-05 au 2026-12-18 (13 jours)</span><span class="l-en" lang="en">2026-12-05 to 2026-12-18 (13 days)</span></p>
         </div>
         <div>
-          <p class="ia-kpi-num ia-kpi-num-sm">59 666</p>
+          <p class="ia-kpi-num ia-kpi-num-sm">59&#8239;666</p>
           <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">mots dictés</span><span class="l-en" lang="en">words dictated</span></p>
           <p class="ia-kpi-sub"><span class="l-fr" lang="fr">~133 mots/min · 7,5 h d'audio</span><span class="l-en" lang="en">~133 words/min · 7,5 h of audio</span></p>
         </div>
@@ -394,7 +398,7 @@ html[lang="en"] .fr-only { display: none; }
         <div>
           <p class="ia-kpi-num ia-kpi-num-sm">69<span class="ia-unit"> %</span></p>
           <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">vers des agents IA</span><span class="l-en" lang="en">to AI agents</span></p>
-          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">Antigravity · OpenCode · Vibe (707 sur 1 022)</span><span class="l-en" lang="en">Antigravity · OpenCode · Vibe (707 of 1 022)</span></p>
+          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">Antigravity · OpenCode · Vibe (707 sur 1&#8239;022)</span><span class="l-en" lang="en">Antigravity · OpenCode · Vibe (707 of 1&#8239;022)</span></p>
         </div>
       </div>
     </div>
@@ -430,12 +434,12 @@ html[lang="en"] .fr-only { display: none; }
     <div class="ia-fui ia-fui-pad">
       <div class="ia-mini-grid">
         <div>
-          <p class="ia-kpi-num ia-kpi-num-sm">116 208</p>
+          <p class="ia-kpi-num ia-kpi-num-sm">116&#8239;208</p>
           <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">nœuds mémoire</span><span class="l-en" lang="en">memory nodes</span></p>
-          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">58 456 faits · 35 085 observations · 22 667 expériences</span><span class="l-en" lang="en">58 456 world facts · 35 085 observations · 22 667 experiences</span></p>
+          <p class="ia-kpi-sub"><span class="l-fr" lang="fr">58&#8239;456 faits · 35&#8239;085 observations · 22&#8239;667 expériences</span><span class="l-en" lang="en">58&#8239;456 world facts · 35&#8239;085 observations · 22&#8239;667 experiences</span></p>
         </div>
         <div>
-          <p class="ia-kpi-num ia-kpi-num-sm">5 530</p>
+          <p class="ia-kpi-num ia-kpi-num-sm">5&#8239;530</p>
           <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">documents ingérés</span><span class="l-en" lang="en">ingested documents</span></p>
           <p class="ia-kpi-sub"><span class="l-fr" lang="fr">historique Git, audits de code, transcriptions</span><span class="l-en" lang="en">Git history, code audits, transcripts</span></p>
         </div>
@@ -445,7 +449,7 @@ html[lang="en"] .fr-only { display: none; }
           <p class="ia-kpi-sub"><span class="l-fr" lang="fr">une par dépôt, partagée entre worktrees</span><span class="l-en" lang="en">one per repository, shared across worktrees</span></p>
         </div>
         <div>
-          <p class="ia-kpi-num ia-kpi-num-sm">1 094</p>
+          <p class="ia-kpi-num ia-kpi-num-sm">1&#8239;094</p>
           <p class="ia-kpi-lbl"><span class="l-fr" lang="fr">consultations agents</span><span class="l-en" lang="en">agent consultations</span></p>
           <p class="ia-kpi-sub"><span class="l-fr" lang="fr">720 recherche · 374 lecture · 439 sessions survey</span><span class="l-en" lang="en">720 search · 374 read · 439 survey sessions</span></p>
         </div>
@@ -457,15 +461,15 @@ html[lang="en"] .fr-only { display: none; }
       <h3 class="ia-card-h"><span class="l-fr" lang="fr">Architecture : Hindsight + ingestion LLM locale sur BC-250</span><span class="l-en" lang="en">Architecture: Hindsight + local LLM ingestion on BC-250</span></h3>
       <p class="ia-para"><span class="l-fr" lang="fr">Le plugin <code>hindsight-coding-agents</code> s'appuie sur une instance <strong>Hindsight auto-hébergée</strong> : banques isolées par dépôt (partagées entre worktrees Git), ingestion automatique en arrière-plan (historique Git, audits de code, transcriptions), recherche hybride côté serveur sur des pages de synthèse maintenues à jour, synthèse profonde (reflect) et correction des faits obsolètes.</span><span class="l-en" lang="en">The <code>hindsight-coding-agents</code> plugin relies on a <strong>self-hosted Hindsight instance</strong>: isolated banks per repository (shared across Git worktrees), automatic background ingestion (Git history, code audits, transcripts), server-side hybrid search over maintained summary pages, deep synthesis (reflect) and correction of stale facts.</span></p>
       <p class="ia-para"><span class="l-fr" lang="fr">L'extraction et la consolidation des faits tournent <strong>100 % en local sur une carte AMD BC-250</strong>, réveillée à la demande et éteinte en inactivité par <a href="https://github.com/atostivint/bc250-gateway">bc250-gateway</a> (projet open source, lien GitHub public) : zéro coût d'API cloud pour l'ingestion.</span><span class="l-en" lang="en">Fact extraction and consolidation run <strong>100 % locally on an AMD BC-250 card</strong>, woken on demand and shut down when idle by <a href="https://github.com/atostivint/bc250-gateway">bc250-gateway</a> (open source project, public GitHub link): zero cloud API cost for ingestion.</span></p>
-      <div class="ia-seg" role="img" aria-label="Répartition des 116 208 nœuds mémoire : 50,3 % de faits, 30,2 % d'observations, 19,5 % d'expériences." data-label-fr="Répartition des 116 208 nœuds mémoire : 50,3 % de faits, 30,2 % d'observations, 19,5 % d'expériences." data-label-en="Split of the 116 208 memory nodes: 50,3 % facts, 30,2 % observations, 19,5 % experiences.">
+      <div class="ia-seg" role="img" aria-label="Répartition des 116&#8239;208 nœuds mémoire : 50,3 % de faits, 30,2 % d'observations, 19,5 % d'expériences." data-label-fr="Répartition des 116&#8239;208 nœuds mémoire : 50,3 % de faits, 30,2 % d'observations, 19,5 % d'expériences." data-label-en="Split of the 116&#8239;208 memory nodes: 50,3 % facts, 30,2 % observations, 19,5 % experiences.">
         <div class="ia-seg-cache" style="flex: 50.3"></div>
         <div class="ia-seg-in" style="flex: 30.2"></div>
         <div class="ia-seg-out" style="flex: 19.5"></div>
       </div>
       <div class="ia-legend">
-        <div><span class="ia-dot" style="background: var(--accent)"></span><span class="l-fr" lang="fr">Faits (world) : <strong>58 456</strong></span><span class="l-en" lang="en">Facts (world): <strong>58 456</strong></span></div>
-        <div><span class="ia-dot" style="background: var(--ia-2)"></span><span class="l-fr" lang="fr">Observations : <strong>35 085</strong></span><span class="l-en" lang="en">Observations: <strong>35 085</strong></span></div>
-        <div><span class="ia-dot" style="background: var(--ia-3)"></span><span class="l-fr" lang="fr">Expériences : <strong>22 667</strong></span><span class="l-en" lang="en">Experiences: <strong>22 667</strong></span></div>
+        <div><span class="ia-dot" style="background: var(--accent)"></span><span class="l-fr" lang="fr">Faits (world) : <strong>58&#8239;456</strong></span><span class="l-en" lang="en">Facts (world): <strong>58&#8239;456</strong></span></div>
+        <div><span class="ia-dot" style="background: var(--ia-2)"></span><span class="l-fr" lang="fr">Observations : <strong>35&#8239;085</strong></span><span class="l-en" lang="en">Observations: <strong>35&#8239;085</strong></span></div>
+        <div><span class="ia-dot" style="background: var(--ia-3)"></span><span class="l-fr" lang="fr">Expériences : <strong>22&#8239;667</strong></span><span class="l-en" lang="en">Experiences: <strong>22&#8239;667</strong></span></div>
         <div><span class="ia-dot" style="background: var(--ink-3)"></span><span class="l-fr" lang="fr">Ingestion : <strong>BC-250 local</strong></span><span class="l-en" lang="en">Ingestion: <strong>local BC-250</strong></span></div>
       </div>
       <p class="ia-card-note"><span class="l-fr" lang="fr">Confidentialité : seuls l'architecture et les volumes d'appels agrégés sont publiés. Aucune donnée personnelle, aucun nom de banque privée, aucun hostname interne.</span><span class="l-en" lang="en">Privacy: only the architecture and the aggregated call volumes are published. No personal data, no private bank name, no internal hostname.</span></p>
@@ -544,7 +548,7 @@ html[lang="en"] .fr-only { display: none; }
   <p class="sr-only" role="status" id="sandbox-annonce"></p>
 </section>
 
-<p class="ia-footnote"><span class="l-fr" lang="fr">Périmètre : instantané local vérifié le 2026-12-18 (opencode.db table session_v2 : 2 009 sessions, du 2026-08-19 au 2026-12-18 ; ~/.vibe/logs/session/unified : 947 sessions, du 2026-12-02 au 2026-12-18 ; ~/.gemini/antigravity/conversations : 120 sessions, du 2026-07-10 au 2026-12-18 ; Hex usage.json et history.json : 1 022 dictées et 59 666 mots, du 2026-12-05 au 2026-12-18 ; instance Hindsight auto-hébergée : compteurs agrégés au 2026-12-18). Aucune valeur estimée ou inventée. Données structurées : <a href="../data/stats.json">data/stats.json</a>.</span><span class="l-en" lang="en">Scope: local snapshot verified on 2026-12-18 (opencode.db session_v2 table: 2 009 sessions, 2026-08-19 to 2026-12-18; ~/.vibe/logs/session/unified: 947 sessions, 2026-12-02 to 2026-12-18; ~/.gemini/antigravity/conversations: 120 sessions, 2026-07-10 to 2026-12-18; Hex usage.json and history.json: 1 022 dictations and 59 666 words, 2026-12-05 to 2026-12-18; self-hosted Hindsight instance: aggregated counters on 2026-12-18). No estimated or invented value. Structured data: <a href="../data/stats.json">data/stats.json</a>.</span></p>
+<p class="ia-footnote"><span class="l-fr" lang="fr">Périmètre : instantané local vérifié le 2026-12-18 (opencode.db table session_v2 : 2&#8239;009 sessions, du 2026-08-19 au 2026-12-18 ; ~/.vibe/logs/session/unified : 947 sessions, du 2026-12-02 au 2026-12-18 ; ~/.gemini/antigravity/conversations : 120 sessions, du 2026-07-10 au 2026-12-18 ; Hex usage.json et history.json : 1&#8239;022 dictées et 59&#8239;666 mots, du 2026-12-05 au 2026-12-18 ; instance Hindsight auto-hébergée : compteurs agrégés au 2026-12-18). Aucune valeur estimée ou inventée. Données structurées : <a href="../data/stats.json">data/stats.json</a>.</span><span class="l-en" lang="en">Scope: local snapshot verified on 2026-12-18 (opencode.db session_v2 table: 2&#8239;009 sessions, 2026-08-19 to 2026-12-18; ~/.vibe/logs/session/unified: 947 sessions, 2026-12-02 to 2026-12-18; ~/.gemini/antigravity/conversations: 120 sessions, 2026-07-10 to 2026-12-18; Hex usage.json and history.json: 1&#8239;022 dictations and 59&#8239;666 words, 2026-12-05 to 2026-12-18; self-hosted Hindsight instance: aggregated counters on 2026-12-18). No estimated or invented value. Structured data: <a href="../data/stats.json">data/stats.json</a>.</span></p>
 
 <ul class="xray-sources" aria-label="Sources de la page Travail avec l'IA" data-label-fr="Sources de la page Travail avec l'IA" data-label-en="AI work page sources">
   <li>data/stats.json</li>

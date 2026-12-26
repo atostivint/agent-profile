@@ -1000,6 +1000,76 @@
     font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
   }
 
+  /* ---- at-agent-profile#255: signature chips and the folded 2013-2014
+     stretch, carrying over the Pro parcours of #175/#177/#185. The chips
+     are the model's parcours.experiences[].competences keys painted with
+     the registre labels, the same .stag shape as the skills tab but
+     painted only with --rp tokens, so xp, xp-dark, kde3 and xmas each
+     repaint them through their own variables. The fold row is a timeline
+     item of its own: same 24px shelf, same spine and hollow node, and
+     while it is shut the spine stops at its node (8px, the last-child
+     rule above); open, it runs on into the three steps it reveals. */
+  .retro-page .retro-tl-puces {
+    display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; min-width: 0;
+  }
+  .retro-page .retro-chip {
+    display: inline-flex; align-items: center; min-height: 24px; min-width: 0;
+    padding: 2px 8px; overflow-wrap: anywhere;
+    border: 1px solid var(--rp-box-line); border-radius: var(--rp-radius);
+    background: var(--rp-field-bg); color: var(--rp-ink);
+    font-size: 11.5px; line-height: 1.4;
+  }
+  /* The folded steps keep their own .retro-tl-item box inside a plain
+     list nested in the closed <details>: the native widget hides them
+     until opened, with or without JavaScript, and the -24px offset puts
+     their spine back on the majors' column (the fold row already pads
+     its content by the 24px shelf). */
+  .retro-page .retro-tl-fold-details { margin: 0; }
+  .retro-page .retro-tl-fold-details > summary { list-style: none; }
+  .retro-page .retro-tl-fold-details > summary::-webkit-details-marker { display: none; }
+  .retro-page .retro-tl-folded-list {
+    margin: 0 0 0 -24px; padding: 0; list-style: none;
+  }
+  .retro-page .retro-tl-fold {
+    position: relative; margin: 0; padding: 0 0 16px 24px; min-width: 0;
+  }
+  .retro-page .retro-tl-fold::before {
+    content: "";
+    position: absolute; left: 3px; top: 0; bottom: 0; width: 2px;
+    background: var(--rp-line);
+  }
+  .retro-page .retro-tl-fold[data-open="false"]::before { bottom: auto; height: 8px; }
+  /* Open (native state, so it also holds without JavaScript): the spine
+     runs through the summary into the folded steps, and the fold row
+     gives its bottom padding back so the line stops at the last node. */
+  .retro-page .retro-tl-fold[data-open="false"]:has(> .retro-tl-fold-details[open]) { padding-bottom: 0; }
+  .retro-page .retro-tl-fold[data-open="false"]:has(> .retro-tl-fold-details[open])::before {
+    bottom: 0; height: auto;
+  }
+  .retro-page .retro-tl-fold::after {
+    content: "";
+    position: absolute; left: 0; top: 4px;
+    box-sizing: border-box;
+    width: 8px; height: 8px;
+    border: 2px solid var(--rp-accent); border-radius: 50%;
+    background: var(--rp-box-bg);
+    box-shadow: 0 0 0 2px var(--rp-box-bg);
+  }
+  .retro-page .retro-tl-fold-btn {
+    width: 100%; min-width: 0; justify-content: flex-start; text-align: left;
+  }
+  .retro-page .retro-tl-fold-chev {
+    flex: none; width: 7px; height: 7px; margin-left: 2px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .retro-page .retro-tl-fold-details[open] .retro-tl-fold-chev {
+    transform: rotate(-135deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .retro-page .retro-tl-fold-chev { transition: transform 0.15s ease; }
+  }
+
   /* ---- the fit check: three blocks, a green, an amber and a red edge ---
      The colours are the measured --fit tokens of this sheet, so the retro
      blocks and the fit blocks of the profile cannot disagree. The border is
@@ -1474,6 +1544,17 @@
   .win .body .retro-page .retro-tl-scope {
     font-size: 11.5px; line-height: 1.4; color: var(--rp-dim);
   }
+  /* at-agent-profile#255: the fold row is an <li> of the same timeline, so
+     its box and its button font take the same floor as the items above,
+     and the signature chips keep their size under a theme sheet. */
+  .win .body .retro-page .retro-tl-fold { margin: 0; padding: 0 0 16px 24px; }
+  .win .body .retro-page .retro-tl-folded-list {
+    margin: 0 0 0 -24px; padding: 0; list-style: none;
+  }
+  .win .body .retro-page .retro-tl-fold-btn {
+    font-family: var(--rp-font); font-size: 12.5px; line-height: 1.3;
+  }
+  .win .body .retro-page .retro-chip { font-size: 11.5px; line-height: 1.4; }
   .win .body .retro-page .retro-sr-only {
     position: absolute; width: 1px; height: 1px;
     margin: -1px; padding: 0; border: 0;

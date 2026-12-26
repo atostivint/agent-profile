@@ -279,8 +279,20 @@
       if (!p) { return; }
       const experiences = Array.isArray(p.experiences) ? p.experiences : [];
       const formation = Array.isArray(p.formation) ? p.formation : [];
+      /* at-agent-profile#255: the signature chips of a step are its
+         parcours.experiences[].competences keys (the Pro #175 set, 3 to 5
+         per major step), painted with the registre labels, exactly as
+         pro/js/skills-registry.js paints them on the Pro page. */
+      const registre = new Map(
+        ((modele.competences && modele.competences.registre) || [])
+          .filter(entree => entree && entree.cle && entree.libelle)
+          .map(entree => [entree.cle, entree.libelle])
+      );
       parCouche((couche, lang) => {
-        const etapes = [...couche.querySelectorAll('ol.retro-tl > li.retro-tl-item')];
+        /* Descendant, not child: at-agent-profile#255 nests the folded
+           2013-2014 steps in the <details> list, majors first, folded
+           after, in document order. */
+        const etapes = [...couche.querySelectorAll('ol.retro-tl li.retro-tl-item')];
         if (experiences.length && etapes.length === experiences.length) {
           etapes.forEach((li, i) => {
             const e = experiences[i];
@@ -292,6 +304,21 @@
             poser('.retro-tl-role', texte(e.poste, lang));
             poser('.retro-tl-org', texte(e.organisation, lang));
             poser('.retro-tl-scope', texte(e.perimetre, lang));
+            /* The chips are written in place, like every other text here:
+               the <li> keeps its node, its folded state and its place on
+               the timeline, so hydrating the folded 2013-2014 steps never
+               unfolds them and never duplicates a chip. A step whose chip
+               count no longer matches its competences keys is left static,
+               the same closed failure as the other blocks. */
+            const cles = Array.isArray(e.competences) ? e.competences : [];
+            const puces = [...li.querySelectorAll('.retro-chip')];
+            if (puces.length === cles.length && cles.every(cle => registre.has(cle))) {
+              puces.forEach((puce, j) => {
+                const libelle = texte(registre.get(cles[j]), lang);
+                if (libelle) { puce.textContent = libelle; }
+                puce.setAttribute('data-skill', cles[j]);
+              });
+            }
           });
         }
         const diplomes = [...couche.querySelectorAll('ul.retro-cv-list > li.retro-cv-row')];

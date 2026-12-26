@@ -2250,6 +2250,7 @@ html.is-locked {
 
 .leaf {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: .5rem;
   min-height: 30px;
@@ -2298,6 +2299,25 @@ html.is-locked {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* #310 : la liste des sous-projets est un enfant flex direct du parent.
+   Sans retour a la ligne, elle se comprime dans la place restante a cote du
+   nom du parent. Elle prend donc toute la largeur sur sa propre ligne, sous
+   le nom du parent, et les sous-projets gardent leur pleine largeur utile. */
+.leaf > .leaves {
+  flex: 1 0 100%;
+  width: 100%;
+  min-width: 0;
+}
+
+/* #310 : survoler un sous-projet survole aussi son parent, qui est son
+   ancetre dans le DOM. Le survol du parent ne doit pas repeindre toute la
+   boite qui contient les sept sous-projets : il garde son fond propre, et
+   seul le sous-projet survole recoit le fond de survol. */
+li.leaf:has(> ul.leaves:hover) {
+  background: transparent;
+  color: var(--ink-2);
 }
 
 .leaf.sous-projet {

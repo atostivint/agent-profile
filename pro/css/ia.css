@@ -67,8 +67,33 @@ html[data-ray="xray"][data-theme="light"] {
 
 /* ------------------------------------------------------- coquille de page */
 
-.ia-retour {
+/* #313 : une seule barre superieure. Le retour a gauche, la bande des
+   commandes (theme, puis FR/EN) a droite sur la meme ligne, centres sur le
+   meme axe : plus de commande reléguée sous le titre. */
+.ia-topbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .5rem;
   margin: 0 0 .9rem;
+}
+
+.ia-topbar .switches {
+  margin-block-start: 0;
+  margin-inline-start: auto;
+}
+
+/* Le rayon des commandes d'en-tete suit le langage FUI de la page d'accueil
+   (2px), au lieu du 6px herite de pro.css pour les pilules. */
+.ia-tete .switch-btn,
+.ia-tete .theme-toggle,
+.ia-tete .switch-btn:focus-visible,
+.ia-tete .theme-toggle:focus-visible {
+  border-radius: 2px;
+}
+
+.ia-retour {
+  margin: 0;
   font-family: var(--mono);
   font-size: .8rem;
 }
@@ -82,7 +107,8 @@ html[data-ray="xray"][data-theme="light"] {
   min-height: 44px;
   padding-inline: .9rem;
   border: 1px solid var(--rule);
-  border-radius: 6px;
+  border-radius: 2px;
+  white-space: nowrap;
   background: var(--panel);
   color: var(--ink-2);
   text-decoration: none;
@@ -121,6 +147,13 @@ html[data-ray="xray"][data-theme="light"] {
 .ia-meta strong {
   color: var(--ink-2);
   font-weight: 600;
+}
+
+/* #313 : les titres de section se detachent nettement du corps (ratio vise
+   >= 1,25 face au corps de texte) au lieu du clamp de pro.css, trop proche
+   du corps a 390 px. */
+#contenu h2 {
+  font-size: 1.5rem;
 }
 
 /* Numero d etiquette de section, dans l esprit FUI de la maquette. */
@@ -227,7 +260,7 @@ doit jamais styler. */
 .ia-kpi-sub {
   margin: 0;
   font-family: var(--mono);
-  font-size: .68rem;
+  font-size: .75rem;
   line-height: 1.6;
   color: var(--ink-3);
 }
@@ -244,7 +277,9 @@ doit jamais styler. */
 .ia-card-h {
   margin: 0 0 .35rem;
   font-family: var(--mono);
-  font-size: .78rem;
+  /* Revue #313 : 1.33rem (21,28px), ratio >= 1,25:1 face au corps calcule
+     (17px a 1440, 16,14px a 390) ; a 1rem le h3 etait sous le corps. */
+  font-size: 1.33rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -258,7 +293,7 @@ doit jamais styler. */
 .ia-card-note {
   margin: 0 0 .9rem;
   font-family: var(--mono);
-  font-size: .68rem;
+  font-size: .75rem;
   line-height: 1.6;
   color: var(--ink-3);
 }
@@ -302,6 +337,7 @@ doit jamais styler. */
 }
 
 .ia-plat-name {
+  min-width: 0;
   font-weight: 600;
   font-size: .92rem;
 }
@@ -309,7 +345,7 @@ doit jamais styler. */
 .ia-plat-detail {
   display: block;
   font-family: var(--mono);
-  font-size: .68rem;
+  font-size: .75rem;
   font-weight: 400;
   line-height: 1.5;
   color: var(--ink-3);
@@ -336,16 +372,19 @@ doit jamais styler. */
 }
 
 .ia-plat-val {
+  min-width: 0;
   text-align: right;
   font-family: var(--mono);
   font-size: .85rem;
   font-weight: 600;
   color: var(--ink);
+  overflow-wrap: break-word;
 }
 
 .ia-plat-sub {
   display: block;
-  font-size: .66rem;
+  font-size: .75rem;
+  overflow-wrap: break-word;
   font-weight: 400;
   line-height: 1.5;
   color: var(--ink-3);
@@ -392,7 +431,7 @@ doit jamais styler. */
 
 .ia-wf-svg .wf-kick {
   fill: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -415,7 +454,7 @@ doit jamais styler. */
 
 .ia-wf-svg .wf-meta {
   fill: var(--ink-3);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 /* ------------------------------------------------------- listes a barres */
@@ -583,13 +622,13 @@ doit jamais styler. */
 
 .ia-m-num {
   font-family: var(--mono);
-  font-size: .66rem;
+  font-size: .75rem;
   color: var(--ink-2);
 }
 
 .ia-m-lbl {
   font-family: var(--mono);
-  font-size: .66rem;
+  font-size: .75rem;
   color: var(--ink-3);
 }
 
@@ -638,9 +677,25 @@ doit jamais styler. */
   padding-top: 1rem;
   border-top: 1px solid var(--rule-soft);
   font-family: var(--mono);
-  font-size: .68rem;
+  font-size: .75rem;
   line-height: 1.7;
   color: var(--ink-3);
+}
+
+/* #313 : le lien de donnees structurées ne fait plus 13 px de haut. Cible
+   confortable au doigt sur mobile (44 px), correcte au pointeur sur desktop
+   (>= 24 px), sans changer le flux du paragraphe. */
+.ia-footnote a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: .1rem .35rem;
+}
+
+@media (max-width: 560px), (pointer: coarse) {
+  .ia-footnote a {
+    min-height: 44px;
+  }
 }
 
 /* ------------------------------------------------------- responsive */
@@ -672,9 +727,36 @@ doit jamais styler. */
 /* Sous 560 px (le cas 375 px de la recette) : la ligne plateforme empile sa
    barre sous le nom et la valeur, les etiquettes de barres retrecissent et la
    legende passe sur une colonne. */
+/* Revue #313 (constats 3+4) puis re-review : deux seuils distincts.
+   - min-width 807px sur un viewBox de 880 unites = echelle 0,917 minimum,
+     donc les textes SVG declares a 12px sont peints a >= 11px (avant, a
+     620px de min-width, ils tombaient a 8,45px peints sur mobile). Le
+     min-width doit tenir jusqu'a 927px de viewport : en dessous de 928px
+     le SVG naturel fait moins de 807px et peindrait sous 11px.
+   - le schema ne defile que jusqu'a 907px : le fondu de masque sur le bord
+     droit signale discrete le reste a decouvrir sur cette plage scrollable,
+     sans bloquer le defilement ni rogner la zone utile (le masque ne couvre
+     que les 28 derniers pixels, sur le rembourrage de sortie). Entre 908 et
+     927px : svgW 807, echelle 0,917, pas de scroll, pas de masque. */
+@media (max-width: 927px) {
+  .ia-wf-svg {
+    min-width: 807px;
+  }
+}
+
+@media (max-width: 907px) {
+  .ia-wf-scroll {
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+  }
+}
+
 @media (max-width: 560px) {
+  /* #313 : la colonne valeur est plafonnee (9rem) et le libelle garde le
+     reste en minmax(0, 1fr) : avant, la colonne auto prenait la largeur
+     max-content du sous-libelle et ecrasait "OpenCode" dans ~75 px. */
   .ia-plat-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 9rem);
     gap: .4rem .8rem;
   }
 
@@ -683,11 +765,67 @@ doit jamais styler. */
     order: 3;
   }
 
+  /* #313 : colonne libelle elargie a 9,5rem comme le desktop : les longs
+     libelles ("hindsight (mémoire)", "hindsight-survey", "OpenCode Desktop")
+     tiennent sans ellipse silencieuse a 360/390 px. */
   .ia-bar-item {
-    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) 3rem;
+    grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 3rem;
   }
 
   .ia-legend {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Revue #313 : a 380px et dessous, la barre .switches de pro.css (wrap)
+   se repliait en EN (Back to the profile + theme/FR/EN sur deux rangees).
+   Ici elle ne retrecit plus : une seule rangee de 44px, gaps resserres.
+   Ces deux blocs vivent en FIN de feuille : a egalite de specificite avec
+   les regles de base .ia-retour/.ia-retour a, c'est l'ordre qui decide. */
+@media (max-width: 380px) {
+  .ia-topbar {
+    gap: .35rem;
+  }
+
+  .ia-topbar .switches {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: .35rem;
+  }
+
+  .ia-retour a {
+    padding-inline: .5rem;
+  }
+}
+
+/* Re-review #313 : le palier typographique compact court jusqu'a 355px
+   (en EN, entre 341 et 354px le bord droit des switches depassait encore
+   la barre de pres de 14px a 0,9px ; le compact fait 291,7px contre 297,2px
+   utiles a 341px). Le rembourrage de page, lui, reste a <= 340px, puis
+   <= 325px (a 320px : 293,8px utiles pour 291,7px de contenu). La rangee
+   reste unique et haute de 44px dans les trois paliers. */
+@media (max-width: 355px) {
+  .ia-retour {
+    font-size: .72rem;
+  }
+
+  .ia-retour a {
+    padding-inline: .4rem;
+  }
+
+  .ia-topbar .switches {
+    gap: .25rem;
+  }
+}
+
+@media (max-width: 340px) {
+  header.ia-tete {
+    padding-inline: .6rem;
+  }
+}
+
+@media (max-width: 325px) {
+  header.ia-tete {
+    padding-inline: .35rem;
   }
 }

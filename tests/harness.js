@@ -403,13 +403,11 @@
          formed urlset in the sitemap namespace, and one well formed
          YYYY-MM-DD lastmod per entry; the dates themselves follow the pages
          and are deliberately not frozen. */
+      /* #258: /legacy/* leaves the sitemap (noindex pages stay reachable). */
       const expected = ['https://alexandre.tostivint.bzh/',
                         'https://alexandre.tostivint.bzh/pro/ia.html',
                         'https://alexandre.tostivint.bzh/index.md',
-                        'https://alexandre.tostivint.bzh/legacy/',
-                        'https://alexandre.tostivint.bzh/legacy/stats.html',
-                        'https://alexandre.tostivint.bzh/projects.md',
-                        'https://alexandre.tostivint.bzh/legacy/projects.html'];
+                        'https://alexandre.tostivint.bzh/projects.md'];
       const xml = new DOMParser().parseFromString(sitemapText, 'application/xml');
       const root = xml.documentElement;
       const wellFormed = xml.getElementsByTagName('parsererror').length === 0 &&

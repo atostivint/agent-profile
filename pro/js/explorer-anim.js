@@ -578,7 +578,7 @@
   /* --------------------------------------------------------- famille icone */
 
   /* Les icones viennent de data/projects.json, comme la carte le demande, et
-     non d'une table ecrite ici : dix-huit projets, dix-huit icones, et aucune
+     non d'une table ecrite ici : dix-neuf projets, dix-neuf icones, et aucune
      envie de les recopier. Le fichier est lu une fois, en cache, et seulement
      quand une icone est demandee. S'il manque, le repli est l'icone que la
      feuille de l'arbre porte deja pour le meme projet : meme source, meme

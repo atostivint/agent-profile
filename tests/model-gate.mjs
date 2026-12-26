@@ -138,7 +138,7 @@ const SCALAIRES = [
   { chemin: "projetsOpenSource.entrees[].id", formes: ["string"], occurrences: 19 },
   { chemin: "projetsOpenSource.entrees[].imageEntete", formes: ["null"], occurrences: 11 },
   { chemin: "projetsOpenSource.entrees[].imageEntete.hauteur", formes: ["number"], occurrences: 8 },
-  { chemin: "projetsOpenSource.entrees[].imageEntete.largeur", formes: ["number"], occurrences: 7 },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.largeur", formes: ["number"], occurrences: 8 },
   { chemin: "projetsOpenSource.entrees[].imageEntete.source", formes: ["string"], occurrences: 8 },
   { chemin: "projetsOpenSource.entrees[].imageEntete.src", formes: ["string"], occurrences: 8 },
   { chemin: "projetsOpenSource.entrees[].liens.github", formes: ["string"], occurrences: 19 },

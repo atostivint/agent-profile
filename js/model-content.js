@@ -20,7 +20,9 @@
       cases (projetsPhares[], paragraph recomposed as role + resultat like
       the model prescribes), the certifications grid (certifications[]), the
       career timeline and education list (parcours), the skills list
-      (competences, in the order the domaines[] block declares), the fit
+      (competences, in the order the domaines[] block declares, plus the
+      Domaines block of #254: ring legend and four panels, names and counts
+      derived from domaines[] and entrees[]), the fit
       matrix (fitCheck[]), the availability note (disponibilite.texte) and
       the contact box (contact: email, liens, chatDirect, noteCoco, appels).
    3. It never replaces an element another script has wired: text and
@@ -332,7 +334,12 @@
           const cat = row.querySelector('.skill-cat');
           const nom = texte(e.nom, lang);
           if (cat && nom) {
-            cat.textContent = nom;
+            /* #254: the cloud rows carry an official-logo mask before the
+               label (.skill-cat-text). Writing textContent on the <strong>
+               would delete the mask, so the name goes to the text span when
+               the row has one; the other rows keep the plain write. */
+            const cibleNom = cat.querySelector('.skill-cat-text') || cat;
+            cibleNom.textContent = nom;
             poserPaire(cat, 'data-tip', e.niveau);
           }
           const tags = [...row.querySelectorAll('.stag')];
@@ -348,6 +355,56 @@
             poserPaire(tag, 'data-tip', t.tip);
           });
         });
+        /* #254: the Domaines block of the same tab. Four panels in the
+           domaines[] order, each with its name, its category and skill
+           counts and its category names, plus the ring legend (names and
+           skill counts) and the ring total. Only numbers and names from
+           the model are written: the words around the counts stay static,
+           so its bilingual wording is not duplicated here. A panel whose
+           data-domain no longer matches the model order is skipped, and
+           the whole sub-block is skipped when panel or legend counts no
+           longer match, like the other blocks. */
+        const domainesModele = Array.isArray(c.domaines) ? c.domaines : [];
+        const panneaux = [...couche.querySelectorAll('.retro-domains .retro-domain-panel')];
+        if (panneaux.length && domainesModele.length === panneaux.length) {
+          let totalTags = 0;
+          const comptes = domainesModele.map(d => {
+            const cats = (Array.isArray(d.entrees) ? d.entrees : []).map(id => parId.get(id)).filter(Boolean);
+            const nbTags = cats.reduce((somme, e) => somme + (Array.isArray(e.tags) ? e.tags.length : 0), 0);
+            totalTags += nbTags;
+            return { cats, nbTags };
+          });
+          domainesModele.forEach((d, i) => {
+            const panneau = panneaux[i];
+            if (panneau.dataset.domain && d.id && panneau.dataset.domain !== d.id) { return; }
+            const nomDomaine = texte(d.libelle, lang);
+            const elNom = panneau.querySelector('.retro-domain-name');
+            if (elNom && nomDomaine) { elNom.textContent = nomDomaine; }
+            const elCats = panneau.querySelector('.retro-domain-ncats');
+            if (elCats) { elCats.textContent = String(comptes[i].cats.length); }
+            const elTags = panneau.querySelector('.retro-domain-ntags');
+            if (elTags) { elTags.textContent = String(comptes[i].nbTags); }
+            const lis = [...panneau.querySelectorAll('.retro-domain-cats > li')];
+            if (lis.length === comptes[i].cats.length) {
+              comptes[i].cats.forEach((e, j) => {
+                const nomCat = texte(e.nom, lang);
+                if (nomCat) { lis[j].textContent = nomCat; }
+              });
+            }
+          });
+          const legende = [...couche.querySelectorAll('.retro-domain-legend > li')];
+          if (legende.length === domainesModele.length) {
+            legende.forEach((li, i) => {
+              const elNom = li.querySelector('.retro-domain-legend-name');
+              const nomDomaine = texte(domainesModele[i].libelle, lang);
+              if (elNom && nomDomaine) { elNom.textContent = nomDomaine; }
+              const elTags = li.querySelector('.retro-domain-ntags');
+              if (elTags) { elTags.textContent = String(comptes[i].nbTags); }
+            });
+          }
+          const elTotal = couche.querySelector('.retro-domain-total');
+          if (elTotal) { elTotal.textContent = String(totalTags); }
+        }
       });
     });
 

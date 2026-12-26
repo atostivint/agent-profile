@@ -1506,6 +1506,113 @@
   .win .body .retro-page ul.skills-list > li { padding: 4px 0; gap: 4px 8px; }
   .win .body .retro-page .skill-tags { gap: 4px; }
 
+/* #254 : logos cloud officiels et bloc Domaines de l'onglet Competences.
+     Les trois logos sont les fichiers SVG officiels de Pro (../pro/... depuis
+    legacy/, ../pro/... depuis cette feuille dans css/) poses en masque CSS
+     monochrome currentColor, comme Pro (#164/#167) : le trace officiel decoupe
+     la silhouette, la couleur suit --rp-head de .skill-cat, donc lisible sur
+     les fonds clair comme sombre des quatre themes. La boite est fixe
+     (52x24 px), centrage contain dans la boite : les trois logos partagent
+     les memes bords gauche/droite et la meme hauteur de boite. Le libelle
+     texte (.skill-cat-text) reste dans le flux, lu par les lecteurs d'ecran
+     et ecrit par js/model-content.js sans toucher au masque.
+     Le bloc Domaines est l'anneau de legacy/stats.html (cercles a
+     stroke-dasharray) recree en habillage XP : les parts sont les comptes
+     de tags du modele (53/27/7/13 sur 100), la legende et les panneaux
+     portent les memes nombres, l'anneau est decoratif (aria-hidden).
+     Panneaux et legende en puces : aucun fait nouveau, les noms viennent
+     du modele via le repli statique et js/model-content.js. */
+.retro-page .skill-cat-inner { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.retro-page .cloud-logo {
+  display: block; flex: 0 0 52px; width: 52px; height: 24px;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+.retro-page .cloud-logo-aws {
+  -webkit-mask-image: url('../pro/visuels/aws-logo-transparent.svg');
+  mask-image: url('../pro/visuels/aws-logo-transparent.svg');
+}
+.retro-page .cloud-logo-azure {
+  -webkit-mask-image: url('../pro/img/azure-logo.svg');
+  mask-image: url('../pro/img/azure-logo.svg');
+}
+.retro-page .cloud-logo-gcp {
+  -webkit-mask-image: url('../pro/img/google-cloud-logo.svg');
+  mask-image: url('../pro/img/google-cloud-logo.svg');
+}
+/* Correctif revue #254 : ces trois regles montent au plancher de
+   specificite de la feuille retro (.win .body .retro-page.retro-page,
+   quatre classes, cf. AT-ANCHOR-REVIEW-1 B-B2 plus haut). En dessous, le
+   plancher li (13px/1.55) et h3 (13.5px, marge basse 4px) ecrasaient les
+   tailles declarees sur les ul, dont les li heritaient, et la marge basse
+   de 3px des li de la feuille restait sur les puces. */
+.win .body .retro-page.retro-page .retro-domains-title {
+  margin: 0 0 8px; font-family: var(--rp-font); font-size: 13px; color: var(--rp-head);
+}
+.retro-page .retro-domains-layout { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.retro-page .retro-domain-donut { flex: 0 1 212px; min-width: 0; }
+.retro-page .retro-domain-ring { display: block; max-width: 100%; height: auto; }
+.retro-page .dom-ring-under { fill: none; stroke: var(--rp-box-line); stroke-width: 16; }
+.retro-page .dom-seg { fill: none; stroke-width: 16; }
+.retro-page .dom-seg-1 { stroke: #0a3fd0; }
+.retro-page .dom-seg-2 { stroke: #0f8f8c; }
+.retro-page .dom-seg-3 { stroke: #a87900; }
+.retro-page .dom-seg-4 { stroke: #6a3fa0; }
+.retro-page .dom-ring-rim { fill: none; stroke: var(--rp-box-line); stroke-width: 1; }
+.retro-page .dom-ring-total { font-family: var(--rp-font); font-size: 20px; font-weight: 700; fill: var(--rp-head); }
+.retro-page .dom-ring-cap { font-family: var(--rp-font); font-size: 11px; fill: var(--rp-dim); }
+.retro-page .retro-domain-legend {
+  list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px;
+  font-family: var(--rp-font); font-size: 11.5px; line-height: 1.4; color: var(--rp-ink);
+}
+.win .body .retro-page.retro-page .retro-domain-legend li {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  font-size: 11.5px; line-height: 1.4; margin: 0;
+}
+.retro-page .retro-domain-legend-name { flex: 1 1 auto; min-width: 0; }
+.retro-page .retro-domain-legend-count { flex: 0 0 auto; color: var(--rp-dim); white-space: nowrap; }
+.retro-page .dom-chip {
+  display: inline-block; flex: 0 0 10px; width: 10px; height: 10px;
+  border: 1px solid var(--rp-box-line);
+}
+.retro-page .dom-chip-1 { background: #0a3fd0; }
+.retro-page .dom-chip-2 { background: #0f8f8c; }
+.retro-page .dom-chip-3 { background: #a87900; }
+.retro-page .dom-chip-4 { background: #6a3fa0; }
+html[data-theme="xp-dark"] .retro-page .dom-seg-1 { stroke: #5b8cff; }
+html[data-theme="xp-dark"] .retro-page .dom-seg-2 { stroke: #2bb3ae; }
+html[data-theme="xp-dark"] .retro-page .dom-seg-3 { stroke: #e0a83c; }
+html[data-theme="xp-dark"] .retro-page .dom-seg-4 { stroke: #a97fe0; }
+html[data-theme="xp-dark"] .retro-page .dom-chip-1 { background: #5b8cff; }
+html[data-theme="xp-dark"] .retro-page .dom-chip-2 { background: #2bb3ae; }
+html[data-theme="xp-dark"] .retro-page .dom-chip-3 { background: #e0a83c; }
+html[data-theme="xp-dark"] .retro-page .dom-chip-4 { background: #a97fe0; }
+.retro-page .retro-domain-panels { flex: 1 1 14rem; min-width: 0; display: grid; gap: 8px; }
+.retro-page .retro-domain-panel {
+  border: 1px solid var(--rp-box-line); border-radius: var(--rp-radius);
+  background: var(--rp-field-bg); padding: 8px 10px;
+}
+.retro-page .retro-domain-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0;
+  font-family: var(--rp-font); font-size: 12px; color: var(--rp-head);
+}
+.retro-page .retro-domain-count { flex: 0 0 auto; margin-left: auto; font-size: 11px; font-weight: 400; color: var(--rp-dim); }
+.retro-page .retro-domain-cats {
+  list-style: none; margin: 6px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 4px;
+  font-family: var(--rp-font); font-size: 11px; line-height: 1.4; color: var(--rp-ink);
+}
+.win .body .retro-page.retro-page .retro-domain-cats li {
+  border: 1px solid var(--rp-box-line); border-radius: 2px;
+  background: var(--rp-box-bg); padding: 2px 7px;
+  font-size: 11px; line-height: 1.4; margin: 0;
+}
+@media (max-width: 480px) {
+  .retro-page .retro-domain-donut { flex: 1 1 100%; }
+  .retro-page .retro-domain-count { margin-left: 0; }
+}
+
   /* ---- print: the four tabs, unfolded, on paper ------------------------
      A printed profile is a document, not an application: every panel opens,
      the navigation, the buttons and the scrolling go away, and each tab
@@ -1578,5 +1685,6 @@
     .win .body .retro-page .retro-cert,
     .win .body .retro-page .retro-case,
     .win .body .retro-page .retro-fit,
+    .win .body .retro-page .retro-domain-panel,
     .win .body .retro-page ul.skills-list > li { break-inside: avoid; }
   }

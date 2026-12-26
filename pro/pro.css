@@ -548,7 +548,7 @@ html[lang="en"] .fr-only {
    les deux colonnes se replient l'une sous l'autre, et l'ordre du document
    reste celui de la lecture : photo et nom, puis les phrases. */
 .hero {
-  padding-block: clamp(2rem, 6vw, 3.5rem) 0;
+  padding-block: calc(44px + clamp(1.25rem, 3.5vw, 2.25rem)) 0;
 }
 
 .hero-top {
@@ -575,7 +575,7 @@ html[lang="en"] .fr-only {
   flex: 0 0 auto;
   width: 112px;
   height: 112px;
-  border-radius: 22px;
+  border-radius: 12px;
   object-fit: cover;
   border: 1px solid var(--rule);
   background: var(--panel);
@@ -740,6 +740,31 @@ html:not(.js) .hero-chat-item {
   display: none;
 }
 
+.hero-links .hero-cta-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.hero-links .hero-cta-primary .i {
+  color: var(--on-accent);
+}
+
+.hero-links .hero-cta-primary:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.hero-links .hero-cta-primary:hover .i {
+  color: var(--bg);
+}
+
+html.js .hero-contact-nojs {
+  display: none;
+}
+
 .hero-top + .hero-links {
   /* Carte #125 : la rangee de liens remonte sous les colonnes, la pile du
      hero perd le declencheur du mode parti en pied de page. */
@@ -777,6 +802,11 @@ html:not(.js) .hero-chat-item {
 .status-dispo {
   color: var(--accent);
   font-weight: 600;
+}
+
+.status-dispo-lbl {
+  color: var(--ink-2);
+  font-weight: 400;
 }
 
 /* Carte #112 : dans le bloc identite, la ligne d'etat devient un bloc de
@@ -3077,7 +3107,7 @@ li.leaf:not([aria-selected="true"]):has(> ul.leaves:hover) {
   .hero-photo {
     width: 88px;
     height: 88px;
-    border-radius: 18px;
+    border-radius: 10px;
   }
 
   .facts {
@@ -3120,12 +3150,6 @@ li.leaf:not([aria-selected="true"]):has(> ul.leaves:hover) {
   .hero-links a {
     width: 100%;
     justify-content: flex-start;
-  }
-
-  /* #314 : le dernier element impair d une liste ne reste pas seul sur sa
-     ligne en demi-colonne : il prend les deux colonnes. */
-  .hero-links > li:nth-child(odd):last-child {
-    grid-column: 1 / -1;
   }
 
   .projet-meta,
@@ -3458,4 +3482,8 @@ html[data-rythme="1"] #domaines > .label::before {
    Mesure des deux largeurs : la barre fait 45 px a 360 comme a 1440. */
 html[data-nav="1"] main > section {
   scroll-margin-top: calc(44px + .5rem);
+}
+
+html[data-nav="1"] .skip:focus {
+  top: calc(44px + .5rem);
 }

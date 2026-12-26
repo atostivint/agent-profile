@@ -1,11 +1,11 @@
 /* Module nav : barre de navigation fine, fixee en haut de la fenetre. Carte
    #27, et elle seule.
-   Slot : #slot-nav, place en fin de <body>, hors du flux de lecture.
+   Slot : #slot-nav, place en debut de <body>, juste apres .skip, hors du flux de lecture.
    Charge par index.html (la page Pro, racine du site) en defer, apres pro.js, donc le document est pret.
 
    Ce que le module peint : une barre d'un seul tenant en haut de la fenetre qui
    liste six sections (Profil, Domaines, Projets, Parcours, Certifications,
-   Contact) et le lien vers la page A propos, souligne d'un segment d'accent celle
+   Contact) et le lien vers la page IA & telemetrie, souligne d'un segment d'accent celle
    qu'on lit, et se replie en bouton sur les ecrans etroits. Aucune sidebar, et
    aucun numero devant les libelles.
 
@@ -22,8 +22,7 @@
    - le rail de losanges de #74 est retire : six losanges dans la marge droite
      repetaient la meme information que les six libelles de la barre, et deux
      reperes pour une seule chose sont un repere de trop ;
-   - la barre s'efface au ras du haut du document et revient au premier pixel de
-     defilement (voir nav.css).
+   - la barre reste visible des le haut de la page (voir nav.css).
 
    Trois regles tenues ici, et pas ailleurs :
    - il n'ecrit que dans son slot, ne lit aucun autre module, ne touche ni
@@ -54,10 +53,9 @@
      de section est aria-hidden, il sort du calcul du nom, et une phrase
      sr-only y nomme la section courante ;
    - Alt+K atteint la barre depuis n'importe ou, et la combinaison est declaree
-     en aria-keyshortcuts. Les arrets de tabulation qui precedent la barre
-     restent le prix du slot fige en fin de <body> : le commentaire du
-     gestionnaire de touches dit pourquoi un lien d'evitement n'y changerait
-     rien.
+     en aria-keyshortcuts. Le slot vit en debut de <body>, juste apres .skip,
+     donc les commandes de la barre sont atteignables des le debut du parcours
+     clavier.
    Aucune region vivante dans ce module : un geste ne fait donc parler personne,
    et la barre n'ajoute pas de seconde voix a cote de celles de la page.
 
@@ -98,11 +96,10 @@
     { cle: 'contact', cible: 'contact', fr: 'Contact', en: 'Contact' }
   ];
 
-  /* La page A propos est une autre page, pas une section : elle a sa ligne dans
-     la meme liste, apres un filet qui la separe, et elle ne participe jamais au
-     calcul de la section courante. Carte #138 : le lien s'appelle "A propos",
-     plus "IA". */
-  var PAGE = { href: 'pro/ia.html', fr: 'À propos', en: 'About' };
+  /* La page IA & telemetrie est une autre page, pas une section : elle a sa
+     ligne dans la meme liste, apres un filet qui la separe, et elle ne
+     participe jamais au calcul de la section courante. */
+  var PAGE = { href: 'pro/ia.html', fr: 'IA & télémétrie', en: 'AI & telemetry' };
 
   /* Un id absent ne casse rien : on retire l'entree plutot que de laisser une
      ancre morte. "top" reste, il n'a pas besoin d'element. */
@@ -582,14 +579,9 @@
 
   /* ------------------------------------ atteindre la barre depuis le clavier */
 
-  /* Le slot est en fin de <body>, et le contrat le fige : les entrees sont donc
-     les derniers arrets de tabulation du document, sans aucun raccourci. Deux
-     voies etaient ouvertes : un lien d'evitement propre au module, ou une
-     combinaison documentee. Le lien d'evitement est ecarte, et pour une raison
-     mesurable : place dans ce slot, il serait lui aussi le dernier arret du
-     document, donc il n'eviterait rien. Une combinaison, elle, ne depend pas de
-     l'ordre du document : elle atteint la barre depuis n'importe ou dans la
-     page.
+  /* Historiquement le slot etait en fin de <body> ; la combinaison Alt+K reste
+     utile pour atteindre la barre depuis n'importe ou dans la page, sans
+     dependre de la position de defilement.
 
      Modificateur obligatoire, et pas une touche seule : pro.js tient deja une
      touche nue (X bascule le mode) et ignore les evenements qui portent Alt,

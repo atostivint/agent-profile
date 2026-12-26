@@ -421,6 +421,18 @@
   /* L'en-tete de colonnes (#136), decoratif : il nomme la geometrie, pas les
      faits. Ses libelles sont les seuls textes que ce module ecrit sans les
      lire dans le document ; la carte les impose. */
+  var barre = noeud('div', 'fr-bar');
+  var boutonTout = noeud('button', 'fr-all-toggle');
+  boutonTout.type = 'button';
+  boutonTout.setAttribute('data-all', 'false');
+  var libelleToutOuvrir = noeud('span', 'fr-all-open');
+  libelleToutOuvrir.appendChild(paireDeSpans({ fr: 'Tout déplier', en: 'Expand all' }));
+  var libelleToutFermer = noeud('span', 'fr-all-close');
+  libelleToutFermer.appendChild(paireDeSpans({ fr: 'Tout replier', en: 'Collapse all' }));
+  boutonTout.appendChild(libelleToutOuvrir);
+  boutonTout.appendChild(libelleToutFermer);
+  barre.appendChild(boutonTout);
+
   var tete = noeud('div', 'fr-head');
   tete.setAttribute('aria-hidden', 'true');
   var teteGauche = noeud('span', 'fr-head-left');
@@ -439,6 +451,8 @@
      dans sa liste imbriquee ; une rangee de formation seule porte la sienne. */
   var reperes = [];
   var compteur = 0;
+  var expIndex = 0;
+  var boutonsEtapes = [];
 
   /* Le troncon porte un seul controle, pose sur l'axe a l'endroit de la
      premiere etape pliee. Le libelle tire ses annees et son compte des entrees
@@ -499,10 +513,15 @@
   rangees.forEach(function (rangee) {
     compteur += 1;
     var base = 'fr-etape-' + compteur;
+    var ouvrirParDefaut = false;
+    if (rangee.experience) {
+      ouvrirParDefaut = !!(rangee.experience.perimetre && expIndex < 3);
+      expIndex += 1;
+    }
     var item = noeud('li', 'fr-step');
     item.setAttribute('data-kind', rangee.experience ? 'experience' : 'formation');
     item.setAttribute('data-node', rangee.noeud);
-    item.setAttribute('data-open', 'false');
+    item.setAttribute('data-open', ouvrirParDefaut ? 'true' : 'false');
     if (estPliant(rangee)) {
       /* Les trois etapes restent dans la liste, avec leurs noeuds, leurs
          accroches de competences et leurs toggles de detail : seul le repli les
@@ -575,8 +594,9 @@
         var bouton = noeud('button', 'fr-toggle');
         bouton.type = 'button';
         bouton.id = base + '-bouton';
-        bouton.setAttribute('aria-expanded', 'false');
+        bouton.setAttribute('aria-expanded', ouvrirParDefaut ? 'true' : 'false');
         bouton.setAttribute('aria-controls', base + '-detail');
+        boutonsEtapes.push(bouton);
         var libelle = noeud('span', 'fr-label');
         libelle.appendChild(paireDeSpans(rangee.experience.titre));
         var chevron = noeud('span', 'fr-chev');
@@ -644,6 +664,7 @@
   }
 
   racine.appendChild(piste);
+  racine.appendChild(barre);
   racine.appendChild(tete);
   racine.appendChild(listeFrise);
   slot.appendChild(racine);
@@ -694,17 +715,31 @@
     frame = window.requestAnimationFrame(ajusterPiste);
   }
 
-  function basculer(bouton, ouvrir) {
+  function synchroniserTout() {
+    var aDesControles = boutonsEtapes.length > 0 || !!boutonPli;
+    var toutOuvert = aDesControles && boutonsEtapes.every(function (btn) {
+      return btn.getAttribute('aria-expanded') === 'true';
+    });
+    if (toutOuvert && boutonPli) {
+      toutOuvert = boutonPli.getAttribute('aria-expanded') === 'true';
+    }
+    boutonTout.setAttribute('data-all', toutOuvert ? 'true' : 'false');
+  }
+
+  function basculer(bouton, ouvrir, sansSync) {
     var item = bouton.closest('.fr-step');
     if (!item) {
       return;
     }
     item.setAttribute('data-open', ouvrir ? 'true' : 'false');
     bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
-    redemander();
+    if (!sansSync) {
+      synchroniserTout();
+      redemander();
+    }
   }
 
-  function basculerPli(ouvrir) {
+  function basculerPli(ouvrir, sansSync) {
     if (!pli || !boutonPli) {
       return;
     }
@@ -713,8 +748,23 @@
     boutonPli.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
     /* Le bouton est un bouton natif : Entree et Espace declenchent ce clic,
        et le focus visible vient de la regle :focus-visible de pro.css. */
-    redemander();
+    if (!sansSync) {
+      synchroniserTout();
+      redemander();
+    }
   }
+
+  boutonTout.addEventListener('click', function () {
+    var cible = boutonTout.getAttribute('data-all') !== 'true';
+    if (boutonPli) {
+      basculerPli(cible, true);
+    }
+    boutonsEtapes.forEach(function (btn) {
+      basculer(btn, cible, true);
+    });
+    synchroniserTout();
+    redemander();
+  });
 
   listeFrise.addEventListener('click', function (ev) {
     var repli = ev.target.closest ? ev.target.closest('.fr-fold-toggle') : null;
@@ -799,6 +849,7 @@
     new window.ResizeObserver(redemander).observe(racine);
   }
 
+  synchroniserTout();
   ajusterPiste();
 
   /* ----------------------------------- l'identite des etapes, pour le vivier */

@@ -107,7 +107,7 @@ qui réordonne une fois, après les six lots.
 
 | Carte | Sujet | CSS et JS | Slots | Emplacement |
 | ----- | ----- | --------- | ----- | ----------- |
-| #27 | navigation rapide flottante | `css/nav.css`, `js/nav.js` | `#slot-nav` | fin de `<body>`, avant `#slot-retro-boot` : hors du flux, barre fixe à dessiner |
+| #27 | navigation rapide flottante | `css/nav.css`, `js/nav.js` | `#slot-nav` | début de `<body>`, juste après `<a class="skip">` : hors du flux, barre fixe à dessiner |
 | #28 | donut équilibré et liste à survol | `css/domains.css`, `js/domains.js` | `#slot-domains` | fin de `<section id="domaines">`, après les sources de la couche machine |
 | #32 | frise Parcours verticale | `css/timeline.css`, `js/timeline.js` | `#slot-timeline` | fin de `<section id="parcours">`, après les sources : le `<ol class="timeline">` reste la source des entrées |
 | #33 | repères animés, cartes de certifications, fenêtre Coco | `css/certs-coco.css`, `js/certs-coco.js` | `#slot-reperes`, `#slot-certs`, `#slot-coco` | fin de `<section id="reperes">`, fin de `<section id="certifications">`, pied juste après `<p class="coco">` |

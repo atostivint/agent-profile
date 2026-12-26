@@ -1,11 +1,11 @@
 /* Module nav : barre de navigation fine, fixee en haut de la fenetre. Carte #27,
    et elle seule.
 
-   Slot : #slot-nav, place en fin de <body>, hors du flux de lecture. Le slot
-   reste en display: contents (pro/pro.css) : il ne peint rien, et sans
-   JavaScript il reste vide, donc invisible. Le module n'existe pas du tout sans
-   script : c'est le repli choisi, la page garde ses ancres et son lien
-   d'evitement.
+   Slot : #slot-nav, place en debut de <body>, juste apres le lien
+   d'evitement (.skip), hors du flux de lecture. Le slot reste en
+   display: contents (pro/pro.css) : il ne peint rien, et sans JavaScript il
+   reste vide, donc invisible. Le module n'existe pas du tout sans script :
+   c'est le repli choisi, la page garde ses ancres et son lien d'evitement.
 
    Carte #68 : la pilule flottante du bas disparait. Elle chevauchait le texte
    qu'on lisait, ses entrees portaient des numeros de section qui ne
@@ -23,16 +23,14 @@
    modale UAC piege le focus, elle doit rester devant et au-dessus : rien ici ne
    monte plus haut.
 
-   La barre survole le haut du flux, donc elle ne doit rien masquer pour de bon,
-   et deux mesures le tiennent. Au ras du haut du document elle s'efface
-   (translateY de sa propre hauteur, voir [data-nav-top] plus bas) : la premiere
-   ligne du hero reste entiere au chargement, et le lien d'evitement, qui vit
-   lui aussi au ras du haut en position absolue avec la place 10 du contrat,
-   n'est jamais recouvert quand il prend le focus. Et scroll-margin-top vit dans
-   pro/pro.css sous l'attribut que ce module pose sur <html> : une ancre arret
-   donc la section visee sous la barre au lieu de derriere elle. Le module ne
-   style aucune section : il pose un attribut, la feuille partagee peint le
-   retrait, exactement comme le rythme des chapitres de #74. */
+   La barre est visible des le haut de la page et ne doit rien masquer : le
+   retrait haut de .hero (pro/pro.css) reserve sa hauteur, le lien d'evitement
+   prend son focus sous elle sous html[data-nav="1"] (.skip:focus), et
+   scroll-margin-top vit dans pro/pro.css sous l'attribut que ce module pose
+   sur <html> : une ancre arrete donc la section visee sous la barre au lieu de
+   derriere elle. Le module ne style aucune section : il pose un attribut, la
+   feuille partagee peint le retrait, exactement comme le rythme des chapitres
+   de #74. */
 
 /* Le talon (.nav-gap) reste dans le DOM, masque, et il ne prend donc aucun
    pixel : il rendait au contenu la hauteur de la pilule basse qui le survolait,
@@ -68,27 +66,13 @@
   backdrop-filter: blur(8px);
   font-family: var(--mono);
   font-variant-ligatures: none;
-  transform: translateY(0);
-  transition: transform .16s ease;
+  transition: box-shadow .16s ease;
 }
 
-/* Au ras du haut du document, la barre s'efface. Le hero garde sa premiere
-   ligne entiere, le lien d'evitement garde sa place au-dessus d'elle, et la
-   barre revient au premier pixel de defilement, c'est a dire des qu'il y a du
-   texte a survoler. :focus-within la ramene aussi : un parcours au clavier qui
-   entre dans la barre ne peut pas entrer dans une boite invisible, donc la
-   regle passe apres celle-ci et l'emporte.
-
-   Ce n'est pas une animation gratuite : elle repond a une mesure. A 360 px, le
-   retrait haut du hero vaut 32 px et la barre 44, donc une barre peinte des le
-   chargement couvrirait 12 px de son etiquette ; et le lien d'evitement, qui
-   s'affiche a 8 px du haut quand il prend le focus, passerait derriere elle. */
-.nav-dock[data-nav-top="true"] {
-  transform: translateY(-100%);
-}
-
-.nav-dock[data-nav-top="true"]:focus-within {
-  transform: translateY(0);
+/* La barre reste toujours visible des scroll=0. Une fois le defilement
+   entame, une legere ombre la detache du contenu qui passe dessous. */
+.nav-dock[data-nav-top="false"] {
+  box-shadow: var(--shadow);
 }
 
 /* ---------------------------------------------------------------- les liens */
@@ -145,8 +129,8 @@
   outline-offset: -2px;
 }
 
-/* Le lien vers la page A propos n'est pas une ancre de cette page : un filet
-   le separe des sections, et c'est la seule distinction qu'il recoit. */
+/* Le lien vers la page IA & telemetrie n'est pas une ancre de cette page :
+   un filet le separe des sections, et c'est la seule distinction qu'il recoit. */
 .nav-item-page {
   margin-inline-start: .25rem;
   border-inline-start: 1px solid var(--nav-line);
@@ -299,7 +283,8 @@
   transform: rotate(-135deg);
 }
 
-/* Sous 44rem, sept libelles ne tiennent pas en une ligne lisible : la barre
+/* Sous 54rem, le libelle IA & telemetrie, six ancres et les trois commandes
+   de droite ne tiennent pas en une ligne confortable sur tablette : la barre
    garde sa hauteur et sa place, mais elle ne peint que le bouton, qui nomme la
    section courante. Le panneau s'ouvre sous elle, sur toute la largeur, et se
    referme au choix d'une entree, a Echap ou a un clic dehors (voir nav.js).
@@ -307,7 +292,7 @@
    La boite du bouton occupe toute la barre : la cible tactile fait 44 px de
    haut sur la largeur de la fenetre, et le libelle de section ne peut donc pas
    deplacer un bord. */
-@media (max-width: 43.99em) {
+@media (max-width: 53.99em) {
   .nav-dock {
     padding-inline: var(--pad);
   }

@@ -338,6 +338,7 @@ html[lang="en"] .fr-only { display: none; }
 </head>
 <body>
 <a class="skip" href="#contenu"><span class="l-fr" lang="fr">Aller au contenu</span><span class="l-en" lang="en">Skip to content</span></a>
+<div id="slot-nav" class="pro-slot" data-slot="nav"></div>
 
 
 <header class="hero">
@@ -357,7 +358,7 @@ html[lang="en"] .fr-only { display: none; }
              statut du modele, "sur demande" / "on request", pas un etat
              d'emploi invente. -->
         <p class="status">
-          <span class="status-dispo"><span class="l-fr" lang="fr">sur demande</span><span class="l-en" lang="en">on request</span></span>
+          <span class="status-dispo-line"><span class="status-dispo-lbl"><span class="l-fr" lang="fr">Disponibilité : </span><span class="l-en" lang="en">Availability: </span></span><span class="status-dispo"><span class="l-fr" lang="fr">sur demande</span><span class="l-en" lang="en">on request</span></span></span>
           <span class="status-sep" aria-hidden="true">/</span>
           <span><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z" class="i-veil"/><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg><span class="l-fr" lang="fr">Rennes / Paris / Télétravail&#160;UE</span><span class="l-en" lang="en">Rennes / Paris / Remote EU</span></span>
           <span class="status-sep" aria-hidden="true">/</span>
@@ -376,7 +377,7 @@ html[lang="en"] .fr-only { display: none; }
     <div class="hero-say">
       <!-- Carte #137 : l'intro est reecrite courte, sur le texte valide par
            Alexandre ; la mention des captures de paquets est supprimee sans
-           remplacement. Le lien "mode administrateur" de la derniere phrase
+           remplacement. Le lien "mode agent" de la derniere phrase
            est un lien inline comme le declencheur Coco (carte #121) : sans
            JavaScript il mene a ia.html, avec JavaScript le script de fin de
            page lui donne le meme geste que le declencheur du mode. Revue
@@ -384,75 +385,23 @@ html[lang="en"] .fr-only { display: none; }
            Administrateur, ou le geste serait l'inverse du libelle. -->
       <p class="hero-lead"><span class="l-fr" lang="fr">Bonjour, je m'appelle Alexandre Tostivint. Je travaille depuis plus de 10 ans dans l'IT, dont 8+ ans dans le cloud (AWS, Azure, GCP).</span><span class="l-en" lang="en">Hi, I'm Alexandre Tostivint. I have spent 10+ years in IT, 8+ of them in cloud (AWS, Azure, GCP).</span></p>
       <p class="hero-lead"><span class="l-fr" lang="fr">Je propose mes services pour construire les technologies de demain avec l'expertise que je possède déjà : DevOps, systèmes agentiques (MCP, RAG) et développement assisté par IA. Basé à Rennes, je suis ouvert aux postes hybrides ou distants à Rennes et Paris.</span><span class="l-en" lang="en">I offer my services to build tomorrow's technologies with the expertise I already have: DevOps, agentic systems (MCP, RAG) and AI-assisted development. Based in Rennes, I am open to hybrid or remote roles in Rennes and Paris.</span></p>
-      <p class="hero-lead"><span class="l-fr" lang="fr">Vous voulez en savoir plus ? Je vous laisse lire<span class="mode-lien-clause">, ou passer en <a href="pro/ia.html" class="mode-lien" aria-haspopup="dialog">mode administrateur</a></span>.</span><span class="l-en" lang="en">Want to know more? Read on<span class="mode-lien-clause">, or switch to <a href="pro/ia.html" class="mode-lien" aria-haspopup="dialog">administrator mode</a></span>.</span></p>
+      <p class="hero-lead"><span class="l-fr" lang="fr">Vous voulez en savoir plus ? Je vous laisse lire<span class="mode-lien-clause">, ou passer en <a href="pro/ia.html" class="mode-lien" aria-haspopup="dialog">mode agent</a></span>.</span><span class="l-en" lang="en">Want to know more? Read on<span class="mode-lien-clause">, or switch to <a href="pro/ia.html" class="mode-lien" aria-haspopup="dialog">agent mode</a></span>.</span></p>
     </div>
   </div>
 
-  <!-- Carte #125 : la rangee de liens facon Linktree. Chaque destination est
-       un <li> autonome dans cette liste, et l'ordre des <li> est l'ordre
-       d'affichage. Pour ajouter un lien, copier un <li> existant et changer
-       quatre choses : le href, l'icone (cartouche Phosphor 256, aria-hidden,
-       dessinee dans le meme langage que les autres), le libelle en paire
-       l-fr / l-en, et l'infobulle en paire data-tooltip-fr / data-tooltip-en.
-       Pour retirer un lien, supprimer son <li>. Aucune centralisation des
-       liens du hero n'existe dans data/content-model.json (le bloc hero du
-       modele ne porte pas de liste de liens, et le model gate impose ses
-       chemins declares) : la liste vit donc ici, dans un HTML clair et
-       commente, et la page reste complete sans JavaScript. Carte #150 : la
-       rangee s'organise desormais en deux lignes logiques, portees par deux
-       listes fraternelles (profil et contact, puis site, langue et agent) ;
-       la recette ci-dessus vaut pour chacune. -->
+  <!-- Une seule rangee d'actions : quatre destinations visibles avec ou sans
+       JavaScript. Le chat direct remplace le lien d'ancre #contact quand
+       JavaScript est actif ; sans JavaScript, Me joindre sert de repli
+       principal. Les liens secondaires restent CV (PDF), GitHub et LinkedIn.
+       Les autres commandes (langue, theme, IA & telemetrie) vivent dans la
+       barre du haut, et le mode agent reste accessible depuis l'intro, le
+       pied de page ou la touche X. -->
   <ul class="hero-links">
+    <li class="hero-chat-item"><button type="button" class="hero-chat hero-cta-primary" data-crisp-open data-tooltip-fr="Ouvre le chat direct avec Alexandre (Crisp), pas un robot" data-tooltip-en="Opens the direct chat with Alexandre (Crisp), not a bot"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M56,32H200a24,24,0,0,1,24,24v96a24,24,0,0,1-24,24H120l-48,40v-40H56a24,24,0,0,1-24-24V56a24,24,0,0,1,24-24Z"/></svg><span class="l-fr" lang="fr">Discuter en direct</span><span class="l-en" lang="en">Direct chat</span></button></li>
+    <li class="hero-contact-nojs"><a href="#contact" class="hero-cta-primary" data-tooltip-fr="Va à la section contact de cette page" data-tooltip-en="Goes to the contact section of this page"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M40,56h176a16,16,0,0,1,16,16v112a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56Zm0,16v112h176V72Z"/><path d="M40,72l88,64 88-64v16l-88,64-88-64Z"/></svg><span class="l-fr" lang="fr">Me joindre</span><span class="l-en" lang="en">Get in touch</span></a></li>
     <li><a href="https://cv.alexandre.tostivint.bzh/resume.pdf" data-tooltip-fr="Ouvre le CV en PDF" data-tooltip-en="Opens the PDF resume"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,88H152V32Z" class="i-veil"/><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>CV (PDF)</a></li>
     <li><a href="https://github.com/atostivint" data-tooltip-fr="Ouvre mon profil GitHub" data-tooltip-en="Opens my GitHub profile"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,104v8a48,48,0,0,1-48,48H136a32,32,0,0,1,32,32v40H104V192a32,32,0,0,1,32-32H112a48,48,0,0,1-48-48v-8a49.28,49.28,0,0,1,8.51-27.3A51.92,51.92,0,0,1,76,32a52,52,0,0,1,43.83,24h32.34A52,52,0,0,1,196,32a51.92,51.92,0,0,1,3.49,44.7A49.28,49.28,0,0,1,208,104Z" class="i-veil"/><path d="M208.3,75.68A59.74,59.74,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58,58,0,0,0,208.3,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.76,41.76,0,0,1,200,104Z"/></svg>GitHub</a></li>
     <li><a href="https://www.linkedin.com/in/alexandretostivint/" data-tooltip-fr="Ouvre mon profil LinkedIn" data-tooltip-en="Opens my LinkedIn profile"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,40V216a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8H216A8,8,0,0,1,224,40Z" class="i-veil"/><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>LinkedIn</a></li>
-    <!-- Carte #112 : chaque lien d'action porte son icone et son infobox.
-         Les deux icones ci-dessous sont dessinees dans le meme langage que
-         les Phosphor regular de la page (cartouche 256, trait de 16), en
-         geometrie simple et verifiable : enveloppe pour Me joindre, puce
-         pour la page A propos de cette page. L'infobox est le title que
-         pro.js pose depuis les paires data-tooltip-fr / data-tooltip-en,
-         dans la langue du document. -->
-    <li><a href="#contact" data-tooltip-fr="Va à la section contact de cette page" data-tooltip-en="Goes to the contact section of this page"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M40,56h176a16,16,0,0,1,16,16v112a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56Zm0,16v112h176V72Z"/><path d="M40,72l88,64 88-64v16l-88,64-88-64Z"/></svg><span class="l-fr" lang="fr">Me joindre</span><span class="l-en" lang="en">Get in touch</span></a></li>
-    <!-- Carte #143 : acces rapide au chat direct depuis le hero, a cote de
-         Me joindre. Bouton et non lien : js/crisp.js charge le widget au clic
-         et l'ouvre en une fois ; sans JavaScript l'element est masque (regle
-         html:not(.js) de pro.css), comme les commandes de la carte de visite.
-         Le svg inline evite la pose du pastillon .crisp-ic par js/crisp.js.
-         L'infobulle precise qu'il s'agit d'un chat direct avec Alexandre,
-         pas d'un robot. Le mot direct figure dans les deux langues de la
-         paire : absent du cote anglais, il deviendrait un marqueur que le
-         controle 5 de la porte oppose aux textes de slot restes en anglais. -->
-    <li class="hero-chat-item"><button type="button" class="hero-chat" data-crisp-open data-tooltip-fr="Ouvre le chat direct avec Alexandre (Crisp), pas un robot" data-tooltip-en="Opens the direct chat with Alexandre (Crisp), not a bot"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M56,32H200a24,24,0,0,1,24,24v96a24,24,0,0,1-24,24H120l-48,40v-40H56a24,24,0,0,1-24-24V56a24,24,0,0,1,24-24Z"/></svg><span class="l-fr" lang="fr">Discuter en direct</span><span class="l-en" lang="en">Direct chat</span></button></li>
-  </ul>
-  <!-- Carte #150 : deuxieme ligne logique de la rangee, dans une seconde
-       liste frerelle : le site (A propos de cette page), la langue
-       (English? / Francais?) et l'agent (Mode agent). Meme recette
-       d'extension que la premiere liste (carte #125). -->
-  <ul class="hero-links">
-    <!-- Carte #125 : le libelle "Comment je travaille avec l'IA" devient
-         "A propos de cette page". Le href reste ia.html, la page qui dit
-         comment je travaille avec l'IA ; l'infobulle la decrit, le libelle
-         la nomme autrement. -->
-    <li><a href="pro/ia.html" data-tooltip-fr="Ouvre la page ia.html sur ma façon de travailler avec l'IA" data-tooltip-en="Opens the ia.html page on how I work with AI"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M72,56h112a16,16,0,0,1,16,16v112a16,16,0,0,1-16,16H72a16,16,0,0,1-16-16V72A16,16,0,0,1,72,56Zm0,16v112h112V72Z"/><path fill-rule="evenodd" d="M112,100h32a12,12,0,0,1,12,12v32a12,12,0,0,1-12,12h-32a12,12,0,0,1-12-12v-32a12,12,0,0,1,12-12Zm0,12v32h32v-32Z"/><path d="M83,32h10v24H83zM123,32h10v24h-10zM163,32h10v24h-10zM83,200h10v24H83zM123,200h10v24h-10zM163,200h10v24h-10zM32,83h24v10H32zM32,123h24v10H32zM32,163h24v10H32zM200,83h24v10h-24zM200,123h24v10h-24zM200,163h24v10h-24z"/></svg><span class="l-fr" lang="fr">À propos de cette page</span><span class="l-en" lang="en">About this page</span></a></li>
-    <!-- Carte #138 : bascule de langue dans la rangee du hero. Le libelle dit
-         l'action dans la langue de la page (English? en francais, Francais?
-         en anglais) par sa paire l-fr / l-en, que la feuille de langue
-         affiche ; le clic emprunte le meme mecanisme que les boutons FR / EN
-         de la nav : nav.js clique le bouton [data-lang-set] de la langue
-         opposee, et pro.js applique la bascule. Sans JavaScript le bouton ne
-         peut pas basculer, donc il ne peint pas (pro.css). -->
-    <li><button type="button" class="hero-lang" data-tooltip-fr="Passe la page en anglais" data-tooltip-en="Switches the page to French"><span class="l-fr" lang="fr">English?</span><span class="l-en" lang="en">Français?</span></button></li>
-    <!-- Carte #150 : le bouton Mode agent quitte la zone d'actions sous
-         l'intro (carte #137) pour la deuxieme ligne de la rangee, ou les
-         regles .hero-links button (carte #138) lui donnent la puce carree
-         des voisins. Sans JavaScript la regle html:not(.js) masque son
-         <li> : aucune commande morte. Revue r137, tenue ici : masque aussi
-         en mode Administrateur (regle xray de la feuille), ou son libelle
-         statique dirait l'inverse de l'action ; aria-haspopup decrit la
-         boite UAC qu'il ouvre en mode Humain. Le clic transmet toujours au
-         declencheur #mode-trigger (script de fin de page, carte #137). -->
-    <li class="hero-mode-item"><button type="button" class="mode-trigger" id="hero-mode-btn" aria-haspopup="dialog"><svg class="i" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" class="i-veil"/><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg><span class="l-fr" lang="fr">Mode agent</span><span class="l-en" lang="en">Agent mode</span></button></li>
   </ul>
 
   <!-- Carte #125 : le declencheur du mode administrateur a quitte le hero.
@@ -2222,10 +2171,9 @@ html[lang="en"] .fr-only { display: none; }
   rôles status, et pro.js les lit dans le DOM : le libellé d'un bouton et son
   annonce n'ont qu'une seule source. -->
 
-<!-- Slots des deux modules de la couche systeme, en fin de body et hors du flux
-     de lecture : la barre de navigation rapide (#27) puis le pop-up de demarrage
-     (#6). Vides, donc sans boite. Voir pro/MODULES.md. -->
-<div id="slot-nav" class="pro-slot" data-slot="nav"></div>
+<!-- Slot du module de demarrage Windows XP (#6), en fin de body et hors du flux
+     de lecture. #slot-nav (#27) est place en haut de body, juste apres .skip.
+     Vide, donc sans boite. Voir pro/MODULES.md. -->
 <div id="slot-retro-boot" class="pro-slot" data-slot="retro-boot"></div>
 
 <div class="boot-veil" aria-hidden="true"></div>
@@ -2367,17 +2315,16 @@ html[lang="en"] .fr-only { display: none; }
 })();
 </script>
 <script>
-/* Carte #137 : le lien inline "mode administrateur" de l'intro et le bouton
-   "Mode agent" du hero ouvrent le panneau Agent & WebMCP par le meme geste
-   que le declencheur du pied de page. pro.js branche tout sur #mode-trigger
-   (boite UAC en mode Humain, retour en Humain quand le mode Administrateur
-   est actif) : ces deux commandes ne font que lui transmettre le clic. Un
-   clic modifie (nouvel onglet) suit le href, comme pour le lien Coco. Sans
-   JavaScript, le lien mene a ia.html et le bouton est masque par la feuille. */
+/* Carte #137 : le lien inline "mode agent" de l'intro ouvre le panneau
+   Agent & WebMCP par le meme geste que le declencheur du pied de page.
+   pro.js branche tout sur #mode-trigger (boite UAC en mode Humain, retour
+   en Humain quand le mode Administrateur est actif) : cette commande ne fait
+   que lui transmettre le clic. Un clic modifie (nouvel onglet) suit le href,
+   comme pour le lien Coco. Sans JavaScript, le lien mene a ia.html. */
 (function () {
   var declencheur = document.getElementById('mode-trigger');
   if (!declencheur) { return; }
-  var commandes = document.querySelectorAll('.mode-lien, #hero-mode-btn');
+  var commandes = document.querySelectorAll('.mode-lien');
   Array.prototype.forEach.call(commandes, function (commande) {
     commande.addEventListener('click', function (ev) {
       if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) {
@@ -2391,19 +2338,19 @@ html[lang="en"] .fr-only { display: none; }
 </script>
 <script>
 /* Carte #150 : le bouton "Revenir au site normal" du panneau Agent & WebMCP
-   transmet son clic au declencheur du mode (#mode-trigger), le meme geste
-   que le bouton "Mode agent" (carte #137) : en mode Administrateur ce clic
-   repasse en mode Humain, et le panneau se referme avec lui. Le focus ne
-   reste pas sur un bouton qui disparait : il revient sur le bouton
-   "Mode agent" de la rangee du hero, redevenu visible dans le meme geste. */
+   transmet son clic au declencheur du mode (#mode-trigger) : en mode
+   Administrateur ce clic repasse en mode Humain, et le panneau se referme
+   avec lui. Le focus ne reste pas sur un bouton qui disparait : il revient
+   sur le lien "mode agent" visible dans l'intro (ou sur #mode-trigger). */
 (function () {
   var bouton = document.getElementById('agent-portal-quit');
   var declencheur = document.getElementById('mode-trigger');
-  var retour = document.getElementById('hero-mode-btn');
   if (!bouton || !declencheur) { return; }
   bouton.addEventListener('click', function (ev) {
     if (ev.button !== 0) { return; }
     declencheur.click();
+    var lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
+    var retour = document.querySelector('.hero-say .l-' + lang + ' .mode-lien') || declencheur;
     if (retour && retour.focus) { retour.focus(); }
   });
 })();

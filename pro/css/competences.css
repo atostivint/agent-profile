@@ -108,6 +108,8 @@
      La table est visible immediatement, comme dans la page sans JavaScript. */
 }
 
+#competences .cp-table[hidden] { display: none; }
+
 #competences .cp-row {
   display: grid;
   /* #167 : premiere colonne elargie (210 -> 230 px) pour que les libelles longs
@@ -222,11 +224,15 @@
 
 #competences .cp-chip-doc {
   cursor: pointer;
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+  border-bottom-style: dotted;
   transition: background-color .16s ease, color .16s ease, border-color .16s ease;
 }
 
 #competences .cp-chip-doc:hover,
 #competences .cp-chip-doc.is-lu {
+  border-style: solid;
   border-color: var(--accent);
   background-color: var(--sel);
   color: var(--ink);

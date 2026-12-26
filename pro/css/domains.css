@@ -144,7 +144,7 @@ html #slot-domains [hidden] {
   display: flex;
   gap: 0;
   align-items: stretch;
-  min-height: 216px;
+  min-height: 0;
   min-width: 0;
   container-type: inline-size;
 }
@@ -290,12 +290,21 @@ html #slot-domains [hidden] {
   position: absolute;
   top: .95rem;
   right: .85rem;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   transform: rotate(45deg);
-  border: 1px solid var(--ink-3);
+  border: 1.5px solid var(--ink-3);
   background-color: transparent;
-  transition: background-color .18s ease, border-color .18s ease;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+#slot-domains .dm-pane:not(.is-open):hover .dm-pane-pip {
+  border-color: var(--accent);
+  transform: rotate(45deg) scale(1.15);
+}
+
+#slot-domains .dm-pane:not(.is-open):hover .dm-pane-name {
+  color: var(--accent);
 }
 
 #slot-domains .dm-pane.is-open .dm-pane-pip {
@@ -381,12 +390,11 @@ html #slot-domains [hidden] {
 #slot-domains .dm-chips {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 7px;
   margin: 0;
-  margin-top: auto;
+  margin-top: .65rem;
   padding: 0;
-  padding-top: .5rem;
   list-style: none;
 }
 
@@ -425,11 +433,15 @@ html #slot-domains [hidden] {
 
 #slot-domains .dm-chip {
   cursor: pointer;
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+  border-bottom-style: dotted;
   transition: border-color .16s ease, background-color .16s ease, color .16s ease;
 }
 
 #slot-domains .dm-chip:hover,
 #slot-domains .dm-chip.is-lu {
+  border-style: solid;
   border-color: var(--accent);
   background-color: var(--sel);
   color: var(--ink);

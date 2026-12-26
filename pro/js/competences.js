@@ -28,18 +28,18 @@
      un fait sur la personne. */
   var MOTS = {
     fr: {
-      filtrer: 'Filtrer les compétences',
+      filtrer: 'Filtrer (AWS, Terraform, RAG)',
       replier: 'Replier',
-      afficher: 'Afficher',
+      afficher: 'Afficher tout',
       affichees: 'compétences affichées',
       une: 'compétence affichée',
       dans: 'dans',
       categories: 'catégories'
     },
     en: {
-      filtrer: 'Filter skills',
+      filtrer: 'Filter (AWS, Terraform, RAG)',
       replier: 'Collapse',
-      afficher: 'Show',
+      afficher: 'Show all',
       affichees: 'skills shown',
       une: 'skill shown',
       dans: 'in',
@@ -114,13 +114,15 @@
      filet de la barre. Aucun cadre ajoute par le script : la barre et la table
      sont deja la, dans .cp-root, ecrites dans le HTML statique. */
 
-  var ouvert = true;
+  var totalItems = table.querySelectorAll('.cp-item').length;
+  var ouvert = false;
+  table.hidden = true;
   var dernierFiltre = '';
   var courant = null;
   var epingle = null;
 
   function ecrireBouton() {
-    bouton.textContent = ouvert ? mot('replier') : mot('afficher');
+    bouton.textContent = ouvert ? mot('replier') : (mot('afficher') + ' (' + totalItems + ')');
     bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
   }
 
@@ -148,7 +150,7 @@
     /* Annonce apres chaque filtrage, y compris quand on efface le champ :
        le compteur doit toujours dire ce qui est a l'ecran, pas le geste
        precedent. Au chargement aucun filtre n'a eu lieu, donc rien n'est dit. */
-    if (live && (terme || dernierFiltre)) {
+    if (ouvert && live && (terme || dernierFiltre)) {
       var phrase = visibles + ' ' + mot(visibles > 1 ? 'affichees' : 'une');
       if (!terme) { phrase += ' ' + mot('dans') + ' ' + lignesVisibles + ' ' + mot('categories'); }
       if (phrase !== dernierFiltre) { live.textContent = phrase; dernierFiltre = phrase; }
@@ -208,12 +210,24 @@
   bouton.addEventListener('click', function () {
     ouvert = !ouvert;
     table.hidden = !ouvert;
-    recherche.hidden = !ouvert;
     ecrireBouton();
-    if (!ouvert) { cacher(); }
+    if (ouvert && recherche.value) {
+      recherche.value = '';
+      filtrer();
+    } else if (!ouvert) {
+      cacher();
+    }
   });
 
-  recherche.addEventListener('input', filtrer);
+  recherche.addEventListener('input', function () {
+    var terme = norm(recherche.value || '');
+    if (terme && !ouvert) {
+      ouvert = true;
+      table.hidden = false;
+      ecrireBouton();
+    }
+    filtrer();
+  });
 
   table.addEventListener('pointerover', function (ev) {
     if (!ev.target || typeof ev.target.closest !== 'function') { return; }

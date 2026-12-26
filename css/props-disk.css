@@ -986,7 +986,7 @@ html[data-page="stats"] *{ box-sizing:border-box; }
   box-shadow:inset 1px 1px 3px rgba(16,24,40,.35);
 }
   html[data-page="stats"][data-theme="xp"] .sandbox-out{
-  background:#ffffff; color:#000000; border-left:1px solid #d6d2c2;
+  background:#ffffff; color:#000000;
 }
   html[data-page="stats"][data-theme="xp"] .sandbox-btn code{ font-family:"Courier New", monospace; }
   /* XP dark (Royale Noir): the dark dialog buttons of the sheet. */

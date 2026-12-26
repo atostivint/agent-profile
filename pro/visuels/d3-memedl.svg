@@ -1,110 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
-  <!-- Figure D3 de l'explorateur, carte at-agent-profile#79. Contenu recopie de
-       at-agent-profile#76, noeud par noeud, sur le README de memedl.
-       Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
-       pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
-       Geometrie seule dans le style inline du jeton, jamais une teinte.
-       Cinq etages, 34 px entre deux etages, rayon 5, trait 1,5. L'etage 4 est
-       l'embranchement a trois : les trois branches partent du meme point et se
-       rejoignent, donc la figure ne se lit pas comme une rangee de trois cases. -->
-  <title>
-    <tspan class="l-fr" lang="fr">memedl : d'un partage X ou Instagram au dossier Memes du NAS</tspan>
-    <tspan class="l-en" lang="en">memedl: from an X or Instagram share to the Memes folder on the NAS</tspan>
-  </title>
-  <desc>
-    <tspan class="l-fr" lang="fr">Cinq étages. Le partage X ou Instagram arrive par le topic ntfy, memedl-ntfy en extrait la première URL et la poste sur POST /hook, la file sérielle prend le relais. Puis trois branches partent du même point : photo par gallery-dl, vidéo par yt-dlp en bv*+ba, GIF par ffprobe sans audio puis ffmpeg. Les trois branches se rejoignent sur le dossier Memes du NAS, avec renommage atomique.</tspan>
-    <tspan class="l-en" lang="en">Five stages. The X or Instagram share arrives on the ntfy topic, memedl-ntfy pulls the first URL out of it and posts it to POST /hook, the serial queue takes over. Then three branches leave the same point: photo through gallery-dl, video through yt-dlp with bv*+ba, GIF through ffprobe with no audio then ffmpeg. The three branches meet again on the Memes folder of the NAS, with an atomic rename.</tspan>
-  </desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" class="ea-svg d3-svg" role="img" aria-labelledby="d3-title d3-desc">
+  <title id="d3-title">memedl - From an X or Instagram share to the Memes folder on the NAS</title>
+  <desc id="d3-desc">Five stages. The X or Instagram share arrives on the ntfy topic, memedl-ntfy pulls the first URL and posts it to POST /hook, the serial queue takes over. Three formats then run in parallel: photo through gallery-dl, video through yt-dlp with bv*+ba, GIF through ffprobe with no audio then ffmpeg. All three meet again on the Memes folder of the NAS, with an atomic rename.</desc>
+  <style>
+    .d3-svg {
+      font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+      --c-bg: var(--bg, #0c1116);
+      --c-panel: var(--panel, #111a21);
+      --c-rule: var(--rule, #26333d);
+      --c-ink: var(--ink, #eaf0f6);
+      --c-ink3: var(--ink-3, #a2b3c0);
+      --c-acc: var(--accent, #5ec8e8);
+      --c-sel: var(--sel, #16222c);
+    }
+    .d3-bg { fill: var(--c-bg); }
+    .d3-box { fill: var(--c-panel); stroke: var(--c-rule); stroke-width: 1.5; }
+    .d3-rail { fill: none; stroke: var(--c-rule); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .d3-chev { fill: var(--c-acc); }
+    .d3-txt { fill: var(--c-ink); font-size: 11.5px; font-weight: 600; }
+    .d3-sub { fill: var(--c-ink3); font-size: 10px; letter-spacing: .04em; }
 
-  <rect class="ea-fond" x="0" y="0" width="300" height="300"/>
+    .d3-s1 { animation: d3-k1 12s ease-in-out infinite; }
+    .d3-s2 { animation: d3-k2 12s ease-in-out infinite; }
+    .d3-s3 { animation: d3-k3 12s ease-in-out infinite; }
+    .d3-sb { animation: d3-kb 12s ease-in-out infinite; }
+    .d3-s5 { animation: d3-k5 12s ease-in-out infinite; }
 
-  <!-- Etage 1 : le partage, et le topic sur lequel il arrive. -->
-  <rect class="ea-noeud" x="30" y="12" width="240" height="26" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="23" text-anchor="middle">partage X / Instagram</tspan>
-    <tspan class="l-en" lang="en" x="150" y="23" text-anchor="middle">X / Instagram share</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="33" text-anchor="middle">topic ntfy</tspan>
-    <tspan class="l-en" lang="en" x="150" y="33" text-anchor="middle">ntfy topic</tspan>
-  </text>
+    .d3-on1 { fill: none; stroke: var(--c-acc); stroke-width: 2.2; opacity: 0; animation: d3-o1 12s ease-in-out infinite; }
+    .d3-on2 { fill: none; stroke: var(--c-acc); stroke-width: 2.2; opacity: 0; animation: d3-o2 12s ease-in-out infinite; }
+    .d3-onfan { fill: none; stroke: var(--c-acc); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; animation: d3-ofan 12s ease-in-out infinite; }
+    .d3-onconv { fill: none; stroke: var(--c-acc); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; animation: d3-oconv 12s ease-in-out infinite; }
 
-  <!-- Etage 2 : l'abonne ntfy, qui poste la premiere URL sur /hook. -->
-  <rect class="ea-noeud" x="30" y="72" width="240" height="26" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="83" text-anchor="middle">memedl-ntfy</tspan>
-    <tspan class="l-en" lang="en" x="150" y="83" text-anchor="middle">memedl-ntfy</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="93" text-anchor="middle">première URL, POST /hook</tspan>
-    <tspan class="l-en" lang="en" x="150" y="93" text-anchor="middle">first URL, POST /hook</tspan>
-  </text>
+    .d3-p1 { fill: var(--c-acc); opacity: 0; animation: d3-g1 12s ease-in-out infinite; }
+    .d3-p2 { fill: var(--c-acc); opacity: 0; animation: d3-g2 12s ease-in-out infinite; }
+    .d3-pfan { fill: var(--c-acc); opacity: 0; animation: d3-gfan 12s ease-in-out infinite; }
+    .d3-pconv { fill: var(--c-acc); opacity: 0; animation: d3-gconv 12s ease-in-out infinite; }
 
-  <!-- Etage 3 : la file seriale du service. -->
-  <rect class="ea-noeud" x="90" y="132" width="120" height="18" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="144" text-anchor="middle">file sérielle</tspan>
-    <tspan class="l-en" lang="en" x="150" y="144" text-anchor="middle">serial queue</tspan>
-  </text>
+    @keyframes d3-k1 { 0%, 2% { fill: var(--c-panel); stroke: var(--c-rule); } 5%, 13% { fill: var(--c-sel); stroke: var(--c-acc); } 17%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d3-k2 { 0%, 16% { fill: var(--c-panel); stroke: var(--c-rule); } 20%, 28% { fill: var(--c-sel); stroke: var(--c-acc); } 32%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d3-k3 { 0%, 30% { fill: var(--c-panel); stroke: var(--c-rule); } 34%, 42% { fill: var(--c-sel); stroke: var(--c-acc); } 46%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d3-kb { 0%, 44% { fill: var(--c-panel); stroke: var(--c-rule); } 48%, 60% { fill: var(--c-sel); stroke: var(--c-acc); } 64%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d3-k5 { 0%, 64% { fill: var(--c-panel); stroke: var(--c-rule); } 68%, 80% { fill: var(--c-sel); stroke: var(--c-acc); } 84%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
 
-  <!-- Etage 4 : l'embranchement a trois, un format par colonne. -->
-  <rect class="ea-noeud" x="2" y="184" width="92" height="46" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="48" y="202" text-anchor="middle">photo,</tspan>
-    <tspan class="l-fr" lang="fr" x="48" y="213" text-anchor="middle">gallery-dl</tspan>
-    <tspan class="l-en" lang="en" x="48" y="202" text-anchor="middle">photo,</tspan>
-    <tspan class="l-en" lang="en" x="48" y="213" text-anchor="middle">gallery-dl</tspan>
-  </text>
+    @keyframes d3-o1 { 0%, 4% { opacity: 0; } 7%, 13% { opacity: 1; } 16%, 100% { opacity: 0; } }
+    @keyframes d3-o2 { 0%, 18% { opacity: 0; } 21%, 27% { opacity: 1; } 30%, 100% { opacity: 0; } }
+    @keyframes d3-ofan { 0%, 32% { opacity: 0; } 36%, 46% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes d3-oconv { 0%, 48% { opacity: 0; } 52%, 64% { opacity: 1; } 68%, 100% { opacity: 0; } }
 
-  <rect class="ea-noeud" x="104" y="184" width="92" height="46" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="200" text-anchor="middle">vidéo,</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="211" text-anchor="middle">yt-dlp</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="222" text-anchor="middle">bv*+ba</tspan>
-    <tspan class="l-en" lang="en" x="150" y="200" text-anchor="middle">video,</tspan>
-    <tspan class="l-en" lang="en" x="150" y="211" text-anchor="middle">yt-dlp</tspan>
-    <tspan class="l-en" lang="en" x="150" y="222" text-anchor="middle">bv*+ba</tspan>
-  </text>
+    @keyframes d3-g1 { 0%, 4% { transform: translateX(0); opacity: 0; } 6% { opacity: 1; } 11% { transform: translateX(10px); opacity: 1; } 13%, 100% { transform: translateX(12px); opacity: 0; } }
+    @keyframes d3-g2 { 0%, 18% { transform: translateX(0); opacity: 0; } 20% { opacity: 1; } 25% { transform: translateX(10px); opacity: 1; } 27%, 100% { transform: translateX(12px); opacity: 0; } }
+    @keyframes d3-gfan { 0%, 33% { offset-distance: 0%; opacity: 0; } 36% { offset-distance: 0%; opacity: 1; } 46% { offset-distance: 100%; opacity: 1; } 48%, 100% { offset-distance: 100%; opacity: 0; } }
+    @keyframes d3-gconv { 0%, 50% { offset-distance: 0%; opacity: 0; } 53% { offset-distance: 0%; opacity: 1; } 63% { offset-distance: 100%; opacity: 1; } 65%, 100% { offset-distance: 100%; opacity: 0; } }
 
-  <rect class="ea-noeud" x="206" y="184" width="92" height="46" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="252" y="200" text-anchor="middle">GIF, ffprobe</tspan>
-    <tspan class="l-fr" lang="fr" x="252" y="211" text-anchor="middle">sans audio</tspan>
-    <tspan class="l-fr" lang="fr" x="252" y="222" text-anchor="middle">puis ffmpeg</tspan>
-    <tspan class="l-en" lang="en" x="252" y="200" text-anchor="middle">GIF, ffprobe</tspan>
-    <tspan class="l-en" lang="en" x="252" y="211" text-anchor="middle">no audio,</tspan>
-    <tspan class="l-en" lang="en" x="252" y="222" text-anchor="middle">then ffmpeg</tspan>
-  </text>
+    @media (prefers-reduced-motion: reduce) {
+      .d3-s1, .d3-s2, .d3-s3, .d3-sb, .d3-s5,
+      .d3-on1, .d3-on2, .d3-onfan, .d3-onconv,
+      .d3-p1, .d3-p2, .d3-pfan, .d3-pconv { animation: none !important; }
+      .d3-p1, .d3-p2, .d3-pfan, .d3-pconv { display: none; }
+      .d3-s3 { fill: var(--c-sel); stroke: var(--c-acc); }
+      .d3-on1, .d3-on2, .d3-onfan, .d3-onconv { opacity: 1; }
+    }
+  </style>
 
-  <!-- Etage 5 : la destination, et son renommage atomique. -->
-  <rect class="ea-noeud" x="30" y="264" width="240" height="26" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="275" text-anchor="middle">dossier Memes du NAS</tspan>
-    <tspan class="l-en" lang="en" x="150" y="275" text-anchor="middle">Memes folder on the NAS</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="285" text-anchor="middle">renommage atomique</tspan>
-    <tspan class="l-en" lang="en" x="150" y="285" text-anchor="middle">atomic rename</tspan>
-  </text>
+  <rect class="d3-bg" width="640" height="240" rx="6"/>
 
-  <!-- La descente d'un etage au suivant : deux traits fleches, puis le tronc de
-       l'embranchement, puis la jonction sur le NAS. -->
-  <path class="ea-trait" d="M150 38V66"/>
-  <path class="ea-trait" d="M145 62L150 68L155 62"/>
+  <text class="d3-sub" x="12" y="20">SHARE</text>
+  <text class="d3-sub" x="136" y="20">NTFY TOPIC</text>
+  <text class="d3-sub" x="266" y="20">QUEUE</text>
+  <text class="d3-sub" x="378" y="20">FORMATS</text>
+  <text class="d3-sub" x="510" y="20">DESTINATION</text>
 
-  <path class="ea-trait" d="M150 98V126"/>
-  <path class="ea-trait" d="M145 122L150 128L155 122"/>
+  <!-- Base rails: share to ntfy to queue, fan-out to three formats, converge to the NAS -->
+  <line class="d3-rail" x1="120" y1="120" x2="134" y2="120"/>
+  <polygon class="d3-chev" points="128,116.5 134,120 128,123.5"/>
+  <line class="d3-rail" x1="250" y1="120" x2="264" y2="120"/>
+  <polygon class="d3-chev" points="258,116.5 264,120 258,123.5"/>
+  <path class="d3-rail" d="M 362 120 C 369 120, 369 56, 376 56"/>
+  <path class="d3-rail" d="M 362 120 L 376 120"/>
+  <path class="d3-rail" d="M 362 120 C 369 120, 369 184, 376 184"/>
+  <polygon class="d3-chev" points="370,52.5 376,56 370,59.5"/>
+  <polygon class="d3-chev" points="370,116.5 376,120 370,123.5"/>
+  <polygon class="d3-chev" points="370,180.5 376,184 370,187.5"/>
+  <path class="d3-rail" d="M 494 56 C 501 56, 501 120, 508 120"/>
+  <path class="d3-rail" d="M 494 120 L 508 120"/>
+  <path class="d3-rail" d="M 494 184 C 501 184, 501 120, 508 120"/>
+  <polygon class="d3-chev" points="502,116.5 508,120 502,123.5"/>
 
-  <path class="ea-trait" d="M150 150V167"/>
-  <path class="ea-trait" d="M150 167L48 182"/>
-  <path class="ea-trait" d="M150 167V182"/>
-  <path class="ea-trait" d="M150 167L252 182"/>
+  <!-- Active overlays, synced with the stage highlights -->
+  <line class="d3-on1" x1="120" y1="120" x2="134" y2="120"/>
+  <line class="d3-on2" x1="250" y1="120" x2="264" y2="120"/>
+  <path class="d3-onfan" d="M 362 120 C 369 120, 369 56, 376 56"/>
+  <path class="d3-onfan" d="M 362 120 L 376 120"/>
+  <path class="d3-onfan" d="M 362 120 C 369 120, 369 184, 376 184"/>
+  <path class="d3-onconv" d="M 494 56 C 501 56, 501 120, 508 120"/>
+  <path class="d3-onconv" d="M 494 120 L 508 120"/>
+  <path class="d3-onconv" d="M 494 184 C 501 184, 501 120, 508 120"/>
 
-  <path class="ea-trait" d="M48 232L150 247"/>
-  <path class="ea-trait" d="M150 232V247"/>
-  <path class="ea-trait" d="M252 232L150 247"/>
-  <path class="ea-trait" d="M150 247V262"/>
+  <!-- Travelling pulses -->
+  <circle class="d3-p1" cx="122" cy="120" r="3"/>
+  <circle class="d3-p2" cx="252" cy="120" r="3"/>
+  <circle class="d3-pfan" cx="362" cy="120" r="3" style="offset-path: path('M 362 120 C 369 120, 369 56, 376 56')"/>
+  <circle class="d3-pfan" cx="362" cy="120" r="3" style="offset-path: path('M 362 120 L 376 120')"/>
+  <circle class="d3-pfan" cx="362" cy="120" r="3" style="offset-path: path('M 362 120 C 369 120, 369 184, 376 184')"/>
+  <circle class="d3-pconv" cx="494" cy="56" r="3" style="offset-path: path('M 494 56 C 501 56, 501 120, 508 120')"/>
+  <circle class="d3-pconv" cx="494" cy="120" r="3" style="offset-path: path('M 494 120 L 508 120')"/>
+  <circle class="d3-pconv" cx="494" cy="184" r="3" style="offset-path: path('M 494 184 C 501 184, 501 120, 508 120')"/>
 
-  <!-- Le jeton : la seule animation, et elle suit la colonne du milieu. -->
-  <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M150 12V290')"/>
+  <!-- 1. Share and ntfy topic -->
+  <rect class="d3-box d3-s1" x="10" y="82" width="110" height="76" rx="6"/>
+  <text class="d3-txt" x="65" y="112" text-anchor="middle">X / Instagram</text>
+  <text class="d3-sub" x="65" y="129" text-anchor="middle">SHARE LINK</text>
+
+  <!-- 2. memedl-ntfy posts the first URL -->
+  <rect class="d3-box d3-s2" x="134" y="82" width="116" height="76" rx="6"/>
+  <text class="d3-txt" x="192" y="105" text-anchor="middle">memedl-ntfy</text>
+  <text class="d3-sub" x="192" y="122" text-anchor="middle">POST /hook</text>
+  <text class="d3-sub" x="192" y="139" text-anchor="middle">FIRST URL</text>
+
+  <!-- 3. Serial queue -->
+  <rect class="d3-box d3-s3" x="264" y="82" width="98" height="76" rx="6"/>
+  <text class="d3-txt" x="313" y="112" text-anchor="middle">memedl</text>
+  <text class="d3-sub" x="313" y="129" text-anchor="middle">SERIAL QUEUE</text>
+
+  <!-- 4. Three formats in parallel -->
+  <rect class="d3-box d3-sb" x="376" y="30" width="118" height="52" rx="6"/>
+  <text class="d3-txt" x="435" y="54" text-anchor="middle">Photo</text>
+  <text class="d3-sub" x="435" y="71" text-anchor="middle">gallery-dl</text>
+
+  <rect class="d3-box d3-sb" x="376" y="94" width="118" height="52" rx="6"/>
+  <text class="d3-txt" x="435" y="118" text-anchor="middle">Video</text>
+  <text class="d3-sub" x="435" y="135" text-anchor="middle">yt-dlp bv*+ba</text>
+
+  <rect class="d3-box d3-sb" x="376" y="158" width="118" height="52" rx="6"/>
+  <text class="d3-txt" x="435" y="182" text-anchor="middle">GIF</text>
+  <text class="d3-sub" x="435" y="199" text-anchor="middle">ffprobe + ffmpeg</text>
+
+  <!-- 5. Memes folder on the NAS, atomic rename -->
+  <rect class="d3-box d3-s5" x="508" y="82" width="122" height="76" rx="6"/>
+  <text class="d3-txt" x="569" y="108" text-anchor="middle">Memes folder</text>
+  <text class="d3-sub" x="569" y="125" text-anchor="middle">NAS</text>
+  <text class="d3-sub" x="569" y="142" text-anchor="middle">atomic rename</text>
 </svg>

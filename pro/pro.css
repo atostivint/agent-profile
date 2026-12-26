@@ -2616,9 +2616,11 @@ li.leaf:not([aria-selected="true"]):has(> ul.leaves:hover) {
 .call ol li::before {
   content: counter(call) ".";
   position: absolute;
+  top: 0;
   left: 0;
   font-family: var(--mono);
   font-size: .8rem;
+  line-height: 1.93;
   color: var(--ink-3);
 }
 
@@ -2904,6 +2906,7 @@ li.leaf:not([aria-selected="true"]):has(> ul.leaves:hover) {
    le couvre deja (.ccard-fui button:focus-visible, contact-card.css). */
 .ccard-chat {
   display: inline-flex;
+  flex: 1 1 100%;
   align-items: center;
   justify-content: center;
   min-height: 44px;
@@ -3117,6 +3120,12 @@ li.leaf:not([aria-selected="true"]):has(> ul.leaves:hover) {
   .hero-links a {
     width: 100%;
     justify-content: flex-start;
+  }
+
+  /* #314 : le dernier element impair d une liste ne reste pas seul sur sa
+     ligne en demi-colonne : il prend les deux colonnes. */
+  .hero-links > li:nth-child(odd):last-child {
+    grid-column: 1 / -1;
   }
 
   .projet-meta,

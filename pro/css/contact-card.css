@@ -184,13 +184,15 @@ html:not(.js) .ccard-xp {
 .ccard-flip {
   display: inline-flex;
   align-items: center;
-  gap: .25rem;
-  padding: .15rem .3rem;
+  justify-content: center;
+  gap: .3rem;
+  min-height: 36px;
+  padding: .45rem .5rem;
   border: 0;
   background: transparent;
-  color: #7d97a8;
+  color: #bcc9d5;
   font-family: var(--mono);
-  font-size: .62rem;
+  font-size: .75rem;
   letter-spacing: .04em;
   line-height: 1.35;
   white-space: nowrap;
@@ -299,13 +301,15 @@ d icones reconnaissables (cartouche Phosphor 256, couche de fond i-veil
 .ccard-fui .ccard-vcf {
   display: inline-flex;
   align-items: center;
-  gap: .25rem;
-  padding: .15rem .3rem;
+  justify-content: center;
+  gap: .3rem;
+  min-height: 36px;
+  padding: .45rem .5rem;
   border: 0;
   background: transparent;
-  color: #7d97a8;
+  color: #bcc9d5;
   font-family: var(--mono);
-  font-size: .62rem;
+  font-size: .75rem;
   letter-spacing: .04em;
   line-height: 1.35;
   white-space: nowrap;
@@ -578,6 +582,30 @@ d icones reconnaissables (cartouche Phosphor 256, couche de fond i-veil
   .ccard-scene {
     flex-basis: 100%;
   }
+}
+
+/* #314 : cibles tactiles mobiles. Les icones sociales du recto passent de
+   28 a 40 px sous 560 px, celles du verso de 24 a 36 px ; l ombre portée
+   des deux faces s allège en thème clair, ou elle pesait sur le fond pale
+   de la page alors que les faces restent fixes et sombres. */
+@media (max-width: 560px) {
+  .ccard-links a {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ccard-xp-links a {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+html[data-theme="light"] .ccard-fui {
+  box-shadow: 0 8px 22px rgba(13, 38, 59, .18);
+}
+
+html[data-theme="light"] .ccard-xp {
+  box-shadow: 0 8px 22px rgba(13, 38, 59, .16);
 }
 
 @media (prefers-reduced-motion: reduce) {

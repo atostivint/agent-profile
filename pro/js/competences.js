@@ -117,6 +117,7 @@
   var ouvert = true;
   var dernierFiltre = '';
   var courant = null;
+  var epingle = null;
 
   function ecrireBouton() {
     bouton.textContent = ouvert ? mot('replier') : mot('afficher');
@@ -190,6 +191,7 @@
   }
 
   function cacher() {
+    epingle = null;
     if (carte.hidden) { return; }
     carte.hidden = true;
     if (courant) { courant.classList.remove('is-lu'); }
@@ -227,7 +229,7 @@
   table.addEventListener('pointerleave', function (ev) {
     var chip = ev.target && typeof ev.target.closest === 'function'
       ? ev.target.closest('.cp-chip-doc') : null;
-    if (chip && courant === chip) { cacher(); }
+    if (chip && courant === chip && epingle !== chip) { cacher(); }
   }, true);
 
   table.addEventListener('focusin', function (ev) {
@@ -239,7 +241,19 @@
   table.addEventListener('focusout', function (ev) {
     var chip = ev.target && typeof ev.target.closest === 'function'
       ? ev.target.closest('.cp-chip-doc') : null;
-    if (chip && courant === chip) { cacher(); }
+    if (chip && courant === chip && epingle !== chip) { cacher(); }
+  });
+
+  /* #314 : un tap (ou un Enter au clavier) bascule la carte. Le pointeur
+     et le focus l ouvrent au passage sans l epingler ; le clic l epingle,
+     et un second clic sur la meme puce la referme. */
+  table.addEventListener('click', function (ev) {
+    var chip = ev.target && typeof ev.target.closest === 'function'
+      ? ev.target.closest('.cp-chip-doc') : null;
+    if (!chip) { return; }
+    if (courant === chip && epingle === chip && !carte.hidden) { cacher(); return; }
+    montrer(chip);
+    epingle = chip;
   });
 
   document.addEventListener('pointerdown', function (ev) {

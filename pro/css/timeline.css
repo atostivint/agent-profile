@@ -569,6 +569,13 @@
     margin-inline-start: 0;
     margin-inline-end: auto;
   }
+
+  /* #314 : la cible de l accordeon fait au moins 36 px de haut sur mobile,
+     au lieu des 19,8 px du seul libelle. */
+  .fr-toggle {
+    min-height: 36px;
+    padding-block: .5rem;
+  }
 }
 
 /* Moins de mouvement : plus aucune transition, donc plus aucune animation a

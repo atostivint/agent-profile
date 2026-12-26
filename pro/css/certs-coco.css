@@ -790,7 +790,7 @@ html[data-ray="xray"][data-theme="light"] #slot-certs .cc-hex {
   display: block;
   margin: 0;
   font-family: var(--mono);
-  font-size: .5rem;
+  font-size: .625rem;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: .03em;

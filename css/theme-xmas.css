@@ -146,6 +146,8 @@
      holly faces set above. The dots stay in the markup for the two XP themes
      and KDE 3, so they are hidden here instead of removed. */
   html[data-theme="xmas"] .bar .dot { display: none; }
+  html[data-theme="xmas"] .bar .title-default { display: none; }
+  html[data-theme="xmas"] .bar .title-xp { display: inline; }
   html[data-theme="xmas"] .bar .title { color: #ffffff; }
   /* IE6 chrome of the scheme, in the pine and brass of the theme. */
   html[data-theme="xmas"] .xp-window-icon { display: inline-flex; }

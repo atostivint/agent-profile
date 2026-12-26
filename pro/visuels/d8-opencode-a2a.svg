@@ -1,107 +1,160 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" role="img">
-  <!-- Figure D8 de l'explorateur, carte at-agent-profile#81. Contenu recopie de
-       at-agent-profile#76, noeud par noeud, sur le README de opencode-a2a.
-       Ce fichier ne porte ni couleur ni police : les neuf classes .ea-* de
-       pro/css/explorer-anim.css peignent tout, dans les quatre rendus.
-       Geometrie seule dans le style inline du jeton, jamais une teinte.
-       Cinq etages, rayon 5, trait 1,5, et un sixieme bloc separe, sans trait :
-       a2a_agents est un outil a part, pas une etape du flux. Aucune fleche de
-       retour : le flux va du send a la reponse texte et ne remonte pas.
-       Le jeton descend un rail lateral a x=12, il ne balaie aucun libelle. -->
-  <title>opencode-a2a : de a2a_send a la reponse texte, par la carte de l'agent et JSON-RPC</title>
-  <desc><tspan class="l-fr" lang="fr">Cinq étages, plus un outil à part. a2a_send lit la carte de l'agent sur &lt;url&gt;/.well-known/agent-card.json, prend la première entrée dont protocolBinding vaut JSONRPC et s'authentifie en Authorization: Bearer. Le dialogue est en JSON-RPC 2.0, et la réponse est un message ou une task. Une tâche longue passe par a2a_task, qui rend l'état et la sortie par identifiant. La réponse texte est rendue dans la session. À part : a2a_agents, la liste des agents configurés et de leurs skills.</tspan><tspan class="l-en" lang="en">Five stages, plus one tool apart. a2a_send reads the agent card at &lt;url&gt;/.well-known/agent-card.json, takes the first entry whose protocolBinding is JSONRPC and authenticates with Authorization: Bearer. The dialogue is JSON-RPC 2.0, and the reply is a message or a task. A long task goes through a2a_task, which returns the state and the output by id. The text reply is rendered in the session. Apart: a2a_agents, the list of configured agents and their skills.</tspan></desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" class="ea-svg d8-svg" role="img" aria-labelledby="d8-title d8-desc">
+  <title id="d8-title">opencode-a2a - A2A send, agent card and JSON-RPC</title>
+  <desc id="d8-desc">a2a_send reads the agent card at .well-known/agent-card.json, keeps the first entry whose protocolBinding is JSONRPC and authenticates with Authorization: Bearer. The dialogue is JSON-RPC 2.0, and the reply is a message or a task. A long task goes through a2a_task, which returns the state and the output by id; the text reply is rendered in the session. Apart: a2a_agents, the list of configured agents and their skills.</desc>
+  <style>
+    .d8-svg {
+      font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+      --c-bg: var(--bg, #0c1116);
+      --c-panel: var(--panel, #111a21);
+      --c-rule: var(--rule, #26333d);
+      --c-rule-soft: var(--rule-soft, #1b2730);
+      --c-ink: var(--ink, #eaf0f6);
+      --c-ink2: var(--ink-2, #bcc9d5);
+      --c-ink3: var(--ink-3, #a2b3c0);
+      --c-acc: var(--accent, #5ec8e8);
+      --c-sel: var(--sel, #16222c);
+      --c-veil: var(--veil-2, rgba(94, 200, 232, .12));
+    }
+    .d8-bg     { fill: var(--c-bg); }
+    .d8-box    { fill: var(--c-panel); stroke: var(--c-rule); stroke-width: 1.5; }
+    .d8-apart  { fill: var(--c-panel); stroke: var(--c-rule); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .d8-rail   { fill: none; stroke: var(--c-rule); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .d8-chev   { fill: var(--c-acc); }
+    .d8-txt    { fill: var(--c-ink);  font-size: 11px; font-weight: 600; }
+    .d8-sub    { fill: var(--c-ink3); font-size: 8.8px; letter-spacing: .02em; }
+    .d8-acc    { fill: var(--c-acc);  font-size: 9px; font-weight: 600; letter-spacing: .04em; }
+    .d8-glow   { fill: var(--c-veil); opacity: 0; animation: d8-glow 12s ease-in-out infinite; }
 
-  <rect class="ea-fond" x="0" y="0" width="100%" height="100%"/>
+    .d8-s1 { animation: d8-k1 12s ease-in-out infinite; }
+    .d8-s2 { animation: d8-k2 12s ease-in-out infinite; }
+    .d8-s3 { animation: d8-k3 12s ease-in-out infinite; }
+    .d8-s4 { animation: d8-k4 12s ease-in-out infinite; }
+    .d8-s5 { animation: d8-k5 12s ease-in-out infinite; }
+    .d8-s6 { animation: d8-k6 12s ease-in-out infinite; }
 
-  <!-- Etage 1 : l'outil d'envoi, point d'entree du flux. -->
-  <rect class="ea-noeud" x="18" y="6" width="264" height="20" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="20" text-anchor="middle">a2a_send</tspan>
-    <tspan class="l-en" lang="en" x="150" y="20" text-anchor="middle">a2a_send</tspan>
-  </text>
+    .d8-g1 { fill: var(--c-acc); opacity: 0; animation: d8-mv1 12s ease-in-out infinite; }
+    .d8-g2 { fill: var(--c-acc); opacity: 0; animation: d8-mv2 12s ease-in-out infinite; }
+    .d8-g3 { fill: var(--c-acc); opacity: 0; animation: d8-mv3 12s ease-in-out infinite; }
+    .d8-gv { fill: var(--c-acc); opacity: 0; animation: d8-mvv 12s ease-in-out infinite; }
+    .d8-g4 { fill: var(--c-acc); opacity: 0; animation: d8-mv4 12s ease-in-out infinite; }
 
-  <!-- Etage 2 : la decouverte de la carte, son entree JSONRPC, et le jeton. -->
-  <rect class="ea-noeud" x="18" y="34" width="264" height="62" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="48" text-anchor="middle">agent card</tspan>
-    <tspan class="l-en" lang="en" x="150" y="48" text-anchor="middle">agent card</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="60" text-anchor="middle">&lt;url&gt;/.well-known/agent-card.json</tspan>
-    <tspan class="l-en" lang="en" x="150" y="60" text-anchor="middle">&lt;url&gt;/.well-known/agent-card.json</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="71" text-anchor="middle">première entrée dont</tspan>
-    <tspan class="l-en" lang="en" x="150" y="71" text-anchor="middle">first entry whose</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="82" text-anchor="middle">protocolBinding vaut JSONRPC</tspan>
-    <tspan class="l-en" lang="en" x="150" y="82" text-anchor="middle">protocolBinding is JSONRPC</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="93" text-anchor="middle">Authorization: Bearer</tspan>
-    <tspan class="l-en" lang="en" x="150" y="93" text-anchor="middle">Authorization: Bearer</tspan>
-  </text>
+    @keyframes d8-k1 { 0%, 2% { fill: var(--c-panel); stroke: var(--c-rule); } 5%, 13% { fill: var(--c-sel); stroke: var(--c-acc); } 17%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d8-k2 { 0%, 16% { fill: var(--c-panel); stroke: var(--c-rule); } 20%, 30% { fill: var(--c-sel); stroke: var(--c-acc); } 34%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d8-k3 { 0%, 34% { fill: var(--c-panel); stroke: var(--c-rule); } 38%, 48% { fill: var(--c-sel); stroke: var(--c-acc); } 52%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d8-k4 { 0%, 52% { fill: var(--c-panel); stroke: var(--c-rule); } 56%, 66% { fill: var(--c-sel); stroke: var(--c-acc); } 70%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d8-k5 { 0%, 70% { fill: var(--c-panel); stroke: var(--c-rule); } 74%, 84% { fill: var(--c-sel); stroke: var(--c-acc); } 88%, 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
+    @keyframes d8-k6 { 0%, 86% { fill: var(--c-panel); stroke: var(--c-rule); } 89%, 97% { fill: var(--c-sel); stroke: var(--c-acc); } 100% { fill: var(--c-panel); stroke: var(--c-rule); } }
 
-  <!-- Etage 3 : le transport, et les deux formes de reponse. -->
-  <rect class="ea-noeud" x="18" y="104" width="264" height="40" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="118" text-anchor="middle">JSON-RPC 2.0</tspan>
-    <tspan class="l-en" lang="en" x="150" y="118" text-anchor="middle">JSON-RPC 2.0</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="130" text-anchor="middle">la réponse est un message</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="141" text-anchor="middle">ou une task</tspan>
-    <tspan class="l-en" lang="en" x="150" y="130" text-anchor="middle">the reply is a message</tspan>
-    <tspan class="l-en" lang="en" x="150" y="141" text-anchor="middle">or a task</tspan>
-  </text>
+    @keyframes d8-glow {
+      0%, 34% { opacity: 0; }
+      40%, 47% { opacity: 1; }
+      53%, 100% { opacity: 0; }
+    }
+    @keyframes d8-mv1 {
+      0%, 9% { transform: translateX(0); opacity: 0; }
+      12% { opacity: 1; }
+      18% { transform: translateX(26px); opacity: 1; }
+      21%, 100% { transform: translateX(30px); opacity: 0; }
+    }
+    @keyframes d8-mv2 {
+      0%, 27% { transform: translateX(0); opacity: 0; }
+      30% { opacity: 1; }
+      36% { transform: translateX(26px); opacity: 1; }
+      39%, 100% { transform: translateX(30px); opacity: 0; }
+    }
+    @keyframes d8-mv3 {
+      0%, 45% { transform: translateX(0); opacity: 0; }
+      48% { opacity: 1; }
+      54% { transform: translateX(26px); opacity: 1; }
+      57%, 100% { transform: translateX(30px); opacity: 0; }
+    }
+    @keyframes d8-mvv {
+      0%, 63% { transform: translateY(0); opacity: 0; }
+      66% { opacity: 1; }
+      72% { transform: translateY(12px); opacity: 1; }
+      75%, 100% { transform: translateY(14px); opacity: 0; }
+    }
+    @keyframes d8-mv4 {
+      0%, 82% { transform: translateX(0); opacity: 0; }
+      85% { opacity: 1; }
+      91% { transform: translateX(-26px); opacity: 1; }
+      94%, 100% { transform: translateX(-30px); opacity: 0; }
+    }
 
-  <!-- Etage 4 : la tache longue, relue par identifiant. -->
-  <rect class="ea-noeud" x="18" y="152" width="264" height="40" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="166" text-anchor="middle">a2a_task</tspan>
-    <tspan class="l-en" lang="en" x="150" y="166" text-anchor="middle">a2a_task</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="178" text-anchor="middle">tâche longue, état et sortie</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="189" text-anchor="middle">par identifiant</tspan>
-    <tspan class="l-en" lang="en" x="150" y="178" text-anchor="middle">long task, state and output</tspan>
-    <tspan class="l-en" lang="en" x="150" y="189" text-anchor="middle">by id</tspan>
-  </text>
+    @media (prefers-reduced-motion: reduce) {
+      .d8-s1, .d8-s2, .d8-s3, .d8-s4, .d8-s5, .d8-s6,
+      .d8-g1, .d8-g2, .d8-g3, .d8-gv, .d8-g4, .d8-glow { animation: none !important; }
+      .d8-g1, .d8-g2, .d8-g3, .d8-gv, .d8-g4 { display: none; }
+      .d8-glow { opacity: .5; }
+      .d8-s4 { fill: var(--c-sel); stroke: var(--c-acc); }
+    }
+  </style>
 
-  <!-- Etage 5 : la reponse texte, telle qu'elle arrive dans la session. -->
-  <rect class="ea-noeud" x="18" y="200" width="264" height="32" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="214" text-anchor="middle">réponse texte</tspan>
-    <tspan class="l-en" lang="en" x="150" y="214" text-anchor="middle">text reply</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="226" text-anchor="middle">rendue dans la session</tspan>
-    <tspan class="l-en" lang="en" x="150" y="226" text-anchor="middle">rendered in the session</tspan>
-  </text>
+  <rect class="d8-bg" width="640" height="240" rx="6"/>
 
-  <!-- A part : le troisieme outil, la liste des agents configures. Aucun trait
-       ne l'atteint : il n'est pas une etape du flux. -->
-  <rect class="ea-noeud" x="18" y="248" width="264" height="40" rx="5"/>
-  <text class="ea-lib">
-    <tspan class="l-fr" lang="fr" x="150" y="262" text-anchor="middle">a2a_agents</tspan>
-    <tspan class="l-en" lang="en" x="150" y="262" text-anchor="middle">a2a_agents</tspan>
-  </text>
-  <text class="ea-sous">
-    <tspan class="l-fr" lang="fr" x="150" y="274" text-anchor="middle">à part : la liste des agents</tspan>
-    <tspan class="l-fr" lang="fr" x="150" y="285" text-anchor="middle">configurés et de leurs skills</tspan>
-    <tspan class="l-en" lang="en" x="150" y="274" text-anchor="middle">apart: the configured agents</tspan>
-    <tspan class="l-en" lang="en" x="150" y="285" text-anchor="middle">and their skills</tspan>
-  </text>
+  <text class="d8-sub" x="20" y="26">OPENCODE-A2A - CLIENT TO REMOTE AGENT</text>
 
-  <!-- La chaine : quatre descentes flechees, du send a la reponse. -->
-  <path class="ea-trait" d="M150 26V31"/>
-  <path class="ea-trait" d="M145 27L150 33L155 27"/>
+  <!-- Glow behind the JSON-RPC stage -->
+  <rect class="d8-glow" x="354" y="38" width="140" height="88" rx="10"/>
 
-  <path class="ea-trait" d="M150 96V101"/>
-  <path class="ea-trait" d="M145 97L150 103L155 97"/>
+  <!-- Rails, row 1 : a2a_send to agent card to JSON-RPC to agent -->
+  <line class="d8-rail" x1="116" y1="82" x2="148" y2="82"/>
+  <polygon class="d8-chev" points="144,78.5 150,82 144,85.5"/>
+  <line class="d8-rail" x1="326" y1="82" x2="358" y2="82"/>
+  <polygon class="d8-chev" points="354,78.5 360,82 354,85.5"/>
+  <line class="d8-rail" x1="488" y1="82" x2="520" y2="82"/>
+  <polygon class="d8-chev" points="516,78.5 522,82 516,85.5"/>
 
-  <path class="ea-trait" d="M150 144V149"/>
-  <path class="ea-trait" d="M145 145L150 151L155 145"/>
+  <!-- Drop from the agent down to the long-task stage -->
+  <line class="d8-rail" x1="573" y1="120" x2="573" y2="138"/>
+  <polygon class="d8-chev" points="569.5,134 573,140 576.5,134"/>
 
-  <path class="ea-trait" d="M150 192V197"/>
-  <path class="ea-trait" d="M145 193L150 199L155 193"/>
+  <!-- Row 2 rail : a2a_task back to the text reply -->
+  <line class="d8-rail" x1="404" y1="166" x2="370" y2="166"/>
+  <polygon class="d8-chev" points="374,162.5 368,166 374,169.5"/>
 
-  <!-- Le jeton : la seule animation, et elle suit un rail lateral, jamais
-       l'axe des libelles. -->
-  <circle class="ea-jeton" cx="0" cy="0" r="4" style="offset-path: path('M12 6V294')"/>
+  <!-- Travelling pulses, one per gap, synced with the stage highlights -->
+  <circle class="d8-g1" cx="120" cy="82" r="3"/>
+  <circle class="d8-g2" cx="330" cy="82" r="3"/>
+  <circle class="d8-g3" cx="492" cy="82" r="3"/>
+  <circle class="d8-gv" cx="573" cy="122" r="3"/>
+  <circle class="d8-g4" cx="400" cy="166" r="3"/>
+
+  <!-- 1. a2a_send : the client tool, entry point of the flow -->
+  <rect class="d8-box d8-s1" x="16" y="44" width="100" height="76" rx="6"/>
+  <text class="d8-txt" x="66" y="78" text-anchor="middle">a2a_send</text>
+  <text class="d8-sub" x="66" y="94" text-anchor="middle">client tool</text>
+
+  <!-- 2. Agent card discovery : JSONRPC entry and Bearer auth -->
+  <rect class="d8-box d8-s2" x="150" y="44" width="176" height="76" rx="6"/>
+  <text class="d8-txt" x="238" y="66" text-anchor="middle">agent card</text>
+  <text class="d8-sub" x="238" y="82" text-anchor="middle">.well-known/agent-card.json</text>
+  <text class="d8-sub" x="238" y="95" text-anchor="middle">protocolBinding: JSONRPC</text>
+  <text class="d8-sub" x="238" y="108" text-anchor="middle">Authorization: Bearer</text>
+
+  <!-- 3. JSON-RPC dialogue -->
+  <rect class="d8-box d8-s3" x="360" y="44" width="128" height="76" rx="6"/>
+  <text class="d8-txt" x="424" y="74" text-anchor="middle">JSON-RPC 2.0</text>
+  <text class="d8-sub" x="424" y="90" text-anchor="middle">message / task</text>
+  <text class="d8-sub" x="424" y="103" text-anchor="middle">dialogue</text>
+
+  <!-- 4. Remote agent -->
+  <rect class="d8-box d8-s4" x="522" y="44" width="102" height="76" rx="6"/>
+  <text class="d8-txt" x="573" y="74" text-anchor="middle">Agent</text>
+  <text class="d8-sub" x="573" y="90" text-anchor="middle">remote</text>
+  <text class="d8-sub" x="573" y="103" text-anchor="middle">message / task</text>
+
+  <!-- 5. Long task, polled by id -->
+  <rect class="d8-box d8-s5" x="404" y="140" width="220" height="52" rx="6"/>
+  <text class="d8-txt" x="514" y="162" text-anchor="middle">a2a_task</text>
+  <text class="d8-sub" x="514" y="178" text-anchor="middle">long task - state/output by id</text>
+
+  <!-- 6. Text reply, rendered in the session -->
+  <rect class="d8-box d8-s6" x="16" y="140" width="352" height="52" rx="6"/>
+  <text class="d8-txt" x="192" y="162" text-anchor="middle">text reply</text>
+  <text class="d8-sub" x="192" y="178" text-anchor="middle">rendered in the session</text>
+
+  <!-- Apart : a2a_agents lists the configured agents, no rail reaches it -->
+  <rect class="d8-apart" x="16" y="206" width="608" height="22" rx="5"/>
+  <text class="d8-sub" x="320" y="220" text-anchor="middle"><tspan class="d8-acc">a2a_agents</tspan><tspan> - apart: configured agents and their skills</tspan></text>
 </svg>

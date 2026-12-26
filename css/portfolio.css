@@ -1541,7 +1541,13 @@
   -webkit-mask-image: url('../pro/img/google-cloud-logo.svg');
   mask-image: url('../pro/img/google-cloud-logo.svg');
 }
-.retro-page .retro-domains-title {
+/* Correctif revue #254 : ces trois regles montent au plancher de
+   specificite de la feuille retro (.win .body .retro-page.retro-page,
+   quatre classes, cf. AT-ANCHOR-REVIEW-1 B-B2 plus haut). En dessous, le
+   plancher li (13px/1.55) et h3 (13.5px, marge basse 4px) ecrasaient les
+   tailles declarees sur les ul, dont les li heritaient, et la marge basse
+   de 3px des li de la feuille restait sur les puces. */
+.win .body .retro-page.retro-page .retro-domains-title {
   margin: 0 0 8px; font-family: var(--rp-font); font-size: 13px; color: var(--rp-head);
 }
 .retro-page .retro-domains-layout { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
@@ -1560,7 +1566,10 @@
   list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px;
   font-family: var(--rp-font); font-size: 11.5px; line-height: 1.4; color: var(--rp-ink);
 }
-.retro-page .retro-domain-legend li { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.win .body .retro-page.retro-page .retro-domain-legend li {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  font-size: 11.5px; line-height: 1.4; margin: 0;
+}
 .retro-page .retro-domain-legend-name { flex: 1 1 auto; min-width: 0; }
 .retro-page .retro-domain-legend-count { flex: 0 0 auto; color: var(--rp-dim); white-space: nowrap; }
 .retro-page .dom-chip {
@@ -1594,9 +1603,10 @@ html[data-theme="xp-dark"] .retro-page .dom-chip-4 { background: #a97fe0; }
   display: flex; flex-wrap: wrap; gap: 4px;
   font-family: var(--rp-font); font-size: 11px; line-height: 1.4; color: var(--rp-ink);
 }
-.retro-page .retro-domain-cats li {
+.win .body .retro-page.retro-page .retro-domain-cats li {
   border: 1px solid var(--rp-box-line); border-radius: 2px;
   background: var(--rp-box-bg); padding: 2px 7px;
+  font-size: 11px; line-height: 1.4; margin: 0;
 }
 @media (max-width: 480px) {
   .retro-page .retro-domain-donut { flex: 1 1 100%; }

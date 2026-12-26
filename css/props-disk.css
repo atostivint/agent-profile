@@ -927,3 +927,111 @@ html[data-page="stats"] *{ box-sizing:border-box; }
 }
   html[data-page="stats"][data-embedded="true"] .titlebar,
   html[data-page="stats"][data-embedded="true"][data-theme="xp"] .titlebar{ display:none; }
+  /* ---- at-agent-profile#257: WebMCP sandbox tab (parity with pro/ia.html #87)
+     Same four tools, same rebuilt JSON, drawn as an XP sheet: a column of
+     dialog buttons, a sunken white well for the response. Base colors come
+     from the sheet variables (--card, --ink, --line, --accent), so the block
+     stays readable in xp, xp-dark, kde3 and under a manual xmas attribute;
+     the per-theme overrides below only redress the buttons, mirroring the
+     .actions buttons of each theme. No transition or animation is declared:
+     selecting a tool changes text, not motion, so prefers-reduced-motion has
+     nothing to extinguish here. */
+  html[data-page="stats"] .sandbox-box{
+  display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr);
+  border:1px solid var(--line-strong); background:var(--card); margin:0 0 12px;
+}
+  html[data-page="stats"] .sandbox-tools{
+  display:flex; flex-direction:column; gap:6px; min-width:0;
+  padding:10px; border-right:1px solid var(--line);
+}
+  html[data-page="stats"] .sandbox-btn{
+  display:block; width:100%; min-width:0; min-height:40px;
+  padding:6px 10px; text-align:left; cursor:pointer;
+  background:var(--sel); color:var(--ink);
+  border:1px solid var(--line-strong); border-radius:3px;
+  font:inherit; font-size:12.5px; overflow-wrap:anywhere;
+}
+  html[data-page="stats"] .sandbox-btn:hover{ border-color:var(--accent); }
+  html[data-page="stats"] .sandbox-btn[aria-pressed="true"]{
+  background:var(--card); border-color:var(--accent); font-weight:700;
+  box-shadow:inset 1px 1px 3px rgba(0,0,0,.25);
+}
+  html[data-page="stats"] .sandbox-btn code{
+  background:transparent; border:0; padding:0; font:inherit;
+}
+  html[data-page="stats"] .sandbox-out{
+  margin:0; min-width:0; min-height:12rem; max-height:24rem; overflow:auto;
+  padding:10px 12px; background:var(--card); color:var(--ink);
+  border:0; border-radius:0;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size:12px; line-height:1.55;
+  white-space:pre-wrap; overflow-wrap:anywhere;
+  box-shadow:inset 2px 2px 5px rgba(0,0,0,.18);
+}
+  /* XP (Luna): dialog buttons and a sunken list well, as the sheet draws them. */
+  html[data-page="stats"][data-theme="xp"] .sandbox-box{ border-color:#7f9db9; background:#ffffff; }
+  html[data-page="stats"][data-theme="xp"] .sandbox-tools{ border-right-color:#d6d2c2; }
+  html[data-page="stats"][data-theme="xp"] .sandbox-btn{
+  border-color:#003c74; color:#000000;
+  background:linear-gradient(#ffffff, #f2f1ea 45%, #ded9c9 55%, #cfcaba);
+  box-shadow:inset 0 1px 0 #ffffff;
+}
+  html[data-page="stats"][data-theme="xp"] .sandbox-btn:hover{
+  border-color:#e5a400;
+  background:linear-gradient(#ffffff, #fdf3d8 45%, #f3dfae 55%, #e7c977);
+}
+  html[data-page="stats"][data-theme="xp"] .sandbox-btn[aria-pressed="true"]{
+  border-color:#0054e3; color:#0a246a;
+  background:linear-gradient(#e7e2cd, #ded9c9 55%, #cfcaba);
+  box-shadow:inset 1px 1px 3px rgba(16,24,40,.35);
+}
+  html[data-page="stats"][data-theme="xp"] .sandbox-out{
+  background:#ffffff; color:#000000; border-left:1px solid #d6d2c2;
+}
+  html[data-page="stats"][data-theme="xp"] .sandbox-btn code{ font-family:"Courier New", monospace; }
+  /* XP dark (Royale Noir): the dark dialog buttons of the sheet. */
+  html[data-page="stats"][data-theme="xp-dark"] .sandbox-box{ border-color:#45454d; background:#26262b; }
+  html[data-page="stats"][data-theme="xp-dark"] .sandbox-tools{ border-right-color:#3a3a44; }
+  html[data-page="stats"][data-theme="xp-dark"] .sandbox-btn{
+  border-color:#6a6a76; color:#e6e6e6;
+  background:linear-gradient(#43434d, #3a3a44 45%, #2c2c30 55%, #232327);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+  html[data-page="stats"][data-theme="xp-dark"] .sandbox-btn:hover{
+  border-color:#8ab4f8;
+  background:linear-gradient(#4d4d58, #43434d 45%, #33333b 55%, #2a2a30);
+}
+  html[data-page="stats"][data-theme="xp-dark"] .sandbox-btn[aria-pressed="true"]{
+  border-color:#8ab4f8; color:#ffffff;
+  background:linear-gradient(#316ac5, #2c5eb0 55%, #25539e);
+}
+  html[data-page="stats"][data-theme="xp-dark"] .sandbox-out{
+  background:#16161a; color:#e6e6e6;
+}
+  html[data-page="stats"][data-theme="xp-dark"] .sandbox-btn code{ font-family:"Courier New", monospace; }
+  /* KDE 3 (Plastik): flat grey buttons, square well. */
+  html[data-page="stats"][data-theme="kde3"] .sandbox-box{ border-color:#8f8a82; background:#ffffff; border-radius:0; }
+  html[data-page="stats"][data-theme="kde3"] .sandbox-tools{ border-right-color:#d6d3ce; }
+  html[data-page="stats"][data-theme="kde3"] .sandbox-btn{
+  border-color:#a8a8a8; border-radius:2px; color:#000000;
+  background:linear-gradient(180deg, #fdfdfd 0%, #f0f0f0 48%, #dedede 100%);
+  box-shadow:inset 0 1px 0 #ffffff;
+}
+  html[data-page="stats"][data-theme="kde3"] .sandbox-btn:hover{
+  border-color:#7f9fce;
+  background:linear-gradient(180deg, #ffffff 0%, #f6f6f6 48%, #e6e6e6 100%);
+}
+  html[data-page="stats"][data-theme="kde3"] .sandbox-btn[aria-pressed="true"]{
+  border-color:#21449c; color:#ffffff;
+  background:linear-gradient(180deg, #21449c 0%, #1c3a86 100%);
+}
+  html[data-page="stats"][data-theme="kde3"] .sandbox-out{
+  background:#ffffff; color:#000000;
+}
+  html[data-page="stats"][data-theme="kde3"] .sandbox-btn code{ font-family:"Courier New", monospace; }
+  @media (max-width:640px) {
+  html[data-page="stats"] .sandbox-box{ grid-template-columns:minmax(0,1fr); }
+  html[data-page="stats"] .sandbox-tools{ border-right:0; border-bottom:1px solid var(--line); }
+  html[data-page="stats"] .sandbox-out{ min-height:10rem; max-height:20rem; }
+}
+

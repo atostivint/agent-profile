@@ -33,6 +33,7 @@
       <button type="button" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-tab="sources"><span data-en="Sources" data-fr="Sources">Sources</span></button>
       <button type="button" role="tab" id="tab-system" aria-controls="panel-system" aria-selected="false" tabindex="-1" data-tab="system"><span data-en="General" data-fr="Général">Général</span></button>
       <button type="button" role="tab" id="tab-methode" aria-controls="panel-methode" aria-selected="false" tabindex="-1" data-tab="methode"><span data-en="Method" data-fr="Méthode">Méthode</span></button>
+      <button type="button" role="tab" id="tab-webmcp" aria-controls="panel-webmcp" aria-selected="false" tabindex="-1" data-tab="webmcp"><span data-en="WebMCP" data-fr="WebMCP">WebMCP</span></button>
       <button type="button" role="tab" id="tab-voix" aria-controls="panel-voix" aria-selected="false" tabindex="-1" data-tab="voix"><span data-en="Voice &amp; Memory" data-fr="Voix &amp; mémoire">Voix &amp; mémoire</span></button>
       <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-tab="about"><span data-en="About" data-fr="À propos">À propos</span></button>
     </div>
@@ -357,6 +358,24 @@
         <p class="note" data-en="Orchestration counts come from data/stats.json (sessions.platforms.antigravity: 120 sessions and 49 brain spaces; sessions.platforms.opencode 2 009 plus sessions.platforms.vibe 947 = 2 956), snapshot 2026-12-18. The gate counts are those published on pro/ia.html." data-fr="Les comptes d'orchestration viennent de data/stats.json (sessions.platforms.antigravity : 120 sessions et 49 espaces brain ; sessions.platforms.opencode 2 009 plus sessions.platforms.vibe 947 = 2 956), instantané du 2026-12-18. Les compteurs de gates sont ceux publiés sur pro/ia.html.">Les comptes d'orchestration viennent de data/stats.json (sessions.platforms.antigravity : 120 sessions et 49 espaces brain ; sessions.platforms.opencode 2 009 plus sessions.platforms.vibe 947 = 2 956), instantané du 2026-12-18. Les compteurs de gates sont ceux publiés sur pro/ia.html.</p>
       </section>
 
+      <section role="tabpanel" id="panel-webmcp" aria-labelledby="tab-webmcp" tabindex="0" hidden>
+        <h2 class="group-title" data-en="WebMCP sandbox: example responses" data-fr="Sandbox WebMCP : exemples de réponses">Sandbox WebMCP : exemples de réponses</h2>
+        <p class="lead" data-en="An agent does not scrape this page: llms.txt leads to index.md, the source of truth. When the browser exposes them, it calls the tools served by js/webmcp.js: getProfile, listProjects, getContact. This sandbox simulates those responses from data/content-model.json, without calling any tool here." data-fr="Un agent ne scrape pas cette page : llms.txt mène à index.md, la source de vérité. Quand le navigateur les expose, il appelle les outils servis par js/webmcp.js : getProfile, listProjects, getContact. La sandbox simule ces réponses depuis data/content-model.json, sans outil appelé ici.">Un agent ne scrape pas cette page : llms.txt mène à index.md, la source de vérité. Quand le navigateur les expose, il appelle les outils servis par js/webmcp.js : getProfile, listProjects, getContact. La sandbox simule ces réponses depuis data/content-model.json, sans outil appelé ici.</p>
+        <span class="sr-only" id="sandbox-tools-label" data-en="Example responses, no tool called here" data-fr="Exemples de réponses, aucun outil appelé ici">Exemples de réponses, aucun outil appelé ici</span>
+        <span class="sr-only" id="sandbox-out-label" data-en="Rebuilt example JSON response" data-fr="Exemple de réponse JSON reconstruite">Exemple de réponse JSON reconstruite</span>
+        <div class="sandbox-box">
+          <div class="sandbox-tools mcp-tools" role="group" aria-labelledby="sandbox-tools-label">
+            <button type="button" class="sandbox-btn mcp-tool-btn" data-tool="get_profile" aria-pressed="false"><span aria-hidden="true">▸ </span><code>get_profile()</code></button>
+            <button type="button" class="sandbox-btn mcp-tool-btn" data-tool="list_certifications" aria-pressed="false"><span aria-hidden="true">▸ </span><code>list_certifications()</code></button>
+            <button type="button" class="sandbox-btn mcp-tool-btn" data-tool="check_fit" aria-pressed="false"><span aria-hidden="true">▸ </span><code>check_fit()</code></button>
+            <button type="button" class="sandbox-btn mcp-tool-btn" data-tool="get_agent_rules" aria-pressed="false"><span aria-hidden="true">▸ </span><code>get_agent_rules()</code></button>
+          </div>
+          <pre class="sandbox-out mcp-out" id="sandbox-out" tabindex="0" aria-labelledby="sandbox-out-label"><span data-en="// Teaching demo: responses are rebuilt from data/content-model.json." data-fr="// Démonstration pédagogique : les réponses sont reconstruites depuis data/content-model.json.">// Démonstration pédagogique : les réponses sont reconstruites depuis data/content-model.json.</span></pre>
+        </div>
+        <p class="note" data-en="Without JavaScript the demo shows no response: the buttons above do nothing. The agent rules and the facts remain readable in index.md and llms.txt (About tab)." data-fr="Sans JavaScript, la démonstration n'affiche aucune réponse : les boutons ci-dessus ne font rien. Les règles pour agents et les faits restent lisibles dans index.md et llms.txt (onglet À propos).">Sans JavaScript, la démonstration n'affiche aucune réponse : les boutons ci-dessus ne font rien. Les règles pour agents et les faits restent lisibles dans index.md et llms.txt (onglet À propos).</p>
+        <p class="sr-only" role="status" id="sandbox-annonce"></p>
+      </section>
+
       <section role="tabpanel" id="panel-voix" aria-labelledby="tab-voix" tabindex="0" hidden>
         <h2 class="group-title" data-en="Voice &amp; Memory" data-fr="Voix &amp; mémoire">Voix &amp; mémoire</h2>
         <div class="cols">
@@ -448,8 +467,9 @@
 (function () {
   var root = document.documentElement;
   var THEMES = ['xp', 'xp-dark', 'kde3'];
-  /* AT-PROPS-2: four tabs, one row, in every theme. */
-  var TABS = ['overview', 'sources', 'system', 'methode', 'voix', 'about'];
+  /* AT-PROPS-2: the tab strip, one row, in every theme. at-agent-profile#257
+     adds the WebMCP sandbox tab, served by pro/js/ia-sandbox.js. */
+  var TABS = ['overview', 'sources', 'system', 'methode', 'webmcp', 'voix', 'about'];
   var tablist = document.querySelector('.tabs');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var actions = document.getElementById('actions');
@@ -502,6 +522,13 @@
     for (var j = 0; j < labels.length; j++) {
       labels[j].setAttribute('aria-label', labels[j].getAttribute(lang === 'fr' ? 'data-fr-label' : 'data-en-label'));
     }
+    /* at-agent-profile#257: pro/js/ia-sandbox.js, shared with pro/ia.html,
+       rebuilds its example responses on profile-langchange, the event pro.js
+       dispatches on its document. This sheet receives the language by
+       postMessage (profile-context) instead, so it re-emits the same event on
+       its own document once the language is applied. The sandbox listener
+       ignores an unchanged language, so repeated contexts stay harmless. */
+    document.dispatchEvent(new CustomEvent('profile-langchange', { detail: { lang: lang } }));
   }
 
   function isTab(name) {
@@ -618,5 +645,6 @@
   }
 })();
 </script>
+<script src="../pro/js/ia-sandbox.js" defer></script>
 </body>
 </html>

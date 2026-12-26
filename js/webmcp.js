@@ -125,7 +125,7 @@
     return out;
   };
 
-  /* The eighteen projects, read from data/projects.json first so the tool stays
+  /* The nineteen projects, read from data/projects.json first so the tool stays
      in sync with the published inventory whatever the Projets window DOM looks
      like; the cards remain the fallback when the fetch cannot run (file://).
      Inventory fields the page leaves empty stay absent here, the same
@@ -154,6 +154,7 @@
           if (p.license) item.license = bi(p.license);
           if (p.github) item.github = p.github;
           if (p.marketplace) item.marketplace = p.marketplace;
+          if (p.homepage) item.homepage = p.homepage;
           if (p.maintained) item.maintained = bi(p.maintained);
           if (p.lastUpdate) item.lastUpdated = clean(p.lastUpdate);
           return item;

@@ -4,14 +4,14 @@
 
 ## Primary sources
 - [Canonical agent profile (Markdown)](https://alexandre.tostivint.bzh/index.md): Authoritative profile, facts, fit check, contact links and agent rules.
-- [Open-source projects inventory (Markdown)](https://alexandre.tostivint.bzh/projects.md): The eighteen open-source projects of `/projects.md`, the first nine being those of `/index.md`, with GitHub and Marketplace links; the source of truth for agents on projects.
+- [Open-source projects inventory (Markdown)](https://alexandre.tostivint.bzh/projects.md): The nineteen open-source projects of `/projects.md`, the first nine being those of `/index.md`, with GitHub and Marketplace links; the source of truth for agents on projects.
 - [CV (PDF)](https://cv.alexandre.tostivint.bzh/resume.pdf): Full career detail; takes precedence when deeper detail is needed.
 
 ## Support pages
 - [Human profile (HTML, EN/FR)](https://alexandre.tostivint.bzh/): Static bilingual rendering of `/index.md`, Pro skin at the site root.
 - [How I work with AI (HTML, EN/FR)](https://alexandre.tostivint.bzh/pro/ia.html): Snapshot verified on 2026-12-18, 3 076 OpenCode, Vibe and Antigravity sessions, local Hex voice control and self-hosted Hindsight memory.
 - [Retro desktop (HTML, EN/FR, Windows XP skin)](https://alexandre.tostivint.bzh/legacy/): The same profile as a Windows XP desktop, kept at `/legacy/` since the routing migration (at-agent-profile#152).
-- [Open-source projects (HTML, EN/FR)](https://alexandre.tostivint.bzh/legacy/projects.html): Human rendering of `/projects.md`, same eighteen rows, Windows XP explorer skin.
+- [Open-source projects (HTML, EN/FR)](https://alexandre.tostivint.bzh/legacy/projects.html): Human rendering of `/projects.md`, same nineteen rows, Windows XP explorer skin.
 - [System Properties snapshot](https://alexandre.tostivint.bzh/legacy/stats.html): Local tooling and session statistics snapshot, Windows XP dialog skin.
 - [Credits and site stack (humans.txt)](https://alexandre.tostivint.bzh/humans.txt): Static site metadata and links.
 

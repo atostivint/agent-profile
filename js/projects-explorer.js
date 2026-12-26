@@ -4,7 +4,7 @@
      pane lists the projects grouped by the app they belong to, and the right
      pane is the preview pane of that same window.
      AT-PROJ-18 (2026-12-07): the window is no longer markup. data/projects.json
-     is the single source of truth of the eighteen projects, the same file the
+     is the single source of truth of the nineteen projects, the same file the
      listProjects tool of js/webmcp.js reads, and this file renders both panes
      from it: one heading and one count per category, one button per project in
      the list, one card per project in the preview pane, with the header image
@@ -49,7 +49,7 @@
   let cards = [];
   /* #213 : les sept sous-projets de busybar-apps-dev, sous l'entree parent.
      Leurs noeuds portent des classes dediees (.proj-subitem, .proj-subcard)
-     et ne comptent ni dans les 18 .proj-item[data-proj] ni dans les 18
+     et ne comptent ni dans les 19 .proj-item[data-proj] ni dans les 19
      .proj-card[data-proj]. */
   let subitems = [];
   let subcards = [];
@@ -85,7 +85,7 @@
   };
   /* #213 : arborescence des sous-projets de busybar-apps-dev dans l'explorateur
      XP. Les boutons de la liste et les fiches du panneau portent des classes
-     dediees, donc les 18 .proj-item[data-proj] et les 18 .proj-card[data-proj]
+     dediees, donc les 19 .proj-item[data-proj] et les 19 .proj-card[data-proj]
      verifies par AT-PROJ-18 et tests/suite-projects.js restent intacts.
      Chaque sous-projet affiche son nom, sa description FR/EN et un lien vers
      son dossier GitHub ; la fiche ajoute le visuel WebP/poster du lot B.
@@ -1228,6 +1228,12 @@
       mk.setAttribute('href', project.marketplace);
       mk.textContent = 'Marketplace';
       actions.appendChild(mk);
+    }
+    if (project.homepage) {
+      const hp = node('a', 'proj-pbtn');
+      hp.setAttribute('href', project.homepage);
+      hp.textContent = 'Site';
+      actions.appendChild(hp);
     }
     card.appendChild(actions);
     return card;

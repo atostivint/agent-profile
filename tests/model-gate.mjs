@@ -131,18 +131,19 @@ const SCALAIRES = [
   { chemin: "parcours.formation[].id", formes: ["string"], occurrences: 2 },
   { chemin: "preuves[].id", formes: ["string"], occurrences: 4 },
   { chemin: "projetsOpenSource.categories[].id", formes: ["string"], occurrences: 5 },
-  { chemin: "projetsOpenSource.entrees[].categorie", formes: ["string"], occurrences: 18 },
-  { chemin: "projetsOpenSource.entrees[].dernierChangement", formes: ["string"], occurrences: 18 },
-  { chemin: "projetsOpenSource.entrees[].experimental", formes: ["boolean"], occurrences: 18 },
-  { chemin: "projetsOpenSource.entrees[].icone", formes: ["string"], occurrences: 18 },
-  { chemin: "projetsOpenSource.entrees[].id", formes: ["string"], occurrences: 18 },
+  { chemin: "projetsOpenSource.entrees[].categorie", formes: ["string"], occurrences: 19 },
+  { chemin: "projetsOpenSource.entrees[].dernierChangement", formes: ["string"], occurrences: 19 },
+  { chemin: "projetsOpenSource.entrees[].experimental", formes: ["boolean"], occurrences: 19 },
+  { chemin: "projetsOpenSource.entrees[].icone", formes: ["string"], occurrences: 19 },
+  { chemin: "projetsOpenSource.entrees[].id", formes: ["string"], occurrences: 19 },
   { chemin: "projetsOpenSource.entrees[].imageEntete", formes: ["null"], occurrences: 11 },
-  { chemin: "projetsOpenSource.entrees[].imageEntete.hauteur", formes: ["number"], occurrences: 7 },
-  { chemin: "projetsOpenSource.entrees[].imageEntete.largeur", formes: ["number"], occurrences: 7 },
-  { chemin: "projetsOpenSource.entrees[].imageEntete.source", formes: ["string"], occurrences: 7 },
-  { chemin: "projetsOpenSource.entrees[].imageEntete.src", formes: ["string"], occurrences: 7 },
-  { chemin: "projetsOpenSource.entrees[].liens.github", formes: ["string"], occurrences: 18 },
-  { chemin: "projetsOpenSource.entrees[].liens.marketplace", formes: ["null", "string"], occurrences: 18 },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.hauteur", formes: ["number"], occurrences: 8 },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.largeur", formes: ["number"], occurrences: 8 },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.source", formes: ["string"], occurrences: 8 },
+  { chemin: "projetsOpenSource.entrees[].imageEntete.src", formes: ["string"], occurrences: 8 },
+  { chemin: "projetsOpenSource.entrees[].liens.github", formes: ["string"], occurrences: 19 },
+  { chemin: "projetsOpenSource.entrees[].liens.marketplace", formes: ["null", "string"], occurrences: 19 },
+  { chemin: "projetsOpenSource.entrees[].liens.site", formes: ["string"], occurrences: 1 },
   { chemin: "projetsOpenSource.source", formes: ["string"], occurrences: 1 },
   { chemin: "projetsOpenSource.total", formes: ["number"], occurrences: 1 },
   { chemin: "projetsOpenSource.updated", formes: ["string"], occurrences: 1 },
@@ -222,8 +223,8 @@ const COMPTEURS = [
    gate cannot read is a finding, not a pass: an unreadable announcement would
    otherwise move a check out of the way without anybody noticing. */
 const NOMBRES = {
-  fr: { trois: 3, quatre: 4, quatorze: 14, 'dix-sept': 17, 'dix-huit': 18, 'soixante et onze': 71, cent: 100 },
-  en: { three: 3, four: 4, fourteen: 14, seventeen: 17, eighteen: 18, 'seventy-one': 71, hundred: 100 },
+  fr: { trois: 3, quatre: 4, quatorze: 14, 'dix-sept': 17, 'dix-huit': 18, 'dix-neuf': 19, 'soixante et onze': 71, cent: 100 },
+  en: { three: 3, four: 4, fourteen: 14, seventeen: 17, eighteen: 18, nineteen: 19, 'seventy-one': 71, hundred: 100 },
 };
 
 const estObjet = v => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -634,13 +635,13 @@ function executerControles() {
       { quoi: 'etiquettes', ou: 'meta.notes (en)', texte: notesEn, motif: /the (hundred) tags/, langue: 'en', reel: () => etiquettes.length },
       { quoi: 'etiquettes sans infobulle', ou: 'meta.notes (fr)', texte: notesFr, motif: /([a-z-]+(?: et onze)?) des cent étiquettes/, langue: 'fr', reel: () => etiquettes.filter(e => e.tip === null).length },
       { quoi: 'etiquettes sans infobulle', ou: 'meta.notes (en)', texte: notesEn, motif: /(seventy-one) of the hundred tags/, langue: 'en', reel: () => etiquettes.filter(e => e.tip === null).length },
-      { quoi: 'projets open source', ou: 'meta.notes (fr)', texte: notesFr, motif: /liste (dix-huit)/, langue: 'fr', reel: () => projetsOs.length },
-      { quoi: 'projets open source', ou: 'meta.notes (en)', texte: notesEn, motif: /lists (eighteen)/, langue: 'en', reel: () => projetsOs.length },
+      { quoi: 'projets open source', ou: 'meta.notes (fr)', texte: notesFr, motif: /liste (dix-neuf)/, langue: 'fr', reel: () => projetsOs.length },
+      { quoi: 'projets open source', ou: 'meta.notes (en)', texte: notesEn, motif: /lists (nineteen)/, langue: 'en', reel: () => projetsOs.length },
       { quoi: 'projets open source', ou: 'meta.sources (fr)', texte: usagesFr, motif: /les (\S+) projets open source/, langue: 'fr', reel: () => projetsOs.length },
       { quoi: 'realisations cles', ou: 'meta.notes (fr)', texte: notesFr, motif: /Les (trois) réalisations/, langue: 'fr', reel: () => modele.projetsPhares.length },
       { quoi: 'realisations cles', ou: 'meta.notes (en)', texte: notesEn, motif: /The (three) published case studies/, langue: 'en', reel: () => modele.projetsPhares.length },
-      { quoi: 'projets recopies faute de source francaise', ou: 'meta.notes (fr)', texte: notesFr, motif: /(dix-sept) des dix-huit projets/, langue: 'fr', reel: () => copies },
-      { quoi: 'projets recopies faute de source francaise', ou: 'meta.notes (en)', texte: notesEn, motif: /(seventeen) of the eighteen projects/, langue: 'en', reel: () => copies },
+      { quoi: 'projets recopies faute de source francaise', ou: 'meta.notes (fr)', texte: notesFr, motif: /(dix-huit) des dix-neuf projets/, langue: 'fr', reel: () => copies },
+      { quoi: 'projets recopies faute de source francaise', ou: 'meta.notes (en)', texte: notesEn, motif: /(eighteen) of the nineteen projects/, langue: 'en', reel: () => copies },
     ];
     for (const annonce of annonces) {
       const lue = lireAnnonce(annonce.texte, annonce.motif, annonce.langue);
@@ -1760,10 +1761,10 @@ const MUTANTS = [
   },
   {
     nom: 'compteur annonce faux',
-    appliquer: m => { m.projetsOpenSource.total = 19; },
+    appliquer: m => { m.projetsOpenSource.total = 20; },
     constat: m => 'projetsOpenSource.total = ' + JSON.stringify(m.projetsOpenSource.total),
     controle: 'compteurs_annonces',
-    marqueur: 'projetsOpenSource.total annonce 19',
+    marqueur: 'projetsOpenSource.total annonce 20',
   },
   {
     nom: 'id cite par todoHumain inexistant',
@@ -1940,11 +1941,11 @@ const MUTANTS = [
     marqueur: 'chemin declare muet : meta.version',
   },
   {
-    nom: 'un seul liens retire sur dix-huit entrees (occurrences)',
+    nom: 'un seul liens retire sur dix-neuf entrees (occurrences)',
     appliquer: m => { delete m.projetsOpenSource.entrees[0].liens; },
     constat: m => 'entree 0 porte des liens : ' + ('liens' in m.projetsOpenSource.entrees[0]),
     controle: 'paires_fr_en',
-    marqueur: 'chemin declare incomplet : projetsOpenSource.entrees[].liens.github vu 17 fois, 18 attendues',
+    marqueur: 'chemin declare incomplet : projetsOpenSource.entrees[].liens.github vu 18 fois, 19 attendues',
   },
   {
     nom: 'objet vide en tableau (hero.handshake)',

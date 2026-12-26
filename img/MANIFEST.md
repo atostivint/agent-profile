@@ -412,17 +412,20 @@ donc elle prend la couleur du texte du bouton dans chaque theme.
 
 ## img/projects/ (icones et images header de la fenetre Projets, AT-PROJ-3 et AT-PROJ-5)
 
-- Fichiers : dix-huit icones de 64x64 affichees en 32x32 (treize SVG et cinq PNG)
-  et sept images header en WebP, sous `img/projects/` et `img/projects/headers/`.
-- Source exacte : sept images header et quatre icones viennent des depots
+- Fichiers : dix-neuf icones de 64x64 affichees en 32x32 (quatorze SVG et cinq PNG)
+  et huit images header en WebP, sous `img/projects/` et `img/projects/headers/`.
+- Source exacte : huit images header et quatre icones viennent des depots
   `atostivint/*` eux-memes, a l'URL `raw.githubusercontent.com` indiquee dans
-  `img/projects/MANIFEST.md` pour les sept headers et les quatre icones ramenees a
-  64x64 (HTTP 200 verifie les 2026-12-06 et 2026-12-07), et `docs/icon.png` de
-  `atostivint/hermes-whoami` pour une cinquieme, servie telle quelle depuis AT-PROJ-3.
+  `img/projects/MANIFEST.md` pour les headers et les quatre icones ramenees a
+  64x64 (HTTP 200 verifie les 2026-12-06 et 2026-12-07 ; `cheminee` : `preview.png`
+  du clone local le 2026-12-26, ramene a 640 px et reencode en WebP comme les
+  autres), et `docs/icon.png` de
+  `atostivint/hermes-whoami` pour une cinquieme, servie telle quelle depuis AT-PROJ-3 ; l'icone de `cheminee` est extraite du
+  favicon inline (data URI SVG) de `web/index.html` du depot `atostivint/cheminee`.
   Les treize autres icones sont dessinees pour la page, comme les huit SVG deja
   servis avant AT-PROJ-5 : les depots correspondants ne publient aucune image, ou
   seulement des bitmaps d'appareil de 8x8 et 11x11.
-- SHA-256 : les vingt-cinq fichiers servis sont listes avec le SHA-256 de leur blob
+- SHA-256 : les vingt-sept fichiers servis sont listes avec le SHA-256 de leur blob
   git, et les originaux avec le leur, dans `img/projects/MANIFEST.md`. Ce depot etant
   en `core.autocrlf=true`, les SHA des fichiers texte sont ceux du blob en LF et non
   ceux de la copie CRLF de l'arbre de travail.

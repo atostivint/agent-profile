@@ -2,7 +2,7 @@
    Explorer window opened from the desktop icon, and the preview pane it
    carries instead of a second window. AT-PROJ-18: both panes of that window are
    rendered at runtime from data/projects.json, the single source of truth of
-   the eighteen projects, so this suite reads that file first and compares it
+   the nineteen projects, so this suite reads that file first and compares it
    with what the panes show, matching by project id rather than by rank (the
    list is grouped by category, the file is not). A last block reads
    projects.md and projects.html, the other two files that publish the same
@@ -100,7 +100,7 @@ window.__PROJECTS_CHECKS = async () => {
       const cats = qa('#proj-win .proj-cat');
       const catNames = cats.map(c => flat((c.querySelector('.proj-cat-lbl') || {}).textContent));
       const catCounts = cats.map(c => parseInt((c.querySelector('.proj-cat-n') || {}).textContent || '0', 10));
-      const grouped = fileCount === 18 && items.length === fileCount &&
+      const grouped = fileCount === 19 && items.length === fileCount &&
                       new Set(itemIds).size === fileCount &&
                       itemIds.join('|') === fileOrder &&
                       cats.length === fileCats.length &&
@@ -169,6 +169,7 @@ window.__PROJECTS_CHECKS = async () => {
         const descFr = flat((card.querySelector('.proj-desc .proj-l[data-lang="fr"]') || {}).textContent);
         const gh = (card.querySelector('.proj-actions a[href*="github.com"]') || {}).href || '';
         const mk = (card.querySelector('.proj-actions a[href*="marketplace"]') || {}).href || '';
+        const hp = [...card.querySelectorAll('.proj-actions a')].some(a => a.getAttribute('href') === (p.homepage || null));
         const hero = card.querySelector('.proj-hero img');
         const stackRow = [...card.querySelectorAll('.proj-f')].filter(row => {
           const dt = row.querySelector('dt');
@@ -177,14 +178,14 @@ window.__PROJECTS_CHECKS = async () => {
         const ok = name === flat(p.name) &&
                    descEn === biText(p.description, 'en') &&
                    descFr === biText(p.description, 'fr') &&
-                   gh === p.github && mk === (p.marketplace || '') &&
+                   gh === p.github && mk === (p.marketplace || '') && (!p.homepage || hp) &&
                    !!hero && pathOf(hero.getAttribute('src')) ===
                      pathOfRacine(p.header && p.header.src ? p.header.src : p.icon) &&
                    !!stackRow &&
                    flat(stackRow.querySelector('dd').textContent) === biText(p.language, 'en');
         if (ok) cardsMatch++;
       });
-      const cardsOk = fileCount === 18 && qa('#proj-detail .proj-card').length === fileCount &&
+      const cardsOk = fileCount === 19 && qa('#proj-detail .proj-card').length === fileCount &&
                       cardsMatch === fileCount;
       /* The page carries no project of its own any more: a card or a row written
          by hand in index.html would be a fourth copy of the inventory. */
@@ -316,7 +317,7 @@ window.__PROJECTS_CHECKS = async () => {
                      Math.round(chip.getBoundingClientRect().width) >= 24 &&
                      qa('#proj-detail .proj-head .proj-repo').length === 1;
       /* AT-PROJ-2: the other branch of that chip, a project the file gives no
-         repository for. All eighteen projects of data/projects.json carry a
+         repository for. All nineteen projects of data/projects.json carry a
          github key today, so the branch is held by mutating the card it belongs
          to: the two anchors that carry the URL lose their href, the card is
          selected again, and the chip has to go rather than keep the repository
@@ -603,7 +604,7 @@ window.__PROJECTS_CHECKS = async () => {
          hold for a separate change, so its window still renders the first nine
          and the checks above keep asserting those nine: the block below reads
          the three files projects.md owns instead of editing that markup.
-         Eighteen icons and seven header images must answer 200, and
+         Nineteen icons and eight header images must answer 200, and
          projects.html has to publish every GitHub link projects.md does. */
       let catalogueOk = false;
       let catalogueDetail = 'fetch-failed';
@@ -640,11 +641,11 @@ window.__PROJECTS_CHECKS = async () => {
         htmlEntries = (html.match(/<article class="entry"/g) || []).length;
         htmlTiles = (html.match(/<li><a href="#/g) || []).length;
         ghMissing = cat.projects.filter(p => md.indexOf(p.github) < 0 || html.indexOf(p.github) < 0).length;
-        catalogueOk = cat.projects.length === 18 && cat.categories.length === 5 &&
-                      new Set(ids).size === 18 && catalogueComplete &&
-                      fileIcons === 18 && fileHeaders === 7 &&
-                      mdRows === 18 && htmlEntries === 18 && htmlTiles === 18 &&
-                      ghMissing === 0 && /18 objets|18 objects/.test(html);
+        catalogueOk = cat.projects.length === 19 && cat.categories.length === 5 &&
+                      new Set(ids).size === 19 && catalogueComplete &&
+                      fileIcons === 19 && fileHeaders === 8 &&
+                      mdRows === 19 && htmlEntries === 19 && htmlTiles === 19 &&
+                      ghMissing === 0 && /19 objets|19 objects/.test(html);
         catalogueDetail = cat.projects.length + ' proj/' + cat.categories.length + ' cat' +
                           ', ' + fileIcons + ' icons/' + fileHeaders + ' headers' +
                           ', md=' + mdRows + ' html=' + htmlEntries + '/' + htmlTiles +

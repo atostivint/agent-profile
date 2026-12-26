@@ -58,7 +58,7 @@ sous-projets de `busybar-apps-dev` sont écrits statiquement dans
 enfant du `<li>` parent, et `pro/pro.js` a reçu une modification de quatre
 lignes dans `afficher` : le filtre de `aria-selected` passe de
 `aria-level === '2'` à `aria-level !== '1'`, pour que l'unicité de la
-sélection couvre les vingt-cinq feuilles (dix-huit projets et sept
+sélection couvre les vingt-six feuilles (dix-neuf projets et sept
 sous-projets) sans toucher aux dossiers `aria-level="1"`. Le reste de
 `pro.js` (clic, flèches, Home/End, Entrée/Espace, `aria-expanded`, repli des
 dossiers) vaut tel quel pour les feuilles de niveau 3 : `estDossier` ne

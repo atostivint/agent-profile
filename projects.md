@@ -1,10 +1,10 @@
 # Open-source projects
 
-Inventory of the eighteen open-source projects of this profile. This file is the source of truth for agents: it is served as is, like index.md, and the human rendering is [projects.html](/projects.html). The two are resynchronised by hand, with no build step and no generated JSON.
+Inventory of the nineteen open-source projects of this profile. This file is the source of truth for agents: it is served as is, like index.md, and the human rendering is [projects.html](/projects.html). The two are resynchronised by hand, with no build step and no generated JSON.
 
 The first nine rows are the projects [index.md](/index.md) lists. Every name, description, GitHub link and Marketplace link there is preserved from index.md. A Marketplace link appears only where index.md has one, which is the four Hermes projects with a marketplace listing. index.md describes Hermes Hindsight Plus as not release-ready, with no marketplace listing.
 
-The last nine rows were added on 2026-12-07, after Alexandre approved them through Hark (request `int_TMTExDG780VRChwY`, answer of 2026-12-07 13:47). Two repositories he named in the same exchange are not here: `hermes-open-elsewhere` and `LesAilesEtLaCaisse`, which he did not retain. index.md and AGENTS.md still list the first nine, because both are on hold for a separate change: their nine rows below are unchanged, and the nine newer rows are described from each repository's own README and from the GitHub API.
+Nine further rows were added on 2026-12-07, after Alexandre approved them through Hark (request `int_TMTExDG780VRChwY`, answer of 2026-12-07 13:47). Two repositories he named in the same exchange are not here: `hermes-open-elsewhere` and `LesAilesEtLaCaisse`, which he did not retain. The nineteenth row, `cheminee` (Burning Logs), was added on 2026-12-26. index.md and AGENTS.md still list the first nine, because both are on hold for a separate change: their nine rows below are unchanged, and the nine newer rows are described from each repository's own README and from the GitHub API.
 
 | Project | Description | Language | License | GitHub | Marketplace | Maintained | Related app | Last update |
 | ------- | ----------- | -------- | ------- | ------ | ----------- | ---------- | ----------- | ----------- |
@@ -26,24 +26,25 @@ The last nine rows were added on 2026-12-07, after Alexandre approved them throu
 | offpeak | shows what the model in front of you costs right now, as a badge in the Hermes Desktop status bar, a tool the agent can call and a slash command (JavaScript). | JavaScript | MIT | https://github.com/atostivint/offpeak |  | Not archived (to confirm) | Hermes Agent (Desktop status bar and slash command) | 2026-11-29 |
 | busybar-apps-dev | my BUSY Bar apps, run through busybar-manager appsDirs or standalone on the 72x16 LED bar (Python). | Python | Not specified | https://github.com/atostivint/busybar-apps-dev |  | Not archived (to confirm) | BUSY Bar (apps run through busybar-manager) | 2026-12-06 |
 | busybar-halloween-clock | a Halloween clock for the BUSY Bar, an on-device JavaScript app with an animated night graveyard, weather, bats and lightning (Python, JavaScript). | Python | Not specified | https://github.com/atostivint/busybar-halloween-clock |  | Not archived (to confirm) | BUSY Bar (on-device JavaScript app) | 2026-10-31 |
+| cheminee (Burning Logs) | decorative year-end wood fire made solely of error logs (embers, charcoal, clock, greetings and synthesized MIDI music), running in Blood (WebAssembly on the web, native Windows/Linux binary and Wallpaper Engine wallpaper). Live: https://cheminee.tostivint.bzh/ | HTML | Not specified | https://github.com/atostivint/cheminee |  | Not archived (to confirm) | Standalone (Blood, WebAssembly web app) | 2026-12-26 |
 
 ## Inventory notes
 
-- Language, License and Last update come from the live GitHub API (`user:atostivint`). The first nine rows were checked on 2026-12-05, the nine rows added by AT-PROJ-5 on 2026-12-07.
-- The Language column is the primary language GitHub reports for the repository; the fuller breakdown, from the same API, is in [data/projects.json](/data/projects.json). For `bc250-ansible` that breakdown is Python, Shell and Jinja, so the row says Python and no longer Ansible.
+- Language, License and Last update come from the live GitHub API (`user:atostivint`). The first nine rows were checked on 2026-12-05, the nine rows added by AT-PROJ-5 on 2026-12-07; `cheminee` was checked on 2026-12-26 against its own repository.
+- The Language column is the primary language GitHub reports for the repository; the fuller breakdown, from the same API, is in [data/projects.json](/data/projects.json). For `bc250-ansible` that breakdown is Python, Shell and Jinja, so the row says Python and no longer Ansible. For `cheminee`, data/projects.json records the repository-declared stack (Blood, WebAssembly, Windows/Linux, HTML/CSS/JS), not the GitHub API breakdown (HTML, JavaScript, Python, PowerShell, Batchfile).
 - Last update is the UTC date of `pushed_at`, the last push, not of `updated_at`, which also moves on a star or a metadata edit. `offpeak` is the case in point: pushed on 2026-11-29, last metadata change on 2026-11-05.
 - `hermes-plugin-lanes` and `opencode-a2a` read 2026-12-07 because the icon publish of that day is their last push (see [img/projects/MANIFEST.md](/img/projects/MANIFEST.md)); their last code push before it was 2026-11-07.
-- Related app comes from [index.md](/index.md) for the first nine rows, and from each repository README and description for the nine newer ones.
-- Maintained reports GitHub archive status (`not archived`). None of the eighteen repositories is archived. Long-term maintenance intent is confirmed by Alexandre.
+- Related app comes from [index.md](/index.md) for the first nine rows, and from each repository README and description for the ten newer ones.
+- Maintained reports GitHub archive status (`not archived`). None of the nineteen repositories is archived. Long-term maintenance intent is confirmed by Alexandre.
 - Icons live in `img/projects/`, header images in `img/projects/headers/`. Sources, dimensions and SHA-256 are in [img/projects/MANIFEST.md](/img/projects/MANIFEST.md).
 - Nothing in this table is guessed or extrapolated. Where a repository publishes no description, the row describes what its README states.
 
 ## Keeping this file in sync
 
 1. Edit this file.
-2. Copy the same eighteen rows into [projects.html](/projects.html), same order, same links.
+2. Copy the same nineteen rows into [projects.html](/projects.html), same order, same links.
 3. Nothing to build or to run.
 
 <!-- last-modified:start -->
-*Last updated: 2026-12-07 · <https://alexandre.tostivint.bzh/projects.md>*
+*Last updated: 2026-12-26 · <https://alexandre.tostivint.bzh/projects.md>*
 <!-- last-modified:end -->

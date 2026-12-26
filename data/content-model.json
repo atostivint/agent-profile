@@ -65,8 +65,8 @@
           "en": "recorded on 2026-12-07"
         },
         "usage": {
-          "fr": "les dix-huit projets open source en paires fr/en, avec liens, licences, icônes et images d'en-tête. Miroir de projects.md.",
-          "en": "the eighteen open-source projects as fr/en pairs, with links, licences, icons and header images. Mirrors projects.md."
+          "fr": "les dix-neuf projets open source en paires fr/en, avec liens, licences, icônes et images d'en-tête. Miroir de projects.md.",
+          "en": "the nineteen open-source projects as fr/en pairs, with links, licences, icons and header images. Mirrors projects.md."
         }
       }
     ],
@@ -150,16 +150,16 @@
         "en": "The four skill domains are a structural choice of this model, not a claim of the profile. cloud-iac: AWS, Azure, GCP, Architecture, Security and governance, IaC, FinOps and advisory. plateforme-ops: Containers and Kubernetes, Networking, Observability, GitOps and CI/CD. ia-agents: AI and Agents. dev: Serverless and eventing, Scripting and operations. The fourteen categories and their texts are the page ones, in their order."
       },
       {
-        "fr": "index.md liste neuf projets open source et projects.json en liste dix-huit : le modèle suit projects.json, que legacy/index.html rend, et qui documente lui-même cet écart (index.md est en attente d'une modification séparée).",
-        "en": "index.md lists nine open-source projects and projects.json lists eighteen: the model follows projects.json, which legacy/index.html renders and which documents that gap itself (index.md is on hold for a separate change)."
+        "fr": "index.md liste neuf projets open source et projects.json en liste dix-neuf : le modèle suit projects.json, que legacy/index.html rend, et qui documente lui-même cet écart (index.md est en attente d'une modification séparée).",
+        "en": "index.md lists nine open-source projects and projects.json lists nineteen: the model follows projects.json, which legacy/index.html renders and which documents that gap itself (index.md is on hold for a separate change)."
       },
       {
         "fr": "Les trois réalisations clés publiées ne portent aucun lien dans la page : projetsPhares[].liens est vide, rien n'est inventé à leur place.",
         "en": "The three published case studies carry no link on the page: projetsPhares[].liens is empty and nothing is invented in its place."
       },
       {
-        "fr": "projects.json publie language comme une chaîne unique, sans variante française, pour dix-sept des dix-huit projets : la chaîne est recopiée dans les deux langues, l'objet porte copieDepuis, et le champ a sa ligne dans todoHumain (tronic-printer-app publie les deux).",
-        "en": "projects.json publishes language as a single string, with no French variant, for seventeen of the eighteen projects: the string is copied in both languages, the object carries copieDepuis, and the field has its row in todoHumain (tronic-printer-app publishes both)."
+        "fr": "projects.json publie language comme une chaîne unique, sans variante française, pour dix-huit des dix-neuf projets : la chaîne est recopiée dans les deux langues, l'objet porte copieDepuis, et le champ a sa ligne dans todoHumain (tronic-printer-app publie les deux).",
+        "en": "projects.json publishes language as a single string, with no French variant, for eighteen of the nineteen projects: the string is copied in both languages, the object carries copieDepuis, and the field has its row in todoHumain (tronic-printer-app publishes both)."
       },
       {
         "fr": "Exclus de ce modèle, et pourquoi : le mobilier de la page (barre de fenêtre, onglets de navigation, barre d'état, icônes du bureau, ligne de pied de page avec commit, boutons Me contacter, Projets et CV du bandeau) est de l'interface et non du contenu de profil ; les règles destinées aux agents de index.md restent dans index.md, à l'exception de la phrase de reading check et du bloc de citation qui sont ici parce que le reviewer les a demandés ; l'image de profil et les images d'en-tête restent des chemins, à la page de les rendre.",
@@ -3150,8 +3150,8 @@
         "en": "Independent"
       },
       "impact": {
-        "fr": "Dix-huit projets open source en sortent",
-        "en": "Eighteen open-source projects come out of it"
+        "fr": "Dix-neuf projets open source en sortent",
+        "en": "Nineteen open-source projects come out of it"
       },
       "contexte": null,
       "detail": null,
@@ -3164,8 +3164,8 @@
         "en": "TODO-humain"
       },
       "resultat": {
-        "fr": "Il héberge la messagerie et d'autres services personnels, dix-huit projets open source en sortent, et il adosse ma préparation du CKA, certifications Azure DevOps et Security renouvelées.",
-        "en": "It hosts mail and other personal services, eighteen open-source projects come out of it, and it backs my CKA preparation, with the Azure DevOps and Security certifications renewed."
+        "fr": "Il héberge la messagerie et d'autres services personnels, dix-neuf projets open source en sortent, et il adosse ma préparation du CKA, certifications Azure DevOps et Security renouvelées.",
+        "en": "It hosts mail and other personal services, nineteen open-source projects come out of it, and it backs my CKA preparation, with the Azure DevOps and Security certifications renewed."
       },
       "askMeAbout": null,
       "tags": {
@@ -3383,8 +3383,8 @@
   ],
   "projetsOpenSource": {
     "source": "data/projects.json",
-    "updated": "2026-12-07",
-    "total": 18,
+    "updated": "2026-12-26",
+    "total": 19,
     "categories": [
       {
         "id": "hermes",
@@ -4247,6 +4247,58 @@
         "copieDepuis": [
           "langages"
         ]
+      },
+      {
+        "id": "cheminee",
+        "competences": [
+          "javascript"
+        ],
+        "nom": {
+          "fr": "cheminee (Burning Logs)",
+          "en": "cheminee (Burning Logs)"
+        },
+        "categorie": "standalone",
+        "description": {
+          "fr": "Feu de bois décoratif de fin d'année fait uniquement de logs d'erreur (braises, charbon, horloge, vœux et musique MIDI synthétisée), exécuté en Blood (WebAssembly sur le web, binaire natif Windows/Linux et fond d'écran Wallpaper Engine).",
+          "en": "Decorative year-end wood fire made solely of error logs (embers, charcoal, clock, greetings and synthesized MIDI music), running in Blood (WebAssembly on the web, native Windows/Linux binary and Wallpaper Engine wallpaper)."
+        },
+        "langages": {
+          "fr": "Blood (WebAssembly, Windows/Linux), HTML/CSS/JS",
+          "en": "Blood (WebAssembly, Windows/Linux), HTML/CSS/JS"
+        },
+        "licence": {
+          "fr": "Non spécifiée",
+          "en": "Not specified"
+        },
+        "maintenu": {
+          "fr": "Non archivé (à confirmer)",
+          "en": "Not archived (to confirm)"
+        },
+        "experimental": false,
+        "dernierChangement": "2026-12-26",
+        "apparenteA": {
+          "fr": "Autonome (Blood, application web WebAssembly)",
+          "en": "Standalone (Blood, WebAssembly web app)"
+        },
+        "liens": {
+          "github": "https://github.com/atostivint/cheminee",
+          "marketplace": null,
+          "site": "https://cheminee.tostivint.bzh/"
+        },
+        "icone": "img/projects/cheminee.svg",
+        "imageEntete": {
+          "src": "img/projects/headers/cheminee.webp",
+          "largeur": 640,
+          "hauteur": 380,
+          "alt": {
+            "fr": "Burning Logs : des logs d'erreur qui brûlent comme un feu de bois, avec horloge et bandeau de vœux",
+            "en": "Burning Logs: error logs burning like a wood fire, with clock and greetings banner"
+          },
+          "source": "https://raw.githubusercontent.com/atostivint/cheminee/main/preview.png"
+        },
+        "copieDepuis": [
+          "langages"
+        ]
       }
     ]
   },
@@ -5092,8 +5144,8 @@
       ],
       "langueManquante": "fr",
       "raison": {
-        "fr": "projects.json publie language comme une chaîne unique, sans variante française, pour dix-sept des dix-huit projets : la chaîne est recopiée à l'identique dans les deux langues et aucune traduction n'est inventée (tronic-printer-app publie les deux).",
-        "en": "projects.json publishes language as a single string, with no French variant, for seventeen of the eighteen projects: the string is copied identically in both languages and no translation is invented (tronic-printer-app publishes both)."
+        "fr": "projects.json publie language comme une chaîne unique, sans variante française, pour dix-huit des dix-neuf projets : la chaîne est recopiée à l'identique dans les deux langues et aucune traduction n'est inventée (tronic-printer-app publie les deux).",
+        "en": "projects.json publishes language as a single string, with no French variant, for eighteen of the nineteen projects: the string is copied identically in both languages and no translation is invented (tronic-printer-app publishes both)."
       },
       "questionAlexandre": {
         "fr": "faut-il une formulation française pour les langages et outils de chaque projet, ou la chaîne technique actuelle suffit-elle ?",

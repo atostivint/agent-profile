@@ -60,14 +60,14 @@
   }
 
   /* La seule feuille selectionnee. pro.js tient l'unicite de aria-selected sur
-     les vingt-cinq feuilles (dix-huit projets et les sept sous-projets de #218),
+     les vingt-six feuilles (dix-neuf projets et les sept sous-projets de #218),
      y compris repliees : le premier noeud qui la porte est donc la selection
      courante, et son data-projet est le nom du projet. */
   var SELECTEUR = '[role="treeitem"][aria-selected="true"]';
 
   /* Les quatre familles, nommees par ce que le depot porte deja. Les captures
-     sont quatre des sept images de img/projects/headers/ presentes au depot,
-     et les sept y sont nommees header dans data/projects.json : les trois
+     sont cinq des huit images de img/projects/headers/ presentes au depot,
+     et les huit y sont nommees header dans data/projects.json : les trois
      autres projets portent deja un schema ou la fausse barre, donc un seul
      visuel chacun, comme la repartition de #34 le demande. La famille icone
      est celle qui reste : les trois projets laisses sans visuel a ce jour
@@ -78,7 +78,7 @@
      repli. Un projet dont le nom commence par busybar- prend la fausse barre :
      l'ecran est un emplacement, donc une nouvelle horloge ne redemande pas de
      code. */
-  var CAPTURES = ['hermes-vitals-light', 'hermes-whoami', 'offpeak', 'tronic-printer-app'];
+  var CAPTURES = ['hermes-vitals-light', 'hermes-whoami', 'offpeak', 'tronic-printer-app', 'cheminee'];
   var SCHEMAS = {
     'hermes-adaptive-effort': 'd1-hermes-adaptive-effort',
     'bc250-gateway': 'd2-bc250-gateway',
@@ -150,6 +150,10 @@
     'tronic-printer-app': [
       'L\'image montre l\'atelier de ticket : le formulaire à gauche, l\'aperçu du papier dans l\'imprimante à droite, et la rangée de thèmes en bas.',
       'The image shows the receipt studio: the form on the left, the paper preview in the printer on the right, and the theme row at the bottom.'
+    ],
+    'cheminee': [
+      'La capture montre le feu de logs d\'erreur qui rougeoient comme des braises, avec l\'horloge et les vœux dans le bandeau du bas.',
+      'The capture shows the fire of error logs glowing like embers, with the clock and greetings in the bottom banner.'
     ],
     'bc250-ansible': [
       'Lecture du schéma : tuning (CPU, mémoire UMA, courbe thermique, ventilateur) et playbook Ansible convergent vers le BC-250, avec llama-swap, Vulkan, /health et /v1/models.',

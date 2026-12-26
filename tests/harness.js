@@ -604,7 +604,7 @@
 
       /* listProjects is async since AT-WEBMCP-2 (it reads data/projects.json
          first), so the call is awaited here.
-         AT-PROJ-5: the tool publishes the eighteen projects of projects.md,
+         AT-PROJ-5: the tool publishes the nineteen projects of projects.md,
          because data/projects.json is the agent-facing source.
          AT-PROJ-18: the Projets window renders those entries from the same
          file, so the tool is compared with the file and with what the two panes
@@ -629,10 +629,10 @@
          row or card names a project the file does not publish. */
       const rendered = [...doc.querySelectorAll('#proj-detail .proj-card')].map(card => card.dataset.proj);
       const listed = [...doc.querySelectorAll('#proj-win .proj-item[data-proj]')].map(item => item.dataset.proj);
-      const windowOk = catalogue.length === 18 &&
+      const windowOk = catalogue.length === 19 &&
         rendered.length === catalogue.length && listed.length === catalogue.length &&
         catalogue.every(entry => rendered.indexOf(entry.id) >= 0 && listed.indexOf(entry.id) >= 0);
-      projectsOk = Array.isArray(projects) && catalogue.length === 18 &&
+      projectsOk = Array.isArray(projects) && catalogue.length === 19 &&
         windowOk &&
         projects.length === catalogue.length &&
         projects.map(item => norm(item.name)).join('|') ===

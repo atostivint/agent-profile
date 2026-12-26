@@ -2,13 +2,13 @@
 
 Le volet droit de la fenetre Projets affiche, en haut, l'image header que le depot
 GitHub publie lui-meme, et la liste affiche l'icone de chaque projet en 32x32. Ce
-dossier sert vingt-cinq fichiers : dix-huit icones et sept images header.
+dossier sert vingt-sept fichiers : dix-neuf icones et huit images header.
 
 Toutes les valeurs SHA-256 de ce fichier sont mesurees sur le blob git versionne,
 c'est-a-dire sur les octets tels que GitHub les sert, et non sur la copie de
 l'arbre de travail (voir la note LF/CRLF en fin de fichier).
 
-## Les vingt-cinq fichiers servis
+## Les vingt-sept fichiers servis
 
 | Fichier servi | Type | Dimensions | Octets du blob | SHA-256 du blob |
 | ------------- | ---- | ---------- | -------------- | --------------- |
@@ -16,6 +16,7 @@ l'arbre de travail (voir la note LF/CRLF en fin de fichier).
 | `img/projects/bc250-gateway.svg` | icone | 64x64 | 1323 | `e91b29e3b5fb32e5fcbbab242240fe6fd48b22ad37c1170f83aa66ce78989bde` |
 | `img/projects/busybar-apps-dev.png` | icone | 64x64 | 4729 | `60f5a793d5f99f5f23a9b92c43e3f0908e3576a284c2cfffa375249c8f6bdb0d` |
 | `img/projects/busybar-halloween-clock.svg` | icone | 64x64 | 980 | `f86a428a11f085e24bbdc256ffda1c340a7785323cf82e78895f0a92a141a9d2` |
+| `img/projects/cheminee.svg` | icone | 64x64 | 201 | `a3b0c72310f37d26eebb20b7682651b393ab3f44c14b07753d9b24fb0cd85bd4` |
 | `img/projects/ha-carel-pcoweb.svg` | icone | 64x64 | 796 | `c4dd32db113d6a7618c00d861acfc7e3a1fe853576af7133b4fccc36ea1d79bf` |
 | `img/projects/hermes-adaptive-effort.svg` | icone | 64x64 | 729 | `b676e4db9f861dfb7472e70a05969a1992e290bea0cadf27a70c2a3ac5bd4b63` |
 | `img/projects/hermes-compute-priority.svg` | icone | 64x64 | 784 | `f4fcf778692b3a6303f214846cdb9d4779b629e5c56e3477562b236d8f4aa97c` |
@@ -31,6 +32,7 @@ l'arbre de travail (voir la note LF/CRLF en fin de fichier).
 | `img/projects/opencode-new-session.svg` | icone | 64x64 | 675 | `34fafa16988750a060f39b466a37cfe8b9aba5be8ecaa08fa81581055e4adf02` |
 | `img/projects/tronic-printer-app.svg` | icone | 256x256 | 1360 | `6f636f6c251647c1f495113c1386c6f76c0c61d9bf6d8269b5f2ad1d3d1e7e62` |
 | `img/projects/headers/busybar-apps-dev.webp` | header | 640x168 | 8414 | `46ef06d78182d6fbfb426325a23b748d1477794f0787fc05181c506d43dd362d` |
+| `img/projects/headers/cheminee.webp` | header | 640x380 | 49818 | `0cfa1adbdac64829ed22a5d7e3d42b7719b09385dfc5b51767279d810a1f8059` |
 | `img/projects/headers/hermes-adaptive-effort.webp` | header | 640x320 | 10410 | `35f451d470641bc1dc5610a24a9799547efb57cc7bcb89bea627c2c11d7e5adc` |
 | `img/projects/headers/hermes-compute-priority.webp` | header | 640x320 | 17498 | `56fac5d331e72c5b5f5ba40373ca7e908ddc356121cd3325aa6aadcc10883877` |
 | `img/projects/headers/hermes-vitals-light.webp` | header | 640x360 | 4896 | `ecd8c42043acbba6e0bafaf2b7c758dfcc8a46ff88a7b99809bd498fae2930f1` |
@@ -38,13 +40,13 @@ l'arbre de travail (voir la note LF/CRLF en fin de fichier).
 | `img/projects/headers/offpeak.webp` | header | 640x320 | 7272 | `ea558dc4ae8da3680856af8e55ef675577e0788ddf47e0d7cb44d69e958125c5` |
 | `img/projects/headers/tronic-printer-app.webp` | header | 640x510 | 23178 | `83d54adc31d9417ef7a4c503b3d212129f56b70fdde5eac7cd41f37b27de5699` |
 
-## Images header (sept depots), sources exactes
+## Images header (huit depots), sources exactes
 
 Chaque image est un fichier reel du depot `atostivint/<projet>`, telecharge a l'URL
 indiquee, puis redimensionne a 640 px de large au plus et reencode en WebP qualite
 82 (aucune retouche de contenu, aucun pixel invente). Les cinq premieres lignes ont
 ete telechargees le 2026-12-06 (AT-PROJ-3), les deux dernieres le 2026-12-07
-(AT-PROJ-5) ; toutes ont repondu en HTTP 200 ce jour-la.
+(AT-PROJ-5) ; toutes ont repondu en HTTP 200 ce jour-la. La huitieme, `cheminee`, vient du clone local le 2026-12-26 (at-agent-profile#250).
 
 | Projet | Chemin dans le depot | URL source (HTTP 200) | Original | Dimensions | SHA-256 de l'original |
 | ------ | -------------------- | --------------------- | -------- | ---------- | --------------------- |
@@ -55,14 +57,16 @@ ete telechargees le 2026-12-06 (AT-PROJ-3), les deux dernieres le 2026-12-07
 | tronic-printer-app | `docs/img/app-receipt.png` | `https://raw.githubusercontent.com/atostivint/tronic-printer-app/master/docs/img/app-receipt.png` | PNG 76436 o | 1200x956 | `a3e5049cbb2c4c018636ce3702b48ddb686e74c05d04afa9ec7ca5abf7698ae6` |
 | offpeak | `docs/banner.png` | `https://raw.githubusercontent.com/atostivint/offpeak/main/docs/banner.png` | PNG 31042 o | 1200x600 | `711245844d4358053408a4ddacd7bcfdd0b8cf3b2320a41f6a322924bf59f19e` |
 | busybar-apps-dev | `docs/banner.png` | `https://raw.githubusercontent.com/atostivint/busybar-apps-dev/master/docs/banner.png` | PNG 183450 o | 1600x420 | `2957505d7961104b7249ea83d6c35fc04bafb5d86b075c5ad5315835ada0baaa` |
+| cheminee | `preview.png` | `https://raw.githubusercontent.com/atostivint/cheminee/main/preview.png` | PNG 727173 o | 2304x1368 | `1a509c6e9f7bbec90f3bc9faab8ef48c2df79bcf7c2a11e34d1ff49a5fc384d2` |
 
 Les onze autres depots ne publient aucune image header : le volet droit y affiche la
 grande icone du projet.
 
-## Icones (dix-huit), origine
+## Icones (dix-neuf), origine
 
 Quatre icones sont un fichier du depot, ramene a 64x64 ; une cinquieme vient d'un
-fichier du depot servi tel quel depuis AT-PROJ-3 ; les treize autres sont dessinees
+fichier du depot servi tel quel depuis AT-PROJ-3 ; une sixieme, `cheminee`, est extraite du
+favicon inline du depot (`web/index.html`, data URI SVG) ; les treize autres sont dessinees
 pour la page, aucun depot ne publiant d'image exploitable a cette taille.
 
 | Projet | Fichier servi | Origine | URL source | Original | SHA-256 de l'original |
@@ -85,8 +89,9 @@ pour la page, aucun depot ne publiant d'image exploitable a cette taille.
 | hermes-model-presets | `img/projects/hermes-model-presets.svg` | dessinee | aucune | SVG 64x64 |  |
 | opencode-model-presets | `img/projects/opencode-model-presets.svg` | dessinee | aucune | SVG 64x64 |  |
 | busybar-halloween-clock | `img/projects/busybar-halloween-clock.svg` | dessinee | aucune | SVG 64x64 |  |
+| cheminee | `img/projects/cheminee.svg` | extraite du favicon inline du depot | `web/index.html` (data:image/svg+xml) | SVG 64x64 |  |
 
-## Pourquoi ces sept images header
+## Pourquoi ces huit images header
 
 - `hermes-compute-priority` publie `docs/images/banner.png`, un vrai bandeau, et l'ouvre
   en tete de son README.
@@ -99,6 +104,8 @@ pour la page, aucun depot ne publiant d'image exploitable a cette taille.
 - `hermes-vitals-light` et `tronic-printer-app` n'ont pas de bandeau : leur README
   s'ouvre sur leur visuel de demonstration, `assets/mockups/vitals-light.png` et
   `docs/img/app-receipt.png`, qui servent donc d'image header.
+- `cheminee` publie `preview.png` a la racine, la capture du feu de logs dans le
+  terminal ; elle sert d'image header.
 
 ## Pourquoi treize icones dessinees
 
@@ -150,13 +157,13 @@ git cat-file blob :img/projects/bc250-ansible.svg | sha256sum
 
 ## Verification
 
-- Les vingt-cinq fichiers existent dans ce dossier et leurs blobs ont ete hashes le
-  2026-12-07 (`git cat-file blob`), dimensions relues avec `file`.
-- Les dix-huit entrees de `data/projects.json` pointent toutes vers un fichier present,
+- Les vingt-sept fichiers existent dans ce dossier et leurs blobs ont ete hashes le
+  2026-12-07, puis le 2026-12-26 pour les deux fichiers de `cheminee` (`git cat-file blob`), dimensions relues avec `file`.
+- Les dix-neuf entrees de `data/projects.json` pointent toutes vers un fichier present,
   et l'assertion `projects_cards` de `tests/suite-projects.js` les recompte en HTTP
-  200 (dix-huit icones, sept images header). Le run de `tests.html` n'a pas ete rejoue
+  200 (dix-neuf icones, huit images header). Le run de `tests.html` n'a pas ete rejoue
   dans cette passe : le lancement de Chromium et du serveur local est bloque par
   l'approbation de la session.
-- Aucun pixel invente : les sept images header et les quatre icones telechargees sont
+- Aucun pixel invente : les huit images header et les quatre icones telechargees sont
   les fichiers des depots, seulement redimensionnes. Les treize SVG sont dessines pour
   la page et ne portent aucune donnee sur les projets, seulement un repere visuel.

@@ -154,6 +154,7 @@
           if (p.license) item.license = bi(p.license);
           if (p.github) item.github = p.github;
           if (p.marketplace) item.marketplace = p.marketplace;
+          if (p.homepage) item.homepage = p.homepage;
           if (p.maintained) item.maintained = bi(p.maintained);
           if (p.lastUpdate) item.lastUpdated = clean(p.lastUpdate);
           return item;

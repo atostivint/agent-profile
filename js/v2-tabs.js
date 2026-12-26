@@ -148,6 +148,29 @@
     setTab(name);
   });
 
+  /* at-agent-profile#255: the folded 2013-2014 stretch of the parcours
+     timeline (#view-parcours), carried over from the Pro timeline fold.
+     The control is a native <details> (its summary is the XP-styled
+     button), so it opens and closes with or without JavaScript, by
+     click, tap, Enter or Space, and assistive tech announces the
+     collapsed/expanded state of the disclosure itself. There is one
+     <details> per language layer, so this listener puts every layer in
+     the state the visitor chose: switching language then keeps the
+     stretch as left. Setting open to the value it already holds fires
+     no second toggle, so the sync settles instead of looping. */
+  const appliquerRepli = ouvert => {
+    document.querySelectorAll('.retro-tl-fold-details').forEach(repli => {
+      repli.open = ouvert;
+    });
+    document.querySelectorAll('.retro-tl-fold').forEach(ligne => {
+      ligne.setAttribute('data-open', ouvert ? 'true' : 'false');
+    });
+  };
+
+  document.querySelectorAll('.retro-tl-fold-details').forEach(repli => {
+    repli.addEventListener('toggle', () => appliquerRepli(!!repli.open));
+  });
+
   /* Left and Right walk the strip, Home and End jump to its two ends, and the
      selection follows the focus, the way the rest of the page behaves. */
   [...document.querySelectorAll('.retro-nav[role="tablist"]')].forEach(list => {

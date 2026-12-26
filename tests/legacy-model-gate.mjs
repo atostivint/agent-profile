@@ -277,14 +277,30 @@ verifier('parcours (frise et formation)', () => {
   const p = modele.parcours || {};
   const experiences = Array.isArray(p.experiences) ? p.experiences : [];
   const formation = Array.isArray(p.formation) ? p.formation : [];
+  /* at-agent-profile#255: the signature chips of a step are its
+     competences keys painted with the registre labels (Pro #175), and
+     the folded stretch is the steps whose period ends in 2014 or
+     earlier (Pro #177 rule, FOLD_FIN_AN): three steps, 2013-2014, shut
+     behind one collapsed button per layer. */
+  const registre = new Map(
+    ((modele.competences && modele.competences.registre) || []).map(entree => [entree.cle, entree.libelle])
+  );
+  const anneeFin = experience => {
+    const annees = texte(experience.periode, 'fr').match(/\d{4}/g) || [];
+    return annees.length ? Number(annees[annees.length - 1]) : null;
+  };
+  const plies = experiences.map((experience, i) => (anneeFin(experience) !== null && anneeFin(experience) <= 2014 ? i : -1)).filter(i => i >= 0);
   for (const { lang, html } of COUCHES) {
     const tl = html.match(/<ol class="retro-tl">([\s\S]*?)<\/ol>/);
-    const items = tl ? extraire(tl[1], /<li class="retro-tl-item[^"]*">([\s\S]*?)<\/li>/g) : [];
+    /* The folded steps carry id and hidden after the class
+       (at-agent-profile#255), so the opening tag is read whole. */
+    const items = tl ? extraire(tl[1], /<li class="(retro-tl-item[^"]*)"([^>]*)>([\s\S]*?)<\/li>/g) : [];
     if (items.length !== experiences.length) {
       constats.push(lang + ' : ' + items.length + ' etapes de frise pour ' + experiences.length + ' experiences');
     } else {
       items.forEach((m, i) => {
         const e = experiences[i];
+        const corps = m[3];
         const champs = [
           ['retro-tl-years', texte(e.periode, lang), 'periode'],
           ['retro-tl-role', texte(e.poste, lang), 'poste'],
@@ -292,12 +308,69 @@ verifier('parcours (frise et formation)', () => {
           ['retro-tl-scope', texte(e.perimetre, lang), 'perimetre'],
         ];
         for (const [classe, attendu, nom] of champs) {
-          const el = m[1].match(new RegExp('<span class="' + classe + '">([\\s\\S]*?)</span>'));
+          const el = corps.match(new RegExp('<span class="' + classe + '">([\\s\\S]*?)</span>'));
           if (!el || !egal(el[1], attendu)) {
             constats.push(lang + ' parcours.experiences[' + i + '] (' + e.id + ') : ' + nom + ' divergent');
           }
         }
+        const cles = Array.isArray(e.competences) ? e.competences : [];
+        const puces = extraire(corps, /<span class="retro-chip" data-skill="([^"]*)">([\s\S]*?)<\/span>/g);
+        if (puces.length !== cles.length) {
+          constats.push(lang + ' parcours.experiences[' + i + '] (' + e.id + ') : ' + puces.length + ' puces signature pour ' + cles.length + ' competences du modele');
+        } else {
+          puces.forEach((puce, j) => {
+            const libelle = registre.get(cles[j]);
+            if (puce[1] !== cles[j] || !libelle || !egal(puce[2], texte(libelle, lang))) {
+              constats.push(lang + ' parcours.experiences[' + i + '] (' + e.id + ') puce ' + (j + 1) + ' (' + cles[j] + ') : cle ou libelle divergent du registre');
+            }
+          });
+        }
+        if (!plies.includes(i) && (cles.length < 3 || cles.length > 5)) {
+          constats.push(lang + ' parcours.experiences[' + i + '] (' + e.id + ') : etape majeure hors 3-5 puces signature (' + cles.length + ')');
+        }
+        const pliee = m[1].includes('retro-tl-folded');
+        if (plies.includes(i) !== pliee) {
+          constats.push(lang + ' parcours.experiences[' + i + '] (' + e.id + ') : ' + (plies.includes(i) ? 'etape du troncon plie non repliee en statique' : 'etape hors troncon marquee repliee'));
+        }
       });
+      /* at-agent-profile#255: the fold control is a native <details>
+         whose <summary> carries the XP button shape (the ticket accepts
+         it, and it works without JavaScript). Folded by default is the
+         absence of the open attribute in the static markup; there is no
+         aria-controls to read on a summary, so the three folded steps
+         are checked inside the same details instead. */
+      const replis = tl ? extraire(tl[1], /<details class="retro-tl-fold-details"([^>]*)>([\s\S]*?)<\/details>/g) : [];
+      if (replis.length !== 1) {
+        constats.push(lang + ' : ' + replis.length + ' <details> de repli 2013-2014 dans la frise, attendu 1');
+      } else {
+        if (/\bopen\b/.test(replis[0][1])) {
+          constats.push(lang + ' : le repli 2013-2014 n est pas ferme par defaut (details ouvert)');
+        }
+        const sommaires = extraire(replis[0][2], /<summary class="retro-btn-secondary retro-tl-fold-btn"[^>]*>([\s\S]*?)<\/summary>/g);
+        if (sommaires.length !== 1) {
+          constats.push(lang + ' : ' + sommaires.length + ' summary de repli 2013-2014, attendu 1');
+        }
+        const anneesPlies = plies.map(i => anneeFin(experiences[i])).filter(a => a !== null);
+        const attenduLibelle = Math.min(...anneesPlies) + '-' + Math.max(...anneesPlies) + ' · ' + plies.length;
+        if (sommaires.length === 1 && !depouiller(sommaires[0][1]).includes(attenduLibelle)) {
+          constats.push(lang + ' : le libelle du repli ne porte pas "' + attenduLibelle + '"');
+        }
+        if (!/<ul class="retro-tl-folded-list">/.test(replis[0][2])) {
+          constats.push(lang + ' : la liste des etapes plies (ul.retro-tl-folded-list) est absente du repli');
+        }
+        const idsPlies = plies.map(i => {
+          const idm = items[i][2].match(/\bid="([^"]*)"/);
+          return idm ? idm[1] : '';
+        });
+        if (idsPlies.some(id => !id) || new Set(idsPlies).size !== idsPlies.length) {
+          constats.push(lang + ' : les ids des etapes plies sont vides ou non uniques (' + idsPlies.join(' ') + ')');
+        }
+        plies.forEach((i, k) => {
+          if (!replis[0][2].includes('id="' + idsPlies[k] + '"')) {
+            constats.push(lang + ' parcours.experiences[' + i + '] (' + experiences[i].id + ') : etape pliee hors du <details> de repli');
+          }
+        });
+      }
     }
     const cv = html.match(/<ul class="retro-cv-list">([\s\S]*?)<\/ul>/);
     const rows = cv ? extraire(cv[1], /<li class="retro-cv-row">([\s\S]*?)<\/li>/g) : [];

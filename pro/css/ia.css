@@ -277,7 +277,9 @@ doit jamais styler. */
 .ia-card-h {
   margin: 0 0 .35rem;
   font-family: var(--mono);
-  font-size: 1rem;
+  /* Revue #313 : 1.33rem (21,28px), ratio >= 1,25:1 face au corps calcule
+     (17px a 1440, 16,14px a 390) ; a 1rem le h3 etait sous le corps. */
+  font-size: 1.33rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -725,11 +727,20 @@ doit jamais styler. */
 /* Sous 560 px (le cas 375 px de la recette) : la ligne plateforme empile sa
    barre sous le nom et la valeur, les etiquettes de barres retrecissent et la
    legende passe sur une colonne. */
-/* #313 : sous 660 px le schema defile horizontalement ; un fondu de masque
-   sur le bord droit signale discrete le reste a decouvrir, sans bloquer le
-   defilement ni rogner la zone utile (le masque ne couvre que les 28 derniers
-   pixels, sur le rembourrage de sortie). */
-@media (max-width: 659px) {
+/* Revue #313 (constats 3+4) : le schema defile jusqu'a 907px de viewport.
+   Deux choses sur cette meme plage :
+   - min-width 807px sur un viewBox de 880 unites = echelle 0,917 minimum,
+     donc les textes SVG declares a 12px sont peints a >= 11px (avant, a
+     620px de min-width, ils tombaient a 8,45px peints sur mobile) ;
+   - le fondu de masque sur le bord droit signale discrete le reste a
+     decouvrir, sans bloquer le defilement ni rogner la zone utile (le masque
+     ne couvre que les 28 derniers pixels, sur le rembourrage de sortie).
+   Au-dela de 907px le schema tient dans sa carte : ni scroll, ni masque. */
+@media (max-width: 907px) {
+  .ia-wf-svg {
+    min-width: 807px;
+  }
+
   .ia-wf-scroll {
     -webkit-mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
     mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
@@ -759,5 +770,48 @@ doit jamais styler. */
 
   .ia-legend {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Revue #313 : a 380px et dessous, la barre .switches de pro.css (wrap)
+   se repliait en EN (Back to the profile + theme/FR/EN sur deux rangees).
+   Ici elle ne retrecit plus : une seule rangee de 44px, gaps resserres.
+   Ces deux blocs vivent en FIN de feuille : a egalite de specificite avec
+   les regles de base .ia-retour/.ia-retour a, c'est l'ordre qui decide. */
+@media (max-width: 380px) {
+  .ia-topbar {
+    gap: .35rem;
+  }
+
+  .ia-topbar .switches {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: .35rem;
+  }
+
+  .ia-retour a {
+    padding-inline: .5rem;
+  }
+}
+
+/* Revue #313, suite : a 320px en EN, "Back to the profile" + les trois
+   boutons de 44px depassent encore la colonne. Palier 340px :
+   rembourrage de page et libelle du retour resserres, la rangee reste
+   unique et haute de 44px. */
+@media (max-width: 340px) {
+  header.ia-tete {
+    padding-inline: .6rem;
+  }
+
+  .ia-retour {
+    font-size: .72rem;
+  }
+
+  .ia-retour a {
+    padding-inline: .4rem;
+  }
+
+  .ia-topbar .switches {
+    gap: .25rem;
   }
 }

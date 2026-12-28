@@ -115,8 +115,7 @@
      sont deja la, dans .cp-root, ecrites dans le HTML statique. */
 
   var totalItems = table.querySelectorAll('.cp-item').length;
-  var ouvert = false;
-  table.hidden = true;
+  var ouvert = true;
   var dernierFiltre = '';
   var courant = null;
   var epingle = null;

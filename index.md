@@ -99,7 +99,7 @@ Contributed within a 4-person team to an AWS Landing Zone for a multinational cl
 
 Open-source work from that setup:
 
-- [bc250-gateway](https://github.com/atostivint/bc250-gateway): an OpenAI gateway that wakes a machine on demand and shuts it down when idle (Python, FastAPI, Kubernetes, wake-on-LAN).
+- [bc250-gateway](https://github.com/atostivint/bc250-gateway): an OpenAI gateway that wakes a machine on demand and shuts it down when idle (Python, FastAPI, k3s, smart plug Home Assistant).
 - [memedl](https://github.com/atostivint/memedl): downloads media from a shared X or Instagram link to a NAS share (Python).
 - [ha-carel-pcoweb](https://github.com/atostivint/ha-carel-pcoweb): a read-only Home Assistant integration for a Dimplex heat pump on a Carel pCOWeb controller, installable through HACS (Python).
 - [Hermes Adaptive Effort](https://hermes-agent.nousresearch.com/marketplace/hermes-adaptive-effort): a separate scorer picks the reasoning effort for each request. [Code](https://github.com/atostivint/hermes-adaptive-effort).

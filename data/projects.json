@@ -54,6 +54,16 @@
         "fr": "Une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive"
       },
       "language": "Python, FastAPI, Kubernetes, wake-on-LAN",
+      "competences": [
+        "python",
+        "fastapi",
+        "asyncio",
+        "websocket",
+        "docker",
+        "k3s",
+        "prise-connectee",
+        "llmops"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -86,6 +96,13 @@
         "fr": "Télécharge des médias depuis un lien X ou Instagram partagé vers un partage NAS"
       },
       "language": "Python",
+      "competences": [
+        "python",
+        "docker",
+        "k3s",
+        "ocr",
+        "llmops"
+      ],
       "license": {
         "en": "Not specified",
         "fr": "Non spécifiée"
@@ -118,6 +135,12 @@
         "fr": "Intégration Home Assistant en lecture seule pour une pompe à chaleur Dimplex sur contrôleur Carel pCOWeb"
       },
       "language": "Python, Home Assistant (HACS)",
+      "competences": [
+        "python",
+        "home-assistant-hacs",
+        "snmp",
+        "asyncio"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -150,6 +173,15 @@
         "fr": "Un scorer distinct choisit le niveau d'effort de raisonnement pour chaque requête"
       },
       "language": "Python",
+      "competences": [
+        "python",
+        "javascript",
+        "harnais-d-agents",
+        "sqlite",
+        "pytest",
+        "github-actions",
+        "llmops"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -189,6 +221,14 @@
         "fr": "L'état du serveur dans la barre d'état de Hermes Desktop"
       },
       "language": "JavaScript",
+      "competences": [
+        "javascript",
+        "python",
+        "harnais-d-agents",
+        "observabilite",
+        "nodejs",
+        "github-actions"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -228,6 +268,12 @@
         "fr": "Affiche le profil que la prochaine session utilisera"
       },
       "language": "JavaScript",
+      "competences": [
+        "javascript",
+        "harnais-d-agents",
+        "nodejs",
+        "github-actions"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -267,6 +313,12 @@
         "fr": "Priorise la connexion Desktop par rapport aux traitements de tours isolés sur les hôtes à CPU limité"
       },
       "language": "Python",
+      "competences": [
+        "python",
+        "harnais-d-agents",
+        "pytest",
+        "github-actions"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -306,6 +358,13 @@
         "fr": "Expérimental, injecte les modèles mentaux de Hindsight dans le premier tour. Pas prêt pour une version finale, aucune fiche sur le marketplace"
       },
       "language": "Python",
+      "competences": [
+        "python",
+        "javascript",
+        "harnais-d-agents",
+        "sqlite",
+        "pytest"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -341,6 +400,14 @@
         "en": "Rust, Rune, MCP server included",
         "fr": "Rust, Rune, serveur MCP inclus"
       },
+      "competences": [
+        "rust",
+        "rune",
+        "bluetooth-le",
+        "serveurs-mcp",
+        "windows",
+        "github-actions"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -380,6 +447,11 @@
         "fr": "Plugin serveur OpenCode V2 exposant un seul outil Code Mode, session.new, qui crée une session avec le titre, le répertoire, l'agent et le modèle choisis par l'appelant"
       },
       "language": "JavaScript",
+      "competences": [
+        "javascript",
+        "harnais-d-agents",
+        "nodejs"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -412,6 +484,15 @@
         "fr": "Rôle et playbook Ansible qui transforment un AMD BC-250 sous Bazzite en noeud d'inférence local réglé pour les LLM, la vision, l'OCR, les embeddings et l'audio"
       },
       "language": "Python, Shell, Jinja",
+      "competences": [
+        "ansible",
+        "python",
+        "bash",
+        "jinja",
+        "systemd",
+        "llmops",
+        "github-actions"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -444,6 +525,11 @@
         "fr": "Plugin Hermes Agent : presets de modèles avec préceptes, activation par conversation ou par projet et refus motivés"
       },
       "language": "Python",
+      "competences": [
+        "python",
+        "javascript",
+        "harnais-d-agents"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -476,6 +562,12 @@
         "fr": "Plugin OpenCode V2 : presets de modèles par conversation ou par projet, avec préceptes et refus motivés"
       },
       "language": "JavaScript",
+      "competences": [
+        "javascript",
+        "typescript",
+        "harnais-d-agents",
+        "nodejs"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -508,6 +600,11 @@
         "fr": "Plugin Kanban Hermes qui prend les cartes assignées à des agents externes, les confie à un harnais externe et les clôture avec le résumé de l'agent"
       },
       "language": "Python",
+      "competences": [
+        "python",
+        "harnais-d-agents",
+        "kanban"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -540,6 +637,11 @@
         "fr": "Plugin OpenCode V2 qui dialogue avec des agents A2A en JSON-RPC 2.0, avec des outils pour envoyer des messages, suivre les tâches et lister les agents"
       },
       "language": "TypeScript",
+      "competences": [
+        "typescript",
+        "harnais-d-agents",
+        "a2a"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -572,6 +674,14 @@
         "fr": "Affiche ce que coûte le modèle en cours à cet instant : une pastille dans la barre d'état de Hermes Desktop, un outil pour l'agent et une commande slash"
       },
       "language": "JavaScript",
+      "competences": [
+        "python",
+        "javascript",
+        "harnais-d-agents",
+        "finops",
+        "pytest",
+        "github-actions"
+      ],
       "license": {
         "en": "MIT",
         "fr": "MIT"
@@ -611,6 +721,11 @@
         "fr": "Mes applications BUSY Bar, lancées via busybar-manager appsDirs ou en autonome sur la barre LED 72x16"
       },
       "language": "Python",
+      "competences": [
+        "python",
+        "busybar",
+        "pixel-art"
+      ],
       "license": {
         "en": "Not specified",
         "fr": "Non spécifiée"
@@ -757,6 +872,14 @@
         "fr": "Horloge d'Halloween pour la BUSY Bar : une application JavaScript embarquée avec un cimetière nocturne animé, la météo, des chauves-souris et des éclairs"
       },
       "language": "Python, JavaScript (on-device app)",
+      "competences": [
+        "typescript",
+        "python",
+        "busybar",
+        "pixel-art",
+        "nodejs",
+        "github-actions"
+      ],
       "license": {
         "en": "Not specified",
         "fr": "Non spécifiée"
@@ -789,6 +912,13 @@
         "fr": "Feu de bois décoratif de fin d'année fait uniquement de logs d'erreur (braises, charbon, horloge, vœux et musique MIDI synthétisée), exécuté en Blood (WebAssembly sur le web, binaire natif Windows/Linux et fond d'écran Wallpaper Engine)."
       },
       "language": "Blood (WebAssembly, Windows/Linux), HTML/CSS/JS",
+      "competences": [
+        "blood",
+        "javascript",
+        "powershell",
+        "windows",
+        "linux"
+      ],
       "license": {
         "en": "Not specified",
         "fr": "Non spécifiée"

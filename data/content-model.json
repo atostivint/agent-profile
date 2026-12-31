@@ -17,7 +17,7 @@
       "experiences": 8,
       "formations": 2,
       "liensContact": 5,
-      "registre": 127,
+      "registre": 141,
       "registreSansDefinition": 0
     },
     "sources": [
@@ -2902,17 +2902,6 @@
         }
       },
       {
-        "cle": "wake-on-lan",
-        "libelle": {
-          "fr": "wake-on-LAN",
-          "en": "wake-on-LAN"
-        },
-        "definition": {
-          "fr": "Envoi du magic packet par bc250-gateway pour réveiller la machine à la demande et la laisser s'éteindre quand elle est inactive.",
-          "en": "Sending the magic packet from bc250-gateway to wake the machine on demand and let it shut down when idle."
-        }
-      },
-      {
         "cle": "home-assistant-hacs",
         "libelle": {
           "fr": "Home Assistant (HACS)",
@@ -2930,8 +2919,8 @@
           "en": "JavaScript"
         },
         "definition": {
-          "fr": "Des bases acquises à l'ENSSAT, et aujourd'hui des plugins et applications écrits avec des agents de code, de Hermes Desktop à OpenCode jusqu'à l'horloge embarquée de la BUSY Bar.",
-          "en": "Basics learned at ENSSAT, and today plugins and applications written with coding agents, from Hermes Desktop and OpenCode to the embedded BUSY Bar clock."
+          "fr": "Des bases acquises à l'ENSSAT, et aujourd'hui des plugins écrits avec des agents de code pour Hermes Desktop et OpenCode, du statut serveur de hermes-vitals-light à la création de session d'opencode-new-session.",
+          "en": "Basics learned at ENSSAT, and today plugins written with coding agents for Hermes Desktop and OpenCode, from the server status of hermes-vitals-light to session creation in opencode-new-session."
         }
       },
       {
@@ -3130,6 +3119,171 @@
         "definition": {
           "fr": "Initiation à OpenOffice Writer et Calc auprès de détenus à la Maison d'arrêt de Saint-Malo en août 2013 jusqu'à une certification numérique reconnue, puis formation des utilisateurs au serveur de messagerie chez ETIAM en août 2014.",
           "en": "Teaching OpenOffice Writer and Calc to inmates at the Saint-Malo remand centre in August 2013 up to a recognised digital skills certification, then training users on the messaging server at ETIAM in August 2014."
+        }
+      },
+      {
+        "cle": "websocket",
+        "libelle": {
+          "fr": "WebSocket",
+          "en": "WebSocket"
+        },
+        "definition": {
+          "fr": "Pont temps réel de bc250-gateway entre clients OpenAI et le serveur d'inférence : sessions Realtime maintenues pendant que la machine démarre, avec des métriques dédiées dans metrics.py.",
+          "en": "Real-time bridge in bc250-gateway between OpenAI clients and the inference server: Realtime sessions held while the machine boots, with dedicated metrics in metrics.py."
+        }
+      },
+      {
+        "cle": "asyncio",
+        "libelle": {
+          "fr": "asyncio",
+          "en": "asyncio"
+        },
+        "definition": {
+          "fr": "Modèle de concurrence des projets Python asynchrones : bc250-gateway orchestre attente de réveil, streaming et files en boucle événementielle, et l'intégration ha-carel-pcoweb lit le contrôleur par des requêtes regroupées sous verrou.",
+          "en": "Concurrency model of the async Python projects: bc250-gateway orchestrates wake waits, streaming and queues on an event loop, and the ha-carel-pcoweb integration polls the controller with grouped requests under a lock."
+        }
+      },
+      {
+        "cle": "prise-connectee",
+        "libelle": {
+          "fr": "prise connectée",
+          "en": "smart plug"
+        },
+        "definition": {
+          "fr": "Allumage à distance de la BC-250 par bc250-gateway : le script bc250-plug pilote la prise via un webhook Home Assistant ou son API, la machine démarre sur l'arrivée de courant puis s'éteint proprement avant la coupure.",
+          "en": "Remote power-on of the BC-250 by bc250-gateway: the bc250-plug script drives the plug through a Home Assistant webhook or API, the machine boots when power arrives and shuts down cleanly before the cut."
+        }
+      },
+      {
+        "cle": "ocr",
+        "libelle": {
+          "fr": "OCR",
+          "en": "OCR"
+        },
+        "definition": {
+          "fr": "Premier tri des images téléchargées par memedl : tesseract, en fra et eng, extrait le texte visible avant le renommage, et Pillow prépare les images qui partent ensuite vers la vision de la passerelle.",
+          "en": "First pass over the images memedl downloads: tesseract, in fra and eng, extracts the visible text before renaming, and Pillow prepares images that then go to the gateway vision model."
+        }
+      },
+      {
+        "cle": "snmp",
+        "libelle": {
+          "fr": "SNMP",
+          "en": "SNMP"
+        },
+        "definition": {
+          "fr": "Lecture des registres du contrôleur Carel pCOWeb dans ha-carel-pcoweb : pysnmp en asyncio formule des requêtes groupées par cadence, avec une écriture unique derrière une option fermée par défaut.",
+          "en": "Reading the registers of the Carel pCOWeb controller in ha-carel-pcoweb: pysnmp over asyncio groups requests by poll cadence, with a single write behind an option closed by default."
+        }
+      },
+      {
+        "cle": "sqlite",
+        "libelle": {
+          "fr": "SQLite",
+          "en": "SQLite"
+        },
+        "definition": {
+          "fr": "Stockage local des plugins Hermes qui gardent leur état sur la machine : historique en sqlite3 pour hermes-adaptive-effort, lecture de la base d'état Hermes pour hermes-hindsight-plus.",
+          "en": "Local storage in the Hermes plugins that keep their state on the machine: sqlite3 history for hermes-adaptive-effort, reads of the Hermes state database for hermes-hindsight-plus."
+        }
+      },
+      {
+        "cle": "pytest",
+        "libelle": {
+          "fr": "pytest",
+          "en": "pytest"
+        },
+        "definition": {
+          "fr": "Cadre des tests Python de plusieurs plugins : hermes-adaptive-effort, hermes-compute-priority, hermes-hindsight-plus et offpeak écrivent leurs suites avec pytest.",
+          "en": "Test framework of several plugins: hermes-adaptive-effort, hermes-compute-priority, hermes-hindsight-plus and offpeak write their suites with pytest."
+        }
+      },
+      {
+        "cle": "nodejs",
+        "libelle": {
+          "fr": "Node.js",
+          "en": "Node.js"
+        },
+        "definition": {
+          "fr": "Environnement des scripts JavaScript des plugins et de l'horloge BUSY Bar : builds et tests via les scripts npm, Node 24 épinglé pour busy-cli côté horloge.",
+          "en": "Runtime for the JavaScript scripts of the plugins and the BUSY Bar clock: builds and tests through the npm scripts, Node 24 pinned for busy-cli on the clock side."
+        }
+      },
+      {
+        "cle": "bluetooth-le",
+        "libelle": {
+          "fr": "Bluetooth LE",
+          "en": "Bluetooth LE"
+        },
+        "definition": {
+          "fr": "Transport de tronic-printer-app vers la mini imprimante : btleplug découvre le périphérique, ouvre les caractéristiques et envoie les données d'impression, du texte aux QR codes.",
+          "en": "Transport from tronic-printer-app to the mini printer: btleplug discovers the peripheral, opens its characteristics and sends print data, from text to QR codes."
+        }
+      },
+      {
+        "cle": "systemd",
+        "libelle": {
+          "fr": "systemd",
+          "en": "systemd"
+        },
+        "definition": {
+          "fr": "Unités des services du nœud BC-250 dans bc250-ansible : les templates .service.j2 définissent llama-swap, la garde thermique et les services d'inférence du nœud.",
+          "en": "Service units of the BC-250 node in bc250-ansible: the .service.j2 templates define llama-swap, the thermal guard and the inference services of the node."
+        }
+      },
+      {
+        "cle": "kanban",
+        "libelle": {
+          "fr": "Kanban",
+          "en": "Kanban"
+        },
+        "definition": {
+          "fr": "File de travail des agents externes dans hermes-plugin-lanes : les cartes assignées hors profils Hermes sont réclamées sur le tableau, suivies pendant l'exécution et closes avec le résumé de l'agent.",
+          "en": "Work queue of external agents in hermes-plugin-lanes: cards assigned outside Hermes profiles are claimed on the board, watched while they run and closed with the agent summary."
+        }
+      },
+      {
+        "cle": "a2a",
+        "libelle": {
+          "fr": "A2A",
+          "en": "A2A"
+        },
+        "definition": {
+          "fr": "Dialogue d'opencode-a2a avec des agents distants : envoi de messages et suivi de tâches par JSON-RPC 2.0 sur le protocole A2A, avec des délais bornés et une reprise par identifiant de tâche.",
+          "en": "Conversation of opencode-a2a with remote agents: message sending and task polling over JSON-RPC 2.0 on the A2A protocol, with bounded deadlines and resumption by task id."
+        }
+      },
+      {
+        "cle": "busybar",
+        "libelle": {
+          "fr": "BUSY Bar",
+          "en": "BUSY Bar"
+        },
+        "definition": {
+          "fr": "Applications pour la barre LED 72 par 16 : côté hôte, dessins HTTP postés depuis Python dans busybar-apps-dev ; côté barre, application TypeScript embarquée publiée avec busy-cli dans busybar-halloween-clock.",
+          "en": "Applications for the 72 by 16 LED bar: on the host side, HTTP draws posted from Python in busybar-apps-dev; on the bar side, an embedded TypeScript app shipped with busy-cli in busybar-halloween-clock."
+        }
+      },
+      {
+        "cle": "pixel-art",
+        "libelle": {
+          "fr": "pixel art",
+          "en": "pixel art"
+        },
+        "definition": {
+          "fr": "Dessins générés pour les écrans des applications BUSY Bar : suites .anim produites par les scripts Python des deux dépôts, y compris le jeu nocturne dessiné à la main de l'horloge Halloween.",
+          "en": "Artwork generated for the screens of the BUSY Bar apps: .anim sets produced by the Python scripts of both repositories, including the hand-drawn night set of the Halloween clock."
+        }
+      },
+      {
+        "cle": "blood",
+        "libelle": {
+          "fr": "Blood",
+          "en": "Blood"
+        },
+        "definition": {
+          "fr": "Langage des sources de cheminee : le feu de logs s'écrit en .blood pour le terminal Windows et Linux, puis la variante web est compilée en WebAssembly pour la page et le fond d'écran animé.",
+          "en": "Language of the cheminee sources: the log fire is written in .blood for the Windows and Linux terminals, then the web variant is compiled to WebAssembly for the page and the animated wallpaper."
         }
       }
     ]
@@ -3428,8 +3582,12 @@
         "competences": [
           "python",
           "fastapi",
-          "kubernetes-eks-gke",
-          "wake-on-lan"
+          "asyncio",
+          "websocket",
+          "docker",
+          "k3s",
+          "prise-connectee",
+          "llmops"
         ],
         "nom": {
           "fr": "bc250-gateway",
@@ -3471,7 +3629,11 @@
       {
         "id": "memedl",
         "competences": [
-          "python"
+          "python",
+          "docker",
+          "k3s",
+          "ocr",
+          "llmops"
         ],
         "nom": {
           "fr": "memedl",
@@ -3514,7 +3676,9 @@
         "id": "ha-carel-pcoweb",
         "competences": [
           "python",
-          "home-assistant-hacs"
+          "home-assistant-hacs",
+          "snmp",
+          "asyncio"
         ],
         "nom": {
           "fr": "ha-carel-pcoweb",
@@ -3556,7 +3720,13 @@
       {
         "id": "hermes-adaptive-effort",
         "competences": [
-          "python"
+          "python",
+          "javascript",
+          "harnais-d-agents",
+          "sqlite",
+          "pytest",
+          "github-actions",
+          "llmops"
         ],
         "nom": {
           "fr": "Hermes Adaptive Effort",
@@ -3607,7 +3777,12 @@
       {
         "id": "hermes-vitals-light",
         "competences": [
-          "javascript"
+          "javascript",
+          "python",
+          "harnais-d-agents",
+          "observabilite",
+          "nodejs",
+          "github-actions"
         ],
         "nom": {
           "fr": "Hermes Vitals Light",
@@ -3658,7 +3833,10 @@
       {
         "id": "hermes-whoami",
         "competences": [
-          "javascript"
+          "javascript",
+          "harnais-d-agents",
+          "nodejs",
+          "github-actions"
         ],
         "nom": {
           "fr": "whoami",
@@ -3709,7 +3887,10 @@
       {
         "id": "hermes-compute-priority",
         "competences": [
-          "python"
+          "python",
+          "harnais-d-agents",
+          "pytest",
+          "github-actions"
         ],
         "nom": {
           "fr": "Hermes Compute Priority",
@@ -3760,7 +3941,11 @@
       {
         "id": "hermes-hindsight-plus",
         "competences": [
-          "python"
+          "python",
+          "javascript",
+          "harnais-d-agents",
+          "sqlite",
+          "pytest"
         ],
         "nom": {
           "fr": "Hermes Hindsight Plus",
@@ -3804,7 +3989,10 @@
         "competences": [
           "rust",
           "rune",
-          "serveurs-mcp"
+          "bluetooth-le",
+          "serveurs-mcp",
+          "windows",
+          "github-actions"
         ],
         "nom": {
           "fr": "tronic-printer-app",
@@ -3852,7 +4040,9 @@
       {
         "id": "opencode-new-session",
         "competences": [
-          "javascript"
+          "javascript",
+          "harnais-d-agents",
+          "nodejs"
         ],
         "nom": {
           "fr": "opencode-new-session",
@@ -3894,9 +4084,13 @@
       {
         "id": "bc250-ansible",
         "competences": [
+          "ansible",
           "python",
           "bash",
-          "jinja"
+          "jinja",
+          "systemd",
+          "llmops",
+          "github-actions"
         ],
         "nom": {
           "fr": "bc250-ansible",
@@ -3938,7 +4132,9 @@
       {
         "id": "hermes-model-presets",
         "competences": [
-          "python"
+          "python",
+          "javascript",
+          "harnais-d-agents"
         ],
         "nom": {
           "fr": "Hermes Model Presets",
@@ -3980,7 +4176,10 @@
       {
         "id": "opencode-model-presets",
         "competences": [
-          "javascript"
+          "javascript",
+          "typescript",
+          "harnais-d-agents",
+          "nodejs"
         ],
         "nom": {
           "fr": "opencode-model-presets",
@@ -4022,7 +4221,9 @@
       {
         "id": "hermes-plugin-lanes",
         "competences": [
-          "python"
+          "python",
+          "harnais-d-agents",
+          "kanban"
         ],
         "nom": {
           "fr": "Hermes Plugin Lanes",
@@ -4064,7 +4265,9 @@
       {
         "id": "opencode-a2a",
         "competences": [
-          "typescript"
+          "typescript",
+          "harnais-d-agents",
+          "a2a"
         ],
         "nom": {
           "fr": "opencode-a2a",
@@ -4106,7 +4309,12 @@
       {
         "id": "offpeak",
         "competences": [
-          "javascript"
+          "python",
+          "javascript",
+          "harnais-d-agents",
+          "finops",
+          "pytest",
+          "github-actions"
         ],
         "nom": {
           "fr": "offpeak",
@@ -4157,7 +4365,9 @@
       {
         "id": "busybar-apps-dev",
         "competences": [
-          "python"
+          "python",
+          "busybar",
+          "pixel-art"
         ],
         "nom": {
           "fr": "busybar-apps-dev",
@@ -4208,8 +4418,12 @@
       {
         "id": "busybar-halloween-clock",
         "competences": [
+          "typescript",
           "python",
-          "javascript"
+          "busybar",
+          "pixel-art",
+          "nodejs",
+          "github-actions"
         ],
         "nom": {
           "fr": "busybar-halloween-clock",
@@ -4251,7 +4465,11 @@
       {
         "id": "cheminee",
         "competences": [
-          "javascript"
+          "blood",
+          "javascript",
+          "powershell",
+          "windows",
+          "linux"
         ],
         "nom": {
           "fr": "cheminee (Burning Logs)",

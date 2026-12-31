@@ -53,7 +53,7 @@
         "en": "An OpenAI gateway that wakes a machine on demand and shuts it down when idle",
         "fr": "Une passerelle OpenAI qui réveille une machine à la demande et l'éteint lorsqu'elle est inactive"
       },
-      "language": "Python, FastAPI, Kubernetes, wake-on-LAN",
+      "language": "Python, FastAPI, k3s, smart plug Home Assistant",
       "competences": [
         "python",
         "fastapi",
@@ -868,10 +868,10 @@
         "fr": "BUSY Bar"
       },
       "description": {
-        "en": "Halloween clock for the BUSY Bar: an on-device JavaScript app with an animated night graveyard, weather, bats and lightning",
-        "fr": "Horloge d'Halloween pour la BUSY Bar : une application JavaScript embarquée avec un cimetière nocturne animé, la météo, des chauves-souris et des éclairs"
+        "en": "Halloween clock for the BUSY Bar: an on-device TypeScript app with an animated night graveyard, weather, bats and lightning",
+        "fr": "Horloge d'Halloween pour la BUSY Bar : une application TypeScript embarquée avec un cimetière nocturne animé, la météo, des chauves-souris et des éclairs"
       },
-      "language": "Python, JavaScript (on-device app)",
+      "language": "Python, TypeScript (on-device app)",
       "competences": [
         "typescript",
         "python",
@@ -890,8 +890,8 @@
       },
       "lastUpdate": "2026-10-31",
       "related": {
-        "en": "BUSY Bar (on-device JavaScript app)",
-        "fr": "BUSY Bar (application JavaScript embarquée)"
+        "en": "BUSY Bar (on-device TypeScript app)",
+        "fr": "BUSY Bar (application TypeScript embarquée)"
       },
       "experimental": false,
       "github": "https://github.com/atostivint/busybar-halloween-clock",

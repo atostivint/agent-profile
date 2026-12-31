@@ -2919,8 +2919,8 @@
           "en": "JavaScript"
         },
         "definition": {
-          "fr": "Des bases acquises à l'ENSSAT, et aujourd'hui des plugins et applications écrits avec des agents de code, de Hermes Desktop à OpenCode jusqu'à l'horloge embarquée de la BUSY Bar.",
-          "en": "Basics learned at ENSSAT, and today plugins and applications written with coding agents, from Hermes Desktop and OpenCode to the embedded BUSY Bar clock."
+          "fr": "Des bases acquises à l'ENSSAT, et aujourd'hui des plugins écrits avec des agents de code pour Hermes Desktop et OpenCode, du statut serveur de hermes-vitals-light à la création de session d'opencode-new-session.",
+          "en": "Basics learned at ENSSAT, and today plugins written with coding agents for Hermes Desktop and OpenCode, from the server status of hermes-vitals-light to session creation in opencode-new-session."
         }
       },
       {
@@ -3194,8 +3194,8 @@
           "en": "pytest"
         },
         "definition": {
-          "fr": "Cadre des tests Python de plusieurs plugins : hermes-adaptive-effort, hermes-compute-priority, hermes-hindsight-plus et offpeak écrivent leurs suites avec des fixtures pytest.",
-          "en": "Test framework of several plugins: hermes-adaptive-effort, hermes-compute-priority, hermes-hindsight-plus and offpeak write their suites with pytest fixtures."
+          "fr": "Cadre des tests Python de plusieurs plugins : hermes-adaptive-effort, hermes-compute-priority, hermes-hindsight-plus et offpeak écrivent leurs suites avec pytest.",
+          "en": "Test framework of several plugins: hermes-adaptive-effort, hermes-compute-priority, hermes-hindsight-plus and offpeak write their suites with pytest."
         }
       },
       {

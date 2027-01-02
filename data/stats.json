@@ -1,129 +1,152 @@
 {
-  "snapshot": "2026-12-18",
+  "snapshot": "2027-01-02",
   "about": {
-    "fr": "Source de verite unique des statistiques IA, Hex et Hindsight publiees sur pro/ia.html. Instantane local verifie le 2026-12-18 par le bureau : aucune valeur estimee, recomposee ou inventee, et chaque chiffre porte sa periode et sa source.",
-    "en": "Single source of truth for the AI, Hex and Hindsight statistics published on pro/ia.html. Local snapshot verified on 2026-12-18 by the office: no estimated, recomputed or invented value, and every figure carries its period and its source."
+    "fr": "Source de verite unique des statistiques IA, Hex et Hindsight publiees sur pro/ia.html. Instantane local verifie le 2027-01-02 par le bureau : aucune valeur estimee, recomposee ou inventee, et chaque chiffre porte sa periode et sa source.",
+    "en": "Single source of truth for the AI, Hex and Hindsight statistics published on pro/ia.html. Local snapshot verified on 2027-01-02 by the office: no estimated, recomputed or invented value, and every figure carries its period and its source."
   },
   "sessions": {
     "label": {
       "fr": "sessions IA consolidees (OpenCode, Mistral Vibe, Antigravity)",
       "en": "consolidated AI sessions (OpenCode, Mistral Vibe, Antigravity)"
     },
-    "total": 3076,
-    "period": { "from": "2026-07-10", "to": "2026-12-18" },
+    "total": 4231,
+    "period": { "from": "2026-07-10", "to": "2027-01-02" },
     "platforms": [
       {
         "id": "opencode",
         "name": "OpenCode",
         "store": "opencode.db, table session_v2",
-        "sessions": 2009,
-        "rootSessions": 825,
-        "childSessions": 1184,
-        "period": { "from": "2026-08-19", "to": "2026-12-18" },
-        "prompts": 4077,
-        "assistantTurns": 62244
+        "sessions": 3036,
+        "rootSessions": 979,
+        "childSessions": 2057,
+        "period": { "from": "2026-08-19", "to": "2027-01-02" },
+        "prompts": 6790,
+        "assistantTurns": 120698
       },
       {
         "id": "vibe",
         "name": "Mistral Vibe",
         "store": "~/.vibe/logs/session/unified",
-        "sessions": 947,
-        "period": { "from": "2026-12-02", "to": "2026-12-18" }
+        "sessions": 1082,
+        "period": { "from": "2026-11-18", "to": "2027-01-02" }
       },
       {
         "id": "antigravity",
         "name": "Antigravity",
         "store": "~/.gemini/antigravity/conversations",
-        "sessions": 120,
-        "brainSpaces": 49,
-        "period": { "from": "2026-07-10", "to": "2026-12-18" }
+        "sessions": 113,
+        "brainSpaces": 114,
+        "period": { "from": "2026-07-10", "to": "2027-01-02" },
+        "note": {
+          "fr": "113 conversations presentes sur disque (112 .db + 1 .pb) ; l'instantane du 2026-12-18 affichait 120 sessions et 49 espaces brain : la baisse reflele le menage local, aucun chiffre reconstitue.",
+          "en": "113 conversations present on disk (112 .db + 1 .pb); the 2026-12-18 snapshot showed 120 sessions and 49 brain spaces: the decrease reflects local cleanup, no figure reconstituted."
+        }
       }
     ],
     "monthly": {
       "scope": {
-        "fr": "sessions OpenCode par mois (la courbe totalise 2 009) ; Mistral Vibe demarre en decembre 2026 et Antigravity n'y figure pas",
-        "en": "OpenCode sessions per month (the curve totals 2,009); Mistral Vibe starts in December 2026 and Antigravity is not in it"
+        "fr": "sessions OpenCode par mois (la courbe totalise 3 036) ; Mistral Vibe demarre en novembre 2026 et Antigravity n'y figure pas",
+        "en": "OpenCode sessions per month (the curve totals 3,036); Mistral Vibe starts in November 2026 and Antigravity is not in it"
       },
       "opencode": [
         { "month": "2026-08", "sessions": 21 },
         { "month": "2026-09", "sessions": 18 },
-        { "month": "2026-10", "sessions": 452 },
-        { "month": "2026-11", "sessions": 1258 },
+        { "month": "2026-10", "sessions": 453 },
+        { "month": "2026-11", "sessions": 1257 },
+        { "month": "2026-12", "sessions": 1060 },
         {
-          "month": "2026-12",
-          "sessions": 260,
+          "month": "2027-01",
+          "sessions": 227,
           "note": {
-            "fr": "mois en cours, arrete au 2026-12-18",
-            "en": "month in progress, cut off on 2026-12-18"
+            "fr": "mois en cours, arrete au 2027-01-02",
+            "en": "month in progress, cut off on 2027-01-02"
           }
         }
       ],
       "vibe": [
+        { "month": "2026-11", "sessions": 19 },
+        { "month": "2026-12", "sessions": 970 },
         {
-          "month": "2026-12",
-          "sessions": 947,
+          "month": "2027-01",
+          "sessions": 93,
           "note": {
-            "fr": "mois en cours, arrete au 2026-12-18",
-            "en": "month in progress, cut off on 2026-12-18"
+            "fr": "mois en cours, arrete au 2027-01-02",
+            "en": "month in progress, cut off on 2027-01-02"
           }
         }
       ]
     },
     "rolesOpenCode": {
       "store": "opencode.db, table session_v2",
-      "period": { "from": "2026-08-19", "to": "2026-12-18" },
+      "period": { "from": "2026-08-19", "to": "2027-01-02" },
+      "note": {
+        "fr": "releve du 2027-01-02 sur 3 035 sessions avec role renseigne ; top 6 affiche, autres roles non affiches : general 54, openwork 17, plan 4, bureau 3, github-responder 2, local 2, vibe 1, sans role 144.",
+        "en": "survey of 2027-01-02 over 3,035 sessions with a role set; top 6 shown, other roles not shown: general 54, openwork 17, plan 4, bureau 3, github-responder 2, local 2, vibe 1, no role 144."
+      },
       "entries": [
-        { "role": "worker", "sessions": 868 },
+        { "role": "worker", "sessions": 1308 },
+        { "role": "reviewer", "sessions": 610 },
         { "role": "hindsight-survey", "sessions": 439 },
-        { "role": "build", "sessions": 204 },
-        { "role": "reviewer", "sessions": 204 },
-        { "role": "explore", "sessions": 81 },
-        { "role": "orchestrator", "sessions": 52 }
+        { "role": "build", "sessions": 307 },
+        { "role": "explore", "sessions": 84 },
+        { "role": "orchestrator", "sessions": 60 }
       ]
     },
     "topToolsOpenCode": {
       "store": "opencode.db, table session_v2",
-      "period": { "from": "2026-08-19", "to": "2026-12-18" },
+      "period": { "from": "2026-08-19", "to": "2027-01-02" },
+      "totalToolCalls": 85519,
+      "uniqueTools": 80,
+      "note": {
+        "fr": "total tous outils : 85 519 appels sur 80 outils distincts ; somme du top 10 : 82 983 ; hindsight tous outils : search_pages 1 350, read_page 520, capture_initiative 190, ingest_document 66, list_pages 62, sync_status 46, reflect 12, diagnose 5.",
+        "en": "all-tool total: 85,519 calls on 80 distinct tools; top-10 sum: 82,983; hindsight all tools: search_pages 1,350, read_page 520, capture_initiative 190, ingest_document 66, list_pages 62, sync_status 46, reflect 12, diagnose 5."
+      },
       "entries": [
-        { "tool": "execute", "calls": 8566 },
-        { "tool": "shell", "calls": 4586 },
-        { "tool": "read", "calls": 3111 },
-        { "tool": "edit", "calls": 1903 },
-        { "tool": "grep", "calls": 1099 },
-        { "tool": "hindsight (search + read)", "calls": 1094 },
-        { "tool": "subagent", "calls": 572 },
-        { "tool": "todowrite", "calls": 352 },
-        { "tool": "glob", "calls": 261 },
-        { "tool": "write", "calls": 213 }
+        { "tool": "execute", "calls": 51722 },
+        { "tool": "shell", "calls": 12149 },
+        { "tool": "read", "calls": 6940 },
+        { "tool": "edit", "calls": 4563 },
+        { "tool": "grep", "calls": 2444 },
+        { "tool": "hindsight (search + read)", "calls": 1870 },
+        { "tool": "subagent", "calls": 1643 },
+        { "tool": "todowrite", "calls": 894 },
+        { "tool": "write", "calls": 445 },
+        { "tool": "glob", "calls": 313 }
       ]
     },
     "topModels": {
       "scope": {
-        "fr": "OpenCode + Mistral Vibe",
-        "en": "OpenCode + Mistral Vibe"
+        "fr": "OpenCode + Mistral Vibe, identifiants bruts sans regroupement de variantes",
+        "en": "OpenCode + Mistral Vibe, raw IDs without variant grouping"
       },
       "entries": [
         { "model": "deepseek-v4.1-flash", "sessions": 1071 },
-        { "model": "hy4-flash", "sessions": 628 },
-        { "model": "mistral-large-4", "sessions": 237 },
+        { "model": "deepseek-v4-1-flash-1017", "sessions": 725, "note": { "fr": "107 OpenCode + 618 Vibe", "en": "107 OpenCode + 618 Vibe" } },
+        { "model": "hy4-flash-free", "sessions": 526 },
+        { "model": "mistral-large-4-0", "sessions": 226, "note": { "fr": "cumul brut hors mistral-large-4 (18)", "en": "raw total excluding mistral-large-4 (18)" } },
+        { "model": "muse-ember-1.1", "sessions": 204 },
+        { "model": "hy4-flash", "sessions": 192 },
         { "model": "beam-free", "sessions": 81 },
-        { "model": "glm-5.3", "sessions": 26 },
-        { "model": "Ornith-1.5-35B", "sessions": 22, "local": true },
-        { "model": "nemotron-3.5-super-vl", "sessions": 20 },
-        { "model": "mistral-medium-3.5", "sessions": 10 },
-        { "model": "mistral-5-0-flash", "sessions": 7 }
+        { "model": "mistral-5-0-flash", "sessions": 61, "note": { "fr": "21 OpenCode + 40 Vibe", "en": "21 OpenCode + 40 Vibe" } },
+        { "model": "iceman-contributor-free", "sessions": 36 },
+        { "model": "flint-40b-free", "sessions": 30 },
+        { "model": "glm-5.3", "sessions": 24 },
+        { "model": "Ornith-1.5-35B-A3B-IQ2_S", "sessions": 22, "local": true },
+        { "model": "deepseek-v4.1-flash-free", "sessions": 20 },
+        { "model": "nemotron-3.5-super-vl-free", "sessions": 20 },
+        { "model": "mistral-large-4", "sessions": 18 }
       ]
     }
   },
   "tokensOpenCode": {
     "store": "opencode.db, table session_v2",
-    "period": { "from": "2026-08-19", "to": "2026-12-18" },
-    "total": 9699624969,
-    "cacheRead": 9202657953,
-    "cacheReadSharePercent": 94.9,
-    "input": 451764897,
-    "reasoning": 24002759,
-    "output": 19529403,
+    "period": { "from": "2026-08-19", "to": "2027-01-02" },
+    "total": 21266287729,
+    "cacheRead": 20390466578,
+    "cacheReadSharePercent": 95.9,
+    "input": 771699708,
+    "reasoning": 50538156,
+    "output": 51913330,
     "cacheWrite": 1669957
   },
   "hex": {
@@ -132,56 +155,62 @@
       "en": "100 % local voice control: dictations processed by local GPU inference, zero cloud API."
     },
     "store": "Hex, usage.json & history.json",
-    "period": { "from": "2026-12-05", "to": "2026-12-18", "days": 13 },
-    "dictations": 1022,
-    "wordsDictated": 59666,
-    "audioHours": 7.5,
+    "period": { "from": "2026-12-05", "to": "2027-01-02", "days": 28, "calendarDays": 29 },
+    "dictations": 2265,
+    "wordsDictated": 113942,
+    "audioHours": 14.3,
     "wordsPerMinute": 133,
-    "avgInferenceMs": 513,
+    "avgInferenceMs": 421,
     "apps": [
-      { "app": "Antigravity", "dictations": 344 },
-      { "app": "OpenCode Desktop", "dictations": 191 },
-      { "app": "Mistral Vibe", "dictations": 172 },
-      { "app": "autres", "dictations": 315 }
+      { "app": "OpenCode Desktop", "dictations": 836 },
+      { "app": "Antigravity", "dictations": 655 },
+      { "app": "Mistral Vibe", "dictations": 179 },
+      { "app": "Hermes Agent", "dictations": 52, "note": { "fr": "51 Hermes Agent + 1 hermes", "en": "51 Hermes Agent + 1 hermes" } },
+      { "app": "Paseo", "dictations": 1 },
+      { "app": "autres", "dictations": 542 }
     ],
-    "shareToAiAgentsPercent": 69,
+    "shareToAiAgentsPercent": 73.7,
     "shareToAiAgentsScope": {
-      "fr": "Antigravity, OpenCode Desktop et Mistral Vibe, soit 707 dictées sur 1 022",
-      "en": "Antigravity, OpenCode Desktop and Mistral Vibe, that is 707 dictations out of 1,022"
+      "fr": "OpenCode Desktop, Antigravity et Mistral Vibe, soit 1 670 dictées sur 2 265 ; en incluant Hermes Agent et Paseo : 1 723 sur 2 265 (76,1 %)",
+      "en": "OpenCode Desktop, Antigravity and Mistral Vibe, that is 1,670 dictations out of 2,265; including Hermes Agent and Paseo: 1,723 out of 2,265 (76.1 %)"
     },
     "sttModels": [
-      { "model": "Cohere Transcribe 2 Nano", "dictations": 531 },
+      { "model": "Cohere Transcribe 2 Nano", "dictations": 1528 },
       { "model": "Whisper large-v3-turbo", "dictations": 371 },
-      { "model": "Cohere Transcribe 2", "dictations": 120 }
+      { "model": "Cohere Transcribe 2", "dictations": 366 }
     ],
     "sttFormat": "GGUF, local"
   },
   "hindsight": {
     "about": {
-      "fr": "Memoire persistante des agents : instance Hindsight auto-hebergee (plugin hindsight-coding-agents), compteurs aggregates verifies au 2026-12-18.",
-      "en": "Persistent agent memory: self-hosted Hindsight instance (hindsight-coding-agents plugin), aggregated counters verified on 2026-12-18."
+      "fr": "Memoire persistante des agents : instance Hindsight auto-hebergee (plugin hindsight-coding-agents), compteurs aggregates verifies au 2027-01-02.",
+      "en": "Persistent agent memory: self-hosted Hindsight instance (hindsight-coding-agents plugin), aggregated counters verified on 2027-01-02."
     },
-    "snapshot": "2026-12-18",
+    "snapshot": "2027-01-02",
+    "note": {
+      "fr": "compteurs aggregates au 2027-01-02, 0 erreur sur 85 banques.",
+      "en": "aggregated counters on 2027-01-02, 0 error out of 85 banks."
+    },
     "nodes": {
-      "total": 116208,
-      "worldFacts": 58456,
-      "observations": 35085,
-      "experiences": 22667
+      "total": 123485,
+      "worldFacts": 64844,
+      "observations": 35971,
+      "experiences": 22670
     },
-    "documentsIngested": 5530,
+    "documentsIngested": 6027,
     "documentsScope": {
       "fr": "historique Git, audits de code et transcriptions",
       "en": "Git history, code audits and transcripts"
     },
-    "memoryBanks": 64,
+    "memoryBanks": 85,
     "memoryBanksScope": {
       "fr": "une banque isolee par depot, partagee entre worktrees Git",
       "en": "one isolated bank per repository, shared across Git worktrees"
     },
     "consultations": {
-      "total": 1094,
-      "searchPages": 720,
-      "readPage": 374
+      "total": 1870,
+      "searchPages": 1350,
+      "readPage": 520
     },
     "surveySessionsOpenCode": 439,
     "architecture": {
